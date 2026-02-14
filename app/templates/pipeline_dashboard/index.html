@@ -1,0 +1,672 @@
+{% extends "base.html" %}
+
+{% block title %}Pipeline Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <h2>Pipeline Dashboard</h2>
+                    <p class="text-muted">Monitor automated case processing</p>
+                </div>
+                <!-- Service Status Widget -->
+                <div id="serviceStatus" class="d-flex align-items-center gap-3 p-2 border rounded bg-light">
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Redis:</span>
+                        <span id="redisStatus" class="badge bg-secondary">Checking...</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Celery:</span>
+                        <span id="celeryStatus" class="badge bg-secondary">Checking...</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Workers:</span>
+                        <span id="workerCount" class="badge bg-secondary">-</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="me-2">Tasks:</span>
+                        <span id="activeTasks" class="badge bg-secondary">-</span>
+                    </div>
+                    <button id="refreshStatusBtn" class="btn btn-sm btn-outline-secondary" title="Refresh status">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                            <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Cases</h5>
+                    <h2>{{ case_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">Active Runs</h5>
+                    <h2>{{ active_runs|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Queued</h5>
+                    <h2>{{ queue_count }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Actions</h5>
+                    <a href="{{ url_for('pipeline.queue_page') }}" class="btn btn-light btn-sm">Manage Queue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Runs -->
+    {% if active_runs %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-warning">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Active Runs - Processing</h5>
+                </div>
+                <div class="card-body">
+                    {% for run in active_runs %}
+                    <div class="border rounded p-3 mb-3 {% if loop.first %}bg-light{% endif %}">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <strong>Run #{{ run.id }}</strong> -
+                                <a href="{{ url_for('scenario_pipeline.step1', case_id=run.case_id) }}">
+                                    Case {{ run.case_id }}
+                                </a>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <button class="btn btn-sm btn-danger me-2 cancel-btn"
+                                        data-run-id="{{ run.id }}"
+                                        data-case-id="{{ run.case_id }}"
+                                        data-current-step="{{ run.current_step }}"
+                                        title="Cancel this pipeline run">
+                                    Cancel
+                                </button>
+                                <span class="badge bg-warning text-dark fs-6 me-3">{{ run.status|replace('_', ' ')|title }}</span>
+                                <div class="timer-display bg-dark text-warning px-3 py-1 rounded" style="font-family: monospace; font-size: 1.5rem; font-weight: bold;" data-start-time="{{ run.started_at.isoformat() + 'Z' if run.started_at else '' }}">
+                                    {{ "%.0f"|format(run.duration_seconds) }}s
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Granular current step with flash animation -->
+                        {% if run.current_step %}
+                        <div class="alert alert-info py-2 px-3 mb-2 status-bar" data-current-step="{{ run.current_step }}" style="font-size: 1.1rem;">
+                            <strong>Current:</strong> <span class="status-text">{{ run.current_step|title }}</span>
+                        </div>
+                        {% else %}
+                        <div class="alert alert-secondary py-2 px-3 mb-2">
+                            <strong>Current:</strong> <span class="status-text">Initializing...</span>
+                        </div>
+                        {% endif %}
+
+                        <!-- Progress Bar -->
+                        {% set is_step4_only = run.config and run.config.get('step4_only') %}
+                        {% if is_step4_only %}
+                        <!-- Step 4 Progress: 7 phases -->
+                        {% set step4_phases = ['CLEAR', 'PROVISIONS', 'QC', 'TRANSFORMATION', 'RICH_ANALYSIS', 'PHASE3', 'PHASE4'] %}
+                        {% set step4_labels = {'CLEAR': 'Clear', 'PROVISIONS': 'Provisions', 'QC': 'Q&C', 'TRANSFORMATION': 'Transform', 'RICH_ANALYSIS': 'Analysis', 'PHASE3': 'Decisions', 'PHASE4': 'Narrative'} %}
+                        {% set current_step_upper = run.current_step.split(':')[0] if run.current_step else '' %}
+                        {% set ns = namespace(progress=0, completed_phases=[]) %}
+                        {% for phase in step4_phases %}
+                            {% if run.status == 'completed' %}
+                                {% set ns.progress = 7 %}
+                                {% set ns.completed_phases = step4_phases %}
+                            {% elif phase == current_step_upper %}
+                                {% set ns.progress = loop.index %}
+                            {% elif ns.progress > 0 and loop.index < ns.progress %}
+                                {% set _ = ns.completed_phases.append(phase) %}
+                            {% endif %}
+                        {% endfor %}
+                        {% set step4_pct = 15 + ((ns.progress / 7) * 85)|int %}
+                        <div class="progress mb-2" style="height: 30px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" style="width: {{ step4_pct }}%; min-width: 220px; padding-left: 10px; text-align: left;">
+                                Step 4: {{ step4_labels.get(current_step_upper, 'Starting') }} ({{ ns.progress }}/7)
+                            </div>
+                        </div>
+                        {% else %}
+                        <!-- Extraction Progress: 5 base steps + optional commit + optional step4 -->
+                        {% set completed_count = (run.steps_completed or [])|length %}
+                        {% set run_config = run.config or {} %}
+                        {% set has_commit = run_config.get('commit_to_ontserve', true) %}
+                        {% set has_step4 = run_config.get('include_step4', true) and not run_config.get('skip_step4', false) %}
+                        {% set total_steps = 5 + (1 if has_commit else 0) + (1 if has_step4 else 0) %}
+                        {% set progress_pct = (completed_count / total_steps * 100)|int %}
+                        <div class="progress mb-2" style="height: 30px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: {{ progress_pct }}%; min-width: 120px;">
+                                {{ completed_count }}/{{ total_steps }} steps complete
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Step Details -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <small class="text-muted d-block mb-1">Completed:</small>
+                                {% if is_step4_only %}
+                                    {# Show completed Step 4 phases #}
+                                    {% set step4_phase_order = ['CLEAR', 'PROVISIONS', 'QC', 'TRANSFORMATION', 'RICH_ANALYSIS', 'PHASE3', 'PHASE4'] %}
+                                    {% set phase_labels = {'CLEAR': 'Clear', 'PROVISIONS': 'Provisions', 'QC': 'Q&C', 'TRANSFORMATION': 'Transform', 'RICH_ANALYSIS': 'Analysis', 'PHASE3': 'Decisions', 'PHASE4': 'Narrative'} %}
+                                    {% set curr_step = run.current_step.split(':')[0] if run.current_step else '' %}
+                                    {% set curr_idx = step4_phase_order.index(curr_step) if curr_step in step4_phase_order else -1 %}
+                                    {% for phase in step4_phase_order %}
+                                        {% if run.status == 'completed' or (curr_idx >= 0 and loop.index0 < curr_idx) %}
+                                        <span class="badge bg-success me-1 mb-1">{{ phase_labels.get(phase, phase) }}</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                    {% if run.status not in ['pending', 'completed', 'failed'] and curr_step %}
+                                    <span class="badge bg-warning text-dark me-1 mb-1">{{ phase_labels.get(curr_step, curr_step) }} (running...)</span>
+                                    {% endif %}
+                                {% else %}
+                                    {# Show pipeline steps with proper terminology names #}
+                                    {% set step_labels = {
+                                        'step1_facts': 'Contextual (Facts)',
+                                        'step1_discussion': 'Contextual (Discussion)',
+                                        'step2_facts': 'Normative (Facts)',
+                                        'step2_discussion': 'Normative (Discussion)',
+                                        'step3': 'Temporal',
+                                        'commit': 'OntServe Commit',
+                                        'step4': 'Synthesis'
+                                    } %}
+                                    {% for step in (run.steps_completed or []) %}
+                                    <span class="badge bg-success me-1 mb-1">{{ step_labels.get(step, step|replace('_', ' ')) }}</span>
+                                    {% endfor %}
+                                    {% if run.status not in ['pending', 'completed', 'failed'] %}
+                                    {% set current_label = step_labels.get(run.status, run.status|replace('_', ' ')) %}
+                                    <span class="badge bg-warning text-dark me-1 mb-1">{{ current_label }} (running...)</span>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <!-- Extraction Results -->
+                                {% if run.step_results %}
+                                <small class="text-muted d-block mb-1">Entities extracted:</small>
+                                {% set total_entities = namespace(count=0) %}
+                                {% for step_name, results in (run.step_results or {}).items() %}
+                                    {% if results.roles %}
+                                        {% set total_entities.count = total_entities.count + (results.roles.individuals or 0) %}
+                                    {% endif %}
+                                    {% if results.states %}
+                                        {% set total_entities.count = total_entities.count + (results.states.individuals or 0) %}
+                                    {% endif %}
+                                    {% if results.resources %}
+                                        {% set total_entities.count = total_entities.count + (results.resources.individuals or 0) %}
+                                    {% endif %}
+                                {% endfor %}
+                                <span class="badge bg-info me-1">Total: {{ total_entities.count }} entities</span>
+                                {% for step_name, results in (run.step_results or {}).items() %}
+                                    {% if results.roles and results.roles.individuals %}
+                                    <span class="badge bg-secondary me-1" title="{{ step_name }}">Roles: {{ results.roles.individuals }}</span>
+                                    {% endif %}
+                                    {% if results.states and results.states.individuals %}
+                                    <span class="badge bg-secondary me-1" title="{{ step_name }}">States: {{ results.states.individuals }}</span>
+                                    {% endif %}
+                                    {% if results.resources and results.resources.individuals %}
+                                    <span class="badge bg-secondary me-1" title="{{ step_name }}">Resources: {{ results.resources.individuals }}</span>
+                                    {% endif %}
+                                {% endfor %}
+                                {% else %}
+                                    {% if is_step4_only %}
+                                <small class="text-muted">Synthesis in progress...</small>
+                                    {% else %}
+                                <small class="text-muted">Starting extraction...</small>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Recent Runs -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Runs</h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_runs %}
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Run ID</th>
+                                <th>Case</th>
+                                <th>Status</th>
+                                <th>Steps</th>
+                                <th>Committed</th>
+                                <th>Started</th>
+                                <th>Duration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for run in recent_runs %}
+                            <tr>
+                                <td>{{ run.id }}</td>
+                                <td>
+                                    <a href="{{ url_for('scenario_pipeline.step1', case_id=run.case_id) }}">
+                                        Case {{ run.case_id }}
+                                    </a>
+                                </td>
+                                <td>
+                                    {% if run.status == 'completed' %}
+                                    <span class="badge bg-success">{{ run.status }}</span>
+                                    {% elif run.status == 'extracted' %}
+                                    <span class="badge bg-warning text-dark">extracted</span>
+                                    {% elif run.status == 'partial' %}
+                                    <span class="badge bg-warning text-dark">partial</span>
+                                    {% elif run.status == 'failed' %}
+                                    <span class="badge bg-danger">{{ run.status }}</span>
+                                    {% elif run.status == 'pending' %}
+                                    <span class="badge bg-secondary">{{ run.status }}</span>
+                                    {% else %}
+                                    <span class="badge bg-info">{{ run.status }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ (run.steps_completed or [])|length }}</td>
+                                <td>
+                                    {% if 'commit' in (run.steps_completed or []) %}
+                                    <span class="badge bg-success">Yes</span>
+                                    {% elif run.config and run.config.get('commit_to_ontserve') == false %}
+                                    <span class="badge bg-secondary">Skipped</span>
+                                    {% else %}
+                                    <span class="badge bg-light text-dark">No</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ run.started_at.strftime('%Y-%m-%d %H:%M') if run.started_at else '-' }}</td>
+                                <td>{{ "%.1f"|format(run.duration_seconds) }}s</td>
+                                <td>
+                                    {% if run.status == 'failed' %}
+                                    <button class="btn btn-sm btn-warning retry-btn"
+                                            data-run-id="{{ run.id }}"
+                                            data-failed-step="{{ run.error_step or run.current_step }}"
+                                            data-steps-completed="{{ (run.steps_completed or [])|length }}">
+                                        Resume
+                                    </button>
+                                    {% endif %}
+                                    {% if run.status in ['extracted', 'partial'] and run.case_id not in completed_case_ids %}
+                                    <button class="btn btn-sm btn-primary synthesize-btn"
+                                            data-case-id="{{ run.case_id }}"
+                                            data-run-id="{{ run.id }}"
+                                            title="Run Step 4 Case Synthesis">
+                                        Synthesize
+                                    </button>
+                                    {% endif %}
+                                    {% if run.status in ['completed', 'extracted', 'partial', 'failed', 'cancelled', 'superseded'] %}
+                                    <button class="btn btn-sm btn-outline-primary reprocess-btn"
+                                            data-case-id="{{ run.case_id }}"
+                                            data-run-status="{{ run.status }}"
+                                            title="Clear all data and reprocess from scratch">
+                                        Reprocess
+                                    </button>
+                                    {% endif %}
+                                    <button class="btn btn-sm btn-outline-info details-btn" data-run-id="{{ run.id }}">
+                                        Details
+                                    </button>
+                                </td>
+                            </tr>
+                            {% if run.error_message %}
+                            <tr class="table-danger">
+                                <td colspan="8">
+                                    <small><strong>Error ({{ run.error_step or 'unknown step' }}):</strong> {{ run.error_message[:200] }}...</small>
+                                </td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    {% else %}
+                    <p class="text-muted">No pipeline runs yet. <a href="{{ url_for('pipeline.queue_page') }}">Start processing cases</a>.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Run Details Modal -->
+<div class="modal fade" id="detailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Run Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre id="runDetails" class="bg-light p-3" style="max-height: 400px; overflow-y: auto;"></pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes flash {
+        0%, 100% { background-color: #cfe2ff; }
+        50% { background-color: #fff3cd; }
+    }
+    .status-bar.flash {
+        animation: flash 0.5s ease-in-out 3;
+    }
+    .timer-display {
+        min-width: 100px;
+        text-align: center;
+    }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Service Status Check
+    async function checkServiceStatus() {
+        try {
+            const response = await fetch('/pipeline/api/service-status');
+            const data = await response.json();
+
+            // Update Redis status
+            const redisEl = document.getElementById('redisStatus');
+            if (data.redis.status === 'connected') {
+                redisEl.className = 'badge bg-success';
+                redisEl.textContent = 'Connected';
+            } else {
+                redisEl.className = 'badge bg-danger';
+                redisEl.textContent = 'Disconnected';
+            }
+
+            // Update Celery status
+            const celeryEl = document.getElementById('celeryStatus');
+            if (data.celery.status === 'online') {
+                celeryEl.className = 'badge bg-success';
+                celeryEl.textContent = 'Online';
+            } else {
+                celeryEl.className = 'badge bg-danger';
+                celeryEl.textContent = 'Offline';
+            }
+
+            // Update worker count
+            const workerEl = document.getElementById('workerCount');
+            const workerCount = data.celery.worker_count || 0;
+            workerEl.className = workerCount > 0 ? 'badge bg-success' : 'badge bg-warning';
+            workerEl.textContent = workerCount;
+
+            // Update active tasks
+            const tasksEl = document.getElementById('activeTasks');
+            const activeTasks = data.celery.active_tasks || 0;
+            tasksEl.className = activeTasks > 0 ? 'badge bg-info' : 'badge bg-secondary';
+            tasksEl.textContent = activeTasks;
+
+            // Update overall status indicator
+            const statusWidget = document.getElementById('serviceStatus');
+            if (data.overall === 'healthy') {
+                statusWidget.classList.remove('border-danger', 'border-warning');
+                statusWidget.classList.add('border-success');
+            } else if (data.overall === 'degraded') {
+                statusWidget.classList.remove('border-danger', 'border-success');
+                statusWidget.classList.add('border-warning');
+            } else {
+                statusWidget.classList.remove('border-success', 'border-warning');
+                statusWidget.classList.add('border-danger');
+            }
+
+        } catch (e) {
+            console.error('Service status check failed:', e);
+            document.getElementById('redisStatus').className = 'badge bg-secondary';
+            document.getElementById('redisStatus').textContent = 'Error';
+            document.getElementById('celeryStatus').className = 'badge bg-secondary';
+            document.getElementById('celeryStatus').textContent = 'Error';
+        }
+    }
+
+    // Check status immediately and every 10 seconds
+    checkServiceStatus();
+    setInterval(checkServiceStatus, 10000);
+
+    // Refresh status button
+    document.getElementById('refreshStatusBtn').addEventListener('click', checkServiceStatus);
+
+    // Cancel button handler
+    document.querySelectorAll('.cancel-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const runId = this.dataset.runId;
+            const caseId = this.dataset.caseId;
+            const currentStep = this.dataset.currentStep || 'unknown';
+
+            const msg = `Cancel pipeline run #${runId} for Case ${caseId}?\n\n` +
+                        `Currently at: ${currentStep}\n\n` +
+                        `This will stop the extraction and mark the run as cancelled.`;
+
+            if (!confirm(msg)) return;
+
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+
+            try {
+                const response = await fetch(`/pipeline/api/runs/${runId}/cancel`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Pipeline cancelled.\n\nStopped at: ${data.previous_step}\nTasks revoked: ${data.revoked_tasks?.length || 0}`);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.error);
+                    this.disabled = false;
+                    this.textContent = 'Cancel';
+                }
+            } catch (e) {
+                alert('Error: ' + e.message);
+                this.disabled = false;
+                this.textContent = 'Cancel';
+            }
+        });
+    });
+
+    // Live timer update - calculate from start time to avoid reset on page refresh
+    const timerDisplays = document.querySelectorAll('.timer-display');
+    timerDisplays.forEach(timer => {
+        const startTimeStr = timer.dataset.startTime;
+        if (!startTimeStr) {
+            // No start time, show 0
+            timer.textContent = '0s';
+            return;
+        }
+
+        const startTime = new Date(startTimeStr);
+
+        function updateTimer() {
+            const now = new Date();
+            const elapsedSeconds = Math.floor((now - startTime) / 1000);
+            const mins = Math.floor(elapsedSeconds / 60);
+            const secs = elapsedSeconds % 60;
+            if (mins > 0) {
+                timer.textContent = `${mins}m ${secs}s`;
+            } else {
+                timer.textContent = `${secs}s`;
+            }
+        }
+
+        // Update immediately and then every second
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    });
+
+    // Store previous status for flash detection
+    const statusBars = document.querySelectorAll('.status-bar');
+    const previousStatus = sessionStorage.getItem('previousStatus');
+    statusBars.forEach(bar => {
+        const currentStatus = bar.dataset.currentStep;
+        if (previousStatus && previousStatus !== currentStatus) {
+            bar.classList.add('flash');
+            setTimeout(() => bar.classList.remove('flash'), 1500);
+        }
+        sessionStorage.setItem('previousStatus', currentStatus);
+    });
+
+    // Retry button
+    document.querySelectorAll('.retry-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const runId = this.dataset.runId;
+            const failedStep = this.dataset.failedStep || 'unknown';
+            const stepsCompleted = this.dataset.stepsCompleted || '0';
+
+            const msg = `Resume pipeline from "${failedStep}"?\n\n` +
+                        `${stepsCompleted} steps already completed will be skipped.\n` +
+                        `The pipeline will continue from where it failed.`;
+
+            if (!confirm(msg)) return;
+
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Resuming...';
+
+            try {
+                const response = await fetch(`/pipeline/api/runs/${runId}/retry`, {
+                    method: 'POST'
+                });
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Resume started!\n\nResuming from: ${data.failed_step}\nSteps already done: ${(data.steps_completed || []).join(', ') || 'none'}`);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.error);
+                    this.disabled = false;
+                    this.textContent = 'Resume';
+                }
+            } catch (e) {
+                alert('Error: ' + e.message);
+                this.disabled = false;
+                this.textContent = 'Resume';
+            }
+        });
+    });
+
+    // Reprocess button
+    document.querySelectorAll('.reprocess-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const caseId = this.dataset.caseId;
+            const runStatus = this.dataset.runStatus;
+
+            const msg = `Reprocess Case ${caseId} from scratch?\n\n` +
+                        `This will:\n` +
+                        `- Clear ALL extracted entities (including committed)\n` +
+                        `- Clear all extraction prompts\n` +
+                        `- Mark previous runs as superseded\n` +
+                        `- Start a fresh pipeline run\n\n` +
+                        `Previous status: ${runStatus}`;
+
+            if (!confirm(msg)) return;
+
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+
+            try {
+                const response = await fetch(`/pipeline/api/reprocess/${caseId}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({clear_committed: true, clear_prompts: true})
+                });
+                const data = await response.json();
+                if (data.success) {
+                    const cleared = data.cleared || {};
+                    alert(`Reprocessing started!\n\n` +
+                          `Cleared:\n` +
+                          `- ${cleared.rdf_entities || 0} RDF entities\n` +
+                          `- ${cleared.extraction_prompts || 0} prompts\n` +
+                          `- ${cleared.previous_runs || 0} previous runs marked superseded\n\n` +
+                          `New task: ${data.task_id}`);
+                    location.reload();
+                } else {
+                    alert('Error: ' + data.error);
+                    this.disabled = false;
+                    this.textContent = 'Reprocess';
+                }
+            } catch (e) {
+                alert('Error: ' + e.message);
+                this.disabled = false;
+                this.textContent = 'Reprocess';
+            }
+        });
+    });
+
+    // Synthesize button (for extracted/partial runs - runs Step 4 synthesis only)
+    document.querySelectorAll('.synthesize-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const caseId = this.dataset.caseId;
+
+            const msg = `Run Step 4 synthesis for Case ${caseId}?\n\n` +
+                        `This will run Case Synthesis (Step 4) only.\n` +
+                        `No entities will be committed to OntServe.\n\n` +
+                        `Steps 1-3 (extraction) are already complete.`;
+
+            if (!confirm(msg)) return;
+
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+
+            try {
+                // Call api_run_step4 directly (no OntServe commit)
+                const response = await fetch('/pipeline/api/run_step4', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({case_id: parseInt(caseId)})
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    alert(`Step 4 synthesis started for Case ${caseId}.\nRun ID: ${data.run_id}`);
+                    location.reload();
+                } else {
+                    alert('Error: ' + (data.error || 'Unknown'));
+                    this.disabled = false;
+                    this.textContent = 'Synthesize';
+                }
+            } catch (e) {
+                alert('Error: ' + e.message);
+                this.disabled = false;
+                this.textContent = 'Synthesize';
+            }
+        });
+    });
+
+    // Details button
+    document.querySelectorAll('.details-btn').forEach(btn => {
+        btn.addEventListener('click', async function() {
+            const runId = this.dataset.runId;
+            try {
+                const response = await fetch(`/pipeline/api/runs/${runId}`);
+                const data = await response.json();
+                document.getElementById('runDetails').textContent = JSON.stringify(data, null, 2);
+                new bootstrap.Modal(document.getElementById('detailsModal')).show();
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        });
+    });
+
+    // Auto-refresh if there are active runs (every 5 seconds)
+    {% if active_runs %}
+    setTimeout(() => location.reload(), 5000);
+    {% endif %}
+});
+</script>
+{% endblock %}

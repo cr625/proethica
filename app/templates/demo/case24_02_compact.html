@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 24-02 — Compact Snapshot (Static)</title>
+  <style>
+    :root { --gap: 10px; --pad: 10px; --muted:#6c757d; }
+    html, body { margin:0; padding:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif; }
+    .panel { max-width: 1200px; margin: 8px auto; padding: var(--pad); }
+    h5 { font-size: 1.05rem; margin:0; }
+    .small { font-size: 0.86rem; }
+    .tiny { font-size: 0.78rem; color: var(--muted); }
+    .chip { display:inline-block; border:1px solid #e2e5e9; padding:.08rem .4rem; border-radius:999px; font-size:.78rem; margin:2px; background:#f8f9fa; }
+    .role { background:#e9f2ff; border-color:#cfe0ff; }
+    .ob { background:#fff3cd; border-color:#ffe69c; }
+    .pr { background:#eafaf1; border-color:#ccead9; }
+    .rc { background:#f1f3f5; border-color:#dee2e6; }
+    .title { font-weight:600; letter-spacing:.02em; text-transform:uppercase; color:#495057; font-size:.85rem; margin-bottom:6px; }
+    .section { border:1px solid #e9ecef; border-radius:8px; padding: var(--pad); }
+    .list-compact { margin:0; padding-left: 1rem; }
+    .list-compact li { margin-bottom: .25rem; }
+    .grid { display:grid; grid-template-columns: 7fr 5fr; gap: var(--gap); align-items:start; }
+    .row-tight { display:grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+    .divider { height:1px; background:#e9ecef; margin:6px 0; }
+  /* Precedent list layout: label + tiny link icon aligned right */
+  .precedents li { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .link-icon { color: var(--muted); font-size: .85em; margin-left: 8px; flex: 0 0 auto; text-decoration: none; }
+  /* Guidelines grid: two rows, three columns; compact items with link icons */
+  .guidelines { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; row-gap: 6px; padding-left: 0; list-style: none; }
+  .guidelines li { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+    /* Print: no underlines; rely on link icons/affordances */
+    @media print {
+      @page { margin: 0; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      a, .as-link { text-decoration: none !important; background-image: none !important; }
+    }
+    @media print { body { zoom: 0.95; } }
+  </style>
+</head>
+<body>
+  <div class="panel">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+      <div>
+  <h5>Scenario S-24-02 · AI in Engineering Practice <a href="#" class="link-icon" aria-label="Open case reference">🔗</a></h5>
+    <div class="tiny">Derived from engineering ethics case corpus</div>
+      </div>
+      <div class="tiny" style="text-align:right;">Snapshot · Roles-first · Derived ontology integration</div>
+    </div>
+    <!-- Overview first: compact narrative and references -->
+    <div class="section" style="margin-bottom: var(--gap);">
+      <div class="title">Overview</div>
+      <div class="small" style="margin-bottom:8px;">
+        An environmental engineer (Engineer A) considers using AI tools to draft portions of a client report and to assist in preparing design documents after losing senior review support. Client W has commissioned the work. Key moments include: drafting narrative report text with AI assistance, using AI to aid drawings/specifications, and deciding whether and how to disclose the use of AI to stakeholders.
+      </div>
+      <div class="row-tight">
+        <div>
+          <div class="title">Precedent cases (themes)</div>
+          <ul class="list-compact tiny precedents">
+            <li><span>Responsible charge in sealed documents (BER precedents)</span><a href="#" class="link-icon" aria-label="Open precedent">🔗</a></li>
+            <li><span>Confidentiality with third‑party/cloud tools</span><a href="#" class="link-icon" aria-label="Open precedent">🔗</a></li>
+            <li><span>Attribution and professional credit in mixed drafting</span><a href="#" class="link-icon" aria-label="Open precedent">🔗</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="title">Guidelines references</div>
+          <ul class="tiny guidelines">
+            <li><span>I.1 Public Welfare (NSPE Code)</span><a href="#" class="link-icon" aria-label="Open I.1">🔗</a></li>
+            <li><span>II.1.c Client Confidentiality</span><a href="#" class="link-icon" aria-label="Open II.1.c">🔗</a></li>
+            <li><span>II.2.b Responsible Charge</span><a href="#" class="link-icon" aria-label="Open II.2.b">🔗</a></li>
+            <li><span>III.8.a State Registration Laws</span><a href="#" class="link-icon" aria-label="Open III.8.a">🔗</a></li>
+            <li><span>III.9 Professional Credit</span><a href="#" class="link-icon" aria-label="Open III.9">🔗</a></li>
+            <li><span>NSPE Position Statement 10‑1778</span><a href="#" class="link-icon" aria-label="Open 10-1778">🔗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Then grid: left = decision points (analysis only), right = roles + ontology links -->
+    <div class="grid">
+      <div class="section">
+        <div class="title">Decision point focus</div>
+        <div class="small" style="margin-bottom:6px;"><strong>DP2 · AI‑assisted design documents</strong> — Engineer A considers using AI tools to aid drawings and specifications while remaining professionally responsible for the work product.</div>
+        <div class="row-tight">
+          <div>
+            <div class="tiny" style="font-weight:600;">Considerations</div>
+            <ul class="list-compact tiny">
+              <li>Demonstrate personal direction over any AI‑assisted content</li>
+              <li>Verify and validate all calculations and details before sealing</li>
+              <li>Prevent confidential data exposure in model/tool settings</li>
+              <li>Clarify authorship and technical attribution in mixed drafting</li>
+            </ul>
+          </div>
+          <div>
+            <div class="tiny" style="font-weight:600;">Constraints</div>
+            <ul class="list-compact tiny">
+              <li>Maintain responsible charge for sealed documents <span class="chip ob">II.2.b</span></li>
+              <li>Safeguard client information throughout the workflow <span class="chip ob">II.1.c</span></li>
+              <li>Ensure public welfare via adequate review and QA <span class="chip pr">I.1</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="tiny" style="font-weight:600;">Relevant code provisions</div>
+        <ul class="tiny guidelines" style="margin-top:4px;">
+          <li><span>II.2.b Responsible Charge</span><a href="#" class="link-icon" aria-label="Open II.2.b">🔗</a></li>
+          <li><span>II.1.c Client Confidentiality</span><a href="#" class="link-icon" aria-label="Open II.1.c">🔗</a></li>
+          <li><span>I.1 Public Welfare</span><a href="#" class="link-icon" aria-label="Open I.1">🔗</a></li>
+        </ul>
+        <div class="tiny" style="font-weight:600; margin-top:6px;">Related BER precedents</div>
+        <ul class="list-compact tiny precedents" style="margin-top:2px;">
+          <li><span>Responsible charge when using external drafting tools</span><a href="#" class="link-icon" aria-label="Open precedent">🔗</a></li>
+          <li><span>Sealing documents produced with emerging technologies</span><a href="#" class="link-icon" aria-label="Open precedent">🔗</a></li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="title">Roles</div>
+        <div>
+          <span class="chip role">Engineer A (ProfessionalRole)</span>
+          <span class="chip role">Client W (ParticipantRole)</span>
+        </div>
+        <div class="tiny" style="margin-top:4px;">Roles kept: 2 · dropped: 0 · reclassified: 0</div>
+        <div class="divider"></div>
+        <div>
+          <div class="title">Planned ontology links</div>
+          <ul class="list-compact tiny" style="margin-bottom:0;">
+            <li>Engineer A → hasObligation → Confidentiality (II.1.c)</li>
+            <li>Engineer A → adheresToPrinciple → Public Welfare (I.1)</li>
+            <li>Engineer A → governedByCode → NSPE Code</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  <div class="tiny" style="margin-top:6px;">ProEthica (demo): roles-first extraction; Save Concepts → auto-add to derived ontology. Compact layout optimized for paper figures.</div>
+  </div>
+</body>
+</html>

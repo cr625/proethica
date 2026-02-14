@@ -1,0 +1,533 @@
+/* Scenario description styles */
+.scenario-description {
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Icon button styles */
+.icon-button {
+    background: none;
+    border: none;
+    color: #6c757d;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    margin-left: 0.5rem;
+    transition: color 0.2s;
+}
+
+.icon-button:hover {
+    color: #007bff;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 30px;
+    min-height: 300px; /* Ensure timeline has height even with only one item */
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 15px;
+    transition: all 0.3s ease-in-out;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* New timeline item states */
+.timeline-item-active {
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+    background-color: rgba(0, 123, 255, 0.05);
+    border-radius: 5px;
+    padding: 3px;
+    margin-left: -3px;
+}
+
+.timeline-item-decision {
+    background-color: rgba(255, 193, 7, 0.05);
+}
+
+.timeline-item-analyzed {
+    border-radius: 5px;
+}
+
+/* Style for the decision point items */
+.timeline-item[data-index] {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Decision options initial view - Make this more prominent */
+.decision-options-initial {
+    border-left: 4px solid #ffc107;
+    background-color: rgba(255, 193, 7, 0.1);
+    padding: 0.75rem;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    animation: highlightDecision 1s ease-in-out;
+}
+
+@keyframes highlightDecision {
+    0% { background-color: rgba(255, 193, 7, 0.3); }
+    100% { background-color: rgba(255, 193, 7, 0.1); }
+}
+
+.decision-options-initial h6 {
+    color: #664d03;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.decision-options-initial .list-group-item {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(255, 193, 7, 0.3);
+}
+
+/* Waiting for analysis state */
+.timeline-item[data-index] .waiting-for-analysis {
+    background-color: rgba(23, 162, 184, 0.1);
+    border-left: 3px solid #17a2b8;
+    padding: 0.5rem;
+    border-radius: 0 4px 4px 0;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -30px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #007bff;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px #007bff;
+    z-index: 2;
+}
+
+.timeline-item:not(:last-child):before {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 15px;
+    height: calc(100% + 15px);
+    width: 2px;
+    background-color: #007bff;
+    z-index: 1;
+}
+
+/* Change the connecting line color for event items */
+.timeline-item:has(.bg-info):not(:last-child):before {
+    background-color: #17a2b8;
+}
+
+.timeline-content {
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+    border-left: 3px solid #007bff;
+    font-size: 0.9rem;
+}
+
+.timeline-content-event {
+    border-left: 3px solid #17a2b8;
+    /* Bootstrap info color */
+}
+
+/* Make timeline content more compact */
+.timeline-content h4 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content h5 {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content p {
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content .mt-2 {
+    margin-top: 0.3rem !important;
+}
+
+.timeline-content h6 {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content .list-group-item {
+    padding: 0.3rem 0.5rem;
+}
+
+.timeline-content .progress {
+    height: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Welcome container styles */
+.welcome-container {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LLM Analysis section */
+.llm-analysis {
+    background-color: #e3f2fd;
+    border-radius: 5px;
+    padding: 0.75rem;
+    margin-top: 1rem;
+    border-left: 3px solid #1976d2;
+}
+
+.analysis-content {
+    font-size: 0.9rem;
+}
+
+.analysis-title {
+    font-size: 1.05rem;
+    color: #0d47a1;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(25, 118, 210, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+/* Option analysis styling */
+.option-analysis {
+    margin-bottom: 1rem;
+    border-left: 3px solid #007bff;
+    padding-left: 0.75rem;
+    background-color: rgba(0, 123, 255, 0.05);
+    border-radius: 0 4px 4px 0;
+}
+
+.option-header {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    padding-top: 0.5rem;
+}
+
+.option-label {
+    color: #007bff;
+}
+
+.option-content {
+    padding-bottom: 0.5rem;
+}
+
+/* Paragraph styling */
+.analysis-paragraph {
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+/* List styling */
+.analysis-list {
+    margin-bottom: 0.75rem;
+    padding-left: 1.5rem;
+}
+
+.analysis-list li {
+    margin-bottom: 0.5rem;
+}
+
+/* Entity styling */
+.entity {
+    border-radius: 3px;
+    padding: 1px 3px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.entity-character {
+    background-color: rgba(108, 117, 125, 0.15);
+    border-bottom: 1px dotted #6c757d;
+}
+
+.entity-location {
+    background-color: rgba(40, 167, 69, 0.15);
+    border-bottom: 1px dotted #28a745;
+}
+
+.entity-resource {
+    background-color: rgba(255, 193, 7, 0.15);
+    border-bottom: 1px dotted #ffc107;
+}
+
+.entity:hover {
+    background-color: rgba(13, 110, 253, 0.2);
+}
+
+/* Decision options section */
+.decision-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/* Advance button styling */
+.advance-button-container {
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 2;
+    text-align: center; /* Center the button for better visibility */
+}
+
+.advance-button {
+    background-color: #007bff;
+    border-color: #007bff;
+    box-shadow: 0 2px 5px rgba(0, 123, 255, 0.3);
+    font-weight: 500;
+    padding: 0.375rem 0.75rem;
+    transition: all 0.2s ease-in-out;
+    animation: pulse 1.5s infinite;
+    font-size: 0.95rem !important;
+    display: inline-block;
+    min-width: 180px; /* Make the button wider for better visibility */
+    margin-top: 10px;
+}
+
+.advance-button:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.4);
+    transform: translateY(-1px);
+    animation: none;
+}
+
+/* Different button colors for different stages */
+.advance-button.btn-warning {
+    animation: pulse-warning 1.5s infinite;
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #000;
+    font-weight: bold;
+    font-size: 1rem !important;
+    box-shadow: 0 3px 6px rgba(255, 193, 7, 0.4);
+}
+
+.advance-button.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+    box-shadow: 0 4px 8px rgba(255, 193, 7, 0.6);
+}
+
+.advance-button.btn-info {
+    animation: pulse-info 1.5s infinite;
+}
+
+.advance-button.btn-success {
+    animation: pulse-success 1.5s infinite;
+}
+
+@keyframes pulse-warning {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(255, 193, 7, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+    }
+}
+
+@keyframes pulse-info {
+    0% {
+        box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(23, 162, 184, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(23, 162, 184, 0);
+    }
+}
+
+@keyframes pulse-success {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(40, 167, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(0, 123, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+
+/* Agent interaction styles - keeping for compatibility */
+.agent-window {
+    height: 400px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.conversation {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 15px;
+    background-color: #f8f9fa;
+    font-size: 0.9rem;
+    /* Make text smaller */
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    max-width: 80%;
+    display: block;
+}
+
+.user-message {
+    background-color: #007bff;
+    color: white;
+    margin-left: auto;
+    text-align: right;
+}
+
+.agent-message {
+    background-color: #e3f2fd; /* Light blue background */
+    color: #0d47a1; /* Dark blue text */
+    margin-right: auto;
+    text-align: left;
+    border-left: 3px solid #1976d2; /* Medium blue left border */
+}
+
+/* Original gray style for agent messages in "thinking" state */
+.agent-message.thinking {
+    background-color: #e9ecef;
+    color: #212529;
+    border-left: none;
+}
+
+.input-area {
+    padding: 10px;
+    border-top: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+}
+
+.prompt-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.prompt-option {
+    background-color: #e9ecef;
+    border: none;
+    border-radius: 12px;
+    padding: 4px 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+}
+
+.prompt-option:hover {
+    background-color: #dee2e6;
+}
+
+.input-disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(0, 123, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #007bff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Status container styles */
+.status-container {
+    max-height: 400px; /* Match the height of the agent window */
+    overflow-y: auto;
+}
+
+.status-message {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.status-message:last-child {
+    border-bottom: none;
+}
+
+.status-indicator {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-text {
+    font-size: 0.9rem;
+}
+
+/* Agent status box styles */
+.col-md-4 .card {
+    height: 100%;
+}
+
+/* Status message highlight animation */
+@keyframes highlight-fade {
+    0% {
+        background-color: rgba(0, 123, 255, 0.3);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+.status-message-highlight {
+    animation: highlight-fade 1s ease-out;
+}
+
+/* First status message should have a persistent light highlight */
+.status-message:first-child {
+    background-color: rgba(0, 123, 255, 0.1);
+    border-left: 3px solid #007bff;
+}

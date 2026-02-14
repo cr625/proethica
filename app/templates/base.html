@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Ethical Decision-Making Simulator{% endblock %}</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-33NPWYLENF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-33NPWYLENF');
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/concept-hierarchy.css') }}" rel="stylesheet">
+    {% if csrf_token %}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {% endif %}
+    <style>
+        body {
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .header {
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e5e5;
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            padding-top: 20px;
+            color: #777;
+            border-top: 1px solid #e5e5e5;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .text-truncate {
+            display: -webkit-box;
+            -webkit-line-clamp: 10;
+            /* Limit to 2 lines */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+            /* Ensure text wraps */
+        }
+
+        /* Disabled menu items styling */
+        .dropdown-item.disabled-tool {
+            color: #999 !important;
+            cursor: not-allowed !important;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .dropdown-item.disabled-tool:hover {
+            background-color: transparent !important;
+            color: #999 !important;
+        }
+
+        /* Auth required indicators */
+        .auth-indicator {
+            font-size: 0.75em;
+            opacity: 0.7;
+            margin-left: auto;
+        }
+
+        .dropdown-item .auth-indicator {
+            float: right;
+            margin-left: 10px;
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <div class="container-fluid">
+                    <a class="navbar-brand" href="/">{{ config['APP_NAME'] }}</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav me-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/">
+                                    <i class="bi bi-house"></i> Home
+                                </a>
+                            </li>
+                            <!-- Domain Selector -->
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="domainSelector" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-globe2"></i>
+                                    {% if selected_domain %}{{ selected_domain.name }}{% else %}Select Domain{% endif %}
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="domainSelector">
+                                    {% if all_domains %}
+                                    <li><h6 class="dropdown-header">Switch Domain</h6></li>
+                                    {% for domain in all_domains %}
+                                    <li>
+                                        <a class="dropdown-item{% if selected_domain and domain.id == selected_domain.id %} active{% endif %}"
+                                           href="{{ url_for('index.set_domain', domain_id=domain.id) }}">
+                                            {% if selected_domain and domain.id == selected_domain.id %}
+                                            <i class="bi bi-check2 me-2"></i>
+                                            {% else %}
+                                            <i class="bi bi-globe2 me-2"></i>
+                                            {% endif %}
+                                            {{ domain.name }}
+                                        </a>
+                                    </li>
+                                    {% endfor %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    {% endif %}
+                                    <li><a class="dropdown-item" href="/worlds">
+                                            <i class="bi bi-gear me-2"></i>Manage Domains
+                                        </a></li>
+                                    <li>
+                                        <a class="dropdown-item" href="/worlds/new">
+                                            <i class="bi bi-plus-circle me-2"></i>Create New{% if environment ==
+                                            'production' %} <small><i class="bi bi-lock-fill"></i></small>{% endif %}
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Domain-scoped navigation -->
+                            <li class="nav-item">
+                                <a class="nav-link" href="/cases{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                    <i class="bi bi-folder2-open"></i> Cases
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="precedentsDropdown" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-diagram-2"></i> Case Relations
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="precedentsDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="/cases/precedents{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                            <i class="bi bi-search me-2"></i>Similar Cases
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="/cases/precedents/network{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                            <i class="bi bi-diagram-3 me-2"></i>Similarity Network
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="/cases/precedents/lineage{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                            <i class="bi bi-share me-2"></i>Lineage Graph
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/guidelines{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                    <i class="bi bi-book-half"></i> Guidelines
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/docs/" target="_blank">
+                                    <i class="bi bi-book"></i> Docs
+                                </a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-tools"></i> Tools
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
+                                    <li><a class="dropdown-item" href="/tools/references">
+                                            <i class="bi bi-journal-bookmark me-2"></i>Academic References
+                                        </a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Linked Data</h6></li>
+                                    <li><a class="dropdown-item" href="https://ontserve.ontorealm.net?origin=proethica"
+                                            target="_blank">
+                                            <i class="bi bi-server me-2"></i>OntServe Web <i
+                                                class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a></li>
+                                    <li><a class="dropdown-item"
+                                            href="https://ontserve.ontorealm.net?origin=proethica&filter=proethica"
+                                            target="_blank">
+                                            <i class="bi bi-collection me-2"></i>Browse ProEthica Ontologies <i
+                                                class="bi bi-box-arrow-up-right ms-1"></i>
+                                        </a></li>
+                                    {% if current_user and current_user.is_authenticated and current_user.is_admin %}
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><h6 class="dropdown-header">Admin Tools</h6></li>
+                                    <li><a class="dropdown-item" href="/pipeline/dashboard">
+                                            <i class="bi bi-speedometer2 me-2"></i>Pipeline Dashboard
+                                        </a></li>
+                                    <li><a class="dropdown-item" href="/pipeline/queue">
+                                            <i class="bi bi-list-task me-2"></i>Queue Management
+                                        </a></li>
+                                    <li><a class="dropdown-item" href="/admin/validation">
+                                            <i class="bi bi-clipboard-check me-2"></i>Validation Studies
+                                        </a></li>
+                                    <li><a class="dropdown-item" href="/tools/prompts">
+                                            <i class="bi bi-pencil-square me-2"></i>Prompt Editor
+                                        </a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav">
+                            <!-- Environment Indicator -->
+                            <li class="nav-item">
+                                <span class="navbar-text me-2">
+                                    {% if environment == 'development' %}
+                                    <span class="badge bg-info" title="Development Environment - Full access enabled">
+                                        <i class="bi bi-gear"></i> Development
+                                    </span>
+                                    {% elif environment == 'production' %}
+                                    <!-- Production mode - no badge but auth indicators show -->
+                                    {% endif %}
+                                </span>
+                            </li>
+
+                            <!-- User/Login Section -->
+                            {% if current_user and current_user.is_authenticated %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                    <li><a class="dropdown-item" href="/auth/logout">
+                                            <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                        </a></li>
+                                </ul>
+                            </li>
+                            {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="/auth/login">
+                                    <i class="bi bi-box-arrow-in-right"></i> Login
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+
+        <div class="footer">
+            <p>&copy; Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>
+                <span class="mx-2">|</span>
+                <a href="https://github.com/cr625/proethica/issues" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i> Report Issue
+                </a>
+            </p>
+        </div>
+
+        <!-- Floating feedback button -->
+        <a href="https://forms.gle/sGSis4ghUAE2Cqyx9" target="_blank" rel="noopener"
+           class="feedback-btn" title="Share your feedback">
+            <i class="bi bi-chat-heart"></i>
+        </a>
+        <style>
+            .feedback-btn {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                width: 48px;
+                height: 48px;
+                background: #6c757d;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.25rem;
+                text-decoration: none;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+                transition: background 0.2s, transform 0.2s;
+                z-index: 1000;
+            }
+            .feedback-btn:hover {
+                background: #0d6efd;
+                color: white;
+                transform: scale(1.1);
+            }
+        </style>
+        <script>
+            // Add current page to feedback URL
+            document.querySelector('.feedback-btn').href += '?page=' + encodeURIComponent(location.pathname);
+        </script>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global fetch helper with CSRF and auth redirect
+        (function () {
+            const loginUrl = "{{ url_for('auth.login') }}";
+            function getCsrfToken() {
+                const el = document.querySelector('meta[name="csrf-token"]');
+                return el ? el.content : null;
+            }
+            function redirectToLogin() {
+                const nextUrl = encodeURIComponent(window.location.pathname + window.location.search + window.location.hash);
+                window.location.href = `${loginUrl}?next=${nextUrl}`;
+            }
+            async function appFetch(url, options = {}) {
+                const opts = { credentials: 'same-origin', ...options };
+                const method = (opts.method || 'GET').toUpperCase();
+                const headers = new Headers(opts.headers || {});
+                if (method !== 'GET' && !headers.has('X-CSRFToken')) {
+                    const token = getCsrfToken();
+                    if (token) headers.set('X-CSRFToken', token);
+                }
+                opts.headers = headers;
+                const resp = await fetch(url, opts);
+                if (resp.status === 401 || resp.status === 403) {
+                    redirectToLogin();
+                    return resp;
+                }
+                if (resp.redirected && resp.url && resp.url.includes('/auth/login')) {
+                    redirectToLogin();
+                    return resp;
+                }
+                return resp;
+            }
+            window.APP_LOGIN_URL = loginUrl;
+            window.appFetch = appFetch;
+        })();
+    </script>
+
+    <!-- UTC to Local Time Conversion -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.local-time').forEach(function(el) {
+                const utc = el.dataset.utc;
+                const format = el.dataset.format || 'full';
+                if (utc) {
+                    const date = new Date(utc);
+                    let formatted;
+                    if (format === 'short') {
+                        formatted = date.toLocaleDateString();
+                    } else if (format === 'time') {
+                        formatted = date.toLocaleTimeString();
+                    } else {
+                        formatted = date.toLocaleString();
+                    }
+                    el.textContent = formatted;
+                }
+            });
+        });
+    </script>
+
+    {% block scripts %}
+    <script>
+        function toggleDescription(worldId) {
+            const description = document.getElementById(`description-${worldId}`);
+            const toggleBtn = document.getElementById(`toggle-btn-${worldId}`);
+            if (description.classList.contains('text-truncate')) {
+                description.classList.remove('text-truncate');
+                toggleBtn.textContent = 'Show Less';
+            } else {
+                description.classList.add('text-truncate');
+                toggleBtn.textContent = 'Show More';
+            }
+        }
+    </script>
+    {% endblock %}
+</body>
+
+</html>

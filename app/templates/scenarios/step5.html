@@ -1,0 +1,45 @@
+{% extends "scenarios/base_step.html" %}
+
+{% block step_title %}Step 5: Interactive Exploration{% endblock %}
+{% block step_header %}Step 5: Interactive Exploration{% endblock %}
+{% block step_subtitle %}Experience the case through interactive scenario exploration{% endblock %}
+
+{% block step_navigation_bottom %}
+<!-- No bottom navigation for Coming Soon page -->
+{% endblock %}
+
+{% block step_content %}
+
+<!-- Coming Soon Banner -->
+<div class="card mb-4 border-secondary">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-hourglass-split display-1 text-secondary mb-3"></i>
+        <h2 class="text-secondary">Interactive Exploration</h2>
+        <h4 class="text-muted mb-4">Coming Soon</h4>
+        <p class="lead text-muted mb-4">
+            Step 5 will provide an interactive scenario exploration experience,
+            allowing you to make ethical decisions and see how they compare to the NSPE Board's conclusions.
+        </p>
+        <hr class="my-4">
+        <p class="text-muted">
+            Complete Step 4 (Case Synthesis) to prepare the case narrative and decision points for interactive exploration.
+        </p>
+        <a href="{{ url_for('step4.step4_synthesis', case_id=case.id) }}" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-arrow-left"></i> Back to Step 4
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block step_styles %}
+<style>
+    /* Minimal styles for coming soon page */
+</style>
+{% endblock %}
+
+{% block step_scripts %}
+<script>
+    // Minimal scripts for coming soon page
+</script>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Create New Domain - ProEthica{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Create New Domain</h1>
+        <a href="/worlds" class="btn btn-secondary">Back to Domains</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>Domain Details</h3>
+        </div>
+        <div class="card-body">
+            <form action="/worlds/" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Domain Name</label>
+                    <input type="text" class="form-control" id="name" name="name" required
+                           placeholder="e.g., Engineering Ethics, Education Ethics">
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="4"
+                              placeholder="Describe the professional domain and its ethical context..."></textarea>
+                    <div class="form-text">Describe the professional domain, its ethical context, and key considerations.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ontology_id" class="form-label">Ontology (Optional)</label>
+                    <select class="form-select" id="ontology_id" name="ontology_id">
+                        <option value="">None - Use default ProEthica ontology</option>
+                        {% for ontology in ontologies %}
+                        <option value="{{ ontology.id }}">{{ ontology.name }}</option>
+                        {% endfor %}
+                        <option value="new">+ Create New Ontology</option>
+                    </select>
+                    <div class="form-text">Select a domain-specific ontology or use the default ProEthica framework.</div>
+                </div>
+                
+                <!-- Keep original field hidden for backward compatibility -->
+                <input type="hidden" id="ontology_source" name="ontology_source">
+
+                <hr class="my-4">
+                <h4>Guidelines</h4>
+
+                <div class="mb-3">
+                    <label for="guidelines_url" class="form-label">Guidelines URL</label>
+                    <input type="url" class="form-control" id="guidelines_url" name="guidelines_url">
+                    <div class="form-text">URL to external guidelines document.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="guidelines_text" class="form-label">Guidelines Text</label>
+                    <textarea class="form-control" id="guidelines_text" name="guidelines_text" rows="6"></textarea>
+                    <div class="form-text">Enter guidelines text directly or upload a file below.</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="guidelines_file" class="form-label">Upload Guidelines Document</label>
+                    <input type="file" class="form-control" id="guidelines_file" name="guidelines_file">
+                    <div class="form-text">Upload a text file containing guidelines. This will replace any existing
+                        guidelines text.</div>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary">Create Domain</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
