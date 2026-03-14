@@ -9,17 +9,8 @@ not when running the Flask app. This prevents blueprint registration issues.
 
 Usage:
     celery -A celery_config.celery worker --loglevel=info
-
-    Or with explicit PYTHONPATH:
-    PYTHONPATH=/home/chris/onto:$PYTHONPATH celery -A celery_config.celery worker --loglevel=info
 """
-import sys
 from pathlib import Path
-
-# Add parent directory to path for shared module access
-parent_dir = Path(__file__).parent.parent
-if str(parent_dir) not in sys.path:
-    sys.path.insert(0, str(parent_dir))
 
 from celery import Celery
 from celery.schedules import crontab

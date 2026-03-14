@@ -21,6 +21,7 @@ from app.models import Document, TemporaryRDFStorage, ExtractionPrompt
 from app.utils.llm_utils import get_llm_client
 from sqlalchemy import text
 
+from model_config import ModelConfig
 from .base import SynthesisEvent, SynthesisResult, BaseSynthesizer
 
 # Import extraction services
@@ -190,6 +191,57 @@ class Phase2Extractor(BaseSynthesizer):
             traceback.print_exc()
             yield self._emit('ERROR', 100, [f'Error: {str(e)}'], error=True)
 
+    def _lookup_provisions_from_db(self, provision_codes: list) -> list:
+        """
+        Look up provision texts from previously extracted cases in the database.
+
+        Queries temporary_rdf_storage for code_provision_reference entities whose
+        entity_label matches the given codes. The 54 stored provisions cover the
+        full NSPE Code of Ethics.
+
+        Args:
+            provision_codes: List of normalized codes (e.g., ["II.1", "III.4.a"])
+
+        Returns:
+            List of provision dicts matching parse_references_html() format
+        """
+        provisions = []
+        seen = set()
+
+        for code in provision_codes:
+            if code in seen:
+                continue
+
+            # DB labels have trailing dot (e.g., "II.1." not "II.1")
+            label_with_dot = code if code.endswith('.') else code + '.'
+
+            row = db.session.execute(
+                text("""
+                    SELECT entity_label, entity_definition
+                    FROM temporary_rdf_storage
+                    WHERE extraction_type = 'code_provision_reference'
+                      AND is_selected = true
+                      AND entity_label = :label
+                    LIMIT 1
+                """),
+                {'label': label_with_dot}
+            ).fetchone()
+
+            if row:
+                # Strip trailing dot from label for consistency
+                clean_code = row[0].rstrip('.')
+                provisions.append({
+                    'code_provision': clean_code,
+                    'provision_text': row[1],
+                    'subject_references': []
+                })
+                seen.add(code)
+                logger.info(f"DB lookup matched provision: {clean_code}")
+            else:
+                logger.warning(f"Provision {code} not found in DB - skipping")
+
+        return provisions
+
     def _extract_provisions(self) -> Generator[SynthesisEvent, None, None]:
         """Part A: Extract and validate code provisions."""
         yield self._emit('PART_A_START', 5, ['Part A: Extracting Code Provisions...'])
@@ -201,24 +253,41 @@ class Phase2Extractor(BaseSynthesizer):
                 references_html = self._get_section_html(section_key)
                 break
 
-        if not references_html:
-            yield self._emit('PART_A_WARNING', 10, ['No references section found - skipping provisions'])
-            return
+        # Try parsing references HTML (includes plain-text fallback)
+        provisions = []
+        if references_html:
+            parser = NSPEReferencesParser()
+            provisions = parser.parse_references_html(references_html)
+            yield self._emit('PART_A_PARSED', 10, [f'Parsed {len(provisions)} NSPE code provisions from references'])
 
-        # Parse NSPE provisions
-        parser = NSPEReferencesParser()
-        provisions = parser.parse_references_html(references_html)
-        yield self._emit('PART_A_PARSED', 10, [f'Parsed {len(provisions)} NSPE code provisions from references'])
-
-        if not provisions:
-            return
-
-        # Get case sections for provision detection
+        # Build case_sections and detect mentions (used by both fallback and validation)
         case_sections = {}
         for section_key in ['facts', 'discussion', 'question', 'conclusion']:
             case_sections[section_key] = self._get_section_text(section_key)
 
-        # Detect provision mentions in case text
+        # Fallback: scan case text for provision codes and look up from DB
+        if not provisions:
+            yield self._emit('PART_A_FALLBACK', 8, ['No provisions from references - scanning case text for Code citations...'])
+
+            detector = UniversalProvisionDetector()
+            all_mentions = detector.detect_all_provisions(case_sections)
+            unique_codes = detector.get_all_mentioned_provisions()
+
+            if unique_codes:
+                yield self._emit('PART_A_FALLBACK_FOUND', 10, [
+                    f'Found {len(unique_codes)} unique provision codes in case text: {", ".join(unique_codes)}'
+                ])
+                provisions = self._lookup_provisions_from_db(unique_codes)
+                yield self._emit('PART_A_FALLBACK_RESOLVED', 12, [
+                    f'Resolved {len(provisions)}/{len(unique_codes)} provisions from DB'
+                ])
+            else:
+                yield self._emit('PART_A_WARNING', 10, ['No provision citations found in case text'])
+
+        if not provisions:
+            return
+
+        # Detect provision mentions in case text (for grouping and validation)
         detector = UniversalProvisionDetector()
         all_mentions = detector.detect_all_provisions(case_sections)
         yield self._emit('PART_A_MENTIONS', 15, [f'Detected {len(all_mentions)} provision mentions in case text'])
@@ -255,7 +324,7 @@ class Phase2Extractor(BaseSynthesizer):
                         'provision': code,
                         'prompt': validator.last_validation_prompt,
                         'response': getattr(validator, 'last_validation_response', ''),
-                        'model': 'claude-sonnet-4-20250514',
+                        'model': ModelConfig.get_claude_model("default"),
                         'timestamp': datetime.utcnow().isoformat()
                     })
             else:
@@ -287,7 +356,7 @@ class Phase2Extractor(BaseSynthesizer):
                 'stage': 'PROVISION_LINKING',
                 'prompt': linker.last_linking_prompt,
                 'response': getattr(linker, 'last_linking_response', ''),
-                'model': 'claude-sonnet-4-20250514',
+                'model': ModelConfig.get_claude_model("default"),
                 'timestamp': datetime.utcnow().isoformat()
             })
 
@@ -339,7 +408,7 @@ class Phase2Extractor(BaseSynthesizer):
                 'stage': 'QUESTION_EXTRACTION',
                 'prompt': question_analyzer.last_prompt,
                 'response': getattr(question_analyzer, 'last_response', ''),
-                'model': 'claude-sonnet-4-20250514',
+                'model': ModelConfig.get_claude_model("default"),
                 'timestamp': datetime.utcnow().isoformat()
             })
 
@@ -385,7 +454,7 @@ class Phase2Extractor(BaseSynthesizer):
                 'stage': 'CONCLUSION_EXTRACTION',
                 'prompt': conclusion_analyzer.last_prompt,
                 'response': getattr(conclusion_analyzer, 'last_response', ''),
-                'model': 'claude-sonnet-4-20250514',
+                'model': ModelConfig.get_claude_model("default"),
                 'timestamp': datetime.utcnow().isoformat()
             })
 
@@ -420,7 +489,7 @@ class Phase2Extractor(BaseSynthesizer):
                 'stage': 'QC_LINKING',
                 'prompt': linker.last_prompt,
                 'response': getattr(linker, 'last_response', ''),
-                'model': 'claude-sonnet-4-20250514',
+                'model': ModelConfig.get_claude_model("default"),
                 'timestamp': datetime.utcnow().isoformat()
             })
 
@@ -463,7 +532,7 @@ class Phase2Extractor(BaseSynthesizer):
                     'stage': 'TRANSFORMATION_CLASSIFICATION',
                     'prompt': classifier.last_prompt,
                     'response': getattr(classifier, 'last_response', ''),
-                    'model': 'claude-sonnet-4-20250514',
+                    'model': ModelConfig.get_claude_model("default"),
                     'timestamp': datetime.utcnow().isoformat()
                 })
 
@@ -475,7 +544,7 @@ class Phase2Extractor(BaseSynthesizer):
                         step_number=4,
                         section_type='synthesis',
                         prompt_text=classifier.last_prompt,
-                        llm_model='claude-sonnet-4-20250514',
+                        llm_model=ModelConfig.get_claude_model("default"),
                         extraction_session_id=self.session_id,
                         raw_response=getattr(classifier, 'last_response', ''),
                         results_summary={'transformation_type': result.transformation_type, 'confidence': result.confidence}
@@ -542,7 +611,7 @@ class Phase2Extractor(BaseSynthesizer):
                     step_number=4,
                     section_type='synthesis',
                     prompt_text='\n\n---\n\n'.join(rich_analysis_prompts) if rich_analysis_prompts else 'Rich analysis via CaseSynthesizer',
-                    llm_model='claude-sonnet-4-20250514',
+                    llm_model=ModelConfig.get_claude_model("default"),
                     extraction_session_id=self.session_id,
                     raw_response='\n\n---\n\n'.join(rich_analysis_responses) if rich_analysis_responses else f'Causal links: {len(self._result.causal_links)}, Question emergence: {len(self._result.question_emergence)}, Resolution patterns: {len(self._result.resolution_patterns)}',
                     results_summary={
@@ -640,7 +709,7 @@ class Phase2Extractor(BaseSynthesizer):
                     'linkedEntities': p.get('linked_entities', [])
                 },
                 is_selected=True,
-                extraction_model='claude-sonnet-4-20250514',
+                extraction_model=ModelConfig.get_claude_model("default"),
                 ontology_target=f'proethica-case-{self.case_id}'
             )
             db.session.add(entity)
@@ -666,7 +735,7 @@ class Phase2Extractor(BaseSynthesizer):
                     'extractionReasoning': q.get('extraction_reasoning', '')
                 },
                 is_selected=True,
-                extraction_model='claude-sonnet-4-20250514',
+                extraction_model=ModelConfig.get_claude_model("default"),
                 ontology_target=f'proethica-case-{self.case_id}'
             )
             db.session.add(entity)
@@ -693,7 +762,7 @@ class Phase2Extractor(BaseSynthesizer):
                     'extractionReasoning': c.get('extraction_reasoning', '')
                 },
                 is_selected=True,
-                extraction_model='claude-sonnet-4-20250514',
+                extraction_model=ModelConfig.get_claude_model("default"),
                 ontology_target=f'proethica-case-{self.case_id}'
             )
             db.session.add(entity)
@@ -759,7 +828,7 @@ class Phase2Extractor(BaseSynthesizer):
             step_number=4,
             section_type='synthesis',
             prompt_text='Phase 2 Analytical Extraction',
-            llm_model='claude-sonnet-4-20250514',
+            llm_model=ModelConfig.get_claude_model("default"),
             extraction_session_id=self.session_id,
             raw_response=str(prompt_summary),
             results_summary=prompt_summary,

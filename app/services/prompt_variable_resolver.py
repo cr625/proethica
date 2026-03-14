@@ -58,6 +58,14 @@ class PromptVariableResolver:
         existing_entities = self.get_existing_entities(concept_type)
         existing_text = self.format_existing_entities(existing_entities, concept_type)
 
+        # For non-facts sections, append classes extracted from prior sections
+        if section_type != 'facts':
+            prior_text = self._format_prior_section_classes(
+                case_id, section_type, concept_type
+            )
+            if prior_text:
+                existing_text += prior_text
+
         # Set concept-specific variable names
         var_name = f'existing_{concept_type}_text'
         variables[var_name] = existing_text
@@ -67,10 +75,83 @@ class PromptVariableResolver:
         variables[f'existing_{concept_type}'] = existing_entities
         variables['existing_entities'] = existing_entities
 
+        # Cross-concept context (e.g., roles for principles extraction)
+        from app.services.extraction.unified_dual_extractor import (
+            format_cross_concept_context,
+        )
+        variables['cross_concept_context'] = format_cross_concept_context(
+            concept_type, case_id
+        )
+
         logger.info(f"Resolved {len(variables)} variables for case {case_id}, "
                    f"section {section_type}, concept {concept_type}")
 
         return variables
+
+    def _format_prior_section_classes(
+        self, case_id: int, current_section: str, concept_type: str,
+    ) -> str:
+        """
+        Format classes extracted from earlier sections for this case.
+
+        Mirrors UnifiedDualExtractor._format_prior_section_classes() so the
+        prompt editor preview matches what the actual extraction sends.
+        """
+        try:
+            from app.models.temporary_rdf_storage import TemporaryRDFStorage
+            from app.models.extraction_prompt import ExtractionPrompt
+
+            section_order = ['facts', 'discussion', 'questions', 'conclusions']
+            current_idx = (
+                section_order.index(current_section)
+                if current_section in section_order else 0
+            )
+            prior_sections = section_order[:current_idx]
+            if not prior_sections:
+                return ''
+
+            prior_sessions = [
+                p.extraction_session_id
+                for p in ExtractionPrompt.query.filter_by(
+                    case_id=case_id,
+                    concept_type=concept_type,
+                    is_active=True,
+                ).all()
+                if p.extraction_session_id and p.section_type in prior_sections
+            ]
+            if not prior_sessions:
+                return ''
+
+            prior_classes = TemporaryRDFStorage.query.filter(
+                TemporaryRDFStorage.case_id == case_id,
+                TemporaryRDFStorage.extraction_type == concept_type,
+                TemporaryRDFStorage.storage_type == 'class',
+                TemporaryRDFStorage.extraction_session_id.in_(prior_sessions),
+            ).all()
+            if not prior_classes:
+                return ''
+
+            lines = [
+                f'\n\n--- {concept_type.upper()} CLASSES ALREADY EXTRACTED '
+                f'FROM PRIOR SECTIONS ---',
+                'These classes were found in earlier sections of this case.',
+                'Reference them via match_decision if the same concept '
+                'appears here.',
+                'Do NOT re-create them as new classes.\n',
+            ]
+            for cls in prior_classes:
+                defn = cls.entity_definition or ''
+                lines.append(f'- {cls.entity_label}: {defn}')
+
+            logger.info(
+                f"Added {len(prior_classes)} prior-section {concept_type} "
+                f"classes to prompt editor preview for case {case_id}"
+            )
+            return '\n'.join(lines)
+
+        except Exception as e:
+            logger.warning(f"Could not load prior-section classes: {e}")
+            return ''
 
     def get_case_section_text(self, case_id: int, section_type: str) -> str:
         """
@@ -204,37 +285,106 @@ class PromptVariableResolver:
         return []
 
     def format_existing_entities(self, entities: List[Dict[str, Any]],
-                                  concept_type: str) -> str:
-        """
-        Format existing entities for inclusion in a prompt.
+                                  concept_type: str,
+                                  label_only_tier2: bool = False) -> str:
+        """Delegate to module-level function."""
+        return format_existing_entities(entities, concept_type,
+                                        label_only_tier2=label_only_tier2)
 
-        Args:
-            entities: List of entity dictionaries
-            concept_type: Concept type for formatting
 
-        Returns:
-            Formatted string for prompt inclusion
-        """
-        if not entities:
-            return f"No existing {concept_type} classes found in ontology."
+def format_existing_entities(entities: List[Dict[str, Any]],
+                             concept_type: str,
+                             label_only_tier2: bool = False) -> str:
+    """
+    Format existing ontology entities for inclusion in a prompt.
 
-        lines = []
-        for entity in entities[:20]:  # Limit to 20 to avoid prompt bloat
-            label = entity.get('label', entity.get('name', 'Unknown'))
-            definition = entity.get('definition', entity.get('description', ''))
+    Shared by UnifiedDualExtractor and PromptVariableResolver to ensure
+    the extraction pipeline and prompt editor produce identical prompts.
 
-            if definition:
-                # Truncate long definitions
-                if len(definition) > 150:
-                    definition = definition[:147] + '...'
-                lines.append(f"- {label}: {definition}")
-            else:
-                lines.append(f"- {label}")
+    Entities are separated into tiers by source ontology:
+      Tier 1 - Canonical (proethica-core, proethica-intermediate): hand-curated
+      Tier 2 - Previously extracted (proethica-intermediate-extended): from prior cases
+      Tier 4 - External standards (engineering-ethics): NSPE, ISO, ANSI references
 
-        if len(entities) > 20:
-            lines.append(f"... and {len(entities) - 20} more")
+    Args:
+        entities: List of entity dictionaries from MCP
+        concept_type: Concept type (roles, states, etc.)
+        label_only_tier2: If True, Tier 2 entities emit labels only (no definitions).
+            Used in Phase 2 extraction where definitions are retrieved on demand
+            via the get_class_definition tool.
 
-        return '\n'.join(lines)
+    Returns:
+        Formatted string for prompt inclusion
+    """
+    if not entities:
+        return f"No existing {concept_type} classes found in ontology."
+
+    # Classify entities by source ontology tier.
+    # MCP entities use 'source' for ontology name, and nested
+    # metadata.ontology as fallback.
+    canonical = []     # proethica-core, proethica-intermediate
+    extracted = []     # proethica-intermediate-extended
+    external = []      # engineering-ethics
+    for entity in entities:
+        ont_name = (
+            entity.get('ontology_name')
+            or entity.get('source')
+            or (entity.get('metadata', {}) or {}).get('ontology', '')
+        )
+        if ont_name in ('proethica-core', 'proethica-intermediate'):
+            canonical.append(entity)
+        elif ont_name == 'proethica-intermediate-extended':
+            extracted.append(entity)
+        elif ont_name == 'engineering-ethics':
+            external.append(entity)
+        else:
+            canonical.append(entity)  # default to canonical
+
+    def _format_entity_line(entity, label_only=False):
+        label = entity.get('label', entity.get('name', 'Unknown'))
+        if label_only:
+            return f"- {label}"
+        definition = (
+            entity.get('definition')
+            or entity.get('description')
+            or entity.get('comment', '')
+        )
+        if definition:
+            return f"- {label}: {definition}"
+        return f"- {label}"
+
+    lines = []
+
+    if canonical:
+        lines.append(f"=== CANONICAL ONTOLOGY CLASSES ({concept_type}) ===")
+        lines.append("Hand-curated classes from the formal ontology. Match to these with high confidence.")
+        for e in canonical:
+            lines.append(_format_entity_line(e))
+
+    if extracted:
+        if lines:
+            lines.append('')
+        lines.append(f"=== PREVIOUSLY EXTRACTED CLASSES (from other cases) ===")
+        if label_only_tier2:
+            lines.append(
+                "Auto-extracted from prior case analyses. Labels listed below. "
+                "Use the get_class_definition tool to retrieve full definitions "
+                "when you need to disambiguate between similar class names."
+            )
+        else:
+            lines.append("Auto-extracted from prior case analyses and approved. Match if the same concept appears.")
+        for e in extracted:
+            lines.append(_format_entity_line(e, label_only=label_only_tier2))
+
+    if external:
+        if lines:
+            lines.append('')
+        lines.append(f"=== EXTERNAL REFERENCE STANDARDS ===")
+        lines.append("NSPE, ISO, ANSI, and other professional standards. Reference context only.")
+        for e in external:
+            lines.append(_format_entity_line(e))
+
+    return '\n'.join(lines)
 
 
 def get_prompt_variable_resolver() -> PromptVariableResolver:

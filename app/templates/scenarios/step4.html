@@ -14,40 +14,43 @@
         </h5>
     </div>
     <div class="card-body">
-        <div class="row text-center">
-            <div class="col-md-3">
+        {% set p2_done = pipeline_status.step4.phase2_complete if pipeline_status and pipeline_status.step4 else false %}
+        {% set p3_done = pipeline_status.step4.phase3_complete if pipeline_status and pipeline_status.step4 else false %}
+        {% set p4_done = pipeline_status.step4.phase4_complete if pipeline_status and pipeline_status.step4 else false %}
+        <div class="phase-row text-center">
+            <div class="phase-col">
                 <div id="phase1-indicator" class="phase-indicator phase-complete">
                     <span class="phase-number">1</span>
                     <div class="phase-label">Entity Foundation</div>
-                    <small class="text-muted">Passes 1-3 entities</small>
+                    <small class="text-muted">Passes 1-3</small>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div id="phase2-indicator" class="phase-indicator">
+            <div class="phase-col">
+                <div id="phase2-indicator" class="phase-indicator{% if p2_done %} phase-complete{% endif %}">
                     <span class="phase-number">2</span>
                     <div class="phase-label">Analytical Extraction</div>
-                    <small class="text-muted">Provisions, Q&C, Transformation, Rich Analysis</small>
-                    <!-- Phase 2 substep progress -->
-                    <div class="phase2-progress mt-2">
+                    <small class="text-muted">2A-2E</small>
+                    <div class="phase2-progress mt-1">
                         <div class="d-flex justify-content-center gap-1">
                             <span id="p2-provisions" class="substep-dot" title="2A: Provisions"></span>
-                            <span id="p2-questions" class="substep-dot" title="2B: Questions"></span>
-                            <span id="p2-conclusions" class="substep-dot" title="2B: Conclusions"></span>
-                            <span id="p2-transformation" class="substep-dot" title="2C: Transformation"></span>
-                            <span id="p2-rich" class="substep-dot" title="2D: Rich Analysis"></span>
+                            <span id="p2-precedents" class="substep-dot" title="2B: Precedents"></span>
+                            <span id="p2-questions" class="substep-dot" title="2C: Questions"></span>
+                            <span id="p2-conclusions" class="substep-dot" title="2C: Conclusions"></span>
+                            <span id="p2-transformation" class="substep-dot" title="2D: Transformation"></span>
+                            <span id="p2-rich" class="substep-dot" title="2E: Rich Analysis"></span>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div id="phase3-indicator" class="phase-indicator">
+            <div class="phase-col">
+                <div id="phase3-indicator" class="phase-indicator{% if p3_done %} phase-complete{% endif %}">
                     <span class="phase-number">3</span>
                     <div class="phase-label">Decision Synthesis</div>
                     <small class="text-muted">E1-E3 + LLM</small>
                 </div>
             </div>
-            <div class="col-md-3">
-                <div id="phase4-indicator" class="phase-indicator">
+            <div class="phase-col">
+                <div id="phase4-indicator" class="phase-indicator{% if p4_done %} phase-complete{% endif %}">
                     <span class="phase-number">4</span>
                     <div class="phase-label">Narrative</div>
                     <small class="text-muted">Timeline + Scenario</small>
@@ -60,9 +63,9 @@
         <div class="text-center">
             {% if current_user.is_authenticated %}
             {% set step4_complete = pipeline_status.step4.complete if pipeline_status else false %}
-            <button type="button" id="run-complete-synthesis-btn" class="btn {% if step4_complete %}btn-success{% else %}btn-primary{% endif %} btn-lg" onclick="runCompleteSynthesis()">
-                <i class="bi bi-{% if step4_complete %}arrow-clockwise{% else %}play-circle{% endif %}"></i> {% if step4_complete %}Re-run Synthesis{% else %}Run Complete Synthesis{% endif %}
-            </button>
+            <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}" class="btn {% if step4_complete %}btn-success{% else %}btn-primary{% endif %} btn-lg">
+                <i class="bi bi-{% if step4_complete %}arrow-clockwise{% else %}play-circle{% endif %}"></i> {% if step4_complete %}Re-run via Pipeline{% else %}Run via Pipeline Dashboard{% endif %}
+            </a>
             {% if step4_complete %}
             <a href="{{ url_for('step4.step4_review', case_id=case.id) }}" class="btn btn-outline-secondary btn-lg ms-2">
                 <i class="bi bi-eye"></i> Review Results
@@ -78,6 +81,9 @@
             {% endif %}
             <div id="synthesis-progress-text" class="mt-2 text-muted"></div>
         </div>
+
+        <!-- Synthesis streaming progress (populated during complete synthesis run) -->
+        <div id="synthesisStreamStatus" class="mt-3" style="display: none;"></div>
     </div>
 </div>
 
@@ -111,8 +117,7 @@
             <div class="col-md-4">
                 <h6 class="text-muted">Pass 3: Temporal Dynamics</h6>
                 <ul class="list-unstyled">
-                    <li><span class="badge bg-dark me-1">{{ entities_summary.actions }}</span> Actions</li>
-                    <li><span class="badge bg-secondary me-1">{{ entities_summary.events }}</span> Events</li>
+                    <li><span class="badge bg-dark me-1">{{ entities_summary.temporal_dynamics }}</span> Temporal Dynamics</li>
                 </ul>
             </div>
         </div>
@@ -133,7 +138,7 @@
                 <div class="step-header bg-light">
                     <div class="d-flex justify-content-between align-items-center">
                         <h6 class="mb-0">
-                            <i class="bi bi-file-text text-secondary"></i> 2A: Code Provisions Extraction
+                            <i class="bi bi-file-text text-secondary"></i> 2A: Code Provisions
                             <span id="provisionsCount" class="badge bg-secondary ms-2">{{ synthesis_status.provisions_count or 0 }}</span>
                         </h6>
                         {% if current_user.is_authenticated %}
@@ -144,150 +149,203 @@
                     </div>
                 </div>
                 <div class="step-content">
-                    {% if synthesis_status.provisions_count > 0 %}
-                    <div class="alert alert-success py-2 mb-2" id="provisionsExistingStatus">
-                        <i class="bi bi-check-circle-fill me-1"></i>
-                        <strong>{{ synthesis_status.provisions_count }} provisions</strong> extracted from References section.
-                        <a href="{{ url_for('step4.step4_review', case_id=case.id) }}#provisions" class="alert-link">View details</a>
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM detect</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> algorithmic linking</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Case text + Phase 1 entities</small>
                     </div>
+                    <div id="provisionsStreamStatus" style="display: none;"></div>
+                    <div id="provisionsEntityList">
+                    {% set prov_entities = phase2_entities.get('code_provision_reference', []) %}
+                    {% if prov_entities %}
+                        {% for e in prov_entities %}
+                        <div class="entity-summary-item">
+                            <strong>{{ e.label }}</strong>
+                            {% if e.definition %}
+                            <small class="text-muted d-block">{{ e.definition[:150] }}{% if e.definition|length > 150 %}...{% endif %}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
                     {% else %}
-                    <div class="alert alert-secondary py-2 mb-2" id="provisionsExistingStatus">
-                        <i class="bi bi-info-circle me-1"></i>
-                        No provisions extracted yet. Click <strong>Extract</strong> to parse NSPE code references.
-                    </div>
+                    <div class="text-muted small">No provisions extracted yet.</div>
                     {% endif %}
-                    <div class="prompt-preview mb-3" id="provisionsPromptSection" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text"></i> Extraction Prompt</h6>
-                        </div>
-                        <div class="prompt-text" id="provisionsPromptText"></div>
-                    </div>
-                    <div class="results-preview" id="provisionsResults" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-list-check text-success"></i> Extracted Provisions</h6>
-                        </div>
-                        <div id="provisionsResultsContent"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 2B: Questions & Conclusions (Unified) -->
+        <!-- 2B: Precedent Case References -->
+        <div class="extractor-section mb-4" id="precedentsSection">
+            <div class="step-card border-dark">
+                <div class="step-header bg-dark bg-opacity-10">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="bi bi-journal-bookmark text-dark"></i> 2B: Precedent Cases
+                            <span id="precedentsCount" class="badge bg-dark ms-2">{{ synthesis_status.precedents_count or 0 }}</span>
+                        </h6>
+                        {% if current_user.is_authenticated %}
+                        <button class="btn btn-outline-dark btn-sm" onclick="extractTask('precedents')" id="extractPrecedentsBtn">
+                            <i class="bi bi-play-fill"></i> Extract
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM extraction</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Case text</small>
+                    </div>
+                    <div id="precedentsStreamStatus" style="display: none;"></div>
+                    <div id="precedentsEntityList">
+                    {% set prec_entities = phase2_entities.get('precedent_case_reference', []) %}
+                    {% if prec_entities %}
+                        {% for e in prec_entities %}
+                        <div class="entity-summary-item">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    {% if e.rdf.get('resolved') and e.rdf.get('internalCaseId') %}
+                                    <a href="{{ url_for('cases.view_case', id=e.rdf.internalCaseId) }}" class="fw-semibold text-decoration-none">
+                                        <i class="bi bi-journal-bookmark me-1"></i>{{ e.label }}
+                                    </a>
+                                    {% else %}
+                                    <strong><i class="bi bi-journal-bookmark me-1"></i>{{ e.label }}</strong>
+                                    {% endif %}
+                                    {% if e.rdf.get('citationType') %}
+                                    <span class="badge bg-{{ 'success' if e.rdf.citationType == 'supporting' else 'warning' if e.rdf.citationType == 'distinguishing' else 'info' }} ms-1">{{ e.rdf.citationType }}</span>
+                                    {% endif %}
+                                </div>
+                                {% if e.rdf.get('resolved') %}
+                                <span class="badge bg-secondary"><i class="bi bi-link-45deg"></i> linked</span>
+                                {% endif %}
+                            </div>
+                            {% if e.rdf.get('principleEstablished') %}
+                            <small class="text-muted d-block mt-1">{{ e.rdf.principleEstablished }}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                    <div class="text-muted small">No precedent cases extracted yet.</div>
+                    {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2C: Questions & Conclusions -->
         <div class="extractor-section mb-4" id="questionsSection">
             <div class="step-card border-warning">
                 <div class="step-header bg-warning bg-opacity-10">
                     <div class="d-flex justify-content-between align-items-center">
                         <h6 class="mb-0">
-                            <i class="bi bi-question-circle text-warning"></i> 2B: Questions & Conclusions
+                            <i class="bi bi-question-circle text-warning"></i> 2C: Questions & Conclusions
                             <span id="questionsCount" class="badge bg-warning text-dark ms-2">{{ synthesis_status.questions_count or 0 }}</span>
                             <span id="conclusionsCount" class="badge bg-success ms-1">{{ synthesis_status.conclusions_count or 0 }}</span>
                         </h6>
                         {% if current_user.is_authenticated %}
-                        <button class="btn btn-outline-warning btn-sm" onclick="extractTask('qc_unified')" id="extractQuestionsBtn" title="Extract questions, conclusions, and link them atomically">
+                        <button class="btn btn-outline-warning btn-sm" onclick="extractTask('qc_unified')" id="extractQuestionsBtn">
                             <i class="bi bi-play-fill"></i> Extract Q&C
                         </button>
                         {% endif %}
                     </div>
                 </div>
                 <div class="step-content">
-                    {% if synthesis_status.questions_count > 0 or synthesis_status.conclusions_count > 0 %}
-                    <div class="alert alert-success py-2 mb-2" id="qcExistingStatus">
-                        <i class="bi bi-check-circle-fill me-1"></i>
-                        <strong>{{ synthesis_status.questions_count }} questions</strong> and
-                        <strong>{{ synthesis_status.conclusions_count }} conclusions</strong> extracted.
-                        <a href="{{ url_for('step4.step4_review', case_id=case.id) }}#questions" class="alert-link">View details</a>
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> Board text parsed</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM analytical Q&C</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM Q-C linking</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Case text + 2A provisions</small>
                     </div>
+                    <div id="questionsStreamStatus" style="display: none;"></div>
+                    <div id="questionsEntityList">
+                    {% set q_entities = phase2_entities.get('ethical_question', []) %}
+                    {% set c_entities = phase2_entities.get('ethical_conclusion', []) %}
+                    {% if q_entities or c_entities %}
+                        {% if q_entities %}
+                        <div class="mb-2"><small class="text-muted fw-semibold">Questions ({{ q_entities|length }})</small></div>
+                        {% for e in q_entities %}
+                        <div class="entity-summary-item">
+                            <strong>{{ e.label }}</strong>
+                            {% if e.definition %}
+                            <small class="text-muted d-block">{{ e.definition[:150] }}{% if e.definition|length > 150 %}...{% endif %}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        {% if c_entities %}
+                        <div class="mb-2 mt-3"><small class="text-muted fw-semibold">Conclusions ({{ c_entities|length }})</small></div>
+                        {% for e in c_entities %}
+                        <div class="entity-summary-item">
+                            <strong>{{ e.label }}</strong>
+                            {% if e.definition %}
+                            <small class="text-muted d-block">{{ e.definition[:150] }}{% if e.definition|length > 150 %}...{% endif %}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
                     {% else %}
-                    <div class="alert alert-secondary py-2 mb-2" id="qcExistingStatus">
-                        <i class="bi bi-info-circle me-1"></i>
-                        No Q&C extracted yet. Click <strong>Extract Q&C</strong> to analyze Questions and Conclusions sections.
-                    </div>
+                    <div class="text-muted small">No questions or conclusions extracted yet.</div>
                     {% endif %}
-                    <div class="prompt-preview mb-3" id="questionsPromptSection" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text"></i> Extraction Prompt</h6>
-                        </div>
-                        <div class="prompt-text" id="questionsPromptText"></div>
-                    </div>
-                    <div class="results-preview" id="questionsResults" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-list-check text-success"></i> Extraction Results</h6>
-                        </div>
-                        <div id="questionsResultsContent"></div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Note: Conclusions are now extracted with Questions in 2B unified -->
-        <div class="extractor-section mb-4" id="conclusionsSection" style="display: none;">
-            <div class="step-card border-success">
-                <div class="step-header bg-success bg-opacity-10">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h6 class="mb-0">
-                            <i class="bi bi-check-circle text-success"></i> Conclusions (see 2B)
-                            <span id="conclusionsCount" class="badge bg-success ms-2">{{ synthesis_status.conclusions_count or 0 }}</span>
-                        </h6>
-                    </div>
-                </div>
-                <div class="step-content">
-                    <div class="prompt-preview mb-3" id="conclusionsPromptSection" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text"></i> Extraction Prompt</h6>
-                        </div>
-                        <div class="prompt-text" id="conclusionsPromptText"></div>
-                    </div>
-                    <div class="results-preview" id="conclusionsResults" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text text-success"></i> LLM Response</h6>
-                        </div>
-                        <div id="conclusionsResultsContent"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 2C: Transformation Classification -->
+        <!-- 2D: Transformation Classification -->
         <div class="extractor-section mb-4" id="transformationSection">
             <div class="step-card border-purple">
                 <div class="step-header bg-purple-light">
                     <div class="d-flex justify-content-between align-items-center">
-                        <h6 class="mb-0">
-                            <i class="bi bi-shuffle text-purple"></i> 2C: Transformation Classification
-                            <a href="{{ url_for('tools.references') }}#transformation" class="ms-1" title="Marchais-Roubelat & Roubelat (2015)" target="_blank"><i class="bi bi-info-circle text-muted"></i></a>
-                            <span id="transformationType" class="badge bg-purple ms-2">{{ synthesis_status.transformation_type or 'Not classified' }}</span>
-                        </h6>
-                        {% if current_user.is_authenticated %}
-                        <button class="btn btn-outline-secondary btn-sm" onclick="extractTask('transformation')" id="extractTransformationBtn">
-                            <i class="bi bi-play-fill"></i> Classify
-                        </button>
-                        {% endif %}
+                        <div>
+                            <h6 class="mb-0">
+                                <i class="bi bi-shuffle text-purple"></i> 2D: Transformation Classification
+                                <a href="{{ url_for('tools.references') }}#transformation" class="ms-1" title="Marchais-Roubelat & Roubelat (2015)" target="_blank"><i class="bi bi-info-circle text-muted"></i></a>
+                            </h6>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span id="transformationType" class="badge bg-purple" style="font-size: 0.85em;">{{ synthesis_status.transformation_type or 'Not classified' }}</span>
+                            {% if synthesis_status.transformation_detail and synthesis_status.transformation_detail.confidence %}
+                            <span class="badge bg-secondary" style="font-size: 0.75em;">{{ (synthesis_status.transformation_detail.confidence * 100)|int }}%</span>
+                            {% endif %}
+                            {% if current_user.is_authenticated %}
+                            <button class="btn btn-outline-secondary btn-sm" onclick="extractTask('transformation')" id="extractTransformationBtn">
+                                <i class="bi bi-play-fill"></i> Classify
+                            </button>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
                 <div class="step-content">
-                    <div class="prompt-preview mb-3" id="transformationPromptSection" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text"></i> Extraction Prompt</h6>
-                        </div>
-                        <div class="prompt-text" id="transformationPromptText"></div>
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM classification</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Phase 1 entities + 2C Q&C</small>
                     </div>
-                    <div class="results-preview" id="transformationResults" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text text-success"></i> LLM Response</h6>
-                        </div>
-                        <div id="transformationResultsContent"></div>
+                    <div id="transformationStreamStatus" style="display: none;"></div>
+                    {% if synthesis_status.transformation_detail and synthesis_status.transformation_detail.pattern_description %}
+                    <div id="transformationDetail" class="mt-1">
+                        <p class="small mb-2">{{ synthesis_status.transformation_detail.pattern_description }}</p>
+                        {% if synthesis_status.transformation_detail.reasoning %}
+                        <details class="small">
+                            <summary class="text-muted" style="cursor: pointer;">Reasoning</summary>
+                            <p class="text-muted mt-1 mb-0">{{ synthesis_status.transformation_detail.reasoning }}</p>
+                        </details>
+                        {% endif %}
                     </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
 
-        <!-- 2D: Rich Analysis -->
+        <!-- 2E: Rich Analysis -->
         <div class="extractor-section mb-4" id="rich_analysisSection">
             <div class="step-card border-info">
                 <div class="step-header bg-info bg-opacity-10">
                     <div class="d-flex justify-content-between align-items-center">
                         <h6 class="mb-0">
-                            <i class="bi bi-diagram-3 text-info"></i> 2D: Rich Analysis
+                            <i class="bi bi-diagram-3 text-info"></i> 2E: Rich Analysis
                             <a href="{{ url_for('tools.references') }}#nine-component" class="ms-1" title="Berreby et al. (2017), McLaren (2003), Harris et al. (2018)" target="_blank"><i class="bi bi-info-circle text-muted"></i></a>
                             <small class="text-muted">(Causal Links, Question Emergence, Resolution Patterns)</small>
                         </h6>
@@ -299,17 +357,54 @@
                     </div>
                 </div>
                 <div class="step-content">
-                    <div class="prompt-preview mb-3" id="rich_analysisPromptSection" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text"></i> Extraction Prompts (3 analyses)</h6>
-                        </div>
-                        <div class="prompt-text" id="rich_analysisPromptText"></div>
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM batched analysis</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> label-to-URI resolution</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Phase 1 entities + 2C Q&C + 2A provisions</small>
                     </div>
-                    <div class="results-preview" id="rich_analysisResults" style="display: none;">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <h6 class="mb-0"><i class="bi bi-chat-left-text text-success"></i> LLM Responses</h6>
+                    <div id="rich_analysisStreamStatus" style="display: none;"></div>
+                    <div id="rich_analysisEntityList">
+                    {% set cl_entities = phase2_entities.get('causal_normative_link', []) %}
+                    {% set qe_entities = phase2_entities.get('question_emergence', []) %}
+                    {% set rp_entities = phase2_entities.get('resolution_pattern', []) %}
+                    {% if cl_entities or qe_entities or rp_entities %}
+                        {% if cl_entities %}
+                        <div class="mb-2"><small class="text-muted fw-semibold">Causal-Normative Links ({{ cl_entities|length }})</small></div>
+                        {% for e in cl_entities %}
+                        <div class="entity-summary-item">
+                            <strong>{{ e.label }}</strong>
+                            {% if e.definition %}
+                            <small class="text-muted d-block">{{ e.definition[:150] }}{% if e.definition|length > 150 %}...{% endif %}</small>
+                            {% endif %}
                         </div>
-                        <div id="rich_analysisResultsContent"></div>
+                        {% endfor %}
+                        {% endif %}
+                        {% if qe_entities %}
+                        <div class="mb-2 mt-3"><small class="text-muted fw-semibold">Question Emergence ({{ qe_entities|length }})</small></div>
+                        {% for e in qe_entities %}
+                        <div class="entity-summary-item">
+                            <strong>{{ e.label }}</strong>
+                            {% if e.definition %}
+                            <small class="text-muted d-block">{{ e.definition[:150] }}{% if e.definition|length > 150 %}...{% endif %}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                        {% if rp_entities %}
+                        <div class="mb-2 mt-3"><small class="text-muted fw-semibold">Resolution Patterns ({{ rp_entities|length }})</small></div>
+                        {% for e in rp_entities %}
+                        <div class="entity-summary-item">
+                            <strong>{{ e.label }}</strong>
+                            {% if e.definition %}
+                            <small class="text-muted d-block">{{ e.definition[:150] }}{% if e.definition|length > 150 %}...{% endif %}</small>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                        {% endif %}
+                    {% else %}
+                    <div class="text-muted small">No analysis entities extracted yet.</div>
+                    {% endif %}
                     </div>
                 </div>
             </div>
@@ -343,9 +438,13 @@
                     </div>
                 </div>
                 <div class="step-content">
-                    <p class="text-muted small mb-3">
-                        Composes decision points algorithmically (E1-E3), scores against Q&C using Toulmin analysis, then refines via LLM.
-                    </p>
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> E1-E3 algorithmic</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> Q&C scoring</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM refinement</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Phase 1 entities + 2C Q&C + 2E rich analysis</small>
+                    </div>
 
                     <!-- Synthesis Pipeline Stages -->
                     <div class="row text-center small mb-3" id="algorithmicSteps">
@@ -387,46 +486,12 @@
                         <div id="decisionPointsList" class="mb-3"></div>
                     </div>
 
-                    <!-- LLM Prompt (collapsible) -->
-                    <div class="accordion mb-3" id="phase3LLMAccordion" style="display: none;">
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#phase3PromptCollapse">
-                                    <i class="bi bi-chat-left-text me-2"></i> Refinement Prompt
-                                </button>
-                            </h2>
-                            <div id="phase3PromptCollapse" class="accordion-collapse collapse" data-bs-parent="#phase3LLMAccordion">
-                                <div class="accordion-body p-2">
-                                    <pre id="phase3PromptContent" class="small mb-0" style="white-space: pre-wrap; max-height: 300px; overflow-y: auto; background: #f8f9fa; padding: 0.5rem; border-radius: 0.25rem;"></pre>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#phase3ResponseCollapse">
-                                    <i class="bi bi-chat-left-text text-success me-2"></i> LLM Response
-                                </button>
-                            </h2>
-                            <div id="phase3ResponseCollapse" class="accordion-collapse collapse" data-bs-parent="#phase3LLMAccordion">
-                                <div class="accordion-body p-2">
-                                    <pre id="phase3ResponseContent" class="small mb-0" style="white-space: pre-wrap; max-height: 300px; overflow-y: auto; background: #f8f9fa; padding: 0.5rem; border-radius: 0.25rem;"></pre>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#phase3TraceCollapse">
-                                    <i class="bi bi-diagram-3 text-info me-2"></i> Synthesis Provenance
-                                </button>
-                            </h2>
-                            <div id="phase3TraceCollapse" class="accordion-collapse collapse" data-bs-parent="#phase3LLMAccordion">
-                                <div class="accordion-body p-2">
-                                    <div id="phase3SynthesisTrace">
-                                        <p class="text-muted small mb-0">No provenance trace available</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Provenance link (prompt/response details viewable on provenance page) -->
+                    <div id="phase3ProvenanceLink" class="mt-2" style="display: none;">
+                        <a href="{{ url_for('provenance.case_provenance', case_id=case.id, step=4) }}"
+                           class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-diagram-3 me-1"></i> View Prompt & Provenance
+                        </a>
                     </div>
                 </div>
             </div>
@@ -457,9 +522,12 @@
                     </div>
                 </div>
                 <div class="step-content">
-                    <p class="text-muted small mb-3">
-                        Transforms entities into narrative elements using Berreby's Event Calculus framework, then generates scenario seeds for Step 5.
-                    </p>
+                    <div class="pipeline-lineage mb-2">
+                        <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> algorithmic base</span>
+                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM enhancement</span>
+                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
+                        <small class="text-muted">Phase 1 entities + Phase 3 decision points</small>
+                    </div>
 
                     <!-- Phase 4 Pipeline Stages -->
                     <div class="row text-center small mb-3" id="phase4Steps">
@@ -514,62 +582,57 @@
             </div>
         </div>
 
-        <!-- LLM Interactions Section (separate from Narrative Elements card) -->
-        <div id="phase4LLMSection" style="display: none;" class="mt-3">
-            <div class="step-card border-secondary">
-                <div class="step-header bg-secondary bg-opacity-10">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <h6 class="mb-0">
-                            <i class="bi bi-robot text-secondary"></i> LLM Interactions
-                            <span id="phase4LLMCount" class="badge bg-secondary ms-2">0</span>
-                        </h6>
-                        <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#phase4LLMContent">
-                            <i class="bi bi-chevron-down"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="collapse show" id="phase4LLMContent">
-                    <div class="step-content">
-                        <div id="phase4LLMTraces">
-                            <!-- LLM traces will be populated here -->
-                            <p class="text-muted small">LLM interactions will appear here as Phase 4 progresses...</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
 
-<!-- Navigation buttons -->
+<!-- Navigation -->
 {% set step4_complete = pipeline_status.step4.complete if pipeline_status else false %}
-{% if step4_complete %}
 <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
-    <a href="{{ url_for('step4.step4_review', case_id=case.id) }}" class="btn btn-primary btn-lg">
-        <i class="bi bi-eye"></i> Review Step 4 Results
+    <a href="{{ url_for('step4.step4_entities', case_id=case.id) }}" class="btn btn-primary btn-lg">
+        <i class="bi bi-list-check"></i> Review Entities & Commit
     </a>
+    {% if step4_complete %}
+    <a href="{{ url_for('step4.step4_review', case_id=case.id) }}" class="btn btn-outline-secondary btn-lg">
+        <i class="bi bi-eye"></i> View Synthesis
+    </a>
+    {% endif %}
 </div>
-{% endif %}
 
 {% endblock %}
 
 {% block step_styles %}
 <style>
+    .phase-row {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .phase-col {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
     .phase-indicator {
-        padding: 1rem;
+        padding: 1rem 0.75rem;
         border-radius: 0.5rem;
         background-color: #f8f9fa;
+        border: 2px solid transparent;
         transition: all 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
     }
 
     .phase-indicator.phase-complete {
         background-color: #d4edda;
-        border: 2px solid #28a745;
+        border-color: #28a745;
     }
 
     .phase-indicator.phase-active {
         background-color: #cce5ff;
-        border: 2px solid #007bff;
+        border-color: #007bff;
         animation: pulse 1.5s infinite;
     }
 
@@ -638,6 +701,30 @@
         padding: 1rem;
     }
 
+    .pipeline-lineage {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        font-size: 0.78rem;
+    }
+
+    .pipeline-lineage .badge {
+        font-weight: 400;
+        font-size: 0.72rem;
+        padding: 0.2em 0.5em;
+    }
+
+    .pipeline-lineage .badge i {
+        font-size: 0.7rem;
+    }
+
+    .pipeline-arrow {
+        color: #999;
+        font-size: 0.7rem;
+        margin: 0 0.15rem;
+    }
+
     .prompt-preview {
         background-color: #f8f9fa;
         border-radius: 0.5rem;
@@ -684,6 +771,26 @@
 
     .bg-purple-light {
         background-color: #e9ddff !important;
+    }
+
+    .commit-status {
+        padding: 1rem;
+        border-radius: 0.375rem;
+    }
+    .commit-status.success {
+        background: #f0fdf4;
+        border: 1px solid #86efac;
+    }
+    .commit-status.error {
+        background: #fef2f2;
+        border: 1px solid #fca5a5;
+    }
+    .entity-summary-item {
+        padding: 0.4rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .entity-summary-item:last-child {
+        border-bottom: none;
     }
 </style>
 {% endblock %}
@@ -754,7 +861,7 @@ function resetStep4UI() {
     });
 
     // Reset counts
-    ['provisionsCount', 'questionsCount', 'conclusionsCount'].forEach(id => {
+    ['provisionsCount', 'precedentsCount', 'questionsCount', 'conclusionsCount'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.textContent = '0';
     });
@@ -777,8 +884,8 @@ function resetStep4UI() {
     // Hide Phase 3 specific elements
     const decisionResults = document.getElementById('decisionPointsResults');
     if (decisionResults) decisionResults.style.display = 'none';
-    const phase3Accordion = document.getElementById('phase3LLMAccordion');
-    if (phase3Accordion) phase3Accordion.style.display = 'none';
+    const phase3ProvLink = document.getElementById('phase3ProvenanceLink');
+    if (phase3ProvLink) phase3ProvLink.style.display = 'none';
 
     // Reset Phase 3 streaming messages
     if (typeof phase3StreamingMessages !== 'undefined') {
@@ -815,6 +922,7 @@ function resetStep4UI() {
     // Reset all Phase 2 buttons to their original state
     const phase2Buttons = [
         { id: 'extractProvisionsBtn', color: 'secondary', label: 'Extract' },
+        { id: 'extractPrecedentsBtn', color: 'dark', label: 'Extract' },
         { id: 'extractQuestionsBtn', color: 'warning', label: 'Extract' },
         { id: 'extractConclusionsBtn', color: 'success', label: 'Extract' },
         { id: 'extractTransformationBtn', color: 'secondary', label: 'Classify' },
@@ -858,6 +966,30 @@ function resetStep4UI() {
     const transformType = document.getElementById('transformationType');
     if (transformType) transformType.textContent = 'Not classified';
 
+    // Clear entity list card contents
+    const emptyMessages = {
+        'provisionsEntityList': 'No provisions extracted yet.',
+        'precedentsEntityList': 'No precedent cases extracted yet.',
+        'questionsEntityList': 'No questions or conclusions extracted yet.',
+        'rich_analysisEntityList': 'No analysis entities extracted yet.'
+    };
+    Object.entries(emptyMessages).forEach(([id, msg]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '<div class="text-muted small">' + msg + '</div>';
+    });
+
+    // Clear transformation detail
+    const transformDetail = document.getElementById('transformationDetail');
+    if (transformDetail) transformDetail.innerHTML = '';
+
+    // Clear decision points list
+    const dpList = document.getElementById('decisionPointsList');
+    if (dpList) dpList.innerHTML = '';
+
+    // Hide synthesis progress area
+    const synthStream = document.getElementById('synthesisStreamStatus');
+    if (synthStream) { synthStream.style.display = 'none'; synthStream.innerHTML = ''; }
+
     // Reset streaming message trackers
     Object.keys(streamingMessages).forEach(key => {
         streamingMessages[key] = [];
@@ -870,163 +1002,27 @@ function extractTask(taskType) {
     const domTaskType = taskType === 'qc_unified' ? 'questions' : taskType;
 
     const button = document.getElementById(`extract${capitalizeFirst(domTaskType)}Btn`);
-    const promptSection = document.getElementById(`${domTaskType}PromptSection`);
-    const resultsSection = document.getElementById(`${domTaskType}Results`);
-    const promptText = document.getElementById(`${domTaskType}PromptText`);
-    const resultsContent = document.getElementById(`${domTaskType}ResultsContent`);
+    const streamStatus = document.getElementById(`${domTaskType}StreamStatus`);
 
-    // Use streaming for provisions, qc_unified, questions, conclusions, transformation, and rich_analysis (shows real-time progress)
-    const useStreaming = ['provisions', 'qc_unified', 'questions', 'conclusions', 'transformation', 'rich_analysis'];
+    // Use streaming for Phase 2 tasks (shows real-time progress)
+    const useStreaming = ['provisions', 'precedents', 'qc_unified', 'questions', 'conclusions', 'transformation', 'rich_analysis'];
     if (useStreaming.includes(taskType)) {
-        extractTaskStreaming(taskType, button, promptSection, resultsSection, promptText, resultsContent);
+        extractTaskStreaming(taskType, button, streamStatus);
         return;
     }
 
-    // Map task types to endpoints (non-streaming)
-    const endpoints = {
-        'questions': 'extract_questions',
-        'conclusions': 'extract_conclusions',
-        'qc_unified': 'extract_qc_unified',  // Q + C + Link atomically
-        'transformation': 'extract_transformation',
-        'rich_analysis': 'extract_rich_analysis',
-        'decision_synthesis': 'extract_decision_synthesis',
-        'narrative': 'extract_narrative'
-    };
-
-    const endpoint = endpoints[taskType];
-    if (!endpoint) {
-        console.error('Unknown task type:', taskType);
-        return;
-    }
-
-    // Disable button and show loading
-    if (button) {
-        button.disabled = true;
-        button.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Running...';
-    }
-
-    // Clear previous results and show prompt section with loading
-    if (promptSection) {
-        promptSection.style.display = 'block';
-        if (promptText) {
-            promptText.innerHTML = '<div class="text-center text-muted"><i class="bi bi-hourglass-split"></i> Generating prompt...</div>';
-        }
-    }
-
-    // Clear previous response
-    if (resultsSection) {
-        resultsSection.style.display = 'none';
-    }
-    if (resultsContent) {
-        resultsContent.innerHTML = '';
-    }
-
-    fetch(`/scenario_pipeline/case/${currentCaseId}/${endpoint}`, {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': getCsrfToken()
-        }
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            // Display status messages + prompt
-            if (promptText) {
-                let promptHtml = '';
-
-                // Show status messages if available
-                if (data.status_messages && data.status_messages.length > 0) {
-                    promptHtml += '<div class="alert alert-info mb-3 py-2"><strong>Extraction Results:</strong><ul class="mb-0 mt-1 small">';
-                    data.status_messages.forEach(msg => {
-                        promptHtml += `<li>${escapeHtml(msg)}</li>`;
-                    });
-                    promptHtml += '</ul></div>';
-                }
-
-                // Show the prompt
-                if (data.prompt) {
-                    promptHtml += `<pre class="prompt-text-content">${escapeHtml(data.prompt)}</pre>`;
-                }
-
-                promptText.innerHTML = promptHtml;
-            }
-
-            // Display response
-            if (resultsSection && resultsContent) {
-                resultsSection.style.display = 'block';
-
-                if (data.raw_llm_response) {
-                    resultsContent.innerHTML = `<pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f8f9fa; padding: 1rem; border-radius: 0.5rem; max-height: 500px; overflow-y: auto;">${escapeHtml(data.raw_llm_response)}</pre>`;
-                }
-
-                // Handle task-specific results
-                handleTaskResults(taskType, data);
-            }
-
-            // Update counts if available
-            updateCountBadges(taskType, data.result);
-
-            // Re-enable button with Re-run label
-            if (button) {
-                button.disabled = false;
-                button.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Re-run';
-                button.classList.remove('btn-outline-' + getButtonColor(taskType));
-                button.classList.add('btn-outline-secondary');
-            }
-        } else {
-            throw new Error(data.error || 'Extraction failed');
-        }
-    })
-    .catch(error => {
-        console.error('Extraction error:', error);
-        if (promptText) {
-            promptText.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
-        }
-        if (button) {
-            button.disabled = false;
-            button.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Retry';
-        }
-    });
+    // All Phase 2 tasks use streaming; Phase 3/4 have dedicated handlers
+    console.error('extractTask called for non-streaming task:', taskType);
 }
 
 function handleTaskResults(taskType, data) {
     switch(taskType) {
-        case 'rich_analysis':
-            handleRichAnalysisResults(data);
-            break;
         case 'decision_synthesis':
             handleDecisionSynthesisResults(data);
             break;
         case 'narrative':
             handleNarrativeResults(data);
             break;
-    }
-}
-
-function handleRichAnalysisResults(data) {
-    // Display LLM traces (now handled by streaming, but keep for non-streaming fallback)
-    if (data.llm_traces && data.llm_traces.length > 0) {
-        const promptSection = document.getElementById('rich_analysisPromptSection');
-        const promptText = document.getElementById('rich_analysisPromptText');
-        const resultsSection = document.getElementById('rich_analysisResults');
-        const resultsContent = document.getElementById('rich_analysisResultsContent');
-
-        if (promptSection) promptSection.style.display = 'block';
-        if (resultsSection) resultsSection.style.display = 'block';
-
-        // Combine prompts and responses
-        if (promptText) {
-            promptText.innerHTML = data.llm_traces.map((trace, i) =>
-                `<h6 class="mt-2">${trace.stage}</h6><pre style="max-height: 200px; overflow-y: auto; font-size: 0.8rem;">${escapeHtml(trace.prompt)}</pre>`
-            ).join('');
-        }
-
-        if (resultsContent) {
-            resultsContent.innerHTML = data.llm_traces.map((trace, i) =>
-                `<h6 class="mt-2">${trace.stage}</h6><pre style="max-height: 200px; overflow-y: auto; font-size: 0.8rem;">${escapeHtml(trace.response)}</pre>`
-            ).join('');
-        }
     }
 }
 
@@ -1085,6 +1081,9 @@ function updateCountBadges(taskType, result) {
         case 'provisions':
             document.getElementById('provisionsCount').textContent = result.count || 0;
             break;
+        case 'precedents':
+            document.getElementById('precedentsCount').textContent = result.count || 0;
+            break;
         case 'questions':
             document.getElementById('questionsCount').textContent = result.count || 0;
             break;
@@ -1093,21 +1092,26 @@ function updateCountBadges(taskType, result) {
             break;
         case 'transformation':
             document.getElementById('transformationType').textContent = result.type || 'classified';
+            // Populate detail section dynamically
+            var detailDiv = document.getElementById('transformationDetail');
+            if (!detailDiv) {
+                detailDiv = document.createElement('div');
+                detailDiv.id = 'transformationDetail';
+                detailDiv.className = 'mt-1';
+                var stepContent = document.querySelector('#transformationSection .step-content');
+                if (stepContent) stepContent.appendChild(detailDiv);
+            }
+            var detailHtml = '';
+            if (result.pattern) {
+                detailHtml += '<p class="small mb-2">' + escapeHtml(result.pattern) + '</p>';
+            }
+            if (result.reasoning) {
+                detailHtml += '<details class="small"><summary class="text-muted" style="cursor: pointer;">Reasoning</summary>'
+                    + '<p class="text-muted mt-1 mb-0">' + escapeHtml(result.reasoning) + '</p></details>';
+            }
+            if (detailHtml) detailDiv.innerHTML = detailHtml;
             break;
     }
-}
-
-function getButtonColor(taskType) {
-    const colors = {
-        'provisions': 'secondary',
-        'questions': 'warning',
-        'conclusions': 'success',
-        'transformation': 'secondary',
-        'rich_analysis': 'info',
-        'decision_synthesis': 'primary',
-        'narrative': 'dark'
-    };
-    return colors[taskType] || 'secondary';
 }
 
 function capitalizeFirst(str) {
@@ -1121,8 +1125,8 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// Streaming extraction for provisions (real-time progress)
-function extractTaskStreaming(taskType, button, promptSection, resultsSection, promptText, resultsContent) {
+// Streaming extraction with real-time progress
+function extractTaskStreaming(taskType, button, streamStatus) {
     // Reset streaming messages for this task
     streamingMessages[taskType] = [];
 
@@ -1135,33 +1139,10 @@ function extractTaskStreaming(taskType, button, promptSection, resultsSection, p
     // Update substep dot to active
     updateSubstepDot(taskType, 'active');
 
-    // Hide existing status alerts (provisions or Q&C)
-    const statusAlerts = {
-        'provisions': 'provisionsExistingStatus',
-        'qc_unified': 'qcExistingStatus',
-        'questions': 'qcExistingStatus',
-        'conclusions': 'qcExistingStatus'
-    };
-    const statusAlertId = statusAlerts[taskType];
-    if (statusAlertId) {
-        const statusAlert = document.getElementById(statusAlertId);
-        if (statusAlert) statusAlert.style.display = 'none';
-    }
-
-    // Show prompt section with initial message
-    if (promptSection) {
-        promptSection.style.display = 'block';
-        if (promptText) {
-            promptText.innerHTML = '<div class="alert alert-info py-2"><i class="bi bi-hourglass-split me-1"></i> <strong>Starting extraction...</strong></div>';
-        }
-    }
-
-    // Clear previous response
-    if (resultsSection) {
-        resultsSection.style.display = 'none';
-    }
-    if (resultsContent) {
-        resultsContent.innerHTML = '';
+    // Show streaming status area
+    if (streamStatus) {
+        streamStatus.style.display = 'block';
+        streamStatus.innerHTML = '<div class="alert alert-info py-2 mb-2"><i class="bi bi-hourglass-split me-1"></i> Starting extraction...</div>';
     }
 
     // Use streaming endpoint
@@ -1180,7 +1161,6 @@ function extractTaskStreaming(taskType, button, promptSection, resultsSection, p
         function processStream() {
             reader.read().then(({ done, value }) => {
                 if (done) {
-                    // Re-enable button
                     if (button) {
                         button.disabled = false;
                         button.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Re-run';
@@ -1197,7 +1177,7 @@ function extractTaskStreaming(taskType, button, promptSection, resultsSection, p
                     if (line.startsWith('data: ')) {
                         try {
                             const data = JSON.parse(line.substring(6));
-                            handleStreamingExtraction(taskType, data, promptText, resultsSection, resultsContent);
+                            handleStreamingExtraction(taskType, data, streamStatus);
                         } catch (e) {
                             console.log('Parse error:', line);
                         }
@@ -1212,8 +1192,8 @@ function extractTaskStreaming(taskType, button, promptSection, resultsSection, p
     })
     .catch(error => {
         console.error('Streaming error:', error);
-        if (promptText) {
-            promptText.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+        if (streamStatus) {
+            streamStatus.innerHTML = `<div class="alert alert-danger py-2 mb-2">Error: ${error.message}</div>`;
         }
         if (button) {
             button.disabled = false;
@@ -1222,8 +1202,8 @@ function extractTaskStreaming(taskType, button, promptSection, resultsSection, p
     });
 }
 
-// Handle streaming extraction data
-function handleStreamingExtraction(taskType, data, promptText, resultsSection, resultsContent) {
+// Handle streaming extraction events -- progress messages and completion
+function handleStreamingExtraction(taskType, data, streamStatus) {
     // Accumulate messages
     if (data.messages) {
         data.messages.forEach(msg => {
@@ -1233,12 +1213,11 @@ function handleStreamingExtraction(taskType, data, promptText, resultsSection, r
         });
     }
 
-    // Build the display
-    if (promptText) {
+    // Show live progress in streamStatus area
+    if (streamStatus && data.stage !== 'COMPLETE') {
         let html = '<div class="alert alert-info mb-2 py-2">';
         html += '<strong><i class="bi bi-gear-fill me-1"></i> Processing:</strong>';
-        html += '<div class="streaming-messages mt-2" style="max-height: 200px; overflow-y: auto;">';
-
+        html += '<div class="streaming-messages mt-2" style="max-height: 150px; overflow-y: auto;">';
         streamingMessages[taskType].forEach((msg, idx) => {
             const isLatest = idx === streamingMessages[taskType].length - 1;
             html += `<div class="mb-1 ${isLatest ? 'fw-bold' : 'text-muted small'}">
@@ -1246,194 +1225,374 @@ function handleStreamingExtraction(taskType, data, promptText, resultsSection, r
                 ${escapeHtml(msg)}
             </div>`;
         });
-
         html += '</div>';
-
-        // Show progress bar
         if (data.progress) {
             html += `<div class="progress mt-2" style="height: 6px;">
                 <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: ${data.progress}%"></div>
             </div>`;
         }
-
         html += '</div>';
-        promptText.innerHTML = html;
-
-        // Auto-scroll
-        const messagesDiv = promptText.querySelector('.streaming-messages');
-        if (messagesDiv) {
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        }
+        streamStatus.innerHTML = html;
     }
 
-    // Update count badge on completion
+    // On completion: update badges, dots, and reload entity summaries
     if (data.stage === 'COMPLETE' && data.result) {
-        // Handle task-specific count updates
         if (taskType === 'qc_unified') {
-            // Update both questions and conclusions badges
-            const questionsCountEl = document.getElementById('questionsCount');
-            const conclusionsCountEl = document.getElementById('conclusionsCount');
-            if (questionsCountEl) {
-                questionsCountEl.textContent = data.result.questions || 0;
-            }
-            if (conclusionsCountEl) {
-                conclusionsCountEl.textContent = data.result.conclusions || 0;
-            }
+            const qEl = document.getElementById('questionsCount');
+            const cEl = document.getElementById('conclusionsCount');
+            if (qEl) qEl.textContent = data.result.questions || 0;
+            if (cEl) cEl.textContent = data.result.conclusions || 0;
         } else if (taskType !== 'rich_analysis') {
             const countEl = document.getElementById(`${taskType}Count`);
-            if (countEl) {
-                countEl.textContent = data.result.count || 0;
-            }
+            if (countEl) countEl.textContent = data.result.count || 0;
         }
 
-        // Update substep dot to complete
         updateSubstepDot(taskType, 'complete');
 
-        // Mark Phase 2 complete when rich_analysis (2D) finishes
         if (taskType === 'rich_analysis') {
             const phase2Indicator = document.getElementById('phase2-indicator');
-            if (phase2Indicator) {
-                phase2Indicator.classList.add('phase-complete');
-            }
-            // Enable Phase 3 now that Phase 2 is complete
+            if (phase2Indicator) phase2Indicator.classList.add('phase-complete');
             enablePhase3();
         }
 
-        // Show final status messages + prompt
-        if (promptText) {
-            let html = '<div class="alert alert-success mb-2 py-2">';
-            html += '<strong><i class="bi bi-check-circle-fill me-1"></i> Extraction Complete:</strong>';
-            if (data.status_messages && data.status_messages.length > 0) {
-                html += '<ul class="mb-0 mt-1 small">';
-                data.status_messages.forEach(msg => {
-                    html += `<li>${escapeHtml(msg)}</li>`;
-                });
-                html += '</ul>';
-            }
-            html += '</div>';
-
-            // Show the prompt if available
-            if (data.prompt) {
-                html += `<pre class="prompt-text-content">${escapeHtml(data.prompt)}</pre>`;
-            }
-
-            promptText.innerHTML = html;
-        }
-
-        // Show the LLM response if available
-        if (data.raw_llm_response && resultsSection && resultsContent) {
-            resultsSection.style.display = 'block';
-
-            // Special handling for rich_analysis - show structured results
-            if (taskType === 'rich_analysis' && data.details) {
-                let detailsHtml = '<div class="row">';
-
-                // Causal-Normative Links
-                if (data.details.causal_links && data.details.causal_links.length > 0) {
-                    detailsHtml += '<div class="col-md-4 mb-3">';
-                    detailsHtml += '<div class="card h-100"><div class="card-header bg-warning bg-opacity-25 py-2"><strong>Causal-Normative Links</strong></div>';
-                    detailsHtml += '<ul class="list-group list-group-flush small">';
-                    data.details.causal_links.forEach(cl => {
-                        detailsHtml += `<li class="list-group-item py-2">
-                            <strong>${escapeHtml(cl.action)}</strong><br>
-                            <span class="text-success">Fulfills: ${cl.fulfills}</span> |
-                            <span class="text-danger">Violates: ${cl.violates}</span>
-                        </li>`;
-                    });
-                    detailsHtml += '</ul></div></div>';
-                }
-
-                // Question Emergence
-                if (data.details.question_emergence && data.details.question_emergence.length > 0) {
-                    detailsHtml += '<div class="col-md-4 mb-3">';
-                    detailsHtml += '<div class="card h-100"><div class="card-header bg-info bg-opacity-25 py-2"><strong>Question Emergence</strong></div>';
-                    detailsHtml += '<ul class="list-group list-group-flush small">';
-                    data.details.question_emergence.forEach(qe => {
-                        detailsHtml += `<li class="list-group-item py-2">
-                            <em>"${escapeHtml(qe.question)}"</em><br>
-                            <span class="badge bg-secondary">${qe.data_triggers} triggers</span>
-                            <span class="badge bg-warning text-dark">${qe.competing_warrants} competing warrants</span>
-                        </li>`;
-                    });
-                    detailsHtml += '</ul></div></div>';
-                }
-
-                // Resolution Patterns
-                if (data.details.resolution_patterns && data.details.resolution_patterns.length > 0) {
-                    detailsHtml += '<div class="col-md-4 mb-3">';
-                    detailsHtml += '<div class="card h-100"><div class="card-header bg-success bg-opacity-25 py-2"><strong>Resolution Patterns</strong></div>';
-                    detailsHtml += '<ul class="list-group list-group-flush small">';
-                    data.details.resolution_patterns.forEach(rp => {
-                        detailsHtml += `<li class="list-group-item py-2">
-                            <em>"${escapeHtml(rp.conclusion)}"</em><br>
-                            <span class="badge bg-primary">${rp.determinative_principles} principles</span>
-                            <span class="badge bg-dark">${rp.determinative_facts} facts</span>
-                        </li>`;
-                    });
-                    detailsHtml += '</ul></div></div>';
-                }
-
-                detailsHtml += '</div>';
-
-                // Add collapsible raw response
-                detailsHtml += `<div class="mt-3">
-                    <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#richAnalysisRaw">
-                        <i class="bi bi-code-slash"></i> View Raw LLM Response
-                    </button>
-                    <div class="collapse mt-2" id="richAnalysisRaw">
-                        <pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f8f9fa; padding: 1rem; border-radius: 0.5rem; max-height: 300px; overflow-y: auto; font-size: 0.8rem;">${escapeHtml(data.raw_llm_response)}</pre>
-                    </div>
-                </div>`;
-
-                resultsContent.innerHTML = detailsHtml;
-            } else {
-                resultsContent.innerHTML = `<pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f8f9fa; padding: 1rem; border-radius: 0.5rem; max-height: 500px; overflow-y: auto;">${escapeHtml(data.raw_llm_response)}</pre>`;
-            }
+        // Show completion status briefly, then reload to show entity summaries
+        if (streamStatus) {
+            streamStatus.innerHTML = '<div class="alert alert-success py-2 mb-2"><i class="bi bi-check-circle-fill me-1"></i> Extraction complete. Refreshing...</div>';
+            // Reload page after short delay to show server-rendered entity summaries
+            setTimeout(() => location.reload(), 800);
         }
     }
 
     // Handle errors
-    if (data.error) {
-        if (promptText) {
-            promptText.innerHTML = `<div class="alert alert-danger"><i class="bi bi-exclamation-triangle me-1"></i> ${data.messages ? data.messages[0] : 'Error occurred'}</div>`;
-        }
+    if (data.error && streamStatus) {
+        streamStatus.innerHTML = `<div class="alert alert-danger py-2 mb-2"><i class="bi bi-exclamation-triangle me-1"></i> ${data.messages ? escapeHtml(data.messages[0]) : 'Error occurred'}</div>`;
     }
 }
 
-// Run complete synthesis (non-streaming, calls same services as individual buttons)
+// Streaming messages for complete synthesis
+let completeSynthMessages = [];
+
+// Clear all entity lists, badges, and indicators before reprocessing
+function clearEntityLists() {
+    // Clear entity list contents
+    ['provisionsEntityList', 'precedentsEntityList', 'questionsEntityList', 'rich_analysisEntityList'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '<div class="text-muted small"><i class="bi bi-hourglass-split me-1"></i>Extracting...</div>';
+    });
+
+    // Reset count badges
+    ['provisionsCount', 'precedentsCount', 'questionsCount', 'conclusionsCount'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = '...';
+    });
+
+    // Reset transformation display
+    var typeEl = document.getElementById('transformationType');
+    if (typeEl) typeEl.textContent = '...';
+    var detailEl = document.getElementById('transformationDetail');
+    if (detailEl) detailEl.innerHTML = '';
+
+    // Hide Phase 3 results
+    var dp = document.getElementById('decisionPointsResults');
+    if (dp) dp.style.display = 'none';
+    var dpList = document.getElementById('decisionPointsList');
+    if (dpList) dpList.innerHTML = '';
+    var p3Prov = document.getElementById('phase3ProvenanceLink');
+    if (p3Prov) p3Prov.style.display = 'none';
+
+    // Hide Phase 4 results
+    var p4 = document.getElementById('phase4Results');
+    if (p4) p4.style.display = 'none';
+
+    // Reset all substep dots
+    ['provisions', 'precedents', 'questions', 'conclusions', 'transformation', 'rich_analysis'].forEach(function(t) {
+        updateSubstepDot(t, '');
+    });
+
+    // Reset phase indicators
+    ['phase2-indicator', 'phase3-indicator', 'phase4-indicator'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+            el.classList.remove('phase-complete', 'phase-active');
+        }
+    });
+
+    // Reset Phase 3 stage badges
+    ['step-e1', 'step-e2', 'step-e3', 'step-align', 'step-llm'].forEach(function(id) {
+        var badge = document.getElementById(id);
+        if (badge) badge.className = 'badge bg-secondary mb-1';
+    });
+    ['e1Result', 'e2Result', 'e3Result', 'alignResult', 'llmResult'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '<span class="text-muted">-</span>';
+    });
+}
+
+// Handle SSE events from complete synthesis stream
+function handleCompleteSynthesisEvent(data) {
+    // Accumulate messages
+    if (data.messages) {
+        data.messages.forEach(function(msg) {
+            completeSynthMessages.push(msg);
+        });
+    }
+
+    // Clear UI on clearing stage
+    if (data.clear_ui) {
+        clearEntityLists();
+    }
+
+    // Update substep dots
+    if (data.active_dots) {
+        data.active_dots.forEach(function(d) { updateSubstepDot(d, 'active'); });
+    }
+    if (data.completed_dot) {
+        updateSubstepDot(data.completed_dot, 'complete');
+    }
+    if (data.completed_dots) {
+        data.completed_dots.forEach(function(d) { updateSubstepDot(d, 'complete'); });
+    }
+
+    // Update phase indicators
+    if (data.active_phase) {
+        var phaseEl = document.getElementById(data.active_phase + '-indicator');
+        if (phaseEl) phaseEl.classList.add('phase-active');
+    }
+    if (data.completed_phase) {
+        var phaseEl = document.getElementById(data.completed_phase + '-indicator');
+        if (phaseEl) {
+            phaseEl.classList.remove('phase-active');
+            phaseEl.classList.add('phase-complete');
+        }
+    }
+
+    // Update count badges and refresh card content from results
+    if (data.result && !data.error) {
+        switch (data.stage) {
+            case 'PROVISIONS_DONE':
+                var pc = document.getElementById('provisionsCount');
+                if (pc) pc.textContent = data.result.provisions_count || 0;
+                refreshPhase2Cards('code_provision_reference');
+                break;
+            case 'PRECEDENTS_DONE':
+                var prc = document.getElementById('precedentsCount');
+                if (prc) prc.textContent = data.result.precedents_count || 0;
+                refreshPhase2Cards('precedent_case_reference');
+                break;
+            case 'QC_DONE':
+                var qc = document.getElementById('questionsCount');
+                if (qc) qc.textContent = data.result.questions_count || 0;
+                var cc = document.getElementById('conclusionsCount');
+                if (cc) cc.textContent = data.result.conclusions_count || 0;
+                refreshPhase2Cards('ethical_question');
+                break;
+            case 'TRANSFORMATION_DONE':
+                var tt = document.getElementById('transformationType');
+                if (tt) tt.textContent = data.result.transformation_type || 'classified';
+                break;
+            case 'RICH_DONE':
+                // Mark Phase 2 complete
+                var p2 = document.getElementById('phase2-indicator');
+                if (p2) p2.classList.add('phase-complete');
+                refreshPhase2Cards('causal_normative_link');
+                break;
+        }
+    }
+
+    // Update progress display
+    updateSynthesisProgressDisplay(data);
+
+    // Handle completion
+    if (data.stage === 'COMPLETE') {
+        isProcessing = false;
+        ['phase2-indicator', 'phase3-indicator', 'phase4-indicator'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.add('phase-complete');
+        });
+        var button = document.getElementById('run-complete-synthesis-btn');
+        button.innerHTML = '<i class="bi bi-check-circle"></i> Synthesis Complete';
+        button.classList.remove('btn-primary');
+        button.classList.add('btn-success');
+        document.getElementById('synthesis-progress-text').textContent = 'Complete! Refreshing page...';
+        setTimeout(function() { window.location.reload(); }, 1500);
+    }
+
+    // Handle errors
+    if (data.error) {
+        isProcessing = false;
+        var button = document.getElementById('run-complete-synthesis-btn');
+        button.disabled = false;
+        button.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Retry';
+        document.getElementById('synthesis-progress-text').textContent = data.messages ? data.messages[0] : 'Error';
+    }
+}
+
+// Fetch Phase 2 entities from server and refresh card content
+function refreshPhase2Cards(triggerType) {
+    fetch('/scenario_pipeline/case/' + currentCaseId + '/step4/phase2_entities_json')
+        .then(function(resp) { return resp.json(); })
+        .then(function(entities) {
+            // Provisions
+            var provList = document.getElementById('provisionsEntityList');
+            var provs = entities['code_provision_reference'] || [];
+            if (provList && provs.length > 0) {
+                provList.innerHTML = provs.map(function(e) {
+                    var def = e.definition || '';
+                    if (def.length > 150) def = def.substring(0, 150) + '...';
+                    return '<div class="entity-summary-item"><strong>' + escapeHtml(e.label) + '</strong>' +
+                        (def ? '<small class="text-muted d-block">' + escapeHtml(def) + '</small>' : '') + '</div>';
+                }).join('');
+            }
+
+            // Precedents
+            var precList = document.getElementById('precedentsEntityList');
+            var precs = entities['precedent_case_reference'] || [];
+            if (precList && precs.length > 0) {
+                precList.innerHTML = precs.map(function(e) {
+                    var rdf = e.rdf || {};
+                    var citationType = rdf.citationType || '';
+                    var badgeClass = citationType === 'supporting' ? 'success' : citationType === 'distinguishing' ? 'warning' : 'info';
+                    var html = '<div class="entity-summary-item"><div><strong><i class="bi bi-journal-bookmark me-1"></i>' + escapeHtml(e.label) + '</strong>';
+                    if (citationType) html += ' <span class="badge bg-' + badgeClass + ' ms-1">' + escapeHtml(citationType) + '</span>';
+                    html += '</div>';
+                    if (rdf.principleEstablished) html += '<small class="text-muted d-block mt-1">' + escapeHtml(rdf.principleEstablished) + '</small>';
+                    html += '</div>';
+                    return html;
+                }).join('');
+            }
+
+            // Questions & Conclusions
+            var qcList = document.getElementById('questionsEntityList');
+            var questions = entities['ethical_question'] || [];
+            var conclusions = entities['ethical_conclusion'] || [];
+            if (qcList && (questions.length > 0 || conclusions.length > 0)) {
+                var html = '';
+                if (questions.length > 0) {
+                    html += '<div class="mb-2"><small class="text-muted fw-semibold">Questions (' + questions.length + ')</small></div>';
+                    html += questions.map(function(e) {
+                        var def = e.definition || '';
+                        if (def.length > 150) def = def.substring(0, 150) + '...';
+                        return '<div class="entity-summary-item"><strong>' + escapeHtml(e.label) + '</strong>' +
+                            (def ? '<small class="text-muted d-block">' + escapeHtml(def) + '</small>' : '') + '</div>';
+                    }).join('');
+                }
+                if (conclusions.length > 0) {
+                    html += '<div class="mb-2 mt-3"><small class="text-muted fw-semibold">Conclusions (' + conclusions.length + ')</small></div>';
+                    html += conclusions.map(function(e) {
+                        var def = e.definition || '';
+                        if (def.length > 150) def = def.substring(0, 150) + '...';
+                        return '<div class="entity-summary-item"><strong>' + escapeHtml(e.label) + '</strong>' +
+                            (def ? '<small class="text-muted d-block">' + escapeHtml(def) + '</small>' : '') + '</div>';
+                    }).join('');
+                }
+                qcList.innerHTML = html;
+            }
+
+            // Rich Analysis (causal links, question emergence, resolution patterns)
+            var richList = document.getElementById('rich_analysisEntityList');
+            var causal = entities['causal_normative_link'] || [];
+            var emergence = entities['question_emergence'] || [];
+            var resolution = entities['resolution_pattern'] || [];
+            if (richList && (causal.length > 0 || emergence.length > 0 || resolution.length > 0)) {
+                var html = '';
+                if (causal.length > 0) {
+                    html += '<div class="mb-2"><small class="text-muted fw-semibold">Causal-Normative Links (' + causal.length + ')</small></div>';
+                    html += causal.map(function(e) {
+                        var def = e.definition || '';
+                        if (def.length > 150) def = def.substring(0, 150) + '...';
+                        return '<div class="entity-summary-item"><strong>' + escapeHtml(e.label) + '</strong>' +
+                            (def ? '<small class="text-muted d-block">' + escapeHtml(def) + '</small>' : '') + '</div>';
+                    }).join('');
+                }
+                if (emergence.length > 0) {
+                    html += '<div class="mb-2 mt-3"><small class="text-muted fw-semibold">Question Emergence (' + emergence.length + ')</small></div>';
+                    html += emergence.map(function(e) {
+                        var def = e.definition || '';
+                        if (def.length > 150) def = def.substring(0, 150) + '...';
+                        return '<div class="entity-summary-item"><strong>' + escapeHtml(e.label) + '</strong>' +
+                            (def ? '<small class="text-muted d-block">' + escapeHtml(def) + '</small>' : '') + '</div>';
+                    }).join('');
+                }
+                if (resolution.length > 0) {
+                    html += '<div class="mb-2 mt-3"><small class="text-muted fw-semibold">Resolution Patterns (' + resolution.length + ')</small></div>';
+                    html += resolution.map(function(e) {
+                        var def = e.definition || '';
+                        if (def.length > 150) def = def.substring(0, 150) + '...';
+                        return '<div class="entity-summary-item"><strong>' + escapeHtml(e.label) + '</strong>' +
+                            (def ? '<small class="text-muted d-block">' + escapeHtml(def) + '</small>' : '') + '</div>';
+                    }).join('');
+                }
+                richList.innerHTML = html;
+            }
+        })
+        .catch(function(err) {
+            console.warn('Failed to refresh phase 2 cards:', err);
+        });
+}
+
+// Update the streaming progress display area
+function updateSynthesisProgressDisplay(data) {
+    var synthStatus = document.getElementById('synthesisStreamStatus');
+    if (!synthStatus) return;
+
+    var html = '<div class="alert alert-primary mb-0 py-2">';
+    html += '<div class="d-flex justify-content-between align-items-center mb-2">';
+    html += '<strong><i class="bi bi-gear-fill me-1"></i> Complete Synthesis</strong>';
+    if (data.progress !== undefined) {
+        html += '<span class="badge bg-primary">' + data.progress + '%</span>';
+    }
+    html += '</div>';
+
+    // Progress bar
+    if (data.progress !== undefined) {
+        html += '<div class="progress mb-2" style="height: 6px;">';
+        html += '<div class="progress-bar progress-bar-striped progress-bar-animated" style="width: ' + data.progress + '%"></div>';
+        html += '</div>';
+    }
+
+    // Message log (scrollable)
+    html += '<div class="streaming-messages" style="max-height: 200px; overflow-y: auto; font-size: 0.85em;">';
+    completeSynthMessages.forEach(function(msg, idx) {
+        var isLatest = idx === completeSynthMessages.length - 1;
+        if (isLatest) {
+            html += '<div class="mb-1 fw-bold"><i class="bi bi-arrow-right-circle-fill text-primary me-1"></i>' + escapeHtml(msg) + '</div>';
+        } else {
+            html += '<div class="mb-1 text-muted"><i class="bi bi-check-circle text-success me-1"></i>' + escapeHtml(msg) + '</div>';
+        }
+    });
+    html += '</div></div>';
+
+    synthStatus.innerHTML = html;
+
+    // Auto-scroll to bottom
+    var messagesDiv = synthStatus.querySelector('.streaming-messages');
+    if (messagesDiv) messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+// runCompleteSynthesis removed -- dispatch is now handled by the pipeline dashboard.
 async function runCompleteSynthesis() {
-    const button = document.getElementById('run-complete-synthesis-btn');
-    const progressText = document.getElementById('synthesis-progress-text');
+    window.location.href = `/cases/${currentCaseId}/pipeline`;
+    return;
+    var button = document.getElementById('run-complete-synthesis-btn');
+    var progressText = document.getElementById('synthesis-progress-text');
 
-    // Set processing flag to warn on navigation
     isProcessing = true;
-
-    // Show processing state
     button.disabled = true;
     button.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Running Complete Synthesis...';
-    progressText.textContent = 'Running all phases sequentially. This may take several minutes. Do not navigate away from this page.';
+    progressText.textContent = 'Starting synthesis pipeline...';
 
-    // Show a simple interstitial message
-    document.getElementById('provisionsPromptSection').style.display = 'block';
-    document.getElementById('provisionsPromptText').innerHTML = `
-        <div class="alert alert-info py-3">
-            <h5 class="mb-3"><i class="bi bi-hourglass-split me-2"></i>Running Complete Synthesis</h5>
-            <p class="mb-2">Executing all phases in sequence:</p>
-            <ol class="mb-2">
-                <li>Provisions (2A)</li>
-                <li>Questions & Conclusions (2B)</li>
-                <li>Transformation Classification (2C)</li>
-                <li>Rich Analysis (2D)</li>
-                <li>Phase 3: Decision Point Synthesis</li>
-                <li>Phase 4: Narrative Construction</li>
-            </ol>
-            <p class="mb-0 text-muted small">Page will refresh automatically when complete.</p>
-        </div>
-    `;
+    // Reset message accumulator
+    completeSynthMessages = [];
+
+    // Show streaming status area in pipeline overview card
+    var synthStatus = document.getElementById('synthesisStreamStatus');
+    if (synthStatus) {
+        synthStatus.style.display = 'block';
+        synthStatus.innerHTML = '<div class="alert alert-primary py-2"><i class="bi bi-hourglass-split me-1"></i> Connecting...</div>';
+    }
 
     try {
-        // Call non-streaming endpoint
-        const response = await fetch(`/scenario_pipeline/case/${currentCaseId}/run_complete_synthesis`, {
+        var response = await fetch('/scenario_pipeline/case/' + currentCaseId + '/run_complete_synthesis_stream', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -1441,52 +1600,51 @@ async function runCompleteSynthesis() {
             }
         });
 
-        const result = await response.json();
-
-        if (result.success) {
-            // Success - clear processing flag and refresh
-            isProcessing = false;
-            progressText.textContent = 'Complete! Refreshing page...';
-            button.innerHTML = '<i class="bi bi-check-circle"></i> Synthesis Complete';
-            button.classList.remove('btn-primary');
-            button.classList.add('btn-success');
-            document.getElementById('provisionsPromptText').innerHTML = `
-                <div class="alert alert-success py-3">
-                    <h5 class="mb-2"><i class="bi bi-check-circle me-2"></i>Synthesis Complete!</h5>
-                    <p class="mb-0">Refreshing page to show results...</p>
-                </div>
-            `;
-            // Refresh page to show updated state
-            setTimeout(() => {
-                window.location.reload();
-            }, 1000);
-        } else {
-            // Error - clear processing flag
-            isProcessing = false;
-            progressText.textContent = `Error: ${result.error || 'Unknown error'}`;
-            button.disabled = false;
-            button.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Retry';
-            document.getElementById('provisionsPromptText').innerHTML = `
-                <div class="alert alert-danger py-3">
-                    <h5 class="mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Synthesis Failed</h5>
-                    <p class="mb-0">${result.error || 'Unknown error'}</p>
-                    ${result.results ? '<pre class="mt-2 small">' + JSON.stringify(result.results, null, 2) + '</pre>' : ''}
-                </div>
-            `;
+        if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
         }
+
+        var reader = response.body.getReader();
+        var decoder = new TextDecoder();
+        var buffer = '';
+
+        while (true) {
+            var chunk = await reader.read();
+            if (chunk.done) break;
+
+            buffer += decoder.decode(chunk.value, { stream: true });
+            var lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                if (line.startsWith('data: ')) {
+                    try {
+                        var eventData = JSON.parse(line.substring(6));
+                        handleCompleteSynthesisEvent(eventData);
+                    } catch (e) {
+                        console.log('SSE parse error:', line);
+                    }
+                }
+            }
+        }
+
+        // Stream ended without COMPLETE event
+        if (isProcessing) {
+            isProcessing = false;
+            button.disabled = false;
+            button.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Re-run Synthesis';
+        }
+
     } catch (error) {
-        // Clear processing flag on error
         isProcessing = false;
-        console.error('Synthesis error:', error);
-        progressText.textContent = `Error: ${error.message}`;
+        console.error('Synthesis stream error:', error);
+        progressText.textContent = 'Error: ' + error.message;
         button.disabled = false;
         button.innerHTML = '<i class="bi bi-exclamation-triangle"></i> Retry';
-        document.getElementById('provisionsPromptText').innerHTML = `
-            <div class="alert alert-danger py-3">
-                <h5 class="mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Request Failed</h5>
-                <p class="mb-0">${error.message}</p>
-            </div>
-        `;
+        if (synthStatus) {
+            synthStatus.innerHTML = '<div class="alert alert-danger py-3"><h5 class="mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Connection Failed</h5><p class="mb-0">' + escapeHtml(error.message) + '</p></div>';
+        }
     }
 }
 
@@ -1522,7 +1680,7 @@ async function runPhase3Synthesis() {
 
     // Hide previous results
     document.getElementById('decisionPointsResults').style.display = 'none';
-    document.getElementById('phase3LLMAccordion').style.display = 'none';
+    document.getElementById('phase3ProvenanceLink').style.display = 'none';
 
     // Use streaming endpoint
     fetch(`/scenario_pipeline/case/${currentCaseId}/synthesize_phase3_stream`, {
@@ -1719,24 +1877,9 @@ function handlePhase3StreamingData(data) {
             listDiv.innerHTML = dpHtml;
         }
 
-        // Show LLM accordion with prompt and response
-        if (data.llm_trace) {
-            const accordion = document.getElementById('phase3LLMAccordion');
-            accordion.style.display = 'block';
-
-            // Add fallback indicator if LLM fallback was used
-            const accordionHeader = accordion.querySelector('.accordion-button');
-            if (data.used_llm_fallback && accordionHeader) {
-                accordionHeader.innerHTML = '<i class="bi bi-robot me-1"></i> LLM Analysis (Fallback Mode)';
-            }
-
-            if (data.llm_trace.prompt) {
-                document.getElementById('phase3PromptContent').textContent = data.llm_trace.prompt;
-            }
-            if (data.llm_trace.response) {
-                document.getElementById('phase3ResponseContent').textContent = data.llm_trace.response;
-            }
-        }
+        // Show provenance link (prompt/response viewable on provenance page)
+        const provLink = document.getElementById('phase3ProvenanceLink');
+        if (provLink) provLink.style.display = 'block';
 
         // Update phase indicator
         const phase3Indicator = document.getElementById('phase3-indicator');
@@ -1805,14 +1948,6 @@ async function runPhase4Narrative() {
 
     // Hide previous results
     document.getElementById('phase4Results').style.display = 'none';
-
-    // Reset LLM traces section
-    const llmSection = document.getElementById('phase4LLMSection');
-    const llmTraces = document.getElementById('phase4LLMTraces');
-    const llmCount = document.getElementById('phase4LLMCount');
-    if (llmSection) llmSection.style.display = 'none';
-    if (llmTraces) llmTraces.innerHTML = '<p class="text-muted small">LLM interactions will appear here as Phase 4 progresses...</p>';
-    if (llmCount) llmCount.textContent = '0';
 
     console.log('[Phase 4] Calling streaming endpoint...');
 
@@ -1954,61 +2089,6 @@ function handlePhase4StreamingData(data) {
         }
     }
 
-    // Display LLM traces in dedicated section (outside Narrative Elements card)
-    if (data.llm_traces && data.llm_traces.length > 0) {
-        const llmSection = document.getElementById('phase4LLMSection');
-        const llmTraces = document.getElementById('phase4LLMTraces');
-        const llmCount = document.getElementById('phase4LLMCount');
-
-        // Show the LLM section
-        if (llmSection) llmSection.style.display = 'block';
-
-        // Build HTML for each trace
-        let tracesHtml = '';
-        for (const trace of data.llm_traces) {
-            const promptText = trace.prompt || '';
-            const responseText = trace.response || '';
-
-            tracesHtml += `<div class="card mb-3 border-secondary">
-                <div class="card-header bg-secondary text-white py-2 d-flex justify-content-between align-items-center">
-                    <span><i class="bi bi-robot me-2"></i> <strong>${escapeHtml(trace.description || trace.stage)}</strong></span>
-                    <span class="badge bg-light text-dark">${escapeHtml(trace.model || 'claude-sonnet')}</span>
-                </div>
-                <div class="card-body p-0">
-                    <div class="row g-0">
-                        <div class="col-md-6 border-end">
-                            <div class="p-2">
-                                <h6 class="text-primary mb-2"><i class="bi bi-chat-right-text me-1"></i> Prompt</h6>
-                                <pre class="bg-light p-2 rounded mb-0" style="white-space: pre-wrap; font-size: 0.8rem; max-height: 300px; overflow-y: auto;">${escapeHtml(promptText)}</pre>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="p-2">
-                                <h6 class="text-success mb-2"><i class="bi bi-chat-left-text me-1"></i> Response</h6>
-                                <pre class="bg-light p-2 rounded mb-0" style="white-space: pre-wrap; font-size: 0.8rem; max-height: 300px; overflow-y: auto;">${escapeHtml(responseText)}</pre>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>`;
-        }
-
-        // Append to traces container
-        if (llmTraces) {
-            // Clear placeholder text on first trace
-            if (llmTraces.querySelector('.text-muted')) {
-                llmTraces.innerHTML = '';
-            }
-            llmTraces.innerHTML += tracesHtml;
-        }
-
-        // Update count badge
-        if (llmCount) {
-            const currentCount = parseInt(llmCount.textContent) || 0;
-            llmCount.textContent = currentCount + data.llm_traces.length;
-        }
-    }
-
     // Handle completion
     if (data.stage === 'COMPLETE' && data.result) {
         const resultsDiv = document.getElementById('phase4Results');
@@ -2037,15 +2117,6 @@ function handlePhase4StreamingData(data) {
         if (data.result.key_takeaways && data.result.key_takeaways.length > 0) {
             const takeawaysUl = document.getElementById('phase4Takeaways');
             takeawaysUl.innerHTML = data.result.key_takeaways.map(t => `<li>${escapeHtml(t)}</li>`).join('');
-        }
-
-        // Show LLM interaction count
-        if (data.llm_interactions_count) {
-            const statusHtml = `<div class="alert alert-success py-2 mb-2">
-                <i class="bi bi-check-circle-fill me-1"></i>
-                <strong>Phase 4 Complete</strong> - ${data.llm_interactions_count} LLM stages executed
-            </div>`;
-            promptText.innerHTML = statusHtml + promptText.innerHTML;
         }
 
         // Update phase indicator
@@ -2101,7 +2172,7 @@ function handleStreamingData(data) {
         } else if (data.stage.startsWith('PART_B')) {
             updatePhaseIndicator('questions');
             updatePromptSection('questions', data);
-        } else if (data.stage.startsWith('PART_C') || data.stage.includes('TRANSFORMATION')) {
+        } else if (data.stage.startsWith('PART_C') || data.stage.startsWith('PART_D') || data.stage.includes('TRANSFORMATION')) {
             updatePhaseIndicator('transformation');
             updatePromptSection('transformation', data);
         } else if (data.stage.includes('RICH') || data.stage.includes('ANALYSIS')) {
@@ -2122,9 +2193,13 @@ function handleStreamingData(data) {
         document.getElementById('conclusionsCount').textContent = data.result.conclusion_count || 0;
         markTaskComplete('questions');
         markTaskComplete('conclusions');
-    } else if (data.stage === 'PART_C_COMPLETE' || data.stage === 'TRANSFORMATION_COMPLETE') {
+    } else if (data.stage === 'PART_D_COMPLETE' || data.stage === 'TRANSFORMATION_COMPLETE') {
         if (data.result && data.result.transformation_type) {
             document.getElementById('transformationType').textContent = data.result.transformation_type;
+        } else if (data.messages && data.messages.length > 0) {
+            // Run-all sends type in messages: "Transformation: stalemate"
+            var match = data.messages[0].match(/Transformation:\s*(\w+)/);
+            if (match) document.getElementById('transformationType').textContent = match[1];
         }
         markTaskComplete('transformation');
     } else if (data.stage === 'COMPLETE') {
@@ -2151,82 +2226,34 @@ const streamingMessages = {
     narrative: []
 };
 
-// Update prompt section with streaming messages (accumulates)
+// Update stream status area with run-all progress messages
 function updatePromptSection(taskType, data) {
-    const promptSection = document.getElementById(`${taskType}PromptSection`);
-    const promptText = document.getElementById(`${taskType}PromptText`);
+    const streamStatus = document.getElementById(`${taskType}StreamStatus`);
+    if (!streamStatus) return;
 
-    if (promptSection && promptText) {
-        promptSection.style.display = 'block';
+    streamStatus.style.display = 'block';
 
-        // Accumulate messages
-        if (data.messages) {
-            data.messages.forEach(msg => {
-                if (!streamingMessages[taskType].includes(msg)) {
-                    streamingMessages[taskType].push(msg);
-                }
-            });
-        }
-
-        // Build the display with all accumulated messages
-        let html = '<div class="alert alert-info mb-2 py-2">';
-        html += '<strong><i class="bi bi-gear-fill me-1"></i> Processing:</strong>';
-        html += '<div class="streaming-messages mt-2" style="max-height: 200px; overflow-y: auto;">';
-
-        streamingMessages[taskType].forEach((msg, idx) => {
-            const isLatest = idx === streamingMessages[taskType].length - 1;
-            html += `<div class="mb-1 ${isLatest ? 'fw-bold' : 'text-muted small'}">
-                <i class="bi bi-${isLatest ? 'arrow-right-circle-fill text-primary' : 'check-circle text-success'} me-1"></i>
-                ${escapeHtml(msg)}
-            </div>`;
+    // Accumulate messages
+    if (data.messages) {
+        data.messages.forEach(msg => {
+            if (!streamingMessages[taskType].includes(msg)) {
+                streamingMessages[taskType].push(msg);
+            }
         });
+    }
 
-        html += '</div>';
-
-        // Show progress bar if available
-        if (data.progress) {
-            html += `<div class="progress mt-2" style="height: 6px;">
-                <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: ${data.progress}%"></div>
-            </div>`;
-        }
-
-        html += '</div>';
-
-        promptText.innerHTML = html;
-
-        // Auto-scroll to show latest message
-        const messagesDiv = promptText.querySelector('.streaming-messages');
-        if (messagesDiv) {
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        }
+    // Show latest message as a compact status line
+    const latest = streamingMessages[taskType][streamingMessages[taskType].length - 1];
+    if (latest) {
+        streamStatus.innerHTML = `<div class="alert alert-info py-2 mb-2 small">
+            <i class="bi bi-gear-fill me-1"></i> ${escapeHtml(latest)}
+        </div>`;
     }
 }
 
-// Show LLM trace in prompt/response sections
+// LLM traces for Phase 2 tasks are available in the Provenance view
 function showLLMTrace(stage, trace) {
-    // Determine which section to update based on stage
-    let taskType = 'provisions';
-    if (stage.includes('QUESTION')) taskType = 'questions';
-    else if (stage.includes('CONCLUSION')) taskType = 'conclusions';
-    else if (stage.includes('TRANSFORMATION')) taskType = 'transformation';
-
-    const promptSection = document.getElementById(`${taskType}PromptSection`);
-    const promptText = document.getElementById(`${taskType}PromptText`);
-    const resultsSection = document.getElementById(`${taskType}Results`);
-    const resultsContent = document.getElementById(`${taskType}ResultsContent`);
-
-    if (promptSection && promptText && trace.prompt) {
-        promptSection.style.display = 'block';
-        // Add the actual prompt
-        const promptHtml = `<div class="alert alert-success mb-2 py-1 small">LLM call: ${stage}</div>
-            <pre class="prompt-text-content">${escapeHtml(trace.prompt)}</pre>`;
-        promptText.innerHTML = promptHtml;
-    }
-
-    if (resultsSection && resultsContent && trace.response) {
-        resultsSection.style.display = 'block';
-        resultsContent.innerHTML = `<pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f8f9fa; padding: 1rem; border-radius: 0.5rem; max-height: 300px; overflow-y: auto;">${escapeHtml(trace.response)}</pre>`;
-    }
+    // No-op: prompt/response details shown in provenance, not inline
 }
 
 // Mark a task button as complete (shows Re-run)
@@ -2417,60 +2444,7 @@ function displayPhase4Data(data) {
         button.title = '';
     }
 
-    // Display saved LLM traces if available
-    if (data.llm_traces && data.llm_traces.length > 0) {
-        displaySavedLLMTraces(data.llm_traces);
-    }
-
     console.log('Phase 4 results displayed');
-}
-
-// Display saved LLM traces in the LLM Interactions section
-function displaySavedLLMTraces(traces) {
-    const llmSection = document.getElementById('phase4LLMSection');
-    const llmTracesDiv = document.getElementById('phase4LLMTraces');
-    const llmCount = document.getElementById('phase4LLMCount');
-
-    if (!llmSection || !llmTracesDiv) return;
-
-    // Show the section
-    llmSection.style.display = 'block';
-
-    // Build HTML for traces
-    let tracesHtml = '';
-    for (const trace of traces) {
-        const promptText = trace.prompt || '';
-        const responseText = trace.response || '';
-
-        tracesHtml += `<div class="card mb-3 border-secondary">
-            <div class="card-header bg-secondary text-white py-2 d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-robot me-2"></i> <strong>${escapeHtml(trace.description || trace.stage)}</strong></span>
-                <span class="badge bg-light text-dark">${escapeHtml(trace.model || 'claude-sonnet')}</span>
-            </div>
-            <div class="card-body p-0">
-                <div class="row g-0">
-                    <div class="col-md-6 border-end">
-                        <div class="p-2">
-                            <h6 class="text-primary mb-2"><i class="bi bi-chat-right-text me-1"></i> Prompt</h6>
-                            <pre class="bg-light p-2 rounded mb-0" style="white-space: pre-wrap; font-size: 0.8rem; max-height: 300px; overflow-y: auto;">${escapeHtml(promptText)}</pre>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="p-2">
-                            <h6 class="text-success mb-2"><i class="bi bi-chat-left-text me-1"></i> Response</h6>
-                            <pre class="bg-light p-2 rounded mb-0" style="white-space: pre-wrap; font-size: 0.8rem; max-height: 300px; overflow-y: auto;">${escapeHtml(responseText)}</pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>`;
-    }
-
-    // Set traces HTML
-    llmTracesDiv.innerHTML = tracesHtml;
-
-    // Update count
-    if (llmCount) llmCount.textContent = traces.length;
 }
 
 function loadPhase3Results() {
@@ -2535,29 +2509,18 @@ function loadPhase3Results() {
                     document.getElementById('step-e3').className = 'badge bg-success mb-1';
                     document.getElementById('e3Result').textContent = `${data.e3_candidates} candidates`;
                 }
+                if (data.high_alignment_count !== undefined) {
+                    document.getElementById('step-align').className = 'badge bg-success mb-1';
+                    document.getElementById('alignResult').textContent = `${data.high_alignment_count} aligned`;
+                }
                 if (data.canonical_count > 0) {
                     document.getElementById('step-llm').className = 'badge bg-success mb-1';
                     document.getElementById('llmResult').textContent = `${data.canonical_count} decision pts`;
                 }
 
-                // Show LLM trace if available
-                if (data.llm_trace) {
-                    const accordion = document.getElementById('phase3LLMAccordion');
-                    if (accordion) {
-                        accordion.style.display = 'block';
-                        if (data.llm_trace.prompt) {
-                            document.getElementById('phase3PromptContent').textContent = data.llm_trace.prompt;
-                        }
-                        if (data.llm_trace.response) {
-                            document.getElementById('phase3ResponseContent').textContent = data.llm_trace.response;
-                        }
-                    }
-                }
-
-                // Show synthesis trace (MCP resolution info) if available
-                if (data.synthesis_trace) {
-                    displaySynthesisTrace(data.synthesis_trace);
-                }
+                // Show provenance link (prompt/response viewable on provenance page)
+                const provLink = document.getElementById('phase3ProvenanceLink');
+                if (provLink) provLink.style.display = 'block';
 
                 // Mark phase indicator as complete
                 const phase3Indicator = document.getElementById('phase3-indicator');
@@ -2596,100 +2559,6 @@ function enablePhase4() {
     }
 }
 
-// Display synthesis trace/provenance information
-function displaySynthesisTrace(trace) {
-    const container = document.getElementById('phase3SynthesisTrace');
-    if (!container || !trace) return;
-
-    let html = '<div class="small">';
-
-    // Timing info
-    if (trace.synthesis_started || trace.synthesis_completed) {
-        html += '<div class="mb-2"><strong><i class="bi bi-clock me-1"></i>Timing</strong>';
-        if (trace.synthesis_started) html += `<br>Started: ${trace.synthesis_started}`;
-        if (trace.synthesis_completed) html += `<br>Completed: ${trace.synthesis_completed}`;
-        html += '</div>';
-    }
-
-    // Entity Resolution (MCP info)
-    if (trace.entity_resolution) {
-        const er = trace.entity_resolution;
-        html += '<div class="mb-2 p-2 bg-light rounded">';
-        html += '<strong><i class="bi bi-link-45deg me-1"></i>Entity Resolution (MCP)</strong>';
-        html += `<div class="mt-1">`;
-        html += `<span class="badge bg-success me-1">${er.mcp_resolved_count || 0} from MCP</span>`;
-        html += `<span class="badge bg-warning me-1">${er.local_resolved_count || 0} from local</span>`;
-        html += `<span class="badge bg-secondary">${er.entities_not_found || 0} not found</span>`;
-        html += `</div>`;
-        if (er.mcp_server_url) {
-            html += `<small class="text-muted">Server: ${er.mcp_server_url}</small>`;
-        }
-
-        // Show resolved entities
-        if (er.entities_resolved && er.entities_resolved.length > 0) {
-            html += '<details class="mt-2"><summary class="text-primary" style="cursor: pointer;">Resolved Entities</summary>';
-            html += '<ul class="list-unstyled mt-1 ms-2">';
-            er.entities_resolved.forEach(e => {
-                const srcBadge = e.source === 'mcp' ? 'success' : e.source === 'local' ? 'warning' : 'secondary';
-                const icon = e.found ? 'check-circle' : 'x-circle';
-                html += `<li class="mb-1">
-                    <i class="bi bi-${icon} text-${e.found ? 'success' : 'danger'} me-1"></i>
-                    <span class="badge bg-${srcBadge} me-1">${e.source}</span>
-                    <strong>${e.label}</strong> <small class="text-muted">(${e.entity_type})</small>
-                </li>`;
-            });
-            html += '</ul></details>';
-        }
-        html += '</div>';
-    }
-
-    // Algorithmic Composition
-    if (trace.algorithmic_composition) {
-        const ac = trace.algorithmic_composition;
-        html += '<div class="mb-2">';
-        html += '<strong><i class="bi bi-gear me-1"></i>Algorithmic Composition</strong>';
-        html += `<br>Method: ${ac.method || 'E1-E3'}`;
-        html += `<br>Candidates: ${ac.candidates_count || 0}`;
-        html += '</div>';
-    }
-
-    // Q&C Alignment
-    if (trace.qc_alignment) {
-        const qc = trace.qc_alignment;
-        html += '<div class="mb-2">';
-        html += '<strong><i class="bi bi-check2-square me-1"></i>Q&C Alignment</strong>';
-        html += `<br>High alignment (&gt;0.5): ${qc.high_alignment_count || 0}`;
-        if (qc.top_scores && qc.top_scores.length > 0) {
-            html += '<br>Top scores: ';
-            qc.top_scores.slice(0, 3).forEach(s => {
-                html += `<span class="badge bg-info me-1">${s.candidate_id}: ${(s.score * 100).toFixed(0)}%</span>`;
-            });
-        }
-        html += '</div>';
-    }
-
-    // LLM Refinement
-    if (trace.llm_refinement && trace.llm_refinement.model) {
-        const llm = trace.llm_refinement;
-        html += '<div class="mb-2">';
-        html += '<strong><i class="bi bi-robot me-1"></i>LLM Refinement</strong>';
-        html += `<br>Model: ${llm.model}`;
-        html += `<br>Prompt: ${llm.prompt_length || 0} chars, Response: ${llm.response_length || 0} chars`;
-        html += '</div>';
-    }
-
-    // Output
-    if (trace.output) {
-        html += '<div class="mb-2">';
-        html += '<strong><i class="bi bi-box-arrow-right me-1"></i>Output</strong>';
-        html += `<br>Decision points produced: <span class="badge bg-primary">${trace.output.canonical_points_produced || 0}</span>`;
-        html += '</div>';
-    }
-
-    html += '</div>';
-    container.innerHTML = html;
-}
-
 // Load saved Phase 4 results via API
 function loadSavedPhase4Results() {
     fetch(`/scenario_pipeline/case/${currentCaseId}/get_phase4_data`)
@@ -2706,6 +2575,7 @@ function loadSavedPhase4Results() {
 function updateSubstepDot(taskType, status) {
     const dotMapping = {
         'provisions': 'p2-provisions',
+        'precedents': 'p2-precedents',
         'questions': 'p2-questions',
         'conclusions': 'p2-conclusions',
         'transformation': 'p2-transformation',
@@ -2726,11 +2596,11 @@ function updateSubstepDot(taskType, status) {
 }
 
 function loadSavedPrompts() {
-    const tasks = ['provisions', 'questions', 'conclusions', 'transformation', 'rich_analysis'];
+    const tasks = ['provisions', 'precedents', 'questions', 'conclusions', 'transformation', 'rich_analysis'];
     const completedTasks = new Set();
 
     // Track completed tasks and update phase2 indicator when core tasks complete
-    // Core tasks: transformation (2C) and rich_analysis (2D) indicate Phase 2 is done
+    // Core tasks: transformation (2D) and rich_analysis (2E) indicate Phase 2 is done
     function checkPhase2Complete() {
         const coreTasks = ['transformation', 'rich_analysis'];
         const coreComplete = coreTasks.every(t => completedTasks.has(t));
@@ -2750,32 +2620,9 @@ function loadSavedPrompts() {
             .then(response => response.json())
             .then(data => {
                 if (data.success && data.prompt_text) {
-                    const promptSection = document.getElementById(`${task}PromptSection`);
-                    const promptText = document.getElementById(`${task}PromptText`);
-                    const resultsSection = document.getElementById(`${task}Results`);
-                    const resultsContent = document.getElementById(`${task}ResultsContent`);
-
-                    if (promptSection && promptText) {
-                        promptSection.style.display = 'block';
-                        // Format prompt like streaming completion does
-                        let html = '<div class="alert alert-success mb-2 py-2">';
-                        html += '<strong><i class="bi bi-check-circle-fill me-1"></i> Saved Extraction:</strong>';
-                        if (data.timestamp) {
-                            html += `<small class="text-muted ms-2">${new Date(data.timestamp).toLocaleString()}</small>`;
-                        }
-                        html += '</div>';
-                        html += `<pre class="prompt-text-content">${escapeHtml(data.prompt_text)}</pre>`;
-                        promptText.innerHTML = html;
-                    }
-
-                    if (resultsSection && resultsContent && data.raw_response) {
-                        resultsSection.style.display = 'block';
-                        resultsContent.innerHTML = `<pre style="white-space: pre-wrap; word-wrap: break-word; background-color: #f8f9fa; padding: 1rem; border-radius: 0.5rem; max-height: 500px; overflow-y: auto;">${escapeHtml(data.raw_response)}</pre>`;
-                    }
-
                     // Mark button as done with Re-run styling
                     const button = document.getElementById(`extract${capitalizeFirst(task)}Btn`);
-                    if (button && data.prompt_text) {
+                    if (button) {
                         button.innerHTML = '<i class="bi bi-arrow-clockwise"></i> Re-run';
                         button.classList.remove('btn-secondary', 'btn-warning', 'btn-success', 'btn-info');
                         button.classList.add('btn-outline-success');
@@ -2790,5 +2637,7 @@ function loadSavedPrompts() {
             .catch(error => console.log(`No saved prompt for ${task}`));
     });
 }
+
+// Commit functionality moved to /step4/entities page
 </script>
 {% endblock %}

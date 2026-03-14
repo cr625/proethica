@@ -20,9 +20,9 @@ class LLMConfig:
     """
 
     # Model selection
-    default_model: str = "claude-sonnet-4-5-20250929"
-    fast_model: str = "claude-haiku-4-5-20251022"
-    powerful_model: str = "claude-opus-4-5-20251101"
+    default_model: str = "claude-sonnet-4-6"
+    fast_model: str = "claude-haiku-4-5-20251001"
+    powerful_model: str = "claude-opus-4-6"
 
     # Timeout configuration (addresses Sonnet 4.5 timeout issues documented in CLAUDE.md)
     connect_timeout: float = 10.0
@@ -64,7 +64,7 @@ class LLMConfig:
             LLM_TRACK_USAGE: Enable usage tracking (default true)
             LLM_LOG_REQUESTS: Enable request logging (default false)
         """
-        from models import ModelConfig
+        from model_config import ModelConfig
 
         return cls(
             default_model=os.getenv("LLM_DEFAULT_MODEL") or ModelConfig.get_default_model(),

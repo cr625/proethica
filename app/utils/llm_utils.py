@@ -5,10 +5,33 @@ Utility functions for LLM interactions.
 import os
 import re
 import json
+import logging
 import importlib
 import importlib.metadata
 from typing import Any, Optional, Dict
 from flask import current_app
+
+logger = logging.getLogger(__name__)
+
+
+def streaming_completion(client, model: str, max_tokens: int, prompt: str,
+                         temperature: float = 0.1) -> str:
+    """Call Anthropic API with streaming to prevent WSL2 TCP idle timeout.
+
+    WSL2 kills TCP connections after ~60s of no data.  Non-streaming calls
+    that take longer than 60s to process on the server side will fail.
+    Streaming keeps data flowing throughout the request.
+
+    Returns the full response text.
+    """
+    with client.messages.stream(
+        model=model,
+        max_tokens=max_tokens,
+        temperature=temperature,
+        messages=[{"role": "user", "content": prompt}],
+    ) as stream:
+        response = stream.get_final_message()
+    return response.content[0].text
 
 def extract_json_from_response(response_text: str) -> Dict[str, Any]:
     """
@@ -92,15 +115,11 @@ def get_llm_client():
             # Determine Anthropic API version using multiple methods for reliability
             try:
                 try:
-                    import pkg_resources
-                    anthropic_version = pkg_resources.get_distribution("anthropic").version
+                    anthropic_version = importlib.metadata.version("anthropic")
                 except Exception:
-                    try:
-                        anthropic_version = importlib.metadata.version("anthropic")
-                    except Exception:
-                        anthropic_version = "unknown"
+                    anthropic_version = "unknown"
                         
-                client = anthropic.Anthropic(api_key=api_key)
+                client = anthropic.Anthropic(api_key=api_key, timeout=180.0)
                 
                 # Add version info to client for easier compatibility checks
                 # Current version structure:
@@ -124,13 +143,13 @@ def get_llm_client():
                         client.available_models = available_models
                     else:
                         # Default models
-                        from models import ModelConfig
-                        client.available_models = [ModelConfig.CLAUDE_MODELS["sonnet-4"], ModelConfig.CLAUDE_MODELS["opus-4"], ModelConfig.CLAUDE_MODELS["haiku"]]
+                        from model_config import ModelConfig
+                        client.available_models = [ModelConfig.CLAUDE_MODELS["sonnet-4.6"], ModelConfig.CLAUDE_MODELS["opus-4.6"], ModelConfig.CLAUDE_MODELS["haiku-4.5"]]
                 except Exception:
                     # Fallback if models check fails
-                    from models import ModelConfig
+                    from model_config import ModelConfig
                     preferred_model = ModelConfig.get_default_model()
-                    client.available_models = [preferred_model, ModelConfig.CLAUDE_MODELS["sonnet-4"], ModelConfig.CLAUDE_MODELS["opus-4"]]
+                    client.available_models = [preferred_model, ModelConfig.CLAUDE_MODELS["sonnet-4.6"], ModelConfig.CLAUDE_MODELS["opus-4.6"]]
                     
                 model_list = ", ".join(client.available_models[:3]) + ("..." if len(client.available_models) > 3 else "")
                 print(f"Initialized Anthropic client version {anthropic_version} ({client.api_version}) with models: {model_list}")

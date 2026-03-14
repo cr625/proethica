@@ -1,8 +1,9 @@
 """
 Multi-Factor Similarity Service for Precedent Discovery
 
-Implements CBR-RAG hybrid similarity approach with LLM-based
-dynamic weight adjustment.
+Implements CBR-RAG hybrid similarity approach with fixed heuristic weights.
+Dynamic weight adjustment is planned as future work (see FUTURE WORK section
+at the bottom of this file).
 
 References:
 - CBR-RAG (Wiratunga et al., 2024): https://aclanthology.org/2024.lrec-main.939/
@@ -18,6 +19,7 @@ from dataclasses import dataclass, field
 from sqlalchemy import text
 
 from app import db
+from model_config import ModelConfig
 
 logger = logging.getLogger(__name__)
 
@@ -63,14 +65,15 @@ class PrecedentSimilarityService:
         'principle_overlap': 0.10
     }
 
-    # Component-aware weights - uses combined_embedding which aggregates
-    # all 9 components with their ethical importance weights
+    # Component-aware weights - uses per-component embeddings (R, P, O, S, Rs, A, E, Ca, Cs)
+    # Outcome is displayed post-retrieval but excluded from ranking,
+    # consistent with legal CBR practice (HYPO/CATO) where retrieval
+    # should surface both supporting and distinguishing cases.
+    # Principle tensions removed (always zero across all cases).
     COMPONENT_AWARE_WEIGHTS = {
-        'component_similarity': 0.40,  # Uses combined_embedding (9-component weighted)
-        'provision_overlap': 0.25,
-        'outcome_alignment': 0.15,
-        'tag_overlap': 0.10,
-        'principle_overlap': 0.10
+        'component_similarity': 0.50,  # D-tuple 9-component weighted embedding
+        'provision_overlap': 0.30,     # NSPE Code section overlap (Jaccard)
+        'tag_overlap': 0.20,           # Subject tag overlap (Jaccard)
     }
 
     def __init__(self, llm_client=None):
@@ -78,7 +81,9 @@ class PrecedentSimilarityService:
         Initialize the similarity service.
 
         Args:
-            llm_client: Optional LLM client for dynamic weight adjustment
+            llm_client: Reserved for future dynamic weight adjustment. Not
+                used in current implementation. The retrieval path is fully
+                deterministic with fixed weights.
         """
         self.llm_client = llm_client
 
@@ -153,6 +158,17 @@ class PrecedentSimilarityService:
 
             component_scores['component_similarity'] = (
                 comp_weighted_sum / comp_total_weight if comp_total_weight > 0 else 0.0
+            )
+
+            # Compute section-based scores as supplementary comparison data
+            # (not included in weighted score)
+            component_scores['facts_similarity'] = self._cosine_similarity(
+                source_features.get('facts_embedding'),
+                target_features.get('facts_embedding')
+            )
+            component_scores['discussion_similarity'] = self._cosine_similarity(
+                source_features.get('discussion_embedding'),
+                target_features.get('discussion_embedding')
             )
         else:
             # Section-based mode: use separate embeddings
@@ -290,7 +306,7 @@ class PrecedentSimilarityService:
 
         try:
             response = self.llm_client.messages.create(
-                model="claude-sonnet-4-20250514",
+                model=ModelConfig.get_claude_model("default"),
                 max_tokens=500,
                 temperature=0.1,
                 messages=[{"role": "user", "content": prompt}]
@@ -322,6 +338,7 @@ class PrecedentSimilarityService:
                 outcome_alignment,
                 tag_overlap,
                 principle_overlap,
+                component_similarity,
                 overall_similarity,
                 weights_used,
                 computation_method
@@ -334,6 +351,7 @@ class PrecedentSimilarityService:
                 :outcome_alignment,
                 :tag_overlap,
                 :principle_overlap,
+                :component_similarity,
                 :overall_similarity,
                 :weights_used,
                 :computation_method
@@ -345,8 +363,10 @@ class PrecedentSimilarityService:
                 outcome_alignment = EXCLUDED.outcome_alignment,
                 tag_overlap = EXCLUDED.tag_overlap,
                 principle_overlap = EXCLUDED.principle_overlap,
+                component_similarity = EXCLUDED.component_similarity,
                 overall_similarity = EXCLUDED.overall_similarity,
                 weights_used = EXCLUDED.weights_used,
+                computation_method = EXCLUDED.computation_method,
                 computed_at = CURRENT_TIMESTAMP
         """)
 
@@ -359,9 +379,10 @@ class PrecedentSimilarityService:
             'outcome_alignment': result.component_scores.get('outcome_alignment', 0),
             'tag_overlap': result.component_scores.get('tag_overlap', 0),
             'principle_overlap': result.component_scores.get('principle_overlap', 0),
+            'component_similarity': result.component_scores.get('component_similarity', 0),
             'overall_similarity': result.overall_similarity,
             'weights_used': json.dumps(result.weights_used),
-            'computation_method': 'static_weights'
+            'computation_method': result.method or 'static_weights'
         })
         db.session.commit()
 
@@ -574,6 +595,31 @@ class PrecedentSimilarityService:
         principles_b = extract_principles(tensions_b)
 
         return self._calculate_jaccard_similarity(principles_a, principles_b)
+
+    # ============================================================
+    # FUTURE WORK: LLM-Based Dynamic Weight Adjustment
+    # ============================================================
+    # These methods are not called by calculate_similarity() and
+    # are not part of the current retrieval path. The ICCBR 2026
+    # paper validates retrieval with fixed heuristic weights only.
+    #
+    # The research direction: case-specific weight profiles where
+    # a case about competence boundaries weights Capabilities
+    # higher than the default 0.07, or a case about conflicting
+    # obligations weights Obligations and Constraints higher.
+    #
+    # Three calibration approaches to evaluate in future work:
+    #   1. Learn weights from the citation network (93 source
+    #      cases, 228 edges provide supervised signal)
+    #   2. Calibrate against expert similarity judgments (paired
+    #      comparison study with domain experts)
+    #   3. LLM-based dynamic adjustment at query time (the
+    #      approach sketched in these methods)
+    #
+    # A head-to-head comparison of fixed vs. citation-calibrated
+    # vs. LLM-dynamic weights would be a full experiment suitable
+    # for a follow-up paper.
+    # ============================================================
 
     def _build_weight_prompt(self, features: Dict, focus: Optional[str]) -> str:
         """Build prompt for LLM weight determination."""

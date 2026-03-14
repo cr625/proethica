@@ -23,6 +23,8 @@ Usage:
     )
 """
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
 from celery_config import get_celery
 from app import db
 from app.models.pipeline_run import PipelineRun, PIPELINE_STATUS
@@ -32,7 +34,6 @@ from datetime import datetime
 import logging
 import traceback
 import uuid
-import json
 import re
 
 logger = logging.getLogger(__name__)
@@ -80,241 +81,80 @@ def get_case_sections(case_id: int) -> dict:
     }
 
 
-def run_extraction(extractor_class, case_text: str, case_id: int,
-                   section_type: str, entity_type: str, step_number: int = 1) -> dict:
+def run_extraction(case_text: str, case_id: int,
+                   section_type: str, entity_type: str, step_number: int = 1,
+                   extractor_class=None) -> dict:
     """
-    Run a single extraction and return results.
+    Run a single extraction using the shared concept extraction service.
 
-    Also saves the prompt and response to the database for persistence,
-    and stores extracted entities to TemporaryRDFStorage for entity review.
+    Thin wrapper around extract_concept() that returns counts for Celery
+    task compatibility.
 
     Args:
-        extractor_class: The extractor class to instantiate
         case_text: Text to extract from
         case_id: Case ID
         section_type: 'facts' or 'discussion'
-        entity_type: Type of entity being extracted
+        entity_type: Type of entity being extracted (roles, states, etc.)
         step_number: Pipeline step number (1, 2, or 3)
+        extractor_class: Deprecated, ignored.
 
     Returns:
-        dict with extraction results
+        dict with extraction result counts
     """
-    from app.models.extraction_prompt import ExtractionPrompt
-    from app.models import TemporaryRDFStorage
-    from app.services.rdf_extraction_converter import RDFExtractionConverter
+    from app.services.extraction.concept_extraction_service import extract_concept
 
-    # Generate unique session ID to link prompt and entities
-    session_id = str(uuid.uuid4())
-
-    extractor = extractor_class()
-
-    if entity_type == 'roles':
-        classes, individuals = extractor.extract_dual_roles(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'states':
-        classes, individuals = extractor.extract_dual_states(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'resources':
-        classes, individuals = extractor.extract_dual_resources(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'principles':
-        classes, individuals = extractor.extract_dual_principles(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'obligations':
-        classes, individuals = extractor.extract_dual_obligations(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'constraints':
-        classes, individuals = extractor.extract_dual_constraints(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'capabilities':
-        classes, individuals = extractor.extract_dual_capabilities(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'actions':
-        classes, individuals = extractor.extract_dual_actions(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'events':
-        classes, individuals = extractor.extract_dual_events(
-            case_text=case_text, case_id=case_id, section_type=section_type
-        )
-    elif entity_type == 'actions_events':
-        action_classes, action_individuals, event_classes, event_individuals = \
-            extractor.extract_dual_actions_events(
-                case_text=case_text, case_id=case_id, section_type=section_type
-            )
-
-        # Save prompt and response for actions_events with session_id
-        raw_response = extractor.last_raw_response
-        prompt_text = extractor.last_prompt or f"[Automated Pipeline] {entity_type} extraction for case {case_id}, {section_type}"
-        try:
-            ExtractionPrompt.save_prompt(
-                case_id=case_id,
-                concept_type='actions_events',
-                prompt_text=prompt_text,
-                raw_response=raw_response,
-                step_number=step_number,
-                section_type=section_type,
-                llm_model='claude-sonnet-4-20250514',
-                extraction_session_id=session_id,
-                results_summary={
-                    'action_classes': len(action_classes),
-                    'action_individuals': len(action_individuals),
-                    'event_classes': len(event_classes),
-                    'event_individuals': len(event_individuals)
-                }
-            )
-        except Exception as e:
-            logger.warning(f"Could not save extraction prompt: {e}")
-
-        # Store actions_events to TemporaryRDFStorage
-        try:
-            if raw_response:
-                raw_data = _parse_raw_response(raw_response)
-                rdf_converter = RDFExtractionConverter()
-                rdf_converter.convert_actions_events_extraction_to_rdf(raw_data, case_id)
-                rdf_data = rdf_converter.get_temporary_triples()
-                TemporaryRDFStorage.store_extraction_results(
-                    case_id=case_id,
-                    extraction_session_id=session_id,
-                    extraction_type='actions_events',
-                    rdf_data=rdf_data,
-                    extraction_model='claude-sonnet-4-20250514',
-                    provenance_data={'section_type': section_type}
-                )
-                logger.info(f"Stored actions_events RDF entities for case {case_id}, session {session_id}, section_type={section_type}")
-        except Exception as e:
-            logger.warning(f"Could not store actions_events RDF: {e}")
-
-        return {
-            'action_classes': len(action_classes),
-            'action_individuals': len(action_individuals),
-            'event_classes': len(event_classes),
-            'event_individuals': len(event_individuals),
-            'raw_response': raw_response
-        }
-    else:
-        raise ValueError(f"Unknown entity type: {entity_type}")
-
-    # Save prompt and response to database with session_id
-    raw_response = extractor.last_raw_response
-    prompt_text = extractor.last_prompt or f"[Automated Pipeline] {entity_type} extraction for case {case_id}, {section_type}"
-    try:
-        ExtractionPrompt.save_prompt(
-            case_id=case_id,
-            concept_type=entity_type,
-            prompt_text=prompt_text,
-            raw_response=raw_response,
-            step_number=step_number,
-            section_type=section_type,
-            llm_model='claude-sonnet-4-20250514',
-            extraction_session_id=session_id,
-            results_summary={
-                'classes': len(classes),
-                'individuals': len(individuals)
-            }
-        )
-    except Exception as e:
-        logger.warning(f"Could not save extraction prompt: {e}")
-
-    # Store entities to TemporaryRDFStorage for entity review
-    try:
-        if raw_response:
-            raw_data = _parse_raw_response(raw_response)
-            rdf_converter = RDFExtractionConverter()
-
-            # Use appropriate converter method based on entity type
-            if entity_type == 'roles':
-                rdf_converter.convert_extraction_to_rdf(raw_data, case_id, section_type=section_type, pass_number=step_number)
-            elif entity_type == 'states':
-                rdf_converter.convert_states_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'resources':
-                rdf_converter.convert_resources_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'principles':
-                rdf_converter.convert_principles_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'obligations':
-                rdf_converter.convert_obligations_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'constraints':
-                rdf_converter.convert_constraints_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'capabilities':
-                rdf_converter.convert_capabilities_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'actions':
-                rdf_converter.convert_actions_extraction_to_rdf(raw_data, case_id)
-            elif entity_type == 'events':
-                rdf_converter.convert_events_extraction_to_rdf(raw_data, case_id)
-
-            rdf_data = rdf_converter.get_temporary_triples()
-            TemporaryRDFStorage.store_extraction_results(
-                case_id=case_id,
-                extraction_session_id=session_id,
-                extraction_type=entity_type,
-                rdf_data=rdf_data,
-                extraction_model='claude-sonnet-4-20250514',
-                provenance_data={'section_type': section_type}
-            )
-            logger.info(f"Stored {entity_type} RDF entities for case {case_id}, session {session_id}, section_type={section_type}")
-    except Exception as e:
-        logger.warning(f"Could not store {entity_type} RDF: {e}")
+    result = extract_concept(
+        case_text=case_text,
+        case_id=case_id,
+        concept_type=entity_type,
+        section_type=section_type,
+        step_number=step_number,
+    )
 
     return {
-        'classes': len(classes),
-        'individuals': len(individuals),
-        'raw_response': raw_response
+        'classes': len(result.classes),
+        'individuals': len(result.individuals),
     }
 
 
-def _parse_raw_response(raw_response: str) -> dict:
-    """Parse raw LLM response JSON, handling mixed text/JSON responses."""
-    try:
-        return json.loads(raw_response)
-    except json.JSONDecodeError:
-        # Try to extract JSON from mixed response
-        json_match = re.search(r'\{[\s\S]*\}', raw_response)
-        if json_match:
-            return json.loads(json_match.group())
-        raise ValueError("Could not extract JSON from LLM response")
+def run_extraction_parallel(entity_types, case_text, case_id, section_type,
+                            step_number, max_workers=3):
+    """
+    Run multiple entity type extractions in parallel using ThreadPoolExecutor.
 
+    Mirrors the parallelization pattern from step1_enhanced.py and
+    step2_enhanced.py SSE routes. Each thread gets its own Flask app context.
 
-def get_extractor_class(entity_type: str):
-    """Get the extractor class for an entity type."""
-    if entity_type == 'roles':
-        from app.services.extraction.dual_role_extractor import DualRoleExtractor
-        return DualRoleExtractor
-    elif entity_type == 'states':
-        from app.services.extraction.dual_states_extractor import DualStatesExtractor
-        return DualStatesExtractor
-    elif entity_type == 'resources':
-        from app.services.extraction.dual_resources_extractor import DualResourcesExtractor
-        return DualResourcesExtractor
-    elif entity_type == 'principles':
-        from app.services.extraction.dual_principles_extractor import DualPrinciplesExtractor
-        return DualPrinciplesExtractor
-    elif entity_type == 'obligations':
-        from app.services.extraction.dual_obligations_extractor import DualObligationsExtractor
-        return DualObligationsExtractor
-    elif entity_type == 'constraints':
-        from app.services.extraction.dual_constraints_extractor import DualConstraintsExtractor
-        return DualConstraintsExtractor
-    elif entity_type == 'capabilities':
-        from app.services.extraction.dual_capabilities_extractor import DualCapabilitiesExtractor
-        return DualCapabilitiesExtractor
-    elif entity_type == 'actions_events':
-        from app.services.extraction.dual_actions_events_extractor import DualActionsEventsExtractor
-        return DualActionsEventsExtractor
-    elif entity_type == 'actions':
-        from app.services.extraction.dual_actions_extractor import DualActionsExtractor
-        return DualActionsExtractor
-    elif entity_type == 'events':
-        from app.services.extraction.dual_events_extractor import DualEventsExtractor
-        return DualEventsExtractor
-    else:
-        raise ValueError(f"Unknown entity type: {entity_type}")
+    Args:
+        entity_types: List of entity types to extract (e.g., ['roles', 'states', 'resources'])
+        case_text: Text to extract from
+        case_id: Case ID
+        section_type: 'facts' or 'discussion'
+        step_number: Pipeline step number (1 or 2)
+        max_workers: Number of parallel threads
+
+    Returns:
+        dict mapping entity_type -> extraction result dict
+    """
+    from flask import current_app
+    app = current_app._get_current_object()
+
+    def _extract_in_context(et):
+        with app.app_context():
+            return et, run_extraction(case_text, case_id, section_type, et, step_number)
+
+    results = {}
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = {executor.submit(_extract_in_context, et): et for et in entity_types}
+        for future in as_completed(futures):
+            entity_type = futures[future]
+            try:
+                _, result = future.result()
+                results[entity_type] = result
+            except Exception as e:
+                logger.error(f"Parallel extraction failed for {entity_type}: {e}")
+                results[entity_type] = {'classes': 0, 'individuals': 0, 'error': str(e)}
+    return results
 
 
 @celery.task(bind=True, name='proethica.tasks.run_step1')
@@ -365,20 +205,30 @@ def run_step1_task(self, run_id: int, section_type: str = 'facts'):
             else:
                 logger.warning(f"[Task {self.request.id}] Auto-clear pass1 failed: {clear_result.get('error', 'Unknown')}")
 
-        results = {}
-        for entity_type in STEP1_ENTITY_TYPES:
-            # Update granular status for UI
-            run.current_step = f"Extracting {entity_type} from {section_type}"
-            db.session.commit()
+        # Extract all 3 concept types in parallel (R||S||Rs)
+        # Mirrors step1_enhanced.py ThreadPoolExecutor pattern
+        run.current_step = f"step1_{section_type}_parallel"
+        db.session.commit()
+        logger.info(f"[Task {self.request.id}] Extracting R||S||Rs from {section_type} in parallel")
 
-            logger.info(f"[Task {self.request.id}] Extracting {entity_type} from {section_type}")
-            extractor_class = get_extractor_class(entity_type)
-            results[entity_type] = run_extraction(
-                extractor_class, case_text, run.case_id, section_type, entity_type,
-                step_number=1
-            )
+        results = run_extraction_parallel(
+            STEP1_ENTITY_TYPES, case_text, run.case_id, section_type,
+            step_number=1, max_workers=3
+        )
 
+        # Check for extraction errors
+        for et, result in results.items():
+            if 'error' in result:
+                raise RuntimeError(f"Extraction failed for {et}: {result['error']}")
+
+        # Reset current_step to canonical name (was set to progress messages)
+        run.current_step = step_name
         run.mark_step_complete(step_name, results)
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
 
         logger.info(f"[Task {self.request.id}] Step 1 ({section_type}) completed: {results}")
@@ -439,20 +289,43 @@ def run_step2_task(self, run_id: int, section_type: str = 'facts'):
             else:
                 logger.warning(f"[Task {self.request.id}] Auto-clear pass2 failed: {clear_result.get('error', 'Unknown')}")
 
+        # Phase 1: P then O sequential (O depends on P context)
+        # Mirrors step2_enhanced.py hybrid pattern
         results = {}
-        for entity_type in STEP2_ENTITY_TYPES:
-            # Update granular status for UI
+        for entity_type in ['principles', 'obligations']:
             run.current_step = f"Extracting {entity_type} from {section_type}"
             db.session.commit()
-
             logger.info(f"[Task {self.request.id}] Extracting {entity_type} from {section_type}")
-            extractor_class = get_extractor_class(entity_type)
             results[entity_type] = run_extraction(
-                extractor_class, case_text, run.case_id, section_type, entity_type,
+                case_text, run.case_id, section_type, entity_type,
                 step_number=2
             )
 
+        # Phase 2: Cs and Ca in parallel (both depend on O, independent of each other)
+        run.current_step = f"step2_{section_type}_Cs_Ca_parallel"
+        db.session.commit()
+        logger.info(f"[Task {self.request.id}] Extracting Cs||Ca from {section_type} in parallel")
+
+        parallel_results = run_extraction_parallel(
+            ['constraints', 'capabilities'], case_text, run.case_id, section_type,
+            step_number=2, max_workers=2
+        )
+
+        # Check for extraction errors
+        for et, result in parallel_results.items():
+            if 'error' in result:
+                raise RuntimeError(f"Extraction failed for {et}: {result['error']}")
+
+        results.update(parallel_results)
+
+        # Reset current_step to canonical name (was set to progress messages)
+        run.current_step = step_name
         run.mark_step_complete(step_name, results)
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
 
         logger.info(f"[Task {self.request.id}] Step 2 ({section_type}) completed: {results}")
@@ -620,7 +493,14 @@ def run_step3_task(self, run_id: int):
                             if allen_match:
                                 results['allen_relations'] = int(allen_match.group(1))
 
+        # Reset current_step to canonical name (was set to stage progress)
+        run.current_step = step_name
         run.mark_step_complete(step_name, results)
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
 
         logger.info(f"[Task {self.request.id}] Step 3 (Enhanced Temporal) completed: {results}")
@@ -633,8 +513,58 @@ def run_step3_task(self, run_id: int):
         raise
 
 
+@celery.task(bind=True, name='proethica.tasks.run_reconcile')
+def run_reconcile_task(self, run_id: int):
+    """Auto-merge near-duplicate entities across extraction passes.
+
+    Uses EntityReconciliationService with auto-merge only (no human review).
+    Called between Step 3 and commit in the batch pipeline.
+    """
+    logger.info(f"[Task {self.request.id}] Starting entity reconciliation for run {run_id}")
+
+    run = PipelineRun.query.get(run_id)
+    if not run:
+        raise ValueError(f"Run {run_id} not found")
+
+    step_name = "reconcile"
+    run.current_step = "Reconciling entities"
+    db.session.commit()
+
+    try:
+        from app.services.entity_reconciliation_service import EntityReconciliationService
+        service = EntityReconciliationService()
+        result = service.reconcile_auto(run.case_id)
+
+        results = {
+            'auto_merged': result.auto_merged,
+            'skipped': result.skipped,
+            'errors': result.errors
+        }
+
+        run.mark_step_complete(step_name, results)
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
+        db.session.commit()
+
+        logger.info(
+            f"[Task {self.request.id}] Reconciliation completed: "
+            f"{result.auto_merged} merged, {result.skipped} skipped"
+        )
+        return {'success': True, 'step': step_name, 'results': results}
+
+    except Exception as e:
+        logger.error(f"[Task {self.request.id}] Reconciliation failed: {e}", exc_info=True)
+        run.set_error(str(e), step_name)
+        db.session.commit()
+        raise
+
+
 @celery.task(bind=True, name='proethica.tasks.run_full_pipeline')
-def run_full_pipeline_task(self, case_id: int, config: dict = None, user_id: int = None):
+def run_full_pipeline_task(self, case_id: int, config: dict = None,
+                           user_id: int = None, run_id: int = None):
     """
     Execute complete pipeline for a case.
 
@@ -654,6 +584,7 @@ def run_full_pipeline_task(self, case_id: int, config: dict = None, user_id: int
             - skip_step4: bool (default: False) - skip Step 4 (legacy)
             - commit_to_ontserve: bool (default: True) - commit entities to OntServe after Step 3
         user_id: Optional user who initiated
+        run_id: Optional pre-created PipelineRun ID (from pipeline view dispatch)
 
     Returns:
         dict with overall results
@@ -669,19 +600,40 @@ def run_full_pipeline_task(self, case_id: int, config: dict = None, user_id: int
     if not case:
         raise ValueError(f"Case {case_id} not found")
 
-    # Create pipeline run record
-    run = PipelineRun(
-        case_id=case_id,
-        celery_task_id=self.request.id,
-        config=config,
-        initiated_by=user_id
-    )
-    run.set_status(PIPELINE_STATUS['RUNNING'])
-    db.session.add(run)
-    db.session.commit()
+    # Use pre-created PipelineRun if provided, otherwise create one
+    if run_id:
+        run = PipelineRun.query.get(run_id)
+        if not run:
+            raise ValueError(f"PipelineRun {run_id} not found")
+        run.celery_task_id = self.request.id
+        db.session.commit()
+        logger.info(f"[Task {self.request.id}] Using existing PipelineRun {run_id}")
+    else:
+        run = PipelineRun(
+            case_id=case_id,
+            celery_task_id=self.request.id,
+            config=config,
+            initiated_by=user_id
+        )
+        run.set_status(PIPELINE_STATUS['RUNNING'])
+        db.session.add(run)
+        db.session.commit()
+        run_id = run.id
+        logger.info(f"[Task {self.request.id}] Created PipelineRun {run_id}")
 
     run_id = run.id
-    logger.info(f"[Task {self.request.id}] Created PipelineRun {run_id}")
+
+    # Clean up previous OntServe data for this case before re-extraction
+    if commit_to_ontserve:
+        try:
+            from app.services.ontserve_commit_service import OntServeCommitService
+            svc = OntServeCommitService()
+            ur = svc.uncommit_case(case_id)
+            logger.info(f"[Task {self.request.id}] Pre-extraction uncommit: "
+                        f"ttl={ur.get('ttl_deleted')}, db={ur.get('ontserve_cleared')}, "
+                        f"reset={ur.get('entities_reset')}")
+        except Exception as e:
+            logger.warning(f"[Task {self.request.id}] Pre-extraction uncommit (non-fatal): {e}")
 
     try:
         # Step 1: Pass 1 extraction
@@ -702,24 +654,35 @@ def run_full_pipeline_task(self, case_id: int, config: dict = None, user_id: int
         logger.info(f"[Task {self.request.id}] Running Step 3...")
         run_step3_task.apply(args=[run_id])
 
-        # Commit to OntServe (optional) - after extraction, before synthesis
+        # Reconcile: auto-merge near-duplicate entities across sections
+        logger.info(f"[Task {self.request.id}] Running entity reconciliation...")
+        run_reconcile_task.apply(args=[run_id])
+
+        # Commit to OntServe (optional) - after reconciliation, before synthesis
         if commit_to_ontserve:
-            logger.info(f"[Task {self.request.id}] Committing entities to OntServe...")
-            run_commit_task.apply(args=[run_id])
+            logger.info(f"[Task {self.request.id}] Committing extraction entities to OntServe...")
+            run_commit_task.apply(args=[run_id, 'commit_extraction'])
 
         # Step 4: Case Synthesis (optional)
         if include_step4:
             logger.info(f"[Task {self.request.id}] Running Step 4 (Case Synthesis)...")
             run_step4_task.apply(args=[run_id])
 
-        # Mark as completed or extracted based on what was run
+            # Second commit: commit Step 4 synthesis entities to OntServe
+            if commit_to_ontserve:
+                logger.info(f"[Task {self.request.id}] Committing synthesis entities to OntServe...")
+                run_commit_task.apply(args=[run_id, 'commit_synthesis'])
+
+        # Mark terminal status based on what was actually run
         run = PipelineRun.query.get(run_id)
-        if commit_to_ontserve or include_step4:
-            # Full pipeline - mark as completed
+        if include_step4:
             run.set_status(PIPELINE_STATUS['COMPLETED'])
             logger.info(f"[Task {self.request.id}] Full pipeline completed for case {case_id}")
+        elif commit_to_ontserve:
+            # Extraction + commit but no synthesis
+            run.set_status(PIPELINE_STATUS['EXTRACTED'])
+            logger.info(f"[Task {self.request.id}] Extraction + commit completed for case {case_id} (no synthesis)")
         else:
-            # Only extraction (steps 1-3) - mark as extracted
             run.set_status(PIPELINE_STATUS['EXTRACTED'])
             logger.info(f"[Task {self.request.id}] Extraction completed for case {case_id} (no commit/synthesis)")
         db.session.commit()
@@ -819,15 +782,25 @@ def resume_pipeline_task(self, run_id: int):
             logger.info(f"[Task {self.request.id}] Running Step 3...")
             run_step3_task.apply(args=[run_id])
 
-        # Commit to OntServe (if configured)
-        if commit_to_ontserve and 'commit' not in completed:
-            logger.info(f"[Task {self.request.id}] Committing to OntServe...")
-            run_commit_task.apply(args=[run_id])
+        # Reconcile
+        if 'reconcile' not in completed:
+            logger.info(f"[Task {self.request.id}] Running entity reconciliation...")
+            run_reconcile_task.apply(args=[run_id])
+
+        # Commit extraction entities to OntServe (if configured)
+        if commit_to_ontserve and 'commit_extraction' not in completed and 'commit' not in completed:
+            logger.info(f"[Task {self.request.id}] Committing extraction entities to OntServe...")
+            run_commit_task.apply(args=[run_id, 'commit_extraction'])
 
         # Step 4 (if configured)
         if include_step4 and 'step4' not in completed:
             logger.info(f"[Task {self.request.id}] Running Step 4 (Case Synthesis)...")
             run_step4_task.apply(args=[run_id])
+
+            # Commit synthesis entities to OntServe
+            if commit_to_ontserve and 'commit_synthesis' not in completed:
+                logger.info(f"[Task {self.request.id}] Committing synthesis entities to OntServe...")
+                run_commit_task.apply(args=[run_id, 'commit_synthesis'])
 
         # Mark as completed
         run = PipelineRun.query.get(run_id)
@@ -863,6 +836,71 @@ def resume_pipeline_task(self, run_id: int):
         }
 
 
+@celery.task(bind=True, name='proethica.tasks.run_step4_substep')
+def run_step4_substep_task(self, run_id: int, substep: str):
+    """Execute a single Step 4 sub-phase for a case.
+
+    Each Step 4 sub-phase (provisions, precedents, qc, transformation,
+    rich_analysis, phase3, phase4) can be triggered individually from
+    the pipeline view.
+
+    Args:
+        run_id: PipelineRun ID
+        substep: PSM substep name (e.g. 'step4_provisions')
+
+    Returns:
+        dict with sub-phase results
+    """
+    logger.info(f"[Task {self.request.id}] Starting {substep} for run {run_id}")
+
+    run = PipelineRun.query.get(run_id)
+    if not run:
+        raise ValueError(f"Run {run_id} not found")
+
+    run.current_step = substep
+    run.set_status(PIPELINE_STATUS['RUNNING'])
+    db.session.commit()
+
+    try:
+        from app.services.step4_synthesis_service import run_step4_substep
+
+        def update_progress(stage: str, message: str):
+            run.current_step = f"{substep}: {message}"
+            db.session.commit()
+
+        result = run_step4_substep(
+            case_id=run.case_id,
+            substep=substep,
+            progress_callback=update_progress,
+        )
+
+        if result.get('error'):
+            raise Exception(result['error'])
+
+        # Reset current_step to canonical PSM name before terminal status
+        run.current_step = substep
+        run.mark_step_complete(substep, result)
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
+        else:
+            # run_all mode -- parent task (run_full_pipeline_task) sets terminal status.
+            # This branch should not execute for single/interactive dispatches.
+            logger.warning(f"[Task {self.request.id}] Unexpected mode '{mode}' for substep {substep}")
+        db.session.commit()
+
+        logger.info(f"[Task {self.request.id}] {substep} completed: {result}")
+        return {'success': True, 'step': substep, 'results': result}
+
+    except Exception as e:
+        logger.error(f"[Task {self.request.id}] {substep} failed: {e}", exc_info=True)
+        run.set_error(str(e), substep)
+        db.session.commit()
+        raise
+
+
 @celery.task(bind=True, name='proethica.tasks.run_step4')
 def run_step4_task(self, run_id: int):
     """
@@ -873,9 +911,10 @@ def run_step4_task(self, run_id: int):
 
     Phases:
     - Phase 2A: Code Provisions
-    - Phase 2B: Questions & Conclusions
-    - Phase 2C: Transformation Classification
-    - Phase 2D: Rich Analysis (causal links, question emergence, resolution)
+    - Phase 2B: Precedent Cases
+    - Phase 2C: Questions & Conclusions
+    - Phase 2D: Transformation Classification
+    - Phase 2E: Rich Analysis (causal links, question emergence, resolution)
     - Phase 3: Decision Point Synthesis (E1-E3 + LLM fallback)
     - Phase 4: Narrative Construction (characters, timeline)
 
@@ -929,8 +968,16 @@ def run_step4_task(self, run_id: int):
             'stages_completed': result.stages_completed
         }
 
+        # Reset current_step to canonical name (was set to phase progress)
+        run.current_step = step_name
         run.mark_step_complete(step_name, results)
-        run.set_status(PIPELINE_STATUS['COMPLETED'])  # Mark as fully completed
+        # Set terminal status only for single-substep or interactive runs.
+        # Full pipeline runs get terminal status from run_full_pipeline_task.
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
 
         logger.info(f"[Task {self.request.id}] Step 4 completed in {result.duration_seconds:.1f}s: {results}")
@@ -944,48 +991,73 @@ def run_step4_task(self, run_id: int):
 
 
 @celery.task(bind=True, name='proethica.tasks.run_commit')
-def run_commit_task(self, run_id: int):
+def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
     """
-    Commit extracted entities to OntServe.
+    Commit extracted entities to OntServe using full commit service.
 
-    Uses AutoCommitService to:
-    - Link entities to existing OntServe classes based on LLM match decisions
-    - Generate case-specific TTL files
-    - Update precedent features for Jaccard calculation
+    Uses OntServeCommitService to:
+    - Write classes to proethica-intermediate-extended.ttl
+    - Write individuals to proethica-case-N.ttl
+    - Mark entities as published
+    - Refresh OntServe DB entities (with parent_uri)
+    - Sync MCP cache
 
     Args:
         run_id: PipelineRun ID
+        step_name: Step name for tracking ('commit_extraction' after Step 3,
+                   'commit_synthesis' after Step 4)
 
     Returns:
         dict with commit results
     """
-    logger.info(f"[Task {self.request.id}] Starting OntServe commit for run {run_id}")
+    logger.info(f"[Task {self.request.id}] Starting OntServe commit ({step_name}) for run {run_id}")
 
     run = PipelineRun.query.get(run_id)
     if not run:
         raise ValueError(f"Run {run_id} not found")
 
-    step_name = "commit"
-    run.current_step = "Committing to OntServe"
+    label = "extraction" if step_name == "commit_extraction" else "synthesis"
+    run.current_step = f"Committing {label} entities to OntServe"
     db.session.commit()
 
     try:
-        from app.services.auto_commit_service import AutoCommitService
+        from app.services.ontserve_commit_service import OntServeCommitService
+        from app.models.temporary_rdf_storage import TemporaryRDFStorage
 
-        commit_service = AutoCommitService()
-        result = commit_service.commit_case_entities(run.case_id)
+        # Get all unpublished entity IDs
+        entities = TemporaryRDFStorage.query.filter_by(
+            case_id=run.case_id, is_published=False
+        ).all()
+        entity_ids = [e.id for e in entities]
 
-        # Extract results summary
+        if not entity_ids:
+            results = {'total_entities': 0, 'skipped': True}
+            run.mark_step_complete(step_name, results)
+            mode = (run.config or {}).get('mode')
+            if mode == 'single':
+                run.set_status(PIPELINE_STATUS['COMPLETED'])
+            elif mode == 'interactive':
+                run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
+            db.session.commit()
+            logger.info(f"[Task {self.request.id}] No entities to commit")
+            return {'success': True, 'step': step_name, 'results': results}
+
+        commit_service = OntServeCommitService()
+        result = commit_service.commit_selected_entities(run.case_id, entity_ids)
+
         results = {
-            'total_entities': result.total_entities,
-            'linked_count': result.linked_count,
-            'new_class_count': result.new_class_count,
-            'skipped_count': result.skipped_count,
-            'error_count': result.error_count,
-            'ttl_file': result.ttl_file
+            'classes_committed': result.get('classes_committed', 0),
+            'individuals_committed': result.get('individuals_committed', 0),
+            'ontserve_synced': result.get('ontserve_synced', False),
+            'errors': result.get('errors', [])
         }
 
         run.mark_step_complete(step_name, results)
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
 
         logger.info(f"[Task {self.request.id}] OntServe commit completed: {results}")
@@ -993,8 +1065,14 @@ def run_commit_task(self, run_id: int):
 
     except Exception as e:
         logger.error(f"[Task {self.request.id}] OntServe commit failed: {e}", exc_info=True)
-        # Don't fail the whole pipeline for commit errors - log and continue
+        # Don't fail the whole pipeline for commit errors - log and continue.
+        # For single/interactive mode, set terminal status so the run is not stuck.
         run.mark_step_complete(step_name, {'error': str(e), 'skipped': True})
+        mode = (run.config or {}).get('mode')
+        if mode == 'single':
+            run.set_status(PIPELINE_STATUS['COMPLETED'])
+        elif mode == 'interactive':
+            run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
         logger.warning(f"[Task {self.request.id}] Commit failed but pipeline will continue")
         return {'success': False, 'step': step_name, 'error': str(e)}

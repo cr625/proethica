@@ -10,7 +10,8 @@ Draft/Publish Workflow (2025-12-10):
 - Re-extraction clears unpublished entities of same type
 """
 
-from datetime import datetime
+import hashlib
+from datetime import datetime, timezone
 from app.models import db
 
 
@@ -46,7 +47,7 @@ class TemporaryRDFStorage(db.Model):
     entity_definition = db.Column(db.Text)
 
     # Review status
-    is_selected = db.Column(db.Boolean, default=False)
+    is_selected = db.Column(db.Boolean, default=True)
     is_reviewed = db.Column(db.Boolean, default=False)
     is_published = db.Column(db.Boolean, default=False)  # Renamed from is_published (2025-12-10)
     review_notes = db.Column(db.Text)
@@ -79,8 +80,24 @@ class TemporaryRDFStorage(db.Model):
     match_method = db.Column(db.String(50))  # 'llm', 'embedding', 'exact_label', 'user_override'
     match_reasoning = db.Column(db.Text)  # Explanation of why this match was made
 
+    # Entity Versioning / Shepard's Signals (Added 2026-03-08)
+    content_hash = db.Column(db.String(64))  # SHA-256 of uri|label|definition at commit time
+    committed_at = db.Column(db.DateTime(timezone=True))  # When committed to OntServe
+    shepard_signal = db.Column(db.String(20))  # current, superseded, distinguished, deprecated
+    signal_checked_at = db.Column(db.DateTime(timezone=True))  # Last signal check time
+
     # Relationships
     case = db.relationship('Document', backref='temporary_rdf_entities', lazy=True)
+
+    @staticmethod
+    def compute_content_hash(uri: str, label: str = None, definition: str = None) -> str:
+        """Compute SHA-256 content hash for entity version comparison.
+
+        Must produce identical output to OntologyEntity.compute_content_hash
+        in OntServe's web/models.py.
+        """
+        raw = f"{uri}|{label or ''}|{definition or ''}"
+        return hashlib.sha256(raw.encode('utf-8')).hexdigest()
 
     def __repr__(self):
         return f'<TemporaryRDFStorage {self.entity_label} ({self.storage_type}) for case {self.case_id}>'
@@ -331,7 +348,7 @@ class TemporaryRDFStorage(db.Model):
                     entity_label=indiv_info['label'],
                     entity_uri=indiv_info['uri'],
                     entity_type=extraction_type.capitalize(),
-                    entity_definition='',
+                    entity_definition=indiv_info.get('definition', ''),
                     rdf_json_ld=clean_indiv_info,
                     extraction_model=extraction_model,
                     triple_count=len(indiv_info.get('properties', {})) + len(indiv_info.get('relationships', [])) + 2,
@@ -424,6 +441,30 @@ class TemporaryRDFStorage(db.Model):
             combined_sources.append(f"[{section}] {text}")
         if combined_sources:
             existing_json['source_text'] = " | ".join(combined_sources)
+
+        # Merge definitions array
+        existing_defs = existing_json.get('definitions', [])
+        new_defs = new_json_ld.get('definitions', [])
+
+        # Bootstrap existing definitions from scalar 'definition' if array is empty
+        if not existing_defs and existing_json.get('definition'):
+            existing_defs = [{
+                'text': existing_json['definition'],
+                'source_type': 'extraction',
+                'source_section': existing_json.get('section_sources', ['unknown'])[0],
+                'is_primary': True,
+            }]
+
+        # Append new definitions, skipping exact text duplicates
+        existing_texts = {d.get('text', '') for d in existing_defs}
+        for new_def in new_defs:
+            new_text = new_def.get('text', '')
+            if new_text and new_text not in existing_texts:
+                new_def['is_primary'] = False
+                existing_defs.append(new_def)
+                existing_texts.add(new_text)
+
+        existing_json['definitions'] = existing_defs
 
         # Merge relationships
         existing_rels = existing_json.get('relationships', [])

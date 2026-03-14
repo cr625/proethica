@@ -9,26 +9,22 @@ This split reduces timeout risk by making each LLM call smaller and faster.
 """
 
 from typing import Dict, List, Optional
-import json
 import logging
 import os
-import time
-import random
+
+from model_config import ModelConfig
 from datetime import datetime
 
 logger = logging.getLogger(__name__)
-
-# Retry configuration
-MAX_RETRIES = 3
-BASE_DELAY = 1.0  # seconds
-TIMEOUT_SECONDS = 120  # 2 minute timeout per call
 
 
 def extract_actions_with_metadata(
     narrative: Dict,
     temporal_markers: Dict,
     case_id: int,
-    llm_trace: List[Dict]
+    llm_trace: List[Dict],
+    facts_text: str = '',
+    discussion_text: str = ''
 ) -> List[Dict]:
     """
     Extract actions (volitional professional decisions) with rich metadata.
@@ -42,6 +38,8 @@ def extract_actions_with_metadata(
         temporal_markers: Temporal markers from Stage 2
         case_id: Case ID for logging
         llm_trace: List to append LLM interactions to
+        facts_text: Raw facts section text (grounding context)
+        discussion_text: Raw discussion section text (grounding context)
 
     Returns:
         List of action dictionaries with full metadata
@@ -54,16 +52,17 @@ def extract_actions_with_metadata(
         api_key = os.getenv('ANTHROPIC_API_KEY')
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY not found in environment")
-        llm_client = anthropic.Anthropic(api_key=api_key)
-        model_name = "claude-sonnet-4-20250514"
-        logger.info("[Stage 3] Initialized Anthropic client")
+        llm_client = anthropic.Anthropic(api_key=api_key, timeout=180.0, max_retries=2)
+        model_name = ModelConfig.get_claude_model('default')
+        logger.info(f"[Stage 3] Initialized Anthropic client with model {model_name}")
     except Exception as e:
         logger.error(f"[Stage 3] Failed to initialize LLM client: {e}")
         raise RuntimeError(f"No LLM client available: {e}")
 
     # Phase 1: Extract core actions
     actions = _extract_core_actions(
-        narrative, temporal_markers, case_id, llm_client, model_name, llm_trace
+        narrative, temporal_markers, case_id, llm_client, model_name, llm_trace,
+        facts_text=facts_text, discussion_text=discussion_text
     )
 
     if not actions:
@@ -82,7 +81,7 @@ def extract_actions_with_metadata(
     return enriched_actions
 
 
-def _call_llm_with_retry(
+def _call_llm_with_streaming(
     llm_client,
     model_name: str,
     prompt: str,
@@ -90,60 +89,24 @@ def _call_llm_with_retry(
     case_id: int
 ) -> Optional[str]:
     """
-    Call LLM with retry logic for transient errors.
+    Call LLM with streaming to prevent WSL2 TCP idle timeout (60s).
 
-    Returns response text or None if all retries fail.
+    Streaming keeps the connection alive with continuous data flow,
+    preventing the network layer from killing idle connections.
+
+    Returns (response_text, response_message) tuple.
     """
-    import anthropic
+    logger.info(f"[Stage 3] {phase} - LLM streaming call")
 
-    for attempt in range(MAX_RETRIES):
-        try:
-            logger.info(f"[Stage 3] {phase} - LLM call attempt {attempt + 1}/{MAX_RETRIES}")
+    with llm_client.messages.stream(
+        model=model_name,
+        max_tokens=8000,
+        temperature=0.7,
+        messages=[{"role": "user", "content": prompt}]
+    ) as stream:
+        response = stream.get_final_message()
 
-            response = llm_client.messages.create(
-                model=model_name,
-                max_tokens=6000,
-                timeout=TIMEOUT_SECONDS,
-                messages=[{"role": "user", "content": prompt}]
-            )
-
-            return response.content[0].text, response
-
-        except anthropic.APIConnectionError as e:
-            logger.warning(f"[Stage 3] {phase} - Connection error: {e}")
-            if attempt < MAX_RETRIES - 1:
-                delay = BASE_DELAY * (2 ** attempt) + random.uniform(0, 0.5)
-                logger.info(f"[Stage 3] Retrying in {delay:.1f}s...")
-                time.sleep(delay)
-            else:
-                logger.error(f"[Stage 3] {phase} - All retries failed")
-                raise
-
-        except anthropic.RateLimitError as e:
-            logger.warning(f"[Stage 3] {phase} - Rate limit: {e}")
-            if attempt < MAX_RETRIES - 1:
-                delay = BASE_DELAY * (2 ** attempt) + random.uniform(0, 0.5)
-                logger.info(f"[Stage 3] Retrying in {delay:.1f}s...")
-                time.sleep(delay)
-            else:
-                logger.error(f"[Stage 3] {phase} - All retries failed")
-                raise
-
-        except anthropic.APIStatusError as e:
-            # Only retry 5xx errors
-            if e.status_code >= 500:
-                logger.warning(f"[Stage 3] {phase} - Server error {e.status_code}: {e}")
-                if attempt < MAX_RETRIES - 1:
-                    delay = BASE_DELAY * (2 ** attempt) + random.uniform(0, 0.5)
-                    logger.info(f"[Stage 3] Retrying in {delay:.1f}s...")
-                    time.sleep(delay)
-                else:
-                    logger.error(f"[Stage 3] {phase} - All retries failed")
-                    raise
-            else:
-                # Don't retry 4xx errors
-                logger.error(f"[Stage 3] {phase} - Client error {e.status_code}: {e}")
-                raise
+    return response.content[0].text, response
 
 
 def _extract_core_actions(
@@ -152,14 +115,18 @@ def _extract_core_actions(
     case_id: int,
     llm_client,
     model_name: str,
-    llm_trace: List[Dict]
+    llm_trace: List[Dict],
+    facts_text: str = '',
+    discussion_text: str = ''
 ) -> List[Dict]:
     """
     Phase 1: Extract core action data (no scenario metadata).
 
-    Smaller, faster prompt for reliability.
+    Includes raw case text for grounding when narrative summary is available,
+    and as primary source when narrative summary is missing or degraded.
     """
-    prompt = _build_phase1_prompt(narrative, temporal_markers)
+    prompt = _build_phase1_prompt(narrative, temporal_markers, facts_text, discussion_text)
+    logger.info(f"[Stage 3] Phase 1 prompt length: {len(prompt)} chars")
 
     trace_entry = {
         'stage': 'action_extraction',
@@ -170,7 +137,7 @@ def _extract_core_actions(
     }
 
     try:
-        response_text, response = _call_llm_with_retry(
+        response_text, response = _call_llm_with_streaming(
             llm_client, model_name, prompt, "Phase 1", case_id
         )
 
@@ -201,6 +168,7 @@ def _extract_core_actions(
         return []
 
     finally:
+        trace_entry['end_timestamp'] = datetime.utcnow().isoformat()
         llm_trace.append(trace_entry)
 
 
@@ -228,7 +196,7 @@ def _enrich_with_scenario_metadata(
     }
 
     try:
-        response_text, response = _call_llm_with_retry(
+        response_text, response = _call_llm_with_streaming(
             llm_client, model_name, prompt, "Phase 2", case_id
         )
 
@@ -265,11 +233,13 @@ def _enrich_with_scenario_metadata(
         return actions
 
     finally:
+        trace_entry['end_timestamp'] = datetime.utcnow().isoformat()
         llm_trace.append(trace_entry)
 
 
-def _build_phase1_prompt(narrative: Dict, temporal_markers: Dict) -> str:
-    """Build Phase 1 prompt - core action extraction (compact)."""
+def _build_phase1_prompt(narrative: Dict, temporal_markers: Dict,
+                         facts_text: str = '', discussion_text: str = '') -> str:
+    """Build Phase 1 prompt - core action extraction with source text grounding."""
 
     temporal_context = ""
     if temporal_markers.get('absolute'):
@@ -277,17 +247,37 @@ def _build_phase1_prompt(narrative: Dict, temporal_markers: Dict) -> str:
     if temporal_markers.get('relative'):
         temporal_context += f"\nRelative markers: {len(temporal_markers['relative'])}"
 
-    return f"""Extract ACTIONS (volitional professional decisions) from this ethics case.
+    # Include raw case text for grounding
+    source_text_section = ""
+    if facts_text or discussion_text:
+        source_text_section = f"""
+CASE FACTS:
+{facts_text}
 
-NARRATIVE:
-{narrative.get('unified_timeline_summary', '')}
+CASE DISCUSSION:
+{discussion_text}
+"""
+
+    # Narrative summary (may be empty/degraded if Stage 1 failed)
+    narrative_summary = narrative.get('unified_timeline_summary', '')
+    decision_points = narrative.get('decision_points', [])
+    competing = narrative.get('competing_priorities_mentioned', [])
+
+    narrative_section = ""
+    if narrative_summary and narrative_summary != 'Error analyzing timeline':
+        narrative_section = f"""
+NARRATIVE SUMMARY:
+{narrative_summary}
 
 DECISION POINTS:
-{chr(10).join(f"- {dp}" for dp in narrative.get('decision_points', []))}
+{chr(10).join(f"- {dp}" for dp in decision_points)}
 
 COMPETING PRIORITIES:
-{chr(10).join(f"- {cp}" for cp in narrative.get('competing_priorities_mentioned', []))}
-{temporal_context}
+{chr(10).join(f"- {cp}" for cp in competing)}
+"""
+
+    return f"""Extract ACTIONS (volitional professional decisions) from this ethics case.
+{source_text_section}{narrative_section}{temporal_context}
 
 For each ACTION, extract:
 1. label: Concise name (3-5 words)
@@ -411,140 +401,33 @@ def _merge_enrichments(actions: List[Dict], enrichments: List[Dict]) -> List[Dic
 
 
 def _parse_action_response(response_text: str) -> List[Dict]:
-    """Parse LLM response to extract actions."""
-    import re
+    """Parse LLM response to extract actions using shared JSON parser."""
+    from app.utils.llm_json_utils import parse_json_object
 
     if not response_text or not response_text.strip():
         logger.error("[Stage 3] Empty response text")
         return []
 
-    logger.info(f"[Stage 3] Parsing response ({len(response_text)} chars)")
+    result = parse_json_object(response_text, context="action_extraction")
+    if result is None:
+        logger.error(f"[Stage 3] All parsing failed. Preview: {response_text[:500]}")
+        return []
 
-    # Strategy 1: Direct JSON parse
-    try:
-        result = json.loads(response_text)
-        actions = result.get('actions', [])
-        logger.info(f"[Stage 3] Direct parse: {len(actions)} actions")
-        return actions
-    except json.JSONDecodeError:
-        pass
-
-    # Strategy 2: Markdown code block
-    json_match = re.search(r'```(?:json)?\s*\n(.*?)\n```', response_text, re.DOTALL)
-    if json_match:
-        json_str = json_match.group(1).strip()
-        try:
-            result = json.loads(json_str)
-            actions = result.get('actions', [])
-            logger.info(f"[Stage 3] Markdown parse: {len(actions)} actions")
-            return actions
-        except json.JSONDecodeError:
-            actions = _try_fix_and_parse(json_str, "markdown")
-            if actions is not None:
-                return actions
-
-    # Strategy 3: Find JSON with "actions" key
-    start_idx = response_text.find('{')
-    if start_idx != -1:
-        depth = 0
-        end_idx = start_idx
-        for i, char in enumerate(response_text[start_idx:], start_idx):
-            if char == '{':
-                depth += 1
-            elif char == '}':
-                depth -= 1
-                if depth == 0:
-                    end_idx = i + 1
-                    break
-
-        if end_idx > start_idx:
-            json_str = response_text[start_idx:end_idx]
-            try:
-                result = json.loads(json_str)
-                actions = result.get('actions', [])
-                logger.info(f"[Stage 3] Brace matching: {len(actions)} actions")
-                return actions
-            except json.JSONDecodeError:
-                actions = _try_fix_and_parse(json_str, "brace")
-                if actions is not None:
-                    return actions
-
-    logger.error(f"[Stage 3] All parsing failed. Preview: {response_text[:500]}")
-    return []
+    actions = result.get('actions', [])
+    logger.info(f"[Stage 3] Parsed {len(actions)} actions")
+    return actions
 
 
 def _parse_enrichment_response(response_text: str) -> List[Dict]:
-    """Parse Phase 2 enrichment response."""
-    import re
+    """Parse Phase 2 enrichment response using shared JSON parser."""
+    from app.utils.llm_json_utils import parse_json_object
 
     if not response_text or not response_text.strip():
         return []
 
-    # Strategy 1: Direct JSON
-    try:
-        result = json.loads(response_text)
-        return result.get('enrichments', [])
-    except json.JSONDecodeError:
-        pass
+    result = parse_json_object(response_text, context="action_enrichment")
+    if result is None:
+        logger.warning("[Stage 3] Enrichment parsing failed")
+        return []
 
-    # Strategy 2: Markdown code block
-    json_match = re.search(r'```(?:json)?\s*\n(.*?)\n```', response_text, re.DOTALL)
-    if json_match:
-        json_str = json_match.group(1).strip()
-        try:
-            result = json.loads(json_str)
-            return result.get('enrichments', [])
-        except json.JSONDecodeError:
-            pass
-
-    # Strategy 3: Find JSON object
-    start_idx = response_text.find('{')
-    if start_idx != -1:
-        depth = 0
-        end_idx = start_idx
-        for i, char in enumerate(response_text[start_idx:], start_idx):
-            if char == '{':
-                depth += 1
-            elif char == '}':
-                depth -= 1
-                if depth == 0:
-                    end_idx = i + 1
-                    break
-
-        if end_idx > start_idx:
-            json_str = response_text[start_idx:end_idx]
-            try:
-                result = json.loads(json_str)
-                return result.get('enrichments', [])
-            except json.JSONDecodeError:
-                pass
-
-    logger.warning(f"[Stage 3] Enrichment parsing failed")
-    return []
-
-
-def _try_fix_and_parse(json_str: str, source: str) -> List[Dict]:
-    """Attempt to fix common JSON issues."""
-    import re
-
-    # Fix trailing commas
-    fixed = re.sub(r',\s*([}\]])', r'\1', json_str)
-    try:
-        result = json.loads(fixed)
-        actions = result.get('actions', [])
-        logger.info(f"[Stage 3] Fixed trailing commas ({source}): {len(actions)} actions")
-        return actions
-    except json.JSONDecodeError:
-        pass
-
-    # Fix single quotes
-    fixed = re.sub(r"(?<=[{,:\[])\s*'([^']*?)'\s*(?=[,}\]:])", r'"\1"', json_str)
-    try:
-        result = json.loads(fixed)
-        actions = result.get('actions', [])
-        logger.info(f"[Stage 3] Fixed quotes ({source}): {len(actions)} actions")
-        return actions
-    except json.JSONDecodeError:
-        pass
-
-    return None
+    return result.get('enrichments', [])

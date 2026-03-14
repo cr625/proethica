@@ -65,7 +65,7 @@ PYTHONPATH=/path/to/parent:$PYTHONPATH python run.py
 
 ### Accessing Dashboard
 
-Navigate to: **Tools > Pipeline Dashboard** (requires admin login)
+Navigate to: **Tools > Batch Processing** (requires admin login)
 
 Direct URL: `/pipeline/dashboard`
 
@@ -86,11 +86,11 @@ Typical extraction time per case:
 
 | Metric | Time |
 |--------|------|
-| **Average** | ~10 minutes |
-| **Range** | 8-15 minutes depending on case complexity |
-| **Steps** | 5 extraction passes (Steps 1, 1b, 2, 2b, 3) |
+| **Average** | ~15-20 minutes |
+| **Range** | 12-30 minutes depending on case complexity |
+| **Steps** | Steps 1-4, Reconcile, 2x OntServe commits, QC audit |
 
-Processing is currently sequential (one case at a time). Parallel processing across multiple workers is planned for future releases to reduce batch processing time.
+Processing is sequential (one case at a time).
 
 ## Service Status
 
@@ -125,9 +125,9 @@ curl http://localhost:5000/pipeline/api/service-status
 
 ### Accessing the Queue
 
-Navigate to: **Pipeline Dashboard** > **Manage Queue** button
+Navigate to: **Tools** > **Batch Queue** or click **Manage Queue** from the batch processing page.
 
-Or direct URL: `/pipeline/queue`
+Direct URL: `/pipeline/queue`
 
 ![Pipeline Queue](../assets/images/screenshots/pipeline-queue-content.png)
 *Queue management page showing pending cases and queue controls*
@@ -174,13 +174,13 @@ To process a single case:
 
 1. Go to case detail page
 2. Click **Queue for Processing**
-3. Monitor in Pipeline Dashboard
+3. Monitor in the batch processing dashboard
 
 ### Batch Processing
 
 To process multiple cases:
 
-1. Go to Pipeline Dashboard
+1. Go to **Tools** > **Batch Processing**
 2. Select cases from list
 3. Click **Add to Queue**
 4. Monitor progress
@@ -198,7 +198,7 @@ Cases processed in queue order. For priority:
 
 Active runs show:
 
-- Current step (1, 1b, 2, 2b, 3)
+- Current step (1 Facts, 1 Discussion, 2 Facts, 2 Discussion, 3, Reconcile, Commit, 4, Commit, QC)
 - Entity count extracted
 - Progress percentage
 - Estimated time remaining
@@ -237,14 +237,7 @@ To reprocess a completed case:
 
 ### Clear Case
 
-To clear without reprocessing:
-
-```bash
-python scripts/clear_case_extractions.py <case_id>
-```
-
-Options:
-- `--include-runs`: Also clear pipeline_run records
+To clear without reprocessing, use the Reprocess button on the batch processing page, which clears existing entities before re-running extraction.
 
 ## Pipeline Architecture
 
@@ -255,15 +248,29 @@ Queue Request
     ↓
 Celery Task Created
     ↓
-Step 1: Facts (Roles, States, Resources)
+Uncommit (clear any previous OntServe entities)
     ↓
-Step 1b: Discussion (Roles, States, Resources)
+Clear old entities from temporary storage
     ↓
-Step 2: Facts (Principles, Obligations, Constraints, Capabilities)
+Step 1: Facts (Roles → States || Resources)
     ↓
-Step 2b: Discussion (Principles, Obligations, Constraints, Capabilities)
+Step 1: Discussion (Roles → States || Resources)
     ↓
-Step 3: Temporal (Actions, Events, Causal Relationships)
+Step 2: Facts (Principles → Obligations → Constraints || Capabilities)
+    ↓
+Step 2: Discussion (same)
+    ↓
+Step 3: Unified temporal extraction (LangGraph)
+    ↓
+Reconcile: Entity deduplication
+    ↓
+OntServe Commit #1 (Steps 1-3 entities)
+    ↓
+Step 4: Whole-case synthesis (Phases 2A-2E, 3, 4)
+    ↓
+OntServe Commit #2 (Step 4 entities)
+    ↓
+QC Audit (V0-V9 checks across 17 entity types)
     ↓
 Complete
 ```
@@ -275,6 +282,7 @@ During pipeline:
 - Entities stored in `temporary_rdf_storage`
 - Linked by `extraction_session_id`
 - Prompts stored in `extraction_prompts`
+- Published flag set on OntServe commit
 
 ### Pipeline Run Record
 
@@ -339,18 +347,6 @@ After failure:
 
 ## Utility Scripts
 
-### Clear Case Extractions
-
-```bash
-python scripts/clear_case_extractions.py <case_id> [--include-runs]
-```
-
-### Cleanup Orphaned Entities
-
-```bash
-python scripts/cleanup_orphaned_entities.py [--delete]
-```
-
 ### Check Queue
 
 ```bash
@@ -383,14 +379,6 @@ Long-running tasks may use memory:
 1. Monitor worker memory
 2. Restart workers periodically
 3. Process fewer cases at once
-
-### Orphaned Entities
-
-If entities without sessions:
-
-```bash
-python scripts/cleanup_orphaned_entities.py --delete
-```
 
 ## Related Guides
 

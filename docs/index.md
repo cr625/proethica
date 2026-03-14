@@ -80,12 +80,22 @@ ProEthica guides case analysis through a structured workflow:
 | 1 | Contextual Framework | Extract Roles, States, Resources |
 | 2 | Normative Requirements | Extract Principles, Obligations, Constraints, Capabilities |
 | 3 | Temporal Dynamics | Extract Actions, Events, Causal Relationships |
-| 4 | Case Synthesis | Provisions, questions, decision points, narrative |
+| Reconcile | Entity Deduplication | Merge overlapping entities across passes |
+| 4 | Whole-Case Synthesis | Provisions, Precedents, Questions, Conclusions, Decision Points, Resolution Patterns, Causal-Normative Links, Question Emergence |
 
-Each step (1-3) processes both Facts and Discussion sections. Step 4 synthesizes extracted entities into structured analysis.
-
-![Pipeline Overview](assets/images/screenshots/pipeline-overview-content.png)
+Steps 1-2 extract from Facts and Discussion sections separately. Step 3 performs a unified extraction from the full case text. Step 4 synthesizes across all extracted entities and case text, producing 8 additional entity types (17 total). Pipeline operations require authentication; case browsing and entity viewing are available without login.
 
 ## Citation
 
-> Rauch, C. B., & Weber, R. O. (2026). ProEthica: A Professional Role-Based Ethical Analysis Tool Using LLM-Orchestrated, Ontology Supported Case-Based Reasoning. In *Proceedings of the AAAI Conference on Artificial Intelligence*. Singapore: AAAI Press.
+> Rauch, C. B., & Weber, R. O. (2026). ProEthica: A Professional Role-Based Ethical Analysis Tool Using LLM-Orchestrated, Ontology-Supported Case-Based Reasoning. *Proceedings of the AAAI Conference on Artificial Intelligence*, 40.
+
+```bibtex
+@article{rauch_weber_2026,
+  title     = {ProEthica: A Professional Role-Based Ethical Analysis Tool
+               Using LLM-Orchestrated, Ontology-Supported Case-Based Reasoning},
+  author    = {Rauch, Christopher B. and Weber, Rosina O.},
+  journal   = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  year      = {2026}
+}
+```

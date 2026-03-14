@@ -1,7 +1,7 @@
 """
 Routes for document concept annotation functionality.
 """
-from flask import Blueprint, request, jsonify, flash, redirect, url_for, render_template
+from flask import Blueprint, request, jsonify, flash, redirect, url_for
 from flask_login import login_required, current_user
 from app.models.guideline import Guideline
 from app.models import Document
@@ -15,6 +15,12 @@ import logging
 logger = logging.getLogger(__name__)
 
 annotations_bp = Blueprint('annotations', __name__, url_prefix='/annotations')
+
+
+def init_annotations_csrf_exemption(app):
+    """Exempt annotation API endpoints from CSRF protection."""
+    if hasattr(app, 'csrf') and app.csrf:
+        app.csrf.exempt(annotations_bp)
 
 @annotations_bp.route('/guideline/<int:guideline_id>/annotate', methods=['POST'])
 @login_required
@@ -320,46 +326,55 @@ def check_ontology_updates():
         logger.exception(f"Error checking ontology updates: {e}")
         return jsonify({'error': str(e)}), 500
 
-@annotations_bp.route('/validation-dashboard')
-@login_required
-def validation_dashboard():
-    """Dashboard for managing annotation validations."""
+@annotations_bp.route('/api/annotate_text', methods=['POST'])
+def annotate_text():
+    """Annotate arbitrary text against a case's ontology entities.
+
+    Request JSON:
+        case_id: int -- case to source entities from
+        text: str -- text to annotate
+        format: str -- 'spans' (default) or 'html'
+
+    Returns:
+        spans format: list of {start, end, matched_text, entity_label, entity_type, ...}
+        html format: annotated HTML string with onto-label spans
+    """
     try:
-        # Get pending validations
-        pending_annotations = DocumentConceptAnnotation.get_pending_validations()
-        
-        # Filter by user permissions
-        accessible_annotations = []
-        for annotation in pending_annotations:
-            document = annotation.get_document()
-            if document and document.world.can_view(current_user):
-                accessible_annotations.append(annotation)
-        
-        # Group by world and document type
-        by_world = {}
-        for annotation in accessible_annotations:
-            world_id = annotation.world_id
-            if world_id not in by_world:
-                by_world[world_id] = {
-                    'world_name': annotation.world.name if annotation.world else 'Unknown',
-                    'guidelines': [],
-                    'cases': []
-                }
-            
-            if annotation.document_type == 'guideline':
-                by_world[world_id]['guidelines'].append(annotation)
-            elif annotation.document_type == 'case':
-                by_world[world_id]['cases'].append(annotation)
-        
-        return render_template('annotations/validation_dashboard.html',
-                             pending_annotations=accessible_annotations,
-                             by_world=by_world,
-                             total_pending=len(accessible_annotations))
-        
+        data = request.get_json()
+        if not data:
+            return jsonify({'error': 'JSON body required'}), 400
+
+        case_id = data.get('case_id')
+        text = data.get('text', '')
+        output_format = data.get('format', 'spans')
+
+        if not case_id:
+            return jsonify({'error': 'case_id is required'}), 400
+        if not text:
+            return jsonify({'success': True, 'spans': [], 'html': ''})
+
+        from app.services.annotation import TextAnnotator
+        annotator = TextAnnotator(case_id=int(case_id))
+
+        if output_format == 'html':
+            html = annotator.annotate_html(text)
+            return jsonify({
+                'success': True,
+                'html': str(html),
+                'entity_count': annotator.get_entity_count()
+            })
+        else:
+            spans = annotator.annotate(text)
+            return jsonify({
+                'success': True,
+                'spans': [s.to_dict() for s in spans],
+                'entity_count': annotator.get_entity_count()
+            })
+
     except Exception as e:
-        logger.exception(f"Error loading validation dashboard: {e}")
-        flash(f'Error loading validation dashboard: {str(e)}', 'error')
-        return redirect(url_for('dashboard.index'))
+        logger.exception(f"Error annotating text: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
 
 @annotations_bp.route('/clear/<document_type>/<int:document_id>', methods=['POST'])
 @login_required
@@ -419,52 +434,3 @@ def clear_annotations(document_type, document_id):
         flash(message, 'error')
         return redirect(url_for('dashboard.index'))
 
-@annotations_bp.route('/statistics')
-@login_required
-def annotation_statistics():
-    """View annotation statistics across all accessible worlds."""
-    try:
-        # Get accessible worlds
-        if current_user.is_admin:
-            worlds = World.query.all()
-        else:
-            worlds = World.query.filter_by(created_by=current_user.id).all()
-        
-        world_stats = []
-        total_stats = {
-            'total_annotations': 0,
-            'by_ontology': {},
-            'by_confidence': {'high': 0, 'medium': 0, 'low': 0},
-            'by_status': {'pending': 0, 'approved': 0, 'rejected': 0}
-        }
-        
-        for world in worlds:
-            stats = DocumentConceptAnnotation.get_annotation_statistics(world.id)
-            stats['world_name'] = world.name
-            stats['world_id'] = world.id
-            world_stats.append(stats)
-            
-            # Aggregate totals
-            total_stats['total_annotations'] += stats['total']
-            
-            for ontology, count in stats['ontology_counts'].items():
-                if ontology not in total_stats['by_ontology']:
-                    total_stats['by_ontology'][ontology] = 0
-                total_stats['by_ontology'][ontology] += count
-            
-            for level, count in stats['confidence_levels'].items():
-                total_stats['by_confidence'][level] += count
-            
-            total_stats['by_status']['approved'] += stats['approved']
-            total_stats['by_status']['rejected'] += stats['rejected']
-            total_stats['by_status']['pending'] += stats['pending']
-        
-        return render_template('annotations/statistics.html',
-                             world_stats=world_stats,
-                             total_stats=total_stats,
-                             worlds_count=len(worlds))
-        
-    except Exception as e:
-        logger.exception(f"Error loading annotation statistics: {e}")
-        flash(f'Error loading statistics: {str(e)}', 'error')
-        return redirect(url_for('dashboard.index'))

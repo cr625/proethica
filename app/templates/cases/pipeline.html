@@ -1,0 +1,977 @@
+{% extends "base.html" %}
+
+{% block title %}Pipeline - {{ case.title }}{% endblock %}
+
+{% block styles %}
+<style>
+.pipeline-container { max-width: 960px; margin: 0 auto; }
+
+.step-group-header {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    padding: 0.5rem 0 0.25rem;
+    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 0.5rem;
+}
+
+.substep-card {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fff;
+    transition: border-color 0.15s;
+}
+.substep-card:hover { border-color: #adb5bd; }
+
+.substep-card.status-complete {
+    border-left: 3px solid #198754;
+}
+.substep-card.status-not_started {
+    border-left: 3px solid #dee2e6;
+}
+.substep-card.status-in_progress {
+    border-left: 3px solid #0d6efd;
+}
+.substep-card.status-running {
+    border-left: 3px solid #0d6efd;
+    background: #f8f9ff;
+}
+.substep-card.status-error {
+    border-left: 3px solid #dc3545;
+}
+
+.substep-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+}
+.substep-icon.icon-complete { background: #198754; color: #fff; }
+.substep-icon.icon-not_started { background: #e9ecef; color: #6c757d; }
+.substep-icon.icon-in_progress { background: #0d6efd; color: #fff; }
+.substep-icon.icon-running { background: #0d6efd; color: #fff; }
+.substep-icon.icon-error { background: #dc3545; color: #fff; }
+
+.substep-info { flex: 1; min-width: 0; }
+.substep-name { font-weight: 500; font-size: 0.9rem; }
+.substep-badges { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+.artifact-badge {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    background: #f0f0f0;
+    color: #495057;
+    white-space: nowrap;
+}
+.artifact-badge.has-data { background: #d1e7dd; color: #0f5132; }
+
+/* Entity type badge colors (Nine-Component Framework) */
+/* Step 1 - Context */
+.artifact-badge[data-entity-type="roles"]       { background: #cfe2ff; color: #084298; }
+.artifact-badge[data-entity-type="states"]      { background: #e2d9f3; color: #432874; }
+.artifact-badge[data-entity-type="resources"]   { background: #d2f4ea; color: #0d6854; }
+/* Step 2 - Normative */
+.artifact-badge[data-entity-type="principles"]  { background: #ffe5d0; color: #984c0c; }
+.artifact-badge[data-entity-type="obligations"] { background: #f8d7da; color: #842029; }
+.artifact-badge[data-entity-type="constraints"] { background: #e2e3e5; color: #41464b; }
+.artifact-badge[data-entity-type="capabilities"]{ background: #cff4fc; color: #087990; }
+/* Step 3 - Temporal */
+.artifact-badge[data-entity-type="actions"] { background: #d1e7dd; color: #0f5132; }
+.artifact-badge[data-entity-type="events"]  { background: #fff3cd; color: #664d03; }
+/* Step 4 - Synthesis */
+.artifact-badge[data-entity-type="code_provision_reference"]   { background: #e2e3e5; color: #41464b; }
+.artifact-badge[data-entity-type="precedent_case_reference"]   { background: #e2e3e5; color: #41464b; }
+.artifact-badge[data-entity-type="ethical_question"]           { background: #cff4fc; color: #087990; }
+.artifact-badge[data-entity-type="ethical_conclusion"]         { background: #d1e7dd; color: #0f5132; }
+.artifact-badge[data-entity-type="causal_normative_link"]      { background: #e2e5e9; color: #3b4455; }
+.artifact-badge[data-entity-type="question_emergence"]         { background: #e2e5e9; color: #3b4455; }
+.artifact-badge[data-entity-type="resolution_pattern"]         { background: #e2e5e9; color: #3b4455; }
+.artifact-badge[data-entity-type="canonical_decision_point"]   { background: #e2e5e9; color: #3b4455; }
+
+.substep-actions { flex-shrink: 0; display: flex; gap: 0.35rem; align-items: center; }
+
+.blocker-text {
+    font-size: 0.75rem;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.group-section { margin-bottom: 1.5rem; }
+
+/* Overview stats */
+.pipeline-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.stat-item { text-align: center; }
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.stat-label {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-transform: uppercase;
+}
+.stat-value.text-success { color: #198754 !important; }
+.stat-value.text-muted { color: #adb5bd !important; }
+
+/* Running animation */
+@keyframes pulse-border {
+    0%, 100% { border-left-color: #0d6efd; }
+    50% { border-left-color: #6ea8fe; }
+}
+.substep-card.status-running {
+    animation: pulse-border 1.5s ease-in-out infinite;
+}
+
+/* Error state */
+.error-message {
+    font-size: 0.75rem;
+    color: #dc3545;
+    margin-top: 0.25rem;
+}
+
+/* Waiting review state (interactive mode) */
+.substep-card.status-waiting_review {
+    border-left: 3px solid #fd7e14;
+    background: #fff8f0;
+}
+.substep-icon.icon-waiting_review { background: #fd7e14; color: #fff; }
+
+/* Interactive review bar */
+.review-bar {
+    padding: 0.5rem 0.75rem;
+    background: #fff3cd;
+    border: 1px solid #ffecb5;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+/* Mode toggle */
+.mode-toggle .btn { font-size: 0.8rem; padding: 0.2rem 0.6rem; }
+
+/* Re-run button */
+.btn-rerun { font-size: 0.7rem; padding: 0.15rem 0.35rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="pipeline-container">
+    {# Header #}
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h4 class="mb-1">
+                <a href="{{ url_for('cases.view_case', id=case.id) }}" class="text-decoration-none text-dark">
+                    <i class="bi bi-arrow-left me-2"></i>{{ case.title|truncate(60) }}
+                </a>
+            </h4>
+            <span class="text-muted">Extraction Pipeline</span>
+        </div>
+        {% if current_user.is_authenticated %}
+        <div class="d-flex align-items-center gap-2">
+            <div class="mode-toggle btn-group" role="group" aria-label="Pipeline mode">
+                <button type="button" class="btn btn-outline-secondary active" id="btn-mode-auto"
+                        onclick="setMode('run_all')" title="Run all steps automatically">
+                    Auto
+                </button>
+                <button type="button" class="btn btn-outline-secondary" id="btn-mode-interactive"
+                        onclick="setMode('interactive')" title="Pause after each step for review">
+                    Interactive
+                </button>
+            </div>
+            <button id="btn-run-all" class="btn btn-primary btn-sm"
+                    onclick="runAll()" title="Run all remaining substeps">
+                <i class="bi bi-play-fill me-1"></i>Run All
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    {# Summary stats -- counted from display_rows (consolidated) #}
+    {% set display_rows = pipeline_state.display_rows %}
+    {% set total = display_rows|length %}
+    {% set complete_count = display_rows|selectattr('status', 'equalto', 'complete')|list|length %}
+    {% set in_progress_count = display_rows|selectattr('status', 'equalto', 'in_progress')|list|length %}
+    {% set pct = ((complete_count / total) * 100)|int if total > 0 else 0 %}
+
+    <div class="card mb-4">
+        <div class="card-body py-3">
+            <div class="d-flex align-items-center gap-4">
+                <div class="pipeline-stats">
+                    <div class="stat-item">
+                        <div class="stat-value {% if complete_count == total %}text-success{% elif complete_count > 0 %}text-primary{% else %}text-muted{% endif %}"
+                             id="stats-complete">
+                            {{ complete_count }}/{{ total }}
+                        </div>
+                        <div class="stat-label">Steps Done</div>
+                    </div>
+                </div>
+                <div class="flex-grow-1">
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" id="progress-complete" style="width: {{ pct }}%"></div>
+                        {% if in_progress_count > 0 %}
+                        <div class="progress-bar bg-primary progress-bar-striped progress-bar-animated"
+                             id="progress-running"
+                             style="width: {{ ((in_progress_count / total) * 100)|int }}%"></div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {# Active run status -- no d-flex here; JS sets display:flex when showing #}
+            <div id="active-run-status" class="mt-2 align-items-center gap-2" style="display: none;">
+                <small class="text-primary">
+                    <i class="bi bi-arrow-repeat spin me-1"></i>
+                    <span id="active-run-text"></span>
+                </small>
+                <button id="btn-force-cancel" class="btn btn-sm btn-outline-danger"
+                        onclick="forceCancel()" style="display: none;" title="Force cancel stuck run">
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                </button>
+            </div>
+            {# Error display #}
+            <div id="run-error" class="mt-2" style="display: none;">
+                <small class="text-danger">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
+                    <span id="run-error-text"></span>
+                </small>
+            </div>
+            {# Interactive review bar #}
+            <div id="review-bar" class="review-bar mt-2" style="display: none;">
+                <i class="bi bi-eye text-warning"></i>
+                <span id="review-bar-text" style="font-size: 0.85rem;">
+                    Step complete. Review results before continuing.
+                </span>
+                <div class="ms-auto d-flex gap-2">
+                    <a id="review-bar-link" href="#" class="btn btn-sm btn-outline-secondary" style="display: none;">
+                        <i class="bi bi-journal-text me-1"></i>Review
+                    </a>
+                    <button class="btn btn-sm btn-primary" onclick="continueInteractive()">
+                        <i class="bi bi-skip-forward-fill me-1"></i>Continue
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="stopInteractive()">
+                        <i class="bi bi-stop-fill me-1"></i>Stop
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Display rows grouped by step_group #}
+    {% for group in pipeline_state.step_groups %}
+    {% set group_rows = [] %}
+    {% for row in display_rows %}
+        {% if row.step_group == group %}
+            {% if group_rows.append(row) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% if group_rows|length > 0 %}
+    <div class="group-section">
+        <div class="step-group-header">{{ group }}</div>
+        {% for row in group_rows %}
+        <div class="substep-card status-{{ row.status }}" id="substep-{{ row.name }}"
+             data-substep="{{ row.name }}" data-status="{{ row.status }}"
+             data-component-substeps="{{ row.component_substeps|join(',') }}">
+            {# Status icon #}
+            <div class="substep-icon icon-{{ row.status }}">
+                {% if row.status == 'complete' %}
+                    <i class="bi bi-check"></i>
+                {% elif row.status == 'in_progress' %}
+                    <i class="bi bi-arrow-repeat"></i>
+                {% elif row.status == 'error' %}
+                    <i class="bi bi-x"></i>
+                {% else %}
+                    <i class="bi bi-circle"></i>
+                {% endif %}
+            </div>
+
+            {# Info #}
+            <div class="substep-info">
+                <div class="substep-name">{{ row.display_name }}</div>
+                <div class="substep-badges">
+                    {% for task_name, task_info in row.tasks.items() %}
+                        {% set task_total = task_info.artifact_counts.values()|sum %}
+                        {% if task_total > 0 %}
+                        <span class="artifact-badge has-data"
+                              data-entity-type="{{ task_name }}"
+                              title="{{ task_info.artifact_types|join(', ') }}">
+                            {{ task_info.display_name }}: {{ task_total }}
+                        </span>
+                        {% elif row.status == 'complete' %}
+                        <span class="artifact-badge has-data"
+                              data-entity-type="{{ task_name }}">
+                            {{ task_info.display_name }}
+                        </span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                {% if row.type == 'merged' and row.status not in ('complete', 'not_started') %}
+                <div class="section-status text-muted" style="font-size: 0.7rem;">
+                    {% for section, sec_status in row.section_statuses.items() %}
+                    <span class="{% if sec_status == 'complete' %}text-success{% elif sec_status == 'error' %}text-danger{% endif %}">
+                        {{ section|capitalize }}: {{ sec_status|replace('_', ' ') }}
+                    </span>
+                    {% if not loop.last %}<span class="mx-1">|</span>{% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if not row.can_start and row.status != 'complete' and row.blockers %}
+                <div class="blocker-text">
+                    <i class="bi bi-lock-fill me-1"></i>{{ row.blockers|join(', ') }}
+                </div>
+                {% endif %}
+            </div>
+
+            {# Actions #}
+            <div class="substep-actions">
+                {# View links (visible to all, shown when complete) #}
+                {% if row.name.startswith('pass') %}
+                <a href="{{ url_for('provenance.provenance_case', case_id=case.id) }}"
+                   class="btn btn-sm btn-outline-secondary btn-view-provenance" title="View provenance"
+                   style="{% if row.status != 'complete' %}display: none;{% endif %}">
+                    <i class="bi bi-journal-text"></i>
+                </a>
+                {% elif row.name.startswith('step4_') %}
+                <a href="{{ url_for('step4.step4_review', case_id=case.id) }}"
+                   class="btn btn-sm btn-outline-secondary btn-view-analysis" title="View analysis"
+                   style="{% if row.status != 'complete' %}display: none;{% endif %}">
+                    <i class="bi bi-graph-up"></i>
+                </a>
+                {% endif %}
+
+                {% if current_user.is_authenticated and row.rerun_target %}
+                {# Re-run button (shown when complete) #}
+                <button class="btn btn-sm btn-outline-warning btn-rerun"
+                        data-substep="{{ row.rerun_target }}"
+                        onclick="rerunSubstep('{{ row.rerun_target }}')"
+                        title="Re-run {{ row.display_name }} (clears downstream)"
+                        style="{% if row.status != 'complete' %}display: none;{% endif %}">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+                {# Run button (shown when not complete) #}
+                {% if row.run_target %}
+                <button class="btn btn-sm btn-outline-primary btn-run"
+                        data-substep="{{ row.run_target }}"
+                        onclick="runSubstep('{{ row.run_target }}')"
+                        {% if not row.can_start or row.status == 'complete' %}disabled{% endif %}
+                        title="Run {{ row.display_name }}"
+                        style="{% if row.status == 'complete' %}display: none;{% endif %}">
+                    <i class="bi bi-play-fill"></i>
+                </button>
+                {% endif %}
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const CASE_ID = {{ case.id }};
+const STATUS_URL = "{{ url_for('cases.case_pipeline_status', case_id=case.id) }}";
+const RUN_URL = "{{ url_for('cases.case_pipeline_run', case_id=case.id) }}";
+const RUN_ALL_URL = "{{ url_for('cases.case_pipeline_run_all', case_id=case.id) }}";
+const CONTINUE_URL = "{{ url_for('cases.case_pipeline_continue', case_id=case.id) }}";
+const STOP_URL = "{{ url_for('cases.case_pipeline_stop', case_id=case.id) }}";
+const FORCE_CANCEL_URL = "{{ url_for('cases.case_pipeline_force_cancel', case_id=case.id) }}";
+const RERUN_PREVIEW_URL = "{{ url_for('cases.case_pipeline_rerun_preview', case_id=case.id) }}";
+const RERUN_URL = "{{ url_for('cases.case_pipeline_rerun', case_id=case.id) }}";
+const PROVENANCE_URL = "{{ url_for('provenance.provenance_case', case_id=case.id) }}";
+const STEP4_REVIEW_URL = "{{ url_for('step4.step4_review', case_id=case.id) }}";
+
+let pollInterval = null;
+let isRunning = {{ 'true' if pipeline_state.active_run else 'false' }};
+let pipelineMode = 'run_all';  // 'run_all' or 'interactive'
+
+// Initialize: if there's an active run, start polling
+if (isRunning) {
+    startPolling();
+    setRunningUI(true);
+}
+{% if pipeline_state.active_run and pipeline_state.active_run.is_waiting_review %}
+// Active run is waiting for review -- show review bar
+showReviewBar('{{ pipeline_state.active_run.current_step }}');
+pipelineMode = 'interactive';
+updateModeToggle();
+{% endif %}
+
+function runSubstep(substep) {
+    if (isRunning) return;
+
+    setRunningUI(true);
+    hideError();
+
+    fetch(RUN_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({substep: substep})
+    })
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to start');
+            setRunningUI(false);
+            return;
+        }
+        startPolling();
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+        setRunningUI(false);
+    });
+}
+
+function runAll() {
+    if (isRunning) return;
+
+    setRunningUI(true);
+    hideError();
+    hideReviewBar();
+
+    fetch(RUN_ALL_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({mode: pipelineMode})
+    })
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to start');
+            setRunningUI(false);
+            return;
+        }
+        startPolling();
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+        setRunningUI(false);
+    });
+}
+
+function startPolling() {
+    if (pollInterval) return;
+    isRunning = true;
+    pollInterval = setInterval(pollStatus, 4000);
+    // Immediate first poll
+    pollStatus();
+}
+
+function stopPolling() {
+    if (pollInterval) {
+        clearInterval(pollInterval);
+        pollInterval = null;
+    }
+    isRunning = false;
+}
+
+function pollStatus() {
+    fetch(STATUS_URL)
+    .then(r => r.json())
+    .then(data => {
+        updateUI(data);
+
+        if (!data.active_run) {
+            // No active run -- stop polling
+            stopPolling();
+            setRunningUI(false);
+            hideReviewBar();
+        } else if (data.active_run.is_waiting_review) {
+            // Interactive mode: step completed, awaiting review
+            stopPolling();
+            setRunningUI(false);
+            showReviewBar(data.active_run.current_step);
+        } else if (data.active_run.is_failed) {
+            // Handled in updateUI, but stop polling here too
+            stopPolling();
+        }
+    })
+    .catch(err => {
+        console.error('Poll error:', err);
+    });
+}
+
+// Map Celery task current_step values to PSM substep names.
+// Task layer uses "step1_facts", PSM uses "pass1_facts", etc.
+// Step 4 substep tasks use PSM names directly (step4_provisions, step4_qc, etc.)
+const STEP_NAME_MAP = {
+    'step1_facts': 'pass1_facts',
+    'step1_discussion': 'pass1_discussion',
+    'step2_facts': 'pass2_facts',
+    'step2_discussion': 'pass2_discussion',
+    'step3': 'pass3',
+    'step4': 'step4_provisions',  // Legacy monolithic task
+};
+
+// All known PSM substep names for direct-match lookup
+const PSM_SUBSTEP_NAMES = new Set([
+    'pass1_facts', 'pass1_discussion', 'pass2_facts', 'pass2_discussion',
+    'pass3', 'reconcile', 'commit_extraction',
+    'step4_provisions', 'step4_precedents', 'step4_qc',
+    'step4_transformation', 'step4_rich_analysis', 'step4_phase3', 'step4_phase4',
+    'commit_synthesis',
+]);
+
+function resolveRunningStep(currentStep) {
+    if (!currentStep) return null;
+    // Direct match against PSM names
+    if (PSM_SUBSTEP_NAMES.has(currentStep)) return currentStep;
+    // Map from task names
+    if (STEP_NAME_MAP[currentStep]) return STEP_NAME_MAP[currentStep];
+    // Progress messages: "step4_qc: Extracting..." -> extract substep before colon
+    const colonIdx = currentStep.indexOf(':');
+    if (colonIdx > 0) {
+        const prefix = currentStep.substring(0, colonIdx).trim();
+        if (PSM_SUBSTEP_NAMES.has(prefix)) return prefix;
+    }
+    // Prefix match: "step1_facts_parallel" -> "step1_facts" -> "pass1_facts"
+    for (const [taskName, psmName] of Object.entries(STEP_NAME_MAP)) {
+        if (currentStep.startsWith(taskName) || currentStep.includes(taskName)) {
+            return psmName;
+        }
+    }
+    // Step 4 sub-phases from legacy monolithic task: "PROVISIONS: ..." -> step4_provisions
+    const legacyMap = {
+        'PROVISIONS': 'step4_provisions', 'PRECEDENTS': 'step4_precedents',
+        'QC': 'step4_qc', 'TRANSFORMATION': 'step4_transformation',
+        'RICH_ANALYSIS': 'step4_rich_analysis', 'PHASE3': 'step4_phase3',
+        'PHASE4': 'step4_phase4',
+    };
+    for (const [prefix, psmName] of Object.entries(legacyMap)) {
+        if (currentStep.startsWith(prefix)) return psmName;
+    }
+    return null;
+}
+
+// Substep-to-display-row mapping (server-generated)
+const SUBSTEP_TO_ROW = {{ pipeline_state.substep_to_display_row | tojson }};
+
+function resolveDisplayRow(psmStep) {
+    if (!psmStep) return null;
+    return SUBSTEP_TO_ROW[psmStep] || psmStep;
+}
+
+function updateUI(state) {
+    const rows = state.display_rows;
+    const total = rows.length;
+    let completeCount = 0;
+
+    // Resolve running step to display row
+    const runningPsmStep = state.active_run
+        ? resolveRunningStep(state.active_run.current_step)
+        : null;
+    const runningDisplayRow = resolveDisplayRow(runningPsmStep);
+
+    // Update each display row card
+    for (const row of rows) {
+        const card = document.getElementById('substep-' + row.name);
+        if (!card) continue;
+
+        // Determine display status: overlay active run onto row state
+        let displayStatus = row.status;
+        if (runningDisplayRow === row.name) {
+            displayStatus = 'running';
+        }
+
+        if (row.status === 'complete') completeCount++;
+
+        // Update card classes
+        card.className = 'substep-card status-' + displayStatus;
+        card.dataset.status = displayStatus;
+
+        // Update icon
+        const icon = card.querySelector('.substep-icon');
+        if (icon) {
+            icon.className = 'substep-icon icon-' + displayStatus;
+            const iconEl = icon.querySelector('i');
+            if (iconEl) {
+                if (displayStatus === 'complete') {
+                    iconEl.className = 'bi bi-check';
+                } else if (displayStatus === 'running') {
+                    iconEl.className = 'bi bi-arrow-repeat';
+                } else if (displayStatus === 'error') {
+                    iconEl.className = 'bi bi-x';
+                } else {
+                    iconEl.className = 'bi bi-circle';
+                }
+            }
+        }
+
+        // Update badges
+        const badgeContainer = card.querySelector('.substep-badges');
+        if (badgeContainer && row.tasks) {
+            badgeContainer.replaceChildren();
+            for (const [tName, tInfo] of Object.entries(row.tasks)) {
+                const total = Object.values(tInfo.artifact_counts).reduce((a, b) => a + b, 0);
+                if (total > 0 || row.status === 'complete') {
+                    const span = document.createElement('span');
+                    span.className = 'artifact-badge has-data';
+                    span.dataset.entityType = tName;
+                    span.title = tInfo.artifact_types.join(', ');
+                    span.textContent = total > 0
+                        ? tInfo.display_name + ': ' + total
+                        : tInfo.display_name;
+                    badgeContainer.appendChild(span);
+                }
+            }
+        }
+
+        // Update section status line for merged rows
+        const sectionLine = card.querySelector('.section-status');
+        if (sectionLine && row.section_statuses) {
+            if (row.status === 'complete' || row.status === 'not_started') {
+                sectionLine.style.display = 'none';
+            } else {
+                sectionLine.style.display = '';
+                const parts = [];
+                for (const [sec, secStatus] of Object.entries(row.section_statuses)) {
+                    const cls = secStatus === 'complete' ? 'text-success' :
+                                secStatus === 'error' ? 'text-danger' : '';
+                    parts.push('<span class="' + cls + '">' +
+                        sec.charAt(0).toUpperCase() + sec.slice(1) + ': ' +
+                        secStatus.replace('_', ' ') + '</span>');
+                }
+                sectionLine.innerHTML = parts.join('<span class="mx-1">|</span>');
+            }
+        }
+
+        // Toggle run vs rerun buttons
+        const runBtn = card.querySelector('.btn-run');
+        const rerunBtn = card.querySelector('.btn-rerun');
+        if (row.status === 'complete') {
+            if (runBtn) runBtn.style.display = 'none';
+            if (rerunBtn) {
+                rerunBtn.style.display = isRunning ? 'none' : '';
+                rerunBtn.disabled = isRunning;
+            }
+        } else {
+            if (rerunBtn) rerunBtn.style.display = 'none';
+            if (runBtn) {
+                runBtn.style.display = '';
+                runBtn.disabled = !row.can_start || isRunning;
+                // Update run target for merged rows (may shift from facts to discussion)
+                if (row.run_target) {
+                    runBtn.dataset.substep = row.run_target;
+                    runBtn.onclick = function() { runSubstep(row.run_target); };
+                }
+            }
+        }
+
+        // Toggle view links
+        const viewProv = card.querySelector('.btn-view-provenance');
+        if (viewProv) viewProv.style.display = row.status === 'complete' ? '' : 'none';
+        const viewAnalysis = card.querySelector('.btn-view-analysis');
+        if (viewAnalysis) viewAnalysis.style.display = row.status === 'complete' ? '' : 'none';
+    }
+
+    // Update summary stats
+    const pct = total > 0 ? Math.round((completeCount / total) * 100) : 0;
+    const statsEl = document.getElementById('stats-complete');
+    if (statsEl) {
+        statsEl.textContent = completeCount + '/' + total;
+        statsEl.className = 'stat-value ' +
+            (completeCount === total ? 'text-success' :
+             completeCount > 0 ? 'text-primary' : 'text-muted');
+    }
+    const progressBar = document.getElementById('progress-complete');
+    if (progressBar) progressBar.style.width = pct + '%';
+
+    // Update active run status text
+    const runStatus = document.getElementById('active-run-status');
+    const runText = document.getElementById('active-run-text');
+    const cancelBtn = document.getElementById('btn-force-cancel');
+    if (state.active_run) {
+        runStatus.style.display = 'flex';
+        const step = state.active_run.current_step || 'initializing';
+        const dur = Math.round(state.active_run.duration_seconds || 0);
+        runText.textContent = step + ' (' + dur + 's)';
+        // Show force-cancel after 5 minutes (run may be stuck)
+        cancelBtn.style.display = dur > 300 ? '' : 'none';
+    } else {
+        runStatus.style.display = 'none';
+        cancelBtn.style.display = 'none';
+    }
+
+    // Show error if run failed
+    if (state.active_run && state.active_run.is_failed) {
+        showError(state.active_run.error_message || 'Pipeline failed');
+        stopPolling();
+        setRunningUI(false);
+    }
+}
+
+function setRunningUI(running) {
+    isRunning = running;
+    const runAllBtn = document.getElementById('btn-run-all');
+    if (runAllBtn) runAllBtn.disabled = running;
+
+    document.querySelectorAll('.btn-run').forEach(btn => {
+        if (running) {
+            btn.disabled = true;
+        }
+        // When not running, the pollStatus updateUI will re-enable based on can_start
+    });
+
+    document.querySelectorAll('.btn-rerun').forEach(btn => {
+        btn.disabled = running;
+        if (running) btn.style.display = 'none';
+    });
+}
+
+function showError(msg) {
+    const el = document.getElementById('run-error');
+    const textEl = document.getElementById('run-error-text');
+    if (el && textEl) {
+        textEl.textContent = msg;
+        el.style.display = '';
+    }
+}
+
+function hideError() {
+    const el = document.getElementById('run-error');
+    if (el) el.style.display = 'none';
+}
+
+// --- Interactive mode functions ---
+
+function setMode(mode) {
+    pipelineMode = mode;
+    updateModeToggle();
+}
+
+function updateModeToggle() {
+    const autoBtn = document.getElementById('btn-mode-auto');
+    const interBtn = document.getElementById('btn-mode-interactive');
+    if (pipelineMode === 'interactive') {
+        autoBtn.classList.remove('active');
+        interBtn.classList.add('active');
+    } else {
+        autoBtn.classList.add('active');
+        interBtn.classList.remove('active');
+    }
+}
+
+function showReviewBar(currentStep) {
+    const bar = document.getElementById('review-bar');
+    const text = document.getElementById('review-bar-text');
+    const link = document.getElementById('review-bar-link');
+    if (!bar) return;
+
+    // Resolve to PSM substep name for consistent matching
+    const psmStep = resolveRunningStep(currentStep) || currentStep;
+    bar.style.display = '';
+    text.dataset.currentStep = psmStep || '';
+
+    // Determine review link based on resolved PSM substep name
+    if (psmStep && psmStep.startsWith('pass')) {
+        link.href = PROVENANCE_URL;
+        link.style.display = '';
+        text.textContent = psmStep + ' complete. Review extracted entities.';
+    } else if (psmStep && psmStep.startsWith('step4_')) {
+        link.href = STEP4_REVIEW_URL;
+        link.style.display = '';
+        text.textContent = psmStep + ' complete. Review analysis results.';
+    } else if (psmStep === 'reconcile') {
+        text.textContent = 'Reconciliation complete. Continue to commit.';
+        link.style.display = 'none';
+    } else if (psmStep && psmStep.startsWith('commit')) {
+        text.textContent = 'Entities committed. Continue to next phase.';
+        link.style.display = 'none';
+    } else {
+        text.textContent = 'Step complete. Review results before continuing.';
+        link.style.display = 'none';
+    }
+
+    // Highlight the display row with waiting_review style
+    const displayRow = resolveDisplayRow(psmStep);
+    const card = document.getElementById('substep-' + displayRow);
+    if (card) {
+        card.className = 'substep-card status-waiting_review';
+        const icon = card.querySelector('.substep-icon');
+        if (icon) {
+            icon.className = 'substep-icon icon-waiting_review';
+            const iconEl = icon.querySelector('i');
+            if (iconEl) iconEl.className = 'bi bi-eye';
+        }
+    }
+}
+
+function hideReviewBar() {
+    const bar = document.getElementById('review-bar');
+    if (bar) bar.style.display = 'none';
+}
+
+function continueInteractive() {
+    hideReviewBar();
+    hideError();
+    setRunningUI(true);
+
+    fetch(CONTINUE_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({})
+    })
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to continue');
+            setRunningUI(false);
+            return;
+        }
+        if (data.completed) {
+            // All substeps done
+            setRunningUI(false);
+            pollStatus();
+            return;
+        }
+        startPolling();
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+        setRunningUI(false);
+    });
+}
+
+function stopInteractive() {
+    // Capture current step before hiding, in case we need to restore
+    const reviewText = document.getElementById('review-bar-text');
+    const lastStep = reviewText ? reviewText.dataset.currentStep : null;
+    hideReviewBar();
+
+    fetch(STOP_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({})
+    })
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to stop');
+            if (lastStep) showReviewBar(lastStep);
+            return;
+        }
+        setRunningUI(false);
+        // Final poll to refresh state
+        fetch(STATUS_URL).then(r => r.json()).then(updateUI);
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+        if (lastStep) showReviewBar(lastStep);
+    });
+}
+
+function forceCancel() {
+    if (!confirm('Force-cancel the active pipeline run? This marks it as failed.')) return;
+    hideError();
+
+    fetch(FORCE_CANCEL_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({})
+    })
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to cancel');
+            return;
+        }
+        stopPolling();
+        setRunningUI(false);
+        fetch(STATUS_URL).then(r => r.json()).then(updateUI);
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+    });
+}
+
+// --- Re-run functions ---
+
+function rerunSubstep(substep) {
+    if (isRunning) return;
+    hideError();
+
+    // Fetch preview to build confirmation dialog
+    fetch(RERUN_PREVIEW_URL + '?substep=' + encodeURIComponent(substep))
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to preview');
+            return;
+        }
+        showRerunConfirmation(substep, data);
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+    });
+}
+
+function showRerunConfirmation(substep, preview) {
+    let msg = 'Re-run "' + preview.target_display + '"?\n\n';
+    if (preview.downstream_display.length > 0) {
+        msg += 'This will clear data from ' + preview.affected_count + ' steps:\n';
+        msg += '- ' + preview.target_display + ' (re-run target)\n';
+        for (const name of preview.downstream_display) {
+            msg += '- ' + name + '\n';
+        }
+    } else {
+        msg += 'Only "' + preview.target_display + '" data will be cleared.\n';
+    }
+    if (preview.will_clear_commits) {
+        msg += '\nOntServe entities will be stale until re-committed.';
+    }
+
+    if (!confirm(msg)) return;
+
+    // Execute the re-run
+    setRunningUI(true);
+    fetch(RERUN_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({substep: substep})
+    })
+    .then(r => r.json().then(data => ({ok: r.ok, data})))
+    .then(({ok, data}) => {
+        if (!ok) {
+            showError(data.error || 'Failed to re-run');
+            setRunningUI(false);
+            return;
+        }
+        startPolling();
+    })
+    .catch(err => {
+        showError('Network error: ' + err.message);
+        setRunningUI(false);
+    });
+}
+</script>
+
+<style>
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.spin { display: inline-block; animation: spin 1s linear infinite; }
+</style>
+{% endblock %}

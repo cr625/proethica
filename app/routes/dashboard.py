@@ -426,21 +426,12 @@ def get_simplified_system_status():
     status = {
         'mcp_server': False,
         'database': False,
-        'mcp_url': os.environ.get('MCP_SERVER_URL', 'http://localhost:5001')
+        'mcp_url': os.environ.get('ONTSERVE_MCP_URL', 'http://localhost:8082')
     }
     
     # Check MCP server
     try:
-        response = requests.post(
-            f"{status['mcp_url']}/jsonrpc",
-            json={
-                "jsonrpc": "2.0",
-                "method": "list_tools",
-                "params": {},
-                "id": 1
-            },
-            timeout=2
-        )
+        response = requests.get(f"{status['mcp_url']}/health", timeout=2)
         if response.status_code == 200:
             status['mcp_server'] = True
     except:

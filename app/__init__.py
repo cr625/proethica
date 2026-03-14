@@ -47,7 +47,12 @@ def create_app(config_name=None):
     
     # Apply the configuration
     app.config.from_object(config[config_name])
-    
+
+    # Production safety: reject insecure default SECRET_KEY
+    if app.config.get('ENVIRONMENT') == 'production':
+        if app.config.get('SECRET_KEY') == 'dev-secret-key-change-in-production':
+            raise RuntimeError("SECRET_KEY must be set in production (check .env)")
+
     # Log configuration info in development mode
     if config_name == 'development' or os.environ.get('DEBUG', '').lower() == 'true':
         print(f"Using '{config_name}' configuration")
@@ -121,40 +126,17 @@ def create_app(config_name=None):
             # In case CSRF not fully configured, avoid breaking templates
             return {}
 
-    # Expose pipeline state manager in templates
-    @app.context_processor
-    def inject_pipeline_state():
-        """
-        Inject pipeline state manager into all templates.
-
-        Usage in templates:
-            {% set state = get_pipeline_state(case_id) %}
-            {% if state.can_start('step4', 'questions') %}
-                <button>Extract Questions</button>
-            {% endif %}
-        """
-        from app.services.pipeline_state_manager import get_pipeline_state, PipelineStateManager
-        return dict(
-            get_pipeline_state=get_pipeline_state,
-            PipelineStateManager=PipelineStateManager
-        )
-
     # Register blueprints
     from app.routes.index import index_bp
     from app.routes.auth import auth_bp
     from app.routes.dashboard import dashboard_bp
     from app.routes.worlds import worlds_bp
     from app.routes.domains import domains_bp
-    from app.routes.roles import roles_bp
-    from app.routes.resources import resources_bp
-    from app.routes.conditions import conditions_bp
     from app.routes.scenarios import scenarios_bp
     from app.routes.scenario_pipeline import interactive_scenario_bp
     from app.routes.scenario_pipeline.entity_review import bp as entity_review_bp
     from app.routes.scenario_pipeline.step4 import bp as step4_bp
     from app.routes.scenario_pipeline.step5 import bp as step5_bp
-    from app.routes.characters import characters_bp
-    from app.routes.events import events_bp
     from app.routes.simulation import simulation_bp
     # STUB ROUTES: Ontology functionality moved to OntServe - these redirect to OntServe
     from app.routes.ontology import ontology_bp
@@ -170,21 +152,10 @@ def create_app(config_name=None):
     from app.routes.wizard import wizard_bp
     from app.routes.guidelines import guidelines_bp
     from app.routes.admin import admin_bp
-    from app.routes.admin_prompts import admin_prompts_bp
     from app.routes.prompt_builder import prompt_builder_bp
-    from app.routes.worlds_extract_only import worlds_extract_only_bp
+    from app.routes.worlds.extraction import worlds_extract_only_bp
     from app.routes.annotations import annotations_bp
     from app.routes.agent import agent_bp
-    # Enhanced intelligent annotations
-    from app.routes.intelligent_annotations import intelligent_annotations_bp
-    # Enhanced guideline annotations with multi-agent orchestration
-    from app.routes.enhanced_annotations import bp as enhanced_annotations_bp
-    # LLM-enhanced annotation routes
-    from app.routes.llm_annotations import bp as llm_annotations_bp
-    # Annotation review routes
-    from app.routes.annotation_review import bp as annotation_review_bp
-    # Annotation versioning API routes
-    from app.routes.annotation_versions import annotation_versions_bp
     # Unified document annotation API routes
     from app.routes.api_document_annotations import bp as api_document_annotations_bp
     # Reasoning inspector routes
@@ -209,16 +180,11 @@ def create_app(config_name=None):
     app.register_blueprint(dashboard_bp, url_prefix='/dashboard')
     app.register_blueprint(worlds_bp, url_prefix='/worlds')
     app.register_blueprint(domains_bp, url_prefix='/domains')
-    app.register_blueprint(roles_bp, url_prefix='/roles')
-    app.register_blueprint(resources_bp, url_prefix='/resources')
-    app.register_blueprint(conditions_bp, url_prefix='/conditions')
     app.register_blueprint(scenarios_bp, url_prefix='/scenarios')
     app.register_blueprint(interactive_scenario_bp)  # Uses /scenario_pipeline prefix from blueprint
     app.register_blueprint(entity_review_bp, url_prefix='/scenario_pipeline')
     app.register_blueprint(step4_bp)  # Uses /scenario_pipeline prefix from blueprint
     app.register_blueprint(step5_bp)  # Step 5: Scenario Generation
-    app.register_blueprint(characters_bp, url_prefix='/characters')
-    app.register_blueprint(events_bp, url_prefix='/events')
     app.register_blueprint(simulation_bp, url_prefix='/simulation')
     # STUB ROUTES: Ontology routes redirect to OntServe
     app.register_blueprint(ontology_bp, url_prefix='/ontology')
@@ -234,16 +200,10 @@ def create_app(config_name=None):
     app.register_blueprint(test_bp)
     app.register_blueprint(guidelines_bp)
     app.register_blueprint(admin_bp)
-    app.register_blueprint(admin_prompts_bp)
     app.register_blueprint(prompt_builder_bp)
     app.register_blueprint(worlds_extract_only_bp)
     app.register_blueprint(annotations_bp)
     app.register_blueprint(agent_bp)  # Register the agent blueprint
-    app.register_blueprint(intelligent_annotations_bp)  # Register intelligent annotations
-    app.register_blueprint(enhanced_annotations_bp)  # Register enhanced annotations with MCP integration
-    app.register_blueprint(llm_annotations_bp)  # Register LLM-enhanced annotations
-    app.register_blueprint(annotation_review_bp)  # Register annotation review endpoints
-    app.register_blueprint(annotation_versions_bp)  # Register annotation versioning API
     app.register_blueprint(api_document_annotations_bp)  # Register unified document annotation API
     app.register_blueprint(reasoning_bp)  # Register reasoning inspector routes
     app.register_blueprint(provenance_bp)  # Register PROV-O provenance viewer routes
@@ -265,16 +225,14 @@ def create_app(config_name=None):
     # Exempt specific case routes from CSRF protection
     from app.routes.cases import init_cases_csrf_exemption
     init_cases_csrf_exemption(app)
+    from app.routes.cases.pipeline import init_pipeline_csrf_exemption as init_cases_pipeline_csrf
+    init_cases_pipeline_csrf(app)
+    from app.routes.provenance import init_provenance_csrf_exemption
+    init_provenance_csrf_exemption(app)
     
     # Initialize CSRF exemptions after registering blueprints
-    from app.routes.scenario_pipeline.step1 import init_step1_csrf_exemption
-    from app.routes.scenario_pipeline.step2 import init_step2_csrf_exemption
-    from app.routes.scenario_pipeline.step3 import init_step3_csrf_exemption
     from app.routes.scenario_pipeline.step4 import init_step4_csrf_exemption
     from app.routes.scenario_pipeline.step5 import init_step5_csrf_exemption
-    init_step1_csrf_exemption(app)
-    init_step2_csrf_exemption(app)
-    init_step3_csrf_exemption(app)
     init_step4_csrf_exemption(app)
     init_step5_csrf_exemption(app)
 
@@ -294,6 +252,8 @@ def create_app(config_name=None):
     from app.routes.prompt_editor import init_prompt_editor_csrf_exemption
     init_prompt_editor_csrf_exemption(app)
 
+    from app.routes.annotations import init_annotations_csrf_exemption
+    init_annotations_csrf_exemption(app)
 
     # Make db accessible at app level for imports in other modules
     app.db = db
@@ -303,7 +263,8 @@ def create_app(config_name=None):
         """Add environment variables to template context."""
         return {
             'environment': app.config.get('ENVIRONMENT', 'development'),
-            'app_name': 'ProEthica'
+            'app_name': 'ProEthica',
+            'ontserve_web_url': app.config.get('ONTSERVE_WEB_URL', 'http://localhost:5003'),
         }
 
     @app.context_processor
@@ -370,6 +331,12 @@ def create_app(config_name=None):
         """Handle 403 Forbidden errors with helpful message."""
         from flask import render_template
         return render_template('errors/403.html'), 403
+
+    @app.errorhandler(404)
+    def not_found(error):
+        """Handle 404 Not Found errors."""
+        from flask import render_template
+        return render_template('errors/404.html'), 404
 
     @app.errorhandler(500)
     def internal_error(error):

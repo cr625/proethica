@@ -22,6 +22,7 @@ from dataclasses import dataclass, field, asdict
 from app import db
 from app.models import TemporaryRDFStorage
 from app.utils.llm_utils import get_llm_client
+from model_config import ModelConfig
 
 logger = logging.getLogger(__name__)
 
@@ -322,6 +323,7 @@ class NarrativeElementExtractor:
         - Meta-authority (Board of Ethical Review) - this reviews all cases, not a case character
         """
         characters = []
+        protagonist_assigned = False
 
         # Build role -> obligation bindings
         obligation_map = self._build_obligation_map(foundation)
@@ -339,7 +341,13 @@ class NarrativeElementExtractor:
                 continue
 
             # Determine role type based on position in case
+            # Only allow one protagonist per case
             role_type = self._classify_role_type(role.label)
+            if role_type == 'protagonist':
+                if protagonist_assigned:
+                    role_type = 'decision-maker'
+                else:
+                    protagonist_assigned = True
 
             # Get bound obligations as motivations
             motivations = []
@@ -605,9 +613,15 @@ class NarrativeElementExtractor:
             options = []
             if hasattr(dp, 'options') and dp.options:
                 for opt in dp.options:
+                    # Options come from LLM with 'description' + 'action_uri' (singular),
+                    # or from algorithmic path with 'description' + 'action_uri'.
+                    # Normalize to 'label' + 'action_uris' (list) for template.
+                    label = opt.get('label') or opt.get('description', '')
+                    action_uri = opt.get('action_uri', '')
+                    action_uris = opt.get('action_uris', [action_uri] if action_uri else [])
                     options.append({
-                        'label': opt.get('label', ''),
-                        'action_uris': opt.get('action_uris', []),
+                        'label': label,
+                        'action_uris': action_uris,
                         'is_board_choice': opt.get('is_board_choice', False)
                     })
 
@@ -714,17 +728,16 @@ Output as JSON array:
 
         llm_trace = None
         try:
-            response = self.llm_client.messages.create(
-                model="claude-sonnet-4-20250514",
+            from app.utils.llm_utils import streaming_completion
+            from app.utils.llm_json_utils import parse_json_response
+
+            response_text = streaming_completion(
+                self.llm_client,
+                model=ModelConfig.get_claude_model("default"),
                 max_tokens=500,
-                temperature=0.3,
-                messages=[{"role": "user", "content": prompt}]
+                prompt=prompt,
+                temperature=0.3
             )
-
-            import json
-            import re
-
-            response_text = response.content[0].text
 
             # Capture LLM trace
             llm_trace = {
@@ -732,28 +745,38 @@ Output as JSON array:
                 'description': 'Enhance character descriptions with professional context',
                 'prompt': prompt,
                 'response': response_text,
-                'model': 'claude-sonnet-4-20250514'
+                'model': ModelConfig.get_claude_model("default")
             }
 
-            json_match = re.search(r'```json\n(.*?)\n```', response_text, re.DOTALL)
+            enhancements = parse_json_response(response_text, context="character_enhancement")
 
-            if json_match:
-                enhancements = json.loads(json_match.group(1))
+            enhanced_count = 0
+            if enhancements:
 
-                # Apply enhancements
-                enhanced_count = 0
+                # Apply enhancements -- fuzzy match since LLM may shorten labels
                 for enhancement in enhancements:
-                    role_label = enhancement.get('role', '')
+                    role_label = enhancement.get('role', '').lower().strip()
+                    if not role_label:
+                        continue
+                    best_char = None
                     for char in characters:
-                        if char.label.lower() == role_label.lower() or \
-                           role_label.lower() in char.label.lower():
-                            if enhancement.get('description'):
-                                char.professional_position = enhancement['description']
-                            if enhancement.get('motivation'):
-                                char.motivations.insert(0, enhancement['motivation'])
-                            char.llm_enhanced = True
-                            enhanced_count += 1
+                        cl = char.label.lower()
+                        if cl == role_label or role_label in cl or cl in role_label:
+                            best_char = char
                             break
+                        # Also match on first significant word(s)
+                        role_words = set(role_label.split())
+                        char_words = set(cl.split())
+                        if role_words and char_words and len(role_words & char_words) >= min(2, len(role_words)):
+                            best_char = char
+                            break
+                    if best_char:
+                        if enhancement.get('description'):
+                            best_char.professional_position = enhancement['description']
+                        if enhancement.get('motivation'):
+                            best_char.motivations.insert(0, enhancement['motivation'])
+                        best_char.llm_enhanced = True
+                        enhanced_count += 1
 
             logger.info(f"Enhanced {enhanced_count} characters with LLM")
 
@@ -850,17 +873,16 @@ Output as JSON array (identify 2-5 key tensions):
 
         llm_trace = None
         try:
-            response = self.llm_client.messages.create(
-                model="claude-sonnet-4-20250514",
+            from app.utils.llm_utils import streaming_completion
+            from app.utils.llm_json_utils import parse_json_response
+
+            response_text = streaming_completion(
+                self.llm_client,
+                model=ModelConfig.get_claude_model("default"),
                 max_tokens=1500,
-                temperature=0.3,
-                messages=[{"role": "user", "content": prompt}]
+                prompt=prompt,
+                temperature=0.3
             )
-
-            import json
-            import re
-
-            response_text = response.content[0].text
 
             # Capture LLM trace
             llm_trace = {
@@ -868,13 +890,12 @@ Output as JSON array (identify 2-5 key tensions):
                 'description': 'Identify ethical tensions with Jones (1991) moral intensity factors',
                 'prompt': prompt,
                 'response': response_text,
-                'model': 'claude-sonnet-4-20250514'
+                'model': ModelConfig.get_claude_model("default")
             }
 
-            json_match = re.search(r'```json\n(.*?)\n```', response_text, re.DOTALL)
+            llm_tensions = parse_json_response(response_text, context="ethical_tension_detection")
 
-            if json_match:
-                llm_tensions = json.loads(json_match.group(1))
+            if llm_tensions:
 
                 # Build lookup for existing tensions to avoid duplicates
                 existing_pairs = set()

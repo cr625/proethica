@@ -206,54 +206,44 @@
                         {% if section_type in ['facts', 'discussion', none] %}
                         <div class="btn-group" role="group" aria-label="Section toggle">
                             {# Smart URLs: complete -> review, incomplete -> extraction #}
-                            {% set facts_complete = pipeline_status.step2.facts_complete if pipeline_status else false %}
-                            {% set discussion_complete = pipeline_status.step2.discussion_complete if pipeline_status else false %}
-                            {% set facts_url = url_for('entity_review.review_case_entities_pass2', case_id=case.id, section_type='facts') if facts_complete else url_for('scenario_pipeline.step2', case_id=case.id) %}
-                            {% set discussion_url = url_for('entity_review.review_case_entities_pass2', case_id=case.id, section_type='discussion') if discussion_complete else url_for('scenario_pipeline.step2b', case_id=case.id) %}
+                            {% set step2_done = pipeline_status.step2.complete if pipeline_status else false %}
+                            {% set facts_url = url_for('entity_review.review_case_entities_pass2', case_id=case.id, section_type='facts') if step2_done else url_for('cases.case_pipeline', case_id=case.id) %}
+                            {% set discussion_url = url_for('entity_review.review_case_entities_pass2', case_id=case.id, section_type='discussion') if step2_done else url_for('cases.case_pipeline', case_id=case.id) %}
 
                             {# Facts button - always clickable, goes to review if complete, extraction if not #}
                             <a href="{{ facts_url }}"
                                class="btn btn-sm {% if section_type == 'facts' or section_type == none %}btn-success{% else %}btn-outline-success{% endif %}">
                                 Facts
-                                {% if facts_complete %}<i class="bi bi-check-sm"></i>{% endif %}
+                                {% if step2_done %}<i class="bi bi-check-sm"></i>{% endif %}
                             </a>
                             {# Discussion button - independently accessible based on its own completion status #}
                             <a href="{{ discussion_url }}"
                                class="btn btn-sm {% if section_type == 'discussion' %}btn-success{% else %}btn-outline-success{% endif %}">
                                 Discussion
-                                {% if discussion_complete %}<i class="bi bi-check-sm"></i>{% endif %}
+                                {% if step2_done %}<i class="bi bi-check-sm"></i>{% endif %}
                             </a>
                         </div>
                         {% endif %}
                     </div>
                     <div class="d-flex gap-2 align-items-center">
-                        <!-- View Extraction button -->
+                        {% if current_user.is_authenticated %}
+                        <!-- Re-run Extraction (with ?force=1 to bypass redirect) -->
                         {% if section_type == 'discussion' %}
-                        <a href="{{ url_for('scenario_pipeline.step2b', case_id=case.id) }}"
-                           class="btn btn-sm btn-outline-info" title="View extraction page">
-                            <i class="bi bi-eye"></i> View Extraction
+                        <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}"
+                           class="btn btn-sm btn-outline-info" title="Re-run extraction">
+                            <i class="bi bi-arrow-repeat"></i> Re-run Extraction
                         </a>
                         {% else %}
-                        <a href="{{ url_for('scenario_pipeline.step2', case_id=case.id) }}"
-                           class="btn btn-sm btn-outline-info" title="View extraction page">
-                            <i class="bi bi-eye"></i> View Extraction
-                        </a>
-                        {% endif %}
-                        <!-- Re-run button (admin only) -->
-                        {% if current_user.is_authenticated and current_user.is_admin %}
-                        {% if section_type == 'discussion' %}
-                        <a href="{{ url_for('scenario_pipeline.step2b', case_id=case.id) }}"
-                           class="btn btn-sm btn-outline-success" title="Re-run extraction">
-                            <i class="bi bi-arrow-repeat"></i> Re-run
-                        </a>
-                        {% else %}
-                        <a href="{{ url_for('scenario_pipeline.step2', case_id=case.id) }}"
-                           class="btn btn-sm btn-outline-success" title="Re-run extraction">
-                            <i class="bi bi-arrow-repeat"></i> Re-run
+                        <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}"
+                           class="btn btn-sm btn-outline-info" title="Re-run extraction">
+                            <i class="bi bi-arrow-repeat"></i> Re-run Extraction
                         </a>
                         {% endif %}
                         {% endif %}
-                        <!-- Draft status -->
+                        <a href="{{ url_for('provenance.case_provenance', case_id=case.id, step=2) }}"
+                           class="btn btn-sm btn-outline-secondary" title="View provenance (opens in new tab)" target="_blank">
+                            <i class="bi bi-diagram-3"></i> Provenance <i class="bi bi-box-arrow-up-right" style="font-size: 0.7em;"></i>
+                        </a>
                         <span class="badge bg-info" title="Entities will be published to OntServe from Step 4 Review">
                             <i class="bi bi-info-circle"></i> Draft
                         </span>
@@ -283,7 +273,7 @@
                     <div class="card border-success">
                         <div class="card-body">
                             <h5 class="card-title text-success">
-                                <i class="bi bi-stars"></i> Principles
+                                <span class="badge" style="background-color: #fd7e14; font-size: 0.65em; vertical-align: middle;">P</span> Principles
                             </h5>
                             <div class="row text-center">
                                 <div class="col-6">
@@ -304,7 +294,7 @@
                     <div class="card border-warning">
                         <div class="card-body">
                             <h5 class="card-title text-warning">
-                                <i class="bi bi-shield-check"></i> Obligations
+                                <span class="badge" style="background-color: #dc3545; font-size: 0.65em; vertical-align: middle;">O</span> Obligations
                             </h5>
                             <div class="row text-center">
                                 <div class="col-6">
@@ -325,7 +315,7 @@
                     <div class="card border-danger">
                         <div class="card-body">
                             <h5 class="card-title text-danger">
-                                <i class="bi bi-exclamation-triangle"></i> Constraints
+                                <span class="badge" style="background-color: #6c757d; font-size: 0.65em; vertical-align: middle;">Cs</span> Constraints
                             </h5>
                             <div class="row text-center">
                                 <div class="col-6">
@@ -346,7 +336,7 @@
                     <div class="card border-info">
                         <div class="card-body">
                             <h5 class="card-title text-info">
-                                <i class="bi bi-gear"></i> Capabilities
+                                <span class="badge" style="background-color: #0dcaf0; font-size: 0.65em; vertical-align: middle;">Ca</span> Capabilities
                             </h5>
                             <div class="row text-center">
                                 <div class="col-6">
@@ -388,248 +378,34 @@
                     <div class="card {% if concept_type == 'principles' %}border-success{% elif concept_type == 'obligations' %}border-warning{% elif concept_type == 'constraints' %}border-danger{% else %}border-info{% endif %}">
                         <div class="card-header {% if concept_type == 'principles' %}bg-success{% elif concept_type == 'obligations' %}bg-warning{% elif concept_type == 'constraints' %}bg-danger{% else %}bg-info{% endif %} text-white">
                             <h4 class="mb-0">
-                                <i class="fas fa-{% if concept_type == 'principles' %}stars{% elif concept_type == 'obligations' %}shield-alt{% elif concept_type == 'constraints' %}exclamation-triangle{% else %}cogs{% endif %}"></i>
-                                {{ concept_type|title }} Extraction
+                                {% set concept_abbrevs = {'roles': 'R', 'states': 'S', 'resources': 'Rs', 'principles': 'P', 'obligations': 'O', 'constraints': 'Cs', 'capabilities': 'Ca', 'actions': 'A', 'events': 'E'} %}
+                                {% set concept_colors = {'roles': '#0d6efd', 'states': '#6f42c1', 'resources': '#20c997', 'principles': '#fd7e14', 'obligations': '#dc3545', 'constraints': '#6c757d', 'capabilities': '#0dcaf0', 'actions': '#198754', 'events': '#ffc107'} %}
+                                <span class="badge" style="background-color: {{ concept_colors.get(concept_type, '#dee2e6') }}; font-size: 0.6em; vertical-align: middle;">{{ concept_abbrevs.get(concept_type, '?') }}</span>
+                                {{ concept_type|title }}
                             </h4>
                         </div>
                         <div class="card-body">
 
-            {# Split classes into matched (cross-case) vs new (no match or circular same-case match) #}
-            {% set case_uri_fragment = '/case/' ~ case.id ~ '#' %}
-            {% set matched_classes = [] %}
-            {% set new_classes = [] %}
-            {% for cls in type_data.classes %}
-                {% if cls.matched_ontology_uri and case_uri_fragment not in cls.matched_ontology_uri %}
-                    {% set _ = matched_classes.append(cls) %}
+            <!-- CLASSES SUB-SECTION -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><i class="bi bi-diagram-2"></i> {{ concept_type|title }} Classes</h5>
+                    <span class="badge bg-secondary">{{ type_data.classes|length if type_data.classes else 0 }}</span>
+                </div>
+                {% if type_data.classes %}
+                {% include "scenarios/_class_cards.html" %}
                 {% else %}
-                    {% set _ = new_classes.append(cls) %}
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    No new {{ concept_type }} classes were identified in this section.
+                </div>
                 {% endif %}
-            {% endfor %}
 
-            <!-- MATCHED CLASSES SUB-SECTION (Cross-Case Links) -->
-            {% if matched_classes %}
-            <div class="row mb-4">
-                <div class="col-12">
-                    <h5 class="mb-3">Matched {{ concept_type|title }} Classes</h5>
-                    <div class="card border-success shadow-sm">
-                        <div class="card-header bg-success text-white">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <h6 class="mb-0">
-                                        <i class="fas fa-link"></i>
-                                        Classes Linked to Existing Ontology
-                                    </h6>
-                                    <small>These match existing classes in OntServe - review the links below</small>
-                                </div>
-                                <span class="badge bg-light text-success">{{ matched_classes|length }} Matched</span>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th width="3%"></th>
-                                            <th width="20%">Extracted Class</th>
-                                            <th width="20%">Linked To</th>
-                                            <th width="10%">Confidence</th>
-                                            <th width="30%">Definition</th>
-                                            <th width="15%">Properties</th>
-                                            <th width="2%">Src</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for cls in matched_classes %}
-                                        <tr>
-                                            <td class="text-center">
-                                                {% if cls.is_published %}
-                                                <span class="badge bg-success rounded-circle p-1" title="Published to OntServe">
-                                                    <i class="bi bi-check-lg"></i>
-                                                </span>
-                                                {% else %}
-                                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle delete-entity-btn p-0"
-                                                        style="width: 24px; height: 24px; line-height: 1;"
-                                                        data-entity-id="{{ cls.id }}"
-                                                        data-entity-label="{{ cls.entity_label }}"
-                                                        title="Remove this entity">
-                                                    <i class="bi bi-x" style="font-size: 14px;"></i>
-                                                </button>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                <strong>{{ cls.entity_label }}</strong>
-                                            </td>
-                                            <td>
-                                                <span class="badge match-status-badge match-linked"
-                                                      style="background-color: #28a745; color: #fff;"
-                                                      data-bs-toggle="modal" data-bs-target="#matchDetailsModal"
-                                                      data-entity-id="{{ cls.id }}"
-                                                      data-entity-label="{{ cls.entity_label }}"
-                                                      data-matched-uri="{{ cls.matched_ontology_uri }}"
-                                                      data-matched-label="{{ cls.matched_ontology_label or 'Unknown' }}"
-                                                      data-confidence="{{ cls.match_confidence or 0 }}"
-                                                      data-method="{{ cls.match_method or 'llm' }}"
-                                                      data-reasoning="{{ cls.match_reasoning or '' }}">
-                                                    <i class="bi bi-link-45deg"></i> {{ cls.matched_ontology_label or cls.matched_ontology_uri.split('#')[-1] }}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                {% set confidence = cls.match_confidence or 0 %}
-                                                <div class="match-confidence-bar" style="width: 60px;">
-                                                    <div class="match-confidence-fill {% if confidence >= 0.90 %}confidence-high{% elif confidence >= 0.75 %}confidence-medium{% else %}confidence-low{% endif %}"
-                                                         style="width: {{ (confidence * 100)|int }}%"></div>
-                                                </div>
-                                                <small class="text-muted">{{ (confidence * 100)|int }}%</small>
-                                            </td>
-                                            <td><small>{{ cls.entity_definition[:80] if cls.entity_definition else '-' }}{% if cls.entity_definition and cls.entity_definition|length > 80 %}...{% endif %}</small></td>
-                                            <td>
-                                                {% if cls.rdf_json_ld and cls.rdf_json_ld.properties %}
-                                                <small class="text-muted">{{ cls.rdf_json_ld.properties|length }} props</small>
-                                                {% else %}
-                                                <small class="text-muted">-</small>
-                                                {% endif %}
-                                            </td>
-                                            <td><small>C{{ cls.case_id }}</small></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endif %}
-
-            <!-- NEW CLASSES SUB-SECTION -->
-            {% if new_classes %}
-            <div class="row mb-5">
-                <div class="col-12">
-                    <h5 class="mb-3">New {{ concept_type|title }} Classes</h5>
-                    <div class="card border-primary shadow-sm">
-                        <div class="card-header bg-primary text-white">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <h6 class="mb-0">
-                                        <i class="fas fa-plus-circle"></i>
-                                        Classes to Add to proethica-intermediate
-                                    </h6>
-                                    <small>These are new {{ concept_type }} types not currently in the ontology</small>
-                                </div>
-                                <span class="badge bg-light text-primary">{{ new_classes|length }} New</span>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th width="3%"></th>
-                                            <th width="22%">Class Label</th>
-                                            <th width="35%">Definition</th>
-                                            <th width="38%">Properties & Relations</th>
-                                            <th width="2%">Src</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for cls in new_classes %}
-                                        <tr>
-                                            <td class="text-center">
-                                                {% if cls.is_published %}
-                                                <span class="badge bg-success rounded-circle p-1" title="Published to OntServe">
-                                                    <i class="bi bi-check-lg"></i>
-                                                </span>
-                                                {% else %}
-                                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle delete-entity-btn p-0"
-                                                        style="width: 24px; height: 24px; line-height: 1;"
-                                                        data-entity-id="{{ cls.id }}"
-                                                        data-entity-label="{{ cls.entity_label }}"
-                                                        title="Remove this entity">
-                                                    <i class="bi bi-x" style="font-size: 14px;"></i>
-                                                </button>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                <strong>{{ cls.entity_label }}</strong>
-                                                <br/>
-                                                <small class="text-muted">rdfs:subClassOf {{ concept_type|title }}</small>
-                                                {% if cls.rdf_json_ld and cls.rdf_json_ld.get('source_text') %}
-                                                <br/>
-                                                <small class="text-info"><i class="fas fa-quote-left"></i> "{{ cls.rdf_json_ld.get('source_text')[:100] }}..."</small>
-                                                {% endif %}
-                                            </td>
-                                            <td><small>{{ cls.entity_definition or '-' }}</small></td>
-                                            <td>
-                                                <div class="rdf-properties" style="font-size: 0.85rem;">
-                                                    {% if cls.rdf_json_ld and cls.rdf_json_ld.properties %}
-                                                        {% for prop_name, prop_values in cls.rdf_json_ld.properties.items() if prop_name not in ['wasGeneratedAt', 'wasAttributedTo', 'discoveredInCase'] and prop_values %}
-                                                            <div class="mb-1 property-item" data-property="{{ prop_name }}">
-                                                                <strong class="property-name">
-                                                                    {{ prop_name | camel_to_readable }}:
-                                                                </strong>
-                                                                <span class="property-value">
-                                                                    {% if prop_values is string %}
-                                                                        {{ prop_values }}
-                                                                    {% elif prop_values is iterable %}
-                                                                        {% if prop_values|length > 1 %}
-                                                                            {# Check if first item is a single character (indicates string treated as list) #}
-                                                                            {% if prop_values[0]|length == 1 %}
-                                                                                {# It's a string that was split into characters, join it back #}
-                                                                                {{ prop_values|join('') }}
-                                                                            {% else %}
-                                                                                {# It's a real list, display as list #}
-                                                                                <ul class="list-unstyled ms-3 mb-0">
-                                                                                {% for val in prop_values if val %}
-                                                                                    <li>• {{ val }}</li>
-                                                                                {% endfor %}
-                                                                                </ul>
-                                                                            {% endif %}
-                                                                        {% elif prop_values|length == 1 %}
-                                                                            {{ prop_values[0] }}
-                                                                        {% else %}
-                                                                            <small class="text-muted">-</small>
-                                                                        {% endif %}
-                                                                    {% else %}
-                                                                        {{ prop_values }}
-                                                                    {% endif %}
-                                                                </span>
-                                                            </div>
-                                                        {% endfor %}
-                                                    {% else %}
-                                                        <small class="text-muted">No additional properties</small>
-                                                    {% endif %}
-                                                </div>
-                                            </td>
-                                            <td><small>C{{ cls.case_id }}</small></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            {% endif %}
-
-            {# Show message if no classes at all #}
-            {% if not matched_classes and not new_classes %}
-            <div class="row mb-3">
-                <div class="col-12">
-                    <div class="alert alert-info mb-0">
-                        <i class="fas fa-info-circle"></i>
-                        No {{ concept_type }} classes were identified in this section.
-                    </div>
-                </div>
-            </div>
-            {% endif %}
-
-            <!-- Show existing OntServe classes for reference (always visible) -->
-            {% if ontserve_classes and ontserve_classes[concept_type] %}
-            <div class="row mb-3">
-                <div class="col-12">
+                <!-- Show existing OntServe classes for reference (always visible) -->
+                {% if ontserve_classes and ontserve_classes[concept_type] %}
+                <div class="mt-3">
                     <a class="text-decoration-none" data-bs-toggle="collapse" href="#ontserve-{{ concept_type }}-classes" role="button" aria-expanded="false">
-                        <i class="fas fa-chevron-down"></i>
+                        <i class="bi bi-chevron-down"></i>
                         <strong>Available {{ concept_type|title }} Classes in OntServe</strong>
                         <span class="badge bg-secondary">{{ ontserve_classes[concept_type]|length }}</span>
                     </a>
@@ -654,149 +430,34 @@
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </div>
-            {% endif %}
 
             <!-- INDIVIDUALS SUB-SECTION -->
-            {% if type_data.individuals %}
-            <div class="row mb-5">
-                <div class="col-12">
-                    <h5 class="mb-3">{{ concept_type|title }} Individuals</h5>
-                    <div class="card border-info shadow-sm">
-                        <div class="card-header bg-info text-white">
-                            <div class="d-flex justify-content-between align-items-center">
-                                <div>
-                                    <h5 class="mb-0">
-                                        <i class="fas fa-users"></i>
-                                        Individuals to Add to proethica-case-{{ case.id }}
-                                    </h5>
-                                    <small>Specific people, organizations, and entities in this case</small>
-                                </div>
-                                <span class="badge bg-light text-info">{{ type_data.individuals|length }} Individuals</span>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                        <tr>
-                                            <th width="3%"></th>
-                                            <th width="22%">Individual</th>
-                                            <th width="15%">rdf:type</th>
-                                            <th width="58%">Properties & Relations</th>
-                                            <th width="2%">Src</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {% for indiv in type_data.individuals %}
-                                        <tr>
-                                            <td class="text-center">
-                                                {% if indiv.is_published %}
-                                                <span class="badge bg-success rounded-circle p-1" title="Published to OntServe">
-                                                    <i class="bi bi-check-lg"></i>
-                                                </span>
-                                                {% else %}
-                                                <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle delete-entity-btn p-0"
-                                                        style="width: 24px; height: 24px; line-height: 1;"
-                                                        data-entity-id="{{ indiv.id }}"
-                                                        data-entity-label="{{ indiv.entity_label }}"
-                                                        title="Remove this entity">
-                                                    <i class="bi bi-x" style="font-size: 14px;"></i>
-                                                </button>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                <strong>{{ indiv.entity_label }}</strong>
-                                                <br/>
-                                                <small class="text-muted">Individual Instance</small>
-                                                {% if indiv.rdf_json_ld and indiv.rdf_json_ld.get('source_text') %}
-                                                <br/>
-                                                <small class="text-info"><i class="fas fa-quote-left"></i> "{{ indiv.rdf_json_ld.get('source_text')[:100] }}..."</small>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                {% if indiv.rdf_json_ld and indiv.rdf_json_ld.types %}
-                                                    {% for type in indiv.rdf_json_ld.types %}
-                                                        <span class="badge bg-secondary">{{ type.split('#')[-1] if '#' in type else type.split('/')[-1] }}</span><br/>
-                                                    {% endfor %}
-                                                {% else %}
-                                                    <span class="text-muted">-</span>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                <div class="rdf-properties" style="font-size: 0.85rem;">
-                                                    {# Display properties - same approach as classes #}
-                                                    {# Use namespace to persist variable across loops #}
-                                                    {% set ns = namespace(has_content=false) %}
-                                                    {% if indiv.rdf_json_ld and indiv.rdf_json_ld.properties %}
-                                                        {% for prop_name, prop_values in indiv.rdf_json_ld.properties.items() if prop_name not in ['wasGeneratedAt', 'wasAttributedTo', 'discoveredInCase'] and prop_values %}
-                                                            {% set ns.has_content = true %}
-                                                            <div class="mb-1 property-item" data-property="{{ prop_name }}" data-type="property">
-                                                                <strong class="property-name">
-                                                                    {{ prop_name | camel_to_readable }}:
-                                                                </strong>
-                                                                <span class="property-value">
-                                                                    {% if prop_values is string %}
-                                                                        {{ prop_values }}
-                                                                    {% elif prop_values is iterable %}
-                                                                        {% if prop_values|length > 1 %}
-                                                                            {# Check if first item is a single character (indicates string treated as list) #}
-                                                                            {% if prop_values[0]|length == 1 %}
-                                                                                {# It's a string that was split into characters, join it back #}
-                                                                                {{ prop_values|join('') }}
-                                                                            {% else %}
-                                                                                {# It's a real list, display as list #}
-                                                                                <ul class="list-unstyled ms-3 mb-0">
-                                                                                {% for val in prop_values if val %}
-                                                                                    <li>• {{ val }}</li>
-                                                                                {% endfor %}
-                                                                                </ul>
-                                                                            {% endif %}
-                                                                        {% elif prop_values|length == 1 %}
-                                                                            {{ prop_values[0] }}
-                                                                        {% else %}
-                                                                            <small class="text-muted">-</small>
-                                                                        {% endif %}
-                                                                    {% else %}
-                                                                        {{ prop_values }}
-                                                                    {% endif %}
-                                                                </span>
-                                                            </div>
-                                                        {% endfor %}
-                                                    {% endif %}
-
-                                                    {# Display relationships #}
-                                                    {% if indiv.rdf_json_ld and indiv.rdf_json_ld.relationships %}
-                                                        {% set ns.has_content = true %}
-                                                        {% for rel in indiv.rdf_json_ld.relationships %}
-                                                            <div class="mb-1 property-item" data-property="{{ rel.type }}" data-type="relation">
-                                                                <strong class="property-name">
-                                                                    {{ rel.type | camel_to_readable }}:
-                                                                </strong>
-                                                                <span class="property-value text-info">
-                                                                    {{ rel.target }}
-                                                                </span>
-                                                            </div>
-                                                        {% endfor %}
-                                                    {% endif %}
-
-                                                    {# Show message if no content #}
-                                                    {% if not ns.has_content %}
-                                                        <small class="text-muted">No properties or relations</small>
-                                                    {% endif %}
-                                                </div>
-                                            </td>
-                                            <td><small>C{{ indiv.case_id if indiv.case_id else case.id }}</small></td>
-                                        </tr>
-                                        {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> {{ concept_type|title }} Individuals</h5>
+                    <span class="badge bg-secondary">{{ type_data.individuals|length if type_data.individuals else 0 }}</span>
                 </div>
+
+                {# Show message if individuals exist but no new classes were extracted #}
+                {% if type_data.individuals and not type_data.classes %}
+                <div class="alert alert-light border mb-3">
+                    <i class="bi bi-info-circle text-info"></i>
+                    <strong>No new {{ concept_type }} classes were discovered</strong> - the {{ type_data.individuals|length }} individual(s) below reference existing classes from the ontology.
+                    <br/><small class="text-muted">Each individual's rdf:type shows which existing class it belongs to.</small>
+                </div>
+                {% endif %}
+
+                {% if type_data.individuals %}
+                {% include "scenarios/_individual_cards.html" %}
+                {% else %}
+                <div class="alert alert-info mb-0">
+                    <i class="bi bi-info-circle"></i>
+                    No {{ concept_type }} individuals were identified in this section.
+                </div>
+                {% endif %}
             </div>
-            {% endif %}
 
                         </div> <!-- End card-body -->
                     </div> <!-- End card -->
@@ -816,7 +477,7 @@
                 <p>These entities were extracted using the old format. To see the enhanced display with all properties:</p>
                 <ol>
                     <li>Clear all entities using the "Clear All Entities" button above</li>
-                    <li>Go back to <a href="{{ url_for('scenario_pipeline.step1', case_id=case.id) }}">Step 1</a></li>
+                    <li>Go back to <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}">Step 1</a></li>
                     <li>Click "Extract Roles Only" to re-extract with the new format</li>
                 </ol>
                 <p>The new format will show:</p>
@@ -833,7 +494,7 @@
                 <h4>No Extracted Entities Found</h4>
                 <p>No entities have been extracted for this case yet. Try:</p>
                 <ul>
-                    <li>Go to <a href="{{ url_for('scenario_pipeline.step2', case_id=case.id) }}">Step 2</a> and extract principles, obligations, constraints, or capabilities individually</li>
+                    <li>Go to <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}">Step 2</a> and extract principles, obligations, constraints, or capabilities individually</li>
                     <li>Run the complete entity extraction pass</li>
                     <li>Check the console logs for any extraction errors</li>
                 </ul>
@@ -1629,6 +1290,50 @@ document.addEventListener('DOMContentLoaded', function() {
                     <i class="bi bi-box-arrow-in-right"></i> Login
                 </a>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Wizard Navigation Bar -->
+<div class="bg-light border rounded p-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h6 class="mb-1">
+                <i class="bi bi-shield-check"></i> Pass 2: Normative Requirements
+                {% if section_display %} - {{ section_display }}{% endif %}
+            </h6>
+            <small class="text-muted">Review extracted entities, then continue to the next step</small>
+        </div>
+        <div class="d-flex gap-2">
+            {% if section_type == 'discussion' %}
+                {# Smart URL: go to review if Step 3 already complete, extraction if not #}
+                {% set step3_done = pipeline_status.step3.complete if pipeline_status else false %}
+                {% if step3_done %}
+                <a href="{{ url_for('entity_review.review_enhanced_temporal', case_id=case.id) }}"
+                   class="btn btn-primary btn-lg">
+                    Continue to Temporal Analysis <i class="bi bi-arrow-right"></i>
+                </a>
+                {% else %}
+                <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}"
+                   class="btn btn-primary btn-lg">
+                    Continue to Temporal Analysis <i class="bi bi-arrow-right"></i>
+                </a>
+                {% endif %}
+            {% else %}
+                {# Smart URL: go to review if Step 2 already complete, extraction if not #}
+                {% set step2_disc_done = pipeline_status.step2.discussion_complete if pipeline_status else false %}
+                {% if step2_disc_done %}
+                <a href="{{ url_for('entity_review.review_case_entities_pass2', case_id=case.id, section_type='discussion') }}"
+                   class="btn btn-primary btn-lg">
+                    Continue to Discussion Review <i class="bi bi-arrow-right"></i>
+                </a>
+                {% else %}
+                <a href="{{ url_for('cases.case_pipeline', case_id=case.id) }}"
+                   class="btn btn-primary btn-lg">
+                    Continue to Discussion Extraction <i class="bi bi-arrow-right"></i>
+                </a>
+                {% endif %}
+            {% endif %}
         </div>
     </div>
 </div>

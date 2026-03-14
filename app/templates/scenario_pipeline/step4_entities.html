@@ -1,0 +1,802 @@
+{% extends "scenarios/base_step.html" %}
+
+{% block step_title %}Step 4: Review{% endblock %}
+{% block step_header %}Step 4: Review{% endblock %}
+{% block step_subtitle %}Review extracted entities and commit to OntServe{% endblock %}
+
+{% block step_styles %}
+<style>
+    /* Entity cards */
+    .entity-card {
+        transition: all 0.2s;
+        border-left: 3px solid #dee2e6 !important;
+    }
+    .entity-card:hover {
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .entity-card.published {
+        border-left-color: #198754 !important;
+    }
+    .entity-card.rejected {
+        border-left-color: #dc3545 !important;
+        opacity: 0.5;
+    }
+    .entity-card.rejected .entity-label {
+        text-decoration: line-through;
+    }
+
+    /* Review button group */
+    .review-controls .btn {
+        padding: 0.15rem 0.35rem;
+        font-size: 0.75rem;
+        line-height: 1;
+    }
+    .review-controls .btn-accept.active {
+        background-color: #198754;
+        border-color: #198754;
+        color: white;
+    }
+    .review-controls .btn-reject.active {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: white;
+    }
+
+    /* Details toggle chevron */
+    .details-toggle .bi-chevron-right {
+        transition: transform 0.2s;
+        font-size: 0.7em;
+    }
+    .details-toggle[aria-expanded="true"] .bi-chevron-right {
+        transform: rotate(90deg);
+    }
+
+    /* Details section */
+    .entity-details {
+        font-size: 0.8rem;
+        background: #f8f9fa;
+        border-radius: 4px;
+        padding: 8px 10px;
+    }
+    .entity-details .prop-row {
+        display: flex;
+        gap: 8px;
+        padding: 2px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .entity-details .prop-row:last-child {
+        border-bottom: none;
+    }
+    .entity-details .prop-name {
+        color: #6c757d;
+        min-width: 100px;
+        flex-shrink: 0;
+        font-weight: 500;
+    }
+    .entity-details .prop-value {
+        word-break: break-word;
+        color: #495057;
+    }
+
+    /* Phase card */
+    .phase-card .card-header {
+        cursor: pointer;
+        user-select: none;
+    }
+    .phase-card .card-header:hover {
+        background-color: #f0f0f0;
+    }
+    .phase-card .card-header .bi-chevron-down {
+        transition: transform 0.2s;
+    }
+    .phase-card .card-header.collapsed .bi-chevron-down {
+        transform: rotate(-90deg);
+    }
+    .type-group-header {
+        font-size: 0.9em;
+        text-transform: capitalize;
+    }
+
+    /* Edit form */
+    .edit-form {
+        border-top: 1px solid #dee2e6;
+        padding-top: 8px;
+        margin-top: 8px;
+    }
+
+    /* Commit status */
+    .commit-status.success { color: #198754; }
+    .commit-status.error { color: #dc3545; }
+</style>
+{% endblock %}
+
+{% block step_content %}
+
+<!-- Navigation Bar -->
+<div class="bg-light border rounded p-3 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('step4.step4_synthesis', case_id=case.id) }}"
+               class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Extraction
+            </a>
+            <a href="{{ url_for('provenance.case_provenance', case_id=case.id, step=4) }}"
+               class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-diagram-3"></i> Provenance
+            </a>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+            <span id="nav-ready-badge">
+                {% if unpublished_count > 0 %}
+                <span class="badge bg-warning text-dark">{{ unpublished_count }} ready</span>
+                {% endif %}
+            </span>
+            <span id="nav-rejected-badge">
+                {% if rejected_count > 0 %}
+                <span class="badge bg-light text-danger border">{{ rejected_count }} rejected</span>
+                {% endif %}
+            </span>
+            {% if published_count > 0 %}
+            <span class="badge bg-success">{{ published_count }} committed</span>
+            {% endif %}
+            <a href="{{ url_for('step4.step4_review', case_id=case.id) }}"
+               class="btn btn-sm btn-primary">
+                Full View <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Commit to OntServe -->
+<div class="card mb-4" id="commit-section">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-cloud-upload me-2"></i>Commit to OntServe</h5>
+    </div>
+    <div class="card-body">
+        {% if not current_user.is_authenticated %}
+        <div class="text-muted">
+            <i class="bi bi-lock-fill me-1"></i>
+            <a href="{{ url_for('auth.login') }}">Login</a> to commit entities to OntServe.
+            {% if published_count > 0 %}
+            <span class="ms-2">({{ published_count }} entities already committed)</span>
+            {% endif %}
+        </div>
+        {% elif published_count > 0 and unpublished_count == 0 %}
+        <div class="commit-status success">
+            <i class="bi bi-check-circle-fill me-2 text-success"></i>
+            All {{ published_count }} entities have been committed to OntServe.
+            {% if rejected_count > 0 %}
+            <span class="text-muted ms-1">({{ rejected_count }} rejected, not committed)</span>
+            {% endif %}
+            <div class="mt-2">
+                <button class="btn btn-outline-danger btn-sm" onclick="uncommitEntities()">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>Uncommit
+                </button>
+            </div>
+        </div>
+        <div id="uncommitResult" class="mt-3" style="display: none;"></div>
+        {% elif unpublished_count > 0 %}
+        <p class="mb-2">
+            <strong id="commit-ready-count">{{ unpublished_count }}</strong> entities ready to commit:
+            {{ class_count }} classes, {{ individual_count }} individuals.
+            {% if rejected_count > 0 %}
+            <span class="text-muted">({{ rejected_count }} rejected, will not be committed)</span>
+            {% endif %}
+        </p>
+        <button id="commitBtn" class="btn btn-success" onclick="commitToOntServe()">
+            <i class="bi bi-cloud-upload me-2"></i>Commit
+            <span id="commit-btn-count">{{ unpublished_count }}</span>
+            Entities to OntServe
+        </button>
+        <div id="commitResult" class="mt-3" style="display: none;"></div>
+        {% else %}
+        <div class="text-muted">No entities extracted yet. Run extraction on the
+            <a href="{{ url_for('step4.step4_synthesis', case_id=case.id) }}">Synthesis page</a> first.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Transformation Status (Phase 2D) -->
+{% if synthesis_status and synthesis_status.transformation_type and synthesis_status.transformation_type != 'unclear' %}
+<div class="alert alert-light border mb-4">
+    <div class="d-flex align-items-center">
+        <span class="me-2 text-muted">Phase 2D:</span>
+        <span class="badge me-2" style="background-color: #6f42c1;">
+            {% if synthesis_status.transformation_type == 'transfer' %}Transfer
+            {% elif synthesis_status.transformation_type == 'stalemate' %}Stalemate
+            {% elif synthesis_status.transformation_type == 'oscillation' %}Oscillation
+            {% elif synthesis_status.transformation_type == 'phase_lag' %}Phase Lag
+            {% else %}{{ synthesis_status.transformation_type|title }}{% endif %}
+        </span>
+        <span class="text-muted small">
+            {% if synthesis_status.transformation_type == 'transfer' %}
+            Resolution transfers obligation/responsibility to another party
+            {% elif synthesis_status.transformation_type == 'stalemate' %}
+            Competing obligations remain in tension without clear resolution
+            {% elif synthesis_status.transformation_type == 'oscillation' %}
+            Duties shift back and forth between parties over time
+            {% elif synthesis_status.transformation_type == 'phase_lag' %}
+            Delayed consequences reveal obligations not initially apparent
+            {% endif %}
+        </span>
+    </div>
+</div>
+{% endif %}
+
+<!-- Entity Groups by Phase -->
+{% for group in phase_groups %}
+<div class="card mb-3 phase-card" id="phase-{{ group.phase }}-card">
+    <div class="card-header d-flex justify-content-between align-items-center{% if group.count == 0 %} collapsed{% endif %}"
+         data-bs-toggle="collapse" data-bs-target="#phase-{{ group.phase }}-body">
+        <h5 class="mb-0">
+            <i class="{{ group.icon }} me-1"></i>
+            Phase {{ group.phase }}: {{ group.label }}
+        </h5>
+        <div class="d-flex gap-2 align-items-center">
+            {% if group.count > 0 %}
+            <span class="badge bg-secondary phase-count" data-phase="{{ group.phase }}">
+                {{ group.count - group.rejected_count }}
+                {%- if group.rejected_count > 0 %}, {{ group.rejected_count }} rejected{% endif %}
+            </span>
+            {% if group.published_count > 0 %}
+            <span class="badge bg-success">{{ group.published_count }} committed</span>
+            {% endif %}
+            {% else %}
+            <span class="badge bg-light text-muted border">not extracted</span>
+            {% endif %}
+            <i class="bi bi-chevron-down"></i>
+        </div>
+    </div>
+    <div class="collapse{% if group.count > 0 %} show{% endif %}" id="phase-{{ group.phase }}-body">
+        <div class="card-body p-0">
+            {% if group.count == 0 %}
+            <p class="text-muted p-3 mb-0">No entities extracted for this phase yet.</p>
+            {% else %}
+                {% for extraction_type, type_entities in group.by_type.items() %}
+                <div class="border-bottom p-3">
+                    <h6 class="type-group-header text-muted mb-3">
+                        {{ extraction_type | replace('_', ' ') }}
+                        <span class="badge bg-light text-dark border ms-1">{{ type_entities | length }}</span>
+                    </h6>
+                    {% for entity in type_entities %}
+                    {% set is_rejected = (not entity.is_selected and entity.is_reviewed) %}
+                    <div class="card mb-2 entity-card{% if entity.is_published %} published{% elif is_rejected %} rejected{% endif %}"
+                         data-entity-id="{{ entity.id }}"
+                         data-selected="{{ 'false' if is_rejected else 'true' }}"
+                         data-published="{{ 'true' if entity.is_published else 'false' }}">
+                        <div class="card-body py-2 px-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1 me-2">
+                                    <span class="entity-label">
+                                        {% if entity.is_published and entity.entity_uri and ontserve_web_url %}
+                                        {% set fragment = entity.entity_uri.split('#')[-1] if '#' in entity.entity_uri else entity.entity_uri.split('/')[-1] %}
+                                        {% set ont_name = entity.ontology_target or 'proethica-intermediate' %}
+                                        <a href="{{ ontserve_web_url }}/entity/{{ ont_name }}/{{ fragment }}"
+                                           target="_blank" class="text-decoration-none"
+                                           title="View in OntServe"><strong>{{ entity.entity_label }}</strong> <i class="bi bi-box-arrow-up-right" style="font-size: 0.7em;"></i></a>
+                                        {% else %}
+                                        <strong>{{ entity.entity_label }}</strong>
+                                        {% endif %}
+                                    </span>
+                                    {% if entity.storage_type %}
+                                    <span class="badge bg-{{ 'primary' if entity.storage_type == 'class' else 'info' }} ms-1"
+                                          style="font-size: 0.65em;">{{ entity.storage_type }}</span>
+                                    {% endif %}
+                                    {% if entity.is_published %}
+                                    <span class="badge bg-success ms-1" style="font-size: 0.65em;">committed</span>
+                                    {% endif %}
+                                    {% if entity.is_published and entity.entity_uri and changed_entity_uris and entity.entity_uri in changed_entity_uris %}
+                                    <span class="badge bg-warning text-dark ms-1" style="font-size: 0.65em;" title="Definition has changed in OntServe since this case was committed"><i class="bi bi-exclamation-triangle"></i> changed</span>
+                                    {% endif %}
+                                    {% if entity.is_reviewed and not is_rejected %}
+                                    <span class="badge bg-light text-dark border ms-1" style="font-size: 0.65em;">reviewed</span>
+                                    {% endif %}
+                                </div>
+                                {% if not entity.is_published and current_user.is_authenticated %}
+                                <div class="review-controls btn-group btn-group-sm ms-2" role="group">
+                                    <button type="button"
+                                            class="btn btn-outline-success btn-accept{% if not is_rejected %} active{% endif %}"
+                                            onclick="reviewEntity({{ entity.id }}, 'accept')"
+                                            title="Accept entity">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-reject{% if is_rejected %} active{% endif %}"
+                                            onclick="reviewEntity({{ entity.id }}, 'reject')"
+                                            title="Reject entity">
+                                        <i class="bi bi-x-lg"></i>
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-outline-secondary btn-edit"
+                                            onclick="toggleEdit({{ entity.id }})"
+                                            title="Edit label and definition">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            {% if entity.entity_definition %}
+                            <p class="small text-muted mb-1 mt-1">
+                                {{ entity.entity_definition }}
+                            </p>
+                            {% endif %}
+
+                            {# Expandable details #}
+                            {% if entity.rdf_json_ld or entity.entity_uri %}
+                            <a class="small text-muted text-decoration-none details-toggle"
+                               data-bs-toggle="collapse" href="#details-{{ entity.id }}"
+                               role="button" aria-expanded="false">
+                                <i class="bi bi-chevron-right"></i> Details
+                            </a>
+                            <div class="collapse" id="details-{{ entity.id }}">
+                                <div class="entity-details mt-2">
+                                    {% if entity.entity_uri %}
+                                    <div class="prop-row">
+                                        <span class="prop-name">URI</span>
+                                        <span class="prop-value" style="font-size: 0.85em; color: #6c757d;">{{ entity.entity_uri }}</span>
+                                    </div>
+                                    {% endif %}
+                                    {% if entity.rdf_json_ld %}
+                                    {% for key, val in entity.rdf_json_ld.items() if key not in ['@type', '@context', '@id', 'entity_label', 'entity_uri', 'entity_definition'] and val %}
+                                    <div class="prop-row">
+                                        <span class="prop-name">{{ key | replace('proeth:', '') | replace('proeth-scenario:', '') | replace('rdfs:', '') | replace('_', ' ') }}</span>
+                                        <span class="prop-value">
+                                            {% if val is string %}
+                                                {{ val[:200] }}{% if val|length > 200 %}...{% endif %}
+                                            {% elif val is iterable and val is not mapping %}
+                                                {{ val|length }} items
+                                            {% elif val is mapping %}
+                                                {{ val|tojson|truncate(200) }}
+                                            {% else %}
+                                                {{ val }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                    {% endfor %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endif %}
+
+                            {# Inline edit form (hidden by default) #}
+                            {% if not entity.is_published and current_user.is_authenticated %}
+                            <div class="edit-form" id="edit-{{ entity.id }}" style="display: none;">
+                                <div class="mb-2">
+                                    <label class="form-label small mb-0 text-muted">Label</label>
+                                    <input type="text" class="form-control form-control-sm edit-label"
+                                           value="{{ entity.entity_label }}">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small mb-0 text-muted">Definition</label>
+                                    <textarea class="form-control form-control-sm edit-definition"
+                                              rows="2">{{ entity.entity_definition or '' }}</textarea>
+                                </div>
+                                <div class="d-flex gap-2 justify-content-end">
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="cancelEdit({{ entity.id }})">Cancel</button>
+                                    <button class="btn btn-sm btn-success" onclick="saveEdit({{ entity.id }})">Save</button>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- Phase 4: Narrative Elements -->
+<div class="card mb-3 phase-card" id="phase-4-card">
+    <div class="card-header d-flex justify-content-between align-items-center{% if not narrative_data or not narrative_data.has_data %} collapsed{% endif %}"
+         data-bs-toggle="collapse" data-bs-target="#phase-4-body">
+        <h5 class="mb-0">
+            <i class="bi bi-book me-1"></i>
+            Phase 4: Narrative Elements
+        </h5>
+        <div class="d-flex gap-2 align-items-center">
+            {% if narrative_data and narrative_data.has_data %}
+            <span class="badge bg-secondary">
+                {{ (narrative_data.characters|length) + (narrative_data.events|length) + (narrative_data.conflicts|length) + (narrative_data.decision_moments|length) }}
+            </span>
+            {% else %}
+            <span class="badge bg-light text-muted border">not extracted</span>
+            {% endif %}
+            <i class="bi bi-chevron-down"></i>
+        </div>
+    </div>
+    <div class="collapse{% if narrative_data and narrative_data.has_data %} show{% endif %}" id="phase-4-body">
+        <div class="card-body p-0">
+            {% if not narrative_data or not narrative_data.has_data %}
+            <p class="text-muted p-3 mb-0">No narrative elements extracted yet.</p>
+            {% else %}
+
+            {# Characters #}
+            {% if narrative_data.characters %}
+            <div class="border-bottom p-3">
+                <h6 class="type-group-header text-muted mb-3">
+                    Characters
+                    <span class="badge bg-light text-dark border ms-1">{{ narrative_data.characters|length }}</span>
+                </h6>
+                {% for char in narrative_data.characters %}
+                <div class="card mb-2 entity-card" style="border-left-color: #6c757d !important;">
+                    <div class="card-body py-2 px-3">
+                        <div>
+                            <strong>{{ char.label or char.name or 'Unnamed' }}</strong>
+                            {% if char.role_type %}
+                            <span class="badge bg-dark ms-1" style="font-size: 0.65em;">{{ char.role_type }}</span>
+                            {% endif %}
+                            {% if char.professional_position %}
+                            <span class="badge bg-secondary ms-1" style="font-size: 0.65em;">{{ char.professional_position[:60] }}{% if char.professional_position|length > 60 %}...{% endif %}</span>
+                            {% endif %}
+                        </div>
+                        {% if char.ethical_stance %}
+                        <p class="small text-muted mb-0 mt-1">{{ char.ethical_stance }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {# Events #}
+            {% if narrative_data.events %}
+            <div class="border-bottom p-3">
+                <h6 class="type-group-header text-muted mb-3">
+                    Timeline Events
+                    <span class="badge bg-light text-dark border ms-1">{{ narrative_data.events|length }}</span>
+                    <span class="text-muted fw-normal" style="font-size: 0.8em; text-transform: none;"> -- synthesized from Step 3 temporal dynamics</span>
+                </h6>
+                {% for evt in narrative_data.events %}
+                <div class="card mb-2 entity-card" style="border-left-color: #6c757d !important;">
+                    <div class="card-body py-2 px-3">
+                        <div>
+                            <strong>{{ evt.event_label or evt.event or evt.label or 'Event' }}</strong>
+                            {% if evt.event_type %}
+                            <span class="badge bg-secondary ms-1" style="font-size: 0.65em;">{{ evt.event_type }}</span>
+                            {% endif %}
+                            {% if evt.phase_label %}
+                            <span class="badge bg-light text-dark border ms-1" style="font-size: 0.65em;">{{ evt.phase_label }}</span>
+                            {% endif %}
+                            {% if evt.source == 'extracted' %}
+                            <span class="badge bg-info text-white ms-1" style="font-size: 0.65em;">Step 3</span>
+                            {% else %}
+                            <span class="badge bg-light text-muted border ms-1" style="font-size: 0.65em;">synthesized</span>
+                            {% endif %}
+                        </div>
+                        {% if evt.description %}
+                        <p class="small text-muted mb-0 mt-1">{{ evt.description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {# Conflicts / Ethical Tensions #}
+            {% if narrative_data.conflicts %}
+            <div class="border-bottom p-3">
+                <h6 class="type-group-header text-muted mb-3">
+                    Ethical Tensions
+                    <span class="badge bg-light text-dark border ms-1">{{ narrative_data.conflicts|length }}</span>
+                </h6>
+                {% for conflict in narrative_data.conflicts %}
+                <div class="card mb-2 entity-card" style="border-left-color: #6c757d !important;">
+                    <div class="card-body py-2 px-3">
+                        <div>
+                            <strong>{{ conflict.description or 'Tension' }}</strong>
+                            {% if conflict.conflict_type %}
+                            <span class="badge bg-warning text-dark ms-1" style="font-size: 0.65em;">{{ conflict.conflict_type|replace('_', ' ') }}</span>
+                            {% endif %}
+                        </div>
+                        {% if conflict.entity1_label and conflict.entity2_label %}
+                        <div class="small text-muted mt-1">
+                            <span class="badge bg-light text-dark border me-1">{{ conflict.entity1_label }}</span>
+                            <i class="bi bi-arrow-left-right" style="font-size: 0.7em;"></i>
+                            <span class="badge bg-light text-dark border">{{ conflict.entity2_label }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {# Decision Moments #}
+            {% if narrative_data.decision_moments %}
+            <div class="p-3">
+                <h6 class="type-group-header text-muted mb-3">
+                    Decision Moments
+                    <span class="badge bg-light text-dark border ms-1">{{ narrative_data.decision_moments|length }}</span>
+                </h6>
+                {% for dm in narrative_data.decision_moments %}
+                <div class="card mb-2 entity-card" style="border-left-color: #6c757d !important;">
+                    <div class="card-body py-2 px-3">
+                        <div>
+                            <strong>{{ dm.question or dm.description or 'Decision' }}</strong>
+                            {% if dm.decision_maker_label %}
+                            <span class="badge bg-dark ms-1" style="font-size: 0.65em;">{{ dm.decision_maker_label }}</span>
+                            {% endif %}
+                        </div>
+                        {% if dm.competing_obligations %}
+                        {% set obligations = dm.competing_obligations|reject('none')|list %}
+                        {% if obligations %}
+                        <div class="small text-muted mt-1">
+                            Competing obligations: {{ obligations|join(', ') }}
+                        </div>
+                        {% endif %}
+                        {% endif %}
+                        {% if dm.options %}
+                        <ul class="small text-muted mt-1 mb-0 ps-3">
+                            {% for opt in dm.options %}
+                            <li>
+                                {{ opt.label or opt.get('description', 'Option') }}
+                                {% if opt.is_board_choice %}
+                                <span class="badge bg-success ms-1" style="font-size: 0.85em;">board choice</span>
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="p-3 pt-0">
+                <a href="{{ url_for('step4.step4_review', case_id=case.id) }}#narrative"
+                   class="btn btn-sm btn-outline-dark">
+                    <i class="bi bi-eye me-1"></i>Full Narrative View
+                </a>
+            </div>
+
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block step_scripts %}
+<script>
+var currentCaseId = {{ case.id }};
+
+function getCsrfToken() {
+    var meta = document.querySelector('meta[name="csrf-token"]');
+    return meta ? meta.getAttribute('content') : '';
+}
+
+/* ---- Review (accept/reject) ---- */
+function reviewEntity(entityId, action) {
+    fetch('/scenario_pipeline/case/' + currentCaseId + '/entities/' + entityId + '/review', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ action: action })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            var card = document.querySelector('[data-entity-id="' + entityId + '"]');
+            var acceptBtn = card.querySelector('.btn-accept');
+            var rejectBtn = card.querySelector('.btn-reject');
+
+            if (action === 'reject') {
+                card.classList.add('rejected');
+                card.dataset.selected = 'false';
+                if (acceptBtn) acceptBtn.classList.remove('active');
+                if (rejectBtn) rejectBtn.classList.add('active');
+            } else {
+                card.classList.remove('rejected');
+                card.dataset.selected = 'true';
+                if (acceptBtn) acceptBtn.classList.add('active');
+                if (rejectBtn) rejectBtn.classList.remove('active');
+            }
+            updateGlobalCounts();
+        }
+    })
+    .catch(function(err) { console.error('Review failed:', err); });
+}
+
+/* ---- Inline edit ---- */
+function toggleEdit(entityId) {
+    var form = document.getElementById('edit-' + entityId);
+    if (form) {
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+}
+
+function cancelEdit(entityId) {
+    var form = document.getElementById('edit-' + entityId);
+    if (form) form.style.display = 'none';
+}
+
+function saveEdit(entityId) {
+    var form = document.getElementById('edit-' + entityId);
+    var label = form.querySelector('.edit-label').value.trim();
+    var definition = form.querySelector('.edit-definition').value.trim();
+
+    fetch('/scenario_pipeline/case/' + currentCaseId + '/entities/' + entityId + '/edit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        },
+        body: JSON.stringify({ label: label, definition: definition })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            var card = document.querySelector('[data-entity-id="' + entityId + '"]');
+
+            // Update label display
+            var labelEl = card.querySelector('.entity-label');
+            if (labelEl) labelEl.innerHTML = '<strong>' + escapeHtml(data.entity_label) + '</strong>';
+
+            // Update definition display
+            var defEl = card.querySelector('p.text-muted');
+            if (defEl && data.entity_definition) {
+                defEl.textContent = data.entity_definition;
+            }
+
+            // Add reviewed badge if not present
+            var badgeArea = card.querySelector('.entity-label').parentElement;
+            if (!badgeArea.querySelector('.badge-reviewed')) {
+                var badge = document.createElement('span');
+                badge.className = 'badge bg-light text-dark border ms-1 badge-reviewed';
+                badge.style.fontSize = '0.65em';
+                badge.textContent = 'reviewed';
+                badgeArea.appendChild(badge);
+            }
+
+            form.style.display = 'none';
+        } else {
+            alert('Save failed: ' + (data.error || 'Unknown error'));
+        }
+    })
+    .catch(function(err) { alert('Error: ' + err); });
+}
+
+function escapeHtml(text) {
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+/* ---- Count updates ---- */
+function updateGlobalCounts() {
+    var allCards = document.querySelectorAll('.entity-card[data-entity-id]');
+    var accepted = 0, rejected = 0;
+    allCards.forEach(function(card) {
+        if (card.dataset.published === 'true') return;
+        if (card.dataset.selected === 'false') rejected++;
+        else accepted++;
+    });
+
+    // Nav badges
+    var navReady = document.getElementById('nav-ready-badge');
+    if (navReady) {
+        navReady.innerHTML = accepted > 0
+            ? '<span class="badge bg-warning text-dark">' + accepted + ' ready</span>'
+            : '';
+    }
+    var navRej = document.getElementById('nav-rejected-badge');
+    if (navRej) {
+        navRej.innerHTML = rejected > 0
+            ? '<span class="badge bg-light text-danger border">' + rejected + ' rejected</span>'
+            : '';
+    }
+
+    // Commit section counts
+    var readyCount = document.getElementById('commit-ready-count');
+    if (readyCount) readyCount.textContent = accepted;
+    var btnCount = document.getElementById('commit-btn-count');
+    if (btnCount) btnCount.textContent = accepted;
+
+    // Phase-level counts
+    document.querySelectorAll('.phase-card').forEach(function(phaseCard) {
+        var cards = phaseCard.querySelectorAll('.entity-card[data-entity-id]');
+        if (cards.length === 0) return;
+        var pa = 0, pr = 0;
+        cards.forEach(function(c) {
+            if (c.dataset.published === 'true') return;
+            if (c.dataset.selected === 'false') pr++;
+            else pa++;
+        });
+        var countBadge = phaseCard.querySelector('.phase-count');
+        if (countBadge) {
+            var text = pa + '';
+            if (pr > 0) text += ', ' + pr + ' rejected';
+            countBadge.textContent = text;
+        }
+    });
+}
+
+/* ---- Commit / Uncommit ---- */
+function commitToOntServe() {
+    var btn = document.getElementById('commitBtn');
+    var resultDiv = document.getElementById('commitResult');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Committing...';
+
+    fetch('/scenario_pipeline/case/' + currentCaseId + '/reconcile/commit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        }
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        resultDiv.style.display = 'block';
+        if (data.success) {
+            var r = data.result || {};
+            resultDiv.innerHTML = '<div class="commit-status success">'
+                + '<i class="bi bi-check-circle-fill me-2 text-success"></i>'
+                + '<strong>Commit successful.</strong> '
+                + 'Classes: ' + (r.classes_committed || 0) + ', '
+                + 'Individuals: ' + (r.individuals_committed || 0) + ', '
+                + 'OntServe synced: ' + (r.ontserve_synced ? 'Yes' : 'No')
+                + '</div>';
+            setTimeout(function() { location.reload(); }, 1500);
+        } else {
+            resultDiv.innerHTML = '<div class="commit-status error">'
+                + '<i class="bi bi-x-circle-fill me-2 text-danger"></i>'
+                + '<strong>Commit failed:</strong> ' + (data.error || 'Unknown error')
+                + '</div>';
+            btn.disabled = false;
+            btn.innerHTML = '<i class="bi bi-cloud-upload me-2"></i>Retry Commit';
+        }
+    })
+    .catch(function(err) {
+        resultDiv.style.display = 'block';
+        resultDiv.innerHTML = '<div class="commit-status error">'
+            + '<i class="bi bi-x-circle-fill me-2 text-danger"></i>'
+            + '<strong>Error:</strong> ' + err
+            + '</div>';
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-cloud-upload me-2"></i>Retry Commit';
+    });
+}
+
+function uncommitEntities() {
+    if (!confirm('This will remove all committed entities from OntServe and reset them to draft status. Proceed?')) {
+        return;
+    }
+    var resultDiv = document.getElementById('uncommitResult');
+    if (resultDiv) resultDiv.style.display = 'block';
+
+    fetch('/scenario_pipeline/case/' + currentCaseId + '/reconcile/uncommit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': getCsrfToken()
+        }
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+        if (data.success) {
+            location.reload();
+        } else {
+            if (resultDiv) {
+                resultDiv.innerHTML = '<div class="commit-status error">'
+                    + '<strong>Uncommit failed:</strong> ' + (data.error || 'Unknown error')
+                    + '</div>';
+            } else {
+                alert('Uncommit failed: ' + (data.error || 'Unknown error'));
+            }
+        }
+    })
+    .catch(function(err) {
+        alert('Error: ' + err);
+    });
+}
+</script>
+{% endblock %}

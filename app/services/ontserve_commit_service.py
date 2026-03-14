@@ -2,7 +2,7 @@
 OntServe Commit Service for ProEthica
 
 Handles committing extracted entities from temporary storage to permanent OntServe storage.
-- Classes are saved to proethica-intermediate-extracted.ttl (supplemental file)
+- Classes are saved to proethica-intermediate-extended.ttl (supplemental file)
 - Individuals are saved to case-specific ontologies (proethica-case-N.ttl)
 - Synchronizes with OntServe database via refresh scripts
 
@@ -11,7 +11,7 @@ Versioning Strategy (January 2026):
 - OntServe DB preserves historical versions via concepts.is_current and concept_versions
 - Classes are versioned individually (same class from different cases = new version)
 
-Note: Current architecture stores new classes in proethica-intermediate-extracted.ttl
+Note: Current architecture stores new classes in proethica-intermediate-extended.ttl
 for testing purposes. Alternative approach would be to store both classes and
 individuals in case-specific ontologies (proethica-case-N.ttl) and have
 proethica-intermediate import from all cases, but this could become unwieldy.
@@ -33,17 +33,13 @@ from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, OWL, XSD
 from rdflib.namespace import SKOS, DCTERMS
 
 from app.models.temporary_rdf_storage import TemporaryRDFStorage
+from app.models.case_ontology_commit import CaseOntologyCommit
+from app.services.extraction.schemas import CATEGORY_TO_ONTOLOGY_IRI
+from app.services.ontserve_config import (
+    get_ontserve_db_config, get_ontserve_base_path, get_ontserve_mcp_url,
+)
 
 logger = logging.getLogger(__name__)
-
-# OntServe database connection (for versioned commits)
-ONTSERVE_DB_CONFIG = {
-    'dbname': 'ontserve',
-    'user': 'postgres',
-    'password': 'PASS',
-    'host': 'localhost',
-    'port': 5432
-}
 
 # Namespaces
 PROETHICA = Namespace("http://proethica.org/ontology/intermediate#")
@@ -59,9 +55,9 @@ class OntServeCommitService:
 
     def __init__(self):
         """Initialize the commit service."""
-        self.ontserve_path = Path("/home/chris/onto/OntServe")
+        self.ontserve_path = get_ontserve_base_path()
         self.ontologies_dir = self.ontserve_path / "ontologies"
-        self.mcp_url = "http://localhost:8082"
+        self.mcp_url = get_ontserve_mcp_url()
         # Use OntServe's venv Python for subprocess calls (has pgvector, etc.)
         self.ontserve_python = str(self.ontserve_path / "venv-ontserve" / "bin" / "python")
 
@@ -113,7 +109,7 @@ class OntServeCommitService:
                 'errors': []
             }
 
-            # Commit classes to proethica-intermediate-extracted.ttl
+            # Commit classes to proethica-intermediate-extended.ttl
             if classes_to_commit:
                 class_result = self._commit_classes_to_intermediate(classes_to_commit)
                 results['classes_committed'] = class_result['count']
@@ -127,11 +123,22 @@ class OntServeCommitService:
                 if individual_result.get('error'):
                     results['errors'].append(individual_result['error'])
 
-            # Mark entities as published
+            # Mark entities as published and record content hashes
+            now = datetime.now(timezone.utc)
             for entity in entities:
                 entity.is_published = True
+                entity.committed_at = now
+                entity.content_hash = TemporaryRDFStorage.compute_content_hash(
+                    entity.entity_uri or '',
+                    entity.entity_label,
+                    entity.entity_definition
+                )
 
             from app import db
+
+            # Record ontology version binding
+            self._record_ontology_commit(db, case_id, entities)
+
             db.session.commit()
 
             # Sync with OntServe database (register case ontology + refresh entities)
@@ -163,15 +170,63 @@ class OntServeCommitService:
                 'error': str(e)
             }
 
+    def _record_ontology_commit(self, db, case_id: int, entities: list):
+        """Record which OntServe ontology versions were current at commit time.
+
+        Queries OntServe DB for current version info for each ontology target
+        and creates CaseOntologyCommit records.
+        """
+        # Group entities by ontology target
+        targets = {}
+        for entity in entities:
+            target = entity.ontology_target or 'unknown'
+            targets.setdefault(target, 0)
+            targets[target] += 1
+
+        try:
+            conn = psycopg2.connect(**get_ontserve_db_config())
+            cur = conn.cursor()
+
+            for ontology_name, count in targets.items():
+                # Get current version info from OntServe
+                cur.execute("""
+                    SELECT v.id, v.version_tag
+                    FROM ontology_versions v
+                    JOIN ontologies o ON v.ontology_id = o.id
+                    WHERE o.name = %s AND v.is_current = TRUE
+                    LIMIT 1
+                """, (ontology_name,))
+                row = cur.fetchone()
+
+                version_id = row[0] if row else None
+                version_tag = row[1] if row else None
+
+                commit_record = CaseOntologyCommit(
+                    case_id=case_id,
+                    ontology_name=ontology_name,
+                    ontserve_version_id=version_id,
+                    version_tag=version_tag,
+                    entity_count=count
+                )
+                db.session.add(commit_record)
+
+            cur.close()
+            conn.close()
+            logger.info(f"Recorded ontology commits for case {case_id}: {targets}")
+
+        except Exception as e:
+            logger.warning(f"Failed to record ontology version binding for case {case_id}: {e}")
+            # Non-fatal -- the commit itself still succeeds
+
     def _commit_classes_to_intermediate(self, classes: List[Tuple[Any, Dict]]) -> Dict[str, Any]:
         """
-        Commit new classes to proethica-intermediate-extracted.ttl.
+        Commit new classes to proethica-intermediate-extended.ttl.
 
         This creates a supplemental file that can be imported by proethica-intermediate.ttl
         to avoid making the main file unwieldy.
         """
         try:
-            extracted_file = self.ontologies_dir / "proethica-intermediate-extracted.ttl"
+            extracted_file = self.ontologies_dir / "proethica-intermediate-extended.ttl"
 
             # Load existing graph or create new one
             g = Graph()
@@ -203,44 +258,41 @@ class OntServeCommitService:
 
                 # Check if class already exists
                 if (class_uri, RDF.type, OWL.Class) in g:
-                    logger.info(f"Class {label} already exists, skipping")
+                    # Accumulate: add new case's discoveredInCase and context
+                    self._accumulate_class_context(g, class_uri, entity, rdf_data, PROETHICA_PROV)
                     continue
 
                 # Add class triple
                 g.add((class_uri, RDF.type, OWL.Class))
                 g.add((class_uri, RDFS.label, Literal(label)))
 
-                # Add description
-                if entity.entity_definition:
+                # Add definitions with multi-source SKOS support
+                definitions = (rdf_data or {}).get('definitions', [])
+                if definitions:
+                    # Primary definition -> skos:definition + rdfs:comment
+                    primary = next((d for d in definitions if d.get('is_primary')), definitions[0])
+                    if primary.get('text'):
+                        g.add((class_uri, RDFS.comment, Literal(primary['text'])))
+                        g.add((class_uri, SKOS.definition, Literal(primary['text'])))
+                    # Alternate definitions -> skos:scopeNote with source tag
+                    for defn in definitions:
+                        if defn is primary:
+                            continue
+                        text = defn.get('text', '')
+                        if not text:
+                            continue
+                        source_tag = defn.get('source_section') or defn.get('source_ontology') or defn.get('source_type', '')
+                        tagged_text = f"[{source_tag}] {text}" if source_tag else text
+                        g.add((class_uri, SKOS.scopeNote, Literal(tagged_text)))
+                elif entity.entity_definition:
                     g.add((class_uri, RDFS.comment, Literal(entity.entity_definition)))
                     g.add((class_uri, SKOS.definition, Literal(entity.entity_definition)))
 
-                # Add subclass relationship based on extraction_type or entity_type
-                # For temporal dynamics enhanced extraction, use entity_type instead
-                concept_type = (entity.extraction_type or '').lower()
-                entity_type_lower = (entity.entity_type or '').lower()
-
-                # Check entity_type first (for temporal dynamics), then fall back to extraction_type
-                type_to_check = entity_type_lower if 'temporal_dynamics' in concept_type else concept_type
-
-                if 'role' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Role))
-                elif 'state' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.State))
-                elif 'resource' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Resource))
-                elif 'principle' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Principle))
-                elif 'obligation' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Obligation))
-                elif 'action' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Action))
-                elif 'event' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Event))
-                elif 'capability' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Capability))
-                elif 'constraint' in type_to_check:
-                    g.add((class_uri, RDFS.subClassOf, PROETHICA_CORE.Constraint))
+                # Add subclass relationship using CATEGORY_TO_ONTOLOGY_IRI when
+                # category info is available, otherwise fall back to core class.
+                subclass_uris = self._resolve_subclass_uris(entity, rdf_data)
+                for sc_uri in subclass_uris:
+                    g.add((class_uri, RDFS.subClassOf, URIRef(sc_uri)))
 
                 # Add provenance from rdf_json_ld if available
                 if rdf_data and 'properties' in rdf_data:
@@ -297,6 +349,20 @@ class OntServeCommitService:
                     g.add((class_uri, PROV.generatedAtTime, Literal(datetime.utcnow())))
                     g.add((class_uri, PROV.wasGeneratedBy, Literal("ProEthica Extraction")))
 
+                # IAO document references
+                if entity.iao_document_uri:
+                    g.add((class_uri, DCTERMS.references, URIRef(entity.iao_document_uri)))
+                    if entity.iao_document_label:
+                        g.add((class_uri, PROETHICA_PROV.documentReference, Literal(entity.iao_document_label)))
+                if entity.cited_by_role:
+                    g.add((class_uri, PROETHICA_PROV.citedByRole, Literal(entity.cited_by_role)))
+                if entity.available_to_role:
+                    g.add((class_uri, PROETHICA_PROV.availableToRole, Literal(entity.available_to_role)))
+
+                # Specific extraction model attribution
+                if entity.extraction_model:
+                    g.add((class_uri, PROV.wasAttributedTo, Literal(entity.extraction_model)))
+
                 count += 1
 
             # Save the graph
@@ -311,6 +377,55 @@ class OntServeCommitService:
         except Exception as e:
             logger.error(f"Error committing classes: {e}")
             return {'count': 0, 'error': str(e)}
+
+    def _accumulate_class_context(self, g: Graph, class_uri: URIRef,
+                                     entity, rdf_data: Dict,
+                                     PROETHICA_PROV: Namespace) -> None:
+        """
+        When a class already exists in the extended TTL, accumulate new case context
+        rather than skipping entirely.
+
+        Adds:
+        - proeth-prov:discoveredInCase (new case ID, if not already present)
+        - skos:scopeNote with case-tagged definition (if definition differs)
+        """
+        props = (rdf_data or {}).get('properties', {})
+
+        # Add discoveredInCase if not already present for this case
+        case_ids_in_props = props.get('discoveredInCase', [])
+        if not case_ids_in_props and props.get('firstDiscoveredInCase'):
+            case_ids_in_props = props['firstDiscoveredInCase']
+
+        for case_id_val in case_ids_in_props:
+            case_literal = Literal(int(case_id_val), datatype=XSD.integer)
+            if (class_uri, PROETHICA_PROV.discoveredInCase, case_literal) not in g:
+                g.add((class_uri, PROETHICA_PROV.discoveredInCase, case_literal))
+                logger.info(f"Class {entity.entity_label}: added discoveredInCase {case_id_val}")
+
+        # Add case-specific definition as skos:scopeNote if it differs from existing
+        new_definition = ''
+        definitions = (rdf_data or {}).get('definitions', [])
+        if definitions:
+            primary = next((d for d in definitions if d.get('is_primary')), definitions[0])
+            new_definition = primary.get('text', '')
+        if not new_definition:
+            new_definition = entity.entity_definition or ''
+
+        if new_definition:
+            # Check if this exact text is already present as definition or scopeNote
+            existing_notes = set()
+            for _, _, obj in g.triples((class_uri, SKOS.definition, None)):
+                existing_notes.add(str(obj).strip())
+            for _, _, obj in g.triples((class_uri, SKOS.scopeNote, None)):
+                existing_notes.add(str(obj).strip())
+            for _, _, obj in g.triples((class_uri, RDFS.comment, None)):
+                existing_notes.add(str(obj).strip())
+
+            if new_definition.strip() not in existing_notes:
+                case_tag = case_ids_in_props[0] if case_ids_in_props else '?'
+                tagged = f"[Case {case_tag}] {new_definition}"
+                g.add((class_uri, SKOS.scopeNote, Literal(tagged)))
+                logger.info(f"Class {entity.entity_label}: added scopeNote from Case {case_tag}")
 
     def _commit_individuals_to_case_ontology(self, case_id: int, individuals: List[Tuple[Any, Dict]]) -> Dict[str, Any]:
         """
@@ -342,6 +457,9 @@ class OntServeCommitService:
             g.bind("bfo", BFO)
             g.bind("iao", IAO)
             g.bind("prov", PROV)
+            PROETHICA_PROV = Namespace("http://proethica.org/provenance#")
+            g.bind("proeth-prov", PROETHICA_PROV)
+            g.bind("dcterms", DCTERMS)
 
             case_ns = Namespace(f"http://proethica.org/ontology/case/{case_id}#")
 
@@ -397,6 +515,11 @@ class OntServeCommitService:
                         safe_class = class_name.replace(" ", "").replace("(", "").replace(")", "")
                         class_uri = PROETHICA[safe_class]
                         g.add((individual_uri, RDF.type, class_uri))
+
+                # Tag with base concept category for display grouping
+                concept_cat = self._get_concept_category(entity)
+                if concept_cat:
+                    g.add((individual_uri, PROETHICA['conceptCategory'], Literal(concept_cat)))
 
                 # Check if this is an argument entity (Toulmin structure)
                 extraction_type = entity.extraction_type or ''
@@ -577,6 +700,20 @@ class OntServeCommitService:
                 g.add((individual_uri, PROV.generatedAtTime, Literal(datetime.utcnow())))
                 g.add((individual_uri, PROV.wasGeneratedBy, Literal(f"ProEthica Case {case_id} Extraction")))
 
+                # IAO document references
+                if entity.iao_document_uri:
+                    g.add((individual_uri, DCTERMS.references, URIRef(entity.iao_document_uri)))
+                    if entity.iao_document_label:
+                        g.add((individual_uri, PROETHICA_PROV.documentReference, Literal(entity.iao_document_label)))
+                if entity.cited_by_role:
+                    g.add((individual_uri, PROETHICA_PROV.citedByRole, Literal(entity.cited_by_role)))
+                if entity.available_to_role:
+                    g.add((individual_uri, PROETHICA_PROV.availableToRole, Literal(entity.available_to_role)))
+
+                # Specific extraction model attribution
+                if entity.extraction_model:
+                    g.add((individual_uri, PROV.wasAttributedTo, Literal(entity.extraction_model)))
+
                 count += 1
 
             # Save the graph
@@ -609,9 +746,9 @@ class OntServeCommitService:
             with open(intermediate_file, 'r') as f:
                 content = f.read()
 
-            import_statement = "owl:imports <http://proethica.org/ontology/intermediate-extracted> ;"
+            import_statement = "owl:imports <http://proethica.org/ontology/intermediate-extended> ;"
 
-            if "intermediate-extracted" not in content:
+            if "intermediate-extended" not in content:
                 # Add import statement after other imports
                 lines = content.split('\n')
                 for i, line in enumerate(lines):
@@ -624,7 +761,7 @@ class OntServeCommitService:
                 with open(intermediate_file, 'w') as f:
                     f.write('\n'.join(lines))
 
-                logger.info("Added import statement for intermediate-extracted to proethica-intermediate.ttl")
+                logger.info("Added import statement for intermediate-extended to proethica-intermediate.ttl")
 
         except Exception as e:
             logger.error(f"Error ensuring import statement: {e}")
@@ -636,7 +773,7 @@ class OntServeCommitService:
         Runs the refresh_entity_extraction.py script to update the database.
         """
         try:
-            # Run refresh script for proethica-intermediate-extracted (where new classes are stored)
+            # Run refresh script for proethica-intermediate-extended (where new classes are stored)
             refresh_script = self.ontserve_path / "scripts" / "refresh_entity_extraction.py"
 
             if not refresh_script.exists():
@@ -647,7 +784,7 @@ class OntServeCommitService:
 
             # Refresh the extracted ontology (scripts handle their own path setup)
             result = subprocess.run(
-                [self.ontserve_python, str(refresh_script), "proethica-intermediate-extracted"],
+                [self.ontserve_python, str(refresh_script), "proethica-intermediate-extended"],
                 capture_output=True,
                 text=True,
                 cwd=str(self.ontserve_path),
@@ -759,6 +896,127 @@ class OntServeCommitService:
             logger.error(f"Error refreshing case ontology: {e}")
             return {'success': False, 'error': str(e)}
 
+    # Maps extraction_type (or entity_type for temporal_dynamics) to:
+    #   (category_field_name, CATEGORY_TO_ONTOLOGY_IRI key, fallback core class URI)
+    # Multi-axis concepts (obligations, constraints) have a second entry for the
+    # orthogonal axis (enforcement_level, flexibility).
+    # Maps extraction_type (+ entity_type for temporal_dynamics) to the base
+    # concept name used for display categorization in OntServe case views.
+    _EXTRACTION_TO_CONCEPT = {
+        'roles': 'Role',
+        'principles': 'Principle',
+        'obligations': 'Obligation',
+        'states': 'State',
+        'resources': 'Resource',
+        'actions': 'Action',
+        'events': 'Event',
+        'capabilities': 'Capability',
+        'constraints': 'Constraint',
+    }
+
+    def _get_concept_category(self, entity) -> str | None:
+        """Derive base concept category from extraction_type/entity_type.
+
+        Returns one of the 9 concept names (Role, Principle, ...) or None
+        for non-concept entities (arguments, decision points, etc.).
+        """
+        ext_type = (entity.extraction_type or '').lower()
+
+        # Direct match (steps 1-2)
+        concept = self._EXTRACTION_TO_CONCEPT.get(ext_type)
+        if concept:
+            return concept
+
+        # Step 3 temporal_dynamics: entity_type carries the concept
+        if 'temporal_dynamics' in ext_type:
+            etype = (entity.entity_type or '').lower().rstrip('s')
+            for key, val in self._EXTRACTION_TO_CONCEPT.items():
+                if key.startswith(etype):
+                    return val
+
+        return None
+
+    _CONCEPT_CATEGORY_CONFIG = {
+        'roles':        [('role_category',       'roles',                  f'{PROETHICA_CORE}Role')],
+        'principles':   [('principle_category',  'principles',             f'{PROETHICA_CORE}Principle')],
+        'obligations':  [('obligation_type',     'obligations',            f'{PROETHICA_CORE}Obligation'),
+                         ('enforcement_level',   'obligation_enforcement', None)],
+        'states':       [('state_category',      'states',                 f'{PROETHICA_CORE}State')],
+        'resources':    [('resource_category',   'resources',              f'{PROETHICA_CORE}Resource')],
+        'actions':      [('action_category',     'actions',                f'{PROETHICA_CORE}Action')],
+        'events':       [('event_category',      'events',                 f'{PROETHICA_CORE}Event')],
+        'capabilities': [('capability_category', 'capabilities',           f'{PROETHICA_CORE}Capability')],
+        'constraints':  [('constraint_type',     'constraints',            f'{PROETHICA_CORE}Constraint'),
+                         ('flexibility',         'constraint_flexibility', None)],
+    }
+
+    def _resolve_subclass_uris(self, entity, rdf_data: Dict) -> list[str]:
+        """
+        Resolve the rdfs:subClassOf target(s) for a class entity.
+
+        Checks rdf_json_ld for category fields from the unified Pydantic schemas
+        and looks them up in CATEGORY_TO_ONTOLOGY_IRI.  Falls back to the core
+        concept class (e.g. proethica-core#Role) for legacy data without category.
+
+        Multi-axis concepts (obligations, constraints) can produce two subclass
+        URIs -- one per axis.
+        """
+        concept_type = (entity.extraction_type or '').lower()
+        entity_type_lower = (entity.entity_type or '').lower()
+
+        # For temporal_dynamics_enhanced, the entity_type carries the actual
+        # concept (e.g. 'actions' or 'events') rather than extraction_type.
+        if 'temporal_dynamics' in concept_type:
+            key = entity_type_lower.rstrip('s') if entity_type_lower else concept_type
+            # Normalize to plural form used in config
+            for config_key in self._CONCEPT_CATEGORY_CONFIG:
+                if config_key.startswith(key):
+                    concept_type = config_key
+                    break
+
+        axes = self._CONCEPT_CATEGORY_CONFIG.get(concept_type)
+        if not axes:
+            # Unrecognized concept type -- try substring match for robustness
+            for config_key, config_axes in self._CONCEPT_CATEGORY_CONFIG.items():
+                if config_key in concept_type or config_key in entity_type_lower:
+                    axes = config_axes
+                    concept_type = config_key
+                    break
+
+        if not axes:
+            logger.warning(f"No category config for extraction_type={entity.extraction_type}, "
+                          f"entity_type={entity.entity_type}")
+            return []
+
+        result = []
+        props = (rdf_data or {}).get('properties', {})
+
+        for category_field, iri_map_key, fallback_uri in axes:
+            # Check for category value in rdf_json_ld properties
+            category_value = None
+            if props:
+                vals = props.get(category_field)
+                if vals:
+                    category_value = vals[0] if isinstance(vals, list) else vals
+            # Also check top-level rdf_json_ld (unified extractor stores flat)
+            if not category_value and rdf_data:
+                category_value = rdf_data.get(category_field)
+
+            if category_value:
+                # Normalize enum value (Pydantic may store as 'provider_client' or 'ProviderClient')
+                normalized = category_value.lower().replace(' ', '_').replace('-', '_')
+                iri_map = CATEGORY_TO_ONTOLOGY_IRI.get(iri_map_key, {})
+                iri = iri_map.get(normalized)
+                if iri:
+                    result.append(iri)
+                elif fallback_uri:
+                    result.append(fallback_uri)
+            elif fallback_uri:
+                # No category info (legacy data) -- use core class
+                result.append(fallback_uri)
+
+        return result
+
     def _camelCase(self, text: str) -> str:
         """Convert text to camelCase for property names."""
         words = text.replace('_', ' ').split()
@@ -866,7 +1124,7 @@ class OntServeCommitService:
             }
 
             # Connect to OntServe database
-            conn = psycopg2.connect(**ONTSERVE_DB_CONFIG)
+            conn = psycopg2.connect(**get_ontserve_db_config())
             try:
                 # Get the next extraction run version for this case
                 new_version = self._get_next_extraction_version(conn, case_id)
@@ -911,7 +1169,7 @@ class OntServeCommitService:
                 results['ttl_file'] = ttl_result.get('file')
 
             if classes_to_commit:
-                # For classes, we still append to intermediate-extracted.ttl
+                # For classes, we still append to intermediate-extended.ttl
                 # but with version metadata
                 class_ttl_result = self._commit_classes_to_intermediate(classes_to_commit)
                 if class_ttl_result.get('error'):
@@ -1198,6 +1456,11 @@ class OntServeCommitService:
                         class_uri = PROETHICA[safe_class]
                         g.add((individual_uri, RDF.type, class_uri))
 
+                # Tag with base concept category for display grouping
+                concept_cat = self._get_concept_category(entity)
+                if concept_cat:
+                    g.add((individual_uri, PROETHICA['conceptCategory'], Literal(concept_cat)))
+
                 # Add type-specific properties (reuse existing logic)
                 self._add_individual_properties(g, individual_uri, entity, rdf_data, case_ns)
 
@@ -1272,7 +1535,7 @@ class OntServeCommitService:
             Dictionary with version history and current state
         """
         try:
-            conn = psycopg2.connect(**ONTSERVE_DB_CONFIG)
+            conn = psycopg2.connect(**get_ontserve_db_config())
             try:
                 with conn.cursor() as cur:
                     # Get all versions for this case
@@ -1305,4 +1568,86 @@ class OntServeCommitService:
         except Exception as e:
             logger.error(f"Error getting version history: {e}")
             return {'error': str(e)}
+
+    def uncommit_case(self, case_id: int) -> Dict[str, Any]:
+        """Reverse a commit: remove entities from OntServe, reset is_published.
+
+        Deletes the case TTL file, clears OntServe DB entries for the case
+        ontology, and resets all committed entities to unpublished status.
+        Does NOT attempt to remove classes from proethica-intermediate-extended.ttl
+        (classes are shared and may be referenced by other cases).
+        """
+        from app.models import db
+
+        result = {
+            'case_id': case_id,
+            'ttl_deleted': False,
+            'ontserve_cleared': False,
+            'entities_reset': 0,
+            'errors': [],
+        }
+
+        # 1. Delete case TTL file
+        case_file = self.ontologies_dir / f"proethica-case-{case_id}.ttl"
+        if case_file.exists():
+            case_file.unlink()
+            result['ttl_deleted'] = True
+            logger.info(f"Deleted case TTL file: {case_file}")
+
+        # 2. Clear from OntServe database
+        try:
+            conn = psycopg2.connect(**get_ontserve_db_config())
+            try:
+                with conn.cursor() as cur:
+                    ontology_name = f"proethica-case-{case_id}"
+
+                    cur.execute(
+                        "SELECT id FROM ontologies WHERE name = %s",
+                        (ontology_name,)
+                    )
+                    row = cur.fetchone()
+
+                    if row:
+                        ontology_id = row[0]
+                        cur.execute(
+                            "DELETE FROM ontology_entities WHERE ontology_id = %s",
+                            (ontology_id,)
+                        )
+                        deleted_entities = cur.rowcount
+
+                        cur.execute(
+                            "DELETE FROM ontology_versions WHERE ontology_id = %s",
+                            (ontology_id,)
+                        )
+                        cur.execute(
+                            "DELETE FROM ontologies WHERE id = %s",
+                            (ontology_id,)
+                        )
+                        conn.commit()
+                        result['ontserve_entities_deleted'] = deleted_entities
+                        result['ontserve_cleared'] = True
+                        logger.info(
+                            f"Cleared {deleted_entities} entities from OntServe "
+                            f"for {ontology_name}"
+                        )
+                    else:
+                        result['ontserve_entities_deleted'] = 0
+                        result['ontserve_cleared'] = True
+            finally:
+                conn.close()
+        except Exception as e:
+            error_msg = f"Failed to clear OntServe: {e}"
+            logger.warning(error_msg)
+            result['errors'].append(error_msg)
+
+        # 3. Reset committed entities to unpublished
+        reset_count = TemporaryRDFStorage.query.filter_by(
+            case_id=case_id, is_published=True
+        ).update({'is_published': False})
+        db.session.commit()
+        result['entities_reset'] = reset_count
+        logger.info(f"Reset {reset_count} committed entities to unpublished")
+
+        result['success'] = len(result['errors']) == 0
+        return result
 

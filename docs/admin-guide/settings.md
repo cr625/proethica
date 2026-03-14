@@ -25,7 +25,7 @@ ProEthica is configured via environment variables in `.env` file.
 
 Example connection string:
 ```
-postgresql://postgres:PASS@localhost:5432/ai_ethical_dm
+postgresql://<user>:<password>@localhost:5432/ai_ethical_dm
 ```
 
 ### LLM Providers
@@ -33,8 +33,9 @@ postgresql://postgres:PASS@localhost:5432/ai_ethical_dm
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `ANTHROPIC_API_KEY` | (required) | Claude API key |
-| `CLAUDE_DEFAULT_MODEL` | claude-sonnet-4-20250514 | Default Claude model |
-| `CLAUDE_POWERFUL_MODEL` | claude-opus-4-1-20250805 | Powerful model for complex tasks |
+| `CLAUDE_DEFAULT_MODEL` | claude-sonnet-4-6 | Default Claude model |
+| `CLAUDE_POWERFUL_MODEL` | claude-opus-4-6 | Powerful model for complex tasks |
+| `CLAUDE_FAST_MODEL` | claude-haiku-4-5-20251001 | Fast model for simple tasks |
 | `OPENAI_API_KEY` | (optional) | OpenAI fallback |
 | `ENABLE_GEMINI` | false | Enable Google Gemini |
 | `GOOGLE_API_KEY` | (optional) | Gemini API key |
@@ -43,24 +44,26 @@ postgresql://postgres:PASS@localhost:5432/ai_ethical_dm
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `ONTSERVE_MCP_ENABLED` | auto | Auto-detected on startup |
 | `ONTSERVE_MCP_URL` | http://localhost:8082 | MCP server URL |
-| `ONTSERVE_MCP_PORT` | 8082 | MCP server port for auto-detection |
+| `ONTSERVE_MCP_PORT` | 8082 | Port used by `run.py` for auto-detection at startup |
+
+`ONTSERVE_MCP_ENABLED` is set automatically at runtime by `run.py` based on whether the MCP server responds. It is not a user-configurable setting.
 
 ### Extraction Settings
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `EXTRACTION_MODE` | multi_pass | Extraction mode |
 | `MOCK_LLM_ENABLED` | false | Use mock LLM for testing |
 | `USE_DATABASE_LANGEXTRACT_EXAMPLES` | true | Load examples from database |
 
 ### Pipeline Settings
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `CELERY_BROKER_URL` | redis://localhost:6379/1 | Celery broker |
-| `CELERY_RESULT_BACKEND` | redis://localhost:6379/1 | Result storage |
+Celery uses Redis DB 1 as both broker and result backend. These values are hardcoded in `celery_config.py`:
+
+```python
+broker='redis://localhost:6379/1'
+backend='redis://localhost:6379/1'
+```
 
 ## Configuration Files
 
@@ -80,10 +83,11 @@ class Config:
 Celery configuration in `/celery_config.py`:
 
 ```python
-broker_url = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6379/1')
-result_backend = os.environ.get('CELERY_RESULT_BACKEND', 'redis://localhost:6379/1')
-task_time_limit = 7200
-task_soft_time_limit = 6000
+broker = 'redis://localhost:6379/1'
+backend = 'redis://localhost:6379/1'
+task_time_limit = 7200       # 2 hour hard limit
+task_soft_time_limit = 6000  # 100 minute soft limit
+worker_prefetch_multiplier = 1  # One task at a time
 ```
 
 ## Model Selection
@@ -92,17 +96,17 @@ task_soft_time_limit = 6000
 
 | Model | Use Case |
 |-------|----------|
-| `claude-sonnet-4-*` | Default extraction tasks |
-| `claude-opus-4-*` | Complex analysis tasks |
-| `claude-haiku-*` | Simple, fast tasks |
+| `claude-sonnet-4-6` | All extraction tasks (Steps 1-4) |
+| `claude-opus-4-6` | Complex analysis tasks (reserved for high-stakes operations) |
+| `claude-haiku-4-5-20251001` | Simple, fast tasks |
 
 ### Changing Models
 
 Edit environment variables:
 
 ```bash
-CLAUDE_DEFAULT_MODEL=claude-sonnet-4-20250514
-CLAUDE_POWERFUL_MODEL=claude-opus-4-1-20250805
+CLAUDE_DEFAULT_MODEL=claude-sonnet-4-6
+CLAUDE_POWERFUL_MODEL=claude-opus-4-6
 ```
 
 Or update at runtime via Admin interface.
@@ -146,8 +150,8 @@ Required PostgreSQL settings:
 host: localhost
 port: 5432
 database: ai_ethical_dm
-user: postgres
-password: (your password)
+user: <db-user>
+password: <password>
 ```
 
 ### pgvector Extension
@@ -235,15 +239,6 @@ Store API keys securely:
 
 ## Performance Tuning
 
-### Database Connections
-
-SQLAlchemy pool settings:
-
-```python
-SQLALCHEMY_POOL_SIZE = 10
-SQLALCHEMY_MAX_OVERFLOW = 20
-```
-
 ### Celery Workers
 
 Adjust worker count:
@@ -312,16 +307,16 @@ python -c "import os; print(os.environ.get('FLASK_ENV'))"
 ### Test Database Connection
 
 ```bash
-PGPASSWORD=PASS psql -h localhost -U postgres -d ai_ethical_dm -c "SELECT 1"
+psql -h localhost -U <db-user> -d ai_ethical_dm -c "SELECT 1"
 ```
 
 ### Test LLM Connection
 
 ```bash
 python -c "
-from app.services.claude_service import ClaudeService
-svc = ClaudeService()
-print(svc.test_connection())
+from app.services.llm import get_llm_manager
+mgr = get_llm_manager()
+print(f'LLM manager loaded, default model: {mgr.default_model}')
 "
 ```
 

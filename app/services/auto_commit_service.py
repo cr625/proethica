@@ -21,6 +21,7 @@ from sqlalchemy import text, create_engine
 
 from app import db
 from app.models.temporary_rdf_storage import TemporaryRDFStorage
+from app.services.ontserve_config import get_ontserve_base_path, get_ontserve_db_url
 
 logger = logging.getLogger(__name__)
 
@@ -73,12 +74,15 @@ class AutoCommitService:
 
     def __init__(self):
         """Initialize the auto-commit service."""
-        self.ontserve_path = Path("/home/chris/onto/OntServe")
+        self.ontserve_path = get_ontserve_base_path()
         self.ontologies_dir = self.ontserve_path / "ontologies"
         self.ontologies_dir.mkdir(parents=True, exist_ok=True)
 
         # Cache for OntServe classes (loaded on demand)
         self._ontserve_classes_cache: Optional[Dict[str, Dict]] = None
+
+        # Whether current commit uses versioned path (set by commit_case_entities)
+        self._versioned_commit: bool = True
 
     def commit_case_entities(self, case_id: int, force: bool = False,
                               versioned: bool = True) -> CommitSummary:
@@ -234,6 +238,15 @@ class AutoCommitService:
         if not include_committed:
             query = query.filter_by(is_published=False)
 
+        # Exclude explicitly rejected entities (is_selected=False AND is_reviewed=True)
+        # Legacy entities with is_selected=False, is_reviewed=False are still included
+        query = query.filter(
+            db.or_(
+                TemporaryRDFStorage.is_selected == True,   # noqa: E712
+                TemporaryRDFStorage.is_reviewed == False    # noqa: E712
+            )
+        )
+
         # Order by extraction type to group similar entities
         entities = query.order_by(
             TemporaryRDFStorage.extraction_type,
@@ -379,7 +392,7 @@ class AutoCommitService:
 
             # Use a separate connection to ontserve database
             from sqlalchemy import create_engine
-            ontserve_engine = create_engine('postgresql://postgres:PASS@localhost:5432/ontserve')
+            ontserve_engine = create_engine(get_ontserve_db_url())
 
             with ontserve_engine.connect() as conn:
                 result = conn.execute(query)
@@ -748,11 +761,12 @@ class AutoCommitService:
         """
         import subprocess
 
-        ontserve_venv_python = "/home/chris/onto/OntServe/venv-ontserve/bin/python"
-        register_script = "/home/chris/onto/OntServe/scripts/register_case_ontologies.py"
-        refresh_script = "/home/chris/onto/OntServe/scripts/refresh_entity_extraction.py"
+        ontserve_path = get_ontserve_base_path()
+        ontserve_venv_python = str(ontserve_path / "venv-ontserve" / "bin" / "python")
+        refresh_script = str(ontserve_path / "scripts" / "refresh_entity_extraction.py")
 
         versioned = getattr(self, '_versioned_commit', True)
+        versioned_refresh_done = False
 
         try:
             # For versioned commits, also update OntServe concepts table with version info
@@ -770,32 +784,34 @@ class AutoCommitService:
                     if entities:
                         entity_ids = [e.id for e in entities]
                         # Use versioned commit to store in OntServe DB with version history
+                        # (commit_case_versioned internally calls _refresh_case_ontology)
                         result = commit_service.commit_case_versioned(case_id, entity_ids)
                         if result.get('success'):
                             logger.info(f"Versioned commit to OntServe DB: v{result.get('new_version')}, "
                                        f"{result.get('versions_superseded')} superseded")
+                            versioned_refresh_done = True
                         else:
                             logger.warning(f"Versioned commit warning: {result.get('error')}")
                 except Exception as e:
                     logger.warning(f"Versioned commit to OntServe DB failed: {e}")
                     # Continue with TTL sync even if DB commit fails
 
-            # Run the registration script (handles both new and existing ontologies)
-            logger.info(f"Syncing case {case_id} TTL to OntServe...")
+            # Refresh entity extraction for this specific case.
+            # Skip if commit_case_versioned already refreshed successfully.
+            if not versioned_refresh_done:
+                logger.info(f"Syncing case {case_id} TTL to OntServe...")
+                result = subprocess.run(
+                    [ontserve_venv_python, refresh_script, f"proethica-case-{case_id}"],
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    cwd=str(ontserve_path)
+                )
 
-            # First, refresh entity extraction for this specific case
-            result = subprocess.run(
-                [ontserve_venv_python, refresh_script, f"proethica-case-{case_id}"],
-                capture_output=True,
-                text=True,
-                timeout=60,
-                cwd="/home/chris/onto/OntServe"
-            )
-
-            if result.returncode == 0:
-                logger.info(f"OntServe TTL sync successful for case {case_id}")
-            else:
-                logger.warning(f"OntServe sync returned non-zero: {result.stderr}")
+                if result.returncode == 0:
+                    logger.info(f"OntServe TTL sync successful for case {case_id}")
+                else:
+                    logger.warning(f"OntServe sync returned non-zero: {result.stderr}")
 
         except subprocess.TimeoutExpired:
             logger.warning(f"OntServe sync timed out for case {case_id}")
@@ -898,8 +914,7 @@ class AutoCommitService:
 
             # 2. Clear from OntServe database (delete entities for this ontology)
             try:
-                ontserve_conn_str = "postgresql://postgres:PASS@localhost:5432/ontserve"
-                engine = create_engine(ontserve_conn_str)
+                engine = create_engine(get_ontserve_db_url())
                 with engine.connect() as conn:
                     ontology_name = f"proethica-case-{case_id}"
 

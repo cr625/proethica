@@ -36,6 +36,32 @@ def init_pipeline_csrf_exemption(app):
         app.csrf.exempt(api_cancel_run)
         app.csrf.exempt(api_service_status)
         app.csrf.exempt(api_reprocess_case)
+        app.csrf.exempt(api_set_injection_mode)
+
+
+@pipeline_bp.route('/api/set_injection_mode', methods=['POST'])
+def api_set_injection_mode():
+    """Set the ontology injection mode for extraction.
+
+    Used by run_pipeline.py --injection-mode to switch between
+    'full' (Phase 1) and 'label_only' (Phase 2).
+    """
+    from flask import current_app
+    data = request.get_json() or {}
+    mode = data.get('mode', 'full')
+    if mode not in ('full', 'label_only'):
+        return jsonify({'error': f'Invalid mode: {mode}'}), 400
+    current_app.config['INJECTION_MODE'] = mode
+    logger.info(f"Injection mode set to: {mode}")
+    return jsonify({'mode': mode, 'success': True})
+
+
+@pipeline_bp.route('/api/get_injection_mode', methods=['GET'])
+def api_get_injection_mode():
+    """Get the current ontology injection mode."""
+    from flask import current_app
+    mode = current_app.config.get('INJECTION_MODE', 'full')
+    return jsonify({'mode': mode})
 
 
 # Web Pages
@@ -73,12 +99,12 @@ def dashboard():
 
     # Get case IDs that have completed Step 4 synthesis
     # Used to hide Synthesize button for cases already synthesized
-    # Check actual artifacts via PipelineStateManager (works for manual synthesis too)
+    # check_step4_complete checks all 7 Case Analysis substeps
     state_manager = PipelineStateManager()
     all_case_ids = [doc.id for doc in Document.query.filter(Document.doc_metadata.isnot(None)).all()]
     completed_case_ids = set(
         case_id for case_id in all_case_ids
-        if state_manager.check_step_complete(case_id, 'step4')
+        if state_manager.check_step4_complete(case_id)
     )
 
     return render_template(
@@ -94,18 +120,58 @@ def dashboard():
 @pipeline_bp.route('/queue')
 def queue_page():
     """Queue management page for selecting and processing cases."""
+    from sqlalchemy import text as sa_text
+
     # Get all cases with sections
     cases = Document.query\
         .filter(Document.doc_metadata.isnot(None))\
         .order_by(Document.id)\
         .all()
 
+    # Get extraction counts per case (actual entity data)
+    extraction_counts = {}
+    rows = db.session.execute(sa_text("""
+        SELECT case_id, COUNT(*) as total,
+               COUNT(DISTINCT extraction_type) as types,
+               SUM(CASE WHEN is_published THEN 1 ELSE 0 END) as published
+        FROM temporary_rdf_storage
+        WHERE case_id IS NOT NULL
+        GROUP BY case_id
+    """)).fetchall()
+    for row in rows:
+        extraction_counts[row[0]] = {
+            'total': row[1], 'types': row[2], 'published': row[3]
+        }
+
+    # Get QC results per case (latest)
+    qc_results = {}
+    qc_rows = db.session.execute(sa_text("""
+        SELECT DISTINCT ON (case_id) case_id, overall_status,
+               entity_count_total, extraction_types_count,
+               critical_count, warning_count, info_count
+        FROM case_verification_results
+        ORDER BY case_id, verification_date DESC
+    """)).fetchall()
+    for row in qc_rows:
+        qc_results[row[0]] = {
+            'status': row[1], 'total': row[2], 'types': row[3],
+            'critical': row[4], 'warning': row[5], 'info': row[6]
+        }
+
+    # Detect label_only cases (marked in doc_metadata.extraction_mode)
+    label_only_cases = set()
+    lo_rows = db.session.execute(sa_text("""
+        SELECT id FROM documents
+        WHERE doc_metadata->>'extraction_mode' = 'label_only'
+    """)).fetchall()
+    for row in lo_rows:
+        label_only_cases.add(row[0])
+
     # Filter to cases that have sections_dual
     cases_with_sections = []
     for case in cases:
         metadata = case.doc_metadata or {}
         if metadata.get('sections_dual'):
-            # Check if already processed or queued
             latest_run = PipelineRun.query\
                 .filter_by(case_id=case.id)\
                 .order_by(PipelineRun.created_at.desc())\
@@ -115,13 +181,19 @@ def queue_page():
                 .filter_by(case_id=case.id, status='queued')\
                 .first()
 
+            ext = extraction_counts.get(case.id)
+            qc = qc_results.get(case.id)
+
             cases_with_sections.append({
                 'id': case.id,
                 'title': case.title,
                 'latest_run': latest_run,
                 'is_queued': queue_entry is not None,
                 'has_facts': bool(metadata.get('sections_dual', {}).get('facts')),
-                'has_discussion': bool(metadata.get('sections_dual', {}).get('discussion'))
+                'has_discussion': bool(metadata.get('sections_dual', {}).get('discussion')),
+                'extraction': ext,
+                'qc': qc,
+                'is_label_only': case.id in label_only_cases,
             })
 
     # Get current queue

@@ -13,7 +13,6 @@ Reference: docs-internal/PHASE3_DECISION_POINT_SYNTHESIS_PLAN.md
 import json
 import logging
 import os
-import re
 from datetime import datetime
 from typing import List, Dict, Optional, Tuple, Any
 from dataclasses import dataclass, field, asdict
@@ -21,7 +20,9 @@ from dataclasses import dataclass, field, asdict
 from app import db
 from app.models import TemporaryRDFStorage, ExtractionPrompt
 from app.utils.llm_utils import get_llm_client
+from app.utils.llm_json_utils import parse_json_response
 from app.domains import DomainConfig, get_domain_config
+from model_config import ModelConfig
 
 # E1-E3 Services
 from app.services.entity_analysis import (
@@ -280,6 +281,21 @@ class DecisionPointSynthesizer:
             self._llm_client = get_llm_client()
         return self._llm_client
 
+    def _build_entity_uri_lookup(self, case_id: int) -> Dict[str, str]:
+        """Build lowercase-label -> URI lookup from case entities (roles, obligations, constraints).
+
+        Used to resolve LLM-generated labels back to proper extraction URIs.
+        """
+        lookup = {}
+        for etype in ('roles', 'obligations', 'constraints'):
+            entities = TemporaryRDFStorage.query.filter_by(
+                case_id=case_id, extraction_type=etype
+            ).all()
+            for e in entities:
+                if e.entity_label and e.entity_uri:
+                    lookup[e.entity_label.lower()] = e.entity_uri
+        return lookup
+
     def synthesize(
         self,
         case_id: int,
@@ -320,27 +336,37 @@ class DecisionPointSynthesizer:
         logger.info(f"Stage 3.1: {result.candidates_count} candidates composed")
 
         if result.candidates_count == 0:
-            logger.warning("No algorithmic candidates - trying LLM fallback with causal links")
-            # LLM fallback: generate decision points from causal_normative_links
             if not skip_llm:
+                # Fallback 1: try causal_normative_links
+                logger.warning("No algorithmic candidates - trying LLM fallback with causal links")
                 canonical_points, llm_prompt, llm_response, fallback_enrichment = self._llm_generate_from_causal_links(
                     case_id, questions, conclusions, question_emergence, resolution_patterns
                 )
+
+                # Fallback 2: if no causal links, synthesize from Q&C + QE + RP directly
+                if not canonical_points:
+                    logger.warning("Causal link fallback produced nothing - trying Q&C direct synthesis")
+                    canonical_points, llm_prompt, llm_response, fallback_enrichment = self._llm_generate_from_qc_direct(
+                        case_id, questions, conclusions, question_emergence, resolution_patterns
+                    )
+                    fallback_method = "qc_direct_fallback"
+                else:
+                    fallback_method = "causal_links_fallback"
+
                 if canonical_points:
                     result.canonical_decision_points = canonical_points
                     result.canonical_count = len(canonical_points)
                     result.llm_prompt = llm_prompt
                     result.llm_response = llm_response
-                    logger.info(f"LLM fallback generated {result.canonical_count} decision points")
+                    logger.info(f"LLM fallback ({fallback_method}) generated {result.canonical_count} decision points")
 
-                    # Build minimal synthesis trace for fallback path
                     fallback_trace = SynthesisTrace(
                         synthesis_started=result.synthesis_timestamp.isoformat() if result.synthesis_timestamp else None,
                         synthesis_completed=datetime.now().isoformat(),
                         algorithmic_candidates_count=0,
-                        algorithmic_method="causal_links_fallback",
+                        algorithmic_method=fallback_method,
                         canonical_points_produced=result.canonical_count,
-                        llm_model="claude-sonnet-4-20250514",
+                        llm_model=ModelConfig.get_claude_model("default"),
                         llm_prompt_length=len(llm_prompt),
                         llm_response_length=len(llm_response),
                         mcp_server_url=os.environ.get("ONTSERVE_MCP_URL", "http://localhost:8082")
@@ -351,7 +377,6 @@ class DecisionPointSynthesizer:
                         fallback_trace.local_resolved_count = fallback_enrichment.local_resolved_count
                         fallback_trace.entities_not_found = fallback_enrichment.not_found_count
 
-                    # Store the generated points
                     self._store_canonical_points(case_id, canonical_points, session_id, fallback_trace)
                     return result
             logger.warning("No decision points generated - returning empty result")
@@ -406,7 +431,7 @@ class DecisionPointSynthesizer:
             algorithmic_candidates_count=result.candidates_count,
             high_alignment_count=result.high_alignment_count,
             canonical_points_produced=result.canonical_count,
-            llm_model="claude-sonnet-4-20250514" if not skip_llm else "",
+            llm_model=ModelConfig.get_claude_model("default") if not skip_llm else "",
             llm_prompt_length=len(result.llm_prompt or ""),
             llm_response_length=len(result.llm_response or ""),
             llm_temperature=0.2,
@@ -614,6 +639,8 @@ class DecisionPointSynthesizer:
     # STAGE 3.3: LLM REFINEMENT
     # =========================================================================
 
+    REFINEMENT_BATCH_SIZE = 5
+
     def _llm_refine(
         self,
         case_id: int,
@@ -626,6 +653,10 @@ class DecisionPointSynthesizer:
     ) -> Tuple[List[CanonicalDecisionPoint], str, str, Optional[EnrichmentResult]]:
         """
         Use LLM to refine top-scoring candidates into canonical decision points.
+
+        When more than REFINEMENT_BATCH_SIZE candidates qualify, they are split
+        into batches and each batch is refined in a separate LLM call. This
+        prevents response truncation from exceeding max_tokens.
 
         Returns:
             Tuple of (canonical_points, prompt, response, enrichment_result)
@@ -643,55 +674,121 @@ class DecisionPointSynthesizer:
             top_candidates = [(c, score_map.get(c.focus_id, QCAlignmentScore(c.focus_id, 0.0)))
                             for c in candidates[:8]]
 
-        # Build prompt
-        prompt = self._build_refinement_prompt(
-            case_id,
-            top_candidates,
-            questions,
-            conclusions,
-            question_emergence,
-            resolution_patterns
-        )
+        # Batch candidates if there are too many for a single LLM call
+        batch_size = self.REFINEMENT_BATCH_SIZE
+        if len(top_candidates) <= batch_size:
+            batches = [top_candidates]
+        else:
+            batches = [
+                top_candidates[i:i + batch_size]
+                for i in range(0, len(top_candidates), batch_size)
+            ]
+            logger.info(f"Stage 3.3: Splitting {len(top_candidates)} candidates into {len(batches)} batches")
 
-        # Enrich prompt with entity definitions from OntServe MCP
+        all_canonical = []
+        all_prompts = []
+        all_responses = []
         enrichment_result = None
-        try:
-            enrichment_result = enrich_prompt_with_metadata(prompt, mode="glossary")
-            prompt = enrichment_result.enriched_text
-            logger.info(f"Enriched refinement prompt: {enrichment_result.mcp_resolved_count} from MCP, "
-                       f"{enrichment_result.local_resolved_count} from local, "
-                       f"{enrichment_result.not_found_count} not found")
-        except Exception as e:
-            logger.warning(f"MCP enrichment failed, using unenriched prompt: {e}")
 
-        try:
-            response = self.llm_client.messages.create(
-                model="claude-sonnet-4-20250514",
-                max_tokens=4000,
-                temperature=0.2,
-                messages=[{"role": "user", "content": prompt}]
-            )
-            response_text = response.content[0].text
+        for batch_idx, batch in enumerate(batches):
+            batch_label = f"batch {batch_idx + 1}/{len(batches)}" if len(batches) > 1 else "single batch"
 
-            canonical_points = self._parse_refinement_response(
-                response_text,
-                top_candidates,
+            # Calculate how many decision points this batch should produce
+            # Distribute evenly: aim for 2-3 per batch, min 1
+            if len(batches) == 1:
+                target_count = "4-6"
+            else:
+                per_batch = max(1, round(len(batch) * 0.5))
+                target_count = f"{per_batch}-{per_batch + 1}"
+
+            prompt = self._build_refinement_prompt(
+                case_id,
+                batch,
                 questions,
                 conclusions,
                 question_emergence,
-                resolution_patterns
+                resolution_patterns,
+                target_count=target_count,
             )
 
-            return canonical_points, prompt, response_text, enrichment_result
+            # Enrich only the first batch prompt (enrichment applies globally)
+            if batch_idx == 0:
+                try:
+                    enrichment_result = enrich_prompt_with_metadata(prompt, mode="glossary")
+                    prompt = enrichment_result.enriched_text
+                    logger.info(f"Enriched refinement prompt: {enrichment_result.mcp_resolved_count} from MCP, "
+                               f"{enrichment_result.local_resolved_count} from local, "
+                               f"{enrichment_result.not_found_count} not found")
+                except Exception as e:
+                    logger.warning(f"MCP enrichment failed, using unenriched prompt: {e}")
 
-        except Exception as e:
-            logger.error(f"LLM refinement failed: {e}")
-            # Fall back to algorithmic conversion
-            canonical_points = self._convert_to_canonical_without_llm(
+            try:
+                from app.utils.llm_utils import streaming_completion
+
+                # Retry once on failure (streaming timeout, JSON parse error, etc.)
+                response_text = None
+                last_error = None
+                for attempt in range(2):
+                    try:
+                        response_text = streaming_completion(
+                            self.llm_client,
+                            model=ModelConfig.get_claude_model("default"),
+                            max_tokens=16000,
+                            prompt=prompt,
+                            temperature=0.2,
+                        )
+                        logger.info(f"Stage 3.3 {batch_label} response: {len(response_text)} chars")
+
+                        batch_points = self._parse_refinement_response(
+                            response_text,
+                            batch,
+                            questions,
+                            conclusions,
+                            question_emergence,
+                            resolution_patterns
+                        )
+                        all_canonical.extend(batch_points)
+                        all_prompts.append(prompt)
+                        all_responses.append(response_text)
+                        last_error = None
+                        break
+                    except Exception as retry_err:
+                        last_error = retry_err
+                        if attempt == 0:
+                            logger.warning(f"Stage 3.3 {batch_label} attempt 1 failed: {retry_err}, retrying...")
+                            continue
+
+                if last_error:
+                    raise last_error
+
+            except Exception as e:
+                logger.error(f"LLM refinement failed for {batch_label}: {e}")
+                # Fall back to algorithmic conversion for this batch only
+                batch_candidates = [c for c, _ in batch]
+                batch_scores = [s for _, s in batch]
+                fallback_points = self._convert_to_canonical_without_llm(
+                    batch_candidates, batch_scores, questions, conclusions,
+                    question_emergence, resolution_patterns
+                )
+                all_canonical.extend(fallback_points)
+                all_responses.append(f"ERROR: {e}")
+
+        # Renumber focus_ids sequentially across batches
+        for i, dp in enumerate(all_canonical, 1):
+            dp.focus_id = f"DP{i}"
+            dp.focus_number = i
+
+        combined_prompt = "\n---\n".join(all_prompts) if all_prompts else ""
+        combined_response = "\n---\n".join(all_responses) if all_responses else ""
+
+        if not all_canonical:
+            logger.warning("All batches failed - full algorithmic fallback")
+            all_canonical = self._convert_to_canonical_without_llm(
                 candidates, alignment_scores, questions, conclusions,
                 question_emergence, resolution_patterns
             )
-            return canonical_points, prompt, f"ERROR: {e}", enrichment_result
+
+        return all_canonical, combined_prompt, combined_response, enrichment_result
 
     def _llm_generate_from_causal_links(
         self,
@@ -770,9 +867,11 @@ For each decision point, provide:
 7. Which question(s) this addresses (reference Q numbers)
 8. How the board resolved it (reference C numbers)
 
-CRITICAL: Option descriptions must be ACTION PHRASES (verb form), not policy statements.
-- Good: "Disclose AI tool usage to client", "Verify code with subject matter expert"
-- Bad: "No disclosure required unless contractually specified", "AI Tool Adoption Strategy"
+CRITICAL: Option labels and descriptions must be ACTION PHRASES (verb form), not generic placeholders.
+- Labels must be short descriptive action phrases, NEVER "Option A", "Option B", "Option C".
+- Good labels: "Disclose AI Tool Usage", "Verify Code with Expert", "Withdraw from Project"
+- Bad labels: "Option A", "Option B", "Alternative Approach"
+- Descriptions expand on the label with case-specific detail.
 
 Return as JSON array:
 ```json
@@ -784,8 +883,8 @@ Return as JSON array:
     "role_label": "...",
     "obligation_label": "...",
     "options": [
-      {{"label": "Option A", "description": "Disclose X to stakeholders"}},
-      {{"label": "Option B", "description": "Do not disclose X"}}
+      {{"label": "Disclose X to Stakeholders", "description": "Formally notify all affected stakeholders of X through written communication"}},
+      {{"label": "Withhold Disclosure of X", "description": "Continue without disclosure, relying on existing contractual scope limitations"}}
     ],
     "addresses_questions": ["Q1", "Q2"],
     "board_resolution": "The board concluded that... (C1)"
@@ -806,13 +905,14 @@ Return as JSON array:
             logger.warning(f"MCP enrichment failed, using unenriched prompt: {e}")
 
         try:
-            response = self.llm_client.messages.create(
-                model="claude-sonnet-4-20250514",
+            from app.utils.llm_utils import streaming_completion
+            response_text = streaming_completion(
+                self.llm_client,
+                model=ModelConfig.get_claude_model("default"),
                 max_tokens=4000,
+                prompt=prompt,
                 temperature=0.3,
-                messages=[{"role": "user", "content": prompt}]
             )
-            response_text = response.content[0].text
 
             # Parse response
             canonical_points = self._parse_causal_link_response(
@@ -834,70 +934,230 @@ Return as JSON array:
         conclusions: List[Dict]
     ) -> List[CanonicalDecisionPoint]:
         """Parse LLM response from causal link generation."""
+
+        parsed = parse_json_response(
+            response_text, "causal link decision points", strict=True
+        )
+        if not parsed:
+            return []
+
+        # Build question/conclusion URI lookup
+        q_uri_map = {f"Q{i+1}": q.get('uri', '') for i, q in enumerate(questions)}
+        c_uri_map = {f"C{i+1}": c.get('uri', '') for i, c in enumerate(conclusions)}
+
+        # Resolve LLM labels to real extraction URIs
+        entity_uri_lookup = self._build_entity_uri_lookup(case_id)
+
         canonical_points = []
+        for i, dp_data in enumerate(parsed):
+            # Find aligned question
+            addresses = dp_data.get('addresses_questions', [])
+            aligned_q_uri = None
+            aligned_q_text = None
+            if addresses:
+                first_q = addresses[0] if isinstance(addresses, list) else addresses
+                aligned_q_uri = q_uri_map.get(first_q, '')
+                for q in questions:
+                    if q.get('uri') == aligned_q_uri:
+                        aligned_q_text = q.get('question_text', q.get('text', ''))
+                        break
 
-        try:
-            # Extract JSON from response
-            json_match = re.search(r'```json\s*(.*?)\s*```', response_text, re.DOTALL)
-            if json_match:
-                json_str = json_match.group(1)
-            else:
-                # Try to find raw JSON array
-                json_match = re.search(r'\[\s*\{.*?\}\s*\]', response_text, re.DOTALL)
-                if json_match:
-                    json_str = json_match.group(0)
-                else:
-                    logger.warning("Could not extract JSON from LLM response")
-                    return []
+            # Resolve role/obligation labels to proper extraction URIs
+            role_label = dp_data.get('role_label', 'Unknown')
+            role_uri = entity_uri_lookup.get(role_label.lower(), '') if role_label else ''
+            obl_label = dp_data.get('obligation_label')
+            obl_uri = entity_uri_lookup.get(obl_label.lower(), '') if obl_label else None
 
-            parsed = json.loads(json_str)
-
-            # Build question/conclusion URI lookup
-            q_uri_map = {f"Q{i+1}": q.get('uri', '') for i, q in enumerate(questions)}
-            c_uri_map = {f"C{i+1}": c.get('uri', '') for i, c in enumerate(conclusions)}
-
-            for i, dp_data in enumerate(parsed):
-                # Find aligned question
-                addresses = dp_data.get('addresses_questions', [])
-                aligned_q_uri = None
-                aligned_q_text = None
-                if addresses:
-                    first_q = addresses[0] if isinstance(addresses, list) else addresses
-                    aligned_q_uri = q_uri_map.get(first_q, '')
-                    for q in questions:
-                        if q.get('uri') == aligned_q_uri:
-                            aligned_q_text = q.get('question_text', q.get('text', ''))
-                            break
-
-                # Create canonical decision point
-                dp = CanonicalDecisionPoint(
-                    focus_id=dp_data.get('focus_id', f'DP{i+1}'),
-                    focus_number=i + 1,
-                    description=dp_data.get('description', ''),
-                    decision_question=dp_data.get('decision_question', ''),
-                    role_uri=f"case-{case_id}#Role_{dp_data.get('role_label', 'Unknown').replace(' ', '_')}",
-                    role_label=dp_data.get('role_label', 'Unknown'),
-                    obligation_uri=f"case-{case_id}#Obligation_{dp_data.get('obligation_label', 'Unknown').replace(' ', '_')}" if dp_data.get('obligation_label') else None,
-                    obligation_label=dp_data.get('obligation_label'),
-                    aligned_question_uri=aligned_q_uri,
-                    aligned_question_text=aligned_q_text,
-                    board_resolution=dp_data.get('board_resolution', ''),
-                    addresses_questions=[q_uri_map.get(q, q) for q in (addresses if isinstance(addresses, list) else [addresses])],
-                    options=[
-                        {'label': opt.get('label', f'Option {j+1}'), 'description': opt.get('description', '')}
-                        for j, opt in enumerate(dp_data.get('options', []))
-                    ],
-                    intensity_score=0.5,  # Default score for LLM-generated
-                    qc_alignment_score=0.7  # Higher since LLM explicitly aligned
-                )
-                canonical_points.append(dp)
-
-        except json.JSONDecodeError as e:
-            logger.error(f"JSON parse error in causal link response: {e}")
-        except Exception as e:
-            logger.error(f"Error parsing causal link response: {e}")
+            # Create canonical decision point
+            dp = CanonicalDecisionPoint(
+                focus_id=dp_data.get('focus_id', f'DP{i+1}'),
+                focus_number=i + 1,
+                description=dp_data.get('description', ''),
+                decision_question=dp_data.get('decision_question', ''),
+                role_uri=role_uri,
+                role_label=role_label,
+                obligation_uri=obl_uri,
+                obligation_label=obl_label,
+                aligned_question_uri=aligned_q_uri,
+                aligned_question_text=aligned_q_text,
+                board_resolution=dp_data.get('board_resolution', ''),
+                addresses_questions=[q_uri_map.get(q, q) for q in (addresses if isinstance(addresses, list) else [addresses])],
+                options=[
+                    {'label': opt.get('label', f'Option {j+1}'), 'description': opt.get('description', '')}
+                    for j, opt in enumerate(dp_data.get('options', []))
+                ],
+                intensity_score=0.5,  # Default score for LLM-generated
+                qc_alignment_score=0.7  # Higher since LLM explicitly aligned
+            )
+            canonical_points.append(dp)
 
         return canonical_points
+
+    def _llm_generate_from_qc_direct(
+        self,
+        case_id: int,
+        questions: List[Dict],
+        conclusions: List[Dict],
+        question_emergence: List[Dict],
+        resolution_patterns: List[Dict]
+    ) -> Tuple[List[CanonicalDecisionPoint], str, str, Optional[EnrichmentResult]]:
+        """
+        Last-resort fallback: Generate decision points directly from Q&C + QE + RP
+        when both E1-E3 and causal link fallback produce nothing.
+
+        This path uses the rich analysis data (questions, conclusions, question emergence,
+        resolution patterns) plus obligation/role context to synthesize decision points.
+        """
+        logger.info(f"Q&C direct fallback: Synthesizing decision points for case {case_id}")
+
+        # Load obligations and roles for grounding
+        obligations = TemporaryRDFStorage.query.filter_by(
+            case_id=case_id, extraction_type='obligations'
+        ).all()
+        roles = TemporaryRDFStorage.query.filter_by(
+            case_id=case_id, extraction_type='roles'
+        ).all()
+
+        # Format questions
+        questions_text = []
+        for i, q in enumerate(questions[:15]):
+            q_text = q.get('question_text', q.get('text', ''))
+            source = q.get('source', '')
+            source_tag = f" [{source}]" if source else ""
+            questions_text.append(f"Q{i+1}{source_tag}: {q_text[:250]}")
+
+        # Format conclusions
+        conclusions_text = []
+        for i, c in enumerate(conclusions[:15]):
+            c_text = c.get('conclusion_text', c.get('text', ''))
+            source = c.get('source', '')
+            source_tag = f" [{source}]" if source else ""
+            conclusions_text.append(f"C{i+1}{source_tag}: {c_text[:250]}")
+
+        # Format question emergence (how questions arise)
+        qe_text = []
+        for i, qe in enumerate(question_emergence[:10]):
+            qe_str = qe.get('description', qe.get('text', ''))
+            q_ref = qe.get('question_ref', '')
+            qe_text.append(f"QE{i+1} (re {q_ref}): {qe_str[:200]}")
+
+        # Format resolution patterns (how board resolved)
+        rp_text = []
+        for i, rp in enumerate(resolution_patterns[:10]):
+            rp_str = rp.get('description', rp.get('text', ''))
+            c_ref = rp.get('conclusion_ref', '')
+            rp_text.append(f"RP{i+1} (re {c_ref}): {rp_str[:200]}")
+
+        # Format obligations
+        obl_text = []
+        for i, o in enumerate(obligations[:15]):
+            obl_text.append(f"O{i+1}: {o.entity_label} -- {(o.entity_definition or '')[:150]}")
+
+        # Format roles
+        role_text = []
+        for i, r in enumerate(roles[:10]):
+            role_text.append(f"R{i+1}: {r.entity_label}")
+
+        prompt = f"""You are analyzing an ethics case to identify key decision points where ethical choices must be made.
+
+The algorithmic composition and causal link analysis found no decision point candidates for this case.
+However, the case has rich analytical data. Synthesize decision points from the following context.
+
+ETHICAL QUESTIONS identified in the case:
+{chr(10).join(questions_text)}
+
+BOARD CONCLUSIONS:
+{chr(10).join(conclusions_text)}
+
+QUESTION EMERGENCE (how ethical questions arise from case facts):
+{chr(10).join(qe_text)}
+
+RESOLUTION PATTERNS (how the board resolved questions):
+{chr(10).join(rp_text)}
+
+OBLIGATIONS extracted from the case:
+{chr(10).join(obl_text)}
+
+ROLES in the case:
+{chr(10).join(role_text)}
+
+Based on this analysis, generate 3-5 canonical decision points. Each should represent
+a moment where an agent must choose between actions with ethical implications.
+
+For each decision point, provide:
+1. A focus_id (e.g., "DP1", "DP2")
+2. A description of the decision situation
+3. A decision_question -- an actionable choice framed as "Should [role] do X or Y?"
+4. The primary role/agent facing the decision (use exact role labels from above)
+5. The relevant obligation (use exact obligation labels from above)
+6. 2-3 options that DIRECTLY ANSWER the decision_question
+7. Which question(s) this addresses (reference Q numbers)
+8. How the board resolved it (reference C numbers)
+
+CRITICAL COHERENCE: The decision_question and options must form a coherent decision:
+- The question must present an actionable choice the named role faces.
+  BAD: "Whether the obligation arose at point X" (analytical, not a choice)
+  GOOD: "Should Engineer Doe submit full findings or limit disclosure to correcting false data?"
+- Each option must be a direct answer to that question. Reading the question then the option,
+  the option must be a plausible course of action the role could choose.
+- The role_label must be the agent making the decision, not a passive party.
+
+CRITICAL OPTION FORMAT:
+- Labels must be 3-8 words, Title Case, starting with a verb. NEVER "Option A", "Option B".
+- Good labels: "Disclose Conflict to Client", "Recuse from Project", "Seek Independent Review"
+- Descriptions expand on the label with 1-2 sentences of case-specific detail.
+- Options must represent genuinely defensible positions, not straw-man alternatives.
+
+Return as JSON array:
+```json
+[
+  {{
+    "focus_id": "DP1",
+    "description": "...",
+    "decision_question": "...",
+    "role_label": "...",
+    "obligation_label": "...",
+    "options": [
+      {{"label": "Disclose Conflict to Client", "description": "Formally notify the client of the conflict of interest and recommend independent oversight"}},
+      {{"label": "Recuse from Project", "description": "Withdraw from the project entirely to avoid any appearance of compromised judgment"}}
+    ],
+    "addresses_questions": ["Q1", "Q2"],
+    "board_resolution": "The board concluded that... (C1)"
+  }}
+]
+```
+"""
+
+        enrichment_result = None
+        try:
+            enrichment_result = enrich_prompt_with_metadata(prompt, mode="glossary")
+            prompt = enrichment_result.enriched_text
+            logger.info(f"Enriched Q&C direct prompt: {enrichment_result.mcp_resolved_count} from MCP, "
+                       f"{enrichment_result.local_resolved_count} from local")
+        except Exception as e:
+            logger.warning(f"MCP enrichment failed: {e}")
+
+        try:
+            from app.utils.llm_utils import streaming_completion
+            response_text = streaming_completion(
+                self.llm_client,
+                model=ModelConfig.get_claude_model("default"),
+                max_tokens=4000,
+                prompt=prompt,
+                temperature=0.3,
+            )
+
+            # Reuse the same parser as the causal link fallback
+            canonical_points = self._parse_causal_link_response(
+                response_text, case_id, questions, conclusions
+            )
+
+            logger.info(f"Q&C direct fallback generated {len(canonical_points)} decision points")
+            return canonical_points, prompt, response_text, enrichment_result
+
+        except Exception as e:
+            logger.error(f"Q&C direct fallback failed: {e}")
+            return [], prompt, f"ERROR: {e}", enrichment_result
 
     def _build_refinement_prompt(
         self,
@@ -906,7 +1166,8 @@ Return as JSON array:
         questions: List[Dict],
         conclusions: List[Dict],
         question_emergence: List[Dict],
-        resolution_patterns: List[Dict]
+        resolution_patterns: List[Dict],
+        target_count: str = "4-6",
     ) -> str:
         """Build LLM prompt for decision point refinement."""
 
@@ -920,8 +1181,12 @@ Return as JSON array:
 - Role: {candidate.grounding.role_label} [{candidate.grounding.role_uri}]
 - Obligation: {candidate.grounding.obligation_label or 'N/A'} [{candidate.grounding.obligation_uri or 'N/A'}]
 - Matched Questions: {', '.join(score.matched_questions) or 'None'}
-- Options: {len(candidate.options)} available
-""")
+- Options:
+""" + "\n".join(
+                f"    O{j+1}: {opt.description} [{'chosen' if opt.is_extracted_action else 'alternative'}]"
+                for j, opt in enumerate(candidate.options)
+            ))
+
 
         # Format questions with Toulmin analysis
         qe_map = {qe.get('question_uri', ''): qe for qe in question_emergence}
@@ -970,17 +1235,60 @@ These are the actual ethical questions with their Toulmin structure:
 
 ## TASK
 
-Synthesize 4-6 decision points that:
+Synthesize {target_count} decision points that:
 
 1. **Preserve entity grounding** - Keep URI references from candidates
 2. **Align with Q&C** - Each point should address real board concerns
 3. **Merge similar candidates** - Combine candidates addressing the same issue
 4. **Include Toulmin structure** - Show DATA, WARRANTs, and REBUTTAL for each
-5. **Use action-form options** - Options must be verb phrases describing actions
+5. **Coherent question-option structure** - Options must directly answer the question
 
-CRITICAL: Option descriptions must be ACTION PHRASES (verb form), not policy statements.
-- Good: "Disclose AI tool usage to client", "Verify code with subject matter expert"
-- Bad: "No disclosure required unless contractually specified", "AI Tool Adoption Strategy"
+CRITICAL COHERENCE REQUIREMENT:
+
+The decision_question, description, and options must form a coherent decision structure:
+
+1. The "decision_question" must be framed as an actionable choice the named role faces:
+   - Format: "Should [role] [action A] or [action B]?" or "Must [role] [choice]?"
+   - The question must present the core tension between competing courses of action.
+   - BAD: "Whether the obligation arose at point X or point Y" (analytical, not actionable)
+   - BAD: "The interaction between principle X and principle Y" (abstract, no agent choosing)
+   - GOOD: "Should Engineer A disclose the conflict to the client before accepting the project, or rely on internal firewalls?"
+
+2. Each option must be a DIRECT ANSWER to the decision_question. If you read the question
+   then read each option, the option must be a plausible response the named role could choose.
+   - BAD: Question asks "when did the obligation arise?" but options are "Submit Report" / "Limit Disclosure"
+   - GOOD: Question asks "Should Doe submit full findings or limit disclosure?" and options are
+     "Submit Full Report" / "Limit Disclosure to Correcting False Data" / "Seek Ethics Guidance First"
+
+3. The role_label must be the agent who faces the decision. Do not assign a decision to a party
+   who is not making the choice (e.g., do not assign a disclosure decision to the "Client"
+   when it is the engineer who must decide whether to disclose).
+
+CRITICAL OPTION REQUIREMENTS:
+
+1. Each option MUST have a short "label" (3-8 words, Title Case, action phrase starting with a verb)
+   and a longer "description" (1-2 sentences elaborating the action).
+   The label is a DISCRETE CHOICE that a decision-maker selects from a list.
+   - Good labels: "Disclose Conflict to Client", "Recuse from Evaluation", "Report to State Agency"
+   - Bad labels: "Option A", "Proactively disclose AI tool usage and identify AI-generated sections to client before submission"
+   The label must be distinct enough to distinguish options at a glance.
+
+2. Each decision point MUST have 2-3 options that represent GENUINELY DEFENSIBLE positions.
+   Do NOT create straw-man alternatives. Each option should be an action a reasonable
+   professional could plausibly choose given competing pressures (time, cost, client
+   relationship, scope of duty, professional judgment).
+
+   - BAD (straw-man negation):
+     O1: "Conduct rigorous line-by-line review before sealing"
+     O2: "Seal without any verification"
+   - GOOD (genuine tension):
+     O1: "Conduct full independent technical review of all AI outputs before sealing"
+     O2: "Apply standard firm QA protocols to AI outputs at the same level as conventional CAD software"
+     O3: "Engage a third-party reviewer with AI expertise for safety-critical elements while applying standard review to remaining outputs"
+
+   The non-board-choice options must represent positions with real justifications
+   (efficiency, precedent, scope limitation, competing obligations) -- not simply
+   omitting or refusing to perform the ethical action.
 
 ## OUTPUT FORMAT (JSON)
 
@@ -1008,14 +1316,15 @@ CRITICAL: Option descriptions must be ACTION PHRASES (verb form), not policy sta
     "qc_alignment_score": 0.85,
     "intensity_score": 0.7,
     "options": [
-      {{"option_id": "O1", "description": "Disclose AI tool usage to client", "action_uri": "URI", "is_board_choice": true}},
-      {{"option_id": "O2", "description": "Do not disclose AI tool usage", "action_uri": "URI", "is_board_choice": false}}
+      {{"option_id": "O1", "label": "Disclose AI Usage to Client Before Submission", "description": "Proactively disclose AI tool usage and identify AI-generated sections to client before submission", "action_uri": "URI", "is_board_choice": true}},
+      {{"option_id": "O2", "label": "Treat AI as Internal Drafting Tool", "description": "Treat AI tool as internal drafting software equivalent to CAD, disclosing only upon direct client inquiry", "action_uri": "URI", "is_board_choice": false}},
+      {{"option_id": "O3", "label": "Disclose in Project Documentation Only", "description": "Disclose AI usage in project documentation without separate client notification, following existing firm software disclosure policy", "action_uri": "URI", "is_board_choice": false}}
     ]
   }}
 ]
 ```
 
-Produce 4-6 decision points capturing the key ethical issues.
+Produce exactly {target_count} decision points capturing the key ethical issues. Do NOT produce more than the requested count.
 """
 
     def _parse_refinement_response(
@@ -1029,88 +1338,112 @@ Produce 4-6 decision points capturing the key ethical issues.
     ) -> List[CanonicalDecisionPoint]:
         """Parse LLM refinement response into canonical decision points."""
 
-        # Extract JSON
-        json_match = re.search(r'```json\n(.*?)\n```', response_text, re.DOTALL)
-        if not json_match:
-            json_match = re.search(r'\[\s*\{.*?\}\s*\]', response_text, re.DOTALL)
-            if not json_match:
-                logger.warning("Could not find JSON in refinement response")
-                return []
+        synthesis_data = parse_json_response(
+            response_text, "decision point refinement", strict=False
+        )
+        if not synthesis_data:
+            raise ValueError("No JSON found in LLM refinement response")
 
-        try:
-            json_text = json_match.group(1) if '```json' in response_text else json_match.group(0)
-            synthesis_data = json.loads(json_text)
+        # Build label->URI lookup from algorithmic candidates so we don't
+        # trust the LLM's fabricated URIs (e.g. "case-74#Engineer" instead
+        # of the real extraction URI).
+        entity_uri_lookup = {}  # lowercase label -> URI
+        uri_to_label = {}  # URI -> shortest canonical label
+        for candidate, _ in top_candidates:
+            g = candidate.grounding
+            if g.role_label and g.role_uri:
+                entity_uri_lookup[g.role_label.lower()] = g.role_uri
+                # Keep the shortest label per URI (prefer "Engineer A" over
+                # "Engineer A Water Rights Analysis Engineer")
+                existing = uri_to_label.get(g.role_uri)
+                if existing is None or len(g.role_label) < len(existing):
+                    uri_to_label[g.role_uri] = g.role_label
+            if g.obligation_label and g.obligation_uri:
+                entity_uri_lookup[g.obligation_label.lower()] = g.obligation_uri
+            if g.constraint_label and g.constraint_uri:
+                entity_uri_lookup[g.constraint_label.lower()] = g.constraint_uri
 
-            canonical_points = []
-            for i, data in enumerate(synthesis_data, 1):
-                # Build Toulmin structure
-                toulmin = ToulminStructure(
-                    data_summary=data.get('toulmin_data', ''),
-                    warrants_summary=data.get('toulmin_warrants', ''),
-                    rebuttals_summary=data.get('toulmin_rebuttals', ''),
-                    backing_provisions=data.get('provision_labels', [])
-                )
+        def _resolve_uri(label: str, llm_uri: str) -> str:
+            """Resolve label to real URI via candidate lookup, falling back to LLM URI."""
+            if label:
+                resolved = entity_uri_lookup.get(label.lower())
+                if resolved:
+                    return resolved
+            return llm_uri
 
-                # Map question indices to URIs
-                addresses_q = []
-                for q_ref in data.get('addresses_questions', []):
-                    if isinstance(q_ref, int) and q_ref < len(questions):
-                        addresses_q.append(questions[q_ref].get('uri', ''))
-                    elif isinstance(q_ref, str):
-                        # Could be "Q0", "Q1" format
-                        try:
-                            idx = int(q_ref.replace('Q', ''))
-                            if idx < len(questions):
-                                addresses_q.append(questions[idx].get('uri', ''))
-                        except ValueError:
-                            addresses_q.append(q_ref)  # Already a URI
+        def _resolve_role_label(label: str, resolved_uri: str) -> str:
+            """Normalize role label to the canonical (shortest) form for the URI."""
+            canonical = uri_to_label.get(resolved_uri)
+            if canonical:
+                return canonical
+            return label
 
-                # Get primary aligned Q&C
-                aligned_q = None
-                aligned_c = None
-                if addresses_q and questions:
-                    for q in questions:
-                        if q.get('uri') in addresses_q:
-                            aligned_q = q
-                            break
+        canonical_points = []
+        for i, data in enumerate(synthesis_data, 1):
+            # Build Toulmin structure
+            toulmin = ToulminStructure(
+                data_summary=data.get('toulmin_data', ''),
+                warrants_summary=data.get('toulmin_warrants', ''),
+                rebuttals_summary=data.get('toulmin_rebuttals', ''),
+                backing_provisions=data.get('provision_labels', [])
+            )
 
-                canonical = CanonicalDecisionPoint(
-                    focus_id=data.get('focus_id', f'DP{i}'),
-                    focus_number=i,
-                    description=data.get('description', ''),
-                    decision_question=data.get('decision_question', ''),
-                    role_uri=data.get('role_uri', ''),
-                    role_label=data.get('role_label', ''),
-                    obligation_uri=data.get('obligation_uri'),
-                    obligation_label=data.get('obligation_label'),
-                    constraint_uri=data.get('constraint_uri'),
-                    constraint_label=data.get('constraint_label'),
-                    involved_action_uris=data.get('involved_action_uris', []),
-                    provision_uris=data.get('provision_uris', []),
-                    provision_labels=data.get('provision_labels', []),
-                    toulmin=toulmin,
-                    aligned_question_uri=aligned_q.get('uri') if aligned_q else None,
-                    aligned_question_text=aligned_q.get('text') if aligned_q else None,
-                    aligned_conclusion_uri=aligned_c.get('uri') if aligned_c else None,
-                    aligned_conclusion_text=aligned_c.get('text') if aligned_c else None,
-                    addresses_questions=addresses_q,
-                    board_resolution=data.get('board_resolution', ''),
-                    options=data.get('options', []),
-                    intensity_score=data.get('intensity_score', 0.0),
-                    qc_alignment_score=data.get('qc_alignment_score', 0.0),
-                    source='unified',
-                    source_candidate_ids=data.get('source_candidate_ids', []),
-                    synthesis_method='algorithmic+llm',
-                    llm_refined_description=data.get('description'),
-                    llm_refined_question=data.get('decision_question')
-                )
-                canonical_points.append(canonical)
+            # Map question indices to URIs
+            addresses_q = []
+            for q_ref in data.get('addresses_questions', []):
+                if isinstance(q_ref, int) and q_ref < len(questions):
+                    addresses_q.append(questions[q_ref].get('uri', ''))
+                elif isinstance(q_ref, str):
+                    # Could be "Q0", "Q1" format
+                    try:
+                        idx = int(q_ref.replace('Q', ''))
+                        if idx < len(questions):
+                            addresses_q.append(questions[idx].get('uri', ''))
+                    except ValueError:
+                        addresses_q.append(q_ref)  # Already a URI
 
-            return canonical_points
+            # Get primary aligned Q&C
+            aligned_q = None
+            aligned_c = None
+            if addresses_q and questions:
+                for q in questions:
+                    if q.get('uri') in addresses_q:
+                        aligned_q = q
+                        break
 
-        except json.JSONDecodeError as e:
-            logger.error(f"Failed to parse refinement JSON: {e}")
-            return []
+            canonical = CanonicalDecisionPoint(
+                focus_id=data.get('focus_id', f'DP{i}'),
+                focus_number=i,
+                description=data.get('description', ''),
+                decision_question=data.get('decision_question', ''),
+                role_uri=(resolved_role_uri := _resolve_uri(data.get('role_label', ''), data.get('role_uri', ''))),
+                role_label=_resolve_role_label(data.get('role_label', ''), resolved_role_uri),
+                obligation_uri=_resolve_uri(data.get('obligation_label'), data.get('obligation_uri', '')),
+                obligation_label=data.get('obligation_label'),
+                constraint_uri=_resolve_uri(data.get('constraint_label'), data.get('constraint_uri', '')),
+                constraint_label=data.get('constraint_label'),
+                involved_action_uris=data.get('involved_action_uris', []),
+                provision_uris=data.get('provision_uris', []),
+                provision_labels=data.get('provision_labels', []),
+                toulmin=toulmin,
+                aligned_question_uri=aligned_q.get('uri') if aligned_q else None,
+                aligned_question_text=aligned_q.get('text') if aligned_q else None,
+                aligned_conclusion_uri=aligned_c.get('uri') if aligned_c else None,
+                aligned_conclusion_text=aligned_c.get('text') if aligned_c else None,
+                addresses_questions=addresses_q,
+                board_resolution=data.get('board_resolution', ''),
+                options=data.get('options', []),
+                intensity_score=data.get('intensity_score', 0.0),
+                qc_alignment_score=data.get('qc_alignment_score', 0.0),
+                source='unified',
+                source_candidate_ids=data.get('source_candidate_ids', []),
+                synthesis_method='algorithmic+llm',
+                llm_refined_description=data.get('description'),
+                llm_refined_question=data.get('decision_question')
+            )
+            canonical_points.append(canonical)
+
+        return canonical_points
 
     def _convert_to_canonical_without_llm(
         self,
@@ -1151,6 +1484,7 @@ Produce 4-6 decision points capturing the key ethical issues.
             for opt in candidate.options:
                 options.append({
                     'option_id': opt.option_id,
+                    'label': opt.action_label,
                     'description': opt.description,
                     'action_uri': opt.action_uri,
                     'is_board_choice': opt.is_board_choice
@@ -1220,7 +1554,7 @@ Produce 4-6 decision points capturing the key ethical issues.
                     rdf_json_ld=dp.to_dict(),
                     provenance_metadata=provenance,
                     is_selected=True,
-                    extraction_model='claude-sonnet-4-20250514',
+                    extraction_model=ModelConfig.get_claude_model("default"),
                     ontology_target=f'proethica-case-{case_id}'
                 )
                 db.session.add(entity)

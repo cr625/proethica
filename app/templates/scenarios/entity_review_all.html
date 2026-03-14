@@ -67,8 +67,7 @@
                     </div>
                     <div class="card-body">
                         <ul class="list-unstyled mb-3">
-                            <li><strong>Actions:</strong> {{ entities_summary.actions }}</li>
-                            <li><strong>Events:</strong> {{ entities_summary.events }}</li>
+                            <li><strong>Temporal Dynamics:</strong> {{ entities_summary.temporal_dynamics }}</li>
                         </ul>
                         <hr>
                         <p class="mb-2"><strong>Total:</strong> {{ entities_summary.pass3_total }}</p>
@@ -118,7 +117,7 @@
 </div>
 
 <div class="text-center mt-4">
-    <a href="{{ url_for('scenario_pipeline.step4_synthesis', case_id=case.id) }}" class="btn btn-outline-secondary">
+    <a href="{{ url_for('step4.step4_synthesis', case_id=case.id) }}" class="btn btn-outline-secondary">
         <i class="bi bi-arrow-left"></i> Back to Step 4
     </a>
 </div>
