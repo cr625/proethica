@@ -1,104 +1,113 @@
-#!/usr/bin/env python3
-"""
-Test script to verify environment-aware authentication is working correctly.
-"""
+"""Anonymous access to case and administrative routes in each server profile."""
 
-import os
-import sys
+from secrets import token_hex
+from urllib.parse import urlsplit
 
-def test_development_mode():
-    """Test that development mode bypasses authentication."""
-    print("Testing DEVELOPMENT mode...")
+import pytest
+from bs4 import BeautifulSoup
 
-    # Set environment to development
-    os.environ['FLASK_ENV'] = 'development'
-    os.environ['ENVIRONMENT'] = 'development'
+from app import create_app
 
-    from app import create_app
-    app = create_app()
+
+@pytest.mark.parametrize(
+    ("profile", "case_redirect", "admin_status", "admin_redirect"),
+    [
+        ("development", "/cases/new/manual", 200, ""),
+        ("production", "/auth/login", 302, "/auth/login"),
+    ],
+)
+def test_anonymous_route_access(
+    app, monkeypatch, profile, case_redirect, admin_status, admin_redirect
+):
+    monkeypatch.setenv("FLASK_ENV", profile)
+    monkeypatch.setenv("SECRET_KEY", token_hex(32))
+    monkeypatch.setenv("SQLALCHEMY_DATABASE_URI", app.config["SQLALCHEMY_DATABASE_URI"])
+    client = create_app().test_client()
+
+    assert client.get("/cases/").status_code == 200
+    login_page = BeautifulSoup(client.get("/auth/login").data, "html.parser")
+    csrf_token = login_page.select_one('meta[name="csrf-token"]')["content"]
+    submission = client.post("/cases/new/manual", data={"csrf_token": csrf_token})
+    assert submission.status_code == 302
+    assert urlsplit(submission.location).path == case_redirect
+
+    admin = client.get("/admin/")
+    assert admin.status_code == admin_status
+    assert urlsplit(admin.location or "").path == admin_redirect
+
+
+@pytest.mark.parametrize(
+    ("owns_world", "admin", "world_type", "allowed"),
+    [(True, False, "user", True), (False, False, "user", False),
+     (True, False, "system", False), (False, True, "system", True)],
+)
+def test_world_writes_use_model_permissions(app, owns_world, admin, world_type, allowed):
+    from app import db
+    from app.models.user import User
+    from app.models.world import World
+
+    app.config["ENVIRONMENT"] = "production"
+    with app.app_context():
+        owner = User("owner", "owner@example.invalid", "test-password")
+        other = User("editor", "editor@example.invalid", "test-password", is_admin=admin)
+        world = World(name="Original", creator=owner, data_type=world_type,
+                      cases=[{"title": "Existing"}], rulesets=[{"name": "Existing"}])
+        db.session.add_all([owner, other, world])
+        db.session.commit()
+        world_id = world.id
+
+    client = app.test_client()
+    login = client.post("/auth/login", data={
+        "username": "owner" if owns_world else "editor", "password": "test-password"})
+    assert login.status_code == 302
+    path = f"/worlds/{world_id}"
+    responses = [
+        client.put(path, json={"name": "Edited"}),
+        client.post(path + "/cases", json={"title": "New case"}),
+        client.post(path + "/rulesets", json={"name": "New ruleset"}),
+        client.delete(path + "/cases/0"),
+        client.delete(path + "/rulesets/0"),
+    ]
+    assert [r.status_code for r in responses] == [200 if allowed else 403] * 5
+    with app.app_context():
+        world = db.session.get(World, world_id)
+        assert world.name == ("Edited" if allowed else "Original")
+        assert [case["title"] for case in world.cases] == ["New case" if allowed else "Existing"]
+        assert [rule["name"] for rule in world.rulesets] == ["New ruleset" if allowed else "Existing"]
+
+
+@pytest.mark.parametrize(
+    ("next_page", "expected"),
+    [
+        ("/cases/?page=2", "/cases/?page=2"),
+        ("http://localhost/cases/7", "/cases/7"),
+        ("https://evil.example/", "/"),
+        ("//evil.example/", "/"),
+        ("/\\evil.example/", "/"),
+        ("\\\\evil.example/", "/"),
+        ("/\t/evil.example/", "/"),
+        ("http://localhost//evil.example/", "/"),
+        ("javascript:alert(1)", "/"),
+        ("cases/", "/"),
+    ],
+)
+def test_login_redirects_only_within_the_site(app, next_page, expected):
+    from urllib.parse import quote
+
+    from app import db
+    from app.models.user import User
 
     with app.app_context():
-        # Import after app context is created
-        from app.utils.environment_auth import is_production
+        db.session.add(User("redirector", "redirector@example.invalid", "test-password"))
+        db.session.commit()
 
-        # Test environment detection
-        print(f"  - Environment: {app.config.get('ENVIRONMENT')}")
-        print(f"  - Is Production: {is_production()}")
-
-        # Test with test client
-        client = app.test_client()
-
-        # Test cases route (should work without auth in dev)
-        print("\n  Testing Cases routes:")
-        response = client.get('/cases/')
-        print(f"    - GET /cases/ (view): {response.status_code}")
-
-        # Test case creation (should work without auth in dev)
-        response = client.post('/cases/new/manual', data={'title': 'Test'})
-        print(f"    - POST /cases/new/manual (create): {response.status_code}")
-
-        # Test admin route (should work without auth in dev)
-        print("\n  Testing Admin routes:")
-        response = client.get('/admin/')
-        print(f"    - GET /admin/ (dashboard): {response.status_code}")
-
-    print("\n  ✓ Development mode test complete")
+    response = app.test_client().post(
+        "/auth/login?next=" + quote(next_page, safe=""),
+        data={"username": "redirector", "password": "test-password"},
+    )
+    assert response.status_code == 302
+    assert response.location == expected
 
 
-def test_production_mode():
-    """Test that production mode enforces authentication."""
-    print("\nTesting PRODUCTION mode...")
-
-    # Set environment to production
-    os.environ['FLASK_ENV'] = 'production'
-    os.environ['ENVIRONMENT'] = 'production'
-
-    from app import create_app
-    app = create_app()
-
-    with app.app_context():
-        # Import after app context is created
-        from app.utils.environment_auth import is_production
-
-        # Test environment detection
-        print(f"  - Environment: {app.config.get('ENVIRONMENT')}")
-        print(f"  - Is Production: {is_production()}")
-
-        # Test with test client
-        client = app.test_client()
-
-        # Test cases route (should work without auth for viewing)
-        print("\n  Testing Cases routes:")
-        response = client.get('/cases/')
-        print(f"    - GET /cases/ (view): {response.status_code} (should be 200)")
-
-        # Test case creation (should require auth)
-        response = client.post('/cases/new/manual', data={'title': 'Test'})
-        print(f"    - POST /cases/new/manual (create): {response.status_code} (should be 302 redirect)")
-
-        # Test admin route (should require auth)
-        print("\n  Testing Admin routes:")
-        response = client.get('/admin/')
-        print(f"    - GET /admin/ (dashboard): {response.status_code} (should be 302 redirect)")
-
-    print("\n  ✓ Production mode test complete")
-
-
-if __name__ == '__main__':
-    print("=" * 60)
-    print("Environment-Aware Authentication Test")
-    print("=" * 60)
-
-    try:
-        test_development_mode()
-        test_production_mode()
-
-        print("\n" + "=" * 60)
-        print("✓ All tests completed successfully!")
-        print("=" * 60)
-
-    except Exception as e:
-        print(f"\n✗ Test failed with error: {e}")
-        import traceback
-        traceback.print_exc()
-        sys.exit(1)
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__]))

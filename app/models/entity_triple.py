@@ -51,13 +51,13 @@ class EntityTriple(db.Model):
     timeline_order = db.Column(Integer, nullable=True)  # Explicit ordering for timeline items
     timeline_group = db.Column(String(255), nullable=True)  # For grouping related temporal items
     
-    # Type mapping fields (added 2025-01-08)
+    # Type mapping fields
     original_llm_type = db.Column(String(255), nullable=True)  # Original type suggested by LLM
     type_mapping_confidence = db.Column(db.Float, nullable=True)  # Confidence in type mapping (0-1)
     needs_type_review = db.Column(Boolean, default=False)  # Flag for human review needed
     mapping_justification = db.Column(Text, nullable=True)  # Explanation of mapping decision
     
-    # Two-tier concept type storage (added 2025-07-19)
+    # Two-tier concept type storage
     semantic_label = db.Column(String(255), nullable=True)  # Semantic description from LLM (e.g., "stakeholder", "ethical duty")
     primary_type = db.Column(String(255), nullable=True)  # One of 8 fundamental types (Role, Principle, etc.)
     mapping_source = db.Column(String(50), nullable=True)  # 'historical' | 'semantic_rules' | 'manual' | 'exact_match'

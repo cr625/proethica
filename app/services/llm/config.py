@@ -20,11 +20,11 @@ class LLMConfig:
     """
 
     # Model selection
-    default_model: str = "claude-sonnet-4-6"
-    fast_model: str = "claude-haiku-4-5-20251001"
-    powerful_model: str = "claude-opus-4-6"
+    default_model: str = "claude-sonnet-5-5"
+    fast_model: str = "claude-haiku-5-5"
+    powerful_model: str = "claude-fable-5-1"
 
-    # Timeout configuration (addresses Sonnet 4.5 timeout issues documented in CLAUDE.md)
+    # Timeout configuration (long reasoning calls need generous timeouts)
     connect_timeout: float = 10.0
     read_timeout: float = 180.0  # 3 minutes for complex reasoning
     write_timeout: float = 180.0

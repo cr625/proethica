@@ -15,94 +15,23 @@ from typing import Dict, List, Optional, Tuple
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.services.pipeline_status_service import PipelineStatusService
-from app.services.unified_entity_resolver import get_unified_entity_lookup
+from app.services.entity.unified_entity_resolver import get_unified_entity_lookup
 
-from app.routes.scenario_pipeline.step4.config import STEP4_SECTION_TYPE
+from app.services.step4_synthesis.config import STEP4_SECTION_TYPE
+
+# Re-export functions that live in the service layer
+# (app/services/step4_synthesis/step4_data_helpers.py, so services do not import from
+# routes); route-layer consumers import them from here.
+from app.services.step4_synthesis.step4_data_helpers import (  # noqa: F401
+    get_all_case_entities,
+    get_entities_summary,
+    _classify_conclusion_type,
+    _count_conclusion_types,
+    _count_conclusion_types_from_list,
+    _store_synthesis_results,
+)
 
 logger = logging.getLogger(__name__)
-
-
-# ============================================================================
-# ENTITY QUERIES
-# ============================================================================
-
-def get_all_case_entities(case_id: int) -> Dict[str, List]:
-    """
-    Query ALL extracted entities from Passes 1-3.
-
-    Returns:
-        Dict with entities by type (lowercase keys):
-        {
-            'roles': [...],
-            'states': [...],
-            ...
-        }
-
-    Note: Database stores entity_type with capitalized names (Roles, States, etc.)
-    but we return lowercase keys for consistency with analyzers.
-    """
-    # Map lowercase keys to database capitalization
-    entity_type_map = {
-        'roles': 'Roles',
-        'states': 'States',
-        'resources': 'Resources',
-        'principles': 'Principles',
-        'obligations': 'Obligations',
-        'constraints': 'Constraints',
-        'capabilities': 'Capabilities',
-        'actions': 'actions',  # lowercase in DB
-        'events': 'events'     # lowercase in DB
-    }
-
-    entities = {}
-    for key, db_type in entity_type_map.items():
-        entities[key] = TemporaryRDFStorage.query.filter_by(
-            case_id=case_id,
-            entity_type=db_type,
-            storage_type='individual'
-        ).all()
-
-    total_count = sum(len(v) for v in entities.values())
-    logger.info(f"Loaded entities for case {case_id}: {total_count} total")
-
-    return entities
-
-
-def get_entities_summary(case_id: int) -> Dict:
-    """Get summary of all extracted entities from Steps 1-3.
-
-    Counts by extraction_type (classes + individuals) so totals match
-    the commit counts on the entities page.
-    """
-    summary = {}
-
-    # Steps 1-2 concepts: count all entities per extraction_type
-    for concept in ['roles', 'states', 'resources', 'principles',
-                    'obligations', 'constraints', 'capabilities']:
-        summary[concept] = TemporaryRDFStorage.query.filter_by(
-            case_id=case_id, extraction_type=concept
-        ).count()
-
-    # Step 3: temporal_dynamics_enhanced covers all sub-types
-    # (actions, events, allen_relations, causal_chains, timeline)
-    summary['temporal_dynamics'] = TemporaryRDFStorage.query.filter_by(
-        case_id=case_id, extraction_type='temporal_dynamics_enhanced'
-    ).count()
-
-    # Calculate totals
-    summary['pass1_total'] = (
-        summary['roles'] + summary['states'] + summary['resources']
-    )
-    summary['pass2_total'] = (
-        summary['principles'] + summary['obligations']
-        + summary['constraints'] + summary['capabilities']
-    )
-    summary['pass3_total'] = summary['temporal_dynamics']
-    summary['total'] = (
-        summary['pass1_total'] + summary['pass2_total'] + summary['pass3_total']
-    )
-
-    return summary
 
 
 def get_synthesis_status(case_id: int) -> Dict:
@@ -230,15 +159,19 @@ def load_phase2_data(case_id: int) -> Dict:
         extraction_type='ethical_question'
     ).all()
 
+    # Committed-URI reference keys (qc_refs is the single source, so this
+    # loader does not mint its own positional keys).
+    # answersQuestions / question_number ride along so the board-resolution
+    # join in the DP strategies works from this route exactly as it does
+    # from the service path.
+    from app.services.step4_synthesis.qc_refs import (question_refs,
+                                                      conclusion_refs)
     questions = [
-        {
-            'uri': q.entity_uri or f"case-{case_id}#Q{i+1}",
-            'label': q.entity_label,
-            'text': q.entity_definition or q.entity_label,
-            'mentioned_entities': q.rdf_json_ld.get('mentionedEntities', []) if q.rdf_json_ld else [],
-            'related_provisions': q.rdf_json_ld.get('relatedProvisions', []) if q.rdf_json_ld else []
-        }
-        for i, q in enumerate(questions_raw)
+        {**ref,
+         'question_number': ref['number'],
+         'mentioned_entities': q.rdf_json_ld.get('mentionedEntities', []) if q.rdf_json_ld else [],
+         'related_provisions': q.rdf_json_ld.get('relatedProvisions', []) if q.rdf_json_ld else []}
+        for q, ref in zip(questions_raw, question_refs(case_id, questions_raw))
     ]
 
     # Load conclusions
@@ -248,15 +181,13 @@ def load_phase2_data(case_id: int) -> Dict:
     ).all()
 
     conclusions = [
-        {
-            'uri': c.entity_uri or f"case-{case_id}#C{i+1}",
-            'label': c.entity_label,
-            'text': c.entity_definition or c.entity_label,
-            'cited_provisions': c.rdf_json_ld.get('citedProvisions', []) if c.rdf_json_ld else [],
-            'cited_actions': c.rdf_json_ld.get('citedActions', []) if c.rdf_json_ld else [],
-            'answers_questions': c.rdf_json_ld.get('answersQuestions', []) if c.rdf_json_ld else []
-        }
-        for i, c in enumerate(conclusions_raw)
+        {**ref,
+         'cited_provisions': c.rdf_json_ld.get('citedProvisions', []) if c.rdf_json_ld else [],
+         'cited_actions': c.rdf_json_ld.get('citedActions', []) if c.rdf_json_ld else [],
+         'answers_questions': c.rdf_json_ld.get('answersQuestions', []) if c.rdf_json_ld else [],
+         'answersQuestions': c.rdf_json_ld.get('answersQuestions', []) if c.rdf_json_ld else [],
+         'conclusion_text': ref['text']}
+        for c, ref in zip(conclusions_raw, conclusion_refs(case_id, conclusions_raw))
     ]
 
     # Load question emergence (Toulmin analysis)
@@ -327,30 +258,14 @@ def load_canonical_points_for_phase4(case_id: int) -> List:
         extraction_type='canonical_decision_point'
     ).all()
 
-    points = []
-    for raw in canonical_raw:
-        if raw.rdf_json_ld:
-            data = raw.rdf_json_ld
-            points.append(CanonicalDecisionPoint(
-                focus_id=data.get('focus_id', ''),
-                focus_number=data.get('focus_number', 0),
-                description=data.get('description', ''),
-                decision_question=data.get('decision_question', ''),
-                role_uri=data.get('role_uri', ''),
-                role_label=data.get('role_label', ''),
-                obligation_uri=data.get('obligation_uri'),
-                obligation_label=data.get('obligation_label'),
-                constraint_uri=data.get('constraint_uri'),
-                constraint_label=data.get('constraint_label'),
-                involved_action_uris=data.get('involved_action_uris', []),
-                provision_uris=data.get('provision_uris', []),
-                provision_labels=data.get('provision_labels', []),
-                options=data.get('options', []),
-                intensity_score=data.get('intensity_score', 0.0),
-                qc_alignment_score=data.get('qc_alignment_score', 0.0)
-            ))
-
-    return points
+    # Every stored field is restored (CanonicalDecisionPoint.from_storage): the
+    # narrative needs aligned_conclusion_uri, synthesis_method and the
+    # competing-obligation fields to decide whether a Board conclusion resolves
+    # a point and which pair competes. Restoring only a fixed subset of fields
+    # would make every reloaded point read as unresolved and keep every
+    # obligation pair out of the tensions.
+    return [CanonicalDecisionPoint.from_storage(raw.rdf_json_ld)
+            for raw in canonical_raw if raw.rdf_json_ld]
 
 
 def load_conclusions_for_phase4(case_id: int) -> List[Dict]:
@@ -518,54 +433,6 @@ def _build_step4_entity_groups(case_id: int) -> List[Dict]:
     return groups
 
 
-def _classify_conclusion_type(text: str) -> str:
-    """
-    Classify conclusion type based on text content.
-
-    Returns: 'ethical', 'unethical', 'mixed', or 'recommendation'
-    """
-    text_lower = text.lower()
-
-    # Check for mixed/partial conclusions
-    if 'partly ethical' in text_lower or 'partly unethical' in text_lower:
-        return 'mixed'
-    if 'was not unethical' in text_lower and 'was unethical' in text_lower:
-        return 'mixed'
-
-    # Check for clear ethical determination
-    if 'was not unethical' in text_lower or 'was ethical' in text_lower:
-        if 'was unethical' in text_lower and 'was not unethical' not in text_lower:
-            return 'unethical'
-        return 'ethical'
-
-    if 'was unethical' in text_lower or 'violated' in text_lower:
-        return 'unethical'
-
-    # Check for recommendations
-    if 'should' in text_lower or 'obligation to' in text_lower or 'no professional or ethical obligation' in text_lower:
-        return 'recommendation'
-
-    return 'unclear'
-
-
-def _count_conclusion_types(conclusions: list) -> dict:
-    """Count conclusions by type (from dict format)."""
-    counts = {}
-    for c in conclusions:
-        t = c.get('type', 'unclear')
-        counts[t] = counts.get(t, 0) + 1
-    return counts
-
-
-def _count_conclusion_types_from_list(conclusions: list) -> dict:
-    """Count conclusions by type (handles both dicts and dataclass objects)."""
-    counts = {}
-    for c in conclusions:
-        t = c.get('conclusion_type', 'unclear') if isinstance(c, dict) else getattr(c, 'conclusion_type', 'unclear')
-        counts[t] = counts.get(t, 0) + 1
-    return counts
-
-
 # ============================================================================
 # REVIEW PAGE DATA LOADING
 # ============================================================================
@@ -634,7 +501,10 @@ def _load_decision_points_for_review(case_id: int) -> List[Dict]:
                 'options': data.get('options', []),
                 'qc_alignment_score': data.get('qc_alignment_score', 0),
                 'source': data.get('source', 'algorithmic'),
-                'arguments': args_by_dp.get(focus_id, [])
+                'arguments': args_by_dp.get(focus_id, []),
+                'toulmin': data.get('toulmin', {}),
+                'board_resolution': data.get('board_resolution', ''),
+                'involved_action_uris': data.get('involved_action_uris', [])
             })
 
     return decision_points
@@ -750,6 +620,118 @@ def _load_narrative_for_review(case_id: int) -> Optional[Dict]:
     return {'has_data': False}
 
 
+def _load_temporal_timeline(case_id: int, decision_points: List[Dict]) -> Dict:
+    """Load Pass 3 temporal extraction data and match decision points to timeline entries.
+
+    Returns dict with:
+        - entries: list of timeline entries (actions/events) in temporal order,
+          each with a 'decision_points' list of matched DPs
+        - summary: counts of actions, events, total
+        - has_data: bool
+    """
+    temporal_entities = TemporaryRDFStorage.query.filter_by(
+        case_id=case_id,
+        extraction_type='temporal_dynamics_enhanced'
+    ).all()
+
+    if not temporal_entities:
+        return {'has_data': False, 'entries': [], 'summary': {}}
+
+    actions = []
+    events = []
+    timeline_timepoints = []
+
+    for entity in temporal_entities:
+        rdf = entity.rdf_json_ld or {}
+        etype = rdf.get('@type', '')
+        marker = rdf.get('proeth:temporalMarker', '')
+        rdf_id = rdf.get('@id', '')
+        # Extract URI fragment for DP matching (strip Action_/Event_ prefix)
+        fragment = rdf_id.split('#')[-1] if '#' in rdf_id else ''
+        clean_fragment = fragment
+        for prefix in ('Action_', 'Event_'):
+            if clean_fragment.startswith(prefix):
+                clean_fragment = clean_fragment[len(prefix):]
+                break
+
+        entry = {
+            'label': entity.entity_label,
+            'marker': marker,
+            'rdf_id': rdf_id,
+            'fragment': clean_fragment,
+            'description': rdf.get('proeth:description', ''),
+        }
+
+        if 'Action' in etype:
+            entry['kind'] = 'action'
+            actions.append(entry)
+        elif 'Event' in etype:
+            entry['kind'] = 'event'
+            events.append(entry)
+        elif 'Timeline' in entity.entity_label:
+            timeline_timepoints = rdf.get('proeth:hasTimepoints', [])
+
+    # Build ordered timeline from timepoints, matching to actions/events by marker
+    all_temporal = actions + events
+    marker_to_entry = {}
+    for e in all_temporal:
+        if e['marker']:
+            marker_to_entry[e['marker']] = e
+
+    entries = []
+    seen = set()
+    for tp in timeline_timepoints:
+        marker = tp.get('proeth:timepoint', '')
+        if marker in marker_to_entry and marker not in seen:
+            entries.append(marker_to_entry[marker])
+            seen.add(marker)
+
+    # Append any remaining entities not matched by timepoints
+    for e in all_temporal:
+        if e['marker'] not in seen:
+            entries.append(e)
+            seen.add(e['marker'])
+
+    # Match decision points to timeline entries by URI fragment.
+    # Build a lookup: clean_fragment -> list of entry indices
+    fragment_to_idx = {}
+    for i, entry in enumerate(entries):
+        if entry['fragment']:
+            fragment_to_idx[entry['fragment']] = i
+
+    for entry in entries:
+        entry['decision_points'] = []
+
+    for dp in decision_points:
+        action_uris = dp.get('involved_action_uris', [])
+        if not action_uris:
+            # Try single action_uri field
+            single = dp.get('action_uri', '')
+            if single:
+                action_uris = [single]
+
+        matched_indices = set()
+        for uri in action_uris:
+            frag = uri.split('#')[-1] if '#' in uri else ''
+            if frag in fragment_to_idx:
+                matched_indices.add(fragment_to_idx[frag])
+
+        # Assign DP to the first matched timeline entry (primary temporal position)
+        if matched_indices:
+            primary_idx = min(matched_indices)
+            entries[primary_idx]['decision_points'].append(dp)
+
+    return {
+        'has_data': True,
+        'entries': entries,
+        'summary': {
+            'actions': len(actions),
+            'events': len(events),
+            'total': len(entries),
+        }
+    }
+
+
 def _get_all_entities_for_graph(case_id: int) -> List:
     """
     Get all extracted entities from Passes 1-4 for graph visualization.
@@ -794,104 +776,3 @@ def _build_entity_lookup_dict(case_id: int) -> Dict[str, Dict]:
     return get_unified_entity_lookup(case_id)
 
 
-# ============================================================================
-# SYNTHESIS RESULTS STORAGE
-# ============================================================================
-
-def _store_synthesis_results(case_id: int, synthesis) -> None:
-    """
-    Store synthesis results for later viewing
-
-    Creates a special extraction prompt entry with synthesis results.
-    """
-    session_id = str(uuid.uuid4())
-
-    # Serialize synthesis results
-    synthesis_data = {
-        'entity_graph': {
-            'total_nodes': len(synthesis.entity_graph.nodes),
-            'by_type': {k: len(v) for k, v in synthesis.entity_graph.by_type.items()},
-            'by_section': {k: len(v) for k, v in synthesis.entity_graph.by_section.items()}
-        },
-        'causal_normative_links': [
-            {
-                'action_id': link.action_id,
-                'action_label': link.action_label,
-                'fulfills_obligations': link.fulfills_obligations,
-                'violates_obligations': link.violates_obligations,
-                'guided_by_principles': link.guided_by_principles,
-                'constrained_by': link.constrained_by,
-                'enabled_by_capabilities': link.enabled_by_capabilities,
-                'agent_role': link.agent_role,
-                'agent_state': link.agent_state,
-                'used_resources': link.used_resources,
-                'reasoning': link.reasoning,
-                'confidence': link.confidence
-            }
-            for link in synthesis.causal_normative_links
-        ],
-        'question_emergence': [
-            {
-                'question_id': qe.question_id,
-                'question_text': qe.question_text,
-                'question_number': qe.question_number,
-                'triggered_by_events': qe.triggered_by_events,
-                'triggered_by_actions': qe.triggered_by_actions,
-                'involves_states': qe.involves_states,
-                'involves_roles': qe.involves_roles,
-                'competing_obligations': qe.competing_obligations,
-                'competing_principles': qe.competing_principles,
-                'emergence_narrative': qe.emergence_narrative,
-                'confidence': qe.confidence
-            }
-            for qe in synthesis.question_emergence
-        ],
-        'resolution_patterns': [
-            {
-                'conclusion_id': rp.conclusion_id,
-                'conclusion_text': rp.conclusion_text,
-                'conclusion_number': rp.conclusion_number,
-                'answers_questions': rp.answers_questions,
-                'determinative_principles': rp.determinative_principles,
-                'determinative_facts': rp.determinative_facts,
-                'cited_provisions': rp.cited_provisions,
-                'pattern_type': rp.pattern_type,
-                'resolution_narrative': rp.resolution_narrative,
-                'confidence': rp.confidence
-            }
-            for rp in synthesis.resolution_patterns
-        ]
-    }
-
-    # Delete old synthesis results
-    ExtractionPrompt.query.filter_by(
-        case_id=case_id,
-        concept_type='whole_case_synthesis'
-    ).delete(synchronize_session=False)
-
-    # Store as extraction prompt
-    extraction_prompt = ExtractionPrompt(
-        case_id=case_id,
-        concept_type='whole_case_synthesis',
-        step_number=4,
-        section_type=STEP4_SECTION_TYPE,
-        prompt_text='Whole-case synthesis integrating all passes',
-        llm_model='case_synthesis_service',
-        extraction_session_id=session_id,
-        raw_response=json.dumps(synthesis_data, indent=2),
-        results_summary={
-            'total_nodes': synthesis.total_nodes,
-            'total_links': len(synthesis.causal_normative_links),
-            'questions_analyzed': len(synthesis.question_emergence),
-            'patterns_extracted': len(synthesis.resolution_patterns)
-        },
-        is_active=True,
-        times_used=1,
-        created_at=datetime.utcnow(),
-        last_used_at=datetime.utcnow()
-    )
-
-    db.session.add(extraction_prompt)
-    db.session.commit()
-
-    logger.info(f"Stored synthesis results for case {case_id}")

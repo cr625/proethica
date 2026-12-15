@@ -33,10 +33,7 @@ errorlog = "-"
 def post_fork(server, worker):
     """Dispose SQLAlchemy connection pool after fork.
 
-    With preload_app=True, the master process loads the app and opens
-    DB connections (test connection, prompt seeding). After fork, each
-    worker inherits those file descriptors. Disposing the pool forces
-    each worker to establish its own connections.
+    Each worker starts with its own connection pool after application preload.
     """
     from wsgi import app
     from app.models import db

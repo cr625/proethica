@@ -7,9 +7,10 @@ Review pages for displaying extracted entities across passes and sessions.
 import logging
 import os
 
-from flask import render_template, request, redirect, url_for, flash
+from flask import render_template, request, redirect, url_for, flash, current_app
 from app.models import Document, db, TemporaryRDFStorage
-from app.services.case_entity_storage_service import CaseEntityStorageService
+from app.services.entity.case_entity_storage_service import CaseEntityStorageService
+from app.services.entity.committed_case_graph import committed_case_status
 from app.utils.environment_auth import auth_optional
 
 logger = logging.getLogger(__name__)
@@ -29,13 +30,16 @@ def register_review_view_routes(bp):
                 return redirect(url_for('index.index'))
 
             # Get entity counts from Step 4 helper
-            from app.routes.scenario_pipeline.step4.helpers import get_entities_summary
+            from app.services.step4_synthesis.step4_data_helpers import get_entities_summary
             entities_summary = get_entities_summary(case_id)
 
             return render_template(
-                'scenarios/entity_review_all.html',
+                'scenario_pipeline/entity_review_all.html',
                 case=case_doc,
-                entities_summary=entities_summary
+                entities_summary=entities_summary,
+                current_step=3.5,
+                commit_status=committed_case_status(case_id),
+                ontserve_web_url=current_app.config.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
             )
 
         except Exception as e:
@@ -285,60 +289,25 @@ def register_review_view_routes(bp):
 
                 logger.info(f"Found {len(question_conclusion_links)} Question->Conclusion links")
 
-            # Fetch existing classes from OntServe for reference display
-            ontserve_classes = {
-                'roles': [],
-                'states': [],
-                'resources': []
-            }
-            try:
-                from app.services.external_mcp_client import get_external_mcp_client
-                mcp_client = get_external_mcp_client()
-
-                # Fetch existing role classes
-                existing_roles = mcp_client.get_all_role_entities()
-                for role in existing_roles:
-                    ontserve_classes['roles'].append({
-                        'label': role.get('label', ''),
-                        'description': role.get('description', role.get('comment', '')),
-                        'uri': role.get('uri', '')
-                    })
-
-                # Fetch existing state classes
-                existing_states = mcp_client.get_all_state_entities()
-                for state in existing_states:
-                    ontserve_classes['states'].append({
-                        'label': state.get('label', ''),
-                        'description': state.get('description', state.get('comment', '')),
-                        'uri': state.get('uri', '')
-                    })
-
-                # Fetch existing resource classes
-                existing_resources = mcp_client.get_all_resource_entities()
-                for resource in existing_resources:
-                    ontserve_classes['resources'].append({
-                        'label': resource.get('label', ''),
-                        'description': resource.get('description', resource.get('comment', '')),
-                        'uri': resource.get('uri', '')
-                    })
-
-                logger.info(f"Fetched OntServe classes: {len(ontserve_classes['roles'])} roles, "
-                           f"{len(ontserve_classes['states'])} states, {len(ontserve_classes['resources'])} resources")
-            except Exception as e:
-                logger.warning(f"Could not fetch OntServe classes: {e}")
+            # No OntServe class-reference display: listing per-case class copies
+            # across all case ontologies is a heavy MCP fetch and renders as
+            # visual duplicates (the same canonical URI appears once per case
+            # that uses it). The shared ontology is the authority; the inline
+            # reference list is not needed for review.
+            ontserve_classes = {}
 
             # Get pipeline status for navigation
             from app.services.pipeline_status_service import PipelineStatusService
             pipeline_status = PipelineStatusService.get_step_status(case_id)
 
-            ontserve_web_url = os.environ.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
+            ontserve_web_url = current_app.config.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
 
             # Entity change detection
-            from app.services.entity_change_detector import get_changed_entity_uris
+            from app.services.entity.entity_change_detector import get_changed_entity_uris
             changed_entity_uris = get_changed_entity_uris(case_id)
 
             return render_template(
-                'scenarios/entity_review.html',
+                'scenario_pipeline/entity_review.html',
                 case=case_doc,
                 section_data=section_data,
                 total_entities=total_entities,
@@ -350,7 +319,8 @@ def register_review_view_routes(bp):
                 ontserve_classes=ontserve_classes,  # Pass OntServe classes for reference
                 pipeline_status=pipeline_status,  # For navigation toggle
                 ontserve_web_url=ontserve_web_url,
-                changed_entity_uris=changed_entity_uris
+                changed_entity_uris=changed_entity_uris,
+                commit_status=committed_case_status(case_id)
             )
 
         except Exception as e:
@@ -431,71 +401,23 @@ def register_review_view_routes(bp):
             # Determine section display name
             section_display = section_type.capitalize() if section_type else "All Sections"
 
-            # Fetch existing classes from OntServe for Pass 2 concept types
-            ontserve_classes = {
-                'principles': [],
-                'obligations': [],
-                'constraints': [],
-                'capabilities': []
-            }
-            try:
-                from app.services.external_mcp_client import get_external_mcp_client
-                mcp_client = get_external_mcp_client()
-
-                # Fetch existing principle classes
-                existing_principles = mcp_client.get_all_principle_entities()
-                for p in existing_principles:
-                    ontserve_classes['principles'].append({
-                        'label': p.get('label', ''),
-                        'description': p.get('description', p.get('comment', '')),
-                        'uri': p.get('uri', '')
-                    })
-
-                # Fetch existing obligation classes
-                existing_obligations = mcp_client.get_all_obligation_entities()
-                for o in existing_obligations:
-                    ontserve_classes['obligations'].append({
-                        'label': o.get('label', ''),
-                        'description': o.get('description', o.get('comment', '')),
-                        'uri': o.get('uri', '')
-                    })
-
-                # Fetch existing constraint classes
-                existing_constraints = mcp_client.get_all_constraint_entities()
-                for c in existing_constraints:
-                    ontserve_classes['constraints'].append({
-                        'label': c.get('label', ''),
-                        'description': c.get('description', c.get('comment', '')),
-                        'uri': c.get('uri', '')
-                    })
-
-                # Fetch existing capability classes
-                existing_capabilities = mcp_client.get_all_capability_entities()
-                for cap in existing_capabilities:
-                    ontserve_classes['capabilities'].append({
-                        'label': cap.get('label', ''),
-                        'description': cap.get('description', cap.get('comment', '')),
-                        'uri': cap.get('uri', '')
-                    })
-
-                logger.info(f"Fetched OntServe Pass 2 classes: {len(ontserve_classes['principles'])} principles, "
-                           f"{len(ontserve_classes['obligations'])} obligations, {len(ontserve_classes['constraints'])} constraints, "
-                           f"{len(ontserve_classes['capabilities'])} capabilities")
-            except Exception as e:
-                logger.warning(f"Could not fetch OntServe Pass 2 classes: {e}")
+            # No OntServe class-reference display: see the Pass 1 note above.
+            # The shared ontology is the authority; the inline
+            # per-case-duplicated reference list is not needed for review.
+            ontserve_classes = {}
 
             # Get pipeline status for navigation
             from app.services.pipeline_status_service import PipelineStatusService
             pipeline_status = PipelineStatusService.get_step_status(case_id)
 
-            ontserve_web_url = os.environ.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
+            ontserve_web_url = current_app.config.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
 
             # Entity change detection
-            from app.services.entity_change_detector import get_changed_entity_uris
+            from app.services.entity.entity_change_detector import get_changed_entity_uris
             changed_entity_uris = get_changed_entity_uris(case_id)
 
             # Return the entity review page for Pass 2
-            return render_template('scenarios/entity_review_pass2.html',
+            return render_template('scenario_pipeline/entity_review_pass2.html',
                                  case=case_doc,
                                  rdf_data=rdf_data,
                                  section_data={},  # Empty for new RDF format
@@ -507,16 +429,13 @@ def register_review_view_routes(bp):
                                  ontserve_classes=ontserve_classes,
                                  pipeline_status=pipeline_status,
                                  ontserve_web_url=ontserve_web_url,
-                                 changed_entity_uris=changed_entity_uris)
+                                 changed_entity_uris=changed_entity_uris,
+                                 commit_status=committed_case_status(case_id))
 
         except Exception as e:
             logger.error(f"Error displaying Pass 2 entity review for case {case_id}: {e}")
             flash(f'Error loading entity review: {str(e)}', 'error')
             return redirect(url_for('index.index'))
-
-    # DEPRECATED: Old Pass 3 review route - replaced by review_enhanced_temporal
-    # Route removed as entity_review_pass3.html template has been archived
-    # Use /case/<int:case_id>/enhanced_temporal/review instead
 
     @bp.route('/case/<int:case_id>/entities/session/<session_id>')
     def review_session_entities(case_id, session_id):
@@ -546,7 +465,7 @@ def register_review_view_routes(bp):
             )
 
             return render_template(
-                'scenarios/session_review.html',
+                'scenario_pipeline/session_review.html',
                 case=case_doc,
                 entities=entities,
                 session_summary=session_summary,

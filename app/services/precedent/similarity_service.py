@@ -20,8 +20,28 @@ from sqlalchemy import text
 
 from app import db
 from model_config import ModelConfig
+from app.utils.provision_codes import normalize_provision_codes
 
 logger = logging.getLogger(__name__)
+
+
+def resolve_subject_tags(doc_metadata_tags, feature_tags) -> List[str]:
+    """The subject-tag set a case is scored and displayed with.
+
+    documents.doc_metadata.subject_tags holds the NSPE Subject References the
+    opinion states; case_precedent_features.subject_tags is a model-assigned
+    list that can carry tags with no anchor in the opinion. The stated
+    references win, and the feature column is the
+    fallback only when the document carries no tags. Order is kept and
+    duplicates are dropped.
+    """
+    for source in (doc_metadata_tags, feature_tags):
+        if isinstance(source, str):
+            source = [source]
+        tags = [str(t).strip() for t in (source or []) if t and str(t).strip()]
+        if tags:
+            return list(dict.fromkeys(tags))
+    return []
 
 
 @dataclass
@@ -36,6 +56,7 @@ class SimilarityResult:
     weights_used: Dict[str, float]
     method: str = 'section'  # 'section' or 'component'
     per_component_scores: Optional[Dict[str, float]] = None  # D-tuple component cosine similarities
+    matching_tags: List[str] = field(default_factory=list)  # shared subject tags, the scored set
 
 
 class PrecedentSimilarityService:
@@ -65,15 +86,17 @@ class PrecedentSimilarityService:
         'principle_overlap': 0.10
     }
 
-    # Component-aware weights - uses per-component embeddings (R, P, O, S, Rs, A, E, Ca, Cs)
-    # Outcome is displayed post-retrieval but excluded from ranking,
-    # consistent with legal CBR practice (HYPO/CATO) where retrieval
-    # should surface both supporting and distinguishing cases.
-    # Principle tensions removed (always zero across all cases).
+    # Component-aware weights - the configuration evaluated in Rauch and Weber,
+    # ICCBR 2026: a per-component text embedding (0.40) plus four set-based features summing to
+    # 0.60 (provision overlap, outcome alignment, tag overlap, ethical-tension
+    # overlap). This is the single source of truth for the component-mode default,
+    # used by the live Precedents view and the cache populate alike.
     COMPONENT_AWARE_WEIGHTS = {
-        'component_similarity': 0.50,  # D-tuple 9-component weighted embedding
-        'provision_overlap': 0.30,     # NSPE Code section overlap (Jaccard)
-        'tag_overlap': 0.20,           # Subject tag overlap (Jaccard)
+        'component_similarity': 0.40,  # D-tuple 9-component weighted embedding
+        'provision_overlap': 0.25,     # NSPE Code section overlap (Jaccard)
+        'outcome_alignment': 0.15,     # board outcome agreement
+        'tag_overlap': 0.10,           # NSPE subject-tag overlap (Jaccard)
+        'principle_overlap': 0.10,     # ethical-tension overlap (cosine of tension-signature embeddings)
     }
 
     def __init__(self, llm_client=None):
@@ -193,16 +216,20 @@ class PrecedentSimilarityService:
             target_features.get('outcome_type')
         )
 
-        # Tag overlap (Jaccard)
-        component_scores['tag_overlap'] = self._calculate_jaccard_similarity(
-            set(source_features.get('subject_tags', [])),
-            set(target_features.get('subject_tags', []))
-        )
+        # Tag overlap (Jaccard) over the resolved subject-tag sets (the NSPE
+        # subject references, see resolve_subject_tags). matching_tags is the
+        # intersection the Similar Cases page displays, so the shown topics are
+        # the scored ones.
+        source_tags = set(source_features.get('subject_tags', []))
+        target_tags = set(target_features.get('subject_tags', []))
+        component_scores['tag_overlap'] = self._calculate_jaccard_similarity(source_tags, target_tags)
+        matching_tags = sorted(source_tags & target_tags)
 
-        # Principle overlap (from Step 4 data)
-        component_scores['principle_overlap'] = self._calculate_principle_overlap(
-            source_features.get('principle_tensions', []),
-            target_features.get('principle_tensions', [])
+        # Ethical-tension overlap: cosine similarity between the two cases'
+        # tension-signature embeddings.
+        component_scores['principle_overlap'] = self._calculate_tension_overlap(
+            source_features.get('embedding_tension'),
+            target_features.get('embedding_tension')
         )
 
         # Calculate weighted overall score
@@ -223,6 +250,7 @@ class PrecedentSimilarityService:
             weights_used=weights,
             method=method,
             per_component_scores=per_comp,
+            matching_tags=matching_tags,
         )
 
     def find_similar_cases(
@@ -271,6 +299,10 @@ class PrecedentSimilarityService:
                     results.append(result)
             except Exception as e:
                 logger.warning(f"Error calculating similarity for case {target_case_id}: {e}")
+                # A failed feature query aborts the shared request transaction;
+                # reset it or every later query in this request raises
+                # InFailedSqlTransaction (e.g. the Step 4 review page 500).
+                db.session.rollback()
 
         # Sort by overall similarity descending
         results.sort(key=lambda r: r.overall_similarity, reverse=True)
@@ -305,15 +337,17 @@ class PrecedentSimilarityService:
         prompt = self._build_weight_prompt(features, focus)
 
         try:
-            response = self.llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=500,
-                temperature=0.1,
-                messages=[{"role": "user", "content": prompt}]
+            from app.services.llm.factory import provider_for_client
+
+            model = ModelConfig.get_tier_model("default")
+            provider = provider_for_client(self.llm_client, model)
+            response = provider.complete(
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=500, temperature=0.1, model=model,
             )
 
             # Parse weights from response
-            weights = self._parse_weight_response(response.content[0].text)
+            weights = self._parse_weight_response(response.text)
             return weights
 
         except Exception as e:
@@ -387,32 +421,40 @@ class PrecedentSimilarityService:
         db.session.commit()
 
     def _get_case_features(self, case_id: int) -> Optional[Dict]:
-        """Retrieve features for a case from the database."""
+        """Retrieve features for a case from the database.
+
+        subject_tags is the resolved set (resolve_subject_tags): the NSPE
+        subject references in documents.doc_metadata when present, else the
+        feature column, which is kept as feature_subject_tags.
+        """
         query = text("""
             SELECT
-                case_id,
-                outcome_type,
-                outcome_confidence,
-                provisions_cited,
-                subject_tags,
-                principle_tensions,
-                obligation_conflicts,
-                transformation_type,
-                facts_embedding,
-                discussion_embedding,
-                conclusion_embedding,
-                combined_embedding,
-                embedding_R,
-                embedding_P,
-                embedding_O,
-                embedding_S,
-                embedding_Rs,
-                embedding_A,
-                embedding_E,
-                embedding_Ca,
-                embedding_Cs
-            FROM case_precedent_features
-            WHERE case_id = :case_id
+                f.case_id,
+                f.outcome_type,
+                f.outcome_confidence,
+                f.provisions_cited,
+                f.subject_tags,
+                f.principle_tensions,
+                f.obligation_conflicts,
+                f.transformation_type,
+                f.facts_embedding,
+                f.discussion_embedding,
+                f.conclusion_embedding,
+                f.combined_embedding,
+                f.embedding_R,
+                f.embedding_P,
+                f.embedding_O,
+                f.embedding_S,
+                f.embedding_Rs,
+                f.embedding_A,
+                f.embedding_E,
+                f.embedding_Ca,
+                f.embedding_Cs,
+                f.embedding_tension,
+                d.doc_metadata->'subject_tags' AS doc_subject_tags
+            FROM case_precedent_features f
+            LEFT JOIN documents d ON d.id = f.case_id
+            WHERE f.case_id = :case_id
         """)
 
         result = db.session.execute(query, {'case_id': case_id}).fetchone()
@@ -425,7 +467,8 @@ class PrecedentSimilarityService:
             'outcome_type': result[1],
             'outcome_confidence': result[2],
             'provisions_cited': result[3] or [],
-            'subject_tags': result[4] or [],
+            'subject_tags': resolve_subject_tags(result[22], result[4]),
+            'feature_subject_tags': result[4] or [],
             'principle_tensions': result[5] or [],
             'obligation_conflicts': result[6] or [],
             'transformation_type': result[7],
@@ -442,6 +485,7 @@ class PrecedentSimilarityService:
             'embedding_E': self._parse_embedding(result[18]),
             'embedding_Ca': self._parse_embedding(result[19]),
             'embedding_Cs': self._parse_embedding(result[20]),
+            'embedding_tension': self._parse_embedding(result[21]),
         }
 
     def _get_all_case_ids_with_features(self) -> List[int]:
@@ -506,14 +550,18 @@ class PrecedentSimilarityService:
         """
         Calculate Jaccard similarity of provision sets.
 
+        Both sides are compared in canonical form (normalize_provision_code):
+        the corpus can carry 'II.1.A' and 'II.1.a' side by side, and an exact
+        set comparison would score a shared provision as disjoint.
+
         Returns:
             Tuple of (similarity_score, list_of_matching_provisions)
         """
-        if not provisions_a or not provisions_b:
-            return 0.0, []
+        set_a = set(normalize_provision_codes(provisions_a))
+        set_b = set(normalize_provision_codes(provisions_b))
 
-        set_a = set(provisions_a)
-        set_b = set(provisions_b)
+        if not set_a or not set_b:
+            return 0.0, []
 
         intersection = set_a & set_b
         union = set_a | set_b
@@ -568,57 +616,30 @@ class PrecedentSimilarityService:
 
         return intersection / union
 
-    def _calculate_principle_overlap(
-        self,
-        tensions_a: List[Dict],
-        tensions_b: List[Dict]
-    ) -> float:
+    def _calculate_tension_overlap(self, emb_a, emb_b) -> float:
         """
-        Calculate similarity based on principle tensions.
+        Ethical-tension overlap.
 
-        Compares the principles mentioned in tensions from Step 4 analysis.
+        Cosine similarity between the two cases' tension-signature embeddings.
+        The signature is built at feature-extraction time from each case's
+        ethical tensions (the conflicting-entity labels), so cases that turn on
+        similar competing duties score higher. Negative cosines are clamped to
+        0.0, and a missing signature on either side yields 0.0.
         """
-        if not tensions_a or not tensions_b:
+        if emb_a is None or emb_b is None:
             return 0.0
-
-        # Extract principle names from tensions
-        def extract_principles(tensions):
-            principles = set()
-            for t in tensions:
-                if isinstance(t, dict):
-                    principles.add(t.get('principle1', ''))
-                    principles.add(t.get('principle2', ''))
-            principles.discard('')
-            return principles
-
-        principles_a = extract_principles(tensions_a)
-        principles_b = extract_principles(tensions_b)
-
-        return self._calculate_jaccard_similarity(principles_a, principles_b)
+        return max(0.0, self._cosine_similarity(emb_a, emb_b))
 
     # ============================================================
-    # FUTURE WORK: LLM-Based Dynamic Weight Adjustment
+    # LLM-Based Dynamic Weight Adjustment (not in the retrieval path)
     # ============================================================
-    # These methods are not called by calculate_similarity() and
-    # are not part of the current retrieval path. The ICCBR 2026
-    # paper validates retrieval with fixed heuristic weights only.
-    #
-    # The research direction: case-specific weight profiles where
-    # a case about competence boundaries weights Capabilities
+    # These methods are not called by calculate_similarity(); retrieval
+    # uses the fixed heuristic weights above (the configuration
+    # evaluated in Rauch and Weber, ICCBR 2026). They sketch
+    # case-specific weight profiles determined by an LLM at query
+    # time: a case about competence boundaries weights Capabilities
     # higher than the default 0.07, or a case about conflicting
     # obligations weights Obligations and Constraints higher.
-    #
-    # Three calibration approaches to evaluate in future work:
-    #   1. Learn weights from the citation network (93 source
-    #      cases, 228 edges provide supervised signal)
-    #   2. Calibrate against expert similarity judgments (paired
-    #      comparison study with domain experts)
-    #   3. LLM-based dynamic adjustment at query time (the
-    #      approach sketched in these methods)
-    #
-    # A head-to-head comparison of fixed vs. citation-calibrated
-    # vs. LLM-dynamic weights would be a full experiment suitable
-    # for a follow-up paper.
     # ============================================================
 
     def _build_weight_prompt(self, features: Dict, focus: Optional[str]) -> str:

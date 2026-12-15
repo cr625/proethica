@@ -1,7 +1,7 @@
 # Embedding-Only Ablation Results
 
-**Date:** 2026-03-14 08:18
-**Script:** `scripts/analysis/embedding_ablation.py`
+**Date:** 2026-03-18 07:43
+**Script:** `experiments/iccbr-2026/analysis/embedding_ablation.py`
 **Spec:** `EMBEDDING_ABLATION_SPEC.md`
 
 ## Design

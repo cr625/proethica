@@ -2,16 +2,18 @@
 
 Experiment results for "Component-Aware Case Retrieval for Professional Ethics" (ICCBR 2026). All data produced from a pool of 119 NSPE Board of Ethical Review cases with 228 citation edges across 93 source cases.
 
+The extracted case data, component breakdowns, and precedent analysis views are available at [https://proethica.org](https://proethica.org).
+
 ## Multi-Factor Similarity Architecture
 
 All three embedding methods share the same scoring formula:
 
 ```text
 score = 0.40 * embedding + 0.25 * provision_overlap + 0.15 * outcome_alignment
-        + 0.10 * tag_overlap + 0.10 * principle_overlap
+        + 0.10 * tag_overlap
 ```
 
-Only the 0.40 embedding component differs across methods. The 0.60 set-based component is identical, so retrieval differences are attributable solely to the embedding strategy.
+Only the 0.40 embedding component differs across methods. The 0.50 set-based component is identical, so retrieval differences are attributable solely to the embedding strategy. Composite scores are bounded by 0.90; weights are not required to sum to unity.
 
 The three embedding strategies form a progression of structural awareness:
 
@@ -53,7 +55,7 @@ Isolates the embedding contribution by scoring with embeddings only (set feature
 | Recall@10 | 0.387 | 0.523 | 0.568 | 0.387 |
 | Recall@20 | 0.539 | 0.712 | 0.730 | 0.505 |
 
-Per-component embedding alone (0.568 R@10) exceeds the full-formula best (0.463 Combined). The 0.60 set-feature weight dilutes the D-tuple embedding signal.
+Per-component embedding alone (0.568 R@10) exceeds the full-formula best (0.463 Combined). The 0.50 set-feature weight dilutes the D-tuple embedding signal.
 
 **Files:** `embedding_ablation_results.md`, `embedding_ablation_per_edge.csv`
 
@@ -74,7 +76,7 @@ The two D-tuple methods produce near-identical rankings (rho = 0.991). The D-tup
 
 Per-component similarity breakdown for the three cases with lowest section-vs-per-component rho (Cases 19, 105, 141). Top-10 neighbors selected by the paper-weight full formula.
 
-Actions consistently shows the highest variance across top-10 neighbors (std 0.073--0.105). Capabilities is consistently lowest (std 0.025--0.060). Principles shows case-dependent behavior: low variance in competence-focused cases (Case 105, std 0.046) and high variance in cases involving multiple competing ethical obligations (Cases 19 and 141, std 0.081--0.086).
+Actions shows high variance across all three cases (std 0.073--0.105), though the highest-variance component varies: Actions in Case 19 (std 0.105), Roles in Case 105 (std 0.093), and Principles in Case 141 (std 0.081). Capabilities shows low variance in all cases (std 0.025--0.060). Principles shows case-dependent behavior: low variance in competence-focused cases (Case 105, std 0.046) and high variance in cases involving multiple competing ethical obligations (Cases 19 and 141, std 0.081--0.086).
 
 **Files:** `divergent_components.csv`
 
@@ -88,15 +90,31 @@ Varies the embedding/set-feature ratio (alpha) from 0.0 to 1.0 in steps of 0.05 
 | Combined | 0.80 | 0.598 | 0.463 |
 | Per-component | 0.90 | 0.615 | 0.442 |
 
-Set features interact differently with each embedding strategy. Section-based embedding gains from set features at alpha=0.40 (+0.033 R@10 over embedding-only), while Combined loses (-0.060) and Per-component loses most (-0.126). Combined leads in the mid-range (alpha 0.05--0.80, with brief Per-component leads at 0.10 and 0.45--0.50), while Per-component leads durably above alpha=0.85 and achieves the overall highest R@10 (0.615 at alpha=0.90). The paper's fixed alpha=0.40 understates the D-tuple advantage.
+Set features interact differently with each embedding strategy. Section-based embedding gains from set features at alpha=0.40 (+0.033 R@10 over embedding-only), while Combined loses (-0.060) and Per-component loses most (-0.126). Combined leads in the mid-range (alpha 0.05--0.80, with brief Per-component leads at 0.45--0.50), while Per-component leads durably above alpha=0.85 and achieves the overall highest R@10 (0.615 at alpha=0.90). Section leads at alpha=0.10 (0.404 vs 0.403/0.399). The paper's fixed alpha=0.40 understates the D-tuple advantage.
 
 **Files:** `weight_sweep_results.md`, `weight_sweep_data.csv`
 
 ## Reproduction
 
-All experiments run against the `case_precedent_features` table in the ProEthica database. Pre-computed features for all 119 cases are provided in [`data/`](data/) as a PostgreSQL dump (3.2MB gzipped). See [`data/README.md`](data/README.md) for loading instructions. No original case text is included.
+### Standalone (recommended)
 
-The analysis scripts are in `scripts/analysis/`:
+The standalone reproduction script verifies all experiment results from pre-computed features. No database, application stack, or API keys required.
+
+```bash
+cd experiments/iccbr-2026
+pip install -r requirements.txt    # numpy, scipy
+python reproduce.py                # run all experiments with verification
+python reproduce.py 1 3 6          # run specific experiments
+python reproduce.py --verify       # compare against committed CSV files
+```
+
+Pre-computed features for all 119 cases are provided in [`data/features.pkl`](data/) (embeddings, set features, citation graph). The script loads these into memory and computes all pairwise scores. Runtime is under two minutes. Experiment 2 (citation text ablation) verifies from the committed CSV rather than re-running, since it requires the original case text and embedding model.
+
+### Full stack
+
+For access to the extraction pipeline, case text, and the complete application, install ProEthica from the repository root. Documentation is at [proethica.org/docs](https://proethica.org/docs).
+
+The full analysis scripts are in `experiments/iccbr-2026/analysis/` and run against the ProEthica database:
 
 | Experiment | Script | Arguments |
 |:----------:|--------|-----------|
@@ -107,13 +125,7 @@ The analysis scripts are in `scripts/analysis/`:
 | 5 | `recompute_divergent_components.py` | |
 | 6 | `weight_sweep.py` | |
 
-```bash
-cd proethica
-source venv-proethica/bin/activate
-PYTHONPATH=$(pwd) python scripts/analysis/<script>.py
-```
-
-All scripts load case features into memory and compute pairwise scores without modifying the database. Runtime is under two minutes per script.
+See [`data/README.md`](data/README.md) for database setup instructions, including loading the PostgreSQL dump (3.2MB gzipped).
 
 ## Component Weights
 

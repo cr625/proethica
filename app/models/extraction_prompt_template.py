@@ -8,6 +8,7 @@ allowing prompt editing through the web UI.
 from datetime import datetime
 from jinja2 import Template
 from app.models import db
+from app.concept_meta import CONCEPT_COLORS as _BASE_CONCEPT_COLORS
 
 
 class ExtractionPromptTemplate(db.Model):
@@ -29,6 +30,7 @@ class ExtractionPromptTemplate(db.Model):
     name = db.Column(db.String(200), nullable=False)
     description = db.Column(db.Text)
     template_text = db.Column(db.Text, nullable=False)
+    system_prompt = db.Column(db.Text)  # optional LLM system message (rendered with the same variables)
 
     # Variables schema
     variables_schema = db.Column(db.JSON)
@@ -43,7 +45,7 @@ class ExtractionPromptTemplate(db.Model):
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     created_by = db.Column(db.String(100))
 
-    # Extractor metadata (added 2026-01-10)
+    # Extractor metadata
     extractor_file = db.Column(db.String(200))  # Source Python file path
     prompt_method = db.Column(db.String(100))   # Method name that builds the prompt
     variable_builders = db.Column(db.JSON)      # Maps variables to builder methods
@@ -130,6 +132,15 @@ class ExtractionPromptTemplate(db.Model):
         except Exception as e:
             # Return template with error comment if rendering fails
             return f"<!-- Template render error: {e} -->\n{self.template_text}"
+
+    def render_system(self, **variables) -> str:
+        """Render the optional system prompt with the same variables (empty string if none)."""
+        if not self.system_prompt:
+            return ''
+        try:
+            return Template(self.system_prompt).render(**variables)
+        except Exception as e:
+            return f"<!-- System render error: {e} -->\n{self.system_prompt}"
 
     def save_new_version(self, new_text: str, change_description: str = None,
                          changed_by: str = 'web_editor') -> 'ExtractionPromptTemplate':
@@ -313,10 +324,59 @@ PIPELINE_STEPS = [
         'step': 4,
         'name': 'Synthesis',
         'color': '#ec4899',
-        'concepts': ['provisions', 'questions', 'conclusions', 'transformation', 'rich_analysis', 'decision_synthesis'],
-        'read_only': True  # Step 4 prompts are read-only in the editor
+        # Phase keys into STEP4_PHASES (the step-4 nav links to view_step4_phase);
+        # each phase's prompts are editable DB templates.
+        'concepts': ['provisions', 'precedents', 'questions', 'conclusions', 'transformation',
+                     'rich_analysis', 'decision_synthesis', 'narrative'],
     }
 ]
+
+# Prompt-building pipeline in the prompt-editor left nav: the LLM PROMPTS a component's extraction
+# uses. This represents the prompt-building pipeline (the sequence of LLM prompts), NOT the full
+# extraction recipe -- non-LLM steps (canonicalize, commit, conform-repair) do not belong on a prompt
+# editor. A component's own DB template (the concept link itself) is its MAIN extraction prompt.
+#
+# SHARED_PROMPTS are the cross-cutting LLM prompts that are NOT a single component's main extraction:
+# the entity-cleanup passes (filter/split/merge) that run for every component, the upstream
+# preprocessing, and the DOWNSTREAM edge/synthesis passes that run after components are extracted.
+# They are grouped ONCE in a "Shared" left-nav section (organized by `phase`) -- editing one affects
+# every component. COMPONENT_PROMPTS holds any component-SPECIFIC additional prompts, shown as
+# sub-items under that component (none yet: Role's extras are all shared). `editable` = already a DB
+# template; otherwise the prompt is still hardcoded in `source` and is a candidate to migrate.
+SHARED_PROMPTS = [
+    {'key': 'discussion_segmenter', 'label': 'Discussion segmenter', 'phase': 'Preprocessing',
+     'editable': True, 'step': 0, 'concept': 'discussion_segmenter', 'source': 'discussion_segmenter.py',
+     'note': 'Split the discussion into present-case analysis vs cited-precedent recaps'},
+    {'key': 'individual_filter', 'label': 'Individual / type filter', 'phase': 'Entity passes',
+     'editable': True, 'step': 0, 'concept': 'individual_filter', 'source': 'individual_type_filter.py',
+     'note': 'Classify each extracted item as an individual vs a type'},
+    {'key': 'splitter', 'label': 'Concept splitter', 'phase': 'Entity passes',
+     'editable': True, 'step': 0, 'concept': 'concept_splitter', 'source': 'concept_splitter.py',
+     'note': 'Decompose compound labels into atomic concepts'},
+    {'key': 'merge_pair_eval', 'label': 'Reconciliation (pair-merge)', 'phase': 'Entity passes',
+     'editable': True, 'step': 0, 'concept': 'merge_pair_eval', 'source': 'entity_reconciliation_service.py',
+     'note': 'Haiku per-pair duplicate judge (merge vs keep_separate)'},
+    {'key': 'merge_canonicalize', 'label': 'Canonicalization (de-compounding)', 'phase': 'Entity passes',
+     'editable': True, 'step': 0, 'concept': 'merge_canonicalize', 'source': 'entity_reconciliation_service.py',
+     'note': 'Reuse / generalize / keep each class label; injects the canonical reference sheet'},
+    {'key': 'rpo_edges', 'label': 'R->P->O edges', 'phase': 'Ontology edges',
+     'editable': True, 'step': 0, 'concept': 'rpo_edges', 'source': 'rpo_edges.py',
+     'note': 'Role -> Principle -> Obligation dependency edges (axioms injected from the ontology)'},
+    {'key': 'defeasibility_edges', 'label': 'Defeasibility edges', 'phase': 'Ontology edges',
+     'editable': True, 'step': 0, 'concept': 'defeasibility_edges', 'source': 'defeasibility_edges.py',
+     'note': 'Obligation competition: competesWith / prevailsOver / defeasibleUnder (axioms from proethica-core.ttl)'},
+    {'key': 'temporal_sequence', 'label': 'Temporal sequence', 'phase': 'Synthesis & enrichment',
+     'editable': True, 'step': 0, 'concept': 'temporal_sequence', 'source': 'temporal_sequence.py',
+     'note': 'Action / Event temporal ordering edges (Step 3)'},
+    {'key': 'obligation_engagement', 'label': 'Obligation engagement', 'phase': 'Synthesis & enrichment',
+     'editable': True, 'step': 0, 'concept': 'obligation_engagement', 'source': 'obligation_engagement.py',
+     'note': 'Re-classify how obligations are engaged'},
+    {'key': 'board_conclusions', 'label': 'Board conclusions', 'phase': 'Synthesis & enrichment',
+     'editable': True, 'step': 0, 'concept': 'board_conclusions', 'source': 'board_conclusions.py',
+     'note': 'Board-conclusion gap-fill (Step 4 synthesis)'},
+]
+
+COMPONENT_PROMPTS = {}  # component-specific additional prompts (none yet; main prompt = the concept link)
 
 # Guidelines extraction pipeline (separate from case extraction)
 GUIDELINE_PIPELINE_STEPS = [
@@ -333,13 +393,13 @@ GUIDELINE_CONCEPTS = {
     'provision_structure': {
         'name': 'Provision Structure',
         'description': 'Extract hierarchical provision structure (canons, rules, sections)',
-        'service_file': 'app/services/guideline_analysis_service.py',
+        'service_file': 'app/services/guideline/guideline_structure_annotation_step.py',
         'color': '#f97316'
     },
     'provision_concepts': {
         'name': 'Provision Concepts',
         'description': 'Identify principles, obligations, and constraints each provision establishes',
-        'service_file': 'app/services/guideline_concept_integration_service.py',
+        'service_file': 'app/services/guideline/guideline_concept_integration_service.py',
         'color': '#fd7e14'
     },
     'provision_linkage': {
@@ -350,36 +410,59 @@ GUIDELINE_CONCEPTS = {
     }
 }
 
-# Step 4 phase metadata - describes the synthesis phases
+# Step 4 phase metadata - describes the synthesis phases. Each prompt entry's
+# 'template' is its editable DB template (step_number=4 row, seeded from
+# app/utils/prompts/step4/<template>.md); 'method' remains the builder that
+# assembles the variables and renders it (source view).
 STEP4_PHASES = {
     'provisions': {
         'name': 'Provisions',
         'description': 'NSPE code provision detection and entity linking',
-        'service_file': 'app/services/provision_group_validator.py',
+        'service_file': 'app/services/provision/provision_group_validator.py',
         'color': '#f97316',
         'prompts': [
-            {'name': 'Provision Group Validator', 'method': '_create_validation_prompt'},
-            {'name': 'Code Provision Linker', 'method': '_create_linking_prompt', 'file': 'app/services/code_provision_linker.py'}
+            {'name': 'Provision Group Validator', 'method': '_create_validation_prompt',
+             'template': 'step4_provision_validate'},
+            {'name': 'Code Provision Linker', 'method': '_create_batch_linking_prompt',
+             'file': 'app/services/provision/code_provision_linker.py',
+             'template': 'step4_provision_link'}
+        ]
+    },
+    'precedents': {
+        'name': 'Precedents',
+        'description': 'Cited-precedent extraction with citation-treatment classification',
+        'service_file': 'app/services/step4_synthesis/precedents.py',
+        'color': '#eab308',
+        'prompts': [
+            {'name': 'Precedent Extraction', 'method': 'build_precedent_prompt',
+             'template': 'step4_precedents'}
         ]
     },
     'questions': {
         'name': 'Questions',
         'description': 'Board and analytical question extraction',
-        'service_file': 'app/services/question_analyzer.py',
+        'service_file': 'app/services/step4_synthesis/question_analyzer.py',
         'color': '#3b82f6',
         'prompts': [
-            {'name': 'Board Question Extraction', 'method': '_create_board_extraction_prompt'},
-            {'name': 'Analytical Question Generation', 'method': '_create_analytical_prompt'}
+            {'name': 'Board Question Extraction', 'method': '_create_board_extraction_prompt',
+             'template': 'step4_q_board'},
+            {'name': 'Analytical Question Generation', 'method': '_create_analytical_prompt',
+             'template': 'step4_q_analytical'}
         ]
     },
     'conclusions': {
         'name': 'Conclusions',
         'description': 'Board and analytical conclusion extraction with Q-C linking',
-        'service_file': 'app/services/conclusion_analyzer.py',
+        'service_file': 'app/services/step4_synthesis/conclusion_analyzer.py',
         'color': '#10b981',
         'prompts': [
-            {'name': 'Board Conclusion Extraction', 'method': '_create_board_extraction_prompt'},
-            {'name': 'Analytical Conclusion Generation', 'method': '_create_analytical_prompt'}
+            {'name': 'Board Conclusion Extraction', 'method': '_create_board_extraction_prompt',
+             'template': 'step4_c_board'},
+            {'name': 'Analytical Conclusion Generation', 'method': '_create_analytical_prompt',
+             'template': 'step4_c_analytical'},
+            {'name': 'Question-Conclusion Linking', 'method': '_create_linking_prompt',
+             'file': 'app/services/step4_synthesis/question_conclusion_linker.py',
+             'template': 'step4_qc_link'}
         ]
     },
     'transformation': {
@@ -388,43 +471,83 @@ STEP4_PHASES = {
         'service_file': 'app/services/case_analysis/transformation_classifier.py',
         'color': '#8b5cf6',
         'prompts': [
-            {'name': 'Transformation Classification', 'method': 'classify'}
+            {'name': 'Transformation Classification', 'method': 'classify',
+             'template': 'step4_transformation'}
         ]
     },
     'rich_analysis': {
         'name': 'Rich Analysis',
         'description': 'Causal-normative links, question emergence, resolution patterns',
-        'service_file': 'app/services/case_synthesizer.py',
+        'service_file': 'app/services/step4_synthesis/rich_analysis.py',
         'color': '#06b6d4',
         'prompts': [
-            {'name': 'Causal-Normative Analysis', 'method': '_analyze_causal_normative_links'},
-            {'name': 'Question Emergence', 'method': '_analyze_question_emergence'},
-            {'name': 'Resolution Patterns', 'method': '_analyze_resolution_patterns'}
+            {'name': 'Causal-Normative Analysis', 'method': '_analyze_causal_normative_links',
+             'template': 'step4_causal_reasoning'},
+            {'name': 'Question Emergence', 'method': '_analyze_question_emergence',
+             'template': 'step4_question_emergence'},
+            {'name': 'Resolution Patterns', 'method': '_analyze_resolution_patterns',
+             'template': 'step4_resolution_patterns'}
         ]
     },
     'decision_synthesis': {
         'name': 'Decision Synthesis',
         'description': 'E1-E3 algorithmic composition + LLM refinement with Toulmin structure',
-        'service_file': 'app/services/decision_point_synthesizer.py',
+        'service_file': 'app/services/decision_point_synthesizer/strategies.py',
         'color': '#ec4899',
         'prompts': [
-            {'name': 'Decision Refinement', 'method': '_build_refinement_prompt'}
+            {'name': 'DP from Causal Links (fallback)', 'method': '_llm_generate_from_causal_links',
+             'template': 'step4_dp_causal'},
+            {'name': 'DP from Q&C Direct (last resort)', 'method': '_llm_generate_from_qc_direct',
+             'template': 'step4_dp_qc_direct'},
+            {'name': 'Decision Refinement', 'method': '_build_refinement_prompt',
+             'template': 'step4_dp_refine'},
+            {'name': 'Board Choice Verification', 'method': 'verify_board_choices',
+             'file': 'app/services/decision_point_synthesizer/board_choice_verifier.py',
+             'template': 'step4_dp_board_verify'},
+            {'name': 'Obligation Decision-Relevance (E1 fallback)', 'method': '_llm_identify_decision_relevant',
+             'file': 'app/services/entity_analysis/obligation_coverage_analyzer.py',
+             'template': 'step4_obligation_relevance'}
         ],
         'algorithmic_stages': ['E1: Obligation Coverage', 'E2: Action-Option Mapping', 'E3: Decision Composition', 'Q&C Alignment Scoring']
+    },
+    'narrative': {
+        'name': 'Narrative',
+        'description': 'Phase-4 narrative construction: characters, tensions, timeline, options, insights',
+        'service_file': 'app/services/narrative/narrative_element_extractor.py',
+        'color': '#64748b',
+        'prompts': [
+            {'name': 'Character Enhancement', 'method': '_enhance_characters_with_llm',
+             'template': 'step4_narrative_characters'},
+            {'name': 'Ethical Tension Rating', 'method': '_enhance_tensions_with_llm',
+             'template': 'step4_narrative_tensions'},
+            {'name': 'Timeline Enhancement', 'method': '_enhance_timeline_with_llm',
+             'file': 'app/services/narrative/timeline_constructor.py',
+             'template': 'step4_narrative_timeline'},
+            {'name': 'Option Label', 'method': '_generate_option_label_llm',
+             'file': 'app/services/narrative/scenario_seed_generator.py',
+             'template': 'step4_narrative_option_label'},
+            {'name': 'Option Set', 'method': '_generate_options_llm',
+             'file': 'app/services/narrative/scenario_seed_generator.py',
+             'template': 'step4_narrative_option_set'},
+            {'name': 'Opening Context', 'method': '_enhance_opening_with_llm',
+             'file': 'app/services/narrative/scenario_seed_generator.py',
+             'template': 'step4_narrative_opening'},
+            {'name': 'Insights', 'method': '_generate_insights_with_llm',
+             'file': 'app/services/narrative/insight_deriver.py',
+             'template': 'step4_narrative_insights'},
+            {'name': 'Case Summary (alternate surface)', 'method': '_construct_narrative_with_llm',
+             'file': 'app/services/case_synthesizer/narrative.py',
+             'template': 'step4_case_summary'},
+            {'name': 'Timeline Phases (alternate surface)', 'method': '_construct_narrative_with_llm',
+             'file': 'app/services/case_synthesizer/narrative.py',
+             'template': 'step4_timeline_phases'}
+        ]
     }
 }
 
 CONCEPT_COLORS = {
-    # Steps 1-3 concepts
-    'roles': '#0d6efd',
-    'states': '#6f42c1',
-    'resources': '#20c997',
-    'principles': '#fd7e14',
-    'obligations': '#dc3545',
-    'constraints': '#6c757d',
-    'capabilities': '#0dcaf0',
-    'actions': '#198754',
-    'events': '#ffc107',
+    # Steps 1-3 concepts (roles..events) -- single source: app/concept_meta.py
+    **_BASE_CONCEPT_COLORS,
     # Step 4 entities - matches docs/concepts/color-scheme.md
     'provisions': '#6c757d',         # Gray (same as Constraints)
     'questions': '#0dcaf0',          # Cyan (same as Capabilities)
@@ -435,14 +558,3 @@ CONCEPT_COLORS = {
     'decision_synthesis': '#64748b'  # Slate (Step 4 color)
 }
 
-CONCEPT_SOURCE_FILES = {
-    'roles': 'app/services/extraction/enhanced_prompts_roles_resources.py',
-    'resources': 'app/services/extraction/enhanced_prompts_roles_resources.py',
-    'states': 'app/services/extraction/enhanced_prompts_states_capabilities.py',
-    'capabilities': 'app/services/extraction/enhanced_prompts_states_capabilities.py',
-    'principles': 'app/services/extraction/enhanced_prompts_principles.py',
-    'obligations': 'app/services/extraction/enhanced_prompts_obligations.py',
-    'constraints': 'app/services/extraction/enhanced_prompts_constraints.py',
-    'actions': 'app/services/extraction/enhanced_prompts_actions.py',
-    'events': 'app/services/extraction/enhanced_prompts_events.py'
-}

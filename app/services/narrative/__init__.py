@@ -31,9 +31,12 @@ Usage:
     insights = derive_insights(case_id, elements, timeline, seeds)
 """
 
+import logging
 from typing import Dict, List, Optional, Any, Tuple
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 # Stage 4.1: Narrative Element Extraction
 from app.services.narrative.narrative_element_extractor import (
@@ -182,7 +185,8 @@ def construct_phase4_narrative(
     if hasattr(narrative_elements, 'llm_traces') and narrative_elements.llm_traces:
         all_llm_traces.extend(narrative_elements.llm_traces)
 
-    # Stage 4.2: Timeline Construction
+    # Stage 4.2: Timeline Construction. The 'enables' links come from the
+    # Step-3 causal chains (loaded inside construct_timeline when not given).
     timeline = construct_timeline(
         case_id=case_id,
         narrative_elements=narrative_elements,
@@ -207,6 +211,41 @@ def construct_phase4_narrative(
     # Collect LLM traces from Stage 4.3
     if hasattr(scenario_seeds, 'llm_traces') and scenario_seeds.llm_traces:
         all_llm_traces.extend(scenario_seeds.llm_traces)
+
+    # Stage 4.3b: Generate consequences for scenario options
+    if use_llm and scenario_seeds and scenario_seeds.branches:
+        try:
+            from app.services.scenario_generation.consequence_generator import (
+                generate_consequences_for_seeds
+            )
+            # Build entity lookup for URI-to-label resolution
+            entity_lookup = {}
+            if foundation:
+                for entity_type in ['obligations', 'principles', 'constraints', 'capabilities']:
+                    for entity in getattr(foundation, entity_type, []):
+                        uri = getattr(entity, 'uri', '') or getattr(entity, 'entity_uri', '')
+                        label = getattr(entity, 'label', '') or getattr(entity, 'entity_label', '')
+                        if uri:
+                            entity_lookup[uri] = {'label': label}
+
+            # NarrativeResolution is a dataclass -- convert to dict for the generator
+            resolution = {}
+            if narrative_elements and hasattr(narrative_elements, 'resolution') and narrative_elements.resolution:
+                resolution = narrative_elements.resolution.to_dict() if hasattr(
+                    narrative_elements.resolution, 'to_dict'
+                ) else {}
+
+            generate_consequences_for_seeds(
+                seeds=scenario_seeds,
+                causal_links=causal_normative_links,
+                resolution=resolution,
+                entity_lookup=entity_lookup,
+            )
+            stages_completed.append('4.3b_consequences')
+            logger.info(f"[Phase4] Stage 4.3b: Generated consequences for {len(scenario_seeds.branches)} branches")
+        except Exception as e:
+            logger.error(f"[Phase4] Stage 4.3b consequence generation failed: {e}")
+            # Non-fatal: interactive exploration works without consequences (empty fields)
 
     # Stage 4.4: Insight Derivation
     insights = derive_insights(

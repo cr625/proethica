@@ -15,6 +15,7 @@ def verify_nltk_resources():
     """
     required_resources = {
         'punkt': 'tokenizers/punkt',
+        'punkt_tab': 'tokenizers/punkt_tab/english',
         'stopwords': 'corpora/stopwords'
     }
 
@@ -29,9 +30,9 @@ def verify_nltk_resources():
     if missing:
         error_msg = (
             f"Missing required NLTK resources: {', '.join(missing)}. "
-            f"Please run 'python scripts/setup_nltk_resources.py' to install them."
+            f"Install with 'python -m nltk.downloader {' '.join(missing)}'."
         )
-        print(f"\nNLTK Setup Required: {error_msg}\n")
+        logger.warning(error_msg)
         raise RuntimeError(error_msg)
 
     return True

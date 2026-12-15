@@ -1,9 +1,4 @@
-"""
-Utility to seed prompt templates into database on application startup.
-
-This ensures the database has the necessary prompt templates when transitioning
-from ontology-based to database-based prompt management.
-"""
+"""Install the initial section prompt templates in an empty template table."""
 
 import logging
 from typing import List, Dict, Any

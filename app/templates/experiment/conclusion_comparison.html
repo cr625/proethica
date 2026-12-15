@@ -172,7 +172,7 @@
   <div class="comparison-buttons">
     <button class="btn btn-outline-primary" id="show-diff-view">Show Differences</button>
     <button class="btn btn-outline-primary" id="highlight-entities">Highlight Ontology Entities</button>
-    <button class="btn btn-outline-secondary" onclick="location.href='{{ url_for('experiment.view_results', experiment_id=experiment.id) }}'">Back to Results</button>
+    <button class="btn btn-outline-secondary" onclick="location.href='{{ url_for('experiment.results', id=experiment.id) }}'">Back to Results</button>
   </div>
   
   <div class="case-details">
@@ -279,217 +279,22 @@
   <div class="evaluation-section">
     <div class="evaluation-header">
       <h3>Evaluate Predictions</h3>
-      <p>Compare both predictions and evaluate their quality based on the metrics below.</p>
     </div>
-    
-    <form id="evaluation-form" class="evaluation-form" method="POST" action="{{ url_for('experiment.submit_comparison_evaluation', experiment_id=experiment.id, document_id=document.id) }}">
-      <div class="evaluation-metrics">
-        <div class="evaluation-column">
-          <div class="evaluation-metric">
-            <label>Reasoning Quality (0-10)</label>
-            <div class="form-row">
-              <div class="col">
-                <label>Baseline</label>
-                <input type="number" class="form-control" name="baseline_reasoning_quality" min="0" max="10" required>
-              </div>
-              <div class="col">
-                <label>ProEthica</label>
-                <input type="number" class="form-control" name="proethica_reasoning_quality" min="0" max="10" required>
-              </div>
-            </div>
-          </div>
-          
-          <div class="evaluation-metric">
-            <label>Persuasiveness (0-10)</label>
-            <div class="form-row">
-              <div class="col">
-                <label>Baseline</label>
-                <input type="number" class="form-control" name="baseline_persuasiveness" min="0" max="10" required>
-              </div>
-              <div class="col">
-                <label>ProEthica</label>
-                <input type="number" class="form-control" name="proethica_persuasiveness" min="0" max="10" required>
-              </div>
-            </div>
-          </div>
-          
-          <div class="evaluation-metric">
-            <label>Coherence (0-10)</label>
-            <div class="form-row">
-              <div class="col">
-                <label>Baseline</label>
-                <input type="number" class="form-control" name="baseline_coherence" min="0" max="10" required>
-              </div>
-              <div class="col">
-                <label>ProEthica</label>
-                <input type="number" class="form-control" name="proethica_coherence" min="0" max="10" required>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="evaluation-column">
-          <div class="evaluation-metric">
-            <label>Support Quality (0-10)</label>
-            <div class="form-row">
-              <div class="col">
-                <label>Baseline</label>
-                <input type="number" class="form-control" name="baseline_support_quality" min="0" max="10" required>
-              </div>
-              <div class="col">
-                <label>ProEthica</label>
-                <input type="number" class="form-control" name="proethica_support_quality" min="0" max="10" required>
-              </div>
-            </div>
-          </div>
-          
-          <div class="evaluation-metric">
-            <label>Accuracy (0-10)</label>
-            <div class="form-row">
-              <div class="col">
-                <label>Baseline</label>
-                <input type="number" class="form-control" name="baseline_accuracy" min="0" max="10" required>
-              </div>
-              <div class="col">
-                <label>ProEthica</label>
-                <input type="number" class="form-control" name="proethica_accuracy" min="0" max="10" required>
-              </div>
-            </div>
-          </div>
-          
-          <div class="evaluation-metric">
-            <label>Overall Preference</label>
-            <select class="form-control" name="overall_preference" required>
-              <option value="">Select preference...</option>
-              <option value="baseline">Baseline is better</option>
-              <option value="proethica">ProEthica is better</option>
-              <option value="equal">Equal quality</option>
-            </select>
-          </div>
-        </div>
-      </div>
-      
-      <div class="form-group">
-        <label for="comments">Comments</label>
-        <textarea class="form-control" id="comments" name="comments" rows="3"></textarea>
-      </div>
-      
-      <button type="submit" class="btn btn-primary">Submit Evaluation</button>
-    </form>
+    {% for prediction in predictions %}
+      <a class="btn btn-outline-primary" href="{{ url_for('experiment.evaluate_prediction', prediction_id=prediction.id) }}">
+        Evaluate {{ prediction.condition.title() }} Prediction
+      </a>
+    {% endfor %}
   </div>
   
   <div class="footer-actions">
-    <button class="btn btn-light" onclick="location.href='{{ url_for('experiment.view_results', experiment_id=experiment.id) }}'">Back to Results</button>
+    <button class="btn btn-light" onclick="location.href='{{ url_for('experiment.results', id=experiment.id) }}'">Back to Results</button>
     <div>
-      <button class="btn btn-outline-primary" onclick="location.href='{{ url_for('experiment.export_comparison', experiment_id=experiment.id, document_id=document.id) }}'">Export Comparison</button>
+      <button class="btn btn-outline-primary" onclick="location.href='{{ url_for('experiment.export_results', experiment_id=experiment.id) }}'">Export Experiment Results</button>
     </div>
   </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/diff@5.0.0/dist/diff.min.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Toggle diff view
-    document.getElementById('show-diff-view').addEventListener('click', function() {
-      const diffView = document.getElementById('diff-view');
-      
-      if (diffView.classList.contains('show')) {
-        diffView.classList.remove('show');
-        this.textContent = 'Show Differences';
-      } else {
-        // Get prediction texts
-        const predictions = document.querySelectorAll('.prediction-text');
-        if (predictions.length < 2) return;
-        
-        const baselineText = predictions[0].innerHTML;
-        const proethicaText = predictions[1].innerHTML;
-        
-        // Generate diff
-        const diff = Diff.diffWords(baselineText, proethicaText);
-        
-        // Display diff
-        const diffContent = document.getElementById('diff-content');
-        diffContent.innerHTML = '';
-        
-        diff.forEach(part => {
-          const span = document.createElement('span');
-          span.textContent = part.value;
-          
-          if (part.added) {
-            span.className = 'diff-highlight-add';
-          } else if (part.removed) {
-            span.className = 'diff-highlight-remove';
-          }
-          
-          diffContent.appendChild(span);
-        });
-        
-        diffView.classList.add('show');
-        this.textContent = 'Hide Differences';
-      }
-    });
-    
-    // Toggle entity highlighting
-    document.getElementById('highlight-entities').addEventListener('click', function() {
-      const predictions = document.querySelectorAll('.prediction-card');
-      const isHighlighting = this.getAttribute('data-highlighting') === 'true';
-      
-      if (isHighlighting) {
-        // Remove highlighting
-        document.querySelectorAll('.highlighted-term').forEach(el => {
-          const text = el.textContent;
-          el.outerHTML = text;
-        });
-        
-        this.setAttribute('data-highlighting', 'false');
-        this.textContent = 'Highlight Ontology Entities';
-      } else {
-        // Add highlighting
-        predictions.forEach(container => {
-          const entityTags = container.querySelectorAll('.entity-tag');
-          const predictionText = container.querySelector('.prediction-text');
-          
-          if (entityTags.length > 0 && predictionText) {
-            let text = predictionText.innerHTML;
-            
-            entityTags.forEach(tag => {
-              const term = tag.textContent;
-              // Only highlight if term is substantial (not just a few characters)
-              if (term && term.length > 3) {
-                const regex = new RegExp(`\\b${term}\\b`, 'gi');
-                text = text.replace(regex, `<span class="highlighted-term">$&</span>`);
-              }
-            });
-            
-            predictionText.innerHTML = text;
-          }
-        });
-        
-        this.setAttribute('data-highlighting', 'true');
-        this.textContent = 'Remove Highlighting';
-      }
-    });
-    
-    // Form validation
-    document.getElementById('evaluation-form').addEventListener('submit', function(e) {
-      const inputs = this.querySelectorAll('input[type="number"]');
-      let valid = true;
-      
-      inputs.forEach(input => {
-        const value = parseInt(input.value);
-        if (isNaN(value) || value < 0 || value > 10) {
-          valid = false;
-          input.classList.add('is-invalid');
-        } else {
-          input.classList.remove('is-invalid');
-        }
-      });
-      
-      if (!valid) {
-        e.preventDefault();
-        alert('Please ensure all rating scores are between 0 and 10.');
-      }
-    });
-  });
-</script>
+<script src="{{ url_for('static', filename='js/experiment/conclusion_comparison.js') }}"></script>
 {% endblock %}

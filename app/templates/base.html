@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+{% set domain_nav = get_domain_navigation() %}
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}AI Ethical Decision-Making Simulator{% endblock %}</title>
+    <title>{% block title %}ProEthica{% endblock %}</title>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-33NPWYLENF"></script>
     <script>
@@ -99,16 +100,16 @@
                                 <a class="nav-link dropdown-toggle" href="#" id="domainSelector" role="button"
                                     data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="bi bi-globe2"></i>
-                                    {% if selected_domain %}{{ selected_domain.name }}{% else %}Select Domain{% endif %}
+                                    {% if domain_nav.selected %}{{ domain_nav.selected.name }}{% else %}Select Domain{% endif %}
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="domainSelector">
-                                    {% if all_domains %}
+                                    {% if domain_nav.domains %}
                                     <li><h6 class="dropdown-header">Switch Domain</h6></li>
-                                    {% for domain in all_domains %}
+                                    {% for domain in domain_nav.domains %}
                                     <li>
-                                        <a class="dropdown-item{% if selected_domain and domain.id == selected_domain.id %} active{% endif %}"
-                                           href="{{ url_for('index.set_domain', domain_id=domain.id) }}">
-                                            {% if selected_domain and domain.id == selected_domain.id %}
+                                        <a class="dropdown-item{% if domain_nav.selected and domain.id == domain_nav.selected.id %} active{% endif %}"
+                                           href="{{ url_for('index.set_domain', domain_id=domain.id, next=request.script_root ~ request.full_path) }}">
+                                            {% if domain_nav.selected and domain.id == domain_nav.selected.id %}
                                             <i class="bi bi-check2 me-2"></i>
                                             {% else %}
                                             <i class="bi bi-globe2 me-2"></i>
@@ -132,7 +133,7 @@
                             </li>
                             <!-- Domain-scoped navigation -->
                             <li class="nav-item">
-                                <a class="nav-link" href="/cases{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                <a class="nav-link" href="/cases{% if domain_nav.selected_id %}?world_id={{ domain_nav.selected_id }}{% endif %}">
                                     <i class="bi bi-folder2-open"></i> Cases
                                 </a>
                             </li>
@@ -143,26 +144,21 @@
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="precedentsDropdown">
                                     <li>
-                                        <a class="dropdown-item" href="/cases/precedents{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                        <a class="dropdown-item" href="/cases/precedents{% if domain_nav.selected_id %}?world_id={{ domain_nav.selected_id }}{% endif %}">
                                             <i class="bi bi-search me-2"></i>Similar Cases
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="/cases/precedents/network{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                        <a class="dropdown-item" href="/cases/precedents/network{% if domain_nav.selected_id %}?world_id={{ domain_nav.selected_id }}{% endif %}">
                                             <i class="bi bi-diagram-3 me-2"></i>Similarity Network
                                         </a>
                                     </li>
                                     <li>
-                                        <a class="dropdown-item" href="/cases/precedents/lineage{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
+                                        <a class="dropdown-item" href="/cases/precedents/lineage{% if domain_nav.selected_id %}?world_id={{ domain_nav.selected_id }}{% endif %}">
                                             <i class="bi bi-share me-2"></i>Lineage Graph
                                         </a>
                                     </li>
                                 </ul>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="/guidelines{% if selected_domain_id %}?world_id={{ selected_domain_id }}{% endif %}">
-                                    <i class="bi bi-book-half"></i> Guidelines
-                                </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="/docs/" target="_blank">
@@ -175,7 +171,7 @@
                                     <i class="bi bi-tools"></i> Tools
                                 </a>
                                 <ul class="dropdown-menu" aria-labelledby="toolsDropdown">
-                                    <li><a class="dropdown-item" href="/tools/references">
+                                    <li><a class="dropdown-item" href="/docs/references/">
                                             <i class="bi bi-journal-bookmark me-2"></i>Academic References
                                         </a></li>
                                     <li><hr class="dropdown-divider"></li>
@@ -186,6 +182,11 @@
                                             <i class="bi bi-collection me-2"></i>Browse ProEthica Ontologies <i
                                                 class="bi bi-box-arrow-up-right ms-1"></i>
                                         </a></li>
+                                    {% if not (current_user and current_user.is_authenticated and current_user.is_admin) %}
+                                    <li><a class="dropdown-item" href="{{ url_for('prompt_editor.edit_template', step=1, concept='roles') }}?pass=facts&case=latest">
+                                            <i class="bi bi-eye me-2"></i>Prompt Viewer
+                                        </a></li>
+                                    {% endif %}
                                     {% if current_user and current_user.is_authenticated and current_user.is_admin %}
                                     <li><hr class="dropdown-divider"></li>
                                     <li><h6 class="dropdown-header">Admin Tools</h6></li>
@@ -198,7 +199,7 @@
                                     <li><a class="dropdown-item" href="/admin/validation">
                                             <i class="bi bi-clipboard-check me-2"></i>Validation Studies
                                         </a></li>
-                                    <li><a class="dropdown-item" href="/tools/prompts">
+                                    <li><a class="dropdown-item" href="{{ url_for('prompt_editor.edit_template', step=1, concept='roles') }}?pass=facts&case=latest">
                                             <i class="bi bi-pencil-square me-2"></i>Prompt Editor
                                         </a></li>
                                     {% endif %}
@@ -220,6 +221,13 @@
                             </li>
 
                             <!-- User/Login Section -->
+                            {% if demo_readonly %}
+                            <li class="nav-item d-flex align-items-center me-2">
+                                <span class="badge bg-warning text-dark" title="Demo account: all pages visible, all actions disabled">
+                                    <i class="bi bi-eye"></i> Demo (read-only)
+                                </span>
+                            </li>
+                            {% endif %}
                             {% if current_user and current_user.is_authenticated %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
@@ -261,48 +269,22 @@
         </div>
 
         <div class="footer">
+            {% from 'macros/_nspe_notice.html' import nspe_note %}
+            {% if domain_nav.selected and domain_nav.selected.name == 'Engineering' %}
+            {{ nspe_note() }}
+            {% endif %}
             <p>&copy; Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>
+                {# The source-repository link identifies the authors by account name and is
+                   withheld during the anonymous review window. See config.ANONYMOUS_MODE. #}
+                {% if not anonymous_mode %}
                 <span class="mx-2">|</span>
                 <a href="https://github.com/cr625/proethica/issues" target="_blank" rel="noopener">
                     <i class="bi bi-github"></i> Report Issue
                 </a>
+                {% endif %}
             </p>
         </div>
 
-        <!-- Floating feedback button -->
-        <a href="https://forms.gle/sGSis4ghUAE2Cqyx9" target="_blank" rel="noopener"
-           class="feedback-btn" title="Share your feedback">
-            <i class="bi bi-chat-heart"></i>
-        </a>
-        <style>
-            .feedback-btn {
-                position: fixed;
-                bottom: 20px;
-                right: 20px;
-                width: 48px;
-                height: 48px;
-                background: #6c757d;
-                color: white;
-                border-radius: 50%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 1.25rem;
-                text-decoration: none;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-                transition: background 0.2s, transform 0.2s;
-                z-index: 1000;
-            }
-            .feedback-btn:hover {
-                background: #0d6efd;
-                color: white;
-                transform: scale(1.1);
-            }
-        </style>
-        <script>
-            // Add current page to feedback URL
-            document.querySelector('.feedback-btn').href += '?page=' + encodeURIComponent(location.pathname);
-        </script>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
@@ -364,6 +346,32 @@
             });
         });
     </script>
+
+    {% if demo_readonly %}
+    <script>
+        // Demo (read-only) account: server-side decorators reject every
+        // mutation; this guard makes that visible by disabling the submit
+        // controls of mutating forms and intercepting anything that slips
+        // through, so the demo shows affordances without firing them.
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('form[method="post" i], form[method="put" i], form[method="delete" i]').forEach(function (form) {
+                if (form.hasAttribute('data-read-only')) return;
+                form.querySelectorAll('button[type="submit"], input[type="submit"], button:not([type])').forEach(function (btn) {
+                    btn.disabled = true;
+                    btn.title = 'Read-only demo account';
+                    btn.classList.add('opacity-50');
+                });
+            });
+        });
+        document.addEventListener('submit', function (e) {
+            var m = (e.target.getAttribute('method') || 'get').toLowerCase();
+            if (m !== 'get' && !e.target.hasAttribute('data-read-only')) {
+                e.preventDefault();
+                alert('This is a read-only demo account; actions are disabled.');
+            }
+        }, true);
+    </script>
+    {% endif %}
 
     {% block scripts %}
     <script>

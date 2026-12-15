@@ -4,10 +4,9 @@ Unified Pydantic schemas for D-Tuple extraction.
 These schemas reconcile three sources:
 1. Dual extractor dataclasses (app/services/extraction/dual_*_extractor.py)
 2. DB prompt template output_schemas (extraction_prompt_templates table)
-3. Enhanced prompt extraction schemas (NINE_COMPONENT_DEFINITIONS.md)
+3. Enhanced prompt extraction schemas
 
-All schemas are grounded in the D-Tuple formalization D = (R, P, O, S, Rs, A, E, Ca, Cs)
-from Chapter 2 of the dissertation.
+All schemas are grounded in the D-Tuple formalization D = (R, P, O, S, Rs, A, E, Ca, Cs).
 
 Schema structure per concept:
 - Candidate{Concept}Class: new ontology class discovered in case text
@@ -23,16 +22,20 @@ Ontology alignment (v2.3.0):
 Cross-references:
 - Ontology: OntServe/ontologies/proethica-core.ttl (v2.3.0)
 - Intermediate: OntServe/ontologies/proethica-intermediate.ttl
-- Definitions: docs-internal/conferences_submissions/iccbr/NINE_COMPONENT_DEFINITIONS.md
-- D-Tuple formalization: docs-internal/references/chapter2.md Section 2.2.4
 """
 
 from __future__ import annotations
 
+import copy
+import logging
 from enum import Enum
-from typing import Any, Dict, List, Optional
+from typing import Annotated, Any, Dict, List, Literal, Optional
 
-from pydantic import AliasChoices, BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    AliasChoices, BaseModel, ConfigDict, Field, WithJsonSchema, model_validator,
+)
+
+logger = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
@@ -47,6 +50,19 @@ INTERMEDIATE_NS = "http://proethica.org/ontology/intermediate#"
 # Common models
 # ---------------------------------------------------------------------------
 
+#: Snippet-size cap for source_text on the parse models (BaseCandidate /
+#: BaseIndividual). Enforced by Field(max_length=...) at validation time, but
+#: STRIPPED from the LLM-facing structured-output grammar by
+#: _clean_structured_output_node (the Anthropic grammar rejects maxLength), so
+#: a model can emit a longer verbatim quote than the cap. The parse-side clamp
+#: in unified_dual_extractor.parsing._normalize_field_names truncates such a
+#: value to this cap (preserving the full quote in text_references) instead of
+#: letting validation drop the whole item with a string_too_long error.
+#: Keep the Field constraints and this constant in sync
+#: by using the constant in both places.
+SOURCE_TEXT_MAX_LENGTH = 500
+
+
 class MatchDecision(BaseModel):
     """Standardized ontology match decision across all 9 component types.
 
@@ -58,6 +74,104 @@ class MatchDecision(BaseModel):
     matched_label: Optional[str] = None
     confidence: float = 0.0
     reasoning: Optional[str] = None
+
+    @model_validator(mode='before')
+    @classmethod
+    def _fold_empty_strings(cls, data: Any) -> Any:
+        return none_out_empty_optional_strings(cls, data)
+
+
+# ---------------------------------------------------------------------------
+# Structured-outputs-safe open collections
+#
+# The Anthropic structured-outputs grammar rejects additionalProperties with
+# any value other than false, and _clean_structured_output_node (below) closes
+# EVERY object node: additionalProperties=false + required=ALL properties. A
+# plain Dict[str, ...] field therefore compiles to an object node whose only
+# valid instance is {}, so the LLM is structurally forced to emit an empty
+# dict (RoleIndividual.attributes/relationships/additional_relationships
+# would always come back empty). Open-shaped fields must present a fixed-key grammar to the LLM:
+#
+# - list-of-dict fields use a typed item model (see RoleRelationship), whose
+#   model_dump() reproduces the dict shape downstream consumers expect;
+# - open dict fields use KeyValueBag: the LLM-facing schema is an array of
+#   {key, value} pairs while the runtime type stays Dict[str, Any];
+#   fold_key_value_pairs() is the parse-time fold a mode='before'
+#   model_validator applies (see RoleIndividual._fold_attribute_pairs).
+# ---------------------------------------------------------------------------
+
+_KEY_VALUE_PAIRS_JSON_SCHEMA: Dict[str, Any] = {
+    'type': 'array',
+    'items': {
+        'type': 'object',
+        'properties': {
+            'key': {'type': 'string', 'description': 'Attribute name'},
+            'value': {'type': 'string', 'description': 'Attribute value'},
+        },
+    },
+}
+
+#: Runtime Dict[str, Any] whose LLM-facing JSON Schema is an array of
+#: {key, value} pairs (structured-outputs safe; see the note above).
+KeyValueBag = Annotated[
+    Dict[str, Any], WithJsonSchema(_KEY_VALUE_PAIRS_JSON_SCHEMA)
+]
+
+
+def fold_key_value_pairs(value: Any) -> Any:
+    """Fold a ``[{'key': k, 'value': v}, ...]`` list into ``{k: v}``.
+
+    Parse-time companion to KeyValueBag: the LLM emits the array shape, the
+    runtime field stays a dict. Any non-list value (an already-dict payload
+    from old temp rows or non-structured paths) passes through unchanged;
+    non-dict list items and empty keys are skipped.
+    """
+    if not isinstance(value, list):
+        return value
+    folded: Dict[str, Any] = {}
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        key = str(item.get('key', '') or '').strip()
+        if not key:
+            continue
+        folded[key] = item.get('value', '')
+    return folded
+
+
+def none_out_empty_optional_strings(model_cls: type[BaseModel], data: Any) -> Any:
+    """Fold ``""`` back to None for fields whose declared default is None.
+
+    Parse-time companion to the Optional[str] null-branch collapse in
+    _clean_structured_output_node: the LLM-facing grammar types optional
+    strings as plain ``string`` (no null branch), so under structured outputs
+    the model emits ``""`` for absent. This restores None so downstream
+    consumers (storage, commit bridge, ``is not None`` checks) see the same
+    values as the free-form path. Only fields with an explicit None default
+    are touched; required fields and ``""``-defaulted fields (identifier,
+    quote) keep empty strings. Runs in mode='before' validators, so alias
+    keys must be checked alongside field names.
+    """
+    if not isinstance(data, dict):
+        return data
+    for name, field in model_cls.model_fields.items():
+        if field.default is not None:  # PydanticUndefined (required) included
+            continue
+        keys = {name}
+        if field.alias:
+            keys.add(field.alias)
+        validation_alias = field.validation_alias
+        if isinstance(validation_alias, str):
+            keys.add(validation_alias)
+        elif isinstance(validation_alias, AliasChoices):
+            keys.update(
+                choice for choice in validation_alias.choices
+                if isinstance(choice, str)
+            )
+        for key in keys:
+            if data.get(key) == '':
+                data[key] = None
+    return data
 
 
 class BaseCandidate(BaseModel):
@@ -74,13 +188,14 @@ class BaseCandidate(BaseModel):
         validation_alias=AliasChoices('text_references', 'examples_from_case'),
         description="Direct quotes from case text where this concept appears",
     )
-    source_text: Optional[str] = Field(None, max_length=500)
+    source_text: Optional[str] = Field(None, max_length=SOURCE_TEXT_MAX_LENGTH)
     confidence: float = Field(0.0, ge=0.0, le=1.0)
-    importance: Optional[str] = Field(
-        None,
-        description="Extraction priority: high, medium, low",
-    )
     match_decision: MatchDecision = Field(default_factory=MatchDecision)
+
+    @model_validator(mode='before')
+    @classmethod
+    def _fold_empty_strings(cls, data: Any) -> Any:
+        return none_out_empty_optional_strings(cls, data)
 
 
 class BaseIndividual(BaseModel):
@@ -92,11 +207,7 @@ class BaseIndividual(BaseModel):
         default_factory=list,
         description="Direct quotes from case text where this individual appears",
     )
-    importance: Optional[str] = Field(
-        None,
-        description="Extraction priority: high, medium, low",
-    )
-    source_text: Optional[str] = Field(None, max_length=500)
+    source_text: Optional[str] = Field(None, max_length=SOURCE_TEXT_MAX_LENGTH)
     confidence: float = Field(0.0, ge=0.0, le=1.0)
     match_decision: MatchDecision = Field(default_factory=MatchDecision)
 
@@ -106,6 +217,7 @@ class BaseIndividual(BaseModel):
         """Map common LLM field name variants to the expected names."""
         if not isinstance(data, dict):
             return data
+        none_out_empty_optional_strings(cls, data)
         # identifier / name can come from 'label'
         if not data.get('identifier') and not data.get('name'):
             data['identifier'] = data.get('label', '')
@@ -121,7 +233,7 @@ class BaseIndividual(BaseModel):
 # R (Roles) -- Contextual Grounding
 # ---------------------------------------------------------------------------
 # "Professional positions with associated duties, responsibilities, and
-#  decision-making authority" (Chapter 2, Table 2.1)
+#  decision-making authority"
 # BFO: bfo:0000023 (role)
 # Ontology: ProfessionalRole (ProviderClient, ProfessionalPeer,
 #   EmployerRelationship, PublicResponsibility), ParticipantRole, StakeholderRole
@@ -129,49 +241,170 @@ class BaseIndividual(BaseModel):
 # ---------------------------------------------------------------------------
 
 class RoleCategory(str, Enum):
-    """proethica-intermediate.ttl Role subclass hierarchy.
+    """The four RELATIONAL identity-role categories, a selection from the Kong et al. (2020)
+    audience-category inventory.
 
-    Kong et al. (2020) identity role categories (professional roles)
-    plus participant/stakeholder distinction.
+    A role's relational archetype is edge-PRIMARY: it is materialized at commit from the actor edge
+    the role bears (hasClient -> ProviderClientRole, professionalPeerOf -> ProfessionalPeerRole,
+    employedBy -> EmployerRelationshipRole, owesDutyToward -> PublicResponsibilityRole). role_category
+    is the FALLBACK relational signal, used only when no actor edge is extracted (the edge wins on
+    conflict). It is nullable (a role may bear no relational category) and is a commit routing input,
+    not stored as a literal. Participant and stakeholder are occupational, not relational: the
+    occupational professional/participant axis is carried by role_kind.
     """
     provider_client = "provider_client"
     professional_peer = "professional_peer"
     employer_relationship = "employer_relationship"
     public_responsibility = "public_responsibility"
+
+
+class RoleKind(str, Enum):
+    """The occupational professional/participant backstop.
+
+    Drives ProfessionalRole vs ParticipantRole typing when the ontology-driven occupational resolver
+    matches no head (e.g. a novel label such as "Affected Citizen"). Omitted when the case text does
+    not state the judgment, so absence represents the unstated case, in which the backstop stays
+    silent. A commit routing input, not stored as a literal.
+    """
+    professional = "professional"
     participant = "participant"
-    stakeholder = "stakeholder"
+
+
+class RoleRelationship(BaseModel):
+    """One typed relationship edge borne by a role individual.
+
+    Fixed-key item model for RoleIndividual.relationships and additional_relationships. A
+    ``Dict[str, str]`` item would compile to an empty-only object node under the structured-outputs
+    cleaner (see the KeyValueBag note above). ``model_dump()`` of this model yields exactly the
+    ``{type, target, quote}`` dict the storage layer stringifies and the commit bridge
+    (ontserve_commit_service) ``ast.literal_eval``s back.
+    """
+    model_config = ConfigDict(populate_by_name=True)
+
+    type: str = Field(
+        ..., validation_alias=AliasChoices('type', 'relation'),
+        description="Relationship type, e.g. employedBy, clientOf, professionalPeerOf",
+    )
+    target: str = Field(
+        ..., validation_alias=AliasChoices('target', 'to'),
+        description="Name of the target role-bearer",
+    )
+    quote: str = Field(
+        '', description="Verbatim case quote stating the relationship",
+    )
 
 
 class CandidateRoleClass(BaseCandidate):
-    """A new role class discovered in case text."""
+    """A new role class discovered in case text.
+
+    role_category is the nullable relational fallback (the four Kong categories; the relational
+    archetype is edge-primary at commit) and role_kind is the occupational professional/participant
+    backstop. Obligations and principles of a role are not class fields: they are R->P->O routing
+    inputs owned by the dedicated R->P->O pass, materialized as the hasObligation/adheresToPrinciple
+    edges.
+    """
     role_category: Optional[RoleCategory] = None
-    distinguishing_features: List[str] = Field(default_factory=list)
-    professional_scope: Optional[str] = None
-    obligations_generated: List[str] = Field(
+    role_kind: Optional[RoleKind] = None
+    # Structured role-class attributes; populated by the Roles prompt.
+    distinguishing_features: List[str] = Field(
         default_factory=list,
-        description="Obligations this role generates (R->O linkage)"
-    )
+        description="What makes this role distinct from related roles")
+    professional_scope: Optional[str] = Field(
+        None, description="Areas of responsibility and authority")
+    typical_qualifications: List[str] = Field(
+        default_factory=list,
+        description="Required education, licensing, and experience")
+    associated_virtues: List[str] = Field(
+        default_factory=list,
+        description="Virtues or qualities expected of this role (professional roles)")
 
 
 class RoleIndividual(BaseIndividual):
     """A specific person or entity filling a role in the case."""
     name: str = Field("", description="Person/entity identifier")
+    actor: Optional[str] = Field(
+        None,
+        description=(
+            "The stable underlying agent this role facet belongs to, e.g. "
+            "'Engineer A', 'Owner', 'City of X'. The SAME actor seen in a "
+            "different section under a different role facet must reuse this "
+            "exact value. Used to mint one proeth-core:Agent per actor that "
+            "bears each facet via hasRole; do not invent a parallel actor for "
+            "someone already identified in an earlier section."
+        ),
+    )
     role_class: str = Field(
         "", description="Role class label or URI",
         alias="instance_of",
     )
     role_category: Optional[RoleCategory] = Field(
-        None, description="Kong framework category for this individual"
+        None, description="The relational Kong category for this individual (the four relational "
+                          "archetypes; nullable). Relational typing is edge-primary at commit; this "
+                          "is the fallback used only when no actor edge is extracted. A routing input."
     )
-    attributes: Dict[str, Any] = Field(
+    role_kind: Optional[RoleKind] = Field(
+        None, description="The occupational professional/participant backstop; drives "
+                          "ProfessionalRole/ParticipantRole typing when the occupational resolver matches "
+                          "no head. Omitted when unstated (three-state via absence). A routing input."
+    )
+    # Professional-role bearer data (ProfessionalRolePropertyShape). Extract only for a PROFESSIONAL
+    # role-bearer (engineer/architect/...); a participant/stakeholder role-bearer has none of these.
+    license: Optional[str] = Field(None, description="Professional license / licensure")
+    specialty: Optional[str] = Field(None, description="Area of specialisation")
+    experience_level: Optional[str] = Field(None, description="Professional experience")
+    employer: Optional[str] = Field(None, description="Employer / affiliation")
+    technical_background: Optional[str] = Field(None, description="Technical background")
+    attributes: KeyValueBag = Field(
         default_factory=dict,
-        description="Qualifications, experience, credentials"
+        description="Overflow bag of {key, value} pairs for case-specific bearer attributes outside the named fields above"
     )
-    relationships: List[Dict[str, str]] = Field(
+    relationships: List[RoleRelationship] = Field(
         default_factory=list,
         description="Employment, collaboration, client relationships"
     )
+    additional_relationships: List[RoleRelationship] = Field(
+        default_factory=list,
+        description="Overflow bag: relationships the case states that fit NO controlled relationship type; "
+                    "each {type, target, quote}. Staged (not mapped to a controlled edge) for periodic review "
+                    "and possible promotion to a real ontology property."
+    )
+    # Active obligations and ethical tensions are not fields here: they are R->P->O routing inputs
+    # owned by the dedicated R->P->O pass and the obligation-layer defeasibility edges, materialized
+    # as first-class edges rather than stored as per-individual role literals.
     case_involvement: Optional[str] = None
+    # Routing input for the D-TELEO rule: the obligation(s) a PROFESSIONAL role
+    # generates, named as the case states them. role_kind professional with none named is
+    # rejected by role_checks.reject_unsupported_professional. Not stored as a literal (classified
+    # RELATION in field_classification, so the commit emitter skips it); the hasObligation edges
+    # themselves are derived by the R->P->O pass.
+    generates_obligations: List[str] = Field(
+        default_factory=list,
+        description="Obligation(s) this professional role generates, as the case states them; "
+                    "required for role_kind professional (a routing input, not stored)",
+    )
+
+    @model_validator(mode='before')
+    @classmethod
+    def _fold_attribute_pairs(cls, data: Any) -> Any:
+        """Fold structured-output [{'key','value'}] attribute pairs into the runtime dict.
+
+        The LLM-facing schema for ``attributes`` is the KeyValueBag pair array
+        (a plain dict compiles to an empty-only object under the structured-
+        outputs cleaner); an incoming dict (old temp rows, non-structured
+        paths) passes through unchanged.
+        """
+        if isinstance(data, dict) and isinstance(data.get('attributes'), list):
+            data['attributes'] = fold_key_value_pairs(data['attributes'])
+        if isinstance(data, dict) and 'generates_obligations' in data:
+            # A bare string (the one-duty case on the free-form fallback path, where no grammar
+            # enforces the array) is one entry and a null is no entry; neither is a validation
+            # error that drops the whole role individual.
+            value = data['generates_obligations']
+            if value is None:
+                data['generates_obligations'] = []
+            elif isinstance(value, str):
+                data['generates_obligations'] = [value] if value.strip() else []
+        return data
 
 
 class RoleExtractionResult(BaseModel):
@@ -192,10 +425,7 @@ class RoleExtractionResult(BaseModel):
 # ---------------------------------------------------------------------------
 
 class PrincipleCategory(str, Enum):
-    """proethica-intermediate.ttl Principle subclass hierarchy.
-
-    Chapter 2.2.2 literature analysis.
-    """
+    """proethica-intermediate.ttl Principle subclass hierarchy."""
     fundamental_ethical = "fundamental_ethical"
     professional_virtue = "professional_virtue"
     relational = "relational"
@@ -203,28 +433,17 @@ class PrincipleCategory(str, Enum):
 
 
 class CandidatePrincipleClass(BaseCandidate):
-    """A new principle class discovered in case text."""
+    """A new principle class discovered in case text.
+
+    principle_category drives the four-kind subClassOf typing when a new leaf is minted and the
+    canonical leaf label (BaseCandidate.label) becomes the rdf:type. extensional_cases is an optional
+    class-mint field (McLaren extensional grounding).
+    """
     principle_category: Optional[PrincipleCategory] = None
-    abstract_nature: Optional[str] = Field(
-        None, description="Ethical foundation (McLaren open-textured terms)"
-    )
-    extensional_examples: List[str] = Field(
+    extensional_cases: List[str] = Field(
         default_factory=list,
-        description="Concrete application examples (McLaren extensional definition)"
-    )
-    value_basis: Optional[str] = Field(
-        None, description="Core moral value grounding the principle"
-    )
-    operationalization: Optional[str] = Field(
-        None, description="How the principle is made concrete (Coeckelbergh)"
-    )
-    derived_obligations: List[str] = Field(
-        default_factory=list,
-        description="Obligations derived from this principle (P->O linkage)"
-    )
-    potential_conflicts: List[str] = Field(
-        default_factory=list,
-        description="Principles this may conflict with (Taddeo balancing)"
+        validation_alias=AliasChoices('extensional_cases', 'extensional_examples'),
+        description="Class-level prior cases that instantiate the principle (McLaren extensional grounding); optional class-mint field"
     )
 
 
@@ -253,6 +472,33 @@ class PrincipleIndividual(BaseIndividual):
         None, description="How the tension was resolved"
     )
 
+    @model_validator(mode='before')
+    @classmethod
+    def _reject_orphan_tension_resolution(cls, data: Any) -> Any:
+        """Reject a populated tension_resolution whose balancing_with is empty.
+
+        The prompt's BALANCING CHECK calls the pair incomplete: a resolution names a tension
+        whose other side went unrecorded (for example, a facts pass that emits tension_resolution
+        "Unresolved in the facts ..." with no balancing_with). The incomplete value is dropped
+        (set to None) and logged; the individual itself is kept, since the value record of the
+        principle is sound and the facts pass is meant to leave the resolution empty.
+        """
+        if not isinstance(data, dict):
+            return data
+        resolution = data.get('tension_resolution')
+        balancing = data.get('balancing_with')
+        if isinstance(balancing, str):
+            # a single competing value emitted as a bare string is one entry, not a type error
+            balancing = [balancing] if balancing.strip() else []
+            data['balancing_with'] = balancing
+        populated = isinstance(resolution, str) and resolution.strip()
+        if populated and not balancing:
+            logger.warning(
+                "PrincipleIndividual %r: tension_resolution %r rejected (balancing_with is empty)",
+                data.get('identifier') or data.get('name') or data.get('label'), resolution)
+            data['tension_resolution'] = None
+        return data
+
 
 class PrincipleExtractionResult(BaseModel):
     """Top-level LLM output for principle extraction."""
@@ -267,7 +513,7 @@ class PrincipleExtractionResult(BaseModel):
 # BFO: iao:0000033 (directive information entity)
 # Ontology: DisclosureObligation, SafetyObligation, CompetenceObligation,
 #   ConfidentialityObligation, ReportingObligation, CollegialObligation,
-#   LegalObligation, EthicalObligation
+#   AttributionObligation, LegalObligation, EthicalObligation
 # Literature: Dennis et al. (specification requirements), Anderson (duty
 #   quantification), Donohue (ICBO 2017, DIE classification)
 # ---------------------------------------------------------------------------
@@ -284,21 +530,12 @@ class ObligationType(str, Enum):
     confidentiality = "confidentiality"
     reporting = "reporting"
     collegial = "collegial"
+    # attribution: the NSPE III.9 credit duty (give credit for engineering work, incl.
+    # tool-assisted content). Without this value the duty forks between disclosure and a
+    # minted near-duplicate class.
+    attribution = "attribution"
     legal = "legal"
     ethical = "ethical"
-
-
-class EnforcementLevel(str, Enum):
-    """Deontic modality (orthogonal to obligation type).
-
-    Maps to ontology: mandatory -> MandatoryObligation,
-    conditional -> ConditionalObligation, prima_facie -> PrimaFacieObligation,
-    defeasible -> DefeasibleObligation.
-    """
-    mandatory = "mandatory"
-    defeasible = "defeasible"
-    conditional = "conditional"
-    prima_facie = "prima_facie"
 
 
 class ComplianceStatus(str, Enum):
@@ -309,19 +546,14 @@ class ComplianceStatus(str, Enum):
 
 
 class CandidateObligationClass(BaseCandidate):
-    """A new obligation class discovered in case text."""
+    """A new obligation class discovered in case text.
+
+    obligation_type drives the subClassOf core:Obligation typing; derived_from_principle is stored
+    and fed to the dedicated R->P->O pass as grounding for the O->P edge.
+    """
     obligation_type: Optional[ObligationType] = None
-    enforcement_level: Optional[EnforcementLevel] = None
     derived_from_principle: Optional[str] = Field(
         None, description="Source principle (P->O linkage)"
-    )
-    violation_consequences: Optional[str] = None
-    stakeholders_affected: List[str] = Field(default_factory=list)
-    monitoring_criteria: Optional[str] = Field(
-        None, description="How fulfillment is assessed (Dennis et al. verifiability)"
-    )
-    nspe_reference: Optional[str] = Field(
-        None, description="Code provision reference (e.g., 'III.4')"
     )
 
 
@@ -329,14 +561,17 @@ class ObligationIndividual(BaseIndividual):
     """A specific obligation instance in the case."""
     obligation_class: str = Field("", description="Obligation class label or URI", alias="instance_of")
     obligated_party: Optional[str] = Field(
-        None, description="Who bears the obligation (Dennis: 'by whom')"
+        None, description="Who bears the obligation (the by-whom slot of the Richardson 1990 specification scheme, adopted by Dennis et al. 2016); resolves to the obligatedParty edge"
     )
     obligation_statement: Optional[str] = Field(
         None, description="The specific duty statement"
     )
+    derived_from_principle: Optional[str] = Field(
+        None, description="Principle the duty operationalizes (the P side of R->P->O; fed to the dedicated R->P->O pass, which derives the derivedFromPrinciple edge at commit)"
+    )
     case_context: Optional[str] = None
     temporal_scope: Optional[str] = Field(
-        None, description="When the obligation applies (Dennis: 'when')"
+        None, description="When the obligation applies (the conditional-applicability slot; Dennis et al. 2016 model obligations as condition-dependent)"
     )
     compliance_status: Optional[ComplianceStatus] = None
 
@@ -351,7 +586,7 @@ class ObligationExtractionResult(BaseModel):
 # S (States) -- Contextual Grounding
 # ---------------------------------------------------------------------------
 # "Situational context including facts, environmental conditions, and
-#  system status" (Chapter 2, Table 2.1)
+#  system status"
 # BFO: bfo:0000020 (specifically dependent continuant)
 # Ontology groups: conflict (ConflictOfInterest, CompetingDuties),
 #   risk (PublicSafetyAtRisk, EnvironmentalHazard),
@@ -366,19 +601,25 @@ class ObligationExtractionResult(BaseModel):
 # ---------------------------------------------------------------------------
 
 class StateCategory(str, Enum):
-    """proethica-intermediate.ttl State groupings.
+    """The closed nine CONTENT archetypes of a state.
 
-    Jones (1991) moral intensity factors, extended with ontology groups.
+    A state's kind is a classification of the condition's CONTENT in the world, explicitly NOT the
+    activatesObligation relation the edge layer records: a RiskState is hazard exposure, an
+    EpistemicState is the agent's knowledge condition (the epistemic condition of responsibility),
+    a ConflictOfInterestState is a clash of duties, a DisclosureState is an information-disclosure
+    condition. Each archetype is subClassOf core:State; a discovered compound class chains through
+    its archetype. Grounding: Berreby et al. (2017) Event-Calculus fluents, with Jones (1991) moral
+    intensity carried separately as urgency_level (a state attribute), not as the typing axis.
     """
-    conflict = "conflict"
+    epistemic = "epistemic"
     risk = "risk"
     competence = "competence"
-    relationship = "relationship"
-    information = "information"
     emergency = "emergency"
+    conflict_of_interest = "conflict_of_interest"
     regulatory = "regulatory"
     temporal = "temporal"
     resource = "resource"
+    disclosure = "disclosure"
 
 
 class PersistenceType(str, Enum):
@@ -398,8 +639,8 @@ class CandidateStateClass(BaseCandidate):
     """A new state class discovered in case text."""
     state_category: Optional[StateCategory] = None
     persistence_type: Optional[PersistenceType] = Field(
-        PersistenceType.inertial,
-        description="Berreby fluent classification"
+        None,
+        description="Berreby fluent classification (inertial or non_inertial); omit when the text does not support a judgment. An omission is not stored, so a committed inertial value always means the model judged it inertial."
     )
     activation_conditions: List[str] = Field(
         default_factory=list,
@@ -446,54 +687,77 @@ class StateExtractionResult(BaseModel):
 # Rs (Resources) -- Contextual Grounding
 # ---------------------------------------------------------------------------
 # "Accumulated professional knowledge including codes, precedents, and
-#  practices" (Chapter 2, Table 2.1)
+#  practices"
 # BFO: iao:0000030 (information content entity)
-# Ontology: ProfessionalCode, CasePrecedent, ExpertInterpretation,
-#   TechnicalStandard, LegalResource, DecisionTool, ReferenceMaterial
-# Literature: McLaren (precedents), Davis & Frankel (codes), Harris et al.
+# Ontology: EthicalCode (subClassOf Guideline), TechnicalStandard,
+#   CasePrecedent, LegalResource, ReferenceMaterial
+# Literature: McLaren (precedents), Davis and Frankel (codes), Harris et al.
 # ---------------------------------------------------------------------------
 
 class ResourceCategory(str, Enum):
-    """proethica-intermediate.ttl Resource subclass hierarchy.
+    """The closed five SOURCE KINDS of a resource.
 
-    McLaren/Frankel professional knowledge typology.
+    The canonical identity of a resource is its source kind; topic, who-used, and which-document
+    are context, not class identity. ethical_code, a profession's code of ethics as a document, is
+    typed EthicalCode subClassOf Guideline subClassOf Resource; the other four subClassOf Resource.
     """
-    professional_code = "professional_code"
-    case_precedent = "case_precedent"
-    expert_interpretation = "expert_interpretation"
+    ethical_code = "ethical_code"
     technical_standard = "technical_standard"
+    case_precedent = "case_precedent"
     legal_resource = "legal_resource"
-    decision_tool = "decision_tool"
     reference_material = "reference_material"
 
 
 class CandidateResourceClass(BaseCandidate):
-    """A new resource class discovered in case text."""
+    """A new resource class discovered in case text.
+
+    The source kind (resource_category) is the canonical class identity and drives the five-kind
+    subClassOf typing.
+    """
     resource_category: Optional[ResourceCategory] = None
-    authority_source: Optional[str] = Field(
-        None, description="Creator or maintaining body"
-    )
-    extensional_function: Optional[str] = Field(
-        None, description="How the resource functions in professional practice (McLaren)"
-    )
-    usage_context: List[str] = Field(
-        default_factory=list, description="Contexts where this resource type is used"
-    )
 
 
 class ResourceIndividual(BaseIndividual):
-    """A specific resource instance in the case."""
+    """A specific resource instance in the case.
+
+    document_title and topic are literals; used_by (the Facts-section reliance signal) resolves to
+    availableTo and cited_by (the Discussion-section authority signal) resolves to citedByAgent;
+    provision_codes are kept as literals and each resolvable code is materialized as a
+    containsProvision edge to the nspe# CodeProvision at commit.
+    """
     resource_class: str = Field("", description="Resource class label or URI", alias="instance_of")
     document_title: Optional[str] = Field(
         None, description="Official document/resource name"
     )
-    created_by: Optional[str] = None
-    version: Optional[str] = None
-    used_by: Optional[str] = Field(
-        None, description="Who used this resource in the case"
+    topic: Optional[str] = Field(
+        None, description="Subject the resource addresses (proeth:topic datatype property)"
     )
-    used_in_context: Optional[str] = Field(
-        None, description="How the resource was applied"
+    used_by: Optional[str] = Field(
+        None, description="Case actor who relied on the resource (Facts signal); resolves to the availableTo edge"
+    )
+    cited_by: Optional[str] = Field(
+        None, description="Agent who cited the resource as authority (Discussion signal); resolves to the citedByAgent edge"
+    )
+    provision_codes: List[str] = Field(
+        default_factory=list,
+        description="For a code/regulation, provision code(s) cited (e.g. 'I.1'); kept as a literal, and each resolvable code is materialized as a containsProvision edge to the nspe# CodeProvision at commit"
+    )
+
+
+class CaseDocument(BaseIndividual):
+    """A document of the case events: a report, a data set, drawings, inspection records, or
+    photographs that a participant produces, holds, or consults (proeth:CaseDocument, an IAO
+    information content entity outside the nine components and disjoint with Resource). Returned
+    by the resources pass in its case_documents array and stored under the case_documents
+    extraction type; held_by resolves to the heldBy edge at commit. It carries no class: the type
+    is always proeth:CaseDocument, so the match_decision stays unused.
+    """
+    description: str = Field(
+        "", description="What the document records, as the case states it"
+    )
+    held_by: List[str] = Field(
+        default_factory=list,
+        description="Case actors who produce, hold, or consult the document; resolves to the heldBy edge"
     )
 
 
@@ -501,6 +765,7 @@ class ResourceExtractionResult(BaseModel):
     """Top-level LLM output for resource extraction."""
     new_resource_classes: List[CandidateResourceClass] = Field(default_factory=list)
     resource_individuals: List[ResourceIndividual] = Field(default_factory=list)
+    case_documents: List[CaseDocument] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -508,17 +773,19 @@ class ResourceExtractionResult(BaseModel):
 # ---------------------------------------------------------------------------
 # "Volitional professional interventions that carry ethical weight"
 # BFO: bfo:0000015 (process)
-# Ontology: CommunicationAction, PreventionAction, MaintenanceAction,
-#   PerformanceAction, EvaluationAction, CollaborationAction, CreationAction,
-#   MonitoringAction (+ sub-types: Decision, DisclosureAction, CompetenceAction)
-# Literature: Sarmiento (volitional nature), Bonnemains (multi-framework),
-#   Govindarajulu (intentional status), Allen (interval algebra)
+# Ontology: Action is BARE (no subtype); individuals type directly to
+#   proeth-core:Action
+# Literature: Sarmiento (an action follows from a volition), Bonnemains
+#   (multi-framework), Govindarajulu (intentional status), Allen (interval algebra)
 # ---------------------------------------------------------------------------
 
 class ActionCategory(str, Enum):
-    """proethica-intermediate.ttl Action subclass hierarchy.
+    """Topical action labels with NO intermediate subclass mapping.
 
-    First-level subclasses of proeth-core:Action.
+    The CATEGORY_TO_ONTOLOGY_IRI actions map is deliberately empty and the resolver falls back to
+    bare proeth-core:Action for every value. The enum is kept because
+    CandidateActionClass.action_category is a live field (mirror/typing axis), but no value routes
+    to a subclass.
     """
     communication = "communication"
     prevention = "prevention"
@@ -531,61 +798,94 @@ class ActionCategory(str, Enum):
 
 
 class CandidateActionClass(BaseCandidate):
-    """A new action class discovered in case text."""
+    """A new action class discovered in case text.
+
+    Step-3 temporal dynamics commits no action *class* rows (``storage_type='class'``), only
+    individuals via the LangGraph path. This candidate-class model keeps the interface of Steps 1-2
+    and is not populated by the temporal pass.
+
+    The field set is kept small so the actions structured-output grammar fits the Anthropic
+    compiled-grammar limit (see ``unified_dual_extractor/llm_calls.py``). Actions carry no subtype,
+    and the action-obligation linkage is the fulfills/violates/raises edge of the action individual,
+    not a class field. action_category is the typing axis the commit service reads (it falls back to
+    bare proeth-core:Action when absent).
+    """
     action_category: Optional[ActionCategory] = None
-    volitional_nature: Optional[str] = Field(
-        None,
-        description="How this reflects deliberate professional choice (Sarmiento)"
-    )
-    professional_context: Optional[str] = None
-    obligations_fulfilled: List[str] = Field(
-        default_factory=list,
-        description="Obligations this action type fulfills (A->O linkage)"
-    )
-    causal_implications: List[str] = Field(
-        default_factory=list,
-        description="Consequences of this action type"
-    )
-    temporal_constraints: List[str] = Field(
-        default_factory=list,
-        description="Timing requirements for this action type"
-    )
 
 
-class ActionIndividual(BaseIndividual):
-    """A specific action instance in the case."""
-    action_class: str = Field("", description="Action class label or URI", alias="instance_of")
-    performed_by: Optional[str] = Field(
-        None, description="Who performed the action"
+class ActionIndividual(BaseModel):
+    """A specific action instance in the case.
+
+    Mirrors the emitted vocabulary. Step-3 temporal dynamics does NOT validate through this model:
+    actions are produced by the LangGraph temporal pass and serialized directly to ``proeth:``
+    JSON-LD by ``app/services/temporal_dynamics/utils/rdf_converter.convert_action_to_rdf``. The
+    committed JSON-LD (``temporary_rdf_storage.rdf_json_ld`` for
+    ``extraction_type='temporal_dynamics_enhanced'``, ``entity_type='actions'``) is the canonical
+    ground truth; this model mirrors those keys via aliases so it can round-trip committed output.
+    Scenario narrative metadata is not extracted: it is derived from the committed entities when a
+    scenario is generated.
+    """
+    model_config = ConfigDict(populate_by_name=True, extra='allow')
+
+    # JSON-LD framing
+    id: Optional[str] = Field(None, alias="@id")
+    type: str = Field("proeth:Action", alias="@type")
+    label: Optional[str] = Field(None, alias="rdfs:label")
+
+    # Core descriptive fields (always emitted)
+    description: Optional[str] = Field(None, alias="proeth:description")
+    has_agent: Optional[str] = Field(None, alias="proeth:hasAgent")
+    event_role_context: Optional[str] = Field(None, alias="proeth:eventRoleContext")
+    temporal_marker: Optional[str] = Field(None, alias="proeth:temporalMarker")
+    # Modality: "performed" when the case narrates the agent doing or omitting the
+    # act; "prescribed" when the act is one the Board says the agent must, must not, or cannot
+    # ethically do (a holding stated in the discussion), so that a Board holding such as "cannot
+    # ethically acquiesce" is not stored as a performed Action. Set by the model and confirmed by happening_checks.classify_action_modality.
+    modality: Optional[Literal['performed', 'prescribed']] = Field(None, alias="proeth:modality")
+
+    # Intention block
+    has_mental_state: Optional[str] = Field(None, alias="proeth:hasMentalState")
+    intended_outcome: Optional[str] = Field(None, alias="proeth:intendedOutcome")
+    foreseen_unintended_effects: List[str] = Field(
+        default_factory=list, alias="proeth:foreseenUnintendedEffects"
     )
-    performed_on: Optional[str] = Field(
-        None, description="What/who the action was performed on"
-    )
-    temporal_interval: Optional[str] = Field(
-        None, description="Allen interval algebra interval"
-    )
-    sequence_order: Optional[int] = None
-    causal_triggers: List[str] = Field(
-        default_factory=list,
-        description="Events/actions that triggered this action"
-    )
-    causal_results: List[str] = Field(
-        default_factory=list,
-        description="Events/states resulting from this action"
-    )
-    obligations_fulfilled: List[str] = Field(
-        default_factory=list,
-        description="Specific obligations fulfilled (A->O linkage)"
-    )
-    constraints_respected: List[str] = Field(
-        default_factory=list,
-        description="Constraints this action respects (A->Cs linkage)"
-    )
-    capabilities_required: List[str] = Field(
-        default_factory=list,
-        description="Capabilities needed for this action (A->Ca linkage)"
-    )
-    case_context: Optional[str] = None
+
+    # Ethical context
+    fulfills_obligation: List[str] = Field(default_factory=list, alias="proeth:fulfillsObligation")
+    violates_obligation: List[str] = Field(default_factory=list, alias="proeth:violatesObligation")
+    guided_by_principle: List[str] = Field(default_factory=list, alias="proeth:guidedByPrinciple")
+    # Competing priorities have no field here: tension between duties is captured by the
+    # defeasibility edges.
+
+    # Professional context
+    within_competence: Optional[bool] = Field(None, alias="proeth:withinCompetence")
+    # Literal-only at commit: redirected to the proeth:requiresCapabilityText kept
+    # literal; no Action-domain edge family exists (the O->Ca direction is carried by
+    # requires_capability_edges from the Capability side). See intermediate.ttl
+    # requiresCapabilityText.
+    requires_capability: List[str] = Field(default_factory=list, alias="proeth:requiresCapability")
+    # Case documents the action consults, produces, or relies on (names from the case's
+    # CaseDocument list); resolved by document_use_edges to proeth:usesDocument edges.
+    uses_document: List[str] = Field(default_factory=list, alias="proeth:usesDocument")
+
+    # Mirror fields for committed-output round-tripping
+    text_references: List[str] = Field(default_factory=list, alias="proeth:textReferences")
+    agents: List[str] = Field(default_factory=list, alias="proeth:agents")
+    agent_relation: Optional[str] = Field(None, alias="proeth:agentRelation")
+
+    # Fluent transitions + OWL-Time extent (Event Calculus)
+    initiates: List[str] = Field(default_factory=list, alias="proeth:initiates")
+    terminates: List[str] = Field(default_factory=list, alias="proeth:terminates")
+    temporal_extent: Optional[str] = Field(None, alias="proeth:temporalExtent")
+
+    # Added by the wired temporal_sequence / obligation apply-hooks at commit time
+    raises_obligation: List[str] = Field(default_factory=list, alias="proeth:raisesObligation")
+    temporal_sequence: Optional[int] = Field(None, alias="proeth:temporalSequence")
+
+    @model_validator(mode='before')
+    @classmethod
+    def _fold_empty_strings(cls, data: Any) -> Any:
+        return none_out_empty_optional_strings(cls, data)
 
 
 class ActionExtractionResult(BaseModel):
@@ -599,91 +899,70 @@ class ActionExtractionResult(BaseModel):
 # ---------------------------------------------------------------------------
 # "Occurrences originating outside agent control that affect evaluation"
 # BFO: bfo:0000015 (process)
-# Ontology: CrisisEvent, ComplianceEvent, ConflictEvent, ProjectEvent,
-#   SafetyEvent, EvaluationEvent, DiscoveryEvent, ChangeEvent
-#   (+ sub-types: Violation, EmergencyEvent, DeadlineEvent, SafetyIncident)
+# Ontology: the three core ORIGIN subclasses (AgentCausedEvent /
+#   ExogenousEvent / AutomaticEvent), routed from the event_type signal
 # Literature: Berreby (automatic events, Event Calculus), Arkin (emergency
 #   overrides), Almpani (obligation dynamics)
 # ---------------------------------------------------------------------------
 
-class EventCategory(str, Enum):
-    """proethica-intermediate.ttl Event subclass hierarchy.
-
-    First-level subclasses of proeth-core:Event.
-    """
-    crisis = "crisis"
-    compliance = "compliance"
-    conflict = "conflict"
-    project = "project"
-    safety = "safety"
-    evaluation = "evaluation"
-    discovery = "discovery"
-    change = "change"
-
-
-class CausalPosition(str, Enum):
-    """Position in the causal chain (orthogonal to event category)."""
-    trigger = "trigger"
-    intermediate = "intermediate"
-    outcome = "outcome"
-
-
 class CandidateEventClass(BaseCandidate):
-    """A new event class discovered in case text."""
-    event_category: Optional[EventCategory] = None
-    automatic_nature: Optional[str] = Field(
-        None,
-        description="How this occurs without volitional agency (Berreby automatic events)"
-    )
-    ethical_salience: Optional[str] = Field(
-        None, description="Why this event is ethically significant"
-    )
-    causal_position: Optional[CausalPosition] = None
-    constraint_activation: List[str] = Field(
-        default_factory=list,
-        description="Constraints this event activates (E->Cs linkage)"
-    )
-    obligation_transformation: Optional[str] = Field(
-        None, description="How this event changes obligations (E->O linkage)"
-    )
-    state_transitions: List[str] = Field(
-        default_factory=list,
-        description="State changes this event causes (E->S linkage)"
-    )
+    """A new event class discovered in case text.
+
+    As with :class:`CandidateActionClass`, Step 3 commits no event *class* rows; the LangGraph
+    temporal pass emits individuals only. Events are origin-typed light individuals, and this pass
+    mints no event classes.
+    """
+    pass
 
 
-class EventIndividual(BaseIndividual):
-    """A specific event instance in the case."""
-    event_class: str = Field("", description="Event class label or URI", alias="instance_of")
-    occurred_to: Optional[str] = Field(
-        None, description="Who/what the event happened to"
-    )
-    discovered_by: Optional[str] = None
-    temporal_interval: Optional[str] = Field(
-        None, description="Allen interval algebra interval"
-    )
-    sequence_order: Optional[int] = None
-    causal_triggers: List[str] = Field(
-        default_factory=list,
-        description="Events/actions that caused this event"
-    )
-    causal_results: List[str] = Field(
-        default_factory=list,
-        description="Events/states resulting from this event"
-    )
-    constraints_activated: List[str] = Field(
-        default_factory=list,
-        description="Constraints activated by this event (E->Cs)"
-    )
-    obligations_triggered: List[str] = Field(
-        default_factory=list,
-        description="Obligations triggered by this event (E->O)"
-    )
-    states_changed: List[str] = Field(
-        default_factory=list,
-        description="States changed by this event (E->S)"
-    )
-    case_context: Optional[str] = None
+class EventIndividual(BaseModel):
+    """A specific event instance in the case.
+
+    Mirrors the emitted vocabulary. Like :class:`ActionIndividual`, Step-3 events are serialized
+    directly to JSON-LD by ``rdf_converter.convert_event_to_rdf``, NOT validated through this model.
+    The committed JSON-LD (``temporary_rdf_storage`` ``temporal_dynamics_enhanced`` /
+    ``entity_type='events'``) is canonical; this model mirrors those keys via aliases.
+    """
+    model_config = ConfigDict(populate_by_name=True, extra='allow')
+
+    # JSON-LD framing
+    id: Optional[str] = Field(None, alias="@id")
+    type: str = Field("proeth:Event", alias="@type")
+    label: Optional[str] = Field(None, alias="rdfs:label")
+
+    # Core descriptive fields
+    description: Optional[str] = Field(None, alias="proeth:description")
+    temporal_marker: Optional[str] = Field(None, alias="proeth:temporalMarker")
+
+    # Classification. eventType is the
+    # load-bearing ORIGIN signal and drives the three-way subClassOf typing: outcome ->
+    # AgentCausedEvent (agent-caused), exogenous -> ExogenousEvent (external), automatic ->
+    # AutomaticEvent (precondition-triggered) (Berreby/Sarmiento). Events carry no severity
+    # field: emergency salience is structural, via the RiskState/EmergencyState an emergency
+    # event initiates.
+    event_type: Optional[str] = Field(None, alias="proeth:eventType")
+
+    # State change. A narrative of the state change belongs in the description. An event activates a constraint or makes an obligation apply only via
+    # the State it initiates (the Event-Calculus path State proeth-core:activatesConstraint /
+    # activatesObligation, materialized by the fluent_edges family (edge_spec.py) + state_edges.py).
+    caused_by_action: Optional[str] = Field(None, alias="proeth:causedByAction")
+
+    # Mirror fields for committed-output round-tripping
+    text_references: List[str] = Field(default_factory=list, alias="proeth:textReferences")
+    confidence: Optional[float] = Field(None, alias="proeth:confidence")
+
+    # Fluent transitions + OWL-Time extent (Event Calculus)
+    initiates: List[str] = Field(default_factory=list, alias="proeth:initiates")
+    terminates: List[str] = Field(default_factory=list, alias="proeth:terminates")
+    temporal_extent: Optional[str] = Field(None, alias="proeth:temporalExtent")
+
+    # Added by the wired temporal_sequence apply-hook at commit time
+    temporal_sequence: Optional[int] = Field(None, alias="proeth:temporalSequence")
+
+    @model_validator(mode='before')
+    @classmethod
+    def _fold_empty_strings(cls, data: Any) -> Any:
+        return none_out_empty_optional_strings(cls, data)
 
 
 class EventExtractionResult(BaseModel):
@@ -696,7 +975,7 @@ class EventExtractionResult(BaseModel):
 # Ca (Capabilities) -- Normative Structure
 # ---------------------------------------------------------------------------
 # "Competencies spanning norm competence, situational awareness, learning,
-#  and explanation abilities" (Chapter 2, Table 2.1)
+#  and explanation abilities"
 # BFO: bfo:0000016 (disposition)
 # Ontology groups:
 #   norm_management: NormCompetence, ConflictResolution
@@ -711,59 +990,40 @@ class EventExtractionResult(BaseModel):
 #   (four requirements), Berreby (Action Model), Epstein (domain-specific)
 # ---------------------------------------------------------------------------
 
-class CapabilityCategory(str, Enum):
-    """proethica-intermediate.ttl Capability groupings.
-
-    Tolmeijer et al. (2021) capability requirements, aligned to
-    ontology comment-section groups.
-    """
-    norm_management = "norm_management"
-    awareness = "awareness"
-    learning = "learning"
-    reasoning = "reasoning"
-    communication = "communication"
-    domain_specific = "domain_specific"
-    retrieval = "retrieval"
-
-
-class SkillLevel(str, Enum):
-    basic = "basic"
-    intermediate = "intermediate"
-    advanced = "advanced"
-    expert = "expert"
-
-
 class CandidateCapabilityClass(BaseCandidate):
-    """A new capability class discovered in case text."""
-    capability_category: Optional[CapabilityCategory] = None
-    enables_actions: List[str] = Field(
-        default_factory=list,
-        description="Actions this capability makes possible (Ca->A linkage)"
-    )
-    required_for_obligations: List[str] = Field(
-        default_factory=list,
-        description="Obligations requiring this capability (Ca->O linkage)"
-    )
-    skill_level: Optional[SkillLevel] = None
-    domain_specificity: Optional[str] = Field(
-        None, description="How domain-specific this capability is (Stenseke)"
-    )
+    """A new capability class discovered in case text.
+
+    The canonical competence kind (BaseCandidate.label) drives the subClassOf typing. The obligation
+    linkage (required_for_obligations) is per-case data and lives on CapabilityIndividual, where the
+    commit-time requiresCapability reader consumes it. Only a competence the agent possesses or
+    exercises is a Capability; a lacked competence is dropped here and captured downstream as a
+    CompetenceGapState.
+    """
 
 
 class CapabilityIndividual(BaseIndividual):
-    """A specific capability instance in the case."""
+    """A specific capability instance in the case.
+
+    possessed_by resolves to the possessedBy edge and case_context is the grounding-context literal.
+    required_for_obligations is the per-case Ca->O capacity linkage: the commit-time
+    requires_capability reader resolves it (inverted) into the Obligation->Capability
+    requiresCapability edge; the literal itself is not persisted.
+    """
     capability_class: str = Field("", description="Capability class label or URI", alias="instance_of")
     possessed_by: Optional[str] = Field(
-        None, description="Who possesses this capability"
+        None, description="Who possesses this capability; resolves to the possessedBy edge"
     )
-    capability_statement: Optional[str] = Field(
-        None, description="Competency description"
+    required_for_obligations: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Name the extracted obligation(s) of THIS case that presuppose this capability "
+            "(obligation labels from this case; resolves to the requiresCapability edge, "
+            "Obligation->Capability); empty list when none"
+        ),
     )
-    demonstrated_through: Optional[str] = Field(
-        None, description="How this capability was evidenced in the case"
+    case_context: Optional[str] = Field(
+        None, description="Grounding-context literal: how this capability manifests in the case"
     )
-    proficiency_level: Optional[SkillLevel] = None
-    case_context: Optional[str] = None
 
 
 class CapabilityExtractionResult(BaseModel):
@@ -780,18 +1040,19 @@ class CapabilityExtractionResult(BaseModel):
 # Ontology boundary types: LegalConstraint, RegulatoryConstraint,
 #   ResourceConstraint, CompetenceConstraint, JurisdictionalConstraint,
 #   ProceduralConstraint, SafetyConstraint, ConfidentialityConstraint,
-#   EthicalConstraint, TemporalConstraint, PriorityConstraint
+#   EthicalConstraint, TemporalConstraint
 # Ontology defeasibility types (orthogonal): DefeasibleConstraint,
-#   InviolableConstraint (mapped via flexibility field)
 # Literature: Ganascia (defeasible logic), Dennis et al. (hierarchical
 #   management), Arkin (behavioral constraints)
-# ---------------------------------------------------------------------------
+#
+# Constraints carry no flexibility axis: obligation-layer defeasibility (competesWith /
+# prevailsOver / defeasibleUnder) carries that dimension. No flexibility map exists in
+# CATEGORY_TO_ONTOLOGY_IRI or the commit config.
 
 class ConstraintType(str, Enum):
     """proethica-intermediate.ttl Constraint subclass hierarchy.
 
-    Boundary-type classification. Defeasibility is captured separately
-    by the flexibility field (maps to DefeasibleConstraint / InviolableConstraint).
+    Boundary-type classification. Defeasibility is captured separately.
     """
     legal = "legal"
     regulatory = "regulatory"
@@ -803,18 +1064,8 @@ class ConstraintType(str, Enum):
     confidentiality = "confidentiality"
     ethical = "ethical"
     temporal = "temporal"
-    priority = "priority"
-
-
-class Flexibility(str, Enum):
-    """Ganascia (2007) defeasibility spectrum.
-
-    Maps to ontology: hard -> InviolableConstraint,
-    soft/negotiable -> DefeasibleConstraint.
-    """
-    hard = "hard"
-    soft = "soft"
-    negotiable = "negotiable"
+    # No 'priority' type: precedence between competing requirements is the job of
+    # the obligation layer (competesWith / prevailsOver / defeasibleUnder).
 
 
 class Severity(str, Enum):
@@ -825,30 +1076,36 @@ class Severity(str, Enum):
 
 
 class CandidateConstraintClass(BaseCandidate):
-    """A new constraint class discovered in case text."""
+    """A new constraint class discovered in case text.
+
+    constraint_type is the controlled boundary type and drives the subClassOf typing.
+    """
     constraint_type: Optional[ConstraintType] = None
-    flexibility: Optional[Flexibility] = Field(
-        None, description="Defeasibility level (Ganascia)"
-    )
-    violation_impact: Optional[str] = None
-    mitigation_strategies: List[str] = Field(
-        default_factory=list,
-        description="Ways to work within the constraint"
-    )
-    affected_stakeholders: List[str] = Field(default_factory=list)
 
 
 class ConstraintIndividual(BaseIndividual):
-    """A specific constraint instance in the case."""
+    """A specific constraint instance in the case.
+
+    constraint_statement is the prohibition (skos:definition), applicability_condition is the Dennis
+    complete-specification condition, severity is a genuine attribute, constrained_entity resolves to
+    the constrainedEntity edge, and source is kept as a literal whose dotted NSPE codes also resolve
+    to establishedBy.
+    """
     constraint_class: str = Field("", description="Constraint class label or URI", alias="instance_of")
     constrained_entity: Optional[str] = Field(
-        None, description="What/who is constrained"
+        None, description="The agent whose conduct is limited; resolves to the constrainedEntity edge"
     )
     constraint_statement: Optional[str] = Field(
-        None, description="Specific limitation statement"
+        None, description="The prohibition (the operative 'must not' clause); becomes skos:definition"
+    )
+    applicability_condition: Optional[str] = Field(
+        None, description="Temporal and contextual circumstances under which the prohibition applies (Dennis)"
     )
     source: Optional[str] = Field(
-        None, description="Where the constraint comes from"
+        None, description="Provision or authority establishing the prohibition, as prose; kept as a literal. A lone dotted NSPE code in it resolves to the establishedBy edge only when establishing_provision is absent"
+    )
+    establishing_provision: Optional[str] = Field(
+        None, description="The ONE dotted NSPE code that establishes the prohibition (e.g. 'II.1.a'); the source of the establishedBy edge. A canon the constraint limits or qualifies belongs in source, not here"
     )
     temporal_scope: Optional[str] = None
     severity: Optional[Severity] = None
@@ -862,15 +1119,101 @@ class ConstraintExtractionResult(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Combined Actions & Events (Temporal Dynamics pass)
+# Defeasibility edges (proethica-core v2.5.0 object properties)
+# ---------------------------------------------------------------------------
+# Object-property triples between extracted Obligation and State individuals.
+# Unlike the nine concept extractors, the defeasibility extractor does not
+# emit individuals -- it emits IRI-valued edges that participate in the
+# D-tuple competition pattern (Rauch, KI 2026, Fig. 1).
+#
+# Property axioms (from OntServe/ontologies/proethica-core.ttl):
+#   competesWith     -- symmetric, Obligation <-> Obligation
+#   prevailsOver     -- directed,  Obligation -> Obligation (winner -> loser)
+#   defeasibleUnder  -- directed,  Obligation -> State (the defeating context)
 # ---------------------------------------------------------------------------
 
-class TemporalDynamicsExtractionResult(BaseModel):
-    """Combined extraction result for the temporal dynamics pass."""
-    new_action_classes: List[CandidateActionClass] = Field(default_factory=list)
-    action_individuals: List[ActionIndividual] = Field(default_factory=list)
-    new_event_classes: List[CandidateEventClass] = Field(default_factory=list)
-    event_individuals: List[EventIndividual] = Field(default_factory=list)
+class DefeasibilityEdge(BaseModel):
+    """A single defeasibility edge proposed by the LLM.
+
+    The Literal types prevent drift on the predicate (only the three v2.5.0
+    object properties are valid) and on the source_field (which keys
+    PROV-O provenance back to the originating narrative datatype).
+    Symmetric closure of competesWith is added in code, not by the LLM
+    (see DefeasibilityEdgeExtractor.extract).
+    """
+    model_config = ConfigDict(populate_by_name=True)
+
+    predicate: Literal["competesWith", "prevailsOver", "defeasibleUnder"]
+    subject_iri: str = Field(
+        ..., description="Full IRI of the subject Obligation individual"
+    )
+    object_iri: str = Field(
+        ...,
+        description=(
+            "Full IRI of the object: an Obligation for competesWith/prevailsOver, "
+            "a State for defeasibleUnder"
+        ),
+    )
+    source_field: Literal[
+        "tensionresolution",
+        "balancingwith",
+        "constraintstatement",
+        "concreteexpression",
+        "interpretation",
+        "obligationstatement",
+        "casecontext",
+    ] = Field(
+        ...,
+        description=(
+            "Datatype field whose narrative supplied evidence for the edge. "
+            "Used as PROV-O provenance key on the emitted triple."
+        ),
+    )
+    source_text: str = Field(
+        ...,
+        description="Verbatim quote from the source_field that justifies the edge",
+    )
+    confidence: float = Field(0.7, ge=0.0, le=1.0)
+    source_individual_iri: Optional[str] = Field(
+        None,
+        description=(
+            "IRI of the individual whose datatype field supplied source_text. "
+            "May differ from subject_iri (e.g. a Principle's interpretation "
+            "field justifying an Obligation-Obligation edge)."
+        ),
+    )
+
+
+class DefeasibilityEdgeExtractionResult(BaseModel):
+    """Top-level LLM output for defeasibility edge extraction."""
+    edges: List[DefeasibilityEdge] = Field(default_factory=list)
+
+
+class ResolutionKindAssignment(BaseModel):
+    """One proeth:resolutionKind classification for an existing
+    ResolutionPattern individual. The classifier assigns a kind only where
+    the pattern records a tension-resolution mode; patterns carrying plain
+    violation or compliance reasoning receive no assignment."""
+    model_config = ConfigDict(populate_by_name=True)
+
+    pattern_iri: str = Field(
+        ..., description="Full IRI of the ResolutionPattern individual"
+    )
+    kind: Literal["override", "specification", "dissolution"]
+    evidence: str = Field(
+        ...,
+        description=(
+            "Verbatim fragment of the pattern or conclusion text showing "
+            "the resolution mode"
+        ),
+    )
+    confidence: float = Field(0.7, ge=0.0, le=1.0)
+
+
+class ResolutionKindResult(BaseModel):
+    """Top-level LLM output for resolutionKind classification."""
+    assignments: List[ResolutionKindAssignment] = Field(default_factory=list)
+
 
 
 # ---------------------------------------------------------------------------
@@ -882,14 +1225,16 @@ class TemporalDynamicsExtractionResult(BaseModel):
 # domain type and deontic modality), each axis maps independently.
 
 CATEGORY_TO_ONTOLOGY_IRI: Dict[str, Dict[str, str]] = {
-    # R: Role categories -> intermediate subclass IRIs
+    # R: the four Kong RELATIONAL archetypes. These are the
+    # role_category -> subClassOf/rdf:type targets used only as the FALLBACK when no actor edge is
+    # extracted; the relational archetype is otherwise materialized edge-primary from the actor edge at
+    # commit (the edge wins on conflict). participant/stakeholder were removed (they are occupational, not
+    # relational; the occupational axis is carried by role_kind -> ProfessionalRole/ParticipantRole).
     'roles': {
         'provider_client': f'{INTERMEDIATE_NS}ProviderClientRole',
         'professional_peer': f'{INTERMEDIATE_NS}ProfessionalPeerRole',
         'employer_relationship': f'{INTERMEDIATE_NS}EmployerRelationshipRole',
         'public_responsibility': f'{INTERMEDIATE_NS}PublicResponsibilityRole',
-        'participant': f'{INTERMEDIATE_NS}ParticipantRole',
-        'stakeholder': f'{INTERMEDIATE_NS}StakeholderRole',
     },
     # P: Principle categories -> intermediate subclass IRIs
     'principles': {
@@ -906,74 +1251,56 @@ CATEGORY_TO_ONTOLOGY_IRI: Dict[str, Dict[str, str]] = {
         'confidentiality': f'{INTERMEDIATE_NS}ConfidentialityObligation',
         'reporting': f'{INTERMEDIATE_NS}ReportingObligation',
         'collegial': f'{INTERMEDIATE_NS}CollegialObligation',
+        'attribution': f'{INTERMEDIATE_NS}AttributionObligation',  # NSPE III.9 credit duty
         'legal': f'{INTERMEDIATE_NS}LegalObligation',
         'ethical': f'{INTERMEDIATE_NS}EthicalObligation',
-    },
-    # O: Obligation deontic modality -> intermediate subclass IRIs
-    # (orthogonal axis, applied in addition to domain type)
-    'obligation_enforcement': {
-        'mandatory': f'{INTERMEDIATE_NS}MandatoryObligation',
-        'defeasible': f'{INTERMEDIATE_NS}DefeasibleObligation',
-        'conditional': f'{INTERMEDIATE_NS}ConditionalObligation',
-        'prima_facie': f'{INTERMEDIATE_NS}PrimaFacieObligation',
     },
     # S: State categories -> base class (individual states are specific subclasses)
     # The match_decision field handles mapping to specific state subclasses
     # (ConflictOfInterest, PublicSafetyAtRisk, etc.)
     'states': {
-        'conflict': f'{CORE_NS}State',
-        'risk': f'{CORE_NS}State',
-        'competence': f'{CORE_NS}State',
-        'relationship': f'{CORE_NS}State',
-        'information': f'{CORE_NS}State',
-        'emergency': f'{CORE_NS}State',
-        'regulatory': f'{CORE_NS}State',
-        'temporal': f'{CORE_NS}State',
-        'resource': f'{CORE_NS}State',
+        # The nine CONTENT state archetypes: a state's kind is its content,
+        # NOT the activatesObligation relation. Keys match StateCategory; all subClassOf proeth-core:State.
+        'epistemic': f'{INTERMEDIATE_NS}EpistemicState',
+        'risk': f'{INTERMEDIATE_NS}RiskState',
+        'competence': f'{INTERMEDIATE_NS}CompetenceState',
+        'emergency': f'{INTERMEDIATE_NS}EmergencyState',
+        'conflict_of_interest': f'{INTERMEDIATE_NS}ConflictOfInterestState',
+        'regulatory': f'{INTERMEDIATE_NS}RegulatoryState',
+        'temporal': f'{INTERMEDIATE_NS}TemporalState',
+        'resource': f'{INTERMEDIATE_NS}ResourceState',
+        'disclosure': f'{INTERMEDIATE_NS}DisclosureState',
     },
-    # Rs: Resource categories -> intermediate subclass IRIs
+    # Rs: the five closed source kinds plus the professional_code legacy alias (a value of the
+    # kind merged into ethical_code, still mapped to EthicalCode). EthicalCode subClassOf
+    # Guideline subClassOf Resource.
     'resources': {
-        'professional_code': f'{INTERMEDIATE_NS}ProfessionalCode',
-        'case_precedent': f'{INTERMEDIATE_NS}CasePrecedent',
-        'expert_interpretation': f'{INTERMEDIATE_NS}ExpertInterpretation',
+        'professional_code': f'{INTERMEDIATE_NS}EthicalCode',  # legacy alias of ethical_code
         'technical_standard': f'{INTERMEDIATE_NS}TechnicalStandard',
+        'case_precedent': f'{INTERMEDIATE_NS}CasePrecedent',
         'legal_resource': f'{INTERMEDIATE_NS}LegalResource',
-        'decision_tool': f'{INTERMEDIATE_NS}DecisionTool',
         'reference_material': f'{INTERMEDIATE_NS}ReferenceMaterial',
+        'ethical_code': f'{INTERMEDIATE_NS}EthicalCode',
     },
-    # A: Action categories -> intermediate subclass IRIs
-    'actions': {
-        'communication': f'{INTERMEDIATE_NS}CommunicationAction',
-        'prevention': f'{INTERMEDIATE_NS}PreventionAction',
-        'maintenance': f'{INTERMEDIATE_NS}MaintenanceAction',
-        'performance': f'{INTERMEDIATE_NS}PerformanceAction',
-        'evaluation': f'{INTERMEDIATE_NS}EvaluationAction',
-        'collaboration': f'{INTERMEDIATE_NS}CollaborationAction',
-        'creation': f'{INTERMEDIATE_NS}CreationAction',
-        'monitoring': f'{INTERMEDIATE_NS}MonitoringAction',
-    },
-    # E: Event categories -> intermediate subclass IRIs
+    # A: Action is BARE (no subtype): an
+    # action individual is typed directly to core:Action. Empty map => the resolver's fallback (core:Action)
+    # applies.
+    'actions': {},
+    # E: Event ORIGIN subclasses, keyed by the emitted eventType. An event individual is
+    # typed to exactly one of the three disjoint core origin subclasses; the individual-commit path resolves
+    # this from proeth:eventType via ontserve_commit_service.resolve_event_origin_category (this class-path
+    # map is the belt-and-suspenders equivalent should an event ever be resolved as a class).
     'events': {
-        'crisis': f'{INTERMEDIATE_NS}CrisisEvent',
-        'compliance': f'{INTERMEDIATE_NS}ComplianceEvent',
-        'conflict': f'{INTERMEDIATE_NS}ConflictEvent',
-        'project': f'{INTERMEDIATE_NS}ProjectEvent',
-        'safety': f'{INTERMEDIATE_NS}SafetyEvent',
-        'evaluation': f'{INTERMEDIATE_NS}EvaluationEvent',
-        'discovery': f'{INTERMEDIATE_NS}DiscoveryEvent',
-        'change': f'{INTERMEDIATE_NS}ChangeEvent',
+        'outcome': f'{CORE_NS}AgentCausedEvent',
+        'exogenous': f'{CORE_NS}ExogenousEvent',
+        'automatic': f'{CORE_NS}AutomaticEvent',
     },
     # Ca: Capability categories -> base class (individual capabilities
     # are specific subclasses resolved via match_decision)
-    'capabilities': {
-        'norm_management': f'{CORE_NS}Capability',
-        'awareness': f'{CORE_NS}Capability',
-        'learning': f'{CORE_NS}Capability',
-        'reasoning': f'{CORE_NS}Capability',
-        'communication': f'{CORE_NS}Capability',
-        'domain_specific': f'{CORE_NS}Capability',
-        'retrieval': f'{CORE_NS}Capability',
-    },
+    # Ca: EMPTY by design (as the actions map): the kind is the
+    # class label resolved by match_decision to the named kind classes; the resolver's
+    # fallback supplies the bare core:Capability parent for minted novel kinds.
+    'capabilities': {},
     # Cs: Constraint boundary types -> intermediate subclass IRIs
     'constraints': {
         'legal': f'{INTERMEDIATE_NS}LegalConstraint',
@@ -986,90 +1313,8 @@ CATEGORY_TO_ONTOLOGY_IRI: Dict[str, Dict[str, str]] = {
         'confidentiality': f'{INTERMEDIATE_NS}ConfidentialityConstraint',
         'ethical': f'{INTERMEDIATE_NS}EthicalConstraint',
         'temporal': f'{INTERMEDIATE_NS}TemporalConstraint',
-        'priority': f'{INTERMEDIATE_NS}PriorityConstraint',
     },
-    # Cs: Constraint defeasibility -> intermediate subclass IRIs
     # (orthogonal axis, applied in addition to boundary type)
-    'constraint_flexibility': {
-        'hard': f'{INTERMEDIATE_NS}InviolableConstraint',
-        'soft': f'{INTERMEDIATE_NS}DefeasibleConstraint',
-        'negotiable': f'{INTERMEDIATE_NS}DefeasibleConstraint',
-    },
-}
-
-# Specific ontology state subclasses grouped by category.
-# Used when the commit service needs to suggest a more specific subclass
-# based on the category enum. The LLM's match_decision takes priority.
-STATE_SUBCLASSES: Dict[str, List[str]] = {
-    'conflict': [
-        f'{INTERMEDIATE_NS}ConflictOfInterest',
-        f'{INTERMEDIATE_NS}CompetingDuties',
-    ],
-    'risk': [
-        f'{INTERMEDIATE_NS}PublicSafetyAtRisk',
-        f'{INTERMEDIATE_NS}EnvironmentalHazard',
-    ],
-    'competence': [
-        f'{INTERMEDIATE_NS}OutsideCompetence',
-        f'{INTERMEDIATE_NS}QualifiedToPerform',
-    ],
-    'relationship': [
-        f'{INTERMEDIATE_NS}ClientRelationship',
-        f'{INTERMEDIATE_NS}EmploymentTerminated',
-    ],
-    'information': [
-        f'{INTERMEDIATE_NS}ConfidentialInformation',
-        f'{INTERMEDIATE_NS}PublicInformation',
-    ],
-    'emergency': [
-        f'{INTERMEDIATE_NS}EmergencySituation',
-        f'{INTERMEDIATE_NS}CrisisConditions',
-    ],
-    'regulatory': [
-        f'{INTERMEDIATE_NS}RegulatoryCompliance',
-        f'{INTERMEDIATE_NS}NonCompliant',
-    ],
-    'temporal': [
-        f'{INTERMEDIATE_NS}DeadlineApproaching',
-        f'{INTERMEDIATE_NS}ExtendedTimeframe',
-    ],
-    'resource': [
-        f'{INTERMEDIATE_NS}ResourceConstrained',
-        f'{INTERMEDIATE_NS}ResourceAvailable',
-    ],
-}
-
-# Specific ontology capability subclasses grouped by category.
-CAPABILITY_SUBCLASSES: Dict[str, List[str]] = {
-    'norm_management': [
-        f'{INTERMEDIATE_NS}NormCompetence',
-        f'{INTERMEDIATE_NS}ConflictResolution',
-    ],
-    'awareness': [
-        f'{INTERMEDIATE_NS}SituationalAwareness',
-        f'{INTERMEDIATE_NS}EthicalPerception',
-    ],
-    'learning': [
-        f'{INTERMEDIATE_NS}EthicalLearning',
-        f'{INTERMEDIATE_NS}PrincipleRefinement',
-    ],
-    'reasoning': [
-        f'{INTERMEDIATE_NS}EthicalReasoning',
-        f'{INTERMEDIATE_NS}CausalReasoning',
-        f'{INTERMEDIATE_NS}TemporalReasoning',
-    ],
-    'communication': [
-        f'{INTERMEDIATE_NS}ExplanationGeneration',
-        f'{INTERMEDIATE_NS}JustificationCapability',
-        f'{INTERMEDIATE_NS}ResponsibilityDocumentation',
-    ],
-    'domain_specific': [
-        f'{INTERMEDIATE_NS}DomainExpertise',
-        f'{INTERMEDIATE_NS}ProfessionalCompetence',
-    ],
-    'retrieval': [
-        f'{INTERMEDIATE_NS}PrecedentRetrieval',
-    ],
 }
 
 
@@ -1088,7 +1333,6 @@ CONCEPT_SCHEMAS: Dict[str, type[BaseModel]] = {
     'events': EventExtractionResult,
     'capabilities': CapabilityExtractionResult,
     'constraints': ConstraintExtractionResult,
-    'actions_events': TemporalDynamicsExtractionResult,
 }
 
 #: Maps concept name to its (CandidateClass, Individual) model pair.
@@ -1103,6 +1347,120 @@ CONCEPT_MODELS: Dict[str, tuple[type[BaseModel], type[BaseModel]]] = {
     'capabilities': (CandidateCapabilityClass, CapabilityIndividual),
     'constraints': (CandidateConstraintClass, ConstraintIndividual),
 }
+
+#: Arrays a concept's result carries beside its classes and individuals: concept -> {result
+#: field -> item model}. Each array is stored under the extraction type of the same name.
+CONCEPT_SIDE_OUTPUTS: Dict[str, Dict[str, type[BaseModel]]] = {
+    'resources': {'case_documents': CaseDocument},
+}
+
+# ---------------------------------------------------------------------------
+# Structured-output schema cleaning
+# ---------------------------------------------------------------------------
+# Anthropic structured outputs (output_config.format = json_schema) constrains
+# the model so it cannot emit unparseable JSON, but the grammar accepts only a
+# subset of JSON Schema. model_json_schema() emits several keywords the grammar
+# rejects: Pydantic Field constraints (ge/le -> minimum/maximum, max_length ->
+# maxLength, ...) and the implicit additionalProperties. to_structured_output_schema
+# rewrites a model's emitted schema into the accepted subset so it can be passed
+# as output_config.format.schema. $defs/$ref, enum, const, anyOf/allOf/oneOf, and
+# string format are supported and are preserved unchanged.
+
+#: JSON Schema constraint keywords the structured-outputs grammar does not accept.
+_STRUCTURED_OUTPUT_UNSUPPORTED_KEYS = frozenset({
+    'minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'multipleOf',
+    'minLength', 'maxLength', 'pattern',
+    'minItems', 'maxItems',
+})
+
+#: Schema keys whose values are themselves schema nodes (or maps/lists of them)
+#: and must be walked recursively.
+_STRUCTURED_OUTPUT_MAP_KEYS = ('properties', '$defs', 'definitions', 'patternProperties')
+_STRUCTURED_OUTPUT_LIST_KEYS = ('anyOf', 'allOf', 'oneOf', 'prefixItems')
+_STRUCTURED_OUTPUT_NODE_KEYS = ('items', 'additionalProperties', 'not')
+
+
+def _clean_structured_output_node(node: Any) -> Any:
+    """Recursively strip unsupported constraints and enforce object closure.
+
+    Drops every key in _STRUCTURED_OUTPUT_UNSUPPORTED_KEYS, descends into
+    $defs/properties/items/anyOf/allOf/oneOf, and on every object node (``type``
+    == ``object`` or a node carrying ``properties``) sets ``additionalProperties``
+    to ``False`` and lists every property in ``required``. The Anthropic grammar
+    is OpenAI-style strict: an object's ``required`` must name all of its
+    properties (verified empirically against the API). Pydantic
+    encodes ``Optional`` fields as ``anyOf[..., {"type": "null"}]``, so requiring
+    them is safe -- the value may still be null. $ref/enum/const/format/
+    description/title are preserved.
+
+    Optional-STRING nullability is additionally collapsed: a node whose anyOf
+    is exactly ``[{"type": "string"}, {"type": "null"}]`` becomes a plain
+    ``{"type": "string"}``. The compiled grammar charges per branch, and the
+    ~12 optional strings in the roles schema alone cost more grammar budget
+    than the entire nested MatchDecision object (the full roles schema exceeds
+    the size ceiling of the API with the null branches and fits without them). The LLM emits ``""`` for absent; the
+    parse-time companion ``none_out_empty_optional_strings`` folds ``""`` back
+    to None so every downstream consumer sees unchanged semantics. Optional
+    ENUMS are untouched by construction (their anyOf carries a $ref branch,
+    not a bare string branch), so three-state routing fields such as
+    role_kind/role_category keep real null.
+    """
+    if isinstance(node, list):
+        return [_clean_structured_output_node(child) for child in node]
+    if not isinstance(node, dict):
+        return node
+
+    cleaned: Dict[str, Any] = {}
+    for key, value in node.items():
+        if key in _STRUCTURED_OUTPUT_UNSUPPORTED_KEYS:
+            continue
+        if key in _STRUCTURED_OUTPUT_MAP_KEYS and isinstance(value, dict):
+            cleaned[key] = {
+                name: _clean_structured_output_node(sub)
+                for name, sub in value.items()
+            }
+        elif key in _STRUCTURED_OUTPUT_LIST_KEYS and isinstance(value, list):
+            cleaned[key] = [_clean_structured_output_node(sub) for sub in value]
+        elif key in _STRUCTURED_OUTPUT_NODE_KEYS and isinstance(value, (dict, list)):
+            cleaned[key] = _clean_structured_output_node(value)
+        else:
+            cleaned[key] = value
+
+    is_object = cleaned.get('type') == 'object' or 'properties' in cleaned
+    if is_object:
+        cleaned['additionalProperties'] = False
+        cleaned['required'] = list(cleaned.get('properties', {}).keys())
+
+    # Collapse Optional[str] nullability (see docstring). Strict by
+    # construction: both branches must be bare single-key {"type": ...} dicts,
+    # so enum $refs, constrained branches, and unions of other shapes never
+    # match.
+    any_of = cleaned.get('anyOf')
+    if isinstance(any_of, list) and len(any_of) == 2:
+        branch_types = sorted(
+            branch['type'] for branch in any_of
+            if isinstance(branch, dict) and set(branch) == {'type'}
+        )
+        if branch_types == ['null', 'string']:
+            cleaned.pop('anyOf')
+            cleaned['type'] = 'string'
+            if cleaned.get('default', '') is None:
+                cleaned.pop('default')
+
+    return cleaned
+
+
+def to_structured_output_schema(model: type[BaseModel]) -> Dict[str, Any]:
+    """Return ``model.model_json_schema()`` rewritten for Anthropic structured outputs.
+
+    The returned dict is a deep copy with unsupported numeric/string/array
+    constraints removed and ``additionalProperties: false`` + all-properties-
+    ``required`` set on every object node, ready to pass as the schema in
+    ``output_config={"format": {"type": "json_schema", "schema": ...}}``.
+    """
+    raw = copy.deepcopy(model.model_json_schema())
+    return _clean_structured_output_node(raw)
+
 
 #: D-Tuple extraction step groupings.
 EXTRACTION_STEPS = {
@@ -1123,3 +1481,154 @@ CONCEPT_EXTRACTION_TYPES: Dict[str, str] = {
     'capabilities': 'capabilities',
     'constraints': 'constraints',
 }
+
+
+# ---------------------------------------------------------------------------
+# Temporal sequencing
+#
+# Step-3 emits Action and Event individuals in extractor-pass order (all
+# Actions, then all Events) which is non-chronological. This schema lets a
+# follow-on LLM pass return a chronological permutation of the case's
+# Action/Event IRIs; the pipeline writes the permutation index back to each
+# row's rdf_json_ld as `proeth:temporalSequence`. The view layer sorts on
+# that field. Returning a list (rather than per-IRI integers) makes
+# validation trivial (set-equality with the input IRI list) and prevents
+# the LLM from emitting non-permutations.
+# ---------------------------------------------------------------------------
+
+class TemporalSequenceResult(BaseModel):
+    """LLM output for a single case's chronological ordering pass.
+
+    `ordered_iris` must be a permutation of the case's Action+Event IRIs.
+    The pipeline rejects responses that miss or duplicate IRIs.
+    """
+    model_config = ConfigDict(populate_by_name=True)
+
+    ordered_iris: List[str] = Field(
+        ...,
+        description=(
+            "Action and Event IRIs in chronological order, earliest first. "
+            "Must include every IRI from the input list exactly once."
+        ),
+    )
+    rationale: Optional[str] = Field(
+        None,
+        description=(
+            "Brief free-text explanation of the chosen ordering. Optional; "
+            "kept for audit but not consumed by the pipeline."
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Obligation engagement classification
+#
+# Step-3 emits two obligation lists per Action: fulfillsObligation and
+# violatesObligation. In practice the LLM often double-attributes the same
+# obligation: at the upstream choice (the moment of choice raises the
+# concern) AND at the downstream resolution (the review/submission
+# fulfills or violates it). Rendering both as fulfills/violates produces
+# contradictory pairs (same obligation green on one row, red on the next).
+#
+# This pass reclassifies the existing pool of fulfills+violates into three
+# buckets per Action: fulfills, violates, raises. The union must equal the
+# input pool exactly (no obligations invented or dropped). The pipeline
+# writes back proeth:raisesObligation alongside the existing fulfills and
+# violates fields, with the upstream-only obligations migrated out of
+# fulfills/violates and into raises.
+# ---------------------------------------------------------------------------
+
+class PerActionEngagement(BaseModel):
+    """Reclassified obligation lists for a single Action."""
+    model_config = ConfigDict(populate_by_name=True)
+
+    action_iri: str = Field(..., description="IRI of the Action being reclassified")
+    fulfills: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Obligations that this action directly satisfies. Must be a "
+            "subset of the action's input fulfills+violates+raises pool."
+        ),
+    )
+    violates: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Obligations that this action directly breaches. Must be a "
+            "subset of the action's input fulfills+violates+raises pool."
+        ),
+    )
+    raises: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Obligations that this action puts in play but does not itself "
+            "resolve; resolution happens at a downstream action. Must be "
+            "a subset of the action's input fulfills+violates+raises pool."
+        ),
+    )
+
+
+class ObligationEngagementResult(BaseModel):
+    """LLM output for a single case's obligation-engagement pass."""
+    model_config = ConfigDict(populate_by_name=True)
+
+    actions: List[PerActionEngagement] = Field(
+        ...,
+        description=(
+            "One entry per Action in the case (Events are skipped; they "
+            "do not carry fulfills/violates). The action_iri must be "
+            "present in the input list exactly once."
+        ),
+    )
+    rationale: Optional[str] = Field(
+        None,
+        description="Brief free-text summary; not consumed by the pipeline.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Board-conclusion extraction
+#
+# Some BER opinions roll multiple board-question rulings into one combined
+# Discussion paragraph. The original extraction pipeline often captured
+# only the last per-question conclusion (or one combined block), leaving
+# other board questions without an extracted Board ruling. This pass
+# generates one Conclusion per missing board Question, grounded in the
+# Discussion text. Output is constrained to the question numbers requested.
+# ---------------------------------------------------------------------------
+
+class BoardConclusionForQuestion(BaseModel):
+    """One board conclusion paired to one board question."""
+    model_config = ConfigDict(populate_by_name=True)
+
+    question_number: int = Field(
+        ...,
+        description="Integer question number (e.g., 1 for Question_1).",
+    )
+    conclusion_text: str = Field(
+        ...,
+        description=(
+            "The Board's ruling on this question, paraphrased from the "
+            "Discussion section. One to three sentences. State only the "
+            "Board's position, not analytical commentary."
+        ),
+    )
+    cited_provisions: List[str] = Field(
+        default_factory=list,
+        description=(
+            "Code provisions the Board cites in support of this ruling "
+            "(e.g., 'I.1', 'II.2.b'). Empty list when none are explicit."
+        ),
+    )
+
+
+class BoardConclusionExtractionResult(BaseModel):
+    """LLM output for a per-case board-conclusion gap-fill pass."""
+    model_config = ConfigDict(populate_by_name=True)
+
+    conclusions: List[BoardConclusionForQuestion] = Field(
+        ...,
+        description=(
+            "One conclusion per requested question number. Length must "
+            "equal the input gap list."
+        ),
+    )

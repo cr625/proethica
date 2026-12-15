@@ -1,54 +1,17 @@
 # Administration Guide
 
-This section covers administrative functions for ProEthica. Administrative access requires an account with admin privileges.
+Sign in with an administrator account and open the dashboard to inspect service status, accounts and stored data. [Open the administration dashboard](/admin/)
 
-## Admin Dashboard
+| Dashboard control | What you can check |
+| --- | --- |
+| **Manage Users** | Account roles, recent logins and the records associated with a user. [User Management](user-management.md) |
+| **Data Overview** | Counts of system and user data, including worlds, documents and guidelines. |
+| **Full Status** | PostgreSQL, Redis, Celery and OntServe connectivity, recent activity and application errors. [Service Health Dashboard](health-dashboard.md) |
 
-The admin dashboard (`/admin`) provides system statistics and management tools. The dashboard displays user activity, data counts, ontology synchronization status, and workflow completion metrics.
+Use **Tools** > **Batch Processing** to inspect pipeline runs or **Batch Queue** to manage queued cases. **Prompt Editor** opens the extraction templates for administrators. Readers can inspect the same stored templates in **Prompt Viewer**. [Pipeline Management](pipeline-management.md) · [Prompt Editor](prompt-editor.md)
 
-### System Statistics
+## Operating the application
 
-The dashboard organizes statistics into four categories:
+For a new instance, start with the database restore and service setup. For the hosted instance, use the production guide to check the running services or rebuild the manual. [Installation](installation.md) · [Production Server](production-server.md)
 
-| Category | Metrics |
-|----------|---------|
-| Users | Total accounts, admin count, active users (30 days) |
-| Data | Worlds, documents, guidelines, cases by type (system vs user) |
-| Ontology | Total ontologies, entity triples, guideline-derived ontologies |
-| Processing | Embedded sections, processed documents, deconstructed cases |
-
-### Workflow Completion
-
-A progress indicator shows completion status across the eight-step workflow from document import through outcome tracking.
-
-## Administrative Functions
-
-| Function | Location | Purpose |
-|----------|----------|---------|
-| [Prompt Editor](prompt-editor.md) | `/tools/prompts` | Edit extraction templates |
-| [Validation Studies](validation-studies.md) | `/admin/validation` | Manage validation experiments |
-| [Pipeline Management](pipeline-management.md) | `/pipeline/dashboard` | Batch processing and queue management |
-| [User Management](user-management.md) | `/admin/users` | Manage user accounts |
-
-## System Configuration
-
-| Guide | Purpose |
-|-------|---------|
-| [Architecture](architecture.md) | System components and data flow |
-| [Installation](installation.md) | Deployment and setup |
-| [Ontology Integration](ontology-integration.md) | OntServe MCP configuration |
-| [Settings](settings.md) | Environment and configuration options |
-
-## Access Control
-
-Administrative routes require authentication with admin privileges. In development mode, these restrictions are relaxed for testing. Production environments enforce strict access control.
-
-The `@admin_required_production` decorator protects administrative endpoints. See [Settings](settings.md#security-settings) for authentication configuration.
-
-## Tools Menu
-
-The Tools dropdown organizes into three groups:
-
-- **Academic References** - Available to all users
-- **Linked Data** - OntServe Web, Browse ProEthica Ontologies
-- **Admin Tools** (admin login required) -- Batch Processing, Batch Queue, Validation Studies, Prompt Editor
+The architecture guide follows an opinion from extraction to publication. The ontology guide identifies where the shared vocabulary and case records are stored. [System Architecture](architecture.md) · [Ontology Integration](ontology-integration.md) · [Settings](settings.md)

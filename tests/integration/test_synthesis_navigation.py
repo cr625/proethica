@@ -1,0 +1,93 @@
+"""Navigation from the published case synthesis and the extraction workflow."""
+
+import json
+
+import pytest
+from bs4 import BeautifulSoup
+
+from app import db
+from app.models.case_precedent_features import CasePrecedentFeatures
+from app.models.document import Document
+from app.models.extraction_prompt import ExtractionPrompt
+from app.models.temporary_rdf_storage import TemporaryRDFStorage
+
+
+@pytest.fixture
+def case_ids(create_test_world):
+    world = create_test_world()
+    case = Document(title="Case with a synthesis", document_type="case", world_id=world.id)
+    cited = Document(title="Earlier opinion", document_type="case", world_id=world.id)
+    db.session.add_all([case, cited])
+    db.session.flush()
+    db.session.add(CasePrecedentFeatures(case_id=case.id, cited_case_ids=[cited.id]))
+    db.session.add(TemporaryRDFStorage(
+        case_id=case.id, extraction_session_id="navigation", storage_type="individual",
+        extraction_type="precedent_case_reference", entity_label=cited.title,
+        rdf_json_ld={"internalCaseId": cited.id, "citationType": "supporting"},
+    ))
+    db.session.add(ExtractionPrompt(
+        case_id=case.id, step_number=4, concept_type="phase4_narrative",
+        prompt_text="Reconstruct the case narrative.",
+        raw_response=json.dumps({"scenario_seeds": {"opening_context": "An engineer reviews a plan."}}),
+    ))
+    db.session.commit()
+    return case.id, cited.id
+
+
+def page(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    return BeautifulSoup(response.data, "html.parser")
+
+
+def test_readers_can_follow_the_case_and_see_all_synthesis_tabs(client, case_ids):
+    case, cited = case_ids
+    review = page(client, f"/scenario_pipeline/case/{case}/step4/review")
+    assert review.select_one(".step-info").get_text(strip=True) == "Step 4 of 4"
+    assert len(review.select("#reviewTabContent > .tab-pane")) == 8
+    assert "An engineer reviews a plan." in review.select_one("#narrative").get_text()
+    citation = review.select_one(f'#precedents a[href="/cases/{cited}"]')
+    toggle = review.select_one(f'#precedents button[aria-controls="prec-cited-{cited}"]')
+    assert citation and citation.find_parent(attrs={"data-bs-toggle": "collapse"}) is None
+    assert toggle and review.select_one(toggle["data-bs-target"])
+    assert not review.select('a[href$="/overview"], a[href$="/step4"], a[href*="/step4#"], '
+                             'a[href$="/step4/entities"], a[href$="/enhanced_temporal/review"]')
+
+    empty = page(client, f"/scenario_pipeline/case/{cited}/step4/review")
+    assert "No narrative data available" in empty.select_one("#narrative").get_text()
+    assert not empty.select('#narrative a[href*="/step4#"]')
+    assert "Run the extraction pipeline" not in empty.select_one("#precedents").get_text()
+
+
+def test_signed_in_extraction_links_open_the_corresponding_sections(auth_client, case_ids):
+    case, cited = case_ids
+    pipeline = f"/scenario_pipeline/case/{case}"
+    review = page(auth_client, f"{pipeline}/step4/review")
+    extraction = page(auth_client, f"{pipeline}/step4")
+    sections = {
+        "provisions": "provisionsSection", "precedents": "precedentsSection",
+        "questions": "questionsSection", "decisionpoints": "decisionSynthesisSection",
+        "timeline": "phase4-card", "narrative": "phase4-card",
+    }
+    for tab, section in sections.items():
+        link = review.select_one(f'#{tab} a[href="{pipeline}/step4#{section}"]')
+        assert link and link.get_text(strip=True) == "View Extraction"
+        assert extraction.find(id=section)
+    assert review.select_one(f'a[href="{pipeline}/step4/entities"]')
+    assert review.select_one(f'#timeline a[href="{pipeline}/enhanced_temporal/review"]')
+    assert review.select_one(f'#precedents a[href="/scenario_pipeline/case/{cited}/overview"]')
+
+    empty = page(auth_client, f"/scenario_pipeline/case/{cited}/step4/review")
+    assert empty.select_one(f'#narrative a[href="/scenario_pipeline/case/{cited}/step4#phase4-card"]')
+
+
+def test_overview_and_scenario_are_outside_the_four_numbered_steps(client, case_ids):
+    case, _ = case_ids
+    pipeline = f"/scenario_pipeline/case/{case}"
+    overview = page(client, f"{pipeline}/overview")
+    steps = overview.select(".alert-heading + p + ul li")
+    assert [item.get_text(strip=True).split(" - ")[0] for item in steps] == [
+        "Step 1", "Step 2", "Step 3", "Step 4",
+    ]
+    assert overview.select_one(".step-info") is None
+    assert page(client, f"{pipeline}/step5").select_one(".step-info") is None

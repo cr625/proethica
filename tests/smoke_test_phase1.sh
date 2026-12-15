@@ -1,7 +1,6 @@
 #!/bin/bash
 # Smoke Test for Phase 1 IAO Implementation
 # Purpose: Verify no existing functionality was broken
-# Date: 2025-10-07
 
 echo "========================================="
 echo "ProEthica Phase 1 Smoke Test"
@@ -55,19 +54,19 @@ run_test "Step 2b Discussion section loads" \
 
 # Test 7: Database connection works
 run_test "Database connection works" \
-    "export PGPASSWORD=PASS && psql -h localhost -U postgres -d ai_ethical_dm -c 'SELECT 1;' -t | grep -q 1"
+    "psql -X --no-password -d ai_ethical_dm -c 'SELECT 1;' -t | grep -q 1"
 
 # Test 8: TemporaryRDFStorage table exists with IAO columns
 run_test "TemporaryRDFStorage has IAO columns" \
-    "export PGPASSWORD=PASS && psql -h localhost -U postgres -d ai_ethical_dm -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'temporary_rdf_storage' AND column_name = 'iao_document_uri';\" -t | grep -q 'iao_document_uri'"
+    "psql -X --no-password -d ai_ethical_dm -c \"SELECT column_name FROM information_schema.columns WHERE table_name = 'temporary_rdf_storage' AND column_name = 'iao_document_uri';\" -t | grep -q 'iao_document_uri'"
 
 # Test 9: Can query existing entities
 run_test "Can query existing RDF entities" \
-    "export PGPASSWORD=PASS && psql -h localhost -U postgres -d ai_ethical_dm -c 'SELECT COUNT(*) FROM temporary_rdf_storage;' -t | grep -E '[0-9]+'"
+    "psql -X --no-password -d ai_ethical_dm -c 'SELECT COUNT(*) FROM temporary_rdf_storage;' -t | grep -E '[0-9]+'"
 
 # Test 10: Python model imports successfully
 run_test "TemporaryRDFStorage model imports" \
-    "cd /home/chris/onto/proethica && python -c 'from app.models.temporary_rdf_storage import TemporaryRDFStorage; print(\"OK\")' | grep -q OK"
+    "cd \"\$(dirname \"\$0\")/..\" && python -c 'from app.models.temporary_rdf_storage import TemporaryRDFStorage; print(\"OK\")' | grep -q OK"
 
 # Test 11: OntServe MCP is running
 run_test "OntServe MCP server is running" \
@@ -75,7 +74,7 @@ run_test "OntServe MCP server is running" \
 
 # Test 12: OntServe has new IAO properties
 run_test "OntServe has IAO properties loaded" \
-    "export PGPASSWORD=PASS && psql -h localhost -U postgres -d ontserve -c \"SELECT COUNT(*) FROM ontology_entities WHERE label = 'refers to document';\" -t | grep -q 1"
+    "psql -X --no-password -d ontserve -c \"SELECT COUNT(*) FROM ontology_entities WHERE label = 'refers to document';\" -t | grep -q 1"
 
 # Test 13: Pass 1 entity review loads
 run_test "Pass 1 entity review page loads" \

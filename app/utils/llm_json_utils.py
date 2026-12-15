@@ -87,13 +87,46 @@ def parse_json_response(response_text: str, context: str = "unknown",
     if repaired:
         try:
             result = json.loads(repaired)
-            logger.info(f"Recovered {context} JSON via truncation repair")
+            # DEBUG level: the repair succeeded, so this is informational
+            # rather than actionable. Stored ExtractionPrompt rows whose
+            # raw_response was truncated at generation time fire this log
+            # on every page load that re-parses them, which is noisy in
+            # routine operation. Surface at INFO only if the underlying
+            # generation site needs tuning (raise max_tokens there).
+            logger.debug(f"Recovered {context} JSON via truncation repair")
             return result
         except json.JSONDecodeError:
             pass
 
     logger.warning(f"Could not parse JSON in {context} response. First 500 chars: {response_text[:500]}")
     return None
+
+
+def extract_json_from_response(response_text: str) -> Any:
+    """Canonical tolerant extractor for an LLM response.
+
+    Single implementation behind the protocol structured tier, the
+    LLMManager helper, and the legacy `llm_utils` shim. Handles raw JSON,
+    markdown fences, and surrounding prose for objects and arrays, with
+    the truncation repair of the parsers below.
+
+    Raises:
+        ValueError: If no valid JSON can be extracted.
+    """
+    if not response_text or not response_text.strip():
+        raise ValueError("Empty response text")
+    text = response_text.strip()
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    parsed = parse_json_object(text, context="extract_json")
+    if parsed is not None:
+        return parsed
+    parsed = parse_json_response(text, context="extract_json")
+    if parsed is not None:
+        return parsed
+    raise ValueError(f"Could not extract valid JSON from response: {text[:500]}")
 
 
 def parse_json_object(response_text: str, context: str = "unknown") -> Optional[dict]:
@@ -110,10 +143,10 @@ def parse_json_object(response_text: str, context: str = "unknown") -> Optional[
         logger.warning(f"Empty response for {context}")
         return None
 
-    # Strategy 1: code block
-    json_match = re.search(r'```(?:json)?\s*\n(.*?)\n```', response_text, re.DOTALL)
-    if json_match:
-        parsed = _try_parse_object(json_match.group(1))
+    # Strategy 1: code block. When the reply holds several, the LAST one that parses wins:
+    # a model that corrects itself ("Wait, ... Corrected output:") puts the answer last.
+    for block in reversed(re.findall(r'```(?:json)?\s*\n(.*?)\n```', response_text, re.DOTALL)):
+        parsed = _try_parse_object(block)
         if parsed is not None:
             return parsed
 
@@ -122,7 +155,7 @@ def parse_json_object(response_text: str, context: str = "unknown") -> Optional[
     if trunc_match and '```' not in trunc_match.group(1):
         parsed = _try_parse_object(trunc_match.group(1).rstrip())
         if parsed is not None:
-            logger.info(f"Recovered {context} JSON from truncated code block")
+            logger.debug(f"Recovered {context} JSON from truncated code block")
             return parsed
 
     # Strategy 3: raw JSON object
@@ -132,8 +165,32 @@ def parse_json_object(response_text: str, context: str = "unknown") -> Optional[
         if parsed is not None:
             return parsed
 
+    # Strategy 4: several complete objects with prose between them (a self-correcting reply):
+    # the last complete object is the answer.
+    objects = _complete_top_level_objects(response_text)
+    if objects:
+        if len(objects) > 1:
+            logger.info(f"{context}: {len(objects)} JSON objects in the response; using the last")
+        return objects[-1]
+
     logger.warning(f"Could not parse JSON object in {context} response. First 500 chars: {response_text[:500]}")
     return None
+
+
+def _complete_top_level_objects(text: str) -> List[dict]:
+    """Every complete, non-nested JSON object in text, in order of appearance."""
+    decoder = json.JSONDecoder()
+    found, i = [], text.find('{')
+    while i != -1:
+        try:
+            obj, end = decoder.raw_decode(text, i)
+        except json.JSONDecodeError:
+            i = text.find('{', i + 1)
+            continue
+        if isinstance(obj, dict):
+            found.append(obj)
+        i = text.find('{', end)
+    return found
 
 
 def _try_parse_object(text: str) -> Optional[dict]:

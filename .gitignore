@@ -61,6 +61,7 @@ logs/
 # Temporary HTML/output files
 *.html
 !app/templates/**/*.html
+!docs/viewing/interactive-scenario/index.html
 
 # Lock files
 *.lock
@@ -74,14 +75,14 @@ database_backups/
 !experiments/iccbr-2026/data/case_precedent_features.sql.gz
 *.sql.bak
 
-# Claude AI related files (synced via OneDrive)
+# Local notes and tool configuration
 .claude/
 CLAUDE.md
 **/CLAUDE.md
 PROGRESS.md
 **/PROGRESS.md
 
-# Internal/development documentation (not public)
+# Internal documentation
 docs-internal/
 */docs-internal/
 
@@ -127,3 +128,12 @@ site/
 # Local tool configuration
 pyproject.toml
 pytest.ini
+
+# Production-only artifacts (sibling repo + ad-hoc scripts/data dumps living in /opt/proethica)
+/shared/
+/init_db.py
+/simple_app.py
+/simple_restore.sh
+/restore_sample_data.sh
+/smoke_test_prod.sh
+/proethica_sample_data_*.sql

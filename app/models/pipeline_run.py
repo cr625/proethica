@@ -13,6 +13,8 @@ from sqlalchemy.dialects.postgresql import JSONB
 # Pipeline status constants
 PIPELINE_STATUS = {
     'PENDING': 'pending',
+    'DISPATCH_PENDING': 'dispatch_pending',
+    'QUEUED': 'queued',
     'RUNNING': 'running',
     'STEP1_FACTS': 'step1_facts',
     'STEP1_DISCUSSION': 'step1_discussion',
@@ -28,6 +30,13 @@ PIPELINE_STATUS = {
     'PAUSED': 'paused',
     'WAITING_REVIEW': 'waiting_review'
 }
+
+TERMINAL_RUN_STATUSES = ('completed', 'extracted', 'partial', 'failed', 'cancelled', 'superseded')
+UNCLAIMED_DISPATCH_STATUSES = (PIPELINE_STATUS['DISPATCH_PENDING'], PIPELINE_STATUS['QUEUED'])
+EXECUTING_RUN_STATUSES = (
+    'running', 'step1_facts', 'step1_discussion', 'step2_facts', 'step2_discussion',
+    'step3', 'reconcile', 'step4', 'step5',
+)
 
 
 class PipelineRun(db.Model):
@@ -137,13 +146,7 @@ class PipelineRun(db.Model):
     @property
     def is_running(self) -> bool:
         """Check if the run is currently in progress."""
-        return self.status not in [
-            PIPELINE_STATUS['PENDING'],
-            PIPELINE_STATUS['COMPLETED'],
-            PIPELINE_STATUS['FAILED'],
-            PIPELINE_STATUS['PAUSED'],
-            PIPELINE_STATUS['WAITING_REVIEW'],
-        ]
+        return self.status in EXECUTING_RUN_STATUSES
 
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON serialization."""

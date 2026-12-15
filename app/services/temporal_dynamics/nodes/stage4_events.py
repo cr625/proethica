@@ -1,8 +1,8 @@
 """
 Stage 4 Node: Event Extraction
 
-Extracts occurrences (non-volitional events) with emergency classification,
-urgency levels, triggers, and causal context.
+Extracts occurrences (non-volitional events) with origin classification,
+fluent transitions, and causal context.
 """
 
 from typing import Dict
@@ -27,27 +27,23 @@ def extract_events(state: TemporalDynamicsState) -> Dict:
     logger.info(f"[Stage 4] Extracting events for case {state['case_id']}")
 
     try:
-        # Extract events using narrative, temporal markers, and actions
+        # Extract events using narrative, temporal markers, actions, and the raw case
+        # text (grounding for verbatim text_references, mirroring the Stage-3 actions node)
         events = extract_events_with_classification(
             narrative=state['unified_narrative'],
             temporal_markers=state['temporal_markers'],
             actions=state['actions'],
             case_id=state['case_id'],
-            llm_trace=state.get('llm_trace', [])
+            llm_trace=state.get('llm_trace', []),
+            facts_text=state.get('facts_text', ''),
+            discussion_text=state.get('discussion_text', ''),
+            state_labels=state.get('state_labels') or [],
         )
 
-        # Count emergency events
-        emergency_count = sum(
-            1 for e in events
-            if e.get('classification', {}).get('emergency_status', '').lower() in ['critical', 'high']
-        )
-
-        logger.info(f"[Stage 4] Extracted {len(events)} events ({emergency_count} emergency)")
+        logger.info(f"[Stage 4] Extracted {len(events)} events")
 
         # Build progress message
         message = f'✓ Extracted {len(events)} events'
-        if emergency_count > 0:
-            message += f' ({emergency_count} emergency)'
 
         # Return state updates (including accumulated llm_trace)
         return {

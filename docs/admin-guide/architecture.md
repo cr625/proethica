@@ -1,298 +1,54 @@
 # System Architecture
 
-ProEthica is a multi-service application combining Flask web interface, PostgreSQL storage, Redis task queuing, and OntServe ontology integration.
+ProEthica keeps the source opinion, extraction prompts and records under review in PostgreSQL. A case commit publishes selected records to OntServe, where other cases can reuse their classes. The case pipeline shows the steps connecting the opinion to the published ontology. [Running Extractions](../analysis/running-extractions.md)
 
-## High-Level Architecture
+## Services and records
 
-```text
-                         ProEthica Pipeline
-+---------------+                                    +---------------+
-| Case          |  upload    +-----------+  9 types  | 7 Views       |
-| Narrative     |--+-------->| Steps 1-3 |---------->| + CBR         |
-| (NSPE BER)    |  | parse   | Extraction|           | Index         |
-+---------------+  |         +-----------+           +---------------+
-                   |               |                  ^
-                   |               | entities         |
-                   |               v                  |   
-                   |         +-----------+  8 types   |
-                   |         |  Step 4   |------------+
-                   |         | Synthesis |
-                   |         +-----------+
-                   |
-   PROCESSING      |      KNOWLEDGE            INFRASTRUCTURE
-+----------+       |    +----------+           +----------+
-| LLM      |       |    | Ontology |--serves-->| MCP      |
-| Claude   |<......|....| ProEthica|   via     | OntServe |
-| API      | constrains | Core     |           | :8082    |
-+----------+       |    +----------+           +----------+
-+----------+       |    +----------+           +----------+
-| LangGraph|       |    | Case     |--CBR----->| Database |
-| Orchestr.|       |    | Base     |  index    | SQL+Vec  |
-+----------+       |    +----------+           +----------+
-```
-
-## System Overview
-
-```text
-+-----------------------------------------------------------------------+
-|                           ProEthica System                            |
-+-----------------------------------------------------------------------+
-|                                                                       |
-|   +-----------+    +-----------+    +-----------+    +-----------+    |
-|   |  Browser  |--->|   Flask   |--->|  Celery   |--->|   Redis   |    |
-|   |  Client   |<---|   :5000   |<---|  Worker   |<---|   :6379   |    |
-|   +-----------+    +-----+-----+    +-----+-----+    +-----------+    |
-|                          |                |                           |
-|                          v                v                           |
-|                    +-----------+    +-----------+                     |
-|                    |PostgreSQL |    |  Claude   |                     |
-|                    |   :5432   |    |    API    |                     |
-|                    +-----------+    +-----------+                     |
-|                                                                       |
-+-----------------------------------------------------------------------+
-                                   |
-                                   | MCP (Streamable HTTP)
-                                   v
-+-----------------------------------------------------------------------+
-|                           OntServe System                             |
-+-----------------------------------------------------------------------+
-|                                                                       |
-|   +-----------+    +-----------+                                      |
-|   |MCP Server |--->|PostgreSQL |                                      |
-|   |   :8082   |<---|ontologies |                                      |
-|   +-----------+    +-----------+                                      |
-|                                                                       |
-+-----------------------------------------------------------------------+
-```
-
-| Service | Port | Purpose |
-|---------|------|---------|
-| ProEthica (Flask) | 5000 | Main web application |
-| OntServe MCP | 8082 | Ontology validation and queries |
-| PostgreSQL | 5432 | Data storage (two databases) |
-| Redis | 6379 | Task queue for pipeline automation |
-| Celery Worker | - | Background task processing |
+| Component | Responsibility |
+| --- | --- |
+| Flask | Serves the case corpus, review pages and administration tools. Gunicorn loads `wsgi:application` on the hosted instance. |
+| ProEthica PostgreSQL database | Stores documents and sections, prompt templates and extraction prompts, staged RDF records (`TemporaryRDFStorage`), run state and the batch queue. pgvector supports similarity search. |
+| Redis and Celery | Redis delivers tasks to a Celery worker. The worker records progress in PostgreSQL. A Beat scheduler retries eligible individual-case dispatches. |
+| OntServe | Supplies ontology definitions over MCP and stores published classes and individuals in its PostgreSQL database and Turtle files. |
 
 ## Extraction Pipeline
 
-The pipeline extracts nine component types across three steps, then synthesizes seven additional entity types in Step 4. For the full concept framework see [Nine-Component Framework](../concepts/nine-components.md); for step/pass/phase terminology see [Pipeline Terminology](../concepts/terminology.md).
-
-```text
-+-----------------------------------------------------------------------+
-|                      Case Processing Pipeline                         |
-+-----------------------------------------------------------------------+
-
-   +---------+    +---------+    +---------+    +---------+
-   |  Case   |--->| Section |--->|Embedding|--->|Precedent|
-   | Upload  |    | Parsing |    |  Gen    |    |Matching |
-   +---------+    +---------+    +---------+    +---------+
-        |                                            |
-        v                                            v
-+-----------------------------------------------------------------------+
-|                        Extraction Pipeline                            |
-+-----------------------------------------------------------------------+
-|                                                                       |
-|  +--------+  +--------+  +--------+  +---------+  +--------+          |
-|  | Step 1 |->| Step 2 |->| Step 3 |->|Reconcile|->| Step 4 |          |
-|  |Context |  |Normative| |Temporal|  |Dedup    |  |Synthesis|         |
-|  +---+----+  +---+----+  +---+----+  +----+----+  +---+----+          |
-|      |           |           |             |           |              |
-|      v           v           v             |           v              |
-|  +-----------------------------------------------------------+        |
-|  |              temporary_rdf_storage (17 types)              |       |
-|  |  Steps 1-3: R, S, Rs, P, O, Cs, Ca, A, E                   |       |
-|  |  Step 4: provisions, precedents, questions, conclusions,   |       |
-|  |    decision_points, resolution_patterns,                   |       |
-|  |    causal_normative_links, question_emergence              |       |
-|  +-----------------------------------------------------------+        |
-|                              |                                        |
-+------------------------------+----------------------------------------+
-                               |
-                               v
-                   +-----------------------+
-                   | OntServe Commit       |
-                   | (2 passes: Steps 1-3  |
-                   |  then Step 4 entities)|
-                   +-----------------------+
-                               |
-                               v
-                   +-----------------------+
-                   |   QC Audit (V0-V9)    |
-                   | Verify all 17 types   |
-                   +-----------------------+
-```
+Steps 1 and 2 extract contextual and normative components from Facts and Discussion separately. Step 3 extracts Actions, Events and temporal relations. Reconciliation compares records across passes. The first commit publishes selected entities. Step 4 relates them to the opinion's provisions, precedents, questions, conclusions and decision points. Its synthesis has a separate commit. [Nine-Component Framework](../concepts/nine-components.md) · [Pipeline Terminology](../concepts/terminology.md)
 
 ### LLM Request Flow
 
-All extraction calls use `claude-sonnet-4-6` via streaming. Prompts are stored as database templates editable through the Prompt Editor (`/tools/prompts`).
+For a component such as Roles, ProEthica selects the case section and retrieves relevant class definitions. It resolves the template variables into system and user instructions and sends them to the model selected for that task. The extractor parses the response and stages candidate classes and individuals with the evidence supplied for them. The prompt record and staged entities are available for review before publication. [Prompt Editor](prompt-editor.md) · [Entity Review](../analysis/entity-review.md)
 
-```text
-   +----------+    +----------+    +----------+
-   |  Prompt  |--->|  Claude  |--->| Response |
-   |  Builder |    |   API    |    |  Parser  |
-   +----------+    +----------+    +----------+
-        |                               |
-        v                               v
-   +----------+                    +----------+
-   | OntServe |                    |  Entity  |
-   |   Defs   |                    |Extraction|
-   +----------+                    +----------+
-```
+## Ontology Materialization and Conformance
 
-## Database Schema
+### Verification Gate
 
-```text
-+-------------------------------------------------------+
-|         ProEthica Database (ai_ethical_dm)            |
-+-------------------------------------------------------+
+Before the automated commit publishes a case, the verification gate compares the selected records with the opinion's Facts and Discussion.
 
-+--------------+    +--------------+    +--------------+
-|  documents   |    |doc_sections  |    |case_features |
-+--------------+    +--------------+    +--------------+
-| id (PK)      |--->| id (PK)      |    | id (PK)      |
-| title        |    | doc_id (FK)  |<---| case_id (FK) |
-| content      |    | section_type |    | facts_embed  |
-| source       |    | content      |    | discuss_embed|
-| world_id(FK) |    | embedding    |    | created_at   |
-| created_at   |    | created_at   |    +--------------+
-+--------------+    +--------------+
-       |
-       v
-+--------------+    +--------------+    +--------------+
-|temp_rdf_     |    |extraction_   |    | pipeline_run |
-|  storage     |    |  prompts     |    +--------------+
-+--------------+    +--------------+    | id (PK)      |
-| id (PK)      |    | id (PK)      |    | case_id (FK) |
-| case_id (FK) |<-->| case_id (FK) |    | status       |
-| session_id   |    | concept_type |    | current_step |
-| entity_type  |    | section_type |    | entity_count |
-| label        |    | prompt_text  |    | started_at   |
-| definition   |    | response_text|    | completed_at |
-| created_at   |    | llm_model    |    +--------------+
-+--------------+    | created_at   |
-                    +--------------+
+1. It checks each supporting quotation against the opinion. A confident match to an existing class with verbatim evidence can skip model review. When a quotation is a paraphrase, the gate model proposes a source span. The gate accepts a replacement only when it can locate that span verbatim, and it updates the record's quotation fields.
+2. Roles, States, Resources, Principles, Obligations, Constraints and Capabilities require a supporting quotation. A record with no quotation receives a span search. If the gate cannot confirm a span, it excludes the record. For temporal and Step 4 synthesis records, it checks available quotations and flags unsupported evidence for review.
+3. For proposed Obligation and Constraint classes that require judgment, the gate model casts five votes on whether the definition asserts more than the opinion supports. Four or five votes for overreach exclude the class, its label variants and individuals typed to it in the commit. Three votes flag the class for review.
+4. The gate writes the outcome to the record's review notes. Excluded records remain visible and deselected. Run provenance records corrections, exclusions, review flags and the gate model identifier. [Model Tiers](settings.md#model-tiers)
 
-+--------------+    +--------------+    +--------------+
-|   worlds     |    |  guidelines  |    |    users     |
-+--------------+    +--------------+    +--------------+
-| id (PK)      |--->| id (PK)      |    | id (PK)      |
-| name         |    | world_id(FK) |    | email        |
-| description  |    | name         |    | password_hash|
-| created_at   |    | content      |    | is_admin     |
-+--------------+    | created_at   |    | created_at   |
-                    +--------------+    +--------------+
-```
+### Entity Matching and Canonicalization
 
-### Key Models
+The matcher looks for an existing OntServe class for each extracted concept. Reviewers can override a match with another class of the same core component type. ProEthica resolves the target type through the curated category map or the OntServe subclass hierarchy. This preserves the disjointness of the nine core components when a reviewer changes an assignment.
 
-| Model | Table | Purpose |
-|-------|-------|---------|
-| `Document` | `documents` | Cases and guidelines |
-| `DocumentSection` | `document_sections` | Parsed case sections (Facts, Discussion) |
-| `TemporaryRDFStorage` | `temporary_rdf_storage` | Extracted entities with RDF representation |
-| `ExtractionPrompt` | `extraction_prompts` | LLM prompts and responses |
-| `PipelineRun` | `pipeline_run` | Background pipeline execution tracking |
-| `World` | `worlds` | Domain containers (e.g., Engineering Ethics) |
-| `Guideline` | `guidelines` | Professional codes of conduct |
-| `User` | `users` | Authentication and authorization |
-| `CaseFeatures` | `case_features` | Embedding vectors (384D, all-MiniLM-L6-v2) |
+### Conformance Gate
 
-## Code Organization
+OntServe checks the case Turtle against SHACL constraints with OWL-RL inference. Its deterministic Tier 0 repair can correct class assignments. ProEthica writes repaired Turtle when available and records the conformance result. Residual violations and an unavailable check appear in the commit result or logs. A completed commit can therefore still require ontology review. [Ontology Integration](ontology-integration.md)
 
-### Application Structure
+### Edge Materialization
 
-| Component | Location | Purpose |
-|-----------|----------|---------|
-| Routes | `app/routes/` | Flask blueprints (42 registered) |
-| Templates | `app/templates/` | Jinja2 HTML templates |
-| Services | `app/services/` | Business logic and extraction |
-| Models | `app/models/` | SQLAlchemy database models |
-| Tasks | `app/tasks/` | Celery task definitions |
-| Utils | `app/utils/` | Helpers and authentication |
+The commit writes relations as RDF triples. PROV-O derivation records identify the source fields from which the edges were drawn.
 
-### Route Packages
+| Relations | What a reader can trace |
+| --- | --- |
+| `hasObligation`, `adheresToPrinciple`, `derivedFromPrinciple` | How a role relates to an obligation and which principle supports it. |
+| `competesWith`, `prevailsOver`, `defeasibleUnder` | Which duties compete, which prevails and the conditions under which a duty can yield. |
 
-Large route files are decomposed into sub-module packages. Each package follows the same pattern: `__init__.py` creates the Blueprint and imports `register_*_routes()` functions from sub-modules.
+The ontology reference defines these properties. The Defeasibility view shows how they apply to a case. [Ontology Properties](../concepts/ontology-properties.md) · [Defeasibility View](../viewing/defeasibility.md)
 
-| Package | Modules | Purpose |
-|---------|---------|---------|
-| `cases/` | 10 | Case listing, viewing, creation, editing, scenario generation |
-| `worlds/` | 8 | World management, guidelines, triples, concept mapping |
-| `scenario_pipeline/step4/` | 19 | Step 4 synthesis, entity management, streaming |
-| `entity_review/` | 4 | Entity selection, OntServe matching, reconciliation |
-| `scenarios/` | 6 | Scenario characters, resources, actions, events, decisions |
+## Python quality checks
 
-Single-file routes handle focused concerns: `admin.py`, `annotations.py`, `dashboard.py`, `documents.py`, `guidelines.py`, `health.py`, `pipeline_dashboard.py`.
-
-### Service Groups
-
-| Group | Location | Purpose |
-|-------|----------|---------|
-| Extraction | `services/extraction/` | Unified dual extractor, prompt templates |
-| LLM | `services/llm/` | Model management, streaming, response parsing |
-| MCP Clients | `services/mcp_transport.py`, `external_mcp_client.py` | OntServe communication (FastMCP Streamable HTTP) |
-| Annotation | 14 service files | Document concept annotation pipeline |
-| Synthesis | `services/case_synthesizer.py`, `decision_point_synthesizer.py` | Step 4 analysis |
-| OntServe | `services/ontserve_commit_service.py`, `auto_commit_service.py` | Entity commit workflow |
-
-### OntServe Integration
-
-MCP (Model Context Protocol) provides ontology services via 11 tools over FastMCP Streamable HTTP:
-
-| Tool | Purpose |
-|------|---------|
-| `get_entities_by_category` | Fetch existing ontology classes by component type |
-| `get_entity_by_label` | Resolve entity definition by label |
-| `get_entity_by_uri` | Resolve entity definition by URI |
-| `get_entities_by_uris` | Batch resolve up to 20 entities by URI |
-| `submit_candidate_concept` | Submit new class proposals |
-| `update_concept_status` | Approve or reject candidate concepts |
-| `get_candidate_concepts` | Retrieve pending concepts for review |
-| `get_domain_info` | Domain metadata and statistics |
-| `sparql_query` | Execute SPARQL queries against ontologies |
-| `store_extracted_entities` | Store ProEthica extraction results |
-| `get_case_entities` | Retrieve stored entities for a specific case |
-
-## Deployment
-
-```text
-Production (proethica.org):
-
-+-----------------------------------------------------------------------+
-|                       DigitalOcean Droplet                            |
-+-----------------------------------------------------------------------+
-|                                                                       |
-|   +---------+    +-----------+    +-----------+                       |
-|   |  nginx  |--->|  gunicorn |--->|   Flask   |                       |
-|   |  :443   |    |  (socket) |    |    App    |                       |
-|   +---------+    +-----------+    +-----+-----+                       |
-|                                         |                             |
-|   +-----------+    +-----------+        |                             |
-|   |   Redis   |    |  Celery   |<-------+                             |
-|   |   :6379   |<---|  Worker   |                                      |
-|   +-----------+    +-----------+                                      |
-|                                                                       |
-|   +-----------+    +-----------+                                      |
-|   |PostgreSQL |    | OntServe  |                                      |
-|   |   :5432   |    |   :8082   |                                      |
-|   +-----------+    +-----------+                                      |
-|                                                                       |
-+-----------------------------------------------------------------------+
-```
-
-| Variable | Purpose |
-|----------|---------|
-| `FLASK_ENV` | development/production mode |
-| `SQLALCHEMY_DATABASE_URI` | PostgreSQL connection |
-| `ANTHROPIC_API_KEY` | Claude API access |
-| `ONTSERVE_MCP_URL` | OntServe server location |
-| `REDIS_URL` | Redis connection for Celery |
-
-## Related Documentation
-
-- [Nine-Component Framework](../concepts/nine-components.md) - The 9 component types and theoretical foundations
-- [Pipeline Terminology](../concepts/terminology.md) - Step/Pass/Phase definitions and processing order
-- [Ontology Integration](ontology-integration.md) - OntServe MCP details
-- [Installation & Deployment](installation.md) - Setup instructions
-- [Pipeline Automation](../analysis/pipeline-automation.md) - Background processing
-- [Settings](settings.md) - Configuration options
+GitHub Actions checks selected application modules with Ruff and mypy. To run the same checks, install `requirements-quality.txt` in a Python 3.12 environment and run `scripts/check_quality.sh`. The script lists the modules covered.

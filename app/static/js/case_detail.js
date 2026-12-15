@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const triples = Array.from(selectedTriples).map(key => JSON.parse(key));
 
             // Make API request
-            fetch('/cases/api/related-cases', {
+            window.appFetch('/cases/api/related-cases', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

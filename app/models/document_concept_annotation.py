@@ -263,16 +263,50 @@ class DocumentConceptAnnotation(db.Model):
 
         return data
     
+    @staticmethod
+    def document_candidates(document_type, document_id):
+        from app.models.document import Document
+        from app.models.guideline import Guideline
+
+        if document_type == 'guideline':
+            native = db.session.get(Guideline, document_id)
+            imported = Document.query.filter_by(id=document_id, document_type='guideline').first()
+            return [doc for doc in (native, imported) if doc is not None]
+        if document_type == 'case':
+            return Document.query.filter(Document.id == document_id,
+                                         Document.document_type.in_(('case', 'case_study'))).all()
+        return []
+
+    @classmethod
+    def resolve_document(cls, document_type, document_id, world_id=None):
+        """Document URLs prefer the native guideline when an imported ID overlaps."""
+        candidates = cls.document_candidates(document_type, document_id)
+        if world_id is not None:
+            candidates = [doc for doc in candidates if str(doc.world_id) == str(world_id)]
+        if not candidates or (len(candidates) == 2 and candidates[0].world_id == candidates[1].world_id):
+            return None
+        return candidates[0]
+
+    @classmethod
+    def query_for_world_document(cls, document_type, document_id, world_id=None):
+        """Include unlabelled legacy annotations only when their owner is unambiguous."""
+        candidates = cls.document_candidates(document_type, document_id)
+        query = cls.query.filter_by(document_type=document_type, document_id=document_id)
+        if world_id is None and candidates:
+            world_id = candidates[0].world_id
+        if len([doc for doc in candidates if doc.world_id == world_id]) != 1:
+            return query.filter(False)
+        match = cls.world_id == world_id
+        if len(candidates) == 1:
+            match = match | cls.world_id.is_(None)
+        return query.filter(match)
+
     def get_document(self):
-        """Get the referenced document object."""
-        if self.document_type == 'guideline':
-            from app.models.guideline import Guideline
-            return Guideline.query.get(self.document_id)
-        elif self.document_type == 'case':
-            from app.models.case import Case
-            return Case.query.get(self.document_id)
-        return None
-    
+        candidates = self.document_candidates(self.document_type, self.document_id)
+        if self.world_id is not None:
+            candidates = [doc for doc in candidates if doc.world_id == self.world_id]
+        return candidates[0] if len(candidates) == 1 else None
+
     def supersede(self, new_annotation):
         """Mark this annotation as superseded by a newer one."""
         self.is_current = False
@@ -319,13 +353,10 @@ class DocumentConceptAnnotation(db.Model):
         return badge_map.get(level, 'badge-secondary')
     
     @classmethod
-    def get_annotations_for_document(cls, document_type, document_id, current_only=True):
+    def get_annotations_for_document(cls, document_type, document_id, current_only=True, *, world_id=None):
         """Get all annotations for a specific document."""
-        query = cls.query.filter_by(
-            document_type=document_type,
-            document_id=document_id
-        )
-        
+        query = cls.query_for_world_document(document_type, document_id, world_id)
+
         if current_only:
             query = query.filter_by(is_current=True)
         

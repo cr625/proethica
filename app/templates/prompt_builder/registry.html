@@ -100,10 +100,10 @@
                             <h4>{{ stats.total_prompts }}</h4>
                             <small class="text-muted">Total Prompts</small>
                         </div>
-                        {% for phase, count in stats.by_phase.items() %}
+                        {% for phase, count in stats.by_phase.items() if phase != 'step5' or count %}
                         <div class="stat-item">
                             <h4>{{ count }}</h4>
-                            <small class="text-muted">{{ phase | replace('pass', 'Pass ') | replace('step', 'Step ') }}</small>
+                            <small class="text-muted">{{ phases[phase].name.split(':', 1)[0] }}</small>
                         </div>
                         {% endfor %}
                         <div class="stat-item">
@@ -178,7 +178,7 @@
             <div class="card border-secondary">
                 <div class="card-header bg-light">
                     <h5 class="mb-0 text-muted">
-                        <i class="bi bi-lightning"></i> Future Integration (Post-AAAI)
+                        <i class="bi bi-lightning"></i> Future Integration
                     </h5>
                 </div>
                 <div class="card-body">

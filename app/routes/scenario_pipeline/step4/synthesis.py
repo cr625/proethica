@@ -54,8 +54,6 @@ def register_synthesis_routes(bp):
         3. Use LLM to refine with Q&C as ground truth
         4. Produce canonical decision points
         5. Generate arguments using F1-F3 (optional)
-
-        Reference: docs-internal/UNIFIED_CASE_ANALYSIS_PIPELINE.md
         """
         try:
             from app.services.case_synthesizer import CaseSynthesizer

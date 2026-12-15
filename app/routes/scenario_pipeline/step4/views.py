@@ -10,9 +10,10 @@ import os
 import re
 from typing import Dict, List
 
-from flask import render_template, request, jsonify, redirect, url_for, session as flask_session
+from flask import render_template, request, jsonify, redirect, url_for, session as flask_session, current_app
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
+from app.services.step4_synthesis.precedents import CITATION_TREATMENTS
 from app.services.pipeline_status_service import PipelineStatusService
 from app.utils.environment_auth import auth_optional
 
@@ -24,6 +25,7 @@ from app.routes.scenario_pipeline.step4.helpers import (
     _load_narrative_for_review,
     _get_all_entities_for_graph,
     _load_decision_points_for_review,
+    _load_temporal_timeline,
     _classify_conclusion_type,
     _count_conclusion_types,
 )
@@ -63,7 +65,7 @@ def register_view_routes(bp):
             phase2_entities = _load_phase2_entity_summaries(case_id)
 
             return render_template(
-                'scenarios/step4.html',
+                'scenario_pipeline/step4.html',
                 case=case,
                 entities_summary=entities_summary,
                 synthesis_status=synthesis_status,
@@ -78,7 +80,7 @@ def register_view_routes(bp):
             )
         except Exception as e:
             logger.error(f"Error displaying Step 4 for case {case_id}: {e}")
-            return str(e), 500
+            raise
 
     @bp.route('/case/<int:case_id>/step4/phase2_entities_json')
     @auth_optional
@@ -128,15 +130,17 @@ def register_view_routes(bp):
                 ))
             ).count()
 
-            ontserve_web_url = os.environ.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
+            ontserve_web_url = current_app.config.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
 
             # Entity change detection (compare committed hashes vs OntServe current)
-            from app.services.entity_change_detector import get_changed_entity_uris
+            from app.services.entity.entity_change_detector import get_changed_entity_uris
             changed_entity_uris = get_changed_entity_uris(case_id) if published_count > 0 else set()
 
+            from app.services.entity.committed_case_graph import committed_case_status
             return render_template(
                 'scenario_pipeline/step4_entities.html',
                 case=case,
+                commit_status=committed_case_status(case_id),
                 phase_groups=phase_groups,
                 narrative_data=narrative_data,
                 synthesis_status=synthesis_status,
@@ -156,7 +160,7 @@ def register_view_routes(bp):
             )
         except Exception as e:
             logger.error(f"Error displaying Step 4 entities for case {case_id}: {e}")
-            return str(e), 500
+            raise
 
     @bp.route('/case/<int:case_id>/step4/decision_points')
     def step4_decision_points(case_id):
@@ -166,7 +170,7 @@ def register_view_routes(bp):
             pipeline_status = PipelineStatusService.get_step_status(case_id)
 
             return render_template(
-                'scenarios/step4_decision_points.html',
+                'scenario_pipeline/step4_decision_points.html',
                 case=case,
                 current_step=4,
                 step_title='Step 4E: Decision Points',
@@ -177,7 +181,7 @@ def register_view_routes(bp):
             )
         except Exception as e:
             logger.error(f"Error displaying Step 4E for case {case_id}: {e}")
-            return str(e), 500
+            raise
 
     @bp.route('/case/<int:case_id>/step4/arguments')
     def step4_arguments(case_id):
@@ -310,8 +314,8 @@ def register_view_routes(bp):
                 concept_type = ann.concept_type
                 annotation_counts[concept_type] = annotation_counts.get(concept_type, 0) + 1
 
-            # Get transformation classification from precedent features
-            transformation_data = None
+            # Load precedent features (outcome, provisions, tensions, cited cases)
+            # used by the other tabs on this page.
             precedent_features = None
             try:
                 from sqlalchemy import text
@@ -321,17 +325,14 @@ def register_view_routes(bp):
                                outcome_type, outcome_confidence, outcome_reasoning,
                                provisions_cited, subject_tags,
                                principle_tensions, obligation_conflicts,
-                               features_version, extracted_at
+                               features_version, extracted_at,
+                               cited_case_ids
                         FROM case_precedent_features
                         WHERE case_id = :case_id
                     """),
                     {'case_id': case_id}
                 ).fetchone()
                 if result:
-                    transformation_data = {
-                        'type': result[0],
-                        'pattern': result[1]
-                    }
                     precedent_features = {
                         'transformation_type': result[0],
                         'transformation_pattern': result[1],
@@ -343,10 +344,80 @@ def register_view_routes(bp):
                         'principle_tensions': result[7] or [],
                         'obligation_conflicts': result[8] or [],
                         'features_version': result[9],
-                        'extracted_at': result[10]
+                        'extracted_at': result[10],
+                        'cited_case_ids': result[11] or []
                     }
             except Exception as e:
-                logger.debug(f"No transformation data found for case {case_id}: {e}")
+                logger.debug(f"No precedent features found for case {case_id}: {e}")
+
+            # Transformation classification for the summary box reads the live
+            # synthesis-pipeline record (extraction_prompts), not the
+            # case_precedent_features.transformation_type summary column, which the
+            # precedent feature extractor resets to NULL on re-run.
+            from app.services.case_analysis.transformation_classifier import load_latest_transformation
+            transformation_data = load_latest_transformation(case_id)
+
+            # Cross-case context for Precedents tab
+            cited_cases = []
+            similar_cases = []
+            try:
+                # Resolve cited case IDs to titles
+                cited_ids = precedent_features.get('cited_case_ids', []) if precedent_features else []
+                if cited_ids:
+                    cited_docs = Document.query.filter(Document.id.in_(cited_ids)).all()
+                    for doc in cited_docs:
+                        case_number = (doc.doc_metadata or {}).get('case_number', '')
+                        cited_cases.append({
+                            'id': doc.id,
+                            'title': doc.title,
+                            'case_number': case_number
+                        })
+
+                # Top 10 similar cases using the four-feature component-aware
+                # configuration (single source of truth in
+                # PrecedentSimilarityService.COMPONENT_AWARE_WEIGHTS).
+                from app.services.precedent.similarity_service import PrecedentSimilarityService
+                sim_svc = PrecedentSimilarityService()
+                sim_results = sim_svc.find_similar_cases(
+                    case_id, limit=10, min_score=0.1,
+                    use_component_embedding=True
+                )
+                # Enrich with citation flags and case metadata
+                source_cited_ids = set(cited_ids)
+                for r in sim_results:
+                    target_doc = Document.query.get(r.target_case_id)
+                    target_title = target_doc.title if target_doc else f'Case {r.target_case_id}'
+                    # Check if target cites the source; fetch its outcome
+                    # polarity (BoardOutcomeScheme term) for display.
+                    target_cited_ids = set()
+                    target_outcome = ''
+                    try:
+                        t_result = db.session.execute(
+                            text("SELECT cited_case_ids, outcome_type FROM case_precedent_features WHERE case_id = :cid"),
+                            {'cid': r.target_case_id}
+                        ).fetchone()
+                        if t_result and t_result[0]:
+                            target_cited_ids = set(t_result[0])
+                        if t_result and t_result[1]:
+                            target_outcome = t_result[1]
+                    except Exception:
+                        pass
+                    similar_cases.append({
+                        'case_id': r.target_case_id,
+                        'title': target_title,
+                        'overall_score': round(r.overall_similarity, 3),
+                        'component_scores': {k: round(v, 3) for k, v in r.component_scores.items()},
+                        'matching_provisions': r.matching_provisions or [],
+                        'outcome_match': r.outcome_match,
+                        'target_outcome': target_outcome,
+                        'is_cited_precedent': r.target_case_id in source_cited_ids,
+                        'is_cited_by': case_id in target_cited_ids,
+                        'overlapping_tags': [],
+                        'overlapping_citations': [],
+                        'transformation_match': False,
+                    })
+            except Exception as e:
+                logger.debug(f"Cross-case context unavailable for case {case_id}: {e}")
 
             # Build comprehensive data inventory for downstream services
             entity_type_counts = {}
@@ -450,7 +521,7 @@ def register_view_routes(bp):
             pipeline_status = PipelineStatusService.get_step_status(case_id)
             can_publish = pipeline_status.get('step1', {}).get('complete', False) and unpublished_count > 0
 
-            from app.services.unified_entity_resolver import UnifiedEntityResolver
+            from app.services.entity.unified_entity_resolver import UnifiedEntityResolver
             resolver = UnifiedEntityResolver(case_id=case_id)
             entity_lookup = resolver.get_lookup_dict()
             entity_lookup_by_label = resolver.get_label_index()
@@ -463,8 +534,56 @@ def register_view_routes(bp):
             if request.args.get('validation_mode') == '1':
                 flask_session['validation_study_mode'] = True
 
+            decision_points_data = _load_decision_points_for_review(case_id)
+
+            # Processed SynthesisViewBuilder views (the same objects the
+            # validation-study interface renders). The Step-4 review tabs share
+            # the study's view-body partials (templates/shared/synthviews/) so the
+            # two surfaces present identical processed data: citation-filtered
+            # characters, V15 main-character promotion, role-instance collapse,
+            # moral-intensity-sorted tensions, resolved provisions/decisions.
+            from app.services.validation.synthesis_view_builder import SynthesisViewBuilder
+            # published_only=False: this is a PIPELINE REVIEW surface -- it must
+            # show the current Step-4 products, which a fresh stage re-run stores
+            # unpublished until the next commit. The study routes keep the
+            # default published-only gate.
+            synth_views = SynthesisViewBuilder(published_only=False).get_all_views(case_id)
+
+            # Provisions empty-state note: distinguish a historical-code case (whose
+            # citations cannot map to the current NSPE Code) from a modern case that simply
+            # cited no provisions. The current Code structure (I/II/III, six Fundamental
+            # Canons) was adopted January 1981; the prior NSPE Code dates to 1964, and before
+            # that the numbered "Canons of Ethics" (1946-1964, up to ~28 canons) -- which is
+            # what older BER cases cite (e.g. case 103 = BER 63-5: "Canon 15", "Canon 27").
+            # Detect the historical code by a citation to a Canon numbered >= 7 (the current
+            # Code has only six Fundamental Canons) or a pre-1981 case year. (Corpus check:
+            # modern section-format citations first appear in 1982.)
+            provisions_empty_note = None
+            if not provisions:
+                from app.models.document_section import DocumentSection
+                meta = case.doc_metadata or {}
+                yr_raw = meta.get('year')
+                yr = int(yr_raw) if (isinstance(yr_raw, int) or (isinstance(yr_raw, str) and yr_raw.isdigit())) else None
+                disc = DocumentSection.query.filter_by(document_id=case_id, section_type='discussion').first()
+                disc_text = disc.content if (disc and disc.content) else ''
+                old_canon = bool(re.search(r'\bCanon\s+(?:[1-9][0-9]|[7-9])\b', disc_text, re.IGNORECASE))
+                if old_canon or (yr is not None and yr < 1981):
+                    provisions_empty_note = (
+                        f"This is a {yr or 'pre-1981'} BER case (BER {meta.get('case_number', '?')}). "
+                        "It predates the current NSPE Code of Ethics structure (the three-part "
+                        "I/II/III format was adopted in January 1981) and cites the historical "
+                        "numbered-Canon code (e.g. Canon 15, Canon 27), which does not map to the "
+                        "current Code provisions. An empty list here is expected, not an extraction gap."
+                    )
+                else:
+                    provisions_empty_note = (
+                        "No NSPE Code provisions were extracted. The discussion may cite the Code only "
+                        "descriptively, or this could be an extraction gap worth checking."
+                    )
+
             context = {
                 'case': case,
+                'provisions_empty_note': provisions_empty_note,
                 'saved_synthesis': saved_synthesis,
                 'provisions': provisions_objs,
                 'provisions_json': provisions,
@@ -478,6 +597,10 @@ def register_view_routes(bp):
                 'precedents': precedents_objs,
                 'precedents_json': precedents_list,
                 'precedent_count': len(precedents_list),
+                # Treatment-term definitions for the badge tooltips; the
+                # authoritative source is the CitationTreatmentScheme in
+                # proethica-cases (see CITATION_TREATMENTS in precedents.py).
+                'citation_treatments': CITATION_TREATMENTS,
                 'question_count': len(questions),
                 'conclusion_count': len(conclusions),
                 'has_synthesis_annotations': len(existing_annotations) > 0,
@@ -485,6 +608,8 @@ def register_view_routes(bp):
                 'annotation_breakdown': annotation_counts,
                 'transformation_data': transformation_data,
                 'precedent_features': precedent_features,
+                'cited_cases': cited_cases,
+                'similar_cases': similar_cases,
                 'data_inventory': data_inventory,
                 'entity_type_counts': entity_type_counts,
                 'pipeline_status': pipeline_status,
@@ -494,13 +619,20 @@ def register_view_routes(bp):
                 'next_step_url': None,
                 'next_step_name': None,
                 'rich_analysis': rich_analysis,
-                'decision_points': _load_decision_points_for_review(case_id),
+                'decision_points': decision_points_data,
+                'synth_views': synth_views,
                 'narrative_data': _load_narrative_for_review(case_id),
+                'temporal_timeline': _load_temporal_timeline(case_id, decision_points_data),
                 'entity_lookup': entity_lookup,
                 'entity_lookup_by_label': entity_lookup_by_label,
                 'validation_study_mode': validation_study_mode,
-                'ontserve_web_url': os.environ.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
+                'ontserve_web_url': current_app.config.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
             }
+
+            # Print mode: chromeless view for paper screenshots
+            context['print_mode'] = request.args.get('print', '') == '1'
+            context['print_tab'] = request.args.get('tab', '')
+            context['print_preset'] = request.args.get('preset', 'column')
 
             return render_template('scenario_pipeline/step4_review.html', **context)
 
@@ -508,70 +640,4 @@ def register_view_routes(bp):
             logger.error(f"Error displaying Step 4 review for case {case_id}: {e}")
             import traceback
             traceback.print_exc()
-            return str(e), 500
-
-    @bp.route('/case/<int:case_id>/synthesis_results')
-    def view_synthesis_results(case_id):
-        """Display detailed synthesis results visualization."""
-        try:
-            case = Document.query.get_or_404(case_id)
-
-            synthesis_prompt = ExtractionPrompt.query.filter_by(
-                case_id=case_id,
-                concept_type='whole_case_synthesis'
-            ).order_by(ExtractionPrompt.created_at.desc()).first()
-
-            if not synthesis_prompt:
-                return render_template(
-                    'scenarios/synthesis_results.html',
-                    case=case,
-                    synthesis_data=None,
-                    error_message="No synthesis results found. Please run synthesis first.",
-                    current_step=4,
-                    prev_step_url=f"/scenario_pipeline/case/{case_id}/step4",
-                    next_step_url="#"
-                )
-
-            synthesis_data = json.loads(synthesis_prompt.raw_response)
-
-            entity_graph_data = _load_entity_graph_details(case_id, synthesis_data)
-
-            return render_template(
-                'scenarios/synthesis_results.html',
-                case=case,
-                synthesis_data=synthesis_data,
-                entity_graph_data=entity_graph_data,
-                synthesis_timestamp=synthesis_prompt.created_at,
-                results_summary=synthesis_prompt.results_summary,
-                current_step=4,
-                prev_step_url=f"/scenario_pipeline/case/{case_id}/step4",
-                next_step_url="#"
-            )
-
-        except Exception as e:
-            logger.error(f"Error viewing synthesis results for case {case_id}: {e}")
-            import traceback
-            traceback.print_exc()
-            return str(e), 500
-
-
-def _load_entity_graph_details(case_id: int, synthesis_data: Dict) -> Dict:
-    """Load detailed entity information for graph visualization."""
-    entity_details = {}
-
-    entities = TemporaryRDFStorage.query.filter_by(
-        case_id=case_id,
-        storage_type='individual'
-    ).all()
-
-    for entity in entities:
-        entity_id = f"{entity.entity_type}_{entity.id}"
-        entity_details[entity_id] = {
-            'id': entity_id,
-            'type': entity.entity_type,
-            'label': entity.entity_label,
-            'definition': entity.entity_definition,
-            'rdf_json_ld': entity.rdf_json_ld
-        }
-
-    return entity_details
+            raise

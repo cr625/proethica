@@ -10,26 +10,27 @@ Similar to Step 3 Enhanced Temporal Dynamics.
 from flask import Response, jsonify, current_app, request
 import json
 import logging
+
+from app.utils.client_errors import stream_event as sse_message, stream_failure
 import uuid
 from datetime import datetime
 
 from app import db
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt
 from app.utils.llm_utils import get_llm_client
-from app.routes.scenario_pipeline.step4.config import (
+from app.services.step4_synthesis.config import (
     STEP4_SECTION_TYPE, STEP4_DEFAULT_MODEL, STEP4_POWERFUL_MODEL,
 )
 
 # Import synthesis services
-from app.services.nspe_references_parser import NSPEReferencesParser
-from app.services.universal_provision_detector import UniversalProvisionDetector
-from app.services.provision_grouper import ProvisionGrouper
-from app.services.provision_group_validator import ProvisionGroupValidator
-from app.services.code_provision_linker import CodeProvisionLinker
-from app.services.question_analyzer import QuestionAnalyzer
-from app.services.conclusion_analyzer import ConclusionAnalyzer
-from app.services.question_conclusion_linker import QuestionConclusionLinker
-from app.services.case_synthesis_service import CaseSynthesisService
+from app.services.provision.nspe_references_parser import NSPEReferencesParser
+from app.services.provision.universal_provision_detector import UniversalProvisionDetector
+from app.services.provision.provision_grouper import ProvisionGrouper
+from app.services.provision.provision_group_validator import ProvisionGroupValidator
+from app.services.provision.code_provision_linker import CodeProvisionLinker
+from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer
+from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
+from app.services.step4_synthesis.question_conclusion_linker import QuestionConclusionLinker
 
 logger = logging.getLogger(__name__)
 
@@ -309,12 +310,8 @@ def synthesize_case_streaming(case_id):
                     'messages': ['Part C: Performing whole-case synthesis...']
                 })
                 
-                # NOTE: CaseSynthesisService uses pre-loaded entities from closure
-                # It doesn't make new database queries
-                synthesis_service = CaseSynthesisService(llm_client)
-                
                 # Build entity graph (uses pre-loaded all_entities)
-                from app.services.case_synthesis_service import EntityGraph, EntityNode
+                from app.services.step4_synthesis.case_synthesis_models import EntityGraph, EntityNode
                 entity_graph = EntityGraph(nodes={})
                 
                 # Pre-loaded entities are already in memory, just structure them
@@ -431,7 +428,7 @@ def synthesize_case_streaming(case_id):
                     yield sse_message({
                         'stage': 'PART_D_WARNING',
                         'progress': 95,
-                        'messages': [f'Transformation classification skipped: {str(e)}']
+                        'messages': ['Transformation classification was skipped.']
                     })
 
                 # =============================================================
@@ -492,11 +489,8 @@ def synthesize_case_streaming(case_id):
 
             except Exception as e:
                 logger.error(f"[Step 4 Streaming] Error: {e}", exc_info=True)
-                yield sse_message({
-                    'error': str(e),
-                    'progress': 0,
-                    'messages': [f'Error: {str(e)}']
-                })
+                failure = stream_failure(e)
+                yield sse_message({**failure, "error": failure["message"]})
         
         # Return SSE response
         return Response(
@@ -512,11 +506,6 @@ def synthesize_case_streaming(case_id):
     except Exception as e:
         logger.error(f"[Step 4 Streaming] Setup error: {e}", exc_info=True)
         return jsonify({'error': str(e)}), 500
-
-
-def sse_message(data):
-    """Format data as Server-Sent Event"""
-    return f"data: {json.dumps(data)}\n\n"
 
 
 def _get_all_case_entities(case_id):

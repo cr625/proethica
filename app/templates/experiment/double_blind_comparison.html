@@ -456,7 +456,7 @@
 <div class="evaluation-container">
   <div class="study-header">
     <div class="participant-id">
-      Participant: {{ participant_id or 'P' ~ (request.remote_addr|hash|abs % 10000) }}
+      Questionnaire Preview
     </div>
     <h1 class="study-title">ProEthica Validation Study</h1>
     <p class="study-subtitle">Double-Blind Comparison - {{ domain|default('Engineering')|title }} Ethics Case Analysis</p>
@@ -481,7 +481,7 @@
   <div class="comparison-section">
     <!-- Randomization: Left/Right assignment varies per session -->
     {% if randomize_systems %}
-      {% set system_left = 'B' if (request.remote_addr|hash|abs % 2) else 'A' %}
+      {% set system_left = 'B' if (session.get('csrf_token', '')|hash|abs % 2) else 'A' %}
       {% set system_right = 'A' if system_left == 'B' else 'B' %}
       {% set prediction_left = proethica_prediction if system_left == 'B' else baseline_prediction %}
       {% set prediction_right = baseline_prediction if system_left == 'B' else proethica_prediction %}
@@ -511,21 +511,11 @@
     </div>
   </div>
 
-  <form method="POST" class="evaluation-form" id="evaluationForm">
-    {{ form.hidden_tag() if form else '' }}
-
-    <!-- Hidden fields for tracking -->
-    <input type="hidden" name="system_left" value="{{ system_left }}">
-    <input type="hidden" name="system_right" value="{{ system_right }}">
-    <input type="hidden" name="baseline_prediction_id" value="{{ baseline_prediction.id if baseline_prediction else '' }}">
-    <input type="hidden" name="proethica_prediction_id" value="{{ proethica_prediction.id if proethica_prediction else '' }}">
-    <input type="hidden" name="evaluator_domain" value="{{ domain|default('engineering') }}">
-    <input type="hidden" name="document_id" value="{{ document.id }}">
-
+  <section class="evaluation-form" id="evaluationForm">
     <div class="evaluation-header">
       <h3>Evaluation Metrics</h3>
       <div class="evaluation-instruction">
-        Rate each system on the following criteria using the 1-7 scale (1 = Poor, 7 = Excellent).
+        You can try the 1–7 rating scale here (1 = Poor, 7 = Excellent). These selections are for preview only.
         Compare how well each system performs on each specific aspect of reasoning quality.
       </div>
     </div>
@@ -1099,117 +1089,8 @@
         placeholder="Share any additional observations about the systems' performance, specific strengths or weaknesses, or suggestions for improvement..."></textarea>
     </div>
 
-    <!-- Submit Section -->
-    <div class="submit-section">
-      <button type="submit" class="submit-btn" id="submitBtn">Submit Evaluation</button>
-      <p style="margin-top: 15px; color: #666; font-size: 0.9em;">
-        Your evaluation will be anonymously recorded for research purposes.
-      </p>
-    </div>
-  </form>
+  </section>
 </div>
 
-<script>
-// Progress tracking
-function updateProgress() {
-  const form = document.getElementById('evaluationForm');
-  const radioGroups = new Set();
-  form.querySelectorAll('input[type="radio"]').forEach(radio => {
-    radioGroups.add(radio.name);
-  });
-
-  let filledGroups = 0;
-  radioGroups.forEach(name => {
-    if (form.querySelector(`input[name="${name}"]:checked`)) {
-      filledGroups++;
-    }
-  });
-
-  // Check preference and justification
-  const preference = document.getElementById('overallPreference').value;
-  const justification = document.getElementById('preferenceJustification').value.trim();
-
-  let totalItems = radioGroups.size + 2; // +2 for preference and justification
-  let completedItems = filledGroups;
-  if (preference) completedItems++;
-  if (justification.length >= 10) completedItems++;
-
-  const progress = (completedItems / totalItems) * 100;
-  document.getElementById('progressBar').style.width = progress + '%';
-}
-
-// Preference selection
-function selectPreference(value) {
-  const buttons = document.querySelectorAll('.preference-btn');
-  buttons.forEach(btn => btn.classList.remove('selected'));
-
-  const selectedBtn = document.querySelector(`[data-value="${value}"]`);
-  if (selectedBtn) {
-    selectedBtn.classList.add('selected');
-  }
-
-  document.getElementById('overallPreference').value = value;
-  updateProgress();
-}
-
-// Scale selection visual feedback
-document.addEventListener('DOMContentLoaded', function() {
-  const radioButtons = document.querySelectorAll('input[type="radio"]');
-
-  radioButtons.forEach(radio => {
-    radio.addEventListener('change', function() {
-      // Remove selected class from siblings
-      const name = this.name;
-      const siblings = document.querySelectorAll(`input[name="${name}"]`);
-      siblings.forEach(sibling => {
-        sibling.closest('.scale-option').classList.remove('selected');
-      });
-
-      // Add selected class to current
-      this.closest('.scale-option').classList.add('selected');
-      updateProgress();
-    });
-  });
-
-  // Update progress on justification input
-  document.getElementById('preferenceJustification').addEventListener('input', updateProgress);
-
-  // Initialize progress
-  updateProgress();
-});
-
-// Form validation before submit
-document.getElementById('evaluationForm').addEventListener('submit', function(e) {
-  const preference = document.getElementById('overallPreference').value;
-  if (preference === '') {
-    e.preventDefault();
-    alert('Please select an overall preference before submitting.');
-    return false;
-  }
-
-  const justification = document.getElementById('preferenceJustification').value.trim();
-  if (justification.length < 10) {
-    e.preventDefault();
-    alert('Please provide a brief justification for your preference (at least 10 characters).');
-    return false;
-  }
-
-  // Validate all radio groups
-  const form = this;
-  const radioGroups = new Set();
-  form.querySelectorAll('input[type="radio"][required]').forEach(radio => {
-    radioGroups.add(radio.name);
-  });
-
-  for (let group of radioGroups) {
-    if (!form.querySelector(`input[name="${group}"]:checked`)) {
-      e.preventDefault();
-      alert('Please complete all evaluation ratings before submitting.');
-      return false;
-    }
-  }
-
-  return true;
-});
-</script>
+<script src="{{ url_for('static', filename='js/experiment/double_blind_comparison.js') }}"></script>
 {% endblock %}

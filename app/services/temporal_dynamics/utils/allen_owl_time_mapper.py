@@ -14,8 +14,12 @@ logger = logging.getLogger(__name__)
 # Allen's Interval Algebra - Complete mapping to OWL-Time properties
 ALLEN_TO_OWL_TIME = {
     # Basic relations
-    'precedes': 'time:before',
-    'before': 'time:before',
+    # precedes/before map to the Allen INTERVAL relation time:intervalBefore (not the
+    # general time:before ordering), for consistency with the other interval-specific
+    # properties below and with the framing of Allen's 13 interval relations.
+    # time:intervalBefore rdfs:subPropertyOf time:before (Cox & Little 2017).
+    'precedes': 'time:intervalBefore',
+    'before': 'time:intervalBefore',
 
     'meets': 'time:intervalMeets',
 
@@ -33,8 +37,10 @@ ALLEN_TO_OWL_TIME = {
     'equals': 'time:intervalEquals',
 
     # Inverse relations
-    'preceded_by': 'time:after',
-    'after': 'time:after',
+    # after/preceded_by map to the Allen INTERVAL relation time:intervalAfter (not the
+    # general time:after); time:intervalAfter rdfs:subPropertyOf time:after.
+    'preceded_by': 'time:intervalAfter',
+    'after': 'time:intervalAfter',
 
     'met_by': 'time:intervalMetBy',
 
@@ -48,6 +54,9 @@ ALLEN_TO_OWL_TIME = {
 
 # OWL-Time property URIs (full URIs for RDF)
 OWL_TIME_URIS = {
+    'time:intervalBefore': 'http://www.w3.org/2006/time#intervalBefore',
+    'time:intervalAfter': 'http://www.w3.org/2006/time#intervalAfter',
+    # general ordering forms retained so legacy/un-backfilled values still resolve
     'time:before': 'http://www.w3.org/2006/time#before',
     'time:after': 'http://www.w3.org/2006/time#after',
     'time:intervalMeets': 'http://www.w3.org/2006/time#intervalMeets',
@@ -157,39 +166,6 @@ def create_allen_relation_metadata(allen_relation: str) -> Dict:
     }
 
 
-def get_inverse_relation(allen_relation: str) -> Optional[str]:
-    """
-    Get the inverse of an Allen relation.
-
-    Args:
-        allen_relation: Allen relation name
-
-    Returns:
-        Inverse relation name or None
-    """
-    inverses = {
-        'precedes': 'preceded_by',
-        'before': 'after',
-        'meets': 'met_by',
-        'overlaps': 'overlapped_by',
-        'during': 'contains',
-        'contains': 'during',
-        'starts': 'started_by',
-        'finishes': 'finished_by',
-        'equals': 'equals',  # Symmetric
-        # Inverse mappings
-        'preceded_by': 'precedes',
-        'after': 'before',
-        'met_by': 'meets',
-        'overlapped_by': 'overlaps',
-        'started_by': 'starts',
-        'finished_by': 'finishes',
-    }
-
-    normalized = allen_relation.lower().strip()
-    return inverses.get(normalized)
-
-
 # Allen's 13 basic relations for reference
 ALLEN_13_BASIC_RELATIONS = [
     'precedes',     # X before Y
@@ -206,30 +182,3 @@ ALLEN_13_BASIC_RELATIONS = [
     'met_by',       # X met by Y
     'preceded_by',  # X preceded by Y (after)
 ]
-
-
-def validate_allen_relation(allen_relation: str) -> bool:
-    """
-    Validate if a string is a recognized Allen relation.
-
-    Args:
-        allen_relation: Relation name to validate
-
-    Returns:
-        True if valid, False otherwise
-    """
-    normalized = allen_relation.lower().strip()
-    return normalized in ALLEN_TO_OWL_TIME
-
-
-def get_all_allen_mappings() -> Dict[str, Dict]:
-    """
-    Get all Allen relation mappings with complete metadata.
-
-    Returns:
-        Dictionary mapping Allen relations to their metadata
-    """
-    return {
-        relation: create_allen_relation_metadata(relation)
-        for relation in ALLEN_TO_OWL_TIME.keys()
-    }

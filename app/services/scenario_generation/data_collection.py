@@ -9,8 +9,6 @@ Data Sources:
 2. ontology_entities (OntServe ontserve database) - Committed ontology entities
 3. Temporal dynamics data (Step 3 outputs)
 4. Synthesis data (Step 4 outputs)
-
-Documentation: docs/SCENARIO_GENERATION_CROSS_REFERENCE.md (Stage 1)
 """
 
 from typing import Dict, List, Optional, Any

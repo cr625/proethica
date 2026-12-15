@@ -1,111 +1,143 @@
-"""
-Simplified Flask configuration - standard approach.
-"""
+"""Flask configuration profiles and environment loading."""
 
 import os
+from functools import cache
+from pathlib import Path
+
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
+
+@cache
+def load_environment():
+    load_dotenv(Path(__file__).with_name(".env"))
+
 
 class Config:
-    """Base configuration class."""
-    
-    # Flask settings
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-production'
-    
-    # Database - use standard Flask-SQLAlchemy variable name
-    SQLALCHEMY_DATABASE_URI = os.environ.get('SQLALCHEMY_DATABASE_URI') or \
-                             os.environ.get('DATABASE_URL') or \
-                             'postgresql://postgres:PASS@localhost:5432/ai_ethical_dm'
+    SECRET_KEY = "dev-secret-key-change-in-production"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    
-    # CSRF protection
+    SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True, "pool_recycle": 300}
     WTF_CSRF_ENABLED = True
-    
-    # File uploads
-    MAX_CONTENT_LENGTH = 16 * 1024 * 1024  # 16MB
-    
-    # API Keys
-    OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY')
-    ANTHROPIC_API_KEY = os.environ.get('ANTHROPIC_API_KEY')
-    
-    # LangExtract
-    USE_DATABASE_LANGEXTRACT_EXAMPLES = os.environ.get('USE_DATABASE_LANGEXTRACT_EXAMPLES', 'true').lower() == 'true'
-    ENABLE_ONTOLOGY_DRIVEN_LANGEXTRACT = os.environ.get('ENABLE_ONTOLOGY_DRIVEN_LANGEXTRACT', 'true').lower() == 'true'
-    
-    # MCP Integration - Always enabled (required for system to function)
-    ENABLE_EXTERNAL_MCP_ACCESS = True  # Always true - external MCP is required
-    ONTSERVE_MCP_URL = os.environ.get('ONTSERVE_MCP_URL', 'http://localhost:8082')
-
-    # OntServe Web Interface URL - for navigation links
-    ONTSERVE_WEB_URL = os.environ.get('ONTSERVE_WEB_URL', 'http://localhost:5003')
-
-    # Mock LLM mode - when enabled, extractors use mock responses instead of real LLM calls
-    # Set MOCK_LLM_ENABLED=true in .env to enable mock mode for UI testing
-    MOCK_LLM_ENABLED = os.environ.get('MOCK_LLM_ENABLED', 'false').lower() == 'true'
-
-    # Monitoring & Alerting Configuration
-    # Set ALERT_EMAIL_ENABLED=true and configure SMTP to enable email alerts
-    ALERT_EMAIL_ENABLED = os.environ.get('ALERT_EMAIL_ENABLED', 'false').lower() == 'true'
-    ALERT_SMTP_HOST = os.environ.get('ALERT_SMTP_HOST', '')
-    ALERT_SMTP_PORT = int(os.environ.get('ALERT_SMTP_PORT', '587'))
-    ALERT_SMTP_USER = os.environ.get('ALERT_SMTP_USER', '')
-    ALERT_SMTP_PASS = os.environ.get('ALERT_SMTP_PASS', '')
-    ALERT_EMAIL_FROM = os.environ.get('ALERT_EMAIL_FROM', 'alerts@proethica.org')
-    ALERT_EMAIL_TO = os.environ.get('ALERT_EMAIL_TO', '')
-    ALERT_RATE_LIMIT = int(os.environ.get('ALERT_RATE_LIMIT', '300'))  # 5 minutes
-
-    # Healthchecks.io for Celery worker monitoring
-    HEALTHCHECKS_PING_URL = os.environ.get('HEALTHCHECKS_PING_URL', '')
-
-    # Monitoring settings
-    MONITOR_ENABLED = os.environ.get('MONITOR_ENABLED', 'true').lower() == 'true'
+    MAX_CONTENT_LENGTH = 16 * 1024 * 1024
+    ENABLE_EXTERNAL_MCP_ACCESS = True
+    USE_DATABASE_LANGEXTRACT_EXAMPLES = True
+    ENABLE_ONTOLOGY_DRIVEN_LANGEXTRACT = True
+    MOCK_LLM_ENABLED = False
+    MONITOR_ENABLED = True
+    ANONYMOUS_MODE = False
+    VALIDATION_STUDY_OPEN = False
+    ALERT_EMAIL_ENABLED = False
+    ALERT_SMTP_PORT = 587
+    ALERT_RATE_LIMIT = 300
+    ALERT_SMTP_HOST = ""
+    ALERT_SMTP_USER = ""
+    ALERT_SMTP_PASS = ""
+    ALERT_EMAIL_FROM = "alerts@proethica.org"
+    ALERT_EMAIL_TO = ""
+    HEALTHCHECKS_PING_URL = ""
+    OPENAI_API_KEY = None
+    ANTHROPIC_API_KEY = None
+    ONTSERVE_WEB_URL = "http://localhost:5003"
 
 
 class DevelopmentConfig(Config):
-    """Development configuration."""
     DEBUG = True
-    ENVIRONMENT = 'development'
+    ENVIRONMENT = "development"
     TEMPLATES_AUTO_RELOAD = True
 
 
 class ProductionConfig(Config):
-    """Production configuration."""
     DEBUG = False
-    ENVIRONMENT = 'production'
-    # Override OntServe Web URL for production
-    ONTSERVE_WEB_URL = os.environ.get('ONTSERVE_WEB_URL', 'https://ontserve.ontorealm.net')
+    ENVIRONMENT = "production"
+    ONTSERVE_WEB_URL = "https://ontserve.ontorealm.net"
 
 
 class TestingConfig(Config):
-    """Testing configuration."""
     TESTING = True
-    ENVIRONMENT = 'testing'
-    # Use PostgreSQL test database instead of SQLite for schema compatibility
-    SQLALCHEMY_DATABASE_URI = os.environ.get('TEST_DATABASE_URL') or \
-                              'postgresql://postgres:PASS@localhost:5432/ai_ethical_dm_test'
-    WTF_CSRF_ENABLED = False  # Disable CSRF for easier testing
+    ENVIRONMENT = "testing"
+    WTF_CSRF_ENABLED = False
 
 
 class ProductionSimulationConfig(Config):
-    """Production simulation configuration for local testing.
+    """Use production authentication with local development services."""
 
-    This configuration mimics production authentication behavior
-    while running locally. Use this to test authentication requirements
-    before deploying to production.
-    """
-    DEBUG = True  # Keep debug on for local development
-    ENVIRONMENT = 'production'  # Mimics production auth behavior
-    # Can add a visual indicator that we're in simulation mode
+    DEBUG = True
+    ENVIRONMENT = "production"
     PRODUCTION_SIMULATION = True
 
 
-# Configuration mapping
 config = {
-    'development': DevelopmentConfig,
-    'production': ProductionConfig,
-    'testing': TestingConfig,
-    'production-simulation': ProductionSimulationConfig,
-    'default': DevelopmentConfig
+    "development": DevelopmentConfig,
+    "production": ProductionConfig,
+    "testing": TestingConfig,
+    "production-simulation": ProductionSimulationConfig,
+    "default": DevelopmentConfig,
 }
+
+
+def _database_uri(app):
+    if app.testing:
+        return (
+            os.environ.get("TEST_DATABASE_URL")
+            or "postgresql://postgres@localhost:5432/ai_ethical_dm_test"
+        )
+    uri = os.environ.get("SQLALCHEMY_DATABASE_URI") or os.environ.get("DATABASE_URL")
+    if not uri and app.config["ENVIRONMENT"] == "production":
+        raise RuntimeError("Set SQLALCHEMY_DATABASE_URI or DATABASE_URL for production.")
+    return uri or "postgresql://postgres@localhost:5432/ai_ethical_dm"
+
+
+def configure_app(app, config_name, default_config_name):
+    load_environment()
+    from app.services.ontserve.ontserve_config import get_ontserve_mcp_url
+
+    name = (
+        config_name if config_name is not None else os.environ.get("FLASK_ENV", default_config_name)
+    )
+    if name not in config:
+        raise ValueError(f"Unknown Flask configuration {name!r}. Choose from {', '.join(config)}.")
+    app.config.from_object(config[name])
+
+    for key in (
+        "SECRET_KEY",
+        "OPENAI_API_KEY",
+        "ANTHROPIC_API_KEY",
+        "ONTSERVE_WEB_URL",
+        "ALERT_SMTP_HOST",
+        "ALERT_SMTP_USER",
+        "ALERT_SMTP_PASS",
+        "ALERT_EMAIL_FROM",
+        "ALERT_EMAIL_TO",
+        "HEALTHCHECKS_PING_URL",
+    ):
+        app.config[key] = os.environ.get(key, app.config[key])
+    for key in (
+        "USE_DATABASE_LANGEXTRACT_EXAMPLES",
+        "ENABLE_ONTOLOGY_DRIVEN_LANGEXTRACT",
+        "MOCK_LLM_ENABLED",
+        "MONITOR_ENABLED",
+        "ANONYMOUS_MODE",
+        "VALIDATION_STUDY_OPEN",
+        "ALERT_EMAIL_ENABLED",
+    ):
+        if key in os.environ:
+            app.config[key] = os.environ[key].lower() == "true"
+    for key in ("ALERT_SMTP_PORT", "ALERT_RATE_LIMIT"):
+        app.config[key] = int(os.environ.get(key, app.config[key]))
+
+    if app.testing:
+        app.config["ANONYMOUS_MODE"] = False
+        app.config["VALIDATION_STUDY_OPEN"] = True
+    if app.config["ENVIRONMENT"] == "production":
+        if app.config["SECRET_KEY"].strip() in {
+            "",
+            Config.SECRET_KEY,
+            "dev-secret-change-in-production",
+            "<generate-a-strong-random-key>",
+            "your-secret-key-here",
+        }:
+            raise RuntimeError("Configure a private SECRET_KEY for production.")
+    elif not app.config["SECRET_KEY"]:
+        app.config["SECRET_KEY"] = Config.SECRET_KEY
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = _database_uri(app).replace(r"\x3a", ":")
+    app.config["ONTSERVE_MCP_URL"] = get_ontserve_mcp_url()

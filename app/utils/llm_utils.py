@@ -16,84 +16,102 @@ logger = logging.getLogger(__name__)
 
 def streaming_completion(client, model: str, max_tokens: int, prompt: str,
                          temperature: float = 0.1) -> str:
-    """Call Anthropic API with streaming to prevent WSL2 TCP idle timeout.
+    """Stream one completion and return the full response text.
 
-    WSL2 kills TCP connections after ~60s of no data.  Non-streaming calls
-    that take longer than 60s to process on the server side will fail.
-    Streaming keeps data flowing throughout the request.
+    Retained as the shared helper for its 18 call sites; the call itself
+    delegates to the provider protocol (stream_complete), so an injected
+    raw client, a provider adapter, or an OpenAI-shaped client all route
+    to the correct vendor. WSL2 kills TCP connections after ~60s of no
+    data, which is why streaming transport is used throughout.
 
-    Returns the full response text.
+    Semantics preserved from the original implementation: the
+    thinking-model budget floor and the temperature gate are applied by
+    the adapter (direct_call_params), and the truncation warning below
+    is re-emitted from the response metadata. Exceptions propagate to
+    callers, as before.
     """
-    with client.messages.stream(
-        model=model,
+    from app.services.llm.factory import provider_for_client
+
+    provider = provider_for_client(client, model)
+    response = provider.stream_complete(
+        messages=[{"role": "user", "content": prompt}],
         max_tokens=max_tokens,
         temperature=temperature,
-        messages=[{"role": "user", "content": prompt}],
-    ) as stream:
-        response = stream.get_final_message()
-    return response.content[0].text
+        model=model,
+    )
+    stop = response.metadata.get("stop_reason") or response.metadata.get("finish_reason")
+    if stop in ("max_tokens", "length"):
+        # Thinking spends from the same budget, so a deep-thinking run can
+        # exhaust max_tokens mid-text (for example ~14K thinking tokens leave
+        # ~2K for text and the JSON is cut mid-string, silently yielding 1 of
+        # 5 decision points). Callers with partial recovery proceed; the
+        # warning makes the truncation diagnosable.
+        logger.warning(
+            f"streaming_completion hit max_tokens={max_tokens} on {model}; "
+            f"text is truncated ({len(response.text)} chars)")
+    return response.text
+
+def text_from_message(message) -> str:
+    """Text of an Anthropic message, robust to extended-thinking content blocks.
+
+    Concatenates the ``.text`` of every content block whose ``type`` is ``"text"``,
+    skipping ``thinking`` / ``redacted_thinking`` blocks. Newer models (Sonnet 5,
+    Opus 4.8+, Fable) can return a ThinkingBlock as ``content[0]``, so the common
+    ``message.content[0].text`` raises ``AttributeError: 'ThinkingBlock' object has no
+    attribute 'text'``; this returns the text regardless of block order or count. If
+    ``message`` has no ``content`` attribute it falls back to ``str(message)`` (mirrors
+    the prior ``if hasattr(..., "content")`` guards at the call sites).
+    """
+    content = getattr(message, "content", None)
+    if content is None:
+        return str(message)
+    return "".join(
+        getattr(block, "text", "") or ""
+        for block in content
+        if getattr(block, "type", None) == "text"
+    )
+
+
+def direct_call_params(model: str, max_tokens: int,
+                       temperature: Optional[float] = None) -> Dict[str, Any]:
+    """Model/budget/sampling kwargs for a direct ``client.messages.create`` or
+    ``client.messages.stream`` call, hardened for the newer models the env tiers
+    can resolve to (shared so call sites do not copy-paste the two gates):
+
+    - Thinking-by-default models (Fable 5, Sonnet 5) spend thinking tokens from the
+      SAME ``max_tokens`` budget as the visible text, so a budget sized for the text
+      alone truncates the text mid-generation. Floor the budget at 16000, mirroring
+      ``streaming_completion`` (a cap is not a spend).
+    - Some models (Opus 4.8, Sonnet 5, Fable 5) reject ``temperature`` with HTTP 400
+      ("temperature is deprecated"). Include it only when the model supports it;
+      pass ``temperature=None`` to omit it entirely.
+
+    Usage::
+
+        client.messages.create(
+            **direct_call_params(model, max_tokens=4000, temperature=0.1),
+            messages=[...],
+        )
+    """
+    from model_config import ModelConfig
+    params: Dict[str, Any] = {"model": model, "max_tokens": max_tokens}
+    if ModelConfig.thinking_on_by_default(model):
+        params["max_tokens"] = max(max_tokens, 16000)
+    if temperature is not None and ModelConfig.supports_temperature(model):
+        params["temperature"] = temperature
+    return params
+
 
 def extract_json_from_response(response_text: str) -> Dict[str, Any]:
+    """Legacy shim for the canonical extractor in llm_json_utils.
+
+    Retained under this name for its existing call sites; parsing,
+    markdown-fence handling, and truncation repair live in one place.
     """
-    Extract and parse JSON from an LLM response.
+    from app.utils.llm_json_utils import extract_json_from_response as _extract
 
-    Handles common LLM response formats:
-    - Raw JSON
-    - JSON wrapped in markdown code blocks (```json ... ``` or ``` ... ```)
-    - JSON with surrounding text
+    return _extract(response_text)
 
-    Args:
-        response_text: The raw text response from an LLM
-
-    Returns:
-        Parsed JSON as a dictionary
-
-    Raises:
-        ValueError: If no valid JSON can be extracted
-    """
-    if not response_text or not response_text.strip():
-        raise ValueError("Empty response text")
-
-    text = response_text.strip()
-
-    # Try 1: Direct JSON parse
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        pass
-
-    # Try 2: Strip markdown code fence (```json ... ``` or ``` ... ```)
-    # Match ```json or ``` at start, ``` at end
-    code_block_match = re.search(r'```(?:json)?\s*\n?([\s\S]*?)\n?```', text)
-    if code_block_match:
-        try:
-            return json.loads(code_block_match.group(1).strip())
-        except json.JSONDecodeError:
-            pass
-
-    # Try 3: Find JSON object in text (for responses with surrounding text)
-    # This regex finds the outermost { ... } block
-    json_match = re.search(r'\{[\s\S]*\}', text)
-    if json_match:
-        try:
-            return json.loads(json_match.group())
-        except json.JSONDecodeError:
-            pass
-
-    # Try 4: Find JSON array in text
-    array_match = re.search(r'\[[\s\S]*\]', text)
-    if array_match:
-        try:
-            return json.loads(array_match.group())
-        except json.JSONDecodeError:
-            pass
-
-    raise ValueError(f"Could not extract valid JSON from response: {text[:500]}")
-
-
-class LLMUtilsConfig:
-    """Configuration for LLM utilities"""
-    USE_MOCK_RESPONSES = False
 
 def _get_gemini_client_if_enabled() -> Optional[Any]:
     """Gemini client disabled - always returns None."""
@@ -101,79 +119,53 @@ def _get_gemini_client_if_enabled() -> Optional[Any]:
 
 
 def get_llm_client():
+    """Return a raw vendor SDK client, constructed through the adapters.
+
+    Retained for its existing call sites, which inject the client into
+    protocol-routed services. Construction (key resolution order aside)
+    delegates to the provider adapters in app/services/llm, so timeout and
+    client setup live in one place. Anthropic is preferred; the OpenAI
+    fallback does not verify the key with a models call at construction
+    time.
     """
-    Get an LLM client based on configuration.
-    
-    Returns:
-        An LLM client (Anthropic or OpenAI)
-    """
-    # First check for Anthropic
+    from model_config import ModelConfig
+
     try:
+        app_config = current_app.config
+    except RuntimeError:
+        app_config = {}
+
+    anthropic_key = app_config.get('ANTHROPIC_API_KEY') or os.getenv('ANTHROPIC_API_KEY')
+    if anthropic_key:
         import anthropic
-        api_key = current_app.config.get('ANTHROPIC_API_KEY') or os.getenv('ANTHROPIC_API_KEY')
-        if api_key:
-            # Determine Anthropic API version using multiple methods for reliability
-            try:
-                try:
-                    anthropic_version = importlib.metadata.version("anthropic")
-                except Exception:
-                    anthropic_version = "unknown"
-                        
-                client = anthropic.Anthropic(api_key=api_key, timeout=180.0)
-                
-                # Add version info to client for easier compatibility checks
-                # Current version structure:
-                # <0.5.0 = very old API
-                # 0.5x.x = newer messages API
-                # >1.0 = likely future unified API
-                if hasattr(client, 'chat') and hasattr(client.chat, 'completions'):
-                    client.api_version = "v2"  # New unified API with chat.completions
-                elif hasattr(client, 'messages') and hasattr(client.messages, 'create'):
-                    client.api_version = "v1.5"  # Messages API (0.5x.x)
-                elif hasattr(client, 'completion'):
-                    client.api_version = "v1"  # Old API
-                else:
-                    client.api_version = "unknown"
-                
-                # Detect available models
-                try:
-                    if client.api_version == "v2" and hasattr(client, 'models'):
-                        models = client.models.list()
-                        available_models = [model.id for model in models.data]
-                        client.available_models = available_models
-                    else:
-                        # Default models
-                        from model_config import ModelConfig
-                        client.available_models = [ModelConfig.CLAUDE_MODELS["sonnet-4.6"], ModelConfig.CLAUDE_MODELS["opus-4.6"], ModelConfig.CLAUDE_MODELS["haiku-4.5"]]
-                except Exception:
-                    # Fallback if models check fails
-                    from model_config import ModelConfig
-                    preferred_model = ModelConfig.get_default_model()
-                    client.available_models = [preferred_model, ModelConfig.CLAUDE_MODELS["sonnet-4.6"], ModelConfig.CLAUDE_MODELS["opus-4.6"]]
-                    
-                model_list = ", ".join(client.available_models[:3]) + ("..." if len(client.available_models) > 3 else "")
-                print(f"Initialized Anthropic client version {anthropic_version} ({client.api_version}) with models: {model_list}")
-                return client
-            except Exception as e:
-                print(f"Error setting up Anthropic client: {str(e)}")
-                raise
-    except (ImportError, Exception) as e:
-        print(f"Failed to initialize Anthropic: {str(e)}")
-    
-    # If Anthropic failed, try OpenAI
-    try:
+
+        from app.services.llm.factory import get_provider
+
+        raw = anthropic.Anthropic(api_key=anthropic_key, timeout=180.0)
+        client = get_provider(
+            f"anthropic:{ModelConfig.get_tier_model('default')}", client=raw).client
+        client.api_version = "v1.5" if hasattr(client, 'messages') else "unknown"
+        client.available_models = [
+            ModelConfig.get_tier_model('default'),
+            ModelConfig.get_tier_model('powerful'),
+            ModelConfig.get_tier_model('fast'),
+        ]
+        logger.info("Initialized Anthropic client with models: %s",
+                    ", ".join(client.available_models))
+        return client
+
+    openai_key = app_config.get('OPENAI_API_KEY') or os.getenv('OPENAI_API_KEY')
+    if openai_key:
         import openai
-        api_key = current_app.config.get('OPENAI_API_KEY') or os.getenv('OPENAI_API_KEY')
-        if api_key:
-            client = openai.OpenAI(api_key=api_key)
-            # Test with a simple request to make sure it's configured correctly
-            models = client.models.list()
-            return client
-    except (ImportError, Exception) as e:
-        print(f"Failed to initialize OpenAI: {str(e)}")
-    
-    # If both failed, raise an exception
+
+        from app.services.llm.factory import get_provider
+
+        raw = openai.OpenAI(api_key=openai_key)
+        return get_provider(
+            f"openai:{ModelConfig.get_openai_model('chat')}", client=raw).client
+
     raise RuntimeError("No LLM client available. Please set up Anthropic or OpenAI API keys.")
+
 
 def get_embedding_client():
     """
@@ -191,7 +183,7 @@ def get_embedding_client():
             # Test with a simple request to make sure it's configured correctly
             return client
     except (ImportError, Exception) as e:
-        print(f"Failed to initialize OpenAI for embeddings: {str(e)}")
+        logger.warning("Failed to initialize OpenAI for embeddings: %s", e)
     
     # If OpenAI failed, try to use a local transformer-based embedding model
     try:
@@ -202,7 +194,7 @@ def get_embedding_client():
         model = SentenceTransformer('all-MiniLM-L6-v2')
         return model
     except (ImportError, Exception) as e:
-        print(f"Failed to initialize local embedding model: {str(e)}")
+        logger.warning("Failed to initialize local embedding model: %s", e)
     
     # If both failed, raise an exception
     raise RuntimeError("No embedding client available. Please set up OpenAI API keys or install sentence-transformers.")
@@ -231,7 +223,7 @@ def create_embeddings(texts, client=None):
             )
             return [item.embedding for item in response.data]
         except Exception as e:
-            print(f"Error creating OpenAI embeddings: {str(e)}")
+            logger.error("Error creating OpenAI embeddings: %s", e)
             raise
     
     # Assume it's a SentenceTransformer model
@@ -240,5 +232,5 @@ def create_embeddings(texts, client=None):
         # Convert to Python lists for consistent return type
         return [embedding.tolist() for embedding in embeddings]
     except Exception as e:
-        print(f"Error creating SentenceTransformer embeddings: {str(e)}")
+        logger.error("Error creating SentenceTransformer embeddings: %s", e)
         raise

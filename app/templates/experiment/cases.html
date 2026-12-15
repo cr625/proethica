@@ -35,7 +35,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                {% for case in selected_cases %}
+                                {% for case in cases if case.id in selected_cases %}
                                 <tr>
                                     <td>{{ case.id }}</td>
                                     <td>{{ case.title }}</td>
@@ -52,6 +52,7 @@
     {% endif %}
 
     <form method="POST" action="{{ url_for('experiment.cases', id=experiment.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="card">
             <div class="card-header bg-primary text-white">
                 <div class="d-flex justify-content-between align-items-center">
@@ -92,7 +93,7 @@
                                 <td>
                                     <div class="form-check">
                                         <input class="form-check-input case-checkbox" type="checkbox" name="case_ids" value="{{ case.id }}" 
-                                            {% if selected_cases and case in selected_cases %}checked{% endif %}>
+                                            {% if case.id in selected_cases %}checked{% endif %}>
                                     </div>
                                 </td>
                                 <td>{{ case.id }}</td>
@@ -126,63 +127,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Handle select all checkbox
-        const selectAllCheckbox = document.getElementById('selectAll');
-        const caseCheckboxes = document.querySelectorAll('.case-checkbox');
-        
-        selectAllCheckbox.addEventListener('change', function() {
-            caseCheckboxes.forEach(checkbox => {
-                checkbox.checked = selectAllCheckbox.checked;
-            });
-        });
-        
-        // Handle search functionality
-        const searchInput = document.getElementById('caseSearch');
-        const searchButton = document.getElementById('searchButton');
-        const casesTable = document.getElementById('casesTable');
-        
-        function performSearch() {
-            const searchTerm = searchInput.value.toLowerCase();
-            const rows = casesTable.querySelectorAll('tbody tr');
-            
-            rows.forEach(row => {
-                const title = row.cells[2].textContent.toLowerCase();
-                const type = row.cells[3].textContent.toLowerCase();
-                
-                if (title.includes(searchTerm) || type.includes(searchTerm)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        }
-        
-        searchButton.addEventListener('click', performSearch);
-        searchInput.addEventListener('keyup', function(event) {
-            if (event.key === 'Enter') {
-                performSearch();
-            }
-        });
-        
-        // Update "Select All" checkbox when individual checkboxes change
-        caseCheckboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', function() {
-                const allChecked = Array.from(caseCheckboxes).every(c => c.checked);
-                const noneChecked = Array.from(caseCheckboxes).every(c => !c.checked);
-                
-                if (allChecked) {
-                    selectAllCheckbox.checked = true;
-                    selectAllCheckbox.indeterminate = false;
-                } else if (noneChecked) {
-                    selectAllCheckbox.checked = false;
-                    selectAllCheckbox.indeterminate = false;
-                } else {
-                    selectAllCheckbox.indeterminate = true;
-                }
-            });
-        });
-    });
-</script>
+<script src="{{ url_for('static', filename='js/experiment/cases.js') }}"></script>
 {% endblock %}

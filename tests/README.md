@@ -9,7 +9,7 @@ ProEthica uses PostgreSQL for both production and testing to ensure consistency:
 - **Production**: Uses the main PostgreSQL database `ai_ethical_dm`
 - **Testing**: Uses a dedicated PostgreSQL database `ai_ethical_dm_test`
 
-We previously used SQLite in-memory for tests, but this approach had several issues:
+The shared test database is PostgreSQL rather than an in-memory SQLite database, for these reasons:
 - SQLite lacks some PostgreSQL features used in the app
 - Differences in SQL dialects can cause tests to pass but fail in production
 - Data type handling differences between SQLite and PostgreSQL

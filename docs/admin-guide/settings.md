@@ -1,327 +1,43 @@
 # Settings
 
-This guide covers ProEthica configuration options and environment settings.
+ProEthica loads settings from the process environment and the checkout's `.env`. A value set in the process environment takes precedence. Give the web process and Celery workers the same database, model and OntServe settings. Restart the affected services after changing their environment.
 
-## Environment Variables
+## Application and database
 
-ProEthica is configured via environment variables in `.env` file.
+| Setting | Use |
+| --- | --- |
+| `FLASK_ENV` | Select `development` for local work or `production` for a hosted instance. |
+| `SQLALCHEMY_DATABASE_URI` | Connect to the ProEthica PostgreSQL database. `DATABASE_URL` supplies the fallback. Production requires an explicit connection. |
+| `TEST_DATABASE_URL` | Select a separate, disposable PostgreSQL database for the test suite, which recreates application tables. |
+| `FLASK_PORT` | Set the port for `python run.py`. The development default is 5000. |
 
-### Flask Configuration
+Celery uses Redis at `redis://localhost:6379/1` for both the broker and the result backend. The worker handles extraction jobs. One Beat scheduler checks for pending dispatches every minute. [Pipeline Management](pipeline-management.md#celery-integration)
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `FLASK_ENV` | development | Environment (development/production) |
-| `FLASK_HOST` | 0.0.0.0 | Bind address |
-| `FLASK_PORT` | 5000 | Server port |
-| `SECRET_KEY` | (required) | Session encryption key |
-| `DEBUG` | True | Debug mode |
+## Model Tiers
 
-### Database
+| Tier | Role | Default model identifier |
+| --- | --- | --- |
+| Powerful | Component and relational extraction, plus parts of Step 4 synthesis | `claude-fable-5-1` |
+| Default | Much of Step 4 synthesis and prompt-editor test runs | `claude-sonnet-5-5` |
+| Fast | Small classification tasks such as assigning subject tags | `claude-haiku-5-5` |
+| Gate | Evidence verification and judgments about proposed classes | `claude-opus-5-5` |
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `SQLALCHEMY_DATABASE_URI` | (required) | PostgreSQL connection string |
-| `SQLALCHEMY_TRACK_MODIFICATIONS` | False | Track object modifications |
+For calls that resolve models by tier, `LLM_POWERFUL_REF`, `LLM_DEFAULT_REF`, `LLM_FAST_REF` and `LLM_GATE_REF` accept a provider-qualified identifier such as `anthropic:claude-sonnet-5-5`. Each takes precedence over its corresponding `CLAUDE_<TIER>_MODEL` setting. Supply the credentials for the chosen provider in the service environment.
 
-Example connection string:
-```
-postgresql://<user>:<password>@localhost:5432/ai_ethical_dm
-```
+The automated commit reads `CLAUDE_GATE_MODEL` directly. Its voting thresholds were calibrated with Opus 4.8. When changing the judge, compare decisions on the same cases, and use the model identifier recorded in run provenance to interpret the results. [Verification Gate](architecture.md#verification-gate)
 
-### LLM Providers
+## Embedding Providers
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `ANTHROPIC_API_KEY` | (required) | Claude API key |
-| `CLAUDE_DEFAULT_MODEL` | claude-sonnet-4-6 | Default Claude model |
-| `CLAUDE_POWERFUL_MODEL` | claude-opus-4-6 | Powerful model for complex tasks |
-| `CLAUDE_FAST_MODEL` | claude-haiku-4-5-20251001 | Fast model for simple tasks |
-| `OPENAI_API_KEY` | (optional) | OpenAI fallback |
-| `ENABLE_GEMINI` | false | Enable Google Gemini |
-| `GOOGLE_API_KEY` | (optional) | Gemini API key |
+`LOCAL_EMBEDDING_MODEL` defaults to `all-MiniLM-L6-v2`, which produces 384-dimensional vectors. Set `EMBEDDING_PROVIDER_PRIORITY` to a comma-separated list for provider-enabled requests, for example `local,openai`. The service tries local embeddings first when no hosted key is configured. `DISABLE_LOCAL_EMBEDDINGS=true` disables the local model.
 
-### OntServe Integration
+Public case searches use the local embedding path. Hosted embeddings are available on an explicit search submission by a signed-in user with write access. When changing a corpus embedding model, plan to regenerate the stored vectors used for comparison. Query and corpus vectors need the same embedding space and dimensions.
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `ONTSERVE_MCP_URL` | http://localhost:8082 | MCP server URL |
-| `ONTSERVE_MCP_PORT` | 8082 | Port used by `run.py` for auto-detection at startup |
+## OntServe
 
-`ONTSERVE_MCP_ENABLED` is set automatically at runtime by `run.py` based on whether the MCP server responds. It is not a user-configurable setting.
+`ONTSERVE_MCP_URL` sets the MCP server address. Otherwise `ONTSERVE_MCP_HOST` and `ONTSERVE_MCP_PORT` default to `localhost` and `8082`. `ONTSERVE_DB_URL` configures the separate ontology database. The `ONTSERVE_DB_NAME`, `ONTSERVE_DB_HOST`, `ONTSERVE_DB_PORT`, `ONTSERVE_DB_USER` and `ONTSERVE_DB_PASSWORD` variables override individual fields. The database name defaults to `ontserve`. PostgreSQL's libpq supplies unset connection settings.
 
-### Extraction Settings
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `MOCK_LLM_ENABLED` | false | Use mock LLM for testing |
-| `USE_DATABASE_LANGEXTRACT_EXAMPLES` | true | Load examples from database |
-
-### Pipeline Settings
-
-Celery uses Redis DB 1 as both broker and result backend. These values are hardcoded in `celery_config.py`:
-
-```python
-broker='redis://localhost:6379/1'
-backend='redis://localhost:6379/1'
-```
-
-## Configuration Files
-
-### config.py
-
-Main Flask configuration in `/config.py`:
-
-```python
-class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY')
-    SQLALCHEMY_DATABASE_URI = os.environ.get('SQLALCHEMY_DATABASE_URI')
-    # ...
-```
-
-### celery_config.py
-
-Celery configuration in `/celery_config.py`:
-
-```python
-broker = 'redis://localhost:6379/1'
-backend = 'redis://localhost:6379/1'
-task_time_limit = 7200       # 2 hour hard limit
-task_soft_time_limit = 6000  # 100 minute soft limit
-worker_prefetch_multiplier = 1  # One task at a time
-```
-
-## Model Selection
-
-### Claude Models
-
-| Model | Use Case |
-|-------|----------|
-| `claude-sonnet-4-6` | All extraction tasks (Steps 1-4) |
-| `claude-opus-4-6` | Complex analysis tasks (reserved for high-stakes operations) |
-| `claude-haiku-4-5-20251001` | Simple, fast tasks |
-
-### Changing Models
-
-Edit environment variables:
-
-```bash
-CLAUDE_DEFAULT_MODEL=claude-sonnet-4-6
-CLAUDE_POWERFUL_MODEL=claude-opus-4-6
-```
-
-Or update at runtime via Admin interface.
-
-## OntServe Configuration
-
-### MCP Server Settings
-
-OntServe MCP must be running for ontology integration:
-
-```bash
-# Start OntServe MCP
-cd /path/to/OntServe
-python servers/mcp_server.py
-```
-
-### Connection Validation
-
-ProEthica validates MCP connection at startup:
-
-- Checks server availability
-- Logs connection status
-- Continues with fallback if unavailable
-
-### Fallback Behavior
-
-If MCP unavailable:
-
-- Available Classes section empty
-- Extraction still works
-- Entities stored locally
-- Manual push to ontology required
-
-## Database Settings
-
-### PostgreSQL
-
-Required PostgreSQL settings:
-
-```
-host: localhost
-port: 5432
-database: ai_ethical_dm
-user: <db-user>
-password: <password>
-```
-
-### pgvector Extension
-
-Vector similarity requires pgvector:
-
-```sql
-CREATE EXTENSION IF NOT EXISTS vector;
-```
-
-### Test Database
-
-Testing uses separate database:
-
-```
-database: ai_ethical_dm_test
-```
-
-## Embedding Configuration
-
-### Model
-
-Default embedding model:
-
-```python
-EMBEDDING_MODEL = 'all-MiniLM-L6-v2'
-EMBEDDING_DIMENSION = 384
-```
-
-### Performance
-
-Embedding generation settings:
-
-| Setting | Value | Purpose |
-|---------|-------|---------|
-| Batch size | 32 | Concurrent embeddings |
-| Cache | Enabled | Reduce recomputation |
-
-## Logging
-
-### Log Level
-
-Set via environment:
-
-```bash
-LOG_LEVEL=INFO  # DEBUG, INFO, WARNING, ERROR
-```
-
-### Log Files
-
-Logs written to:
-
-- Console (stdout)
-- `logs/app.log` (if configured)
-
-### LLM Traces
-
-LLM prompts and responses logged for debugging:
-
-- Stored in `extraction_prompts` table
-- Accessible via UI
-- Include timestamps and model info
+`ONTSERVE_BASE_PATH` identifies the OntServe checkout. `ONTSERVE_ONTOLOGIES_PATH` overrides its default `ontologies/` directory. [Ontology Integration](ontology-integration.md)
 
 ## Security Settings
 
-### CSRF Protection
-
-Enabled by default. Token required for forms.
-
-### Session Security
-
-| Setting | Value |
-|---------|-------|
-| Session type | Server-side |
-| Cookie secure | True (production) |
-| Cookie httponly | True |
-
-### API Keys
-
-Store API keys securely:
-
-- Use environment variables
-- Never commit to repository
-- Rotate periodically
-
-## Performance Tuning
-
-### Celery Workers
-
-Adjust worker count:
-
-```bash
-celery -A celery_config worker --concurrency=4
-```
-
-### LLM Rate Limits
-
-Built-in retry with exponential backoff:
-
-- Max retries: 3
-- Initial delay: 1 second
-- Max delay: 30 seconds
-
-## Development vs Production
-
-### Development
-
-```bash
-FLASK_ENV=development
-DEBUG=True
-```
-
-- Auto-reload enabled
-- Detailed error pages
-- Debug toolbar available
-
-### Production
-
-```bash
-FLASK_ENV=production
-DEBUG=False
-```
-
-- No auto-reload
-- Generic error pages
-- Gunicorn recommended
-
-## Admin Interface
-
-### Accessing Admin
-
-Navigate to: `/admin` (requires admin role)
-
-### Admin Features
-
-| Feature | Description |
-|---------|-------------|
-| Prompts | View/edit extraction prompts |
-| Models | Configure LLM models |
-| Users | Manage user accounts |
-| System | View system status |
-
-## Troubleshooting
-
-### Check Configuration
-
-Verify environment loaded:
-
-```bash
-python -c "import os; print(os.environ.get('FLASK_ENV'))"
-```
-
-### Test Database Connection
-
-```bash
-psql -h localhost -U <db-user> -d ai_ethical_dm -c "SELECT 1"
-```
-
-### Test LLM Connection
-
-```bash
-python -c "
-from app.services.llm import get_llm_manager
-mgr = get_llm_manager()
-print(f'LLM manager loaded, default model: {mgr.default_model}')
-"
-```
-
-## Related Guides
-
-- [Installation & Deployment](installation.md) - Setup and deployment
-- [Pipeline Management](pipeline-management.md) - Celery settings
-- [Ontology Integration](ontology-integration.md) - MCP settings
+Production requires a private `SECRET_KEY` for sessions and form protection. Browser writes use CSRF protection in development and production. On the hosted application, a case-editing account can start extractions and an administrator can edit prompt templates or manage the queue. The demo role is read-only in every environment.

@@ -1,205 +1,262 @@
-{% extends "base.html" %}
+{% extends "validation_study/_base_study.html" %}
 
-{% block title %}View Utility Study - View Utility Assessment{% endblock %}
+{% block title %}User Study{% endblock %}
 
 {% block content %}
 <div class="container mt-4">
-    <!-- Header -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <h1 class="h2 mb-0">
-                        <i class="bi bi-clipboard-check text-primary me-2"></i>
-                        View Utility Study
-                    </h1>
-                    <p class="text-muted mb-0">Evaluate structured synthesis views for professional ethics cases</p>
-                </div>
-                <div>
-                    <span class="badge bg-secondary fs-6">{{ participant_id }}</span>
-                </div>
-            </div>
+
+{% if phase == 'consent' %}
+
+  <div class="row">
+    <div class="col-lg-8">
+      {% if is_prolific %}
+        <div class="alert alert-primary d-flex align-items-center mb-3" role="alert">
+          <i class="bi bi-shield-check me-2 fs-4"></i>
+          <div>
+            <strong>Welcome from Prolific.</strong>
+            Read the information sheet below, then click <em>Start study</em>.
+            Upon completion, a unique completion code will be displayed to paste back into Prolific.
+          </div>
         </div>
+        {% include "validation_study/_info_sheet_v3_prolific.html" %}
+      {% else %}
+        {% include "validation_study/_info_sheet_v2.html" %}
+      {% endif %}
+
+      <form action="{{ url_for('study.enroll') }}" method="post" class="mt-4">
+        <input type="hidden" name="consent_context" value="{{ consent_context_token() }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="card border-primary">
+          <div class="card-body">
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" name="consent" value="yes"
+                     id="consent-checkbox" required>
+              <label class="form-check-label" for="consent-checkbox">
+                <strong>I have read this information sheet and agree to participate in this research study.</strong>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="bi bi-play-fill me-1"></i> Start study
+            </button>
+            <small class="text-muted ms-3">A random participant code will be generated for you.</small>
+          </div>
+        </div>
+      </form>
     </div>
 
-    <!-- Progress Card -->
-    <div class="row mb-4">
-        <div class="col-md-6">
-            <div class="card border-primary">
-                <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Your Progress</h5>
-                </div>
-                <div class="card-body">
-                    <div class="d-flex justify-content-between mb-2">
-                        <span>Cases Completed</span>
-                        <strong>{{ completed_count }} / {{ total_count }}</strong>
-                    </div>
-                    <div class="progress mb-3" style="height: 25px;">
-                        <div class="progress-bar" role="progressbar"
-                             style="width: {{ (completed_count / total_count * 100) if total_count > 0 else 0 }}%;">
-                            {{ session.progress_percent }}%
-                        </div>
-                    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header"><h5 class="mb-0"><i class="bi bi-key me-2"></i>Returning participant?</h5></div>
+        <div class="card-body">
+          <p class="small text-muted">If you already have a participant code from a previous session, enter it below to resume.</p>
+          <form action="{{ url_for('study.index') }}" method="get" class="d-flex">
+            <input type="text" name="code" class="form-control me-2"
+                   placeholder="ABCDEFGH"
+                   pattern="[A-Za-z0-9]{4,16}"
+                   value="{{ invalid_code or '' }}"
+                   autocapitalize="characters"
+                   autocomplete="off" required>
+            <button type="submit" class="btn btn-outline-primary">Resume</button>
+          </form>
+          {% if invalid_code %}
+          <div class="alert alert-warning mt-2 small mb-0">
+            Code {{ invalid_code }} was not recognized. Check for typos (letters and numbers only, no 0/O/1/I/L).
+          </div>
+          {% endif %}
+        </div>
+      </div>
 
-                    {% if session.is_complete %}
-                    <div class="alert alert-success mb-0">
-                        <i class="bi bi-check-circle me-2"></i>
-                        All cases evaluated! Please complete the retrospective reflection.
-                    </div>
-                    {% elif next_case %}
-                    <a href="{{ url_for('study.evaluate_case', case_id=next_case.id) }}" class="btn btn-primary btn-lg w-100">
-                        <i class="bi bi-play-fill me-2"></i>
-                        Continue: {{ next_case.title|truncate(40) }}
+    </div>
+  </div>
+
+{% elif phase == 'dashboard' %}
+
+  {% set is_first_visit = (completed_count == 0) %}
+  {% set is_prolific_participant = (session and session.recruitment_source in ('prolific_engineering_trained', 'preview')) %}
+
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+          {% if is_first_visit %}
+          <h1 class="h2 mb-0"><i class="bi bi-stars text-primary me-2"></i>Welcome. Your study is set up</h1>
+          <p class="text-muted mb-0">Your assigned cases are ready. Start your first case below when you are.</p>
+          {% else %}
+          <h1 class="h2 mb-0"><i class="bi bi-clipboard-check text-primary me-2"></i>Your Study Dashboard</h1>
+          <p class="text-muted mb-0">Pick up where you left off.</p>
+          {% endif %}
+        </div>
+        <div class="text-end">
+          {% if is_prolific_participant %}
+          <details class="small text-muted">
+            <summary><i class="bi bi-pause-circle me-1"></i>Need to pause?</summary>
+            <div class="mt-1">
+              Resume code (only needed if you close this tab):
+              <code id="participant-code">{{ participant_code }}</code>
+              <button class="btn btn-sm btn-link p-0 ms-1 align-baseline"
+                      onclick="navigator.clipboard.writeText('{{ participant_code }}')"
+                      title="Copy to clipboard"><i class="bi bi-clipboard"></i></button>
+            </div>
+          </details>
+          {% else %}
+          <div class="small text-muted">Your participant code:</div>
+          <div class="d-flex align-items-center justify-content-end">
+            <code class="fs-4 me-2" id="participant-code">{{ participant_code }}</code>
+            <button class="btn btn-sm btn-outline-secondary"
+                    onclick="navigator.clipboard.writeText('{{ participant_code }}')"
+                    title="Copy to clipboard"><i class="bi bi-clipboard"></i></button>
+          </div>
+          <div class="small text-muted">
+            <i class="bi bi-pause-circle me-1"></i>
+            You can pause anytime and return by re-entering this code.
+          </div>
+          {% endif %}
+          <div class="small mt-1">
+            <a href="#" class="text-decoration-none"
+               data-bs-toggle="modal" data-bs-target="#orientationModal">
+              <i class="bi bi-info-circle me-1"></i>Study reference
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card border-primary">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Your progress</h5>
+        </div>
+        <div class="card-body">
+          <div class="d-flex justify-content-between mb-2">
+            <span>Cases completed</span>
+            <strong>{{ completed_count }} / {{ total_count }}</strong>
+          </div>
+          <div class="progress mb-3" style="height: 25px;">
+            <div class="progress-bar" role="progressbar"
+                 style="width: {{ (completed_count / total_count * 100) if total_count > 0 else 0 }}%;">
+              {{ session.progress_percent }}%
+            </div>
+          </div>
+
+          {% if session.is_complete %}
+            {% if not retrospective_complete %}
+            <a href="{{ url_for('study.retrospective') }}" class="btn btn-warning btn-lg w-100">
+              <i class="bi bi-journal-text me-1"></i> Continue to view ranking
+            </a>
+            <p class="small text-muted mb-0 mt-2">
+              All your cases are complete. One short step remains (see "After your cases" below).
+            </p>
+            {% else %}
+            <a href="{{ url_for('study.complete') }}" class="btn btn-success btn-lg w-100">
+              <i class="bi bi-check-circle me-1"></i> View completion screen
+            </a>
+            <p class="small text-muted mb-0 mt-2">
+              All steps complete. Your participation has been recorded.
+            </p>
+            {% endif %}
+          {% elif next_case %}
+          <a href="{{ url_for('study.evaluate_case', case_id=next_case.id) }}" class="btn btn-primary btn-lg w-100">
+            <i class="bi bi-play-fill me-2"></i>
+            {% if is_first_visit %}Start your first case{% else %}Continue{% endif %}: {{ next_case.title|truncate(40) }}
+          </a>
+          <p class="small text-muted mb-0 mt-2">
+            Each case takes about 15 minutes. You may pause and resume between cases.
+          </p>
+          {% else %}
+          <p class="text-muted mb-0">No cases assigned yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="bi bi-flag me-2"></i>After your cases</h5>
+        </div>
+        <div class="card-body">
+          <p class="small mb-2">
+            One short step remains after the last case: rank the five
+            views from most to least useful for understanding cases
+            overall, answer one yes/no question about whether the views
+            surfaced anything you would have missed, and add any open
+            comments.
+          </p>
+          <p class="small text-muted mb-0">
+            {% if is_prolific_participant %}
+            After the final step you will be returned to Prolific
+            automatically. Payment is processed by Prolific after the
+            researcher reviews submissions.
+            {% else %}
+            A thank-you screen then confirms your participation has been
+            recorded.
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0"><i class="bi bi-folder me-2"></i>Your assigned cases</h5>
+          <span class="badge bg-info">{{ case_summaries|length }} {{ 'case' if case_summaries|length == 1 else 'cases' }}</span>
+        </div>
+        <div class="card-body">
+          {% if case_summaries %}
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr><th>Case</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody>
+                {% for case in case_summaries %}
+                <tr class="{% if case.is_complete %}table-success{% endif %}">
+                  <td>
+                    <strong>{{ case.title|truncate(60) }}</strong>
+                    {% if case.case_number %}<br><small class="text-muted">NSPE Case {{ case.case_number }}</small>{% endif %}
+                  </td>
+                  <td>
+                    {% if case.is_complete %}
+                    <span class="badge bg-success"><i class="bi bi-check"></i> Complete</span>
+                    {% else %}
+                    <span class="badge bg-secondary">Pending</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <a href="{{ url_for('study.evaluate_case', case_id=case.id) }}"
+                       class="btn btn-sm btn-{% if case.is_complete %}outline-{% endif %}primary">
+                      {% if case.is_complete %}Review{% else %}Start{% endif %}
                     </a>
-                    {% else %}
-                    <p class="text-muted mb-0">No cases available for evaluation.</p>
-                    {% endif %}
-                </div>
-            </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted mb-0">No cases assigned yet.</p>
+          {% endif %}
         </div>
-
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Study Instructions</h5>
-                </div>
-                <div class="card-body">
-                    <p>This validation study assesses whether structured synthesis views help you understand professional ethics cases.</p>
-
-                    <h6>For each case, you will:</h6>
-                    <ol class="small">
-                        <li>Review case facts (board conclusions withheld)</li>
-                        <li>Examine four synthesis views</li>
-                        <li>Rate how helpful each view was</li>
-                        <li>Answer comprehension questions</li>
-                        <li>Compare your answers to board conclusions</li>
-                        <li>Reflect on alignment</li>
-                    </ol>
-
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- Domain Selection -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h5 class="mb-0"><i class="bi bi-mortarboard me-2"></i>Your Domain</h5>
-                </div>
-                <div class="card-body">
-                    <div class="btn-group" role="group">
-                        <a href="{{ url_for('study.index', domain='engineering') }}"
-                           class="btn btn-{% if domain == 'engineering' %}primary{% else %}outline-primary{% endif %}">
-                            <i class="bi bi-gear me-1"></i> Engineering
-                        </a>
-                        <a href="{{ url_for('study.index', domain='education') }}"
-                           class="btn btn-{% if domain == 'education' %}primary{% else %}outline-primary{% endif %}">
-                            <i class="bi bi-book me-1"></i> Education
-                        </a>
-                    </div>
-                    <p class="text-muted small mt-2 mb-0">
-                        Currently viewing: <strong>{{ domain|title }} Ethics</strong> cases
-                    </p>
-                </div>
-            </div>
-        </div>
+  <div class="row mt-3">
+    <div class="col-12 text-end">
+      <a href="{{ url_for('study.exit_session') }}" class="btn btn-sm btn-outline-secondary">Exit (re-enter code to return)</a>
     </div>
+  </div>
 
-    <!-- Available Cases -->
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0"><i class="bi bi-folder me-2"></i>Available Cases</h5>
-                    <span class="badge bg-info">{{ evaluable_cases|length }} cases</span>
-                </div>
-                <div class="card-body">
-                    {% if evaluable_cases %}
-                    <div class="table-responsive">
-                        <table class="table table-hover">
-                            <thead>
-                                <tr>
-                                    <th>Case</th>
-                                    <th>Provisions</th>
-                                    <th>Questions</th>
-                                    <th>Decisions</th>
-                                    <th>Status</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for case in evaluable_cases %}
-                                {% set is_completed = case.id in (session.completed_cases or []) %}
-                                <tr class="{% if is_completed %}table-success{% endif %}">
-                                    <td>
-                                        <strong>{{ case.title|truncate(50) }}</strong>
-                                        {% if case.case_number %}
-                                        <br><small class="text-muted">Case #{{ case.case_number }}</small>
-                                        {% endif %}
-                                    </td>
-                                    <td><span class="badge bg-primary">{{ case.provision_count }}</span></td>
-                                    <td><span class="badge bg-purple" style="background: #6f42c1;">{{ case.question_count }}</span></td>
-                                    <td><span class="badge" style="background: #fd7e14;">{{ case.decision_count }}</span></td>
-                                    <td>
-                                        {% if is_completed %}
-                                        <span class="badge bg-success"><i class="bi bi-check"></i> Complete</span>
-                                        {% else %}
-                                        <span class="badge bg-secondary">Pending</span>
-                                        {% endif %}
-                                    </td>
-                                    <td>
-                                        <div class="btn-group btn-group-sm">
-                                            <a href="{{ url_for('study.evaluate_case', case_id=case.id) }}"
-                                               class="btn btn-{% if is_completed %}outline-{% endif %}primary">
-                                                {% if is_completed %}Review{% else %}Evaluate{% endif %}
-                                            </a>
-                                            <a href="{{ url_for('study.view_synthesis', case_id=case.id) }}"
-                                               class="btn btn-outline-info" title="View synthesis with demo panel">
-                                                <i class="bi bi-eye"></i>
-                                            </a>
-                                        </div>
-                                    </td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                    {% else %}
-                    <div class="text-center py-4">
-                        <i class="bi bi-inbox display-4 text-muted"></i>
-                        <p class="text-muted mt-2">No cases available for evaluation in this domain.</p>
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
+{% endif %}
 
-    <!-- Retrospective Link -->
-    {% if completed_count > 0 %}
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card border-warning">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="mb-0">
-                                <i class="bi bi-journal-text me-2"></i>
-                                Retrospective Reflection
-                            </h6>
-                            <small class="text-muted">Complete after evaluating all cases (or at least 5)</small>
-                        </div>
-                        <a href="{{ url_for('study.retrospective') }}"
-                           class="btn btn-{% if session.is_complete %}warning{% else %}outline-warning{% endif %}">
-                            {% if session.is_complete %}Complete Retrospective{% else %}View Retrospective{% endif %}
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    {% endif %}
 </div>
+
+{% if phase == 'dashboard' %}
+{% include "validation_study/_orientation_modal.html" %}
+{% endif %}
 {% endblock %}

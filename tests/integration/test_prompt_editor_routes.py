@@ -82,13 +82,11 @@ def create_test_document(app_context, create_test_world):
 class TestPromptEditorWebRoutes:
     """Tests for prompt editor web routes."""
 
-    def test_index_redirects_without_login(self, client):
-        """Test that /tools/prompts redirects to login when not authenticated."""
+    def test_index_public_viewer(self, client):
+        """/tools/prompts is public (read-only Prompt Viewer); it does not redirect to login."""
         response = client.get('/tools/prompts')
 
-        # Should redirect to login
-        assert response.status_code == 302
-        assert 'login' in response.location.lower() or response.status_code == 302
+        assert response.status_code == 200
 
     def test_index_accessible_when_logged_in(self, auth_client):
         """Test that /tools/prompts is accessible when logged in."""
@@ -97,12 +95,15 @@ class TestPromptEditorWebRoutes:
         # Should return 200 or redirect to specific template
         assert response.status_code in [200, 302]
 
-    def test_edit_template_page_requires_login(self, client):
-        """Test that edit template page requires authentication."""
-        response = client.get('/tools/prompts/1/roles')
+    def test_edit_template_page_public_viewer(self, client, create_test_template):
+        """The template page is public in read-only viewer mode when not logged in:
+        it loads (no login redirect), shows the Viewer badge, and hides the Save button."""
+        template = create_test_template()
+        response = client.get(f'/tools/prompts/{template.step_number}/{template.concept_type}')
 
-        assert response.status_code == 302
-        assert 'login' in response.location.lower() or response.status_code == 302
+        assert response.status_code == 200
+        assert b'id="saveBtn"' not in response.data   # editing UI hidden for viewers
+        assert b'Viewer' in response.data              # read-only viewer badge
 
     def test_edit_template_page_loads_for_concept(self, auth_client, create_test_template):
         """Test that edit template page loads for a specific concept."""
@@ -139,8 +140,9 @@ class TestPromptEditorWebRoutes:
 class TestRenderTemplateAPI:
     """Tests for POST /api/prompts/template/<id>/render endpoint."""
 
-    def test_render_requires_authentication(self, client, create_test_template):
-        """Test that render endpoint requires authentication."""
+    def test_render_is_public(self, client, create_test_template):
+        """The render (Preview) endpoint is public so the read-only viewer can show filled prompts;
+        it must not redirect to login when unauthenticated."""
         template = create_test_template()
 
         response = client.post(
@@ -149,11 +151,14 @@ class TestRenderTemplateAPI:
             content_type='application/json'
         )
 
-        assert response.status_code == 302  # Redirects to login
+        # Public now: no auth redirect (the response itself may be 200/400/500 depending on case data).
+        assert response.status_code != 302
 
-    @patch('app.services.external_mcp_client.get_external_mcp_client')
-    def test_render_requires_case_id(self, mock_mcp, auth_client, create_test_template):
-        """Test that render endpoint requires case_id."""
+    @patch('app.services.ontserve.external_mcp_client.get_external_mcp_client')
+    def test_render_without_case_id_succeeds(self, mock_mcp, auth_client, create_test_template):
+        """Render does not require case_id: the prompt viewer defaults the
+        case selection, so a render request without one succeeds instead of
+        returning 400."""
         mock_mcp.return_value = MagicMock()
         template = create_test_template()
 
@@ -163,12 +168,9 @@ class TestRenderTemplateAPI:
             content_type='application/json'
         )
 
-        assert response.status_code == 400
-        data = json.loads(response.data)
-        assert data['success'] is False
-        assert 'case_id' in data['error'].lower()
+        assert response.status_code == 200
 
-    @patch('app.services.external_mcp_client.get_external_mcp_client')
+    @patch('app.services.ontserve.external_mcp_client.get_external_mcp_client')
     @patch('app.services.prompt_variable_resolver.get_prompt_variable_resolver')
     def test_render_with_valid_case(self, mock_resolver_factory, mock_mcp, auth_client, create_test_template, create_test_document):
         """Test rendering a template with a valid case."""
@@ -220,8 +222,10 @@ class TestRenderTemplateAPI:
 class TestResolveVariablesAPI:
     """Tests for POST /api/prompts/template/<id>/resolve-variables endpoint."""
 
-    def test_resolve_variables_requires_auth(self, client, create_test_template):
-        """Test that resolve-variables requires authentication."""
+    def test_resolve_variables_public(self, client, create_test_template):
+        """resolve-variables is deliberately PUBLIC: the anonymous
+        prompt viewer resolves template variables for transparency, so an
+        unauthenticated request succeeds instead of redirecting to login."""
         template = create_test_template()
 
         response = client.post(
@@ -230,9 +234,9 @@ class TestResolveVariablesAPI:
             content_type='application/json'
         )
 
-        assert response.status_code == 302
+        assert response.status_code == 200
 
-    @patch('app.services.external_mcp_client.get_external_mcp_client')
+    @patch('app.services.ontserve.external_mcp_client.get_external_mcp_client')
     def test_resolve_variables_requires_case_id(self, mock_mcp, auth_client, create_test_template):
         """Test that resolve-variables requires case_id."""
         mock_mcp.return_value = MagicMock()
@@ -248,7 +252,7 @@ class TestResolveVariablesAPI:
         data = json.loads(response.data)
         assert data['success'] is False
 
-    @patch('app.services.external_mcp_client.get_external_mcp_client')
+    @patch('app.services.ontserve.external_mcp_client.get_external_mcp_client')
     @patch('app.services.prompt_variable_resolver.get_prompt_variable_resolver')
     def test_resolve_variables_returns_formatted_variables(self, mock_resolver_factory, mock_mcp, auth_client, create_test_template, create_test_document):
         """Test that resolve-variables returns properly formatted variables."""
@@ -304,7 +308,8 @@ class TestUpdateTemplateAPI:
             content_type='application/json'
         )
 
-        assert response.status_code == 302
+        assert response.status_code == 401
+        assert response.get_json()["code"] == "unauthorized"
 
     def test_update_requires_template_text(self, auth_client, create_test_template):
         """Test that update requires template_text field."""
@@ -368,6 +373,64 @@ class TestUpdateTemplateAPI:
 
 
 # =============================================================================
+# End-to-end round-trip: web editor PUT -> extractor loader reads the edit
+# =============================================================================
+
+class TestPromptEditorExtractorRoundTrip:
+    """The /tools/prompts web editor and the extractor share one row.
+
+    The editor writes `extraction_prompt_templates` via PUT
+    /api/prompts/template/<id>; the extractor reads the same row via
+    `ExtractionPromptTemplate.get_active_template(step, concept)` inside
+    `UnifiedDualExtractor._load_template`. This confirms the two halves are not
+    pointed at different stores: an edit saved in the UI is the exact text the
+    next extraction run loads.
+    """
+
+    def test_editor_put_is_what_extractor_loads(self, auth_client, create_test_template):
+        from app.models.extraction_prompt_template import ExtractionPromptTemplate
+        from app.services.extraction.unified_dual_extractor import UnifiedDualExtractor
+
+        # A dedicated concept so the lookup resolves to exactly this row, with no
+        # collision against any seeded template in the test database.
+        template = create_test_template(
+            step_number=1,
+            concept_type='roundtrip_concept',
+            name='Round-trip Template',
+            template_text='ORIGINAL prompt {{ case_text }}',
+            version=1,
+        )
+        new_text = 'EDITED prompt with grounding {{ case_text }}'
+
+        response = auth_client.put(
+            f'/api/prompts/template/{template.id}',
+            json={'template_text': new_text, 'change_description': 'round-trip'},
+            content_type='application/json',
+        )
+        assert response.status_code == 200
+        assert json.loads(response.data)['success'] is True
+
+        # The loader call the extractor makes returns the edited text + bumped version.
+        loaded = ExtractionPromptTemplate.get_active_template(
+            step_number=1, concept_type='roundtrip_concept'
+        )
+        assert loaded is not None
+        assert loaded.template_text == new_text
+        assert loaded.version == 2
+
+        # Exercise the extractor's own loader code path (bypassing the heavy
+        # __init__, which builds MCP / LLM clients) to prove it reads the row
+        # the editor just wrote.
+        ext = UnifiedDualExtractor.__new__(UnifiedDualExtractor)
+        ext.concept_type = 'roundtrip_concept'
+        ext.config = {'step': 1}
+        loaded_by_extractor = ext._load_template()
+        assert loaded_by_extractor is not None
+        assert loaded_by_extractor.id == template.id
+        assert loaded_by_extractor.template_text == new_text
+
+
+# =============================================================================
 # API Route Tests - Get Templates
 # =============================================================================
 
@@ -378,7 +441,8 @@ class TestGetTemplatesAPI:
         """Test that get templates requires authentication."""
         response = client.get('/api/prompts/templates')
 
-        assert response.status_code == 302
+        assert response.status_code == 401
+        assert response.get_json()["code"] == "unauthorized"
 
     def test_get_templates_returns_organized_by_step(self, auth_client, create_test_template):
         """Test that templates are organized by pipeline step."""
@@ -425,7 +489,8 @@ class TestGetTemplateAPI:
 
         response = client.get(f'/api/prompts/template/{template.id}')
 
-        assert response.status_code == 302
+        assert response.status_code == 401
+        assert response.get_json()["code"] == "unauthorized"
 
     def test_get_template_returns_template_data(self, auth_client, create_test_template):
         """Test that get template returns full template data."""
@@ -462,7 +527,8 @@ class TestTemplateVersionsAPI:
 
         response = client.get(f'/api/prompts/template/{template.id}/versions')
 
-        assert response.status_code == 302
+        assert response.status_code == 401
+        assert response.get_json()["code"] == "unauthorized"
 
     def test_get_versions_returns_current_version(self, auth_client, create_test_template):
         """Test that versions endpoint returns current version."""
@@ -497,7 +563,7 @@ class TestErrorHandling:
         # Should return 400 for bad request
         assert response.status_code in [400, 500]
 
-    @patch('app.services.external_mcp_client.get_external_mcp_client')
+    @patch('app.services.ontserve.external_mcp_client.get_external_mcp_client')
     @patch('app.services.prompt_variable_resolver.get_prompt_variable_resolver')
     def test_resolver_error_returns_500(self, mock_resolver_factory, mock_mcp, auth_client, create_test_template, create_test_document):
         """Test that resolver errors are handled gracefully."""

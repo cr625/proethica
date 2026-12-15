@@ -20,6 +20,13 @@ class TemporalDynamicsState(TypedDict):
     facts_text: str
     discussion_text: str
     extraction_session_id: str
+    # The case's State individual labels (Steps 1-2): the closed list the action / event
+    # prompts offer for initiates / terminates and the post-parse check validates against.
+    # Optional in the initial state; empty disables the closed-list check.
+    state_labels: List[str]
+    # The case's CaseDocument labels (the resources pass): the closed list the action prompt
+    # offers for uses_documents. Optional; empty leaves the field out of the prompt.
+    document_labels: List[str]
 
     # === STAGE OUTPUTS ===
     # Stage 1: Unified narrative from combined sections
@@ -49,21 +56,21 @@ class TemporalDynamicsState(TypedDict):
     #   'source_section': str,
     #   'intention': {...},
     #   'ethical_context': {...},
-    #   'competing_priorities': {...},
     #   'professional_context': {...}
     # }]
 
-    # Stage 4: Events (occurrences, automatic triggers, outcomes)
+    # Stage 4: Events (occurrences, outcomes)
     events: List[Dict]
     # [{
     #   'label': str,
     #   'description': str,
     #   'temporal_marker': str,
     #   'source_section': str,
-    #   'classification': {...},
-    #   'urgency': {...},
-    #   'triggers': {...},
-    #   'causal_context': {...}
+    #   'classification': {'event_type': str},   # outcome | exogenous | automatic
+    #   'initiates': [str],
+    #   'terminates': [str],
+    #   'temporal_extent': str,                   # instant | interval
+    #   'causal_context': {'caused_by_action': str}
     # }]
 
     # Stage 5: Causal chains

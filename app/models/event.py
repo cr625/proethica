@@ -22,11 +22,11 @@ class Action(db.Model):
     options = db.Column(JSON, default=list)  # Available options (for decisions)
     selected_option = db.Column(db.String(255))  # The option selected (for decisions)
     
-    # BFO Ontology classification fields (added 2025-08-08)
+    # BFO Ontology classification fields
     bfo_class = db.Column(db.String(255), default='BFO_0000015')  # process
     proethica_category = db.Column(db.String(50), default='action')
     
-    # Phase 4: Enhanced temporal modeling fields (added 2025-09-03)
+    # Enhanced temporal modeling fields
     temporal_boundaries = db.Column(db.JSON, nullable=True)  # BFO temporal boundaries
     temporal_relations = db.Column(db.JSON, nullable=True)   # Allen interval relations
     process_profile = db.Column(db.JSON, nullable=True)      # BFO process profile reference
@@ -87,7 +87,7 @@ class Event(db.Model):
     description = db.Column(db.Text)
     parameters = db.Column(JSON, default=dict)  # Specific parameters for this event instance
     
-    # BFO Ontology classification fields (added 2025-08-08)
+    # BFO Ontology classification fields
     bfo_class = db.Column(db.String(255), default='BFO_0000015')  # process
     proethica_category = db.Column(db.String(50), default='event')
     ontology_uri = db.Column(db.String(500))

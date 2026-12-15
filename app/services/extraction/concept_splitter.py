@@ -12,26 +12,15 @@ import os
 import logging
 from dataclasses import dataclass
 
-# LangChain imports
-try:
-    from langchain_classic.chains import LLMChain
-    from langchain_classic.prompts import PromptTemplate
-    from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-    from langchain_classic.callbacks import get_openai_callback
-except ImportError:
-    # Fallback for environments without LangChain
-    LLMChain = None
-    PromptTemplate = None
+from langchain_core.prompts import PromptTemplate
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_community.callbacks import get_openai_callback
 
-# ProEthica imports
 from .base import ConceptCandidate
 from model_config import ModelConfig
+from app.utils.llm_utils import get_llm_client
 
-# LLM utils
-try:
-    from app.utils.llm_utils import get_llm_client
-except Exception:
-    get_llm_client = None
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -42,6 +31,20 @@ class SplitResult:
     confidence: float
     reasoning: str
     split_method: str  # 'compound_detected' | 'atomic_confirmed' | 'pattern_based'
+
+
+def _load_splitter_template():
+    """Load the editable 'concept_splitter' prompt template (prompt editor -> Shared prompts ->
+    Concept splitter). A separate function so a test can inject a stub without a DB / app context.
+    Raises (no fallback) if unseeded; _llm_analyze_and_split catches and degrades to the pattern-based
+    split, the module's documented best-effort path."""
+    from app.models.extraction_prompt_template import ExtractionPromptTemplate
+    tmpl = ExtractionPromptTemplate.get_active_template(0, 'concept_splitter')
+    if tmpl is None:
+        raise RuntimeError(
+            "No 'concept_splitter' prompt template in extraction_prompt_templates: "
+            "the template is not seeded.")
+    return tmpl
 
 
 class GeneralizedConceptSplitter:
@@ -197,58 +200,37 @@ class GeneralizedConceptSplitter:
         client = get_llm_client()
         example = self.concept_examples.get(concept_type, self.concept_examples['obligation'])
         
-        # Create analysis prompt with few-shot examples
-        analysis_prompt = f"""
-You are an expert in professional ethics ontology analysis. Your task is to determine if a concept is ATOMIC (single, indivisible) or COMPOUND (contains multiple distinct concepts that should be separated).
-
-CONCEPT TYPE: {concept_type.upper()}
-
-EXAMPLE - COMPOUND {concept_type.upper()}:
-Input: "{example['compound']}"
-Analysis: COMPOUND
-Atomic concepts: {example['atomic']}
-Reasoning: {example['reasoning']}
-
-ANALYSIS RULES:
-1. A concept is ATOMIC if it represents one cohesive, indivisible idea
-2. A concept is COMPOUND if it contains multiple distinct ideas joined by:
-   - Conjunctions (and, or)
-   - Commas separating distinct items
-   - Multiple modal verbs (shall X, must Y)
-   - Multiple action verbs with different objects
-   
-3. For {concept_type}s specifically:
-   - Each atomic {concept_type} should be independently meaningful
-   - Splitting should preserve the semantic intent of each part
-   - Avoid over-splitting (don't separate adjectives from their nouns)
-
-ANALYZE THIS CONCEPT:
-Input: "{concept_text}"
-{f'Context: {description}' if description else ''}
-
-RESPOND EXACTLY IN THIS FORMAT:
-Analysis: [ATOMIC or COMPOUND]
-Atomic concepts: ["concept1", "concept2", ...] (or just ["original"] if atomic)
-Reasoning: [Brief explanation of why it's atomic or how it should be split]
-Confidence: [0.0-1.0]
-"""
+        # The analysis prompt + its system prompt are an editable DB template (prompt editor ->
+        # Shared prompts -> Concept splitter). Render both with the component type, the few-shot
+        # example, and the concept.
+        _splitter_tmpl = _load_splitter_template()
+        _splitter_vars = dict(
+            concept_type=concept_type,
+            example_compound=example['compound'],
+            example_atomic=example['atomic'],
+            example_reasoning=example['reasoning'],
+            concept_text=concept_text,
+            description=description or '',
+        )
+        analysis_prompt = _splitter_tmpl.render(**_splitter_vars)
+        system_prompt = _splitter_tmpl.render_system(**_splitter_vars)
 
         try:
-            # Call LLM
-            if hasattr(client, 'messages') and hasattr(client.messages, 'create'):
-                model = ModelConfig.get_default_model()
-                response = client.messages.create(
-                    model=model,
-                    max_tokens=500,
-                    temperature=0.1,  # Low temperature for consistent analysis
-                    system="You are an expert ontology analyst. Follow instructions exactly.",
-                    messages=[{"role": "user", "content": analysis_prompt}],
-                )
-                content = response.content[0].text if hasattr(response, 'content') else str(response)
-            else:
-                # Fallback for other clients
-                content = "Analysis: ATOMIC\nAtomic concepts: [\"" + concept_text + "\"]\nReasoning: Fallback analysis\nConfidence: 0.5"
-            
+            # Call LLM through the provider protocol. A raw vendor client
+            # held by the caller is wrapped; with none, the default tier
+            # adapter is resolved from its model reference.
+            from app.services.llm.factory import provider_for_client
+
+            provider = provider_for_client(
+                client if hasattr(client, 'messages') else None,
+                ModelConfig.get_tier_model("default"),
+            )
+            content = provider.complete(
+                messages=[{"role": "user", "content": analysis_prompt}],
+                system=system_prompt, max_tokens=500, temperature=0.1,
+                model=provider.model,
+            ).text
+
             return self._parse_llm_response(content, concept_text)
             
         except Exception as e:
@@ -275,7 +257,8 @@ Confidence: [0.0-1.0]
                     import json
                     concepts_str = concepts_str.replace("'", '"')  # Handle single quotes
                     atomic_concepts = json.loads(concepts_str)
-                except:
+                except Exception:
+                    logger.debug("Failed to parse atomic concepts JSON, using fallback parsing", exc_info=True)
                     # Fallback parsing
                     concepts_str = concepts_str.strip('[]"\'')
                     atomic_concepts = [c.strip().strip('"\'') for c in concepts_str.split('","') if c.strip()]
@@ -284,7 +267,8 @@ Confidence: [0.0-1.0]
             elif line.startswith("Confidence:"):
                 try:
                     confidence = float(line.split(":", 1)[1].strip())
-                except:
+                except Exception:
+                    logger.debug("Failed to parse confidence value, using default 0.7", exc_info=True)
                     confidence = 0.7
 
         # Validate atomic concepts

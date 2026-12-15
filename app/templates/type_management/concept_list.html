@@ -3,48 +3,7 @@
 {% block title %}Concept List - Type Management{% endblock %}
 
 {% block styles %}
-<style>
-    .concept-card {
-        transition: transform 0.2s, box-shadow 0.2s;
-    }
-    
-    .concept-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    
-    .confidence-bar {
-        height: 4px;
-        border-radius: 2px;
-        background: linear-gradient(90deg, #dc3545 0%, #ffc107 50%, #28a745 100%);
-        position: relative;
-    }
-    
-    .confidence-indicator {
-        width: 2px;
-        height: 8px;
-        background: #000;
-        position: absolute;
-        top: -2px;
-    }
-    
-    .needs-review-badge {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-    }
-    
-    .batch-select {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-    }
-    
-    .concept-card.selected {
-        border: 2px solid #007bff;
-        background-color: #f8f9fa;
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/type_management/concept_list.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -102,6 +61,7 @@
                                 <option value="name" {{ 'selected' if sort_by == 'name' }}>Name (A-Z)</option>
                             </select>
                         </div>
+                        {% if can_review_types %}
                         <div class="col-md-4">
                             <label class="form-label">&nbsp;</label>
                             <div class="d-flex gap-2">
@@ -113,11 +73,13 @@
                                 </button>
                             </div>
                         </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>
         </div>
         
+        {% if can_review_types %}
         <div class="col-md-4">
             <div class="card">
                 <div class="card-body">
@@ -134,6 +96,7 @@
                 </div>
             </div>
         </div>
+        {% endif %}
     </div>
 
     <!-- Concepts Grid -->
@@ -143,10 +106,12 @@
         <div class="col-md-6 col-lg-4 mb-4">
             <div class="card concept-card h-100" data-concept-id="{{ concept.id }}">
                 <!-- Batch selection checkbox -->
+                {% if can_review_types %}
                 <div class="batch-select">
                     <input class="form-check-input batch-checkbox" type="checkbox" 
                            value="{{ concept.id }}" onchange="updateBatchButtons()">
                 </div>
+                {% endif %}
                 
                 <!-- Needs review badge -->
                 {% if concept.needs_type_review %}
@@ -271,138 +236,7 @@
 </div>
 
 <script>
-let selectedConcepts = new Set();
-
-function applyFilter() {
-    const filter = document.getElementById('filter-select').value;
-    const sort = document.getElementById('sort-select').value;
-    
-    const params = new URLSearchParams();
-    if (filter !== 'all') params.set('filter', filter);
-    if (sort !== 'recent') params.set('sort', sort);
-    
-    const url = '{{ url_for("type_management.concept_list") }}' + 
-                (params.toString() ? '?' + params.toString() : '');
-    window.location.href = url;
-}
-
-function selectAll() {
-    const checkboxes = document.querySelectorAll('.batch-checkbox');
-    checkboxes.forEach(cb => {
-        cb.checked = true;
-        selectedConcepts.add(parseInt(cb.value));
-    });
-    updateBatchButtons();
-}
-
-function clearSelection() {
-    const checkboxes = document.querySelectorAll('.batch-checkbox');
-    checkboxes.forEach(cb => {
-        cb.checked = false;
-    });
-    selectedConcepts.clear();
-    updateBatchButtons();
-}
-
-function updateBatchButtons() {
-    const checkboxes = document.querySelectorAll('.batch-checkbox:checked');
-    selectedConcepts = new Set(Array.from(checkboxes).map(cb => parseInt(cb.value)));
-    
-    const count = selectedConcepts.size;
-    document.getElementById('selected-count').textContent = `${count} selected`;
-    
-    const approveBtn = document.getElementById('batch-approve-btn');
-    const reviewBtn = document.getElementById('batch-review-btn');
-    
-    if (count > 0) {
-        approveBtn.disabled = false;
-        reviewBtn.disabled = false;
-    } else {
-        approveBtn.disabled = true;
-        reviewBtn.disabled = true;
-    }
-}
-
-function batchApprove() {
-    if (selectedConcepts.size === 0) return;
-    
-    if (confirm(`Approve ${selectedConcepts.size} concepts?`)) {
-        fetch('{{ url_for("type_management.batch_approve_concepts") }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                concept_ids: Array.from(selectedConcepts),
-                action: 'approve'
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert('Error: ' + data.error);
-            }
-        })
-        .catch(error => {
-            alert('Network error: ' + error);
-        });
-    }
-}
-
-function batchReview() {
-    if (selectedConcepts.size === 0) return;
-    
-    if (confirm(`Mark ${selectedConcepts.size} concepts as needing review?`)) {
-        fetch('{{ url_for("type_management.batch_approve_concepts") }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                concept_ids: Array.from(selectedConcepts),
-                action: 'needs_review'
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                location.reload();
-            } else {
-                alert('Error: ' + data.error);
-            }
-        })
-        .catch(error => {
-            alert('Network error: ' + error);
-        });
-    }
-}
-
-// Add click handler for concept cards
-document.addEventListener('DOMContentLoaded', function() {
-    const conceptCards = document.querySelectorAll('.concept-card');
-    conceptCards.forEach(card => {
-        card.addEventListener('click', function(e) {
-            // Don't trigger if clicking on checkbox, badge, or button
-            if (e.target.type === 'checkbox' || 
-                e.target.closest('.btn') || 
-                e.target.closest('.badge')) {
-                return;
-            }
-            
-            const checkbox = card.querySelector('.batch-checkbox');
-            checkbox.checked = !checkbox.checked;
-            updateBatchButtons();
-            
-            // Visual feedback
-            if (checkbox.checked) {
-                card.classList.add('selected');
-            } else {
-                card.classList.remove('selected');
-            }
-        });
-    });
-});
+    window.CONCEPT_LIST = { conceptListUrl: '{{ url_for("type_management.concept_list") }}', batchApproveUrl: '{{ url_for("type_management.batch_approve_concepts") }}' };
 </script>
+<script src="{{ url_for('static', filename='js/type_management/concept_list.js') }}"></script>
 {% endblock %}

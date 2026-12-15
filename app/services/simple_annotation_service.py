@@ -5,7 +5,7 @@ import logging
 import re
 from typing import Dict, List, Optional, Any, Tuple
 from app.models.document_concept_annotation import DocumentConceptAnnotation
-from app.services.ontserve_annotation_service import OntServeAnnotationService
+from app.services.ontserve.ontserve_annotation_service import OntServeAnnotationService
 
 logger = logging.getLogger(__name__)
 
@@ -40,21 +40,16 @@ class SimpleAnnotationService:
             # Check if annotations already exist
             if not force_refresh:
                 existing = DocumentConceptAnnotation.get_annotations_for_document(
-                    document_type, document_id
+                    document_type, document_id, world_id=world_id
                 )
                 if existing:
                     logger.info(f"Annotations already exist for {document_type} {document_id}")
                     return existing
             
             # Get document content
-            if document_type == 'guideline':
-                from app.models.guideline import Guideline
-                document = Guideline.query.get(document_id)
-            else:
-                from app.models import Document
-                document = Document.query.get(document_id)
-            
-            if not document:
+            document = DocumentConceptAnnotation.resolve_document(document_type, document_id, world_id)
+
+            if not document or document.world_id != world_id:
                 logger.error(f"Document not found: {document_type} {document_id}")
                 return []
             
@@ -232,7 +227,7 @@ class SimpleAnnotationService:
         try:
             # Mark existing annotations as superseded
             existing = DocumentConceptAnnotation.get_annotations_for_document(
-                document_type, document_id
+                document_type, document_id, world_id=world_id
             )
             for existing_ann in existing:
                 existing_ann.is_current = False

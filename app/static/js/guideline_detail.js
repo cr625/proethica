@@ -90,7 +90,11 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             // Fetch annotations from API
-            fetch(`/api/document-annotations/guideline/${guidelineId}/annotations`, {
+            const url = new URL(`/api/document-annotations/guideline/${guidelineId}/annotations`, window.location.origin);
+            const worldId = document.getElementById('page-root')?.dataset.worldId
+                || window.location.pathname.match(/^\/worlds\/(\d+)\/guidelines\//)?.[1];
+            if (worldId) url.searchParams.set('world_id', worldId);
+            fetch(url, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json'

@@ -3,13 +3,12 @@ Routes for document concept annotation functionality.
 """
 from flask import Blueprint, request, jsonify, flash, redirect, url_for
 from flask_login import login_required, current_user
-from app.models.guideline import Guideline
-from app.models import Document
+from app.utils.environment_auth import auth_optional, auth_required_for_write
 from app.models.document_concept_annotation import DocumentConceptAnnotation
 from app.models.world import World
-from app.services.document_annotation_pipeline import DocumentAnnotationPipeline
+from app.services.document_annotation_service import DocumentAnnotationService
 from app.services.simple_annotation_service import SimpleAnnotationService
-from app.services.ontserve_annotation_service import OntServeAnnotationService
+from app.services.ontserve.ontserve_annotation_service import OntServeAnnotationService
 import logging
 
 logger = logging.getLogger(__name__)
@@ -17,20 +16,13 @@ logger = logging.getLogger(__name__)
 annotations_bp = Blueprint('annotations', __name__, url_prefix='/annotations')
 
 
-def init_annotations_csrf_exemption(app):
-    """Exempt annotation API endpoints from CSRF protection."""
-    if hasattr(app, 'csrf') and app.csrf:
-        app.csrf.exempt(annotations_bp)
-
 @annotations_bp.route('/guideline/<int:guideline_id>/annotate', methods=['POST'])
 @login_required
+@auth_required_for_write
 def annotate_guideline(guideline_id):
     """Trigger annotation process for a guideline."""
     try:
-        # Try Guideline table first, then Document table
-        guideline = Guideline.query.filter_by(id=guideline_id).first()
-        if not guideline:
-            guideline = Document.query.filter_by(id=guideline_id, document_type='guideline').first()
+        guideline = DocumentConceptAnnotation.resolve_document('guideline', guideline_id, request.args.get('world_id'))
         if not guideline:
             flash(f'Guideline {guideline_id} not found.', 'error')
             return redirect(url_for('guidelines.index'))
@@ -44,7 +36,7 @@ def annotate_guideline(guideline_id):
         force_refresh = request.json.get('force_refresh', False) if request.is_json else False
         
         existing = DocumentConceptAnnotation.get_annotations_for_document(
-            'guideline', guideline_id
+            'guideline', guideline_id, world_id=guideline.world_id
         )
         
         if existing and not force_refresh:
@@ -92,10 +84,13 @@ def annotate_guideline(guideline_id):
 
 @annotations_bp.route('/case/<int:case_id>/annotate', methods=['POST'])
 @login_required
+@auth_required_for_write
 def annotate_case(case_id):
     """Trigger annotation process for a case study."""
     try:
-        case = Document.query.get_or_404(case_id)
+        case = DocumentConceptAnnotation.resolve_document('case', case_id, request.args.get('world_id'))
+        if case is None:
+            return jsonify({'error': 'Case not found'}), 404
         
         # Check permissions
         if not case.world.can_edit(current_user):
@@ -105,7 +100,7 @@ def annotate_case(case_id):
         # Check if annotations already exist
         force_refresh = request.json.get('force_refresh', False) if request.is_json else False
         
-        existing = DocumentConceptAnnotation.get_annotations_for_document('case', case_id)
+        existing = DocumentConceptAnnotation.get_annotations_for_document('case', case_id, world_id=case.world_id)
         
         if existing and not force_refresh:
             flash('Case already annotated. Use force refresh to re-annotate.', 'info')
@@ -148,27 +143,13 @@ def get_annotations(document_type, document_id):
         if document_type not in ['guideline', 'case']:
             return jsonify({'error': 'Invalid document type'}), 400
         
-        # Verify document exists and user has access
-        if document_type == 'guideline':
-            # Try Guideline table first, then Document table
-            document = Guideline.query.filter_by(id=document_id).first()
-            if not document:
-                # Check Document table for guidelines stored there
-                document = Document.query.filter_by(id=document_id, document_type='guideline').first()
-            if not document:
-                return jsonify({'error': f'Guideline {document_id} not found'}), 404
-            if not document.world.can_view(current_user):
-                return jsonify({'error': 'Access denied'}), 403
-        elif document_type == 'case':
-            document = Document.query.get_or_404(document_id)
-            if not document.world.can_view(current_user):
-                return jsonify({'error': 'Access denied'}), 403
-        
-        # Get annotations
-        annotations = DocumentConceptAnnotation.get_annotations_for_document(
-            document_type, document_id
-        )
-        
+        document = DocumentConceptAnnotation.resolve_document(document_type, document_id, request.args.get('world_id'))
+        if document is None:
+            return jsonify({'error': 'Document not found'}), 404
+        if not document.world.can_view(current_user):
+            return jsonify({'error': 'Access denied'}), 403
+        annotations = DocumentConceptAnnotation.get_annotations_for_document(document_type, document_id, world_id=document.world_id)
+
         # Filter by ontology if specified
         ontology_filter = request.args.get('ontology')
         if ontology_filter and ontology_filter != 'all':
@@ -200,10 +181,12 @@ def get_annotation_summary(document_type, document_id):
         if document_type not in ['guideline', 'case']:
             return jsonify({'error': 'Invalid document type'}), 400
         
-        # Get summary using pipeline service
-        pipeline = DocumentAnnotationPipeline()
-        summary = pipeline.get_annotation_summary(document_type, document_id)
-        
+        # Get summary using the annotation service
+        document = DocumentConceptAnnotation.resolve_document(document_type, document_id, request.args.get('world_id'))
+        if document is None:
+            return jsonify({'error': 'Document not found'}), 404
+        summary = DocumentAnnotationService.get_annotation_summary(document_type, document_id, document.world_id)
+
         return jsonify(summary)
         
     except Exception as e:
@@ -212,6 +195,7 @@ def get_annotation_summary(document_type, document_id):
 
 @annotations_bp.route('/api/annotation/<int:annotation_id>/validate', methods=['POST'])
 @login_required
+@auth_required_for_write
 def validate_annotation(annotation_id):
     """API endpoint to validate (approve/reject) an annotation."""
     try:
@@ -246,15 +230,16 @@ def validate_annotation(annotation_id):
 
 @annotations_bp.route('/api/world/<int:world_id>/ontology-mapping', methods=['GET', 'POST'])
 @login_required
+@auth_required_for_write
 def manage_world_ontology_mapping(world_id):
     """API endpoint to get or update world ontology mapping."""
     try:
         world = World.query.get_or_404(world_id)
-        
-        if not world.can_edit(current_user):
+        allowed = world.can_edit(current_user) if request.method == 'POST' else world.can_view(current_user)
+        if not allowed:
             return jsonify({'error': 'Permission denied'}), 403
         
-        if request.method == 'GET':
+        if request.method != 'POST':
             # Get current mapping
             ontserve_service = OntServeAnnotationService()
             mapping = ontserve_service.get_world_ontology_mapping(world_id)
@@ -327,6 +312,7 @@ def check_ontology_updates():
         return jsonify({'error': str(e)}), 500
 
 @annotations_bp.route('/api/annotate_text', methods=['POST'])
+@auth_optional
 def annotate_text():
     """Annotate arbitrary text against a case's ontology entities.
 
@@ -378,29 +364,23 @@ def annotate_text():
 
 @annotations_bp.route('/clear/<document_type>/<int:document_id>', methods=['POST'])
 @login_required
+@auth_required_for_write
 def clear_annotations(document_type, document_id):
     """Clear all annotations for a document to allow re-annotation."""
     try:
         if document_type not in ['guideline', 'case']:
             return jsonify({'error': 'Invalid document type'}), 400
         
-        # Get document and check permissions
-        if document_type == 'guideline':
-            # Try Guideline table first, then Document table
-            document = Guideline.query.filter_by(id=document_id).first()
-            if not document:
-                document = Document.query.filter_by(id=document_id, document_type='guideline').first()
-            if not document:
-                return jsonify({'error': f'Guideline {document_id} not found'}), 404
-        else:
-            document = Document.query.get_or_404(document_id)
-        
+        document = DocumentConceptAnnotation.resolve_document(document_type, document_id, request.args.get('world_id'))
+        if document is None:
+            return jsonify({'error': 'Document not found'}), 404
+
         if not document.world.can_edit(current_user):
             return jsonify({'error': 'Permission denied'}), 403
         
         # Delete existing annotations
         from app.models import db
-        existing = DocumentConceptAnnotation.get_annotations_for_document(document_type, document_id)
+        existing = DocumentConceptAnnotation.get_annotations_for_document(document_type, document_id, world_id=document.world_id)
         count = len(existing)
         
         for annotation in existing:

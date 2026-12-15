@@ -1,86 +1,18 @@
-# ProEthica Overview
+# Read an Engineering Ethics Case { #proethica-overview }
 
-ProEthica is an ethical decision analysis platform that uses large language models to extract structured knowledge from professional ethics cases.
+Choose **Browse Cases** on the home page to read public opinions from the National Society of Professional Engineers (NSPE) Board of Ethical Review.
 
-![ProEthica Home Page](../assets/images/screenshots/home-page-content.png)
+## The stormwater case in the AAAI paper { #read-your-first-case }
 
-## System Capabilities
+In Case 24-1, Engineer L suspects that runoff from a development could affect the local drinking water supply.
 
-ProEthica analyzes ethics cases from professional boards (such as the NSPE Board of Ethical Review) using a formal nine-component framework. The system:
+1. **Read both conclusions.** The Board found that Engineer L could suspend work without raising the unquantified concern. Continuing after the engineer confirmed the risk and the client refused safeguards would be unethical. [Open Case 24-1](/cases/8) · [Original NSPE conclusions (p. 6)](https://www.nspe.org/sites/default/files/24-1-Balancing%20Client%20Directives%20and%20Public%20Welfare.pdf#page=6)
+2. **Trace a citation.** The **Lineage Graph** lists 11 opinions the Board cited in 24-1, including 89-7. **Find Similar** ranks opinions by shared features. [Open the citation graph](/cases/precedents/lineage?case_id=8) · [See ranked cases](/cases/precedents/?case_id=8) · [How the paper evaluated retrieval](../viewing/precedent-network.md#how-the-aaai-paper-evaluated-retrieval)
+3. **Compare duties to the public and the client.** In **Obligation Conflicts**, look under **Same tension** for Cases 89-7 and 97-13. When did the Board call for outside reporting? [Compare the obligations](/cases/8/defeasibility)
+4. **Inspect the analysis.** In **Synthesis** > **Q&C**, read a **Board conclusion**, then expand the analytical questions ProEthica added. [Open Q&C](/scenario_pipeline/case/8/step4/review#questions) · [Guide to the synthesis views](../viewing/viewing-extractions.md#read-the-whole-case-synthesis)
 
-- Extracts [structured entities](../concepts/nine-components.md) from case narratives (Roles, States, Resources, Principles, Obligations, Constraints, Capabilities, Actions, Events)
-- Maps relationships between ethical concepts using ontology-based representation
-- Discovers precedents by finding semantically similar cases
-- Supports iterative refinement through entity review and validation
+To inspect one of the nine component types, trace the **Risk Notification** Action from the opinion to the published ontology. [Trace Risk Notification](../concepts/ontology-guided-extraction.md#trace-risk-notification-in-case-24-1) · [Nine-Component Framework](../concepts/nine-components.md)
 
-## Processing Modes
+For precedents for a situation of your own, choose **Deep search** in **Cases**. [Search with a scenario](../viewing/browsing-cases.md#search-with-a-scenario)
 
-ProEthica supports two modes for case analysis.
-
-### Manual Mode (Step-by-Step)
-
-Each extraction step is executed individually with full visibility into LLM interactions:
-
-- **Prompt and response visibility** - The exact inputs and outputs at each step are displayed
-- **Pre-commit review** - Extracted entities can be examined before saving to the ontology
-- **Entity removal** - Incorrect entities can be removed during review
-
-Manual mode provides transparency into the extraction process and is suitable for validating results.
-
-### Pipeline Mode (Automated)
-
-Cases are queued for batch processing through all extraction steps:
-
-- **Background execution** - Cases process automatically
-- **Queue management** - Multiple cases can be added and monitored from the dashboard
-- **Consistent processing** - The same extraction steps are applied uniformly across cases
-
-Pipeline mode is suitable for processing multiple cases after the extraction process is understood.
-
-Manual mode is accessed from the case pipeline dashboard (requires login). Steps must be processed in sequence; completed steps display as green. See [Running Extractions](../analysis/running-extractions.md) for details. Pipeline mode is accessed from **Tools** > **Batch Processing** (requires admin login).
-
-## Home Page Entry Points
-
-The home page provides three entry points:
-
-| Card | Function |
-|------|----------|
-| [Browse Cases](../viewing/browsing-cases.md) | Access the case repository |
-| [Similarity Network](../viewing/precedent-network.md) | Explore semantic similarity between cases |
-| Documentation | Access this documentation |
-
-## Professional Domains
-
-The left panel displays available professional domains. The current implementation includes Engineering Ethics; additional domains can be configured. Each domain contains:
-
-- Ethics cases from professional review boards
-- Domain-specific ontologies and guidelines
-- Precedent relationships between cases
-
-The folder icon opens the case browser for a domain.
-
-## Structured Knowledge
-
-The right panel displays the ontology connection and access points:
-
-- **ProEthica Intermediate Ontology** -- Nine-Component Framework for professional ethics analysis. Entities extracted from cases are linked to this ontology.
-- **Ontology Graph** link opens the visual ontology browser on OntServe
-- **Browse Entities** link opens the entity browser filtered to ProEthica concepts
-
-Ontologies are managed via the [OntServe](https://ontserve.ontorealm.net) web interface.
-
-## Analysis Workflow
-
-The standard workflow proceeds through the following stages:
-
-1. Domain selection from the Professional Domains panel
-2. Case browsing or upload
-3. Extraction pipeline execution
-4. Entity review and validation
-5. Precedent discovery through similarity matching
-
-## Related Documentation
-
-- [Interface Overview](first-login.md) - Navigation and UI elements
-- [Upload Cases](../analysis/uploading-cases.md) - Adding cases to the repository
-- [Nine-Component Framework](../concepts/nine-components.md) - Methodology reference
+![Home page entry points for browsing cases, opening the similarity network and reading the manual](../assets/images/screenshots/home-page-content.png)

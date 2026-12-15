@@ -2,7 +2,7 @@
 Stage 3 Node: Action Extraction
 
 Extracts volitional professional decisions with rich metadata including
-intentions, mental states, competing priorities, and ethical context.
+intentions, mental states, and ethical context.
 """
 
 from typing import Dict
@@ -43,7 +43,9 @@ def extract_actions(state: TemporalDynamicsState) -> Dict:
             case_id=state['case_id'],
             llm_trace=state.get('llm_trace', []),
             facts_text=state.get('facts_text', ''),
-            discussion_text=state.get('discussion_text', '')
+            discussion_text=state.get('discussion_text', ''),
+            state_labels=state.get('state_labels') or [],
+            document_labels=state.get('document_labels') or [],
         )
 
         logger.info(f"[Stage 3] Extracted {len(actions)} actions")

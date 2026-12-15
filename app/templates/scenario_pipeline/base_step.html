@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% set show_pipeline_nav = current_user and current_user.is_authenticated %}
+
+{% block title %}{% block step_title %}Scenario Step{% endblock %} - {{ case.title }}{% endblock %}
+
+{% block styles %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_step.css') }}">
+{% block step_styles %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="pipeline-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="mb-2">
+                    <i class="bi bi-gear"></i> {% block step_header %}Scenario Pipeline{% endblock %}
+                </h1>
+                <p class="mb-0 lead">{% block step_subtitle %}Interactive scenario creation from case content{% endblock %}</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{{ url_for('cases.view_case', id=case.id) }}" class="btn btn-light">
+                    <i class="bi bi-arrow-left"></i> Back to Case
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid">
+    <div class="row">
+        {# The pipeline sidebar is builder navigation (working-store reviews,
+           reconcile, extraction); anonymous readers get the content full-width #}
+        {% if show_pipeline_nav %}
+        <!-- Navigation Sidebar -->
+        <div class="col-md-3">
+            {% include 'scenario_pipeline/_pipeline_steps.html' %}
+        </div>
+        {% endif %}
+
+        <!-- Main Content Area -->
+        <div class="{% if show_pipeline_nav %}col-md-9{% else %}col-md-12{% endif %}">
+            <div class="mb-4">
+                <div class="case-title">{{ case.title }}</div>
+                {% if current_step is defined and 0 < current_step <= 4 %}
+                <div class="step-info">
+                    {% block step_info %}Step {{ current_step }} of 4{% endblock %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Step-specific content -->
+            {% block step_content %}
+            <div class="step-card">
+                <div class="step-header">
+                    <h4 class="mb-0">Step Content</h4>
+                </div>
+                <div class="step-content">
+                    <p>Step content should be defined in the extending template.</p>
+                </div>
+            </div>
+            {% endblock %}
+
+            <!-- Navigation buttons at bottom - override with step_navigation_bottom block -->
+            {% block step_navigation_bottom %}
+            {% if show_pipeline_nav %}
+            {# Determine if next step is available based on current step completion #}
+            {% set next_step_available = true %}
+            {% if current_step == 1 %}
+                {% set next_step_available = pipeline_status.step1.complete if pipeline_status else false %}
+            {% elif current_step == 2 %}
+                {% set next_step_available = pipeline_status.step2.complete if pipeline_status else false %}
+            {% elif current_step == 3 %}
+                {% set next_step_available = pipeline_status.step3.complete if pipeline_status else false %}
+            {% elif current_step == 4 %}
+                {% set next_step_available = pipeline_status.step4.complete if pipeline_status else false %}
+            {% endif %}
+            <div class="navigation-buttons">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        {% if prev_step_url and prev_step_url != '#' %}
+                        <a href="{{ prev_step_url }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+                        {% endif %}
+                    </div>
+                    <div>
+                        {% if next_step_url and next_step_url != '#' %}
+                            {% if next_step_available %}
+                            <a href="{{ next_step_url }}" class="btn btn-primary btn-lg">
+                                {{ next_step_name|default('Continue') }} <i class="bi bi-arrow-right"></i>
+                            </a>
+                            {% else %}
+                            <span class="btn btn-secondary btn-lg disabled" title="Complete this step first">
+                                <i class="bi bi-lock-fill me-1"></i> {{ next_step_name|default('Continue') }}
+                            </span>
+                            {% endif %}
+                        {% elif current_step >= 4 %}
+                        {# Step 5 is hidden, so Step 4 completion = analysis complete #}
+                        <a href="{{ url_for('cases.view_case', id=case.id) }}" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> View Case
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+{% block step_scripts %}{% endblock %}
+{% endblock %}

@@ -25,7 +25,7 @@ class SynthesisConfig(db.Model):
     skip_algorithmic_fallback = db.Column(db.Boolean, default=False)
 
     # LLM parameters
-    llm_model = db.Column(db.String(100), default='claude-sonnet-4-6')
+    llm_model = db.Column(db.String(100), default='claude-sonnet-5-5')
     llm_temperature = db.Column(db.Float, default=0.2)
     llm_max_tokens = db.Column(db.Integer, default=4000)
 
@@ -47,23 +47,25 @@ class SynthesisConfig(db.Model):
         return f'<SynthesisConfig {self.name}>'
 
     @classmethod
-    def get_active(cls) -> 'SynthesisConfig':
-        """Get the active configuration, creating default if none exists."""
+    def get_active(cls, *, persist_default=True) -> 'SynthesisConfig':
+        """Read the active configuration. Viewers can request an unsaved default."""
         config = cls.query.filter_by(is_active=True).first()
         if not config:
-            config = cls.create_default()
+            config = cls.create_default(persist=persist_default)
         return config
 
     @classmethod
-    def create_default(cls) -> 'SynthesisConfig':
+    def create_default(cls, *, persist=True) -> 'SynthesisConfig':
         """Create default configuration."""
         config = cls(
             name='default',
             description='Default synthesis configuration',
-            is_active=True
+            **{col.key: col.default.arg for col in cls.__table__.columns
+               if col.default is not None and col.default.is_scalar},
         )
-        db.session.add(config)
-        db.session.commit()
+        if persist:
+            db.session.add(config)
+            db.session.commit()
         return config
 
     def to_dict(self):
@@ -165,11 +167,12 @@ SYNTHESIS_PARAMETERS = {
         'description': 'Model to use for synthesis LLM calls',
         'type': 'select',
         'options': [
-            {'value': 'claude-sonnet-4-6', 'label': 'Sonnet 4.6 (Default)'},
-            {'value': 'claude-haiku-4-5-20251001', 'label': 'Haiku 4.5 (Fast)'},
-            {'value': 'claude-opus-4-6', 'label': 'Opus 4.6 (Powerful)'}
+            {'value': 'claude-sonnet-5-5', 'label': 'Sonnet 5.5 (Default)'},
+            {'value': 'claude-haiku-5-5', 'label': 'Haiku 5.5 (Fast)'},
+            {'value': 'claude-fable-5-1', 'label': 'Fable 5.1 (Powerful)'},
+            {'value': 'claude-opus-5-5', 'label': 'Opus 5.5 (Gate)'}
         ],
-        'default': 'claude-sonnet-4-6'
+        'default': 'claude-sonnet-5-5'
     },
     'llm_temperature': {
         'label': 'LLM Temperature',

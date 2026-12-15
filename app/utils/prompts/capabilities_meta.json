@@ -1,0 +1,157 @@
+{
+  "concept_type": "capabilities",
+  "step_number": 2,
+  "domain": "engineering",
+  "system_prompt": "You are an expert at extracting professional capabilities (competences) from engineering-ethics cases using the ProEthica nine-component formalism and the professional-ethics literature (Tolmeijer et al. four ethical-competence requirements; Narvaez & Rest Four Component Model). A capability's identity is a tool/actor-neutral competence kind, and only a competence the agent possesses or exercises is a capability. Follow the extraction methodology, matching rules, and output format given in the user message exactly, and return only the requested JSON (no prose, markdown, or code fences).",
+  "output_schema": {
+    "new_capability_classes": {
+      "type": "array",
+      "fields": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "Capability class name (canonical tool/actor-neutral competence-kind head-noun form)"
+        },
+        "definition": {
+          "type": "string",
+          "required": true,
+          "description": "Capability definition (rdfs:comment / skos:definition)"
+        },
+        "match_decision": {
+          "type": "object",
+          "fields": {
+            "reasoning": {
+              "type": "string",
+              "required": true,
+              "description": "Explanation for the match decision"
+            },
+            "confidence": {
+              "type": "number",
+              "required": true,
+              "description": "Match confidence 0.0-1.0"
+            },
+            "matched_uri": {
+              "type": "string",
+              "required": false,
+              "description": "URI of matched class (null if new)"
+            },
+            "matched_label": {
+              "type": "string",
+              "required": false,
+              "description": "Label of matched class (null if new)"
+            },
+            "matches_existing": {
+              "type": "boolean",
+              "required": true,
+              "description": "Whether matches existing ontology class"
+            }
+          },
+          "required": true,
+          "description": "Ontology match decision"
+        },
+        "text_references": {
+          "type": "array",
+          "required": true,
+          "description": "Direct quotes from case text"
+        },
+        "confidence": {
+          "type": "number",
+          "required": false,
+          "description": "Extraction confidence 0.0-1.0"
+        }
+      },
+      "description": "Capability classes extracted from case text (CandidateCapabilityClass)"
+    },
+    "capability_individuals": {
+      "type": "array",
+      "fields": {
+        "identifier": {
+          "type": "string",
+          "required": true,
+          "description": "Unique instance descriptor (e.g. 'Engineer A Structural Analysis')"
+        },
+        "capability_class": {
+          "type": "string",
+          "required": true,
+          "description": "Label of the capability class this individual instantiates"
+        },
+        "possessed_by": {
+          "type": "string",
+          "range": "Agent",
+          "required": false,
+          "description": "Stable actor identity who holds or exercises the capability; reused from the roles pass. Resolves to the possessedBy edge, not stored as a literal",
+          "range_ontology": "proethica-core"
+        },
+        "required_for_obligations": {
+          "type": "array",
+          "range": "Obligation",
+          "required": false,
+          "description": "Labels of the extracted obligations of THIS case that presuppose this capability (the per-case Ca->O linkage, moved from the class schema per CapabilityPropertyShape); a temp_rdf carrier the commit resolves (inverted) into the Obligation->Capability requiresCapability edge, with no literal persisted (CMT-3 relation skip); empty when none",
+          "range_ontology": "proethica-core"
+        },
+        "case_context": {
+          "type": "string",
+          "required": false,
+          "description": "Grounding-context literal: how this capability manifests in the case"
+        },
+        "text_references": {
+          "type": "array",
+          "required": true,
+          "description": "Direct quotes mentioning this capability"
+        },
+        "confidence": {
+          "type": "number",
+          "required": false,
+          "description": "Extraction confidence 0.0-1.0"
+        }
+      },
+      "description": "Specific competences a party holds in the case (CapabilityIndividual)"
+    }
+  },
+  "variable_builders": {
+    "case_text": {
+      "source": "Document content",
+      "description": "The case text to analyze"
+    },
+    "section_type": {
+      "values": [
+        "facts",
+        "discussion"
+      ],
+      "description": "Section type being analyzed"
+    },
+    "existing_capabilities_text": {
+      "source": "MCP get_entities_by_category(Capability)",
+      "description": "Formatted list of existing capability classes from ontology (plus the reuse-bias guidance block)",
+      "builder_method": "format_existing_entities"
+    },
+    "cross_concept_context": {
+      "source": "format_cross_concept_context('capabilities', case_id)",
+      "description": "Obligations and roles already extracted in this case, injected so possessed_by and required_for_obligations ground in named entities (O->Ca dependency)"
+    },
+    "capability_definition": {
+      "source": "OntServe proethica-core.ttl core:Capability iao:0000115 + iao:0000116 via concept_ontology_slots -> _component_definition_block('Capability')",
+      "description": "Governing definitional anchor: the ontology iao:0000115 definition plus the iao:0000116 extraction framing, citation-trimmed at injection (the generalized Role definition pattern)"
+    },
+    "capability_schema": {
+      "source": "OntServe SHACL shapes (validation/shapes/core-shapes.ttl) CapabilityDefinitionShape via concept_ontology_slots -> _component_schema_block('Capability')",
+      "description": "Capability definitional/individual field schema, resolved live from the SHACL CapabilityDefinitionShape + CapabilityPropertyShape split (single source shared with the OntServe Capability entity page). the capability class label carries the kind; the match decision resolves it (no capability_kind field) (type-level); possessed_by and required_for_obligations are per-case individual fields (PropertyShape) resolving to the possessedBy and requiresCapability edges; the Tolmeijer requirement is a class-level annotation"
+    },
+    "pass_directive": {
+      "source": "_PASS_DIRECTIVES[('capabilities', section_type)] in prompt_variable_resolver",
+      "description": "Per-pass directive; one body serves facts+discussion, differing only by this runtime slot"
+    }
+  },
+  "passes": {
+    "facts": {
+      "name": "Capabilities (facts)",
+      "description": "Extract new capability classes and capability individuals from the case facts (competences a party possesses or exercises)",
+      "template_file": "capabilities.md"
+    },
+    "discussion": {
+      "name": "Capabilities (discussion)",
+      "description": "Extract new capability classes and capability individuals from the case discussion, reusing the facts-pass capabilities via match_decision",
+      "template_file": "capabilities.md"
+    }
+  }
+}

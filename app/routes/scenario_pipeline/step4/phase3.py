@@ -13,10 +13,14 @@ import uuid
 from datetime import datetime
 from flask import jsonify, Response, stream_with_context
 
+from werkzeug.exceptions import HTTPException
+
+from app.utils.client_errors import stream_event as sse_msg, PROMPT_SAVE_FAILED, error_payload, stream_failure
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
 from app.utils.environment_auth import auth_required_for_llm
-from app.routes.scenario_pipeline.step4.config import (
+from app.services.ontserve.ontserve_config import get_ontserve_mcp_url
+from app.services.step4_synthesis.config import (
     STEP4_SECTION_TYPE, STEP4_DEFAULT_MODEL, STEP4_POWERFUL_MODEL,
 )
 
@@ -30,6 +34,19 @@ from app.domains import get_domain_config
 from app.services.provenance_service import get_provenance_service
 
 logger = logging.getLogger(__name__)
+
+
+class PromptSaveError(Exception):
+    """The synthesis ran but its provenance record could not be committed."""
+
+
+def save_phase3_prompt(**fields):
+    try:
+        db.session.add(ExtractionPrompt(**fields))
+        db.session.commit()
+    except Exception as error:
+        db.session.rollback()
+        raise PromptSaveError from error
 
 
 def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
@@ -78,34 +95,29 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
 
             # Save extraction prompt for provenance (always save, even with 0 candidates)
             session_id = result.extraction_session_id or str(uuid.uuid4())
-            try:
-                if result.llm_prompt:
-                    prompt_text = result.llm_prompt[:10000]
-                    raw_response = result.llm_response[:10000] if result.llm_response else ''
-                else:
-                    # No LLM output (E1-E3 found 0 AND LLM fallback didn't produce results)
-                    prompt_text = f'Phase 3 Decision Point Synthesis (E1-E3 Algorithmic Composition)\n\nE1-E3 Algorithm found 0 matching candidates.\nLLM fallback using causal_normative_links was attempted.'
-                    raw_response = f'Phase 3 Result:\n- Algorithmic candidates: 0\n- Canonical decision points: {result.canonical_count}'
+            if result.llm_prompt:
+                prompt_text = result.llm_prompt
+                raw_response = result.llm_response if result.llm_response else ''
+            else:
+                # No LLM output (E1-E3 found 0 AND LLM fallback didn't produce results)
+                prompt_text = f'Phase 3 Decision Point Synthesis (E1-E3 Algorithmic Composition)\n\nE1-E3 Algorithm found 0 matching candidates.\nLLM fallback using causal_normative_links was attempted.'
+                raw_response = f'Phase 3 Result:\n- Algorithmic candidates: 0\n- Canonical decision points: {result.canonical_count}'
 
-                extraction_prompt = ExtractionPrompt(
-                    case_id=case_id,
-                    concept_type='phase3_decision_synthesis',
-                    step_number=4,
-                    section_type=STEP4_SECTION_TYPE,
-                    prompt_text=prompt_text,
-                    llm_model=STEP4_DEFAULT_MODEL if result.llm_prompt else 'algorithmic',
-                    extraction_session_id=session_id,
-                    raw_response=raw_response,
-                    results_summary=json.dumps({
-                        'canonical_count': result.canonical_count,
-                        'candidates_count': result.candidates_count,
-                        'high_alignment_count': result.high_alignment_count
-                    })
-                )
-                db.session.add(extraction_prompt)
-                db.session.commit()
-            except Exception as e:
-                logger.warning(f"Could not save Phase 3 prompt: {e}")
+            save_phase3_prompt(
+                case_id=case_id,
+                concept_type='phase3_decision_synthesis',
+                step_number=4,
+                section_type=STEP4_SECTION_TYPE,
+                prompt_text=prompt_text,
+                llm_model=STEP4_DEFAULT_MODEL if result.llm_prompt else 'algorithmic',
+                extraction_session_id=session_id,
+                raw_response=raw_response,
+                results_summary=json.dumps({
+                    'canonical_count': result.canonical_count,
+                    'candidates_count': result.candidates_count,
+                    'high_alignment_count': result.high_alignment_count
+                })
+            )
 
             return jsonify({
                 'success': True,
@@ -120,14 +132,15 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                 }
             })
 
-        except Exception as e:
-            logger.error(f"Phase 3 synthesis failed for case {case_id}: {e}")
-            import traceback
-            traceback.print_exc()
-            return jsonify({
-                'success': False,
-                'error': str(e)
-            }), 500
+        except PromptSaveError:
+            logger.exception("Could not save the Phase 3 prompt for case %s", case_id)
+            return jsonify(error_payload(500, "prompt_save_failed", PROMPT_SAVE_FAILED)), 500
+        except HTTPException:
+            raise
+        except Exception:
+            db.session.rollback()
+            logger.exception("Phase 3 synthesis failed for case %s", case_id)
+            return jsonify(error_payload(500)), 500
 
     @bp.route('/case/<int:case_id>/synthesize_phase3_stream', methods=['POST'])
     @auth_required_for_llm
@@ -136,9 +149,6 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
         Run Phase 3 decision point synthesis with SSE streaming.
         Shows real-time progress through E1, E2, E3, alignment scoring, and LLM stages.
         """
-
-        def sse_msg(data):
-            return f"data: {json.dumps(data)}\n\n"
 
         def generate():
             try:
@@ -313,27 +323,22 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                         synthesizer._store_canonical_points(case_id, canonical_points, session_id)
 
                         # Save prompt for provenance
-                        try:
-                            extraction_prompt = ExtractionPrompt(
-                                case_id=case_id,
-                                concept_type='phase3_decision_synthesis',
-                                step_number=4,
-                                section_type=STEP4_SECTION_TYPE,
-                                prompt_text=llm_prompt[:10000] if llm_prompt else 'LLM fallback with causal links',
-                                llm_model=STEP4_DEFAULT_MODEL,
-                                extraction_session_id=session_id,
-                                raw_response=llm_response[:10000] if llm_response else '',
-                                results_summary=json.dumps({
-                                    'canonical_count': len(canonical_points),
-                                    'candidates_count': 0,
-                                    'used_llm_fallback': True,
-                                    'fallback_source': 'causal_normative_links'
-                                })
-                            )
-                            db.session.add(extraction_prompt)
-                            db.session.commit()
-                        except Exception as e:
-                            logger.warning(f"Could not save Phase 3 fallback prompt: {e}")
+                        save_phase3_prompt(
+                            case_id=case_id,
+                            concept_type='phase3_decision_synthesis',
+                            step_number=4,
+                            section_type=STEP4_SECTION_TYPE,
+                            prompt_text=llm_prompt if llm_prompt else 'LLM fallback with causal links',
+                            llm_model=STEP4_DEFAULT_MODEL,
+                            extraction_session_id=session_id,
+                            raw_response=llm_response if llm_response else '',
+                            results_summary=json.dumps({
+                                'canonical_count': len(canonical_points),
+                                'candidates_count': 0,
+                                'used_llm_fallback': True,
+                                'fallback_source': 'causal_normative_links'
+                            })
+                        )
 
                         yield sse_msg({
                             'stage': 'COMPLETE',
@@ -472,7 +477,7 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                     llm_model=STEP4_DEFAULT_MODEL,
                     llm_prompt_length=len(llm_prompt) if llm_prompt else 0,
                     llm_response_length=len(llm_response) if llm_response else 0,
-                    mcp_server_url=os.environ.get("ONTSERVE_MCP_URL", "http://localhost:8082")
+                    mcp_server_url=get_ontserve_mcp_url()
                 )
                 if enrichment_result:
                     synthesis_trace.entities_resolved = enrichment_result.resolution_log
@@ -515,7 +520,7 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                             },
                             activity=mcp_activity,
                             entity_type='mcp_resolved_entities',
-                            metadata={'mcp_server': os.environ.get("ONTSERVE_MCP_URL", "http://localhost:8082")}
+                            metadata={'mcp_server': get_ontserve_mcp_url()}
                         )
 
                 # Track LLM Refinement as separate activity
@@ -562,15 +567,15 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
 
                 # Save extraction prompt for UI
                 if llm_prompt:
-                    extraction_prompt = ExtractionPrompt(
+                    save_phase3_prompt(
                         case_id=case_id,
                         concept_type='phase3_decision_synthesis',
                         step_number=4,
                         section_type=STEP4_SECTION_TYPE,
-                        prompt_text=llm_prompt[:10000],
+                        prompt_text=llm_prompt,
                         llm_model=STEP4_DEFAULT_MODEL,
                         extraction_session_id=session_id,
-                        raw_response=llm_response[:10000] if llm_response else '',
+                        raw_response=llm_response if llm_response else '',
                         results_summary=json.dumps({
                             'canonical_count': len(canonical_points),
                             'candidates_count': candidates_count,
@@ -582,8 +587,6 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                             'e3_candidates': candidates_count
                         })
                     )
-                    db.session.add(extraction_prompt)
-                    db.session.commit()
 
                 # Final result
                 yield sse_msg({
@@ -606,16 +609,13 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                     'synthesis_trace': synthesis_trace.to_dict() if synthesis_trace else None
                 })
 
-            except Exception as e:
-                logger.error(f"Phase 3 streaming synthesis failed for case {case_id}: {e}")
-                import traceback
-                traceback.print_exc()
-                yield sse_msg({
-                    'stage': 'ERROR',
-                    'progress': 100,
-                    'messages': [f'Error: {str(e)}'],
-                    'error': True
-                })
+            except PromptSaveError:
+                logger.exception("Could not save the Phase 3 prompt for case %s", case_id)
+                yield sse_msg(stream_failure(prompt_save=True))
+            except Exception as error:
+                db.session.rollback()
+                logger.exception("Phase 3 streaming synthesis failed for case %s", case_id)
+                yield sse_msg(stream_failure(error))
 
         return Response(stream_with_context(generate()), mimetype='text/event-stream')
 
@@ -688,9 +688,11 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                 'e3_candidates': summary.get('e3_candidates', 0)
             })
 
+        except HTTPException:
+            raise
         except Exception as e:
             logger.error(f"Failed to load Phase 3 results for case {case_id}: {e}")
             return jsonify({
                 'success': False,
-                'error': str(e)
+                'error': 'Could not load the Phase 3 results.'
             }), 500

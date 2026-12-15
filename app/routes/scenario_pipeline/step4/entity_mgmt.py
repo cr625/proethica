@@ -12,7 +12,7 @@ from flask import request, jsonify
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.environment_auth import auth_required_for_llm, auth_required_for_write
 
-from app.routes.scenario_pipeline.step4.config import (
+from app.services.step4_synthesis.config import (
     STEP4_SECTION_TYPE, reset_step4_case_features,
 )
 
@@ -134,7 +134,7 @@ def register_entity_mgmt_routes(bp):
     def commit_step4_entities(case_id):
         """Commit Step 4 entities to OntServe."""
         try:
-            from app.services.auto_commit_service import AutoCommitService
+            from app.services.commit.auto_commit_service import AutoCommitService
 
             case = Document.query.get_or_404(case_id)
             logger.info(f"Committing Step 4 entities for case {case_id}")
@@ -206,6 +206,19 @@ def register_entity_mgmt_routes(bp):
             entity.entity_label = label
         if definition:
             entity.entity_definition = definition
+            # Keep the dedicated text field coherent with the edit: the Q/C
+            # readers (qc_refs, the commit bridge) serve questionText /
+            # conclusionText from rdf_json_ld, so an edit that only touched
+            # entity_definition would stop reaching synthesis and commit.
+            # Writer-side coherence, not reader-side
+            # preference juggling.
+            _textkey = {'ethical_question': 'questionText',
+                        'ethical_conclusion': 'conclusionText'}.get(
+                entity.extraction_type)
+            if _textkey and isinstance(entity.rdf_json_ld, dict):
+                updated = dict(entity.rdf_json_ld)
+                updated[_textkey] = definition
+                entity.rdf_json_ld = updated
 
         entity.is_reviewed = True
         db.session.commit()

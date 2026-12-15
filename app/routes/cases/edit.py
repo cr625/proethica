@@ -1,7 +1,7 @@
 """Case edit and delete routes."""
 
 from flask import request, redirect, url_for, flash
-from app.utils.environment_auth import auth_required_for_write
+from app.utils.environment_auth import auth_optional, auth_required_for_write
 from app.models import Document
 from app.models.world import World
 from app import db
@@ -29,7 +29,7 @@ def register_edit_routes(bp):
                 db.session.add(world)
 
         try:
-            from app.services.entity_triple_service import EntityTripleService
+            from app.services.entity.entity_triple_service import EntityTripleService
             triple_service = EntityTripleService()
             triple_service.delete_triples_for_entity('document', id)
         except Exception as e:
@@ -88,11 +88,13 @@ def register_edit_routes(bp):
         return redirect(url_for('cases.view_case', id=id))
 
     @bp.route('/triple/<int:id>/edit', methods=['GET', 'POST'])
+    @auth_optional
     def dummy_edit_triples(id):
         """Temporary route to fix BuildError for cases_triple.edit_triples."""
         return redirect(url_for('cases.edit_case_form', id=id))
 
     @bp.route('/<int:id>/triple/edit', methods=['GET', 'POST'])
+    @auth_optional
     def dummy_edit_triples_alt(id):
         """Alternative temporary route to fix BuildError for cases_triple.edit_triples."""
         return redirect(url_for('cases.edit_case_form', id=id))

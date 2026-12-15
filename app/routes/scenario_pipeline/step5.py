@@ -16,6 +16,7 @@ from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.models.scenario_exploration import ScenarioExplorationSession
 from app.utils.environment_auth import auth_required_for_llm, auth_optional
 from app.services.pipeline_status_service import PipelineStatusService
+from app.services.interactive_scenario_service import get_phase4_prompt
 
 # Import scenario generation
 from app.routes.scenario_pipeline.generate_scenario import generate_scenario_from_case
@@ -24,16 +25,6 @@ from app.services.scenario_generation import ScenarioDataCollector
 logger = logging.getLogger(__name__)
 
 bp = Blueprint('step5', __name__, url_prefix='/scenario_pipeline')
-
-
-def init_step5_csrf_exemption(app):
-    """Exempt Step 5 scenario generation routes from CSRF protection"""
-    if hasattr(app, 'csrf') and app.csrf:
-        from app.routes.scenario_pipeline.generate_scenario import generate_scenario_from_case
-        app.csrf.exempt(generate_scenario_from_case)
-        # Interactive exploration routes
-        app.csrf.exempt('step5.start_interactive_exploration')
-        app.csrf.exempt('step5.make_choice')
 
 
 @bp.route('/case/<int:case_id>/step5')
@@ -73,8 +64,13 @@ def step5_scenario_generation(case_id):
             status='completed'
         ).count()
 
+        # Get curated decision point count for display
+        from app.services.interactive_scenario_service import interactive_scenario_service
+        curated_decision_points = interactive_scenario_service._load_decision_points(case_id)
+        curated_count = len(curated_decision_points) if curated_decision_points else 0
+
         return render_template(
-            'scenarios/step5.html',
+            'scenario_pipeline/step5.html',
             case=case,
             eligibility=eligibility,
             entity_counts=entity_counts,
@@ -88,12 +84,13 @@ def step5_scenario_generation(case_id):
             prev_step_url=f"/scenario_pipeline/case/{case_id}/step4",
             next_step_url="#",  # No step 6 yet
             pipeline_status=pipeline_status,
-            completed_sessions_count=completed_sessions_count
+            completed_sessions_count=completed_sessions_count,
+            curated_count=curated_count
         )
 
     except Exception as e:
         logger.error(f"Error displaying Step 5 for case {case_id}: {e}")
-        return str(e), 500
+        raise
 
 
 # Scenario Generation Route (SSE Endpoint)
@@ -109,7 +106,7 @@ def generate_scenario_route(case_id):
 
 # Timeline Viewer Route
 @bp.route('/case/<int:case_id>/timeline')
-@auth_optional
+@auth_required_for_llm
 def view_timeline_route(case_id):
     """
     View the generated timeline with LLM-enhanced descriptions.
@@ -176,11 +173,7 @@ def _load_phase4_data(case_id: int):
 
     Returns dict with narrative_elements, timeline, scenario_seeds, insights
     """
-    # Get the latest Phase 4 extraction prompt
-    prompt = ExtractionPrompt.query.filter_by(
-        case_id=case_id,
-        concept_type='phase4_narrative'
-    ).order_by(ExtractionPrompt.created_at.desc()).first()
+    prompt = get_phase4_prompt(case_id)
 
     if not prompt or not prompt.results_summary:
         return None
@@ -253,6 +246,10 @@ def _load_narrative_elements(case_id: int):
                     result['setting'] = ne['setting']
                 if ne.get('resolution'):
                     result['resolution'] = ne['resolution']
+                    # Enrich conclusions with conclusion_type if missing
+                    for conc in result['resolution'].get('conclusions', []):
+                        if 'conclusion_type' not in conc:
+                            conc['conclusion_type'] = _infer_conclusion_type(conc.get('label', ''))
         except (json.JSONDecodeError, TypeError):
             pass
 
@@ -346,7 +343,8 @@ def _load_narrative_elements(case_id: int):
                 {
                     'uri': c.entity_uri or '',
                     'label': c.entity_label or '',
-                    'text': c.entity_definition or (c.rdf_json_ld.get('definition', '') if c.rdf_json_ld else '')
+                    'text': c.entity_definition or (c.rdf_json_ld.get('definition', '') if c.rdf_json_ld else ''),
+                    'conclusion_type': (c.rdf_json_ld or {}).get('conclusionType', ''),
                 }
                 for c in conclusions
             ]
@@ -357,13 +355,14 @@ def _load_narrative_elements(case_id: int):
 
 def _filter_characters(characters: list) -> list:
     """
-    Filter character list to exclude ontology classes and meta-authority.
+    Filter character list to exclude ontology classes and meta-authority,
+    then deduplicate by base name (e.g., merge multiple "Engineer A" entries).
 
     Args:
         characters: List of character dicts from Phase 4
 
     Returns:
-        Filtered list with only case-specific individuals
+        Filtered and deduplicated list with only case-specific individuals
     """
     filtered = []
     for char in characters:
@@ -380,7 +379,84 @@ def _filter_characters(characters: list) -> list:
 
         filtered.append(char)
 
-    return filtered
+    return _deduplicate_characters(filtered)
+
+
+def _deduplicate_characters(characters: list) -> list:
+    """
+    Group characters that share the same base name and merge their roles.
+
+    For example, "Engineer A Environmental Engineering Consultant" and
+    "Engineer A Groundwater Infrastructure Design Engineer" become a single
+    entry with both roles listed.
+    """
+    import re
+
+    # Extract base name: match known actor patterns at the start of the label
+    def _extract_base_name(label: str) -> str:
+        match = re.match(r'^((?:Engineer|Client|Dr\.|Mr\.|Ms\.|Professor)\s+\w+)', label)
+        if match:
+            return match.group(1)
+        return label
+
+    grouped = {}
+    for char in characters:
+        label = char.get('label', '')
+        base = _extract_base_name(label)
+
+        if base not in grouped:
+            grouped[base] = {
+                'uri': char.get('uri', ''),
+                'label': base,
+                'definition': char.get('definition', ''),
+                'role_type': char.get('role_type', 'stakeholder'),
+                'roles': [],
+            }
+
+        # Extract the role suffix (the part after the base name)
+        role_suffix = label[len(base):].strip()
+        if role_suffix and role_suffix not in grouped[base]['roles']:
+            grouped[base]['roles'].append(role_suffix)
+
+        # Keep the most prominent role_type (protagonist > decision-maker > authority > stakeholder)
+        priority = {'protagonist': 0, 'decision-maker': 1, 'authority': 2, 'stakeholder': 3}
+        existing = priority.get(grouped[base]['role_type'], 3)
+        incoming = priority.get(char.get('role_type', 'stakeholder'), 3)
+        if incoming < existing:
+            grouped[base]['role_type'] = char.get('role_type', 'stakeholder')
+
+    # Build final list, formatting roles into the definition
+    result = []
+    for base, data in grouped.items():
+        if data['roles']:
+            roles_text = ', '.join(data['roles'])
+            if data['definition']:
+                data['definition'] = f"{roles_text}. {data['definition']}"
+            else:
+                data['definition'] = roles_text
+        result.append(data)
+
+    return result
+
+
+def _infer_conclusion_type(label: str) -> str:
+    """Infer conclusion type from label numbering convention.
+
+    Board conclusions are numbered 1-9, analytical extensions 100-199,
+    question responses 200-299, principle syntheses 300-399.
+    """
+    import re
+    match = re.search(r'(\d+)$', label)
+    if not match:
+        return ''
+    num = int(match.group(1))
+    if num < 10:
+        return 'board_explicit'
+    if num < 200:
+        return 'analytical_extension'
+    if num < 300:
+        return 'question_response'
+    return 'principle_synthesis'
 
 
 def _is_ontology_class(uri: str) -> bool:
@@ -550,7 +626,7 @@ def narrative_overview(case_id):
         pipeline_status = PipelineStatusService.get_step_status(case_id)
 
         return render_template(
-            'scenarios/step5_narrative.html',
+            'scenario_pipeline/step5_narrative.html',
             case=case,
             has_phase4=phase4_data is not None,
             phase4_data=phase4_data,
@@ -568,7 +644,7 @@ def narrative_overview(case_id):
         logger.error(f"Error loading narrative overview for case {case_id}: {e}")
         import traceback
         traceback.print_exc()
-        return str(e), 500
+        raise
 
 
 @bp.route('/case/<int:case_id>/step5/timeline')
@@ -595,7 +671,7 @@ def enhanced_timeline(case_id):
         pipeline_status = PipelineStatusService.get_step_status(case_id)
 
         return render_template(
-            'scenarios/step5_timeline.html',
+            'scenario_pipeline/step5_timeline.html',
             case=case,
             has_phase4=phase4_data is not None,
             timeline=timeline,
@@ -611,7 +687,7 @@ def enhanced_timeline(case_id):
         logger.error(f"Error loading timeline for case {case_id}: {e}")
         import traceback
         traceback.print_exc()
-        return str(e), 500
+        raise
 
 
 def _load_canonical_decision_points(case_id: int) -> list:
@@ -645,7 +721,16 @@ def _load_canonical_decision_points(case_id: int) -> list:
         case_id=case_id,
         extraction_type='resolution_pattern'
     ).all()
-    resolutions = {r.rdf_json_ld.get('conclusion_uri', ''): r.rdf_json_ld for r in resolution_records if r.rdf_json_ld}
+    # Both sides of this join are STORED keys (RP conclusion_uri vs DP
+    # aligned_conclusion_uri) and may come from different generations;
+    # normalize both through qc_refs key_aliases.
+    from app.services.step4_synthesis.qc_refs import conclusion_refs, key_aliases
+    _c_alias = key_aliases(conclusion_refs(case_id), 'C')
+    resolutions = {}
+    for r in resolution_records:
+        if r.rdf_json_ld:
+            _k = r.rdf_json_ld.get('conclusion_uri', '')
+            resolutions[_c_alias.get(_k, _k)] = r.rdf_json_ld
 
     for record in dp_records:
         data = record.rdf_json_ld or {}
@@ -656,7 +741,7 @@ def _load_canonical_decision_points(case_id: int) -> list:
 
         # Find matching resolution pattern
         conclusion_uri = data.get('aligned_conclusion_uri', '')
-        resolution = resolutions.get(conclusion_uri, {})
+        resolution = resolutions.get(_c_alias.get(conclusion_uri, conclusion_uri), {})
 
         decision_points.append({
             'focus_id': dp_id,
@@ -716,7 +801,7 @@ def decision_wizard(case_id):
         pipeline_status = PipelineStatusService.get_step_status(case_id)
 
         return render_template(
-            'scenarios/step5_decisions.html',
+            'scenario_pipeline/step5_decisions.html',
             case=case,
             has_phase4=phase4_data is not None,
             seeds=seeds,
@@ -734,7 +819,7 @@ def decision_wizard(case_id):
         logger.error(f"Error loading decision wizard for case {case_id}: {e}")
         import traceback
         traceback.print_exc()
-        return str(e), 500
+        raise
 
 
 # =============================================================================

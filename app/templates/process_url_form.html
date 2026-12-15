@@ -21,6 +21,7 @@
                                     <h5 class="card-title">View Raw Content</h5>
                                     <p class="card-text">View the unprocessed content from the URL.</p>
                                     <form method="post" action="{{ url_for('cases.process_url_pipeline') }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                         <input type="hidden" name="url" value="{{ url }}">
                                         <button type="submit" class="btn btn-primary btn-block">View Raw
                                             Content</button>
@@ -35,6 +36,7 @@
                                     <p class="card-text">Process the URL as an NSPE case and extract structured content.
                                     </p>
                                     <form method="post" action="{{ url_for('cases.process_url_pipeline') }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                                         <input type="hidden" name="url" value="{{ url }}">
                                         <input type="hidden" name="process_extraction" value="true">
                                         <button type="submit" class="btn btn-success btn-block">Extract Case</button>

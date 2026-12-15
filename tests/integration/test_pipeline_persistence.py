@@ -28,7 +28,7 @@ def pipeline_test_data(app_context):
     """Create test documents and prompt templates that pipeline tests need."""
     world = World.query.first()
     if not world:
-        world = World(name="Pipeline Test World", description="test", metadata={})
+        world = World(name="Pipeline Test World", description="test", world_metadata={})
         db.session.add(world)
         db.session.flush()
 
@@ -80,7 +80,7 @@ class TestPromptPersistence:
         from app.tasks.pipeline_tasks import run_extraction
 
         # Mock the LLM calls
-        with patch('app.services.external_mcp_client.get_external_mcp_client') as mock_mcp:
+        with patch('app.services.ontserve.external_mcp_client.get_external_mcp_client') as mock_mcp:
             mock_mcp.return_value = MagicMock()
 
             # Run extraction (uses UnifiedDualExtractor internally)
@@ -213,6 +213,183 @@ class TestEntityAvailability:
 
 class TestPipelineRunTracking:
     """Test suite for pipeline run tracking."""
+
+    def test_replacement_keeps_case_lock_until_commit(self, app_context):
+        from datetime import UTC, datetime, timedelta
+
+        from sqlalchemy import text
+
+        from app.models.pipeline_run import PIPELINE_STATUS, PipelineRun
+        from app.services.pipeline_state_manager.active_runs import lock_case_for_dispatch
+
+        stale_time = datetime.now(UTC).replace(tzinfo=None) - timedelta(hours=4)
+        run = PipelineRun(case_id=7, status=PIPELINE_STATUS["RUNNING"], updated_at=stale_time)
+        db.session.add(run)
+        db.session.commit()
+        assert lock_case_for_dispatch(7) is None
+        with db.engine.connect() as competitor:
+            try_lock = text("SELECT pg_try_advisory_xact_lock(7)")
+            assert competitor.scalar(try_lock) is False
+            replacement = PipelineRun(case_id=7, status=PIPELINE_STATUS["PENDING"])
+            db.session.add(replacement)
+            db.session.commit()
+            assert competitor.scalar(try_lock) is True
+        assert run.status == PIPELINE_STATUS["FAILED"]
+        assert lock_case_for_dispatch(7).id == replacement.id
+
+    def test_stale_queue_entry_does_not_hide_live_worker(self, client, app_context):
+        from datetime import UTC, datetime, timedelta
+        from app.models.pipeline_run import PipelineRun
+        from app.services.pipeline_state_manager import get_bulk_progress
+
+        now = datetime.now(UTC).replace(tzinfo=None)
+        live = PipelineRun(case_id=7, status='step1_facts', created_at=now - timedelta(hours=1),
+                           updated_at=now)
+        stale = PipelineRun(case_id=7, status='pending', created_at=now - timedelta(minutes=15),
+                            updated_at=now - timedelta(minutes=15))
+        interrupted = PipelineRun(case_id=7, status='step4', created_at=now - timedelta(hours=5),
+                                  updated_at=now - timedelta(hours=4))
+        expired = PipelineRun(case_id=97, status='step1_facts', updated_at=now - timedelta(hours=4))
+        partial = PipelineRun(case_id=97, status='partial')
+        db.session.add_all([live, stale, interrupted, expired, partial])
+        db.session.commit()
+        assert get_bulk_progress([7])[7]['active_run']['id'] == live.id
+        queue = client.post('/pipeline/api/queue', json={'case_ids': [7, 97]})
+        assert queue.json['added'] == [97]
+        assert queue.json['skipped'][0]['case_id'] == 7
+        for url, data in (
+            ('/cases/7/pipeline/run-all', {}), ('/pipeline/api/run-single', {'case_id': 7}),
+            ('/pipeline/api/reprocess/7', {}), ('/pipeline/api/run_step4', {'case_id': 7}),
+        ):
+            response = client.post(url, json=data)
+            assert response.status_code == 409
+            assert response.json['active_run_id'] == live.id
+        db.session.expire_all()
+        assert stale.status == interrupted.status == 'failed'
+        assert live.status == 'step1_facts'
+        assert PipelineRun.query.filter_by(case_id=7).count() == 3
+
+    def test_rerun_is_visible_to_worker_and_duplicate_delivery_is_ignored(self, client, app_context):
+        from sqlalchemy import text
+        from app.models.pipeline_run import PipelineRun
+        from app.tasks.pipeline_tasks import execute_case_dispatch, run_step1_task
+
+        prompt = ExtractionPrompt(case_id=7, concept_type='roles', section_type='facts',
+                                  step_number=1, prompt_text='Previous extraction')
+        db.session.add(prompt)
+        db.session.commit()
+        prompt_id = prompt.id
+        deliveries = []
+
+        def extract(run_id, section_type):
+            run = db.session.get(PipelineRun, run_id)
+            assert run.status == 'running' and section_type == 'facts'
+            duplicate = execute_case_dispatch.apply(args=(run_id,), task_id=run.celery_task_id)
+            assert duplicate.state == 'IGNORED'
+            run.set_status('completed')
+            db.session.commit()
+            return {'success': True}
+
+        def publish(args, task_id, **options):
+            run_id, = args
+            with db.engine.connect() as reader:
+                assert reader.scalar(text('SELECT celery_task_id FROM pipeline_runs WHERE id=:id'),
+                                     {'id': run_id}) == task_id
+                assert reader.scalar(text('SELECT count(*) FROM extraction_prompts WHERE id=:id'),
+                                     {'id': prompt_id}) == 0
+            result = execute_case_dispatch.apply(args=args, task_id=task_id, throw=True)
+            assert result.result == {'success': True}
+            deliveries.append(task_id)
+
+        with patch.object(execute_case_dispatch, 'apply_async', side_effect=publish), \
+             patch.object(run_step1_task, 'run', side_effect=extract) as extraction:
+            response = client.post('/cases/7/pipeline/rerun', json={'substep': 'pass1_facts'})
+        assert response.status_code == 200
+        assert response.json['cleared']['prompts_deleted'] == 1
+        assert deliveries == [response.json['task_id']]
+        assert db.session.get(PipelineRun, response.json['run_id']).status == 'completed'
+        extraction.assert_called_once()
+
+    def test_failed_rerun_commit_preserves_results_and_sends_no_task(self, client, app_context):
+        from app.models.pipeline_run import PipelineRun
+        from app.tasks.pipeline_tasks import execute_case_dispatch
+
+        prompt = ExtractionPrompt(case_id=7, concept_type='roles', section_type='facts',
+                                  step_number=1, prompt_text='Preserve on rollback')
+        db.session.add(prompt)
+        db.session.commit()
+        prompt_id = prompt.id
+
+        with patch.object(db.session, 'commit', side_effect=RuntimeError('commit interrupted')), \
+             patch.object(execute_case_dispatch, 'apply_async') as publish:
+            response = client.post('/cases/7/pipeline/rerun', json={'substep': 'pass1_facts'})
+        assert response.status_code == 500
+        assert response.json["code"] == "internal_server_error"
+        assert b"commit interrupted" not in response.data
+        publish.assert_not_called()
+        assert db.session.get(ExtractionPrompt, prompt_id).prompt_text == 'Preserve on rollback'
+        assert PipelineRun.query.filter_by(case_id=7).count() == 0
+
+    def test_late_delivery_cannot_claim_next_interactive_step(self, client, app_context):
+        from app.models.pipeline_run import PipelineRun
+        from app.tasks.pipeline_tasks import execute_case_dispatch, run_step1_task
+
+        def complete_step(run_id, section_type):
+            run = db.session.get(PipelineRun, run_id)
+            run.set_status('waiting_review')
+            db.session.commit()
+
+        with patch('app.routes.cases.pipeline._find_next_substep',
+                   side_effect=['pass1_facts', 'pass1_discussion']), \
+             patch.object(execute_case_dispatch, 'apply_async'), \
+             patch.object(run_step1_task, 'run', side_effect=complete_step) as extract:
+            first = client.post('/cases/7/pipeline/run-all', json={'mode': 'interactive'})
+            assert first.status_code == 200
+            run_id, first_id = first.json['run_id'], first.json['task_id']
+            execute_case_dispatch.apply(args=(run_id,), task_id=first_id, throw=True)
+            second = client.post('/cases/7/pipeline/continue', json={})
+            assert second.status_code == 200 and second.json['run_id'] == run_id
+            second_id = second.json['task_id']
+            assert second_id != first_id
+            assert execute_case_dispatch.apply(args=(run_id,), task_id=first_id).state == 'IGNORED'
+            execute_case_dispatch.apply(args=(run_id,), task_id=second_id, throw=True)
+        assert [call.kwargs['section_type'] for call in extract.call_args_list] == ['facts', 'discussion']
+        assert db.session.get(PipelineRun, run_id).status == 'waiting_review'
+
+    @pytest.mark.parametrize('offline_component', ['broker', 'result_backend'])
+    def test_broker_outage_recovers_same_run_and_respects_cancellation(self, client, app_context, offline_component):
+        from kombu.exceptions import OperationalError
+        from redis.exceptions import ConnectionError as RedisConnectionError
+        from app.models.pipeline_run import PipelineRun
+        from app.services.pipeline_state_manager.dispatch import recover_dispatches
+        from app.tasks.pipeline_tasks import execute_case_dispatch
+
+        def offline(*args, **kwargs):
+            if offline_component == 'result_backend':
+                raise RuntimeError('Redis backend retries exhausted') from RedisConnectionError('offline')
+            raise OperationalError('offline')
+
+        with patch.object(execute_case_dispatch, 'apply_async', side_effect=offline):
+            response = client.post('/cases/7/pipeline/rerun', json={'substep': 'pass1_facts'})
+            retry = app_context.app.test_cli_runner().invoke(args=['retry-pipeline-dispatches'])
+            assert retry.exit_code == 1 and 'still waiting for delivery' in retry.output
+        assert response.status_code == 202
+        run_id, task_id = response.json['run_id'], response.json['task_id']
+        assert response.json['dispatch_pending']
+        assert db.session.get(PipelineRun, run_id).status == 'dispatch_pending'
+        dashboard = client.get('/pipeline/dashboard')
+        assert dashboard.status_code == 200 and b'Waiting for the task broker.' in dashboard.data
+        assert client.post('/cases/7/pipeline/rerun', json={'substep': 'pass1_facts'}).status_code == 409
+        with patch.object(execute_case_dispatch, 'apply_async') as publish:
+            assert recover_dispatches() == 1
+            assert recover_dispatches() == 0
+            publish.assert_called_once_with(args=(run_id,), task_id=task_id, retry=False)
+        assert db.session.get(PipelineRun, run_id).status == 'queued'
+        dashboard = client.get('/pipeline/dashboard')
+        assert dashboard.status_code == 200 and b'Queued for a worker.' in dashboard.data
+        assert client.post(f'/pipeline/api/runs/{run_id}/cancel', json={}).status_code == 200
+        assert execute_case_dispatch.apply(args=(run_id,), task_id=task_id).state == 'IGNORED'
+        assert db.session.get(PipelineRun, run_id).status == 'cancelled'
 
     def test_pipeline_run_created(self, app_context):
         """Test that pipeline runs are tracked in database."""

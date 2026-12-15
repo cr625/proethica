@@ -1,6 +1,7 @@
-{% extends "base.html" %}
+{% extends "validation_study/_base_study.html" %}
+{% from "validation_study/_likert_block.html" import likert_block %}
 
-{% block title %}Case Evaluation - View Utility Study{% endblock %}
+{% block title %}Case Evaluation - Study{% endblock %}
 
 {% block styles %}
 <style>
@@ -18,14 +19,39 @@
         font-size: 0.875rem;
         background: #f8f9fa;
         color: #6c757d;
+        text-decoration: none;
+        transition: filter 0.15s, transform 0.15s;
     }
-    .step.active {
-        background: #0d6efd;
-        color: white;
+    .step:hover {
+        filter: brightness(0.95);
+        text-decoration: none;
     }
+    /* Reached pills (current and previously-visited) share the same green;
+       a halo distinguishes the currently-active one. A blue/green split
+       signaling "active vs done" is the stepper convention but reads as
+       confusing in this linear flow. The participant
+       knows which step they are on from page content; the pill color just
+       tracks "what is reached" vs "what is ahead". */
+    .step.active,
     .step.completed {
         background: #198754;
         color: white;
+    }
+    .step.active {
+        box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.28);
+    }
+    .step.active:hover,
+    .step.completed:hover {
+        color: white;
+    }
+    /* Pills 3 (Reflection) and 4 (Wrap-up) lock when not all 18 utility
+       items have been rated. Visual treatment matches a disabled control;
+       pointer-events block mouse activation; keyboard activation is
+       blocked by the click capture handler below. */
+    .step.step-locked {
+        opacity: 0.5;
+        pointer-events: none;
+        cursor: not-allowed;
     }
     .step-number {
         width: 24px;
@@ -50,8 +76,7 @@
         align-items: center;
     }
     .view-content {
-        max-height: 400px;
-        overflow-y: auto;
+        /* No max-height constraint; views flow naturally within the page */
     }
     .likert-group {
         margin-bottom: 1.5rem;
@@ -100,6 +125,10 @@
         color: #6c757d;
         margin-top: 0.25rem;
     }
+    .scale-endpoints .scale-midpoint {
+        flex: 1;
+        text-align: center;
+    }
     .comprehension-question {
         margin-bottom: 1.5rem;
     }
@@ -145,6 +174,359 @@
     .hidden-step {
         display: none;
     }
+    /* Character mention link: applied to short-name occurrences in the
+       opening_context narrative AND to the corresponding character's
+       label in the Main characters list. The shared underline+popover
+       treatment lets the participant recognize the same character
+       across both surfaces. Bootstrap popovers are initialized at
+       DOMContentLoaded. */
+    .char-mention {
+        text-decoration: underline;
+        text-decoration-style: dotted;
+        text-decoration-color: #64748b;
+        text-underline-offset: 2px;
+        cursor: help;
+        color: inherit;
+    }
+    .char-mention:hover,
+    .char-mention:focus {
+        color: #475569;
+        text-decoration-style: solid;
+        outline: none;
+    }
+    /* Provision-code badges in the Conclusions view: hoverable, popover
+       carries the NSPE provision text. Cursor signals the affordance. */
+    .provision-badge {
+        cursor: help;
+    }
+    .provision-badge:focus {
+        outline: 2px solid #93c5fd;
+        outline-offset: 1px;
+    }
+    /* Popover title row: slim, label-style header that reads as a
+       category tag rather than a prominent heading. The data-bs-title
+       value identifies the kind of resolution (Role in the case vs.
+       Role in this event). */
+    .popover-header {
+        font-size: 0.7rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.3rem 0.75rem;
+        background-color: #f1f5f9;
+        color: #64748b;
+    }
+    /* Two-tier instructional voice hierarchy within each view.
+       Segue card is the loud global voice (top stripe, bold lead).
+       Below it sits the prompt-text (per-card "about this view")
+       and section-helper (per-section "what to do here"), both
+       slate-colored to read as "the system talking about the data"
+       without warning-color connotations. */
+    .prompt-text {
+        color: #3d4757;
+        font-size: 1rem;
+        line-height: 1.55;
+        font-weight: 500;
+        padding: 0.35rem 0 0.35rem 0.85rem;
+        border-left: 3px solid #adb5bd;
+        margin-bottom: 1rem;
+    }
+    .section-helper {
+        color: #5a6675;
+        font-size: 0.875rem;
+        font-style: italic;
+        line-height: 1.5;
+        margin-bottom: 0.75rem;
+    }
+    /* Collapsible Instructions box: wraps the per-card description in
+       an alert-style container with a header button that toggles the
+       body. Default open; participants can collapse to a single-line
+       header on subsequent visits. */
+    .instruction-box {
+        border: 1px solid #cdd5dc;
+        border-radius: 6px;
+        background: #f4f6f8;
+        overflow: hidden;
+        margin-bottom: 1rem;
+    }
+    .instruction-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 0.55rem 0.95rem;
+        background: transparent;
+        border: none;
+        color: #2d3848;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.15s;
+    }
+    .instruction-header:hover { background: rgba(0,0,0,0.04); }
+    .instruction-header[aria-expanded="true"] { border-bottom: 1px solid #cdd5dc; }
+    .instruction-chevron { color: #6c757d; transition: transform 0.2s; }
+    .instruction-header[aria-expanded="false"] .instruction-chevron { transform: rotate(180deg); }
+    .instruction-body {
+        padding: 0.9rem 1rem;
+        color: #3d4757;
+        font-size: 1rem;
+        line-height: 1.55;
+        font-weight: 500;
+    }
+    /* Tab content frame: wraps all five view panes in a bordered box
+       so the active tab visually attaches to its content. Bootstrap
+       nav-tabs default styling makes the active tab's bottom border
+       white; the frame's top edge meets that line. */
+    #viewTabsContent {
+        border: 1px solid #dee2e6;
+        border-top: none;
+        border-radius: 0 0 8px 8px;
+        padding: 1.5rem;
+        background: #ffffff;
+        margin-top: -1px;
+    }
+    /* Active-tab star fill: when a tab is active AND its rating is
+       still empty, the star renders filled in the per-view accent
+       color so the active tab is visually unambiguous. Once any
+       rating is recorded, the rating-progress logic takes over and
+       the star reverts to standard half/full/green semantics. */
+    #narrative-tab .tab-rating-star.tab-active-empty-fill { color: #198754; }
+    #timeline-tab .tab-rating-star.tab-active-empty-fill  { color: #20c997; }
+    #qc-tab .tab-rating-star.tab-active-empty-fill        { color: #6f42c1; }
+    #decisions-tab .tab-rating-star.tab-active-empty-fill { color: #fd7e14; }
+    #provisions-tab .tab-rating-star.tab-active-empty-fill{ color: #0d6efd; }
+    /* Active-tab pill color: independent of rating state, so the
+       active tab is visually unambiguous even when all five tabs
+       are fully rated (and would otherwise carry identical green
+       full-star indicators). Light per-view accent tint on the
+       background + accent border + accent text on the tab text. */
+    #viewTabs .nav-link.active { font-weight: 600; }
+    #narrative-tab.active  { background-color: rgba(25, 135, 84, 0.08);  border-color: #198754 #198754 transparent; color: #198754; }
+    #timeline-tab.active   { background-color: rgba(32, 201, 151, 0.10); border-color: #20c997 #20c997 transparent; color: #0c8268; }
+    #qc-tab.active         { background-color: rgba(111, 66, 193, 0.08); border-color: #6f42c1 #6f42c1 transparent; color: #6f42c1; }
+    #decisions-tab.active  { background-color: rgba(253, 126, 20, 0.10); border-color: #fd7e14 #fd7e14 transparent; color: #c25e0a; }
+    #provisions-tab.active { background-color: rgba(13, 110, 253, 0.08); border-color: #0d6efd #0d6efd transparent; color: #0d6efd; }
+    .narrative-step {
+        display: inline-block;
+        color: #198754;
+        font-weight: 700;
+        margin-right: 0.4rem;
+        min-width: 1.1rem;
+    }
+    /* Question-before-the-Board card. Rendered on the Facts step (after
+       the case body) and persistently above the Views tab strip so the
+       participant always has the BER's question in view while rating. */
+    .case-question-card {
+        background: #fff;
+        border: 1px solid #d0d7de;
+        border-left: 4px solid #475569;
+        border-radius: 6px;
+        padding: 0.85rem 1.1rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.55;
+    }
+    .case-question-card-compact {
+        padding: 0.7rem 1rem;
+        margin-bottom: 0.85rem;
+    }
+    .case-question-card .case-question-label {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #475569;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
+    }
+    .case-question-card .case-question-body {
+        color: #1f2937;
+        font-size: 0.95rem;
+    }
+    .case-question-card .case-question-body p:last-child { margin-bottom: 0; }
+    .case-question-card .case-question-list { margin: 0; padding-left: 1.4rem; }
+    .case-question-card .case-question-list li { margin-bottom: 0.35rem; }
+    .case-question-card .case-question-list li:last-child { margin-bottom: 0; }
+    /* Segue cards: framing paragraph above each view pane.
+       Editorial pull-quote treatment: white surface, top accent
+       stripe in the per-view color, leading dot in the caption.
+       Unambiguously the first focal point of the view. */
+    .segue-card {
+        background: #ffffff;
+        border-top: 4px solid #999;
+        border-radius: 6px;
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1.5rem;
+        color: #1f2937;
+        line-height: 1.6;
+        font-size: 1.0625rem;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+        position: relative;
+    }
+    .segue-card .segue-caption {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #1f2937;
+        font-weight: 700;
+        margin-bottom: 0.65rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .segue-card .segue-caption::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--segue-accent, #999);
+        flex-shrink: 0;
+    }
+    .segue-card.segue-narrative   { border-top-color: #198754; --segue-accent: #198754; }
+    .segue-card.segue-timeline    { border-top-color: #20c997; --segue-accent: #20c997; }
+    .segue-card.segue-qc          { border-top-color: #6f42c1; --segue-accent: #6f42c1; }
+    .segue-card.segue-decisions   { border-top-color: #fd7e14; --segue-accent: #fd7e14; }
+    .segue-card.segue-provisions  { border-top-color: #0d6efd; --segue-accent: #0d6efd; }
+    /* Between-view navigation footer */
+    .view-footer-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #dee2e6;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .tab-rating-star { font-size: 0.95em; transition: color 0.15s ease; }
+    .likert-toggle { cursor: pointer; user-select: none; }
+    .likert-toggle:hover { background-color: #e9ecef; }
+    .likert-toggle .likert-toggle-icon { transition: transform 0.2s ease; }
+    /* Tension rows: collapsed summary with chevron that rotates when expanded */
+    .tension-row-header:hover { background: #f8f9fa; }
+    .tension-row-header[aria-expanded="true"] .tension-chevron {
+        transform: rotate(90deg);
+        transition: transform 0.15s ease;
+    }
+    .tension-chevron { transition: transform 0.15s ease; display: inline-block; }
+    /* Narrative per-character "Show all tensions" toggle. */
+    .char-show-all-toggle .char-show-chevron { transition: transform 0.15s ease; display: inline-block; }
+    .char-show-all-toggle[aria-expanded="true"] .char-show-chevron { transform: rotate(90deg); }
+    .char-show-all-toggle:hover { color: #198754 !important; }
+    /* Narrative section-level toggles (additional characters, other tensions). */
+    .narrative-section-toggle .narrative-section-chevron { transition: transform 0.15s ease; display: inline-block; }
+    .narrative-section-toggle[aria-expanded="true"] .narrative-section-chevron { transform: rotate(90deg); }
+    .narrative-section-toggle { color: #198754; }
+    .narrative-section-toggle:hover { color: #146c43; }
+    /* Compact Timeline (copied from production step4-review.css, scoped to #study-timeline) */
+    #study-timeline.tl-compact { position: relative; margin-left: 10px; padding-left: 32px; border-left: 3px solid #e2e8f0; margin-bottom: 1rem; }
+    #study-timeline .tl-compact-node { position: relative; display: flex; align-items: center; gap: 6px; padding: 4px 8px; margin-bottom: 1px; border-radius: 4px; font-size: 0.82rem; background: #f8fafc; border: 1px solid transparent; min-height: 30px; }
+    #study-timeline .tl-compact-node:hover { background: #f1f5f9; border-color: #e2e8f0; }
+    #study-timeline .tl-compact-icon { position: absolute; left: -24px; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; background: #fff; border-radius: 50%; z-index: 1; color: #858796; }
+    #study-timeline .tl-compact-node::after { content: ''; position: absolute; left: -12px; top: 50%; transform: translateY(-50%); width: 12px; height: 1px; background: #e2e8f0; }
+    #study-timeline .tl-compact-node.tl-action .tl-compact-icon { color: #0d6efd; }
+    #study-timeline .tl-compact-node.tl-event .tl-compact-icon { color: #6f42c1; }
+    #study-timeline .tl-compact-seq { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #0d6efd; color: #fff; font-size: 0.6rem; font-weight: 600; flex-shrink: 0; }
+    #study-timeline .tl-compact-node.tl-action .tl-compact-seq { background: #0d6efd; }
+    #study-timeline .tl-compact-node.tl-event .tl-compact-seq { background: #6f42c1; }
+    #study-timeline .tl-compact-node { flex-wrap: wrap; row-gap: 2px; }
+    #study-timeline .tl-compact-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #study-timeline .tl-compact-label strong { font-size: 0.82rem; }
+    #study-timeline .tl-compact-marker { flex-basis: 100%; margin-left: 28px; font-size: 0.7rem; line-height: 1.35; color: #6c757d; white-space: normal; }
+    #study-timeline .tl-has-expand { cursor: pointer; }
+    #study-timeline .tl-compact-agent { flex-shrink: 0; font-size: 0.72rem; }
+    #study-timeline .tl-compact-expanded { background: #fffdf5; border-color: #f0e6c8; }
+    #study-timeline .tl-dp-collapse { margin-left: 30px; margin-bottom: 4px; }
+    #study-timeline .tl-obl-nest { padding: 6px 10px 6px 12px; margin-bottom: 4px; border-radius: 4px; border-left: 3px solid; font-size: 0.78rem; }
+    #study-timeline .tl-obl-nest.tl-fulfills { background: #f0f9f4; border-left-color: #198754; }
+    #study-timeline .tl-obl-nest.tl-violates { background: #fdf3f4; border-left-color: #dc3545; }
+    #study-timeline .tl-obl-nest.tl-raises   { background: #fffbe6; border-left-color: #d6a405; }
+    #study-timeline .tl-obl-header { font-weight: 600; margin-bottom: 3px; display: inline-flex; align-items: center; gap: 4px; }
+    #study-timeline .tl-obl-nest.tl-fulfills .tl-obl-header { color: #146c43; }
+    #study-timeline .tl-obl-nest.tl-violates .tl-obl-header { color: #b02a37; }
+    #study-timeline .tl-obl-nest.tl-raises   .tl-obl-header { color: #8a6100; }
+    #study-timeline .tl-obl-list { margin: 0; padding-left: 1.1rem; line-height: 1.45; color: #2d3848; }
+    #study-timeline .tl-obl-list li { margin-bottom: 2px; }
+    #study-timeline .tl-description { padding: 8px 12px; margin-bottom: 6px; background: #fff; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.82rem; line-height: 1.5; color: #2d3848; }
+    #study-timeline .tl-entry-chevron { transition: transform 0.2s ease; flex-shrink: 0; }
+    #study-timeline .tl-compact-node[aria-expanded="true"] .tl-entry-chevron { transform: rotate(90deg); }
+    /* Narrow viewports: drop the label to its own line so action text doesn't
+       fight agent/badges for space. Marker already wraps to its own line via
+       base flex-wrap rule. */
+    @media (max-width: 640px) {
+        #study-timeline .tl-compact-node { align-items: flex-start; padding: 6px 8px; }
+        #study-timeline .tl-compact-label { flex-basis: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
+        #study-timeline .tl-compact-agent { flex-shrink: 1; }
+    }
+    /* Provision card layout: code section + text on top, mapping rows beneath. */
+    .provision-card { border: 1px solid #d0d7de; border-left: 4px solid #0d6efd; border-radius: 6px; padding: 0.85rem 1.1rem; background: #fff; }
+    .provision-card .provision-header { display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 0.35rem; }
+    .provision-card .provision-code { font-weight: 700; font-size: 0.95rem; color: #0d6efd; flex-shrink: 0; }
+    .provision-card .provision-text { color: #1f2937; }
+    .provision-card .provision-excerpt { font-style: italic; color: #6c757d; font-size: 0.85rem; margin-bottom: 0.5rem; padding-left: 0.5rem; border-left: 2px solid #e2e8f0; }
+    .provision-card .provision-mappings { margin-top: 0.6rem; }
+    .provision-card .provision-mappings-label { font-size: 0.78rem; font-weight: 600; color: #495057; margin-bottom: 0.4rem; }
+    .provision-card .provision-mapping-row { display: flex; align-items: flex-start; gap: 0.55rem; padding: 0.4rem 0.6rem; margin-bottom: 0.3rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; }
+    .provision-card .provision-mapping-type { font-size: 0.65rem; flex-shrink: 0; align-self: flex-start; margin-top: 1px; }
+    .provision-card .provision-mapping-content { min-width: 0; }
+    .provision-card .provision-mapping-label { font-size: 0.85rem; font-weight: 600; color: #1f2937; }
+    .provision-card .provision-mapping-reasoning { font-size: 0.8rem; color: #495057; line-height: 1.4; margin-top: 2px; }
+    .provision-card .provision-show-all { display: inline-flex; align-items: center; font-size: 0.82rem; color: #6c757d; cursor: pointer; text-decoration: none; margin-top: 0.4rem; }
+    .provision-card .provision-show-all:hover { color: #0d6efd; }
+    .provision-card .provision-show-all .provision-chevron { transition: transform 0.15s ease; display: inline-block; }
+    .provision-card .provision-show-all[aria-expanded="true"] .provision-chevron { transform: rotate(90deg); }
+    .provision-card .provision-all-mappings { margin-top: 0.6rem; padding: 0.5rem 0.75rem; background: #f8fafc; border-radius: 4px; }
+    .provision-card .provision-all-group { margin-bottom: 0.5rem; }
+    .provision-card .provision-all-group:last-child { margin-bottom: 0; }
+    .provision-card .provision-all-group-header { font-size: 0.78rem; margin-bottom: 0.25rem; }
+    .provision-card .provision-all-list { list-style: none; padding-left: 0.5rem; margin: 0; }
+    .provision-card .provision-all-list li { font-size: 0.8rem; margin-bottom: 0.25rem; }
+    .provision-card .provision-all-label { font-weight: 500; color: #1f2937; }
+    .provision-card .provision-all-reasoning { font-size: 0.75rem; color: #6c757d; line-height: 1.35; margin-top: 1px; }
+    /* Nine-component entity-type chips for Provisions "applies to" */
+    .onto-type-role        { background: #1f77b4; color: #fff; }
+    .onto-type-principle   { background: #ff7f0e; color: #fff; }
+    .onto-type-obligation  { background: #2ca02c; color: #fff; }
+    .onto-type-state       { background: #9467bd; color: #fff; }
+    .onto-type-resource    { background: #8c564b; color: #fff; }
+    .onto-type-action      { background: #0dcaf0; color: #212529; }
+    .onto-type-event       { background: #dc3545; color: #fff; }
+    .onto-type-capability  { background: #17a2b8; color: #fff; }
+    .onto-type-constraint  { background: #6c757d; color: #fff; }
+    .onto-type-entity      { background: #adb5bd; color: #212529; }
+    /* Q&C hierarchical view */
+    .qc-board-question { margin-bottom: 1.25rem; }
+    .qc-board-question > .card { border-left: 4px solid #6f42c1; }
+    .qc-sub-questions { margin-left: 1rem; margin-top: 0.5rem; }
+    .qc-sub-question { border-left: 3px solid #dee2e6; padding-left: 0.75rem; margin-bottom: 0.6rem; }
+    .qc-conclusion { border-left: 4px solid #28A745; background-color: #f8fff8; padding: 0.6rem 0.85rem; margin-top: 0.5rem; margin-bottom: 0.5rem; border-radius: 4px; }
+    .qc-conclusion.qc-conclusion-analytical { border-left-color: #6c757d; background-color: #fafafa; }
+    .qc-conclusion-arrow { color: #28A745; font-size: 0.85rem; margin-right: 0.25rem; }
+    .qc-sub-toggle { font-size: 0.85rem; cursor: pointer; color: #6c757d; display: inline-flex; align-items: center; }
+    .qc-sub-toggle:hover { color: #6f42c1; }
+    .qc-sub-toggle .qc-sub-chevron { transition: transform 0.15s ease; display: inline-block; }
+    .qc-sub-toggle[aria-expanded="true"] .qc-sub-chevron { transform: rotate(90deg); }
+    .qc-sub-group-header { font-size: 0.78rem; font-weight: 600; margin-top: 0.6rem; margin-bottom: 0.35rem; }
+    .qc-sub-group-header:first-child { margin-top: 0.25rem; }
+    .qc-sub-type-chip { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 1px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .qc-sub-type-chip.qc-type-implicit          { background: #e9ecef; color: #495057; }
+    .qc-sub-type-chip.qc-type-principle_tension { background: #cff4fc; color: #055160; }
+    .qc-sub-type-chip.qc-type-theoretical       { background: #e2d9f3; color: #4b2e83; }
+    .qc-sub-type-chip.qc-type-counterfactual    { background: #fff3cd; color: #664d03; }
+    /* Decisions progressive disclosure */
+    .dp-card { margin-bottom: 0.5rem; }
+    .dp-header { cursor: pointer; padding: 0.5rem 0.75rem; border-radius: 4px; border: 1px solid #dee2e6; transition: background-color 0.15s ease; display: flex; align-items: flex-start; gap: 0.5rem; }
+    .dp-header:hover { background-color: #f8f9fa; border-color: #ced4da; }
+    .dp-chevron { transition: transform 0.2s ease; font-size: 0.8rem; }
+    .dp-header[aria-expanded="true"] .dp-chevron { transform: rotate(90deg); }
+    .dp-body { padding: 0.75rem; }
+    .dp-option { padding: 0.4rem 0.6rem; margin-bottom: 0.25rem; border-radius: 4px; font-size: 0.85rem; border: 1px solid #dee2e6; }
+    .dp-option-chosen { background-color: #d1e7dd; border-color: #a3cfbb; }
+    .dp-toulmin-card { padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; border-radius: 4px; font-size: 0.85rem; }
+    .dp-toulmin-warrants { border-left: 3px solid #198754; background: #f0faf4; }
+    .dp-toulmin-rebuttals { border-left: 3px solid #dc3545; background: #fdf0f0; }
+    .dp-toulmin-grounds { border-left: 3px solid #0d6efd; background: #f0f4fa; }
     /* Facts section readability */
     .facts-section .case-text-content {
         line-height: 1.8;
@@ -192,6 +574,11 @@
                 </div>
                 <div>
                     <span class="badge bg-secondary me-2">{{ participant_id }}</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm me-1"
+                            data-bs-toggle="modal" data-bs-target="#orientationModal"
+                            title="Open the study reference (per-case flow, view glossary, post-case steps)">
+                        <i class="bi bi-info-circle me-1"></i> Instructions
+                    </button>
                     <a href="{{ url_for('study.index') }}" class="btn btn-outline-secondary btn-sm">
                         <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
                     </a>
@@ -200,48 +587,61 @@
         </div>
     </div>
 
-    <!-- Step Indicator -->
+    <!-- Step Indicator. Four pills: Facts, Views, Reflection (open-ended,
+         optional) and Wrap-up (BER conclusions + one final optional
+         reflection + Submit). Reflection and Wrap-up keep the URL paths
+         `comprehension` and `reveal` for back-compat. -->
     <div class="step-indicator">
-        <div class="step {% if current_step == 'facts' %}active{% elif current_step in ['views', 'utility', 'comprehension', 'reveal', 'alignment'] %}completed{% endif %}" data-step="facts">
+        <a class="step {% if current_step == 'facts' %}active{% elif current_step in ['views', 'comprehension', 'reveal'] %}completed{% endif %}" href="{{ url_for('study.evaluate_case', case_id=document.id, step='facts') }}" data-step="facts">
             <span class="step-number">1</span> Facts
-        </div>
-        <div class="step {% if current_step == 'views' %}active{% elif current_step in ['utility', 'comprehension', 'reveal', 'alignment'] %}completed{% endif %}" data-step="views">
+        </a>
+        <a class="step {% if current_step == 'views' %}active{% elif current_step in ['comprehension', 'reveal'] %}completed{% endif %}" href="{{ url_for('study.evaluate_case', case_id=document.id, step='views') }}" data-step="views">
             <span class="step-number">2</span> Views
-        </div>
-        <div class="step {% if current_step == 'utility' %}active{% elif current_step in ['comprehension', 'reveal', 'alignment'] %}completed{% endif %}" data-step="utility">
-            <span class="step-number">3</span> Utility
-        </div>
-        <div class="step {% if current_step == 'comprehension' %}active{% elif current_step in ['reveal', 'alignment'] %}completed{% endif %}" data-step="comprehension">
-            <span class="step-number">4</span> Questions
-        </div>
-        <div class="step {% if current_step == 'reveal' %}active{% elif current_step == 'alignment' %}completed{% endif %}" data-step="reveal">
-            <span class="step-number">5</span> Reveal
-        </div>
-        <div class="step {% if current_step == 'alignment' %}active{% endif %}" data-step="alignment">
-            <span class="step-number">6</span> Alignment
-        </div>
+        </a>
+        <a class="step {% if current_step == 'comprehension' %}active{% elif current_step == 'reveal' %}completed{% endif %}" href="{{ url_for('study.evaluate_case', case_id=document.id, step='comprehension') }}" data-step="comprehension">
+            <span class="step-number">3</span> Reflection
+        </a>
+        <a class="step {% if current_step == 'reveal' %}active{% endif %}" href="{{ url_for('study.evaluate_case', case_id=document.id, step='reveal') }}" data-step="reveal">
+            <span class="step-number">4</span> Wrap-up
+        </a>
     </div>
 
     <form id="evaluationForm" method="POST" action="{{ url_for('study.submit_evaluation', case_id=document.id) }}">
+        <input type="hidden" name="study_session_id" value="{{ session.session_id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <!-- Hidden time tracking fields -->
         <input type="hidden" name="time_facts_review" id="time_facts_review" value="0">
         <input type="hidden" name="time_views_review" id="time_views_review" value="0">
+        <input type="hidden" name="time_timeline_review" id="time_timeline_review" value="0">
         <input type="hidden" name="time_utility_rating" id="time_utility_rating" value="0">
         <input type="hidden" name="time_comprehension" id="time_comprehension" value="0">
         <input type="hidden" name="time_alignment" id="time_alignment" value="0">
+        <input type="hidden" name="time_view_narrative" id="time_view_narrative" value="0">
+        <input type="hidden" name="time_view_timeline" id="time_view_timeline" value="0">
+        <input type="hidden" name="time_view_qc" id="time_view_qc" value="0">
+        <input type="hidden" name="time_view_decisions" id="time_view_decisions" value="0">
+        <input type="hidden" name="time_view_provisions" id="time_view_provisions" value="0">
 
         <!-- STEP 1: FACTS -->
         <div id="step-facts" class="step-content {% if current_step != 'facts' %}hidden-step{% endif %}">
+            <div class="instruction-box mb-3">
+                <button class="instruction-header" type="button" data-bs-toggle="collapse" data-bs-target="#instr-overview" aria-expanded="true" aria-controls="instr-overview">
+                    <span>Instructions</span>
+                    <i class="bi bi-chevron-up instruction-chevron"></i>
+                </button>
+                <div class="collapse show" id="instr-overview">
+                    <div class="instruction-body"><strong>Step 1 of 4: Facts.</strong> Read the case below. The remaining steps present five views of the same case, a brief reflection, and the Board&rsquo;s published discussion and conclusions. Use the pills above to navigate between steps. <em>This study evaluates the usefulness of each kind of view for understanding cases of this type. Detailed recall of the case is not required.</em></div>
+                </div>
+            </div>
+            <div class="withheld-notice mb-3">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Note:</strong> {{ case_facts.withheld_notice|safe }}
+            </div>
             <div class="card">
                 <div class="card-header bg-primary text-white">
                     <h5 class="mb-0"><i class="bi bi-file-text me-2"></i>Case Facts</h5>
                 </div>
                 <div class="card-body">
-                    <div class="withheld-notice">
-                        <i class="bi bi-info-circle me-2"></i>
-                        <strong>Note:</strong> {{ case_facts.withheld_notice }}
-                    </div>
-
                     {% for section in case_facts.facts %}
                     <div class="mb-4 facts-section" data-section-type="{{ section.type }}">
                         <div class="case-text-content" {% if not section.is_html %}style="white-space: pre-wrap;"{% endif %}>
@@ -254,70 +654,868 @@
                     </div>
                     {% endfor %}
                 </div>
-                <div class="card-footer">
-                    <button type="button" class="btn btn-primary" onclick="goToStep('views')">
-                        Continue to Synthesis Views <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
+            </div>
+
+            {% if case_facts.question %}
+            <div class="case-question-card mt-3">
+                <div class="case-question-label"><i class="bi bi-question-circle me-1"></i>Questions before the Board</div>
+                <div class="case-question-body">
+                    {% if case_facts.question_list and case_facts.question_list|length > 1 %}
+                    <ol class="case-question-list">
+                        {% for q in case_facts.question_list %}<li>{{ q }}</li>{% endfor %}
+                    </ol>
+                    {% elif case_facts.question_list %}
+                    <p class="mb-0">{{ case_facts.question_list[0] }}</p>
+                    {% else %}
+                    <p class="mb-0">{% if case_facts.question_is_html %}{{ case_facts.question|safe }}{% else %}{{ case_facts.question }}{% endif %}</p>
+                    {% endif %}
                 </div>
+            </div>
+            {% endif %}
+
+            <div class="text-end mt-3">
+                <button type="button" class="btn btn-primary" onclick="goToStep('views')">
+                    Continue to the five views <i class="bi bi-arrow-right ms-1"></i>
+                </button>
             </div>
         </div>
 
         <!-- STEP 2: VIEWS -->
         <div id="step-views" class="step-content {% if current_step != 'views' %}hidden-step{% endif %}">
-            <div class="row">
-                <div class="col-12 mb-3">
-                    <p class="lead">Review the four synthesis views below. These views present the case analysis in different structured formats.</p>
+            <p class="step-banner small text-muted mb-2"><strong>Step 2 of 4: Views.</strong> Five views of the case appear in the tabs below. Each view organizes the same case from a different angle.</p>
+            {% if case_facts.question %}
+            <div class="case-question-card case-question-card-compact">
+                <div class="case-question-label"><i class="bi bi-question-circle me-1"></i>Questions before the Board</div>
+                <div class="case-question-body">
+                    {% if case_facts.question_list and case_facts.question_list|length > 1 %}
+                    <ol class="case-question-list">
+                        {% for q in case_facts.question_list %}<li>{{ q }}</li>{% endfor %}
+                    </ol>
+                    {% elif case_facts.question_list %}
+                    <p class="mb-0">{{ case_facts.question_list[0] }}</p>
+                    {% else %}
+                    <p class="mb-0">{% if case_facts.question_is_html %}{{ case_facts.question|safe }}{% else %}{{ case_facts.question }}{% endif %}</p>
+                    {% endif %}
                 </div>
             </div>
-
-            <!-- View Tabs -->
+            {% endif %}
+            <!-- View Tabs: narrative-first progressive reveal -->
             <ul class="nav nav-tabs mb-3" id="viewTabs" role="tablist">
                 <li class="nav-item">
-                    <button class="nav-link active" id="provisions-tab" data-bs-toggle="tab" data-bs-target="#provisions-pane" type="button">
-                        <i class="bi bi-book me-1"></i> Provisions ({{ views.provisions.count }})
+                    <button class="nav-link active" id="narrative-tab" data-bs-toggle="tab" data-bs-target="#narrative-pane" type="button">
+                        <i class="bi bi-star tab-rating-star text-muted me-1" data-tab-star="narrative" aria-hidden="true"></i>
+                        <i class="bi bi-journal-text me-1"></i> Narrative ({{ views.narrative.grouped_main_character_count or 0 }})
                     </button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link" id="questions-tab" data-bs-toggle="tab" data-bs-target="#questions-pane" type="button">
-                        <i class="bi bi-question-circle me-1"></i> Questions ({{ views.questions.count }})
+                    <button class="nav-link" id="timeline-tab" data-bs-toggle="tab" data-bs-target="#timeline-pane" type="button">
+                        <i class="bi bi-star tab-rating-star text-muted me-1" data-tab-star="timeline" aria-hidden="true"></i>
+                        <i class="bi bi-clock-history me-1"></i> Timeline ({{ views.timeline.count }})
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" id="qc-tab" data-bs-toggle="tab" data-bs-target="#qc-pane" type="button">
+                        <i class="bi bi-star tab-rating-star text-muted me-1" data-tab-star="qc" aria-hidden="true"></i>
+                        <i class="bi bi-question-circle me-1"></i> Conclusions ({{ views.qc.board_questions|length }})
                     </button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" id="decisions-tab" data-bs-toggle="tab" data-bs-target="#decisions-pane" type="button">
+                        <i class="bi bi-star tab-rating-star text-muted me-1" data-tab-star="decisions" aria-hidden="true"></i>
                         <i class="bi bi-signpost-split me-1"></i> Decisions ({{ views.decisions.count }})
                     </button>
                 </li>
                 <li class="nav-item">
-                    <button class="nav-link" id="narrative-tab" data-bs-toggle="tab" data-bs-target="#narrative-pane" type="button">
-                        <i class="bi bi-journal-text me-1"></i> Narrative
+                    <button class="nav-link" id="provisions-tab" data-bs-toggle="tab" data-bs-target="#provisions-pane" type="button">
+                        <i class="bi bi-star tab-rating-star text-muted me-1" data-tab-star="provisions" aria-hidden="true"></i>
+                        <i class="bi bi-book me-1"></i> Provisions ({{ views.provisions.count }})
                     </button>
                 </li>
             </ul>
 
             <div class="tab-content" id="viewTabsContent">
-                <!-- Provisions View -->
-                <div class="tab-pane fade show active" id="provisions-pane">
+
+                <!-- 1. Narrative View (first: story-grounding) -->
+                <div class="tab-pane fade show active" id="narrative-pane">
+                    <div class="segue-card segue-narrative">
+                        <div class="segue-caption">View 1 of 5: Narrative</div>
+                        <strong>Roles, and the obligations they carry, create the tensions.</strong> Each person on this view holds a professional role. The obligations attached to those roles are grounded in the NSPE Code of Ethics, and where the obligations of different roles pull against each other, an ethical tension arises. Read the characters first, then the tensions they produce.
+                    </div>
+                    <div class="view-card card">
+                        <div class="card-header">
+                            <span>Narrative View</span>
+                        </div>
+                        <div class="card-body view-content">
+                            <div class="instruction-box">
+                                <button class="instruction-header" type="button" data-bs-toggle="collapse" data-bs-target="#instr-narrative" aria-expanded="true" aria-controls="instr-narrative">
+                                    <span>Instructions</span>
+                                    <i class="bi bi-chevron-up instruction-chevron"></i>
+                                </button>
+                                <div class="collapse show" id="instr-narrative">
+                                    <div class="instruction-body">Characters and ethical tensions, presented with an opening context. The case&rsquo;s ethical questions arise from the responsibilities each role carries. An <strong>ethical tension</strong> appears when two obligations both have a legitimate claim on the professional, and honoring one would mean falling short on the other. This view begins with the people involved and what is at stake.</div>
+                                </div>
+                            </div>
+
+                            {% if views.narrative.has_content %}
+
+                            {% if views.narrative.opening_context %}
+                            <h6>Opening Context</h6>
+                            <p class="section-helper">Written in second person from the engineer's point of view, so you read the case as the professional experienced it. Underlined names link to the character's profile below.</p>
+                            <div class="mb-4 p-3 bg-light rounded border-start border-4 border-success">
+                                <p class="mb-0" style="white-space: pre-wrap;">{{ views.narrative.opening_context_html|safe }}</p>
+                            </div>
+                            {% endif %}
+
+                            {# Tension display macro: shared between character-grouped and unassigned sections.
+                               linked_main_shorts (optional, only passed in the Main characters context):
+                               a list of OTHER main characters' short-names that this same tension also
+                               implicates. Rendered as small "also: X, Y" chips so the participant
+                               understands that the same tension appearing under multiple characters
+                               is intentional cross-referencing, not duplication. #}
+                            {% macro tension_block(t, tension_id, linked_main_shorts=None) %}
+                            <div class="tension-row mb-1 border rounded bg-white">
+                                <div class="d-flex align-items-center flex-wrap gap-2 p-2 tension-row-header"
+                                     data-bs-toggle="collapse" data-bs-target="#{{ tension_id }}"
+                                     role="button" aria-expanded="false" aria-controls="{{ tension_id }}"
+                                     style="cursor: pointer;">
+                                    <i class="bi bi-chevron-right small text-muted tension-chevron"></i>
+                                    <span class="entity-badge badge bg-warning text-dark" title="{{ t.entity1_label }} ({{ t.entity1_type }})">{{ t.entity1_label|truncate(60) }}</span>
+                                    <span class="text-muted small">vs.</span>
+                                    <span class="entity-badge badge bg-warning text-dark" title="{{ t.entity2_label }} ({{ t.entity2_type }})">{{ t.entity2_label|truncate(60) }}</span>
+                                    {% if linked_main_shorts %}
+                                    <span class="ms-auto small text-muted" style="font-size: 0.78rem;">
+                                        <span class="me-1">Also involves:</span>
+                                        {% for s in linked_main_shorts %}<span class="badge bg-info-subtle text-info-emphasis border me-1">{{ s }}</span>{% endfor %}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <div class="collapse" id="{{ tension_id }}">
+                                    <div class="p-2 pt-0 ps-4 small">
+                                        {% if t.description %}
+                                        <p class="mb-0">{{ t.description }}</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endmacro %}
+
+                            {# ── Characters grouped under each named individual.
+                                 The builder collapses role-instance cards (e.g.
+                                 "Engineer A Environmental Engineering Consultant"
+                                 and "Engineer A Groundwater Infrastructure Design
+                                 Engineer") under a single person card whose
+                                 tensions are the union across roles. Each tension
+                                 carries a chip naming which role within the
+                                 person the tension attaches to. ── #}
+                            {% set main_chars = views.narrative.grouped_main_characters or [] %}
+                            {% set other_chars = views.narrative.grouped_other_characters or [] %}
+
+                            {% if main_chars %}
+                            <h6><i class="bi bi-people me-1"></i>Main characters ({{ main_chars|length }})</h6>
+                            <p class="section-helper">Named in the Opening Context above. Each card shows the roles a person holds and the tensions those roles raise for them. A single person may carry several roles in the case, and a tension between obligations can implicate more than one person at once. Click <em>Show all tensions</em> for the full list.</p>
+                            <div class="mb-4">
+                                {% set TOP_N = 2 %}
+                                {% for char in main_chars %}
+                                {% set inline_tensions = char.tensions[:TOP_N] %}
+                                {% set rest_tensions = char.tensions[TOP_N:] %}
+                                <div class="mb-3 border rounded bg-white" id="{{ char.anchor }}">
+                                    <div class="p-2 d-flex align-items-center flex-wrap gap-2 border-bottom">
+                                        <strong>
+                                            <a class="char-mention" tabindex="0"
+                                               data-bs-toggle="popover" data-bs-trigger="focus hover"
+                                               data-bs-title="Role in the case"
+                                               data-bs-content="{{ char.professional_position|escape if char.professional_position else char.short_name|escape }}">{{ char.short_name }}</a>
+                                        </strong>
+                                        {% if char.role_suffixes %}
+                                        <span class="small text-muted">
+                                            Roles in this case:{% if char.role_suffix_details %} <span class="fst-italic" style="font-size: 0.75rem;">hover for definitions</span>{% endif %}
+                                            {% for r in char.role_suffixes %}{% set _def = (char.role_suffix_details or {}).get(r) %}{% if _def %}<span class="role-badge badge bg-light text-secondary border me-1"
+                                                  data-bs-toggle="popover" data-bs-trigger="focus hover"
+                                                  data-bs-title="Role definition"
+                                                  data-bs-content="{{ _def|e }}"
+                                                  tabindex="0"
+                                                  role="button"
+                                                  style="cursor: help;">{{ r }}</span>{% else %}<span class="badge bg-light text-secondary border me-1">{{ r }}</span>{% endif %}{% endfor %}
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="p-3 small">
+                                        {% if char.ethical_stance %}
+                                        <p class="mb-2">{{ char.ethical_stance }}</p>
+                                        {% endif %}
+                                        {% for entry in inline_tensions %}
+                                            {{ tension_block(entry.tension, 'study-main-tension-' ~ loop.index ~ '-' ~ char.anchor, entry.linked_main_shorts) }}
+                                            {% if entry.role_suffix and char.role_suffixes|length > 1 %}
+                                            <div class="mb-1 small text-muted" style="margin-top: -0.25rem; margin-left: 1.5rem;">
+                                                <em>Attaches to role:</em> {{ entry.role_suffix }}
+                                            </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                        {% if rest_tensions %}
+                                        <a class="char-show-all-toggle text-decoration-none small text-muted d-inline-flex align-items-center mt-2"
+                                           data-bs-toggle="collapse"
+                                           href="#{{ char.anchor }}-rest" role="button" aria-expanded="false">
+                                            <i class="bi bi-chevron-right me-1 char-show-chevron"></i>
+                                            Show all {{ char.tensions|length }} tensions
+                                        </a>
+                                        <div class="collapse mt-2" id="{{ char.anchor }}-rest">
+                                            {% for entry in rest_tensions %}
+                                                {{ tension_block(entry.tension, 'study-main-tension-rest-' ~ loop.index ~ '-' ~ char.anchor, entry.linked_main_shorts) }}
+                                                {% if entry.role_suffix and char.role_suffixes|length > 1 %}
+                                                <div class="mb-1 small text-muted" style="margin-top: -0.25rem; margin-left: 1.5rem;">
+                                                    <em>Attaches to role:</em> {{ entry.role_suffix }}
+                                                </div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% if other_chars %}
+                            <a class="narrative-section-toggle text-decoration-none mt-4 d-inline-flex align-items-center"
+                               data-bs-toggle="collapse" href="#other-chars-section" role="button" aria-expanded="false">
+                                <i class="bi bi-chevron-right me-1 narrative-section-chevron"></i>
+                                <strong>Show {{ other_chars|length }} additional character{{ 's' if other_chars|length != 1 }}</strong>
+                            </a>
+                            <p class="section-helper" style="margin-top: 0.25rem;">Other people involved in the case but not central to the opening narrative.</p>
+                            <div class="collapse mb-4" id="other-chars-section">
+                                {% for char in other_chars %}
+                                {% set char_id = 'other-char-' ~ loop.index %}
+                                <div class="mb-1 border rounded bg-light p-2 small">
+                                    <div class="d-flex align-items-center flex-wrap gap-2" style="cursor: pointer;"
+                                         data-bs-toggle="collapse" data-bs-target="#{{ char_id }}"
+                                         role="button" aria-expanded="false">
+                                        <i class="bi bi-chevron-right small text-muted tension-chevron"></i>
+                                        <strong>{{ char.short_name }}</strong>
+                                        {% if char.role_suffixes %}
+                                        <span class="text-muted d-none d-md-inline">{{ char.role_suffixes|join(', ')|truncate(80) }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="collapse" id="{{ char_id }}">
+                                        <div class="pt-2 ps-4 small">
+                                            {% if char.ethical_stance %}<p class="mb-1">{{ char.ethical_stance }}</p>{% endif %}
+                                            {% for entry in char.tensions %}
+                                                {{ tension_block(entry.tension, 'study-other-tension-' ~ loop.index ~ '-' ~ char_id) }}
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {# ── Unassigned tensions: any extracted tensions whose affected roles
+                                 did not match a character. Surfaced separately so the participant
+                                 doesn't lose them; usually empty in a well-extracted case. ── #}
+                            {% if views.narrative.unassigned_tensions %}
+                            <hr class="my-3">
+                            <a class="narrative-section-toggle text-decoration-none d-inline-flex align-items-center"
+                               data-bs-toggle="collapse" href="#other-tensions-section" role="button" aria-expanded="false">
+                                <i class="bi bi-chevron-right me-1 narrative-section-chevron"></i>
+                                <strong>Show {{ views.narrative.unassigned_tensions|length }} other tension{{ 's' if views.narrative.unassigned_tensions|length != 1 }}</strong>
+                            </a>
+                            <p class="section-helper" style="margin-top: 0.25rem;">These tensions did not map cleanly to a single character.</p>
+                            <div class="collapse mb-3" id="other-tensions-section">
+                                {% for t in views.narrative.unassigned_tensions %}
+                                    {{ tension_block(t, 'study-unassigned-tension-' ~ loop.index) }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+
+                            {% else %}
+                            <p class="text-muted">No narrative data extracted for this case.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {{ likert_block('Narrative', NARR_ITEMS, existing_eval, 'Rate how well this kind of view helped you understand the case.') }}
+
+                    <div class="view-footer-nav">
+                        <button type="button" class="btn btn-outline-secondary" onclick="goToStep('facts')">
+                            <i class="bi bi-arrow-left me-1"></i> Back to Facts
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="activateViewTab('timeline-tab')">
+                            Next: Timeline <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Timeline View -->
+                <div class="tab-pane fade" id="timeline-pane">
+                    <div class="segue-card segue-timeline">
+                        <div class="segue-caption">View 2 of 5: Timeline</div>
+                        <strong>Now place the story on a timeline.</strong> The case unfolds as a sequence of <span style="color: #0d6efd; font-weight: 600;">Actions</span> chosen by people in the case and <span style="color: #6f42c1; font-weight: 600;">Events</span> that happened to them. Click any entry to read what happened and which obligations it puts at stake, fulfills, or violates.
+                    </div>
+                    <div class="view-card card">
+                        <div class="card-header">
+                            <span>Timeline View</span>
+                        </div>
+                        <div class="card-body view-content">
+                            <div class="instruction-box">
+                                <button class="instruction-header" type="button" data-bs-toggle="collapse" data-bs-target="#instr-timeline" aria-expanded="true" aria-controls="instr-timeline">
+                                    <span>Instructions</span>
+                                    <i class="bi bi-chevron-up instruction-chevron"></i>
+                                </button>
+                                <div class="collapse show" id="instr-timeline">
+                                    <div class="instruction-body">Each entry is either an <strong style="color: #0d6efd;">Action</strong> (a deliberate act by a person in the case, e.g., &ldquo;submitted the report&rdquo;) or an <strong style="color: #6f42c1;">Event</strong> (something that happened that no person chose to bring about, e.g., &ldquo;regulator updated guidance&rdquo;). An Action can place an ethical obligation <strong>at stake</strong>. A later Action can then <strong>fulfill</strong> or <strong>violate</strong> that obligation.</div>
+                                </div>
+                            </div>
+
+                            {% if views.timeline.entries %}
+                            <div class="d-flex flex-wrap gap-2 mb-2 small">
+                                <span class="badge bg-light text-dark border"><i class="bi bi-list-ol me-1"></i>{{ views.timeline.count }} sequenced</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-person-walking me-1" style="color: #0d6efd;"></i>{{ views.timeline.action_count }} actions</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-lightning me-1" style="color: #6f42c1;"></i>{{ views.timeline.event_count }} events</span>
+                            </div>
+
+                            <h5 class="mt-4 mb-3 pb-2 border-bottom d-flex align-items-center" style="color: #334155; font-weight: 600;">
+                                <i class="bi bi-clock-history me-2" style="font-size: 1.1rem;"></i>
+                                Case timeline
+                            </h5>
+                            <div id="study-timeline" class="tl-compact">
+                                {% for entry in views.timeline.entries %}
+                                {% set is_action = (entry.kind == 'action') %}
+                                {% set has_obligations = entry.fulfills_obligations or entry.violates_obligations or entry.raises_obligations %}
+                                {% set has_expand = entry.description or has_obligations %}
+                                <div class="tl-compact-node {{ 'tl-action' if is_action else 'tl-event' }} {{ 'tl-has-expand' if has_expand else '' }}"
+                                     {% if has_expand %}data-bs-toggle="collapse" data-bs-target="#study-tl-entry-{{ loop.index }}" role="button" aria-expanded="false"{% endif %}>
+                                    <span class="tl-compact-icon">
+                                        {% if is_action %}<i class="bi bi-person-walking"></i>
+                                        {% else %}<i class="bi bi-lightning"></i>{% endif %}
+                                    </span>
+                                    <span class="tl-compact-seq">{{ loop.index }}</span>
+                                    <span class="tl-compact-label"><strong>{{ entry.label }}</strong></span>
+                                    {% if is_action and entry.agent %}
+                                        {# Prefer the split-out per-event role;
+                                           fall back to splitting the combined "Name (role)" agent string inline. #}
+                                        {% set _agent_split = entry.agent.split('(', 1) %}
+                                        {% set _agent_short = _agent_split[0]|trim %}
+                                        {% set _agent_role = entry.event_role_context if entry.event_role_context else ((_agent_split[1]|replace(')', ''))|trim if _agent_split|length > 1 else '') %}
+                                        <span class="tl-compact-agent text-muted">by
+                                            {% if _agent_role %}
+                                            <a class="char-mention" tabindex="0"
+                                               data-bs-toggle="popover" data-bs-trigger="focus hover"
+                                               data-bs-title="Role in this event"
+                                               data-bs-content="{{ _agent_role|escape }}">{{ _agent_short }}</a>
+                                            {% else %}
+                                            <span>{{ _agent_short }}</span>
+                                            {% endif %}
+                                        </span>
+                                    {% endif %}
+                                    {% if has_expand %}
+                                    <i class="bi bi-chevron-right tl-entry-chevron" style="font-size: 0.7rem;"></i>
+                                    {% endif %}
+                                    {% if entry.temporal_marker %}<span class="tl-compact-marker">{{ entry.temporal_marker }}</span>{% endif %}
+                                </div>
+
+                                {% if has_expand %}
+                                <div class="collapse tl-dp-collapse" id="study-tl-entry-{{ loop.index }}">
+                                    {% if entry.description %}
+                                    <div class="tl-description">{{ entry.description }}</div>
+                                    {% endif %}
+                                    {% if entry.raises_obligations %}
+                                    <div class="tl-obl-nest tl-raises">
+                                        <div class="tl-obl-header">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            <span>At stake ({{ entry.raises_obligations|length }})</span>
+                                        </div>
+                                        <ul class="tl-obl-list">
+                                            {% for o in entry.raises_obligations %}<li>{{ o }}</li>{% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    {% if entry.fulfills_obligations %}
+                                    <div class="tl-obl-nest tl-fulfills">
+                                        <div class="tl-obl-header">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                            <span>Fulfills ({{ entry.fulfills_obligations|length }})</span>
+                                        </div>
+                                        <ul class="tl-obl-list">
+                                            {% for o in entry.fulfills_obligations %}<li>{{ o }}</li>{% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                    {% if entry.violates_obligations %}
+                                    <div class="tl-obl-nest tl-violates">
+                                        <div class="tl-obl-header">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                            <span>Violates ({{ entry.violates_obligations|length }})</span>
+                                        </div>
+                                        <ul class="tl-obl-list">
+                                            {% for o in entry.violates_obligations %}<li>{{ o }}</li>{% endfor %}
+                                        </ul>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                                {% endfor %}
+                            </div>
+
+
+                            {% else %}
+                            <p class="text-muted">No temporal extraction available for this case.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {{ likert_block('Timeline', TIMELINE_ITEMS, existing_eval, 'Rate how well this kind of view helped you understand the case.') }}
+
+                    <div class="view-footer-nav">
+                        <button type="button" class="btn btn-outline-secondary" onclick="activateViewTab('narrative-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous: Narrative
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="activateViewTab('qc-tab')">
+                            Next: Conclusions <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Q&C View -->
+                <div class="tab-pane fade" id="qc-pane">
+                    <div class="segue-card segue-qc">
+                        <div class="segue-caption">View 3 of 5: Conclusions</div>
+                        <strong>The sequence raises ethical questions.</strong> This view pairs each board question with its conclusion. A group of analytical questions under each one raises additional angles the Board did not directly answer.
+                    </div>
+                    <div class="view-card card">
+                        <div class="card-header">
+                            <span>Conclusions</span>
+                        </div>
+                        <div class="card-body view-content">
+                            <div class="instruction-box">
+                                <button class="instruction-header" type="button" data-bs-toggle="collapse" data-bs-target="#instr-qc" aria-expanded="true" aria-controls="instr-qc">
+                                    <span>Instructions</span>
+                                    <i class="bi bi-chevron-up instruction-chevron"></i>
+                                </button>
+                                <div class="collapse show" id="instr-qc">
+                                    <div class="instruction-body">A <strong>board question</strong> is one the Board of Ethical Review (BER) explicitly addressed. Each is paired with a <strong>conclusion</strong> stating the Board&rsquo;s ruling. <strong>Analytical questions</strong> raise additional angles the case implies but the Board did not directly answer. They give a future case reviewer other angles to consider when applying this case as precedent.</div>
+                                </div>
+                            </div>
+
+                            {% if views.qc.board_questions %}
+                            {% for bq in views.qc.board_questions %}
+                            {% set bq_num = bq.number|replace('Question_', '') %}
+                            {% set analytical_subs = views.qc.analytical_by_parent.get(bq.number, []) %}
+                            {% set theory_subs = views.qc.theory_by_parent.get(bq.number, []) %}
+                            {% set all_subs = analytical_subs + theory_subs %}
+                            {# ── Board Question card ── #}
+                            <div class="qc-board-question">
+                                <div class="card">
+                                    <div class="card-header d-flex align-items-center py-2">
+                                        <span class="badge bg-primary me-2">Board</span>
+                                        <strong class="flex-grow-1">Board question {{ bq_num }}</strong>
+                                    </div>
+                                    <div class="card-body py-2">
+                                        <p class="mb-2">{{ bq.question_text }}</p>
+
+                                        {# Board's conclusion(s): paired prominently with the question.
+                                           Filter strictly to conclusion_type='board'. Falling back to
+                                           analytical commentaries when no board conclusion was
+                                           extracted would let LLM-authored text appear under the
+                                           "Board conclusion" badge. If no board conclusion exists, show
+                                           a small note instead; the actual reasoning is in the
+                                           Discussion section revealed at Wrap-up. #}
+                                        {% set board_conclusions = bq.linked_conclusions | selectattr('conclusion_type', 'equalto', 'board') | list %}
+                                        {% if board_conclusions %}
+                                        {% for c in board_conclusions %}
+                                        <div class="qc-conclusion">
+                                            <div class="d-flex align-items-start">
+                                                <span class="qc-conclusion-arrow"><i class="bi bi-arrow-return-right"></i></span>
+                                                <div>
+                                                    <span class="badge bg-success me-1" style="font-size: 0.65rem;">Board conclusion</span>
+                                                    <span class="small">{{ c.text }}</span>
+                                                    {% if c.cited_provisions %}
+                                                    <div class="mt-1">
+                                                        {% for prov in c.cited_provisions %}
+                                                        {% set prov_text = views.qc.provision_text_lookup.get(prov, '') %}
+                                                        <span class="badge bg-primary provision-badge"
+                                                              style="font-size: 0.6rem;"
+                                                              tabindex="0"
+                                                              data-bs-toggle="popover"
+                                                              data-bs-trigger="focus hover"
+                                                              data-bs-title="NSPE Code {{ prov }}"
+                                                              data-bs-content="{{ prov_text|escape if prov_text else 'Provision text not available for this case.' }}">{{ prov }}</span>
+                                                        {% endfor %}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                        {% else %}
+                                        <p class="small text-muted fst-italic mb-2">The Board did not provide a conclusion specific to this question. The Discussion section in the Wrap-up step covers the Board&rsquo;s reasoning across all questions.</p>
+                                        {% endif %}
+
+                                        {# Analytical sub-questions, each paired with its own
+                                           linked analytical conclusion (when present). One toggle. #}
+                                        {% if all_subs %}
+                                        <div class="mt-3">
+                                            <a class="qc-sub-toggle text-decoration-none" data-bs-toggle="collapse"
+                                               href="#qc-sub-{{ bq_num }}" role="button" aria-expanded="false">
+                                                <i class="bi bi-chevron-right me-1 qc-sub-chevron"></i>
+                                                Show {{ all_subs|length }} analytical question{{ 's' if all_subs|length != 1 }}
+                                            </a>
+                                            <div class="collapse" id="qc-sub-{{ bq_num }}">
+                                                <div class="qc-sub-questions">
+                                                    {% for type_key, type_label in [('implicit', 'Implicit'), ('principle_tension', 'Principle tension'), ('theoretical', 'Theoretical'), ('counterfactual', 'Counterfactual')] %}
+                                                    {% set typed_subs = all_subs | selectattr('question_type', 'equalto', type_key) | list %}
+                                                    {% if typed_subs %}
+                                                    <h6 class="qc-sub-group-header"><span class="qc-sub-type-chip qc-type-{{ type_key }}">{{ type_label }}</span> <span class="text-muted">({{ typed_subs|length }})</span></h6>
+                                                    {% for sq in typed_subs %}
+                                                    <div class="qc-sub-question">
+                                                        <p class="small mb-1">{{ sq.question_text }}</p>
+                                                        {% for c in sq.linked_conclusions %}
+                                                        <div class="qc-conclusion qc-conclusion-analytical">
+                                                            <div class="d-flex align-items-start">
+                                                                <span class="qc-conclusion-arrow"><i class="bi bi-arrow-return-right"></i></span>
+                                                                <div>
+                                                                    <span class="badge bg-secondary me-1" style="font-size: 0.6rem;">Analytical</span>
+                                                                    <span class="small">{{ c.text }}</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        {% endfor %}
+                                                    </div>
+                                                    {% endfor %}
+                                                    {% endif %}
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                            {% if views.qc.cross_cutting %}
+                            <div class="qc-cross-cutting mt-4">
+                                <h6><i class="bi bi-collection me-1"></i>Cross-cutting analytical questions ({{ views.qc.cross_cutting|length }})</h6>
+                                <p class="section-helper">These questions consider the case as a whole rather than a specific board question above.</p>
+                                <a class="qc-sub-toggle text-decoration-none" data-bs-toggle="collapse"
+                                   href="#qc-cross-cutting" role="button" aria-expanded="false">
+                                    <i class="bi bi-chevron-right me-1 qc-sub-chevron"></i>
+                                    Show {{ views.qc.cross_cutting|length }} cross-cutting question{{ 's' if views.qc.cross_cutting|length != 1 }}
+                                </a>
+                                <div class="collapse" id="qc-cross-cutting">
+                                    <div class="qc-sub-questions">
+                                        {% for type_key, type_label in [('implicit', 'Implicit'), ('principle_tension', 'Principle tension'), ('theoretical', 'Theoretical'), ('counterfactual', 'Counterfactual')] %}
+                                        {% set typed_subs = views.qc.cross_cutting | selectattr('question_type', 'equalto', type_key) | list %}
+                                        {% if typed_subs %}
+                                        <h6 class="qc-sub-group-header"><span class="qc-sub-type-chip qc-type-{{ type_key }}">{{ type_label }}</span> <span class="text-muted">({{ typed_subs|length }})</span></h6>
+                                        {% for sq in typed_subs %}
+                                        <div class="qc-sub-question">
+                                            <p class="small mb-1">{{ sq.question_text }}</p>
+                                            {% for c in sq.linked_conclusions %}
+                                            <div class="qc-conclusion qc-conclusion-analytical">
+                                                <div class="d-flex align-items-start">
+                                                    <span class="qc-conclusion-arrow"><i class="bi bi-arrow-return-right"></i></span>
+                                                    <div>
+                                                        <span class="badge bg-secondary me-1" style="font-size: 0.6rem;">Analytical</span>
+                                                        <span class="small">{{ c.text }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        {% endfor %}
+                                        {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            {% else %}
+                            <p class="text-muted">No questions extracted for this case.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {{ likert_block('Q&C', QC_ITEMS, existing_eval, 'Rate how well this kind of view helped you understand the case.') }}
+
+                    <div class="view-footer-nav">
+                        <button type="button" class="btn btn-outline-secondary" onclick="activateViewTab('timeline-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous: Timeline
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="activateViewTab('decisions-tab')">
+                            Next: Decisions <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Decisions View -->
+                <div class="tab-pane fade" id="decisions-pane">
+                    <div class="segue-card segue-decisions">
+                        <div class="segue-caption">View 4 of 5: Decisions</div>
+                        <strong>At each decision point the professional could have chosen differently.</strong> This view shows the options considered, the argument structure for and against each, and the Board's chosen option. Click any decision to read its full detail.
+                    </div>
+                    <div class="view-card card">
+                        <div class="card-header">
+                            <span>Decisions View</span>
+                        </div>
+                        <div class="card-body view-content">
+                            <div class="instruction-box">
+                                <button class="instruction-header" type="button" data-bs-toggle="collapse" data-bs-target="#instr-decisions" aria-expanded="true" aria-controls="instr-decisions">
+                                    <span>Instructions</span>
+                                    <i class="bi bi-chevron-up instruction-chevron"></i>
+                                </button>
+                                <div class="collapse show" id="instr-decisions">
+                                    <div class="instruction-body">A <strong>decision point</strong> is a moment at which the professional could have chosen otherwise. Each decision card shows the full question, the <strong>options</strong> considered (with the Board&rsquo;s choice marked), and the <strong>argument structure</strong> for and against the choice. The argument structure includes <strong>warrants</strong> that support the choice, <strong>rebuttals</strong> that challenge it, and <strong>grounds</strong> drawn from the case facts. Together these give a future case reviewer alternatives to weigh and reasoning to test when applying this case as precedent.</div>
+                                </div>
+                            </div>
+                            {# Decision card macro: same body used by the top-5 default
+                               loop and the "Show all" expander. The dp_id namespaces
+                               the collapse target so top-5 and rest cards do not
+                               share IDs. #}
+                            {% macro decision_card(dec, dp_id, ordinal) %}
+                            <div class="dp-card">
+                                {# Collapsed header #}
+                                {% set opts = dec.options or dec.alternatives or [] %}
+                                <div class="dp-header" data-bs-toggle="collapse"
+                                     data-bs-target="#dp-body-{{ dp_id }}" role="button"
+                                     aria-expanded="false" aria-controls="dp-body-{{ dp_id }}">
+                                    <i class="bi bi-chevron-right dp-chevron"></i>
+                                    <span class="badge bg-primary" style="font-size: 0.7rem;">{{ dec.focus_id or 'DP' ~ ordinal }}</span>
+                                    <span class="small flex-grow-1" style="min-width: 0;">
+                                        {{ dec.description or dec.decision_question }}
+                                    </span>
+                                </div>
+
+                                {# Expanded body #}
+                                <div class="collapse" id="dp-body-{{ dp_id }}">
+                                    <div class="dp-body border border-top-0 rounded-bottom">
+                                        {# Full decision question #}
+                                        <p class="small mb-2">{{ dec.decision_question or dec.description }}</p>
+
+                                        {# Options with board choice #}
+                                        {% if opts %}
+                                        <div class="mb-2">
+                                            <small class="fw-semibold text-muted d-block mb-1">Options considered:</small>
+                                            {% for opt in opts %}
+                                            {% set is_chosen = opt.is_board_choice if opt.is_board_choice is defined else false %}
+                                            <div class="dp-option {{ 'dp-option-chosen' if is_chosen }}">
+                                                <div class="d-flex align-items-start">
+                                                    {% if is_chosen %}
+                                                    <i class="bi bi-check-circle-fill text-success me-2 mt-1" style="flex-shrink: 0;"></i>
+                                                    {% else %}
+                                                    <i class="bi bi-circle text-muted me-2 mt-1" style="flex-shrink: 0;"></i>
+                                                    {% endif %}
+                                                    <div>
+                                                        {% if opt.option_id %}<span class="badge bg-secondary me-1" style="font-size: 0.6rem;">{{ opt.option_id }}</span>{% endif %}
+                                                        <span>{{ opt.description if opt.description is defined else opt }}</span>
+                                                        {% if is_chosen %}<span class="badge bg-success ms-1" style="font-size: 0.6rem;">Board's choice</span>{% endif %}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+
+                                        {# Toulmin argument summary -- handle both flat keys
+                                           (toulmin_warrants) and nested object (toulmin.warrants_summary) #}
+                                        {% set tw = dec.toulmin_warrants or (dec.toulmin.warrants_summary if dec.toulmin is mapping else '') %}
+                                        {% set tr = dec.toulmin_rebuttals or (dec.toulmin.rebuttals_summary if dec.toulmin is mapping else '') %}
+                                        {% set td = dec.toulmin_data or (dec.toulmin.data_summary if dec.toulmin is mapping else '') %}
+                                        {% if tw or tr or td %}
+                                        <div class="mt-2">
+                                            <small class="fw-semibold text-muted d-block mb-1">Argument structure:</small>
+                                            {% if tw %}
+                                            <div class="dp-toulmin-card dp-toulmin-warrants">
+                                                <div class="d-flex align-items-start">
+                                                    <i class="bi bi-check-circle text-success me-2 mt-1" style="flex-shrink: 0;"></i>
+                                                    <div>
+                                                        <strong class="small">Warrants</strong>
+                                                        <p class="mb-0 small text-muted mt-1">{{ tw }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if tr %}
+                                            <div class="dp-toulmin-card dp-toulmin-rebuttals">
+                                                <div class="d-flex align-items-start">
+                                                    <i class="bi bi-x-circle text-danger me-2 mt-1" style="flex-shrink: 0;"></i>
+                                                    <div>
+                                                        <strong class="small">Rebuttals</strong>
+                                                        <p class="mb-0 small text-muted mt-1">{{ tr }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                            {% if td %}
+                                            <div class="dp-toulmin-card dp-toulmin-grounds">
+                                                <div class="d-flex align-items-start">
+                                                    <i class="bi bi-file-earmark-text text-primary me-2 mt-1" style="flex-shrink: 0;"></i>
+                                                    <div>
+                                                        <strong class="small">Grounds</strong>
+                                                        <p class="mb-0 small text-muted mt-1">{{ td }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endif %}
+                                        </div>
+                                        {% endif %}
+
+                                        {# Obligations in tension (if present) #}
+                                        {% if dec.obligation_label or dec.constraint_label %}
+                                        <div class="mt-2">
+                                            {% if dec.obligation_label %}
+                                            <span class="entity-badge badge onto-type-obligation">{{ dec.obligation_label }}</span>
+                                            {% endif %}
+                                            {% if dec.constraint_label %}
+                                            <span class="entity-badge badge onto-type-constraint">{{ dec.constraint_label }}</span>
+                                            {% endif %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endmacro %}
+
+                            {% set TOP_N = 5 %}
+                            {% set top_decs = views.decisions.decisions[:TOP_N] %}
+                            {% set rest_decs = views.decisions.decisions[TOP_N:] %}
+
+                            {% for dec in top_decs %}
+                                {{ decision_card(dec, 'top-' ~ loop.index, loop.index) }}
+                            {% else %}
+                            <p class="text-muted">No decision points extracted for this case.</p>
+                            {% endfor %}
+
+                            {% if rest_decs %}
+                            <a class="narrative-section-toggle text-decoration-none mt-2 mb-2 d-inline-flex align-items-center"
+                               data-bs-toggle="collapse" href="#decisions-rest-section"
+                               role="button" aria-expanded="false">
+                                <i class="bi bi-chevron-right me-1 narrative-section-chevron"></i>
+                                <strong>Show all {{ views.decisions.decisions|length }} decision points</strong>
+                            </a>
+                            <div class="collapse" id="decisions-rest-section">
+                                {% for dec in rest_decs %}
+                                    {{ decision_card(dec, 'rest-' ~ loop.index, TOP_N + loop.index) }}
+                                {% endfor %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {{ likert_block('Decisions', DECS_ITEMS, existing_eval, 'Rate how well this kind of view helped you understand the case.') }}
+
+                    <div class="view-footer-nav">
+                        <button type="button" class="btn btn-outline-secondary" onclick="activateViewTab('qc-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous: Conclusions
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="activateViewTab('provisions-tab')">
+                            Next: Provisions <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. Provisions View (last: formal code grounding) -->
+                <div class="tab-pane fade" id="provisions-pane">
+                    <div class="segue-card segue-provisions">
+                        <div class="segue-caption">View 5 of 5: Provisions</div>
+                        <strong>Finally, anchor the analysis in the NSPE Code of Ethics.</strong> This view shows the <strong>provisions</strong> (the code sections) that apply to the case and the case elements each provision touches.
+                    </div>
                     <div class="view-card card">
                         <div class="card-header">
                             <span>Provisions View</span>
                             <span class="badge bg-primary">{{ views.provisions.count }} provisions</span>
                         </div>
                         <div class="card-body view-content">
-                            <p class="text-muted small">{{ views.provisions.description }}</p>
+                            <div class="instruction-box">
+                                <button class="instruction-header" type="button" data-bs-toggle="collapse" data-bs-target="#instr-provisions" aria-expanded="true" aria-controls="instr-provisions">
+                                    <span>Instructions</span>
+                                    <i class="bi bi-chevron-up instruction-chevron"></i>
+                                </button>
+                                <div class="collapse show" id="instr-provisions">
+                                    <div class="instruction-body">Each <strong>provision</strong> below is a section of the NSPE Code of Ethics that applies to this case (e.g., I.1, II.2.a). Beneath each provision are three case elements that illustrate the connection. Each element appears alongside a color-coded <strong>type chip</strong> identifying what kind of case element it is. Hover a type chip for its definition. Click <em>Show all mappings</em> for the complete list.</div>
+                                </div>
+                            </div>
                             {% for prov in views.provisions.provisions %}
-                            <div class="provision-item">
-                                <strong>{{ prov.code_section }}</strong>
-                                {% if prov.iao_label %}<span class="text-muted ms-2">{{ prov.iao_label }}</span>{% endif %}
-                                <p class="mb-1">{{ prov.provision_text }}</p>
+                            <div class="provision-card mb-3">
+                                <div class="provision-header">
+                                    <span class="provision-code">{{ prov.display_code or prov.code_section }}</span>
+                                    <span class="provision-text">{{ prov.provision_text }}</span>
+                                </div>
                                 {% if prov.case_excerpt %}
-                                <div class="small text-muted fst-italic">"{{ prov.case_excerpt|truncate(200) }}"</div>
+                                <div class="provision-excerpt">&ldquo;{{ prov.case_excerpt|truncate(200) }}&rdquo;</div>
                                 {% endif %}
-                                {% if prov.applies_to %}
-                                <div class="mt-1">
-                                    {% for entity in prov.applies_to %}
-                                    <span class="entity-badge badge bg-light text-dark">{{ entity }}</span>
+                                {% if prov.top_mappings %}
+                                {% set prov_id = 'prov-applies-' ~ loop.index %}
+                                <div class="provision-mappings">
+                                    <div class="provision-mappings-label">How this applies in the case{% if prov.applies_to|length > prov.top_mappings|length %} <span class="text-muted">(showing {{ prov.top_mappings|length }} of {{ prov.applies_to|length }})</span>{% endif %}</div>
+                                    {% for entity in prov.top_mappings %}
+                                    {% set etype = (entity.entity_type or 'entity')|lower %}
+                                    {% set _type_def = (views.provisions.type_definitions or {}).get(etype|title) %}
+                                    <div class="provision-mapping-row">
+                                        {% if _type_def %}
+                                        <span class="badge onto-type-{{ etype }} provision-mapping-type provision-type-chip"
+                                              data-bs-toggle="popover" data-bs-trigger="focus hover"
+                                              data-bs-title="{{ etype|title }}"
+                                              data-bs-content="{{ _type_def|e }}"
+                                              tabindex="0" role="button"
+                                              style="cursor: help;">{{ etype|title }}</span>
+                                        {% else %}
+                                        <span class="badge onto-type-{{ etype }} provision-mapping-type">{{ etype|title }}</span>
+                                        {% endif %}
+                                        <div class="provision-mapping-content">
+                                            <div class="provision-mapping-label">{{ entity.entity_label }}</div>
+                                            {% if entity.reasoning %}
+                                            <div class="provision-mapping-reasoning">{{ entity.reasoning }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
                                     {% endfor %}
                                 </div>
+                                {% if prov.applies_to|length > prov.top_mappings|length %}
+                                <a class="provision-show-all" data-bs-toggle="collapse"
+                                   href="#{{ prov_id }}-all" role="button" aria-expanded="false">
+                                    <i class="bi bi-chevron-right me-1 provision-chevron"></i>
+                                    Show all {{ prov.applies_to|length }} mappings
+                                </a>
+                                <div class="collapse" id="{{ prov_id }}-all">
+                                    <div class="provision-all-mappings">
+                                        {% set type_groups = namespace(data={}) %}
+                                        {% for entity in prov.applies_to %}
+                                            {% set etype = (entity.entity_type if entity is mapping else 'entity')|lower %}
+                                            {% if etype not in type_groups.data %}
+                                                {% set _ = type_groups.data.update({etype: []}) %}
+                                            {% endif %}
+                                            {% set _ = type_groups.data[etype].append(entity) %}
+                                        {% endfor %}
+                                        {% set type_order = ['obligation', 'action', 'state', 'constraint', 'principle', 'role', 'event', 'resource', 'capability', 'entity'] %}
+                                        {% for etype in type_order %}
+                                        {% if etype in type_groups.data %}
+                                        {% set entities = type_groups.data[etype] %}
+                                        {% set _type_def_g = (views.provisions.type_definitions or {}).get(etype|title) %}
+                                        <div class="provision-all-group">
+                                            <div class="provision-all-group-header">
+                                                {% if _type_def_g %}
+                                                <span class="badge onto-type-{{ etype }} provision-type-chip"
+                                                      data-bs-toggle="popover" data-bs-trigger="focus hover"
+                                                      data-bs-title="{{ etype|title }}"
+                                                      data-bs-content="{{ _type_def_g|e }}"
+                                                      tabindex="0" role="button"
+                                                      style="cursor: help;">{{ etype|title }}</span>
+                                                {% else %}
+                                                <span class="badge onto-type-{{ etype }}">{{ etype|title }}</span>
+                                                {% endif %}
+                                                <span class="text-muted small ms-1">({{ entities|length }})</span>
+                                            </div>
+                                            <ul class="provision-all-list">
+                                                {% for entity in entities %}
+                                                <li>
+                                                    <span class="provision-all-label">{{ entity.entity_label|default(entity, true) }}</span>
+                                                    {% if entity is mapping and entity.reasoning %}
+                                                    <div class="provision-all-reasoning">{{ entity.reasoning }}</div>
+                                                    {% endif %}
+                                                </li>
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                {% endif %}
                                 {% endif %}
                             </div>
                             {% else %}
@@ -325,483 +1523,116 @@
                             {% endfor %}
                         </div>
                     </div>
-                </div>
+                    {{ likert_block('Provisions', PROV_ITEMS, existing_eval, 'Rate how well this kind of view helped you understand the case.') }}
 
-                <!-- Questions View -->
-                <div class="tab-pane fade" id="questions-pane">
-                    <div class="view-card card">
-                        <div class="card-header">
-                            <span>Questions View</span>
-                            <span class="badge bg-purple" style="background: #6f42c1;">{{ views.questions.count }} questions</span>
-                        </div>
-                        <div class="card-body view-content">
-                            <p class="text-muted small">{{ views.questions.description }}</p>
-                            {% for q in views.questions.questions %}
-                            <div class="question-item">
-                                <strong>{{ q.number }}</strong>
-                                <span class="badge bg-secondary ms-2">{{ q.question_type }}</span>
-                                <p class="mb-1">{{ q.question_text }}</p>
-                                {% if q.linked_conclusions %}
-                                <div class="mt-2 ps-3 border-start border-success">
-                                    <small class="text-muted">Linked Conclusions:</small>
-                                    {% for c in q.linked_conclusions %}
-                                    <p class="mb-1 small">{{ c.text|truncate(200) }}</p>
-                                    {% endfor %}
-                                </div>
-                                {% endif %}
-                            </div>
-                            {% else %}
-                            <p class="text-muted">No questions extracted for this case.</p>
-                            {% endfor %}
+                    <div class="view-footer-nav">
+                        <button type="button" class="btn btn-outline-secondary" onclick="activateViewTab('decisions-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous: Decisions
+                        </button>
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="small text-muted" id="views-gate-hint">
+                                <i class="bi bi-info-circle me-1"></i> Rate all five views to continue.
+                            </span>
+                            <button type="button" class="btn btn-primary" id="continue-to-comprehension-btn" disabled title="Rate all five views to continue" onclick="goToStep('comprehension')">
+                                Continue to Reflection <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
                         </div>
                     </div>
-                </div>
-
-                <!-- Decisions View -->
-                <div class="tab-pane fade" id="decisions-pane">
-                    <div class="view-card card">
-                        <div class="card-header">
-                            <span>Decisions View</span>
-                            <span class="badge" style="background: #fd7e14;">{{ views.decisions.count }} decision points</span>
-                        </div>
-                        <div class="card-body view-content">
-                            <p class="text-muted small">{{ views.decisions.description }}</p>
-                            {% for dec in views.decisions.decisions %}
-                            <div class="decision-item">
-                                <strong>{{ dec.focus_id or 'Decision Point' }}</strong>
-                                <p class="mb-1">{{ dec.description or dec.decision_question }}</p>
-                                {% if dec.obligations_in_tension %}
-                                <div class="mt-1">
-                                    <small class="text-muted">Obligations in tension:</small>
-                                    {% for ob in dec.obligations_in_tension %}
-                                    <span class="entity-badge badge bg-warning text-dark">{{ ob }}</span>
-                                    {% endfor %}
-                                </div>
-                                {% endif %}
-                                {% if dec.alternatives %}
-                                <div class="mt-2">
-                                    <small class="text-muted">Alternatives:</small>
-                                    <ul class="mb-0 small">
-                                        {% for alt in dec.alternatives %}
-                                        {% if loop.index <= 3 %}
-                                        <li>{{ alt if alt is string else alt.description }}</li>
-                                        {% endif %}
-                                        {% endfor %}
-                                    </ul>
-                                </div>
-                                {% endif %}
-                            </div>
-                            {% else %}
-                            <p class="text-muted">No decision points extracted for this case.</p>
-                            {% endfor %}
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Narrative View -->
-                <div class="tab-pane fade" id="narrative-pane">
-                    <div class="view-card card">
-                        <div class="card-header">
-                            <span>Narrative View</span>
-                        </div>
-                        <div class="card-body view-content">
-                            <p class="text-muted small">{{ views.narrative.description }}</p>
-
-                            {% if views.narrative.has_content %}
-                            {% if views.narrative.characters %}
-                            <h6>Characters</h6>
-                            <div class="mb-3">
-                                {% for char in views.narrative.characters %}
-                                <div class="mb-2 ps-3 border-start">
-                                    <strong>{{ char.name or char.role }}</strong>
-                                    {% if char.role_type %}<span class="badge bg-info">{{ char.role_type }}</span>{% endif %}
-                                    {% if char.motivation %}<p class="small mb-0">{{ char.motivation }}</p>{% endif %}
-                                </div>
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-
-                            {% if views.narrative.timeline %}
-                            <h6>Timeline</h6>
-                            <div class="mb-3">
-                                {% for event in views.narrative.timeline %}
-                                {% if loop.index <= 5 %}
-                                <div class="mb-2 ps-3 border-start">
-                                    {% if event.time %}<small class="text-muted">{{ event.time }}</small>{% endif %}
-                                    <p class="mb-0 small">{{ event.description or event.event }}</p>
-                                </div>
-                                {% endif %}
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-
-                            {% if views.narrative.scenarios %}
-                            <h6>Scenario Seeds</h6>
-                            <div class="mb-3">
-                                {% for scenario in views.narrative.scenarios %}
-                                {% if loop.index <= 2 %}
-                                <div class="mb-2 p-2 bg-light rounded small">{{ scenario.description or scenario }}</div>
-                                {% endif %}
-                                {% endfor %}
-                            </div>
-                            {% endif %}
-                            {% else %}
-                            <p class="text-muted">No narrative data extracted for this case.</p>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-3">
-                <button type="button" class="btn btn-outline-secondary" onclick="goToStep('facts')">
-                    <i class="bi bi-arrow-left me-1"></i> Back
-                </button>
-                <button type="button" class="btn btn-primary" onclick="goToStep('utility')">
-                    Continue to Utility Rating <i class="bi bi-arrow-right ms-1"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- STEP 3: UTILITY RATING -->
-        <div id="step-utility" class="step-content {% if current_step != 'utility' %}hidden-step{% endif %}">
-            <div class="card">
-                <div class="card-header bg-success text-white">
-                    <h5 class="mb-0"><i class="bi bi-star me-2"></i>View Utility Assessment</h5>
-                </div>
-                <div class="card-body">
-                    <p>Rate how well each synthesis view helped you understand this case. Use the scale from 1 (Strongly Disagree) to 7 (Strongly Agree).</p>
-
-                    <!-- Provisions View Utility -->
-                    <div class="likert-group">
-                        <h6 class="border-bottom pb-2"><i class="bi bi-book me-2"></i>Provisions View Utility</h6>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The code provision mapping helped me identify which professional standards apply to this case</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="prov_standards_identified" value="{{ i }}" {% if existing_eval and existing_eval.prov_standards_identified == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The connections between provisions and case facts were clear</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="prov_connections_clear" value="{{ i }}" {% if existing_eval and existing_eval.prov_connections_clear == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">This view helped me understand the normative foundation for evaluating the case</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="prov_normative_foundation" value="{{ i }}" {% if existing_eval and existing_eval.prov_normative_foundation == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Questions View Utility -->
-                    <div class="likert-group">
-                        <h6 class="border-bottom pb-2"><i class="bi bi-question-circle me-2"></i>Questions View Utility</h6>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The extracted questions helped me see the ethical issues at stake</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="ques_issues_visible" value="{{ i }}" {% if existing_eval and existing_eval.ques_issues_visible == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The structure of questions aided my understanding</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="ques_structure_aided" value="{{ i }}" {% if existing_eval and existing_eval.ques_structure_aided == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">This view helped me identify what a committee would need to deliberate</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="ques_deliberation_needs" value="{{ i }}" {% if existing_eval and existing_eval.ques_deliberation_needs == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Decisions View Utility -->
-                    <div class="likert-group">
-                        <h6 class="border-bottom pb-2"><i class="bi bi-signpost-split me-2"></i>Decisions View Utility</h6>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The decision points helped me understand the choices the professional faced</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="decs_choices_understood" value="{{ i }}" {% if existing_eval and existing_eval.decs_choices_understood == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The alternatives presented gave useful context for evaluation</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="decs_alternatives_context" value="{{ i }}" {% if existing_eval and existing_eval.decs_alternatives_context == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">This view helped me trace how the professional's actions related to their obligations</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="decs_actions_obligations" value="{{ i }}" {% if existing_eval and existing_eval.decs_actions_obligations == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Narrative View Utility -->
-                    <div class="likert-group">
-                        <h6 class="border-bottom pb-2"><i class="bi bi-journal-text me-2"></i>Narrative View Utility</h6>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The character profiles and timeline helped me understand the situation</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="narr_situation_understood" value="{{ i }}" {% if existing_eval and existing_eval.narr_situation_understood == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The relationship information clarified who was involved and how</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="narr_relationships_clear" value="{{ i }}" {% if existing_eval and existing_eval.narr_relationships_clear == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The sequence of events and decisions was clear</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="narr_sequence_clear" value="{{ i }}" {% if existing_eval and existing_eval.narr_sequence_clear == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-                    </div>
-
-                    <!-- Overall Utility -->
-                    <div class="likert-group">
-                        <h6 class="border-bottom pb-2"><i class="bi bi-check-circle me-2"></i>Overall Utility</h6>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The structured presentation helped me understand this case</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="overall_helped_understand" value="{{ i }}" {% if existing_eval and existing_eval.overall_helped_understand == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">The presentation surfaced considerations I might have missed reading only the facts</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="overall_surfaced_considerations" value="{{ i }}" {% if existing_eval and existing_eval.overall_surfaced_considerations == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-
-                        <div class="likert-item">
-                            <div class="likert-label">This type of structured synthesis would be useful for professional ethics deliberation</div>
-                            <div class="likert-scale">
-                                {% for i in range(1, 8) %}
-                                <label>
-                                    <input type="radio" name="overall_useful_deliberation" value="{{ i }}" {% if existing_eval and existing_eval.overall_useful_deliberation == i %}checked{% endif %} required>
-                                    <span class="scale-btn">{{ i }}</span>
-                                </label>
-                                {% endfor %}
-                            </div>
-                            <div class="scale-endpoints"><span>Strongly Disagree</span><span>Strongly Agree</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="button" class="btn btn-outline-secondary" onclick="goToStep('views')">
-                        <i class="bi bi-arrow-left me-1"></i> Back
-                    </button>
-                    <button type="button" class="btn btn-primary" onclick="goToStep('comprehension')">
-                        Continue to Comprehension Questions <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- STEP 4: COMPREHENSION QUESTIONS -->
+        <!-- STEP 3: REFLECTION (Overall view rating + 2 optional open prompts) -->
         <div id="step-comprehension" class="step-content {% if current_step != 'comprehension' %}hidden-step{% endif %}">
-            <div class="card">
-                <div class="card-header bg-info text-white">
-                    <h5 class="mb-0"><i class="bi bi-chat-text me-2"></i>Comprehension Questions</h5>
+            <p class="text-muted mb-2"><strong>Step 3 of 4: Reflection.</strong> Three rating items about the five views as a whole, followed by two optional open prompts.</p>
+
+            {# Overall view rating: two first-person items about the participant's
+               own comprehension, plus a third item rendered under a separate
+               "Perceived professional utility" heading. The third item lives in
+               likert_items.OVERALL_ITEMS[2]; rendering it in its own block keeps
+               the scale's internal consistency (items 1-2 are self-anchored)
+               while still collecting the third measure. Both sub-cards stay
+               inside #overall-panel so the gate logic (paneRatedCount, which
+               requires 3 of 3) and the form column mapping are unchanged. #}
+            <div class="card mb-3" id="overall-panel">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-clipboard-check me-2"></i>Overall view rating</h5>
                 </div>
                 <div class="card-body">
-                    <div class="withheld-notice mb-4">
-                        <i class="bi bi-exclamation-triangle me-2"></i>
-                        <strong>Important:</strong> Answer these questions based on your understanding from the case facts and synthesis views. The board's actual conclusions will be revealed after you submit your answers.
+                    <p class="text-muted small mb-3">Three short rating items: two about your own comprehension, one about professional utility.</p>
+                    {{ likert_block('Overall', OVERALL_ITEMS[:2], existing_eval, 'Rate the five views as a whole.') }}
+
+                    <hr class="my-4">
+                    <h6 class="fw-bold mt-3"><i class="bi bi-building me-2"></i>Perceived professional utility</h6>
+                    <p class="text-muted small mb-2">One short item about whether this kind of structured presentation would be useful beyond the participant&rsquo;s own reading of the case.</p>
+                    {{ likert_block('Overall-Utility', [OVERALL_ITEMS[2]], existing_eval, 'Rate the professional utility of this kind of structured presentation.') }}
+                </div>
+            </div>
+
+            <!-- Open reflection prompts (optional) -->
+            <div class="card mb-3">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-chat-text me-2"></i>Open reflections</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small mb-3">Two open-ended prompts about the views just rated.</p>
+
+                    <div class="mb-3">
+                        <label for="refl_most_useful_view" class="form-label fw-bold">Which view did you find most useful for understanding the case, and why? <span class="fw-normal text-muted ms-1">[Optional]</span></label>
+                        <textarea class="form-control" id="refl_most_useful_view" name="refl_most_useful_view" rows="3">{{ existing_eval.refl_most_useful_view if existing_eval and existing_eval.refl_most_useful_view else '' }}</textarea>
                     </div>
 
-                    <div class="comprehension-question">
-                        <label for="comp_main_tensions">What were the main ethical tensions in this case?</label>
-                        <textarea class="form-control" id="comp_main_tensions" name="comp_main_tensions" rows="3" required>{{ existing_eval.comp_main_tensions if existing_eval else '' }}</textarea>
-                    </div>
-
-                    <div class="comprehension-question">
-                        <label for="comp_relevant_provisions">Which code provisions are most relevant to this case?</label>
-                        <textarea class="form-control" id="comp_relevant_provisions" name="comp_relevant_provisions" rows="3" required>{{ existing_eval.comp_relevant_provisions if existing_eval else '' }}</textarea>
-                    </div>
-
-                    <div class="comprehension-question">
-                        <label for="comp_decision_points">What decision points did the professional face?</label>
-                        <textarea class="form-control" id="comp_decision_points" name="comp_decision_points" rows="3" required>{{ existing_eval.comp_decision_points if existing_eval else '' }}</textarea>
-                    </div>
-
-                    <div class="comprehension-question">
-                        <label for="comp_deliberation_factors">What factors would be most important for a committee deliberating this case?</label>
-                        <textarea class="form-control" id="comp_deliberation_factors" name="comp_deliberation_factors" rows="3" required>{{ existing_eval.comp_deliberation_factors if existing_eval else '' }}</textarea>
+                    <div class="mb-3">
+                        <label for="refl_changes" class="form-label fw-bold">What would you change about any of the views to make them more useful? <span class="fw-normal text-muted ms-1">[Optional]</span></label>
+                        <textarea class="form-control" id="refl_changes" name="refl_changes" rows="3">{{ existing_eval.refl_changes if existing_eval and existing_eval.refl_changes else '' }}</textarea>
                     </div>
                 </div>
-                <div class="card-footer">
-                    <button type="button" class="btn btn-outline-secondary" onclick="goToStep('utility')">
-                        <i class="bi bi-arrow-left me-1"></i> Back
-                    </button>
-                    <button type="button" class="btn btn-primary" onclick="goToStep('reveal')">
-                        Reveal Board Conclusions <i class="bi bi-arrow-right ms-1"></i>
+            </div>
+
+            <!-- Step 3 footer: gates on the 3 Overall items -->
+            <div class="d-flex justify-content-between align-items-center">
+                <button type="button" class="btn btn-outline-secondary" onclick="goToStep('views')">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Views
+                </button>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="small text-muted" id="reflection-gate-hint">
+                        <i class="bi bi-info-circle me-1"></i> Rate the three Overall items to continue.
+                    </span>
+                    <button type="submit" name="next_step" value="reveal"
+                            id="continue-to-wrapup-btn"
+                            formnovalidate class="btn btn-primary" disabled
+                            title="Rate the three Overall items to continue">
+                        Continue to Wrap-up <i class="bi bi-arrow-right ms-1"></i>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- STEP 5: REVEAL -->
+        <!-- STEP 4: WRAP-UP (BER conclusions + final reflection + Submit) -->
         <div id="step-reveal" class="step-content {% if current_step != 'reveal' %}hidden-step{% endif %}">
             <div class="card">
                 <div class="card-header bg-success text-white">
-                    <h5 class="mb-0"><i class="bi bi-eye me-2"></i>Board Conclusions Revealed</h5>
+                    <h5 class="mb-0"><i class="bi bi-eye me-2"></i>Wrap-up: Board Conclusions</h5>
                 </div>
                 <div class="card-body">
+                    <p class="text-muted"><strong>Step 4 of 4: Wrap-up.</strong> The NSPE Board of Ethical Review&rsquo;s published Discussion and Conclusions for this case are presented below.</p>
+
                     <div class="reveal-section mb-4" id="board-conclusions-container">
-                        <p class="text-muted">Loading board conclusions...</p>
+                        <p class="text-muted">Loading board conclusions&hellip;</p>
                     </div>
 
-                    <p class="lead">Compare your comprehension answers with the board's actual reasoning. How well did your understanding align?</p>
+                    <hr class="my-4">
+
+                    <div class="mb-3">
+                        <label for="refl_final" class="form-label fw-bold">After reading the Board&rsquo;s discussion and conclusions, are there aspects of the case the views did not adequately capture? <span class="fw-normal text-muted ms-1">[Optional]</span></label>
+                        <textarea class="form-control" id="refl_final" name="refl_final" rows="4">{{ existing_eval.refl_final if existing_eval and existing_eval.refl_final else '' }}</textarea>
+                    </div>
                 </div>
                 <div class="card-footer">
                     <button type="button" class="btn btn-outline-secondary" onclick="goToStep('comprehension')">
-                        <i class="bi bi-arrow-left me-1"></i> Back
+                        <i class="bi bi-arrow-left me-1"></i> Back to Reflection
                     </button>
-                    <button type="button" class="btn btn-primary" onclick="goToStep('alignment')">
-                        Continue to Alignment Assessment <i class="bi bi-arrow-right ms-1"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- STEP 6: ALIGNMENT -->
-        <div id="step-alignment" class="step-content {% if current_step != 'alignment' %}hidden-step{% endif %}">
-            <div class="card">
-                <div class="card-header bg-warning">
-                    <h5 class="mb-0"><i class="bi bi-bullseye me-2"></i>Alignment Self-Assessment</h5>
-                </div>
-                <div class="card-body">
-                    <p>After reviewing the board's conclusions, rate how well your comprehension aligned with their reasoning.</p>
-
-                    <div class="likert-item mb-4">
-                        <div class="likert-label fw-bold">How well did your answers align with the board's reasoning?</div>
-                        <div class="likert-scale">
-                            {% for i in range(1, 8) %}
-                            <label>
-                                <input type="radio" name="alignment_self_rating" value="{{ i }}" {% if existing_eval and existing_eval.alignment_self_rating == i %}checked{% endif %} required>
-                                <span class="scale-btn">{{ i }}</span>
-                            </label>
-                            {% endfor %}
-                        </div>
-                        <div class="scale-endpoints"><span>Not at all aligned</span><span>Fully aligned</span></div>
-                    </div>
-
-                    <div class="mb-4">
-                        <label for="alignment_reflection" class="form-label fw-bold">Reflect on any differences between your understanding and the board's conclusions:</label>
-                        <textarea class="form-control" id="alignment_reflection" name="alignment_reflection" rows="4">{{ existing_eval.alignment_reflection if existing_eval else '' }}</textarea>
-                    </div>
-                </div>
-                <div class="card-footer">
-                    <button type="button" class="btn btn-outline-secondary" onclick="goToStep('reveal')">
-                        <i class="bi bi-arrow-left me-1"></i> Back
-                    </button>
-                    <button type="submit" class="btn btn-success">
+                    <button type="submit" formnovalidate class="btn btn-success">
                         <i class="bi bi-check-lg me-1"></i> Submit Evaluation
                     </button>
                 </div>
@@ -809,199 +1640,13 @@
         </div>
     </form>
 </div>
+
+{% include "validation_study/_orientation_modal.html" %}
 {% endblock %}
 
 {% block scripts %}
 <script>
-    // Time tracking
-    let stepStartTime = Date.now();
-    let currentStepName = '{{ current_step }}';
-
-    function updateTimeTracking(fromStep) {
-        const elapsed = Date.now() - stepStartTime;
-        const fieldMap = {
-            'facts': 'time_facts_review',
-            'views': 'time_views_review',
-            'utility': 'time_utility_rating',
-            'comprehension': 'time_comprehension',
-            'alignment': 'time_alignment'
-        };
-        const field = document.getElementById(fieldMap[fromStep]);
-        if (field) {
-            const current = parseInt(field.value) || 0;
-            field.value = current + elapsed;
-        }
-        stepStartTime = Date.now();
-    }
-
-    function goToStep(stepName) {
-        // Update time tracking
-        updateTimeTracking(currentStepName);
-
-        // Hide all steps
-        document.querySelectorAll('.step-content').forEach(el => {
-            el.classList.add('hidden-step');
-        });
-
-        // Show target step
-        document.getElementById('step-' + stepName).classList.remove('hidden-step');
-
-        // Update step indicators
-        const steps = ['facts', 'views', 'utility', 'comprehension', 'reveal', 'alignment'];
-        const targetIndex = steps.indexOf(stepName);
-
-        document.querySelectorAll('.step-indicator .step').forEach((el, idx) => {
-            el.classList.remove('active', 'completed');
-            if (idx < targetIndex) {
-                el.classList.add('completed');
-            } else if (idx === targetIndex) {
-                el.classList.add('active');
-            }
-        });
-
-        currentStepName = stepName;
-
-        // Load board conclusions when reaching reveal step
-        if (stepName === 'reveal') {
-            loadBoardConclusions();
-        }
-
-        // Scroll to top
-        window.scrollTo(0, 0);
-    }
-
-    function loadBoardConclusions() {
-        const container = document.getElementById('board-conclusions-container');
-        fetch('{{ url_for("study.reveal_conclusions", case_id=document.id) }}')
-            .then(response => response.json())
-            .then(data => {
-                let html = '';
-                // Use pre-wrap only if content is not HTML
-                const contentStyle = data.is_html ? '' : 'style="white-space: pre-wrap;"';
-
-                if (data.discussion) {
-                    html += '<h6>Discussion</h6>';
-                    html += '<div class="mb-3 p-3 bg-white rounded board-content" ' + contentStyle + '>' + data.discussion + '</div>';
-                }
-
-                if (data.conclusion) {
-                    html += '<h6>Conclusion</h6>';
-                    html += '<div class="mb-3 p-3 bg-white rounded board-content" ' + contentStyle + '>' + data.conclusion + '</div>';
-                }
-
-                if (data.cited_provisions && data.cited_provisions.length > 0) {
-                    html += '<h6>Cited Provisions</h6>';
-                    html += '<ul class="mb-0">';
-                    data.cited_provisions.forEach(p => {
-                        const truncatedText = p.text.length > 100 ? p.text.substring(0, 100) + '...' : p.text;
-                        html += '<li><strong>' + p.code_section + '</strong>: ' + truncatedText + '</li>';
-                    });
-                    html += '</ul>';
-                }
-
-                if (!html) {
-                    html = '<p class="text-muted">Board conclusions not available for this case.</p>';
-                }
-
-                container.innerHTML = html;
-            })
-            .catch(err => {
-                container.innerHTML = '<p class="text-danger">Error loading conclusions: ' + err.message + '</p>';
-            });
-    }
-
-    // Format long facts paragraphs into readable chunks with expand/collapse
-    function setupFactsChunking() {
-        document.querySelectorAll('.facts-section .case-text-content').forEach(function(container) {
-            // Check if content is long enough to chunk (more than 800 chars)
-            const textContent = container.textContent || container.innerText;
-            if (textContent.length < 800) return;
-
-            // For HTML content, look for long paragraphs
-            const paragraphs = container.querySelectorAll('p');
-            if (paragraphs.length > 0) {
-                // If there are multiple paragraphs, show first few
-                if (paragraphs.length > 3) {
-                    const expandId = 'factsExpand_' + Math.random().toString(36).substr(2, 9);
-
-                    // Wrap paragraphs after the third in a collapse div
-                    const collapseDiv = document.createElement('div');
-                    collapseDiv.className = 'collapse';
-                    collapseDiv.id = expandId;
-
-                    for (let i = 3; i < paragraphs.length; i++) {
-                        collapseDiv.appendChild(paragraphs[i].cloneNode(true));
-                        paragraphs[i].remove();
-                    }
-
-                    container.appendChild(collapseDiv);
-
-                    // Add expand button
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'btn btn-sm btn-link facts-expand-btn p-0 mt-2';
-                    btn.setAttribute('data-bs-toggle', 'collapse');
-                    btn.setAttribute('data-bs-target', '#' + expandId);
-                    btn.innerHTML = '<i class="bi bi-chevron-down"></i> Show more (' + (paragraphs.length - 3) + ' more paragraphs)';
-                    container.appendChild(btn);
-
-                    // Toggle button text
-                    collapseDiv.addEventListener('show.bs.collapse', function() {
-                        btn.innerHTML = '<i class="bi bi-chevron-up"></i> Show less';
-                    });
-                    collapseDiv.addEventListener('hide.bs.collapse', function() {
-                        btn.innerHTML = '<i class="bi bi-chevron-down"></i> Show more (' + (paragraphs.length - 3) + ' more paragraphs)';
-                    });
-                }
-            } else {
-                // For plain text without paragraphs, split on sentences
-                const html = container.innerHTML;
-                const sentences = html.split(/\.(?=\s+[A-Z])/);
-                if (sentences.length > 5) {
-                    const expandId = 'factsExpand_' + Math.random().toString(36).substr(2, 9);
-                    const previewSentences = sentences.slice(0, 4).join('. ') + '.';
-                    const remainingSentences = sentences.slice(4);
-
-                    // Group remaining sentences into paragraphs
-                    const remainingParagraphs = [];
-                    for (let i = 0; i < remainingSentences.length; i += 3) {
-                        const chunk = remainingSentences.slice(i, i + 3).join('. ');
-                        remainingParagraphs.push(chunk + (chunk.endsWith('.') ? '' : '.'));
-                    }
-
-                    container.innerHTML = `
-                        <p class="mb-2">${previewSentences.trim()}</p>
-                        <div class="collapse" id="${expandId}">
-                            ${remainingParagraphs.map(p => '<p class="mb-3">' + p.trim() + '</p>').join('')}
-                        </div>
-                        <button class="btn btn-sm btn-link facts-expand-btn p-0" type="button"
-                                data-bs-toggle="collapse" data-bs-target="#${expandId}">
-                            <i class="bi bi-chevron-down"></i> Show more (${remainingSentences.length} more sentences)
-                        </button>
-                    `;
-
-                    const collapseEl = document.getElementById(expandId);
-                    if (collapseEl) {
-                        const btn = container.querySelector('button');
-                        collapseEl.addEventListener('show.bs.collapse', function() {
-                            btn.innerHTML = '<i class="bi bi-chevron-up"></i> Show less';
-                        });
-                        collapseEl.addEventListener('hide.bs.collapse', function() {
-                            btn.innerHTML = '<i class="bi bi-chevron-down"></i> Show more (' + remainingSentences.length + ' more sentences)';
-                        });
-                    }
-                }
-            }
-        });
-    }
-
-    // Initialize on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        // Set initial step
-        goToStep('{{ current_step }}');
-
-        // Set up facts chunking for readability
-        setupFactsChunking();
-    });
+    window.CASE_EVALUATION = { currentStepName: '{{ current_step }}', revealConclusionsUrl: '{{ url_for("study.reveal_conclusions", case_id=document.id) }}' };
 </script>
+<script src="{{ url_for('static', filename='js/validation_study/case_evaluation.js') }}"></script>
 {% endblock %}

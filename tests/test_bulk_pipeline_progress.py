@@ -1,6 +1,7 @@
 """Tests for bulk pipeline progress (Phase 6a)."""
 
 import pytest
+from datetime import datetime, UTC
 from unittest.mock import patch, MagicMock
 from app.services.pipeline_state_manager import (
     get_bulk_progress,
@@ -126,7 +127,7 @@ class TestGetBulkProgress:
         mock_run.id = 99
         mock_run.status = 'running'
         mock_run.current_step = 'step4_qc'
-        mock_run.created_at = None
+        mock_run.updated_at = datetime.now(UTC).replace(tzinfo=None)
         mock_run_cls.query.filter.return_value.order_by.return_value.all.return_value = [mock_run]
 
         result = get_bulk_progress([3])

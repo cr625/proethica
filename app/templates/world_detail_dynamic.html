@@ -3,78 +3,7 @@
 {% block title %}{{ world.name }} - ProEthica{% endblock %}
 
 {% block styles %}
-<style>
-    .entity-card {
-        margin-bottom: 15px;
-    }
-
-    .entity-list {
-        max-height: 300px;
-        overflow-y: auto;
-    }
-
-    .nav-tabs .nav-item .nav-link {
-        color: #495057;
-    }
-
-    .nav-tabs .nav-item .nav-link.active {
-        font-weight: bold;
-        color: #007bff;
-    }
-
-    .tab-pane {
-        padding: 20px 0;
-    }
-
-    .entities-tab-content {
-        min-height: 300px;
-    }
-
-    .entity-item {
-        margin-bottom: 10px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-    }
-    .entity-item:hover {
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    .entity-item .card-header {
-        font-weight: 500;
-        background-color: #f8f9fa;
-    }
-    .entity-item .card-body {
-        padding: 10px 15px;
-    }
-    .empty-tab-message {
-        padding: 50px 0;
-        text-align: center;
-        color: #6c757d;
-    }
-
-    .tab-roles { border-color: #28a745 !important; }
-    .tab-roles.active { background-color: #28a74510 !important; }
-
-    .tab-conditions { border-color: #dc3545 !important; }
-    .tab-conditions.active { background-color: #dc354510 !important; }
-
-    .tab-events { border-color: #ffc107 !important; }
-    .tab-events.active { background-color: #ffc10710 !important; }
-
-    .tab-capabilities { border-color: #17a2b8 !important; }
-    .tab-capabilities.active { background-color: #17a2b810 !important; }
-
-    .tab-resources { border-color: #6610f2 !important; }
-    .tab-resources.active { background-color: #6610f210 !important; }
-
-    .tab-actions { border-color: #fd7e14 !important; }
-    .tab-actions.active { background-color: #fd7e1410 !important; }
-
-    .entity-type-description {
-        font-size: 0.875rem;
-        color: #6c757d;
-        margin-bottom: 1rem;
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/world_detail_dynamic.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -102,16 +31,6 @@
                 </div>
             </a>
         </div>
-        <div class="col-md-4">
-            <a href="{{ url_for('worlds.world_guidelines', id=world.id) }}" class="text-decoration-none">
-                <div class="card text-center h-100">
-                    <div class="card-body">
-                        <h2 class="text-primary">{{ guidelines|length }}</h2>
-                        <p class="text-muted mb-0">Guidelines</p>
-                    </div>
-                </div>
-            </a>
-        </div>
         {% if entity_tabs and entity_tabs|sum(attribute='count') > 0 %}
         <div class="col-md-4">
             <div class="card text-center h-100">
@@ -135,9 +54,6 @@
                     <div class="row">
                         <div class="col-md-6">
                             <h6>Knowledge Base</h6>
-                            <a href="{{ url_for('worlds.world_guidelines', id=world.id) }}" class="btn btn-outline-primary btn-sm mb-2">
-                                <i class="bi bi-book"></i> Guidelines ({{ guidelines|length }})
-                            </a>
                             <a href="{{ url_for('cases.list_cases', world_id=world.id) }}" class="btn btn-outline-primary btn-sm mb-2">
                                 <i class="bi bi-briefcase"></i> Cases ({{ case_studies|length }})
                             </a>

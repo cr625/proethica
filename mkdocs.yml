@@ -1,12 +1,10 @@
 site_name: ProEthica Documentation
 site_description: User manual for ProEthica - Professional Ethics Analysis Tool
-site_author: Christopher B. Rauch
 site_url: https://proethica.org/docs
 
-# Repository
 repo_url: https://github.com/cr625/proethica
 repo_name: proethica
-edit_uri: edit/main/docs/
+# edit_uri: edit/main/docs/
 
 theme:
   name: material
@@ -49,6 +47,10 @@ plugins:
   - search:
       lang: en
 
+exclude_docs: |
+  assets/images/screenshots/entity-review-classes*.png
+  assets/images/screenshots/step5-*.png
+
 markdown_extensions:
   - admonition
   - pymdownx.details
@@ -65,17 +67,20 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Getting Started:
-      - Welcome: getting-started/welcome.md
+      - Read a Case: getting-started/welcome.md
       - Interface Overview: getting-started/first-login.md
   - Concepts:
       - Nine-Component Framework: concepts/nine-components.md
+      - Ontology-Guided Extraction: concepts/ontology-guided-extraction.md
       - Pipeline Terminology: concepts/terminology.md
       - Ontology Properties: concepts/ontology-properties.md
       - Color Scheme: concepts/color-scheme.md
   - Viewing:
+      - Case Corpus and Sources: viewing/case-corpus.md
       - Browsing Cases: viewing/browsing-cases.md
       - Viewing Extractions: viewing/viewing-extractions.md
       - Precedent Network: viewing/precedent-network.md
+      - Defeasibility View: viewing/defeasibility.md
       - Guidelines: viewing/guidelines.md
   - Analysis:
       - Running Extractions: analysis/running-extractions.md
@@ -85,16 +90,15 @@ nav:
   - Administration:
       - Overview: admin-guide/index.md
       - Prompt Editor: admin-guide/prompt-editor.md
-      - Validation Studies: admin-guide/validation-studies.md
       - Pipeline Management: admin-guide/pipeline-management.md
       - User Management: admin-guide/user-management.md
+      - Service Health: admin-guide/health-dashboard.md
       - Architecture: admin-guide/architecture.md
       - Installation: admin-guide/installation.md
       - Ontology Integration: admin-guide/ontology-integration.md
       - Production Server: admin-guide/production-server.md
       - Settings: admin-guide/settings.md
-  - Domain Setup:
-      - Overview: domain-setup/index.md
+  - References: references.md
   - "Back to ProEthica": "/"
 
 extra_css:

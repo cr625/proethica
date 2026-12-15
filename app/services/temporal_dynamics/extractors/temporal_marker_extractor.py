@@ -8,8 +8,8 @@ Uses LLM for extraction with optional dateutil validation.
 from typing import Dict, List
 import logging
 import os
+import re
 
-from model_config import ModelConfig
 
 logger = logging.getLogger(__name__)
 
@@ -36,17 +36,15 @@ def extract_temporal_markers_llm(facts: str, discussion: str, timeline_summary: 
 
     from datetime import datetime
 
-    # Initialize Anthropic client directly
+    # Provider from the powerful tier (context-free, for LangGraph use).
     try:
-        import anthropic
-        api_key = os.getenv('ANTHROPIC_API_KEY')
-        if not api_key:
-            raise RuntimeError("ANTHROPIC_API_KEY not found in environment")
-        llm_client = anthropic.Anthropic(api_key=api_key, timeout=180.0, max_retries=2)
-        logger.info("[Temporal Extractor] Initialized Anthropic client")
+        from app.services.llm.factory import get_tier_provider
+
+        provider = get_tier_provider('powerful')
+        logger.info(f"[Temporal Extractor] Initialized {provider.name} provider")
     except Exception as e:
-        logger.error(f"[Temporal Extractor] Failed to initialize LLM client: {e}")
-        raise RuntimeError(f"No LLM client available: {e}")
+        logger.error(f"[Temporal Extractor] Failed to initialize LLM provider: {e}")
+        raise RuntimeError(f"No LLM provider available: {e}")
 
     prompt = f"""You are analyzing an engineering ethics case to extract temporal information.
 
@@ -65,6 +63,11 @@ Extract all temporal information:
    - Example: "March 15, 2023", "9:00 AM", "Q3 2022"
    - Include context (surrounding sentence)
    - Type: absolute, relative, or approximate
+   - DO NOT treat a citation to a prior NSPE Board of Ethical Review case as a date. Forms
+     like "Case 18-10", "BER Case 96-8", "Case 93-3", or "BER 07-6" are precedent references,
+     NOT dates or times, even when introduced by "in" (e.g. "In BER Case 18-10, ..."). The
+     "NN-NN" in a case number is a docket identifier, not a month-day or year. Exclude all
+     such case citations from explicit_dates.
 
 2. **Temporal Phrases**: Relative time expressions
    - Example: "three weeks later", "before the meeting", "during construction"
@@ -101,7 +104,7 @@ Focus on precision. If unsure about a temporal marker, note it as "approximate" 
 JSON Response:"""
 
     # Record prompt in trace
-    model_name = ModelConfig.get_claude_model('default')
+    model_name = provider.model
     trace_entry = {
         'stage': 'temporal_markers',
         'timestamp': datetime.utcnow().isoformat(),
@@ -111,15 +114,15 @@ JSON Response:"""
 
     try:
         # Call LLM
-        # Streaming to prevent WSL2 TCP idle timeout
-        with llm_client.messages.stream(
-            model=model_name,
-            max_tokens=4000,
-            temperature=0.3,
+        # Streaming to prevent WSL2 TCP idle timeout.
+        # direct_call_params floors max_tokens at 16000 for thinking-by-default models
+        # (thinking spends from the same budget) and gates temperature; 4000 stays the
+        # requested floor input for non-thinking models.
+        response = provider.stream_complete(
             messages=[{"role": "user", "content": prompt}],
-        ) as stream:
-            response = stream.get_final_message()
-        response_text = response.content[0].text
+            max_tokens=4000, temperature=None, model=model_name,
+        )
+        response_text = response.text
 
         # Record response in trace
         trace_entry['response'] = response_text
@@ -143,6 +146,18 @@ JSON Response:"""
             llm_trace.append(trace_entry)
             raise ValueError("LLM did not return valid JSON for temporal markers")
 
+        # Deterministic backstop: drop any "explicit date" that is actually a BER/board case
+        # citation ("Case 18-10", "BER Case 96-8"). The "NN-NN" docket shape reads like a date
+        # to the model despite the prompt guard, and dateutil then chokes on it. Reuses the
+        # same precedent pattern the rest of the pipeline uses to drop phantom precedents.
+        markers = _drop_precedent_dates(markers)
+
+        # Allen evidence must be a verbatim span of the case: the model can place a
+        # parenthetical hedge inside the quote. A hedge is stripped
+        # and the span snapped to the case's characters; a relation whose evidence cannot be
+        # located in the case at all is dropped (logged).
+        markers = _ground_allen_evidence(markers, f"{facts}\n\n{discussion}")
+
         trace_entry['parsed_output'] = {
             'explicit_dates': len(markers.get('explicit_dates', [])),
             'temporal_phrases': len(markers.get('temporal_phrases', [])),
@@ -165,6 +180,70 @@ JSON Response:"""
             'durations': [],
             'allen_relations': []
         }
+
+
+def _drop_precedent_dates(markers: Dict) -> Dict:
+    """Remove explicit_dates whose value is a BER/board case citation (e.g. "Case 18-10",
+    "BER Case 96-8"). These are precedent docket numbers, not dates. Logs each drop (no
+    silent removal). Returns the same markers dict with explicit_dates filtered."""
+    from app.services.extraction.precedent_filter import is_precedent_reference
+
+    dates = markers.get('explicit_dates') or []
+    kept, dropped = [], []
+    for item in dates:
+        date_val = (item or {}).get('date', '') if isinstance(item, dict) else ''
+        if is_precedent_reference(date_val):
+            dropped.append(date_val)
+        else:
+            kept.append(item)
+    if dropped:
+        markers['explicit_dates'] = kept
+        logger.info("[Temporal Extractor] Dropped %d case-citation 'date(s)' (precedent refs, "
+                    "not dates): %s", len(dropped), ", ".join(dropped))
+    return markers
+
+
+_PARENTHETICAL_RE = re.compile(r"\s*\([^()]*\)")
+
+
+def _ground_allen_evidence(markers: Dict, case_text: str) -> Dict:
+    """Require each allen_relations[].evidence to be a verbatim span of the case text.
+
+    The evidence is snapped to the case's own characters when its tokens match (the token test
+    ignores punctuation and whitespace). When it does not match as written, a parenthetical the
+    model inserted into the quote (a hedge such as "(apparently)") is removed and the test
+    repeated. A relation whose evidence still matches nothing is dropped, since the evidence is
+    the relation's only grounding. Logs every repair and drop; returns the same markers dict."""
+    from app.services.extraction.quote_grounding import verbatim_span
+
+    rels = markers.get('allen_relations') or []
+    if not isinstance(rels, list) or not rels:
+        return markers
+    kept, dropped, repaired = [], [], 0
+    for rel in rels:
+        if not isinstance(rel, dict):
+            continue
+        evidence = str(rel.get('evidence') or '').strip()
+        span = verbatim_span(evidence, case_text) if evidence else None
+        if span is None and evidence:
+            stripped = _PARENTHETICAL_RE.sub('', evidence).strip()
+            if stripped and stripped != evidence:
+                span = verbatim_span(stripped, case_text)
+        if span is None:
+            dropped.append(rel)
+            continue
+        if span != evidence:
+            repaired += 1
+        rel['evidence'] = span
+        kept.append(rel)
+    if dropped or repaired:
+        markers['allen_relations'] = kept
+        logger.info("[Temporal Extractor] Allen evidence grounding: %d relation(s) snapped to the "
+                    "case text, %d dropped for evidence absent from the case: %s",
+                    repaired, len(dropped),
+                    "; ".join(f"{r.get('entity1')} {r.get('relation')} {r.get('entity2')}"
+                              for r in dropped) or "none")
+    return markers
 
 
 def validate_dates(temporal_markers: Dict) -> List[str]:

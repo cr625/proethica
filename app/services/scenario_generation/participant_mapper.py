@@ -3,7 +3,7 @@ Participant Mapper - Step 5 Stage 3
 
 Maps role entities to rich scenario participants with LLM enhancement.
 
-Implements participant mapping as described in CLAUDE.md:
+Implements participant mapping:
 - Extracts participant motivations from case context
 - Identifies ethical tensions each participant faces
 - Maps relationships between participants
@@ -150,7 +150,7 @@ class ParticipantMapper:
         Build LLM prompt for participant extraction.
 
         Uses short IDs instead of full URIs to avoid prompt bloat
-        (lesson from CLAUDE.md: URIs cause massive overhead).
+        (full URIs add substantial token overhead).
 
         Args:
             roles: List of role entities

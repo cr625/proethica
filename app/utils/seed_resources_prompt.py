@@ -1,0 +1,93 @@
+"""Authoritative seeder for the resources extraction prompt (facts + discussion passes).
+
+SINGLE SOURCE for the resources prompt; seeding deactivates any older pass-less ('all')
+resources row. Mirrors the reference module seed_obligations_prompt.py.
+
+The prompt TEXT lives in a SINGLE body prompts/resources.md, seeded to both the facts and discussion
+pass rows; the two differ only by the runtime {{ pass_directive }} slot (used_by is the Facts signal,
+cited_by the Discussion signal). The body references the ontology-derived slot {{ resource_schema }}
+(the controlled field contract read from the SHACL ResourceDefinitionShape) resolved at injection
+time by concept_ontology_slots(), plus the pipeline-supplied case/existing-entity variables. The
+shared METADATA (system prompt, output schema, documented variables, per-pass name/description) lives
+in prompts/resources_meta.json. This module wires them into ExtractionPromptTemplate rows, mirroring
+seed_obligations_prompt.py.
+
+Run: python -m app.utils.seed_resources_prompt [--replace]
+"""
+import json
+import logging
+import sys
+from pathlib import Path
+
+from app import db
+from app.models.extraction_prompt_template import ExtractionPromptTemplate
+
+logger = logging.getLogger(__name__)
+_DIR = Path(__file__).parent / "prompts"
+
+
+def seed_resources_prompt(replace_existing: bool = False):
+    """Seed the resources facts + discussion templates from the sidecar files. Idempotent: skips
+    existing unless replace_existing. Returns (created, updated, skipped)."""
+    meta = json.loads((_DIR / "resources_meta.json").read_text())
+    created = updated = skipped = 0
+
+    # Smoke test: the body references the ontology-derived {{ resource_schema }} slot (read from the
+    # SHACL ResourceDefinitionShape). Fail the seed loudly if it resolves empty (an unreadable shapes
+    # file or a missing shape), so the "{{ resource_schema }} renders to ''" failure cannot reach
+    # production silently; the schema-wire is caught at seed time, not at extraction time. pass_directive
+    # is checked alongside so a pass-split row never ships without its per-pass directive.
+    from app.services.prompt_variable_resolver import concept_ontology_slots
+    _required = ('resource_definition', 'resource_schema', 'pass_directive')
+    for st in meta["passes"]:
+        slots = concept_ontology_slots('resources', st)
+        missing = [k for k in _required if not slots.get(k)]
+        if missing:
+            raise RuntimeError(f"resources seed aborted: ontology slots empty for pass '{st}': {missing}")
+
+    # The resources prompt is pass-split (facts/discussion); deactivate any stale pass-less ('all')
+    # row so the live extractor does not fall back to it.
+    for legacy in ExtractionPromptTemplate.query.filter_by(
+            extraction_type='case', concept_type='resources', pass_type='all', is_active=True).all():
+        legacy.is_active = False
+        logger.info("Deactivated legacy resources 'all' template id %s", legacy.id)
+
+    for pass_type, p in meta["passes"].items():
+        template_text = (_DIR / p["template_file"]).read_text()
+        existing = ExtractionPromptTemplate.query.filter_by(
+            extraction_type='case', concept_type='resources', pass_type=pass_type, is_active=True).first()
+        if existing and not replace_existing:
+            logger.info("resources/%s already exists, skipping", pass_type)
+            skipped += 1
+            continue
+        t = existing or ExtractionPromptTemplate(
+            extraction_type='case', concept_type='resources', pass_type=pass_type,
+            is_active=True, created_by='seed_resources_prompt', version=0)
+        t.name = p["name"]
+        t.description = p["description"]
+        t.template_text = template_text
+        t.system_prompt = meta["system_prompt"]
+        t.output_schema = meta["output_schema"]
+        t.variable_builders = meta["variable_builders"]
+        t.variables_schema = meta["variable_builders"]
+        t.step_number = meta["step_number"]
+        t.domain = meta["domain"]
+        t.source_file = "app/utils/seed_resources_prompt.py"
+        t.version = (t.version or 0) + 1
+        if existing:
+            updated += 1
+            logger.info("Updated resources/%s -> v%s", pass_type, t.version)
+        else:
+            db.session.add(t)
+            created += 1
+            logger.info("Created resources/%s", pass_type)
+
+    db.session.commit()
+    logger.info("resources prompt seed: %d created, %d updated, %d skipped", created, updated, skipped)
+    return created, updated, skipped
+
+
+if __name__ == '__main__':
+    from app import create_app
+    with create_app().app_context():
+        seed_resources_prompt(replace_existing='--replace' in sys.argv)

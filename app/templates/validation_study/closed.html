@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Validation Study - ProEthica{% endblock %}
+
+{#
+  Shown for every participant route of the validation study while
+  VALIDATION_STUDY_OPEN is false (see app/routes/study/__init__.py).
+#}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card mt-5">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-clipboard-check text-muted" style="font-size: 2.5rem;"></i>
+                <h4 class="mt-3 mb-3">The validation study is closed</h4>
+                <p class="text-muted mb-4">
+                    The ProEthica validation study, in which participants rated the analysis
+                    views of NSPE Board of Ethical Review cases, has concluded and no longer
+                    accepts participants.
+                </p>
+                <p class="text-muted small mb-4">
+                    The case analyses that participants evaluated remain available in the
+                    case browser.
+                </p>
+                <a href="{{ url_for('index.index') }}" class="btn btn-primary">
+                    <i class="bi bi-house me-1"></i> Return to ProEthica
+                </a>
+                <a href="{{ url_for('cases.list_cases') }}" class="btn btn-outline-secondary ms-2">
+                    <i class="bi bi-collection me-1"></i> Browse cases
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

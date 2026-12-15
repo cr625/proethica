@@ -23,13 +23,15 @@ Usage:
     )
 """
 
+from typing import Optional
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from celery_config import get_celery
+from celery.exceptions import Ignore
 from app import db
 from app.models.pipeline_run import PipelineRun, PIPELINE_STATUS
 from app.models.document import Document
-from app.services.case_entity_storage_service import CaseEntityStorageService
+from app.services.entity.case_entity_storage_service import CaseEntityStorageService
 from datetime import datetime
 import logging
 import traceback
@@ -42,22 +44,56 @@ logger = logging.getLogger(__name__)
 celery = get_celery()
 
 
+@celery.task(bind=True, name='proethica.tasks.execute_case_dispatch')
+def execute_case_dispatch(self, run_id):
+    """Claim one delivery generation before invoking the existing extraction task."""
+    from app.models.pipeline_run import EXECUTING_RUN_STATUSES, UNCLAIMED_DISPATCH_STATUSES
+    from app.services.pipeline_state_manager.dispatch import dispatch_signature
+
+    task_id = self.request.id
+    run = PipelineRun.query.filter_by(id=run_id, celery_task_id=task_id).with_for_update().first()
+    if run is None or run.status not in UNCLAIMED_DISPATCH_STATUSES:
+        db.session.rollback()
+        raise Ignore()
+    task = dispatch_signature(run)
+    run.set_status(PIPELINE_STATUS['RUNNING'])
+    db.session.commit()
+
+    try:
+        return task.apply(task_id=task_id, throw=True).result
+    except Exception as error:
+        db.session.rollback()
+        run = PipelineRun.query.filter_by(id=run_id, celery_task_id=task_id).with_for_update().first()
+        if run and run.status in EXECUTING_RUN_STATUSES:
+            run.set_error(str(error), run.current_step)
+            db.session.commit()
+        raise
+
+
+@celery.task(name='proethica.tasks.recover_case_dispatches', ignore_result=True)
+def recover_case_dispatches():
+    from app.services.pipeline_state_manager.dispatch import recover_dispatches
+    return recover_dispatches()
+
+
 # Step 1: Pass 1 Extraction (roles, states, resources)
 STEP1_ENTITY_TYPES = ['roles', 'states', 'resources']
 
-# Step 2: Pass 2 Extraction (principles, obligations, constraints, capabilities)
-STEP2_ENTITY_TYPES = ['principles', 'obligations', 'constraints', 'capabilities']
 
-# Step 3: Pass 3 Extraction (actions and events separately)
-STEP3_ENTITY_TYPES = ['actions', 'events']
-
-
-def get_case_sections(case_id: int) -> dict:
+def get_case_sections(case_id: int, segment_precedents: bool = True) -> dict:
     """
     Get facts and discussion sections for a case.
 
+    The 'discussion' returned to the entity extractors (Step 1-3) has cited-precedent recaps
+    removed at the source (see app.services.extraction.discussion_segmenter): those recaps narrate
+    other cases' actors/scenarios and contaminate the present-case ontology, the worst form being
+    a precedent that shares the present case's engineer letter, which no downstream filter can
+    separate. The full discussion is preserved in 'discussion_full' for the legitimate
+    precedent-reference lane. Pass segment_precedents=False to get the raw discussion.
+
     Returns:
-        dict with 'facts' and 'discussion' keys containing section text
+        dict with 'facts', 'discussion' (present-case), 'discussion_full' (raw),
+        and 'precedent_recaps' keys
     """
     case = Document.query.get(case_id)
     if not case:
@@ -71,14 +107,108 @@ def get_case_sections(case_id: int) -> dict:
     if isinstance(facts, dict):
         facts = facts.get('text', '')
 
-    discussion = sections.get('discussion', '')
-    if isinstance(discussion, dict):
-        discussion = discussion.get('text', '')
+    discussion_section = sections.get('discussion', '')
+    if isinstance(discussion_section, dict):
+        discussion_text = discussion_section.get('text', '')
+        discussion_html = discussion_section.get('html', '')
+    else:
+        discussion_text = discussion_section
+        discussion_html = ''
 
-    return {
+    result = {
         'facts': facts,
-        'discussion': discussion
+        'discussion': discussion_text,
+        'discussion_full': discussion_text,
+        'precedent_recaps': [],
     }
+    if segment_precedents and discussion_html:
+        seg = _present_case_discussion(case, discussion_html, facts_text=facts)
+        if seg and seg.get('present_case_text'):
+            result['discussion'] = seg['present_case_text']
+            result['precedent_recaps'] = seg.get('precedent_recaps', [])
+    return result
+
+
+def _present_case_discussion(case, discussion_html: str, facts_text: str = '') -> Optional[dict]:
+    """Segment the discussion (cached per case in doc_metadata, keyed on the discussion HTML
+    hash and the segmenter version). Returns {'present_case_text', 'precedent_recaps', 'method'}
+    or None on failure.
+
+    The present case's engineer letters (from the facts) are handed to the segmenter as
+    sentence-level cues, so a recap paragraph that turns to "Engineer L" keeps that tail as
+    present-case text. The cache lives in a doc_metadata key SEPARATE from
+    sections_dual (which must never be mutated by the pipeline). Best-effort: a write failure
+    just means recomputation next call."""
+    import hashlib
+    from app.services.extraction.discussion_segmenter import SEGMENTATION_VERSION
+    src_hash = hashlib.md5(discussion_html.encode('utf-8')).hexdigest()[:16]
+    meta = case.doc_metadata or {}
+    cached = meta.get('discussion_segmentation')
+    if (isinstance(cached, dict) and cached.get('source_hash') == src_hash
+            and cached.get('segmenter_version') == SEGMENTATION_VERSION):
+        return cached
+
+    try:
+        from app.services.extraction.discussion_segmenter import segment_discussion
+        from app.services.extraction.precedent_filter import present_case_actor_letters
+        present_actors = [f"Engineer {letter}"
+                          for letter in sorted(present_case_actor_letters(facts_text))]
+        r = segment_discussion(discussion_html, present_actors=present_actors)
+    except Exception:
+        logger.warning("discussion segmentation failed for case %s; using full discussion",
+                       getattr(case, 'id', '?'), exc_info=True)
+        return None
+
+    entry = {
+        'source_hash': src_hash,
+        'segmenter_version': SEGMENTATION_VERSION,
+        'method': r.method,
+        'present_case_text': r.present_case_text,
+        'precedent_recaps': r.precedent_recaps,
+    }
+    try:
+        from sqlalchemy.orm.attributes import flag_modified
+        new_meta = dict(meta)
+        new_meta['discussion_segmentation'] = entry
+        case.doc_metadata = new_meta
+        flag_modified(case, 'doc_metadata')
+        db.session.commit()
+        logger.info("case %s discussion segmented (method=%s, %d recap span(s))",
+                    getattr(case, 'id', '?'), r.method, len(r.precedent_recaps))
+    except Exception:
+        db.session.rollback()
+        logger.debug("could not cache discussion segmentation for case %s",
+                     getattr(case, 'id', '?'), exc_info=True)
+    return entry
+
+
+def _case_individual_labels(case_id: int, extraction_type: str) -> list:
+    """Labels of the case's extracted individuals of one extraction type, in storage order,
+    without duplicates. Best-effort: an empty list on failure."""
+    try:
+        from app.models.temporary_rdf_storage import TemporaryRDFStorage
+        rows = TemporaryRDFStorage.query.filter(
+            TemporaryRDFStorage.case_id == case_id,
+            TemporaryRDFStorage.extraction_type == extraction_type,
+            TemporaryRDFStorage.storage_type == 'individual',
+        ).all()
+        labels = []
+        for r in rows:
+            label = (r.entity_label or '').strip()
+            if label and label not in labels:
+                labels.append(label)
+        return labels
+    except Exception:
+        logger.warning("could not load %s labels for case %s", extraction_type, case_id,
+                       exc_info=True)
+        return []
+
+
+def _case_state_labels(case_id: int) -> list:
+    """Labels of the case's extracted State individuals (Steps 1-2), the closed list the Step-3
+    happenings may initiate or terminate. Best-effort: an empty list disables the closed-list
+    check (the prompts then fall back to free state naming)."""
+    return _case_individual_labels(case_id, 'states')
 
 
 def run_extraction(case_text: str, case_id: int,
@@ -109,6 +239,9 @@ def run_extraction(case_text: str, case_id: int,
         concept_type=entity_type,
         section_type=section_type,
         step_number=step_number,
+        # The model call is recorded as an llm_query activity of the prompt's
+        # session; the pipeline declares itself as the origin.
+        origin='automated_pipeline',
     )
 
     return {
@@ -118,7 +251,7 @@ def run_extraction(case_text: str, case_id: int,
 
 
 def run_extraction_parallel(entity_types, case_text, case_id, section_type,
-                            step_number, max_workers=3):
+                            step_number, max_workers=3, text_by_type=None):
     """
     Run multiple entity type extractions in parallel using ThreadPoolExecutor.
 
@@ -132,16 +265,21 @@ def run_extraction_parallel(entity_types, case_text, case_id, section_type,
         section_type: 'facts' or 'discussion'
         step_number: Pipeline step number (1 or 2)
         max_workers: Number of parallel threads
+        text_by_type: Optional {entity_type: text} overriding case_text for that type (the
+            resources pass receives the full discussion, see
+            discussion_segmenter.section_text_for_concept)
 
     Returns:
         dict mapping entity_type -> extraction result dict
     """
     from flask import current_app
     app = current_app._get_current_object()
+    text_by_type = text_by_type or {}
 
     def _extract_in_context(et):
         with app.app_context():
-            return et, run_extraction(case_text, case_id, section_type, et, step_number)
+            return et, run_extraction(text_by_type.get(et, case_text), case_id, section_type,
+                                      et, step_number)
 
     results = {}
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -155,6 +293,28 @@ def run_extraction_parallel(entity_types, case_text, case_id, section_type,
                 logger.error(f"Parallel extraction failed for {entity_type}: {e}")
                 results[entity_type] = {'classes': 0, 'individuals': 0, 'error': str(e)}
     return results
+
+
+def _record_pass(run, activity_type, activity_name, result, plan=None,
+                 agent_name=None, agent_type='extraction_service'):
+    """Best-effort: record a non-LLM pipeline pass (reconciliation / enrichment) to provenance,
+    run-scoped (session_id = PipelineRun id). Never fails the task; the surrounding step commits
+    persist the row. This is the Tier-B counterpart to the commit-time Tier-A recording: it makes
+    the reconciliation/enrichment passes (temporal sequencing, obligation engagement, entity
+    reconcile, board-conclusion backfill, cited-provision auto-gen, citation-provenance,
+    moral-intensity) visible as process steps, not prompts."""
+    try:
+        from app.services.provenance_service import get_provenance_service
+        get_provenance_service().track_pass(
+            activity_type=activity_type, activity_name=activity_name,
+            case_id=run.case_id, session_id=str(run.id),
+            agent_type=agent_type, agent_name=agent_name or activity_name,
+            execution_plan=plan or {},
+            result=result if isinstance(result, dict) else {'result': result},
+        )
+    except Exception:
+        logger.warning("provenance _record_pass failed for %s (best-effort)",
+                       activity_name, exc_info=True)
 
 
 @celery.task(bind=True, name='proethica.tasks.run_step1')
@@ -211,9 +371,14 @@ def run_step1_task(self, run_id: int, section_type: str = 'facts'):
         db.session.commit()
         logger.info(f"[Task {self.request.id}] Extracting R||S||Rs from {section_type} in parallel")
 
+        # The resources pass is exempt from precedent segmentation: it lists the
+        # codes and precedents the case cites, which the recap paragraphs name.
+        from app.services.extraction.discussion_segmenter import section_text_for_concept
         results = run_extraction_parallel(
             STEP1_ENTITY_TYPES, case_text, run.case_id, section_type,
-            step_number=1, max_workers=3
+            step_number=1, max_workers=3,
+            text_by_type={et: section_text_for_concept(sections, section_type, et)
+                          for et in STEP1_ENTITY_TYPES},
         )
 
         # Check for extraction errors
@@ -375,7 +540,7 @@ def run_step3_task(self, run_id: int):
     try:
         # Import the LangGraph builder
         from app.services.temporal_dynamics import build_temporal_dynamics_graph
-        from app.services.case_entity_storage_service import CaseEntityStorageService
+        from app.services.entity.case_entity_storage_service import CaseEntityStorageService
 
         # Get case sections
         sections = get_case_sections(run.case_id)
@@ -402,12 +567,17 @@ def run_step3_task(self, run_id: int):
         else:
             logger.warning(f"[Task {self.request.id}] Auto-clear failed: {clear_result.get('error', 'Unknown')}")
 
-        # Initialize state for LangGraph (same as step3_enhanced.py)
+        # Initialize state for LangGraph (same as step3_enhanced.py). state_labels is the
+        # closed list of this case's State individuals the action/event prompts offer for
+        # initiates / terminates and the post-parse check validates against.
         from datetime import datetime as dt
         initial_state = {
             'case_id': run.case_id,
             'facts_text': facts_text,
             'discussion_text': discussion_text,
+            'state_labels': _case_state_labels(run.case_id),
+            # The case documents of the resources pass: the closed list for uses_documents.
+            'document_labels': _case_individual_labels(run.case_id, 'case_documents'),
             'extraction_session_id': str(uuid.uuid4()),
             'unified_narrative': {},
             'temporal_markers': {},
@@ -493,6 +663,41 @@ def run_step3_task(self, run_id: int):
                             if allen_match:
                                 results['allen_relations'] = int(allen_match.group(1))
 
+        # Chronological temporal sequencing: the
+        # 7-stage graph stores Action/Event rows in extractor-pass order, not
+        # chronology. Populate proeth:temporalSequence so the timeline view
+        # renders in narrative time. Best-effort: never fail the step (the
+        # view falls back to row id, and the backfill driver is the safety net).
+        try:
+            from app.services.extraction.temporal_sequence_apply import apply_temporal_sequence
+            seq_result = apply_temporal_sequence(run.case_id)
+            results['temporal_sequence'] = seq_result.get('status')
+            logger.info(f"[Task {self.request.id}] Temporal sequencing: {seq_result}")
+            _record_pass(run, 'reconciliation', 'temporal_sequence', seq_result,
+                         plan={'orders': 'Actions/Events into narrative time (proeth:temporalSequence)'})
+        except Exception as seq_err:
+            logger.exception(f"[Task {self.request.id}] Temporal sequencing hook failed: {seq_err}")
+            results['temporal_sequence'] = 'error'
+
+        # Obligation engagement reclassification: split each Action's
+        # obligations into fulfills / violates / raises. Runs at the end of
+        # Step 3, not Step 2: it consumes the temporal_dynamics_enhanced
+        # Action rows and their proeth:temporalSequence, both produced by
+        # Step 3 (sequence set just above). Best-effort; never fails the step.
+        try:
+            from app.services.extraction.obligation_engagement_apply import apply_obligation_engagement
+            eng_result = apply_obligation_engagement(run.case_id)
+            results['obligation_engagement'] = eng_result.get('status')
+            logger.info(f"[Task {self.request.id}] Obligation engagement: {eng_result}")
+            _record_pass(run, 'reconciliation', 'obligation_engagement', eng_result,
+                         plan={'repartitions': "each Action's obligations into fulfills / violates / "
+                               "raises, reconciled against that action's own input pool "
+                               "(label resolution to the case's Obligation individuals "
+                               "happens in the obligation_edges pass)"})
+        except Exception as eng_err:
+            logger.exception(f"[Task {self.request.id}] Obligation engagement hook failed: {eng_err}")
+            results['obligation_engagement'] = 'error'
+
         # Reset current_step to canonical name (was set to stage progress)
         run.current_step = step_name
         run.mark_step_complete(step_name, results)
@@ -531,15 +736,50 @@ def run_reconcile_task(self, run_id: int):
     db.session.commit()
 
     try:
-        from app.services.entity_reconciliation_service import EntityReconciliationService
+        from app.services.entity.entity_reconciliation_service import EntityReconciliationService
         service = EntityReconciliationService()
+        # Canonicalize class-level labels first -- de-compound case-specific context
+        # (a tool/actor/material/jurisdiction) out of class identity -- so dedup and the
+        # commit-time matcher both see clean canonical labels.
+        canon = service.canonicalize_labels(run.case_id)
         result = service.reconcile_auto(run.case_id)
 
+        # The activity metadata carries the pairs, not only counts: every
+        # relabel (old label, new label), every vetoed relabel with its reason, every fold
+        # (old label, surviving label, ids), every refused fold, and the rule-based review
+        # candidates.
         results = {
+            'canonicalized': canon.get('changed', 0),
+            'canon_rejected_cross_category': len(canon.get('rejected_cross_category', [])),
+            'canon_rejected': len(canon.get('rejected', [])),
+            'canon_kept_matched': len(canon.get('kept_matched', [])),
+            'canon_individuals_repointed': canon.get('individuals_repointed', 0),
+            'canon_individuals_protected': canon.get('individuals_protected', 0),
+            'canonicalized_pairs': [
+                {'id': c.get('id'), 'type': c.get('type'), 'old': c.get('old'),
+                 'new': c.get('new'), 'action': c.get('action')}
+                for c in canon.get('changes', [])
+            ],
+            'canonicalization_rejections': canon.get('rejected', []),
             'auto_merged': result.auto_merged,
+            'merged_pairs': result.merged_pairs,
+            'merge_refusals': result.merge_refusals,
+            'review_candidates': [
+                {'entity_a_id': c.entity_a_id, 'entity_b_id': c.entity_b_id,
+                 'entity_a_label': c.entity_a_label, 'entity_b_label': c.entity_b_label,
+                 'rule': c.rule, 'reason': c.llm_reason,
+                 'similarity': round(float(c.similarity), 3)}
+                for c in result.review_candidates
+            ],
             'skipped': result.skipped,
             'errors': result.errors
         }
+        _record_pass(run, 'reconciliation', 'entity_reconcile', results,
+                     plan={'rule': 'merge duplicate individuals across passes/sections '
+                           '(auto + manual-queue); class rows linked to an existing class '
+                           'are kept, canonicalization decisions are vetoed on matched-class, '
+                           'specialization, sheet-offer, IRI-collision and role-axis grounds, '
+                           'folds are refused across different matched classes'})
 
         run.mark_step_complete(step_name, results)
         mode = (run.config or {}).get('mode')
@@ -609,6 +849,13 @@ def run_full_pipeline_task(self, case_id: int, config: dict = None,
         db.session.commit()
         logger.info(f"[Task {self.request.id}] Using existing PipelineRun {run_id}")
     else:
+        # The batch queue and operator CLI can call this task without an HTTP reservation.
+        from app.services.pipeline_state_manager.active_runs import lock_case_for_dispatch
+        active = lock_case_for_dispatch(case.id)
+        if active:
+            active_id = active.id
+            db.session.commit()
+            raise ValueError(f"Pipeline run {active_id} is already active for case {case_id}")
         run = PipelineRun(
             case_id=case_id,
             celery_task_id=self.request.id,
@@ -626,7 +873,7 @@ def run_full_pipeline_task(self, case_id: int, config: dict = None,
     # Clean up previous OntServe data for this case before re-extraction
     if commit_to_ontserve:
         try:
-            from app.services.ontserve_commit_service import OntServeCommitService
+            from app.services.commit.ontserve_commit_service import OntServeCommitService
             svc = OntServeCommitService()
             ur = svc.uncommit_case(case_id)
             logger.info(f"[Task {self.request.id}] Pre-extraction uncommit: "
@@ -733,6 +980,13 @@ def resume_pipeline_task(self, run_id: int):
     if not run:
         raise ValueError(f"Run {run_id} not found")
 
+    from app.services.pipeline_state_manager.active_runs import lock_case_for_dispatch
+    active = lock_case_for_dispatch(run.case_id)
+    db.session.refresh(run)
+    if active:
+        active_id = active.id
+        db.session.commit()
+        raise ValueError(f"Pipeline run {active_id} is already active for case {run.case_id}")
     if run.status != PIPELINE_STATUS['FAILED']:
         raise ValueError(f"Can only resume failed runs (current status: {run.status})")
 
@@ -862,7 +1116,7 @@ def run_step4_substep_task(self, run_id: int, substep: str):
     db.session.commit()
 
     try:
-        from app.services.step4_synthesis_service import run_step4_substep
+        from app.services.step4_synthesis.step4_synthesis_service import run_step4_substep
 
         def update_progress(stage: str, message: str):
             run.current_step = f"{substep}: {message}"
@@ -936,7 +1190,7 @@ def run_step4_task(self, run_id: int):
     db.session.commit()
 
     try:
-        from app.services.step4_synthesis_service import run_step4_synthesis
+        from app.services.step4_synthesis.step4_synthesis_service import run_step4_synthesis
 
         # Progress callback to update run status
         def update_progress(stage: str, message: str):
@@ -967,6 +1221,72 @@ def run_step4_task(self, run_id: int):
             'duration_seconds': result.duration_seconds,
             'stages_completed': result.stages_completed
         }
+
+        # Board-conclusion gap backfill: synthesize a
+        # primary conclusion for any board-explicit question Step-4 synthesis
+        # left unanswered. Runs after conclusions are stored; deduplicates
+        # against existing conclusion labels. Best-effort; never fails the step.
+        try:
+            from app.services.extraction.board_conclusions_apply import apply_board_conclusions
+            bc_result = apply_board_conclusions(run.case_id)
+            results['board_conclusions'] = bc_result.get('status')
+            logger.info(f"[Task {self.request.id}] Board-conclusion backfill: {bc_result}")
+            _record_pass(run, 'enrichment', 'board_conclusion_backfill', bc_result,
+                         plan={'fills': 'a primary conclusion for any board-explicit question left '
+                               'unanswered by synthesis (dedup against existing)'})
+        except Exception as bc_err:
+            logger.exception(f"[Task {self.request.id}] Board-conclusion hook failed: {bc_err}")
+            results['board_conclusions'] = 'error'
+
+        # Cited-provision auto-generation: for every code cited in a
+        # conclusion (including the board conclusions just added by the
+        # backfill) with no code_provision_reference row, insert one with
+        # canonical guideline_sections text. NO LLM; codes with no canonical
+        # leaf are skipped. Runs after the backfill so new conclusions'
+        # citations are covered.
+        try:
+            from app.services.extraction.cited_provisions_apply import apply_cited_provisions
+            cp_result = apply_cited_provisions(run.case_id)
+            results['cited_provisions'] = cp_result.get('status')
+            logger.info(f"[Task {self.request.id}] Cited-provision auto-gen: {cp_result}")
+            _record_pass(run, 'enrichment', 'cited_provision_autogen', cp_result,
+                         plan={'inserts': 'a code_provision_reference (canonical guideline_sections '
+                               'text, NO LLM) for every cited code lacking one'})
+        except Exception as cp_err:
+            logger.exception(f"[Task {self.request.id}] Cited-provision hook failed: {cp_err}")
+            results['cited_provisions'] = 'error'
+
+        # Citation provenance: the complement of cited-provision auto-generation --
+        # for every cited provision that does NOT resolve to a guideline_sections
+        # leaf (pre-2007 NSPE vocabulary, BER precedents, external laws, synthesized
+        # labels, modern section-level codes with only sub-leaves), annotate a
+        # proeth:citationProvenance field classifying why it is unmapped. NO LLM;
+        # no crosswalk, no drop. Runs after auto-generation (which handles the resolvable ones).
+        try:
+            from app.services.extraction.citation_provenance_apply import apply_citation_provenance
+            cpr_result = apply_citation_provenance(run.case_id)
+            results['citation_provenance'] = cpr_result.get('status')
+            logger.info(f"[Task {self.request.id}] Citation-provenance annotation: {cpr_result}")
+            _record_pass(run, 'enrichment', 'citation_provenance_annotation', cpr_result,
+                         plan={'classifies': 'why each unmapped cited provision does not resolve to '
+                               'a guideline_sections leaf (NO LLM, no crosswalk, no drop)'})
+        except Exception as cpr_err:
+            logger.exception(f"[Task {self.request.id}] Citation-provenance hook failed: {cpr_err}")
+            results['citation_provenance'] = 'error'
+
+        # Complete the Jones (1991) ratings after the Phase-4 narrative is stored.
+        # The extractor skips tensions that already have a full set of ratings.
+        try:
+            from app.services.extraction.moral_intensity_apply import apply_moral_intensity
+            mi_result = apply_moral_intensity(run.case_id)
+            results['moral_intensity'] = mi_result
+            logger.info(f"[Task {self.request.id}] Moral-intensity rating: {mi_result}")
+            _record_pass(run, 'enrichment', 'moral_intensity_rating', mi_result,
+                         plan={'rates': 'requests the missing moral-intensity ratings for each '
+                               'incomplete narrative tension and preserves existing ratings'})
+        except Exception as mi_err:
+            logger.exception(f"[Task {self.request.id}] Moral-intensity hook failed: {mi_err}")
+            results['moral_intensity'] = 'error'
 
         # Reset current_step to canonical name (was set to phase progress)
         run.current_step = step_name
@@ -1021,17 +1341,27 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
     db.session.commit()
 
     try:
-        from app.services.ontserve_commit_service import OntServeCommitService
+        from app.services.commit.ontserve_commit_service import OntServeCommitService
         from app.models.temporary_rdf_storage import TemporaryRDFStorage
 
         # Get all unpublished entity IDs
+        # is_selected=False rows are excluded: that is both the review-UI
+        # deselect semantics and the verification gate's durable drop
+        # marker -- without it the second commit sub-task would re-gate every
+        # unpublished row with a fresh vote panel, and a 5/5-dropped duty
+        # could RESURRECT on a 3/5 re-vote.
         entities = TemporaryRDFStorage.query.filter_by(
             case_id=run.case_id, is_published=False
-        ).all()
+        ).filter(TemporaryRDFStorage.is_selected.is_(True)).all()
         entity_ids = [e.id for e in entities]
 
         if not entity_ids:
-            results = {'total_entities': 0, 'skipped': True}
+            # Nothing unpublished. Heal the one divergence this state can hide:
+            # a prior commit that published its rows but failed the OntServe
+            # sync -- the retry would otherwise no-op forever while the disk
+            # TTL and the OntServe DB stay silently divergent.
+            sync_check = OntServeCommitService().ensure_case_synced(run.case_id)
+            results = {'total_entities': 0, 'skipped': True, 'sync_check': sync_check}
             run.mark_step_complete(step_name, results)
             mode = (run.config or {}).get('mode')
             if mode == 'single':
@@ -1039,8 +1369,117 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
             elif mode == 'interactive':
                 run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
             db.session.commit()
-            logger.info(f"[Task {self.request.id}] No entities to commit")
+            if not sync_check.get('success'):
+                logger.error(f"[Task {self.request.id}] no entities to commit but the case "
+                             f"sync is divergent and unhealed: {sync_check}")
+                return {'success': False, 'step': step_name, 'results': results,
+                        'error': sync_check.get('error', 'case sync divergent')}
+            logger.info(f"[Task {self.request.id}] No entities to commit (sync verified)")
             return {'success': True, 'step': step_name, 'results': results}
+
+        # Commit-time verification gate: the chokepoint just before commit_selected_entities
+        # canonicalizes classes into the extended ontology (where an over-reaching class would be
+        # written with discoveredInCase, then injected back into later extractions and recur). It
+        # (1) DROPS over-reaching duty classes (a 5-vote panel, drop at 4/5) and null-label
+        # classes by filtering entity_ids, and (2) RE-GROUNDS surviving entities' quotes to
+        # verified verbatim spans (rewriting the denormalized quote fields in rdf_json_ld), so
+        # nothing over-reaching canonicalizes and every committed quote is provably a span of
+        # the case. Rows already vetted by an earlier sub-task of this commit are excluded from
+        # the gate input (the audit tag in review_notes), so the vote panel runs ONCE per row.
+        from app.services.extraction.verification_gate import (
+            verify_case_entities, quotes_of, class_ref_of, class_refs_of,
+            match_confidence_of, apply_corrected_quotes, gate_quote_marker)
+        from sqlalchemy.orm.attributes import flag_modified
+        _sec = get_case_sections(run.case_id)
+        _case_text = (_sec.get('facts') or '') + '\n\n' + (_sec.get('discussion_full') or _sec.get('discussion') or '')
+        _GATE_VETTED = 'verification-gate: vetted'
+        _gate_rows = [e for e in entities
+                      if not (e.review_notes or '').startswith(_GATE_VETTED)]
+        _gate = verify_case_entities(
+            [{'id': e.id, 'label': e.entity_label, 'definition': e.entity_definition,
+              'component': (e.extraction_type or '').lower(), 'storage_type': e.storage_type,
+              'quotes': quotes_of(e.rdf_json_ld), 'class_ref': class_ref_of(e.rdf_json_ld),
+              'class_refs': class_refs_of(e.rdf_json_ld),
+              'match_confidence': match_confidence_of(e.rdf_json_ld, e.match_confidence)}
+             for e in _gate_rows],
+            _case_text, run.case_id,
+        )
+        _detail_by_id = {i: {'label': l, 'reason': r} for i, l, r in getattr(_gate, 'dropped', [])}
+        if _gate.dropped_ids:
+            entity_ids = [i for i in entity_ids if i not in _gate.dropped_ids]
+            logger.info(f"[verification-gate] case {run.case_id} dropped {len(_gate.dropped_ids)} "
+                        f"pre-commit: {_gate.report['dropped_detail']}")
+        # Durable outcomes: a drop deselects the row (never re-gated, never
+        # committed, review-visible with its reason); a vetted survivor is
+        # audit-tagged so later sub-tasks skip its vote panel; a below-threshold
+        # over-reach FLAG rides the vetted tag -- the flag is one-shot LLM
+        # judgment and the vetted skip guarantees the panel never re-derives
+        # it, so an unpersisted flag is gone forever.
+        _flag_by_id = {i: (r, q) for i, _l, r, q in getattr(_gate, 'flagged', [])}
+        for e in _gate_rows:
+            if e.id in _gate.dropped_ids:
+                e.is_selected = False
+                _d = _detail_by_id.get(e.id) or {}
+                _reason = _d.get('reason') or 'dropped by the verification gate'
+                e.review_notes = f"verification-gate: dropped run {run_id}: {_reason}"[:1000]
+            elif e.id in _flag_by_id and (not e.review_notes
+                                          or e.review_notes.startswith(_GATE_VETTED)):
+                _r, _q = _flag_by_id[e.id]
+                e.review_notes = (f"{_GATE_VETTED} run {run_id}; FLAGGED over-reach "
+                                  f"(below drop threshold): {_r} | limit: {_q}")[:1000]
+            elif not e.review_notes:
+                e.review_notes = f"{_GATE_VETTED} run {run_id}"
+        db.session.commit()
+        if _gate.corrected_quotes:
+            _by_id = {e.id: e for e in entities}
+            _regrounded = 0
+            for _eid, _spans in _gate.corrected_quotes.items():
+                _row = _by_id.get(_eid)
+                if _row is not None and _eid not in _gate.dropped_ids:
+                    _row.rdf_json_ld = apply_corrected_quotes(_row.rdf_json_ld, _spans)
+                    flag_modified(_row, 'rdf_json_ld')
+                    # Mark WHICH committed quotes are gate work: the committed
+                    # TTL attributes sourceText to the extraction model, so
+                    # without the marker a gate-supplied span is
+                    # indistinguishable from model output. A row whose quotes
+                    # were verbatim and only snapped to the spelling of the
+                    # case text is marked snapped, not re-grounded.
+                    _marker = gate_quote_marker(_gate, _eid)
+                    _note = _row.review_notes or f"{_GATE_VETTED} run {run_id}"
+                    if _marker not in _note:
+                        _row.review_notes = f"{_note}; {_marker}"[:1000]
+                    _regrounded += 1
+            if _regrounded:
+                db.session.commit()
+                logger.info(f"[verification-gate] case {run.case_id} re-grounded {_regrounded} entities to verbatim")
+        # The gate report (drop/flag/requote detail incl. limiting quotes) is
+        # the most consequential decision record of a run; review_notes alone
+        # does not survive a re-prep, the provenance activity does.
+        try:
+            from model_config import ModelConfig as _MC
+            _gate_plan = {'gate_model': _MC.get_claude_model('gate')}
+        except Exception:  # noqa: BLE001
+            _gate_plan = {}
+        _record_pass(run, 'gate', 'verification_gate', _gate.report, plan=_gate_plan)
+
+        if not entity_ids:
+            # The gate dropped every candidate. A case in this state deserves
+            # review (and the generic 'No entities found' failure the service
+            # would return misattributes the cause).
+            results = {'total_entities': 0, 'all_dropped_by_gate': True,
+                       'errors': [f"verification gate dropped all "
+                                  f"{len(_gate.dropped_ids)} candidate entities"]}
+            run.mark_step_complete(step_name, results)
+            mode = (run.config or {}).get('mode')
+            if mode == 'single':
+                run.set_status(PIPELINE_STATUS['COMPLETED'])
+            elif mode == 'interactive':
+                run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
+            db.session.commit()
+            logger.error(f"[Task {self.request.id}] verification gate dropped ALL "
+                         f"entities for case {run.case_id}")
+            return {'success': False, 'step': step_name, 'results': results,
+                    'error': results['errors'][0]}
 
         commit_service = OntServeCommitService()
         result = commit_service.commit_selected_entities(run.case_id, entity_ids)
@@ -1051,6 +1490,21 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
             'ontserve_synced': result.get('ontserve_synced', False),
             'errors': result.get('errors', [])
         }
+        # Commit-time guard and gate statistics: mark_step_complete is the only
+        # durable record of the commit, so these must ride along or they exist
+        # only in the log stream.
+        for stat_key in ('role_axis_vetoes', 'role_axis_vetoes_post_canonicalization',
+                         'qc_edges_dropped', 'canonicalization', 'conformance'):
+            if stat_key in result:
+                results[stat_key] = result[stat_key]
+        if result.get('error') and result['error'] not in results['errors']:
+            results['errors'].append(result['error'])
+
+        # The staged harness gates on payload success, so a commit whose TTL
+        # write or OntServe sync failed must not return an unqualified
+        # success. The run status still resolves below (interactive runs are
+        # not left stuck); only the payload carries the failure.
+        commit_ok = bool(result.get('success')) and not results['errors']
 
         run.mark_step_complete(step_name, results)
         mode = (run.config or {}).get('mode')
@@ -1059,6 +1513,11 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
         elif mode == 'interactive':
             run.set_status(PIPELINE_STATUS['WAITING_REVIEW'])
         db.session.commit()
+
+        if not commit_ok:
+            logger.error(f"[Task {self.request.id}] OntServe commit reported errors: {results['errors']}")
+            return {'success': False, 'step': step_name, 'results': results,
+                    'error': '; '.join(str(e) for e in results['errors']) or 'commit failed'}
 
         logger.info(f"[Task {self.request.id}] OntServe commit completed: {results}")
         return {'success': True, 'step': step_name, 'results': results}

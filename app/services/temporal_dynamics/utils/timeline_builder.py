@@ -41,20 +41,18 @@ def build_timeline(
             'label': action.get('label', 'Unknown'),
             'description': action.get('description', ''),
             'agent': action.get('agent', 'Unknown'),
-            'temporal_marker': action.get('temporal_marker', 'Unknown time'),
-            'urgency': None  # Actions don't have urgency
+            'temporal_marker': action.get('temporal_marker', 'Unknown time')
         })
 
-    # Add events
+    # Add events. In the Event field set an event's salience is structural (the RiskState /
+    # EmergencyState it initiates), so the timeline element carries no per-event triage literal.
     for event in events:
-        urgency = event.get('urgency', {}).get('urgency_level', None)
         timeline_elements.append({
             'type': 'event',
             'id': event.get('label', 'Unknown Event'),
             'label': event.get('label', 'Unknown'),
             'description': event.get('description', ''),
-            'temporal_marker': event.get('temporal_marker', 'Unknown time'),
-            'urgency': urgency
+            'temporal_marker': event.get('temporal_marker', 'Unknown time')
         })
 
     # Group by temporal marker

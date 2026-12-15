@@ -1,93 +1,34 @@
 # Pipeline Management
 
-The pipeline dashboard provides batch processing controls and status monitoring for extraction operations.
-
-## Pipeline Dashboard
-
-Navigate to **Tools** > **Batch Processing** or direct URL: `/pipeline/dashboard`
-
-![Pipeline Dashboard](../assets/images/screenshots/pipeline-dashboard-content.png)
-
-### Dashboard Overview
-
-The dashboard displays:
-
-| Section | Content |
-|---------|---------|
-| **Queue Status** | Pending, running, completed job counts |
-| **Recent Jobs** | Last 20 extraction jobs with status |
-| **Case Selection** | Cases available for batch processing |
-| **Controls** | Start, pause, cancel batch operations |
+Sign in as an administrator to queue cases, start a batch or change a run. Open **Tools** > **Batch Processing** to follow the progress of a run. [Monitor batch processing](../analysis/pipeline-automation.md#pipeline-dashboard)
 
 ## Queue Management
 
-Navigate to **Tools** > **Batch Queue** or direct URL: `/pipeline/queue`
+1. Open **Tools** > **Batch Queue**. Select the cases under **Available Cases**. You can filter the list by title.
+2. Choose the processing options for the selected cases. **Commit to OntServe** publishes extracted entities. **Include Step 4: Synthesis and Analysis** runs the synthesis after extraction. Both are selected by default. With commits enabled, a full run first removes previously published entities from the OntServe ontology for that case.
+3. Select **Add to Queue** and check that the cases appear under **Current Queue**. The queue skips cases already waiting or processing.
+4. Select **Start Processing** and confirm. The dashboard opens so you can follow the runs. Each start processes up to ten waiting cases in sequence. Return to the queue to start the remaining cases after the batch finishes.
 
-### Queue Operations
+![Batch Queue with a case selected, the two processing options and the Start Processing control](../assets/images/screenshots/pipeline-queue-content.png)
 
-| Action | Description |
-|--------|-------------|
-| **Start Batch** | Begin processing selected cases |
-| **Pause** | Suspend current processing |
-| **Resume** | Continue paused processing |
-| **Cancel** | Stop and clear queue |
+The remove button beside a waiting case takes it out of the queue. **Clear** removes all waiting cases.
 
-### Job Status
+## Manage a run
 
-| Status | Meaning |
-|--------|---------|
-| **Pending** | Queued for processing |
-| **Running** | Currently extracting |
-| **Completed** | Successfully finished |
-| **Failed** | Error during extraction |
-| **Cancelled** | Manually stopped |
-
-## Batch Processing
-
-### Starting a Batch
-
-1. Navigate to Pipeline Dashboard
-2. Select cases for processing
-3. Click **Add to Queue** to queue selected cases
-4. Processing runs the full pipeline (Steps 1-4, Reconcile, OntServe commits, QC audit)
-
-### Monitoring Progress
-
-The dashboard updates in real-time showing:
-
-- Current case being processed
-- Step completion within each case
-- Overall batch progress percentage
-- Estimated time remaining
-
-### Error Handling
-
-Failed jobs display:
-
-- Error message and stack trace
-- Case and step where failure occurred
-- Retry option for transient failures
+| Action | Effect |
+| --- | --- |
+| **Cancel** under **Active Runs** | Marks the run cancelled and asks the worker to stop active work. |
+| **Resume** beside a failed run | Restarts at the failed step using the progress already recorded. |
+| **Reprocess** beside a finished or failed run | Clears extracted entities and prompts for the case, marks earlier runs as superseded and starts a fresh extraction. |
 
 ## Celery Integration
 
-Pipeline processing uses Celery for background task management.
+ProEthica saves an individual case run in PostgreSQL before sending it to Redis. If Redis is unavailable, the case request returns HTTP 202 and the run remains in `dispatch_pending`. One Celery Beat scheduler checks every minute for pending deliveries and for queued runs that a worker has not claimed within two and a half hours.
 
-### Worker Status
+Start Beat in the application environment if the installation has no managed scheduler.
 
-The dashboard shows Celery worker status:
+```bash
+celery -A celery_config.celery beat --loglevel=info
+```
 
-| Indicator | Meaning |
-|-----------|---------|
-| **Green** | Workers active and healthy |
-| **Yellow** | Workers busy, queue growing |
-| **Red** | No workers available |
-
-### Configuration
-
-See [Settings](settings.md#pipeline-settings) for Celery configuration options.
-
-## Related Pages
-
-- [Administration Guide](index.md) - Admin overview
-- [Running Extractions](../analysis/running-extractions.md) - Single case extraction
-- [Settings](settings.md) - Pipeline configuration
+After Redis returns, an operator can retry eligible deliveries immediately with `flask --app app retry-pipeline-dispatches`. [Service Health](health-dashboard.md)

@@ -9,9 +9,10 @@ import logging
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass
 from datetime import datetime
+from functools import cached_property
 
 from app.services.llm.manager import LLMManager
-from app.services.firac_analysis_service import FIRACCaseAnalysis
+from app.services.step4_synthesis.firac_analysis_service import FIRACCaseAnalysis
 
 
 @dataclass
@@ -63,7 +64,6 @@ class EthicsCommitteeAgent:
     
     def __init__(self):
         """Initialize the ethics committee agent."""
-        self.llm_manager = LLMManager()
         self.logger = logging.getLogger(f"{__name__}.EthicsCommitteeAgent")
         
         # Define committee composition
@@ -105,6 +105,10 @@ class EthicsCommitteeAgent:
             )
         ]
     
+    @cached_property
+    def llm_manager(self):
+        return LLMManager()
+
     def conduct_committee_consultation(self, firac_analysis: FIRACCaseAnalysis) -> CommitteeDiscussion:
         """
         Conduct a simulated ethics committee consultation.

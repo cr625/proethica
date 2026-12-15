@@ -1,8 +1,8 @@
 """
 Database models for the ProEthica experiment/validation system.
 
-These models store information about validation studies, predictions, and evaluations.
-Updated to support Chapter 4 validation metrics (RTI, PBRQ, CA, DRA).
+These models store information about validation studies, predictions, and evaluations,
+including the validation metrics RTI, PBRQ, CA and DRA.
 """
 
 from datetime import datetime
@@ -35,23 +35,6 @@ class ExperimentRun(db.Model):
         return f"<ExperimentRun {self.id}: {self.name}>"
 
 
-class PredictionTarget(db.Model):
-    """Model for tracking specific prediction targets in experiments."""
-
-    __tablename__ = 'prediction_targets'
-
-    id = db.Column(db.Integer, primary_key=True)
-    experiment_run_id = db.Column(db.Integer, db.ForeignKey('experiment_runs.id'), nullable=True)
-    name = db.Column(db.String(50), nullable=True)  # e.g., 'conclusion', 'discussion'
-    description = db.Column(db.Text)
-
-    # Relationships
-    experiment_run = db.relationship('ExperimentRun')
-
-    def __repr__(self):
-        return f"<PredictionTarget {self.id}: {self.name}>"
-
-
 class Prediction(db.Model):
     """Model for storing predictions generated under experimental conditions."""
 
@@ -80,7 +63,7 @@ class Prediction(db.Model):
 class ExperimentEvaluation(db.Model):
     """Model for storing evaluator feedback on predictions.
 
-    Updated to support Chapter 4 validation metrics:
+    Validation metrics:
     - RTI: Reasoning Transparency Index (4 sub-items)
     - PBRQ: Precedent-Based Reasoning Quality (4 sub-items)
     - CA: Citation Accuracy (3 sub-items)
@@ -101,7 +84,7 @@ class ExperimentEvaluation(db.Model):
     evaluator_program = db.Column(db.String(100))  # Specific program (optional)
 
     # =========================================================================
-    # Chapter 4 Validation Metrics (1-7 Likert scale)
+    # Validation Metrics (1-7 Likert scale)
     # =========================================================================
 
     # RTI: Reasoning Transparency Index (4 sub-items)
@@ -222,7 +205,7 @@ class ExperimentEvaluation(db.Model):
 
     @property
     def all_metrics_complete(self):
-        """Check if all Chapter 4 metrics have been filled."""
+        """Check if all validation metrics have been filled."""
         required = [
             self.rti_premises_clear, self.rti_steps_explicit,
             self.rti_conclusion_supported, self.rti_alternatives_acknowledged,

@@ -31,6 +31,62 @@ from model_config import ModelConfig
 
 logger = logging.getLogger(__name__)
 
+# Facts budget of the classification prompt (characters).
+FACTS_LIMIT = 2000
+
+
+def truncate_at_boundary(text: str, limit: int) -> str:
+    """Cut ``text`` to at most ``limit`` characters at a sentence end when one
+    lies in the second half of the budget, else at a word boundary, never in
+    the middle of a word. Short text is returned unchanged."""
+    if not text or len(text) <= limit:
+        return text or ''
+    head = text[:limit]
+    for mark in ('. ', '.\n', '! ', '? '):
+        cut = head.rfind(mark)
+        if cut >= limit // 2:
+            return head[:cut + 1].rstrip()
+    cut = head.rfind(' ')
+    if cut > 0:
+        return head[:cut].rstrip()
+    return head
+
+
+def _is_generated(record: Dict, kind: str) -> bool:
+    """Whether a question ('Q') or conclusion ('C') record is Step-4 generated
+    analysis rather than a Board record. The same reading as
+    ``qc_refs.is_board_explicit``: an explicit type decides first
+    (``board_explicit`` is the Board's, a generated category type is not), a
+    number decides next (Board rows are numbered below the generated offset),
+    and a record with neither a decisive type nor a number is NOT the Board's
+    (unattributed text is never presented as a Board determination). This
+    classifier reads many dict shapes, so the type and the number are looked
+    up on the record and on its ``rdf_json_ld``."""
+    from app.services.step4_synthesis.qc_refs import (
+        GENERATED_NUMBER_BASE, _GENERATED_TYPES, _number_of)
+    if not isinstance(record, dict):
+        return False
+    rdf = record.get('rdf_json_ld') or {}
+    type_keys = (('question_type', 'questionType', 'type') if kind == 'Q'
+                 else ('conclusion_type', 'conclusionType', 'type'))
+    for key in type_keys:
+        t = record.get(key) or rdf.get(key)
+        if not t:
+            continue
+        t = str(t).strip().lower()
+        if t == 'board_explicit':
+            return False
+        if t in _GENERATED_TYPES:
+            return True
+        # A legacy or placeholder type ('unknown', 'board') decides by number.
+        break
+    n = _number_of(record, kind)
+    if n is None:
+        n = _number_of(rdf, kind)
+    if n is None:
+        return True
+    return n >= GENERATED_NUMBER_BASE
+
 
 @dataclass
 class TransformationResult:
@@ -51,51 +107,16 @@ class TransformationClassifier:
     how the ethical situation was resolved.
     """
 
+    # Single-sourced from the canonical framework module (the verified
+    # Marchais-Roubelat & Roubelat 2015 typology with source quotes and
+    # indicator lists), so the fallback vocabulary cannot drift from the
+    # framework the LLM path quotes.
+    from app.academic_references.frameworks.transformation_classification import (
+        TRANSFORMATION_TYPES as _FRAMEWORK_TYPES,
+    )
     TRANSFORMATION_TYPES = {
-        'transfer': {
-            'description': 'Resolution transfers obligation/responsibility to another party',
-            'indicators': [
-                'responsibility transferred',
-                'duty passed to',
-                'obligation shifted',
-                'another party should',
-                'client must now',
-                'employer takes responsibility'
-            ]
-        },
-        'stalemate': {
-            'description': 'Competing obligations remain in tension without clear resolution',
-            'indicators': [
-                'both obligations valid',
-                'competing duties',
-                'ethical dilemma remains',
-                'no clear resolution',
-                'conflict persists',
-                'equally compelling'
-            ]
-        },
-        'oscillation': {
-            'description': 'Duties shift back and forth between parties over time',
-            'indicators': [
-                'duty returns to',
-                'responsibility cycles',
-                'alternating obligation',
-                'back and forth',
-                'recurring duty',
-                'periodic responsibility'
-            ]
-        },
-        'phase_lag': {
-            'description': 'Delayed consequences reveal obligations not initially apparent',
-            'indicators': [
-                'later discovered',
-                'subsequently revealed',
-                'delayed consequence',
-                'hidden defect',
-                'future harm',
-                'temporal gap'
-            ]
-        }
+        t: {'description': info['definition'], 'indicators': info['indicators']}
+        for t, info in _FRAMEWORK_TYPES.items()
     }
 
     def __init__(self, llm_client=None):
@@ -301,31 +322,50 @@ class TransformationClassifier:
             # Fall back to built-in definitions
             framework_context = self._get_builtin_framework_context()
 
-        # Format questions - handle both data structures
+        # Format questions - handle both data structures. Step-4 generated
+        # questions and conclusions leave the Board headings and go to tagged
+        # blocks of their own, so a generated conclusion is never labelled as
+        # one of the Board's conclusions. A record stays under a
+        # Board heading only when positively identified as the Board's (the
+        # board_explicit type, or a number below the generated offset); a
+        # legacy record with neither moves to the generated block (_is_generated).
         questions_text = ""
+        generated_questions_text = ""
         if questions:
-            q_lines = []
+            q_lines, gq_lines = [], []
             for i, q in enumerate(questions):
                 # Try multiple possible keys for the text
                 q_text = (q.get('text') or q.get('entity_definition') or
                          q.get('question_text') or q.get('label') or 'No text')
                 q_type = q.get('type', q.get('question_type', ''))
-                q_lines.append(f"Q{i+1}: {q_text}" + (f" [{q_type}]" if q_type else ""))
-            questions_text = "\n".join(q_lines)
+                line = f"Q{i+1}: {q_text}" + (f" [{q_type}]" if q_type else "")
+                if _is_generated(q, 'Q'):
+                    gq_lines.append(f"Q{i+1}: [GENERATED {q_type or 'analytical'} question, "
+                                    f"not posed to the Board] {q_text}")
+                else:
+                    q_lines.append(line)
+            questions_text = "\n".join(q_lines) if q_lines else "(No Board questions extracted)"
+            generated_questions_text = "\n".join(gq_lines)
         else:
             questions_text = "(No questions extracted)"
 
         # Format conclusions - handle both data structures
         conclusions_text = ""
+        generated_conclusions_text = ""
         if conclusions:
-            c_lines = []
+            c_lines, gc_lines = [], []
             for i, c in enumerate(conclusions):
                 # Try multiple possible keys for the text
                 c_text = (c.get('text') or c.get('entity_definition') or
                          c.get('conclusion_text') or c.get('label') or 'No text')
                 c_type = c.get('rdf_json_ld', {}).get('conclusionType', '') or c.get('type', '')
-                c_lines.append(f"C{i+1}: {c_text}" + (f" [{c_type}]" if c_type else ""))
-            conclusions_text = "\n".join(c_lines)
+                if _is_generated(c, 'C'):
+                    gc_lines.append(f"C{i+1}: [GENERATED {c.get('conclusion_type') or c_type or 'analytical'} "
+                                    f"conclusion, not a Board determination] {c_text}")
+                else:
+                    c_lines.append(f"C{i+1}: {c_text}" + (f" [{c_type}]" if c_type else ""))
+            conclusions_text = "\n".join(c_lines) if c_lines else "(No Board conclusions extracted)"
+            generated_conclusions_text = "\n".join(gc_lines)
         else:
             conclusions_text = "(No conclusions extracted)"
 
@@ -370,40 +410,19 @@ class TransformationClassifier:
                 entities_context = "\n".join(entity_parts)
 
         # Build comprehensive prompt
-        prompt = f"""{framework_context}
-
-CASE ANALYSIS: {case_title}
-
-CASE FACTS:
-{case_facts[:2000] if case_facts else "(Facts not available - analyze based on questions and conclusions)"}
-
-{f"EXTRACTED ENTITIES:{chr(10)}{entities_context}" if entities_context else ""}
-
-ETHICAL QUESTIONS POSED TO THE BOARD:
-{questions_text}
-
-BOARD'S CONCLUSIONS:
-{conclusions_text}
-
-{f"RESOLUTION PATTERNS:{chr(10)}{patterns_text}" if patterns_text else ""}
-
-ANALYSIS TASK:
-Based on the academic framework above and the case details, classify HOW the ethical situation
-was transformed through the Board's resolution. Focus on:
-1. How obligations shifted between parties
-2. Whether tensions were resolved or remain
-3. The temporal pattern of responsibility
-
-Return your analysis as JSON:
-{{
-    "transformation_type": "transfer|stalemate|oscillation|phase_lag|unclear",
-    "confidence": 0.0-1.0,
-    "reasoning": "2-3 sentence explanation grounded in the case facts and framework definitions",
-    "pattern_description": "Specific description of the transformation pattern in THIS case",
-    "supporting_evidence": ["quote or fact 1", "quote or fact 2", "quote or fact 3"],
-    "involved_roles": ["role1", "role2"],
-    "obligation_shifts": ["description of how obligations moved"]
-}}"""
+        from app.services.step4_synthesis.template_loader import get_step4_template
+        prompt = get_step4_template('step4_transformation').render(
+            framework_context=framework_context,
+            case_title=case_title,
+            # Facts cut at a sentence or word boundary, never mid-word.
+            case_facts=truncate_at_boundary(case_facts, FACTS_LIMIT) if case_facts else '',
+            entities_context=entities_context,
+            questions_text=questions_text,
+            generated_questions_text=generated_questions_text,
+            conclusions_text=conclusions_text,
+            generated_conclusions_text=generated_conclusions_text,
+            patterns_text=patterns_text,
+        )
 
         self.last_prompt = prompt
 
@@ -411,6 +430,8 @@ Return your analysis as JSON:
             from app.utils.llm_utils import streaming_completion
             response_text = streaming_completion(
                 self.llm_client,
+                # Step-4 synthesis phase -> default tier (2026-07 model split: all
+                # synthesis rides the default model; powerful is steps 1-3 extraction).
                 model=ModelConfig.get_claude_model("default"),
                 max_tokens=1500,
                 prompt=prompt,
@@ -636,3 +657,62 @@ retrospective ethical duties.
 Example: Defect discovered years after construction creates new obligations.
 Indicators: "later discovered", "subsequently revealed", "hidden defect", "years after"
 """
+
+
+def _parse_transformation_record(prompt) -> Optional[Dict[str, Any]]:
+    """Parse a transformation ExtractionPrompt's stored LLM output into a dict.
+
+    Handles both the bare-JSON and markdown-fenced (```json) forms the model
+    emits. A malformed record raises (it is real corruption, not an absence of
+    data) rather than being silently dropped.
+    """
+    raw = (prompt.raw_response or '').strip()
+    if raw:
+        if raw.startswith('```'):
+            raw = raw.split('\n', 1)[1] if '\n' in raw else raw[3:]
+            if raw.endswith('```'):
+                raw = raw[:-3]
+        return json.loads(raw.strip())
+
+    summary = prompt.results_summary
+    if isinstance(summary, str):
+        summary = json.loads(summary)
+    if isinstance(summary, dict):
+        return summary
+    return None
+
+
+def load_latest_transformation(case_id: int) -> Optional[Dict[str, Any]]:
+    """Return the most recent transformation classification for a case.
+
+    The authoritative record is the live synthesis-pipeline output stored in
+    ``extraction_prompts`` (``concept_type='transformation_classification'``).
+    The ``case_precedent_features.transformation_type`` column is a denormalized
+    summary that the precedent feature extractor resets to NULL when it re-runs,
+    so it is not a reliable source for display.
+
+    Returns ``{type, pattern, confidence, reasoning}`` or ``None`` when no
+    classification has been produced for the case.
+    """
+    from app.models import ExtractionPrompt
+
+    prompt = ExtractionPrompt.query.filter_by(
+        case_id=case_id, concept_type='transformation_classification'
+    ).order_by(ExtractionPrompt.created_at.desc()).first()
+    if not prompt:
+        return None
+
+    parsed = _parse_transformation_record(prompt)
+    if not parsed:
+        return None
+
+    trans_type = parsed.get('transformation_type') or parsed.get('type')
+    if not trans_type:
+        return None
+
+    return {
+        'type': trans_type,
+        'pattern': parsed.get('pattern_description') or parsed.get('pattern') or '',
+        'confidence': parsed.get('confidence'),
+        'reasoning': parsed.get('reasoning', ''),
+    }

@@ -28,8 +28,7 @@ from app.models.ontology import Ontology
 from app.models.entity_triple import EntityTriple
 from app.models.document_section import DocumentSection
 from app.models.deconstructed_case import DeconstructedCase
-from app.services.ontology_entity_service import OntologyEntityService
-from app.services.guideline_triple_cleanup_service import get_guideline_triple_cleanup_service
+from app.services.guideline.guideline_triple_cleanup_service import get_guideline_triple_cleanup_service
 from app import db, create_app
 import traceback
 
@@ -305,8 +304,7 @@ def bulk_reset_users():
         Behavior:
         - Deletes the guideline row (guidelines.id = guideline_id)
         - Because of FK ondelete='CASCADE', related EntityTriple, GuidelineSection,
-          GuidelineSemanticTriple, GuidelineTermCandidate, PendingConceptType, etc.
-          should be removed by the DB.
+          PendingConceptType, etc. should be removed by the DB.
         - Additionally, deletes Document rows whose doc_metadata.guideline_id equals the target
           (these are wrappers/entries for the same guideline in the documents table).
 
@@ -484,11 +482,17 @@ def validation_export():
 @admin_bp.errorhandler(403)
 def admin_forbidden(error):
     """Handle 403 errors in admin routes."""
+    from app.utils.client_errors import error_format, http_error_response
+    if error_format() != "html":
+        return http_error_response(error)
     flash('Admin access required for this operation.', 'error')
-    return redirect(url_for('index.home'))
+    return redirect(url_for('index.index'))
 
 @admin_bp.errorhandler(404)
 def admin_not_found(error):
     """Handle 404 errors in admin routes."""
+    from app.utils.client_errors import error_format, http_error_response
+    if error_format() != "html":
+        return http_error_response(error)
     flash('Admin resource not found.', 'error')
     return redirect(url_for('admin.dashboard'))

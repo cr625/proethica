@@ -108,25 +108,37 @@ def check_process(pattern: str) -> Dict[str, Any]:
         return {'status': 'down', 'error': str(e)}
 
 
+def _postgres_environment(db_uri: str) -> dict:
+    """Apply the app URI to psql, preserving libpq defaults for unspecified fields."""
+    from urllib.parse import parse_qsl, unquote, urlsplit
+
+    env = os.environ.copy()
+    env.setdefault('PGDATABASE', 'ai_ethical_dm')
+    url = urlsplit(db_uri)
+    if url.scheme.partition('+')[0] == 'postgresql':
+        fields = {
+            'user': url.username, 'password': url.password,
+            'dbname': url.path.lstrip('/'), 'host': url.hostname, 'port': url.port,
+        }
+        values = {key: unquote(str(value)) for key, value in fields.items() if value}
+        values.update(parse_qsl(url.query))
+        for field, variable in {
+            'user': 'PGUSER', 'password': 'PGPASSWORD', 'dbname': 'PGDATABASE',
+            'host': 'PGHOST', 'port': 'PGPORT', 'sslmode': 'PGSSLMODE',
+            'service': 'PGSERVICE', 'options': 'PGOPTIONS',
+        }.items():
+            if field in values:
+                env[variable] = values[field]
+    return env
+
+
 def check_postgresql() -> Dict[str, Any]:
     """Check PostgreSQL database."""
     try:
-        db_uri = os.environ.get('SQLALCHEMY_DATABASE_URI', '')
-        if 'postgresql://' in db_uri:
-            from urllib.parse import urlparse
-            parsed = urlparse(db_uri)
-            db_user = parsed.username or 'postgres'
-            db_pass = parsed.password or 'PASS'
-            db_name = parsed.path.lstrip('/') or 'ai_ethical_dm'
-            db_host = parsed.hostname or 'localhost'
-        else:
-            db_user, db_pass = 'postgres', 'PASS'
-            db_name, db_host = 'ai_ethical_dm', 'localhost'
-
+        db_uri = os.environ.get('SQLALCHEMY_DATABASE_URI') or os.environ.get('DATABASE_URL', '')
         result = subprocess.run(
-            ['psql', '-h', db_host, '-U', db_user, '-d', db_name, '-c', 'SELECT 1;'],
-            capture_output=True, text=True, timeout=10,
-            env={**os.environ, 'PGPASSWORD': db_pass}
+            ['psql', '-X', '--no-password', '-c', 'SELECT 1;'],
+            capture_output=True, text=True, timeout=10, env=_postgres_environment(db_uri),
         )
         if result.returncode == 0:
             return {'status': 'up'}

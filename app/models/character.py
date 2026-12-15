@@ -12,12 +12,12 @@ class Character(db.Model):
     role_id = db.Column(db.Integer, db.ForeignKey('roles.id'))
     attributes = db.Column(JSON, default=dict)
     
-    # BFO Ontology classification fields (added 2025-08-08)
+    # BFO Ontology classification fields
     bfo_class = db.Column(db.String(255), default='BFO_0000040')  # material entity (agent)
     proethica_category = db.Column(db.String(50), default='role')
     ontology_uri = db.Column(db.String(500))
     
-    # Role matching fields (added 2025-08-09)
+    # Role matching fields
     original_llm_role = db.Column(db.String(255))  # Original role extracted by LLM
     matched_ontology_role_id = db.Column(db.String(500))  # ID of matched ontology role
     matching_confidence = db.Column(db.Float)  # Confidence score of the match

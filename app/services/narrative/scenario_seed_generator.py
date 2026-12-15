@@ -12,6 +12,8 @@ from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass, field, asdict
 
 from app.utils.llm_utils import get_llm_client
+from app.services.prompt_style import STYLE_FORMATTING_LINE
+from app.services.step4_synthesis.template_loader import get_step4_template
 from model_config import ModelConfig
 from app.academic_references.frameworks.transformation_classification import (
     TRANSFORMATION_TYPES,
@@ -34,6 +36,10 @@ class ScenarioOption:
     action_uris: List[str] = field(default_factory=list)
     is_board_choice: bool = False
     leads_to: Optional[str] = None  # Next branch ID
+    # Consequence data (populated by consequence generator, Stage 4.3b)
+    consequence_narrative: str = ""
+    consequence_obligations: List[str] = field(default_factory=list)
+    consequence_fluent_changes: Dict[str, List[str]] = field(default_factory=dict)
 
 
 @dataclass
@@ -51,6 +57,14 @@ class ScenarioBranch:
 
     # Options
     options: List[ScenarioOption] = field(default_factory=list)
+
+    # Consequence data (populated by consequence generator, Stage 4.3b)
+    board_rationale: str = ""
+    competing_obligation_labels: List[str] = field(default_factory=list)
+    # Whether a Board conclusion resolves the decision point; the generator
+    # authors board_rationale only then. True by default so a branch built
+    # outside _build_branches still requests a board_rationale.
+    has_board_conclusion: bool = True
 
     def to_dict(self) -> Dict:
         return {
@@ -134,6 +148,12 @@ class ScenarioSeedGenerator:
         self.use_llm = use_llm
         self.llm_client = get_llm_client() if use_llm else None
 
+    def _llm_text(self, prompt: str, max_tokens: int, temperature: float = 0.3) -> str:
+        """One completion through the provider protocol (default tier)."""
+        from app.services.llm.factory import complete_text
+
+        return complete_text(self.llm_client, prompt, max_tokens, temperature)
+
     def generate(
         self,
         case_id: int,
@@ -184,7 +204,7 @@ class ScenarioSeedGenerator:
         # Enhance with LLM if enabled
         if self.use_llm and self.llm_client:
             opening_context, opening_trace = self._enhance_opening_with_llm(
-                opening_context, narrative_elements, case_id
+                opening_context, narrative_elements, case_id, branches
             )
             if opening_trace:
                 llm_traces.append(opening_trace)
@@ -290,7 +310,8 @@ class ScenarioSeedGenerator:
                 decision_maker_uri=decision.decision_maker_uri if hasattr(decision, 'decision_maker_uri') else "",
                 decision_maker_label=decision.decision_maker_label if hasattr(decision, 'decision_maker_label') else "",
                 involved_obligation_uris=competing_obls,
-                options=options
+                options=options,
+                has_board_conclusion=bool(getattr(decision, 'has_board_conclusion', True)),
             ))
 
         return branches
@@ -343,35 +364,19 @@ class ScenarioSeedGenerator:
         """Use LLM to generate meaningful option labels."""
         obligations_text = ", ".join([o for o in competing_obligations if o][:3])
 
-        prompt = f"""Generate a concise option label for an ethical decision scenario.
-
-DECISION QUESTION: {question}
-
-RELEVANT OBLIGATIONS: {obligations_text or 'Professional engineering ethics'}
-
-OPTION NUMBER: {option_index + 1} of 2
-IS BOARD'S RECOMMENDED CHOICE: {is_board_choice}
-
-Generate:
-1. A short action-oriented label (5-10 words)
-2. A brief description (1 sentence)
-
-The label should describe what the person would DO, not just "Option 1".
-For example: "Report concerns to regulatory authority" or "Maintain confidentiality with employer"
-
-Output format (exactly two lines):
-LABEL: [your label]
-DESCRIPTION: [your description]"""
+        variables = {
+            'question': question,
+            'obligations_text': obligations_text or 'Professional engineering ethics',
+            'option_number': option_index + 1,
+            'is_board_choice': is_board_choice,
+            'style_formatting_line': STYLE_FORMATTING_LINE,
+        }
+        prompt = get_step4_template('step4_narrative_option_label').render(**variables)
 
         try:
-            response = self.llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=100,
-                temperature=0.3,
-                messages=[{"role": "user", "content": prompt}]
-            )
+            text = self._llm_text(prompt, max_tokens=100, temperature=0.3)
 
-            text = response.content[0].text.strip()
+            text = text.strip()
             lines = text.split('\n')
 
             label = "Choose this option"
@@ -438,31 +443,17 @@ DESCRIPTION: [your description]"""
         """Use LLM to generate complete option set."""
         obligations_text = ", ".join([o for o in competing_obligations if o][:3])
 
-        prompt = f"""Generate two ethical decision options for this scenario.
-
-DECISION QUESTION: {question}
-
-RELEVANT OBLIGATIONS: {obligations_text or 'Professional engineering ethics'}
-
-Generate exactly 2 options that represent meaningful choices.
-Option 1 should typically align with professional duty (mark as board choice).
-Option 2 should represent an alternative approach.
-
-Output format:
-OPTION1_LABEL: [action-oriented label, 5-10 words]
-OPTION1_DESC: [1 sentence description]
-OPTION2_LABEL: [action-oriented label, 5-10 words]
-OPTION2_DESC: [1 sentence description]"""
+        variables = {
+            'question': question,
+            'obligations_text': obligations_text or 'Professional engineering ethics',
+            'style_formatting_line': STYLE_FORMATTING_LINE,
+        }
+        prompt = get_step4_template('step4_narrative_option_set').render(**variables)
 
         try:
-            response = self.llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=200,
-                temperature=0.3,
-                messages=[{"role": "user", "content": prompt}]
-            )
+            text = self._llm_text(prompt, max_tokens=200, temperature=0.3)
 
-            text = response.content[0].text.strip()
+            text = text.strip()
             lines = text.split('\n')
 
             opt1_label = opt1_desc = opt2_label = opt2_desc = ""
@@ -574,62 +565,92 @@ OPTION2_DESC: [1 sentence description]"""
         self,
         opening_context: str,
         narrative_elements,
-        case_id: int
+        case_id: int,
+        branches: List[ScenarioBranch] = None
     ) -> Tuple[str, Optional[Dict]]:
-        """Use LLM to enhance opening context. Returns (opening_context, llm_trace)."""
+        """Use LLM to generate opening context. Returns (opening_context, llm_trace)."""
         if not self.llm_client:
             return opening_context, None
 
-        protagonist = self._identify_protagonist(narrative_elements.characters)
-        if not protagonist and narrative_elements.characters:
-            protagonist = narrative_elements.characters[0]
+        # Identify primary decision-maker from branches (more reliable than protagonist)
+        primary_maker = None
+        if branches:
+            maker_counts = {}
+            for b in branches:
+                if b.decision_maker_label:
+                    maker_counts[b.decision_maker_label] = maker_counts.get(b.decision_maker_label, 0) + 1
+            if maker_counts:
+                primary_maker = max(maker_counts, key=maker_counts.get)
 
-        protagonist_name = protagonist.label if protagonist else "an engineer"
+        # Fall back to protagonist from narrative elements
+        if not primary_maker:
+            protagonist = self._identify_protagonist(narrative_elements.characters)
+            if not protagonist and narrative_elements.characters:
+                protagonist = narrative_elements.characters[0]
+            primary_maker = protagonist.label if protagonist else "an engineer"
 
-        prompt = f"""Rewrite this scenario opening to be more engaging while maintaining professional tone.
+        # Load case facts for concrete detail
+        case_facts = self._load_case_facts(case_id)
 
-CURRENT OPENING:
-{opening_context}
+        # Summarize branch questions so the LLM knows what decisions lie ahead
+        branch_summary = ""
+        if branches:
+            lines = []
+            for i, b in enumerate(branches[:8]):
+                lines.append(f"  {i+1}. [{b.decision_maker_label}] {b.question[:150]}")
+            branch_summary = "\n".join(lines)
 
-SETTING DETAILS:
-{narrative_elements.setting.description if narrative_elements.setting else 'Professional context'}
-
-PROTAGONIST: {protagonist_name}
-
-Write a 2-3 sentence opening that:
-1. MUST begin with "You are {protagonist_name}" — the narrative is written from this character's perspective. Do NOT switch to a different character or a third party.
-2. Establishes the professional context
-3. Hints at the ethical dilemma ahead
-4. Maintains objective, professional tone
-
-Output ONLY the enhanced opening text."""
+        variables = {
+            'case_facts': case_facts[:1500],
+            'setting_description': narrative_elements.setting.description if narrative_elements.setting else 'Professional context',
+            'primary_maker': primary_maker,
+            'branch_summary': branch_summary,
+            'style_formatting_line': STYLE_FORMATTING_LINE,
+        }
+        prompt = get_step4_template('step4_narrative_opening').render(**variables)
 
         llm_trace = None
         try:
-            response = self.llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=200,
-                temperature=0.4,
-                messages=[{"role": "user", "content": prompt}]
-            )
+            response_text = self._llm_text(prompt, max_tokens=400, temperature=0.3).strip()
 
-            response_text = response.content[0].text.strip()
+            # Strip markdown quotes the LLM might add
+            if response_text.startswith('"') and response_text.endswith('"'):
+                response_text = response_text[1:-1]
+
+            # Enforce no em dashes
+            if '\u2014' in response_text:
+                response_text = response_text.replace('\u2014', ', ')
 
             # Capture LLM trace
             llm_trace = {
                 'stage': 'SCENARIO_OPENING_ENHANCEMENT',
-                'description': 'Enhance scenario opening context for engagement',
+                'description': 'Generate scenario opening context from case facts',
                 'prompt': prompt,
                 'response': response_text,
                 'model': ModelConfig.get_claude_model("default")
             }
 
-            logger.info(f"Enhanced scenario opening with LLM")
+            logger.info(f"Generated scenario opening with LLM ({len(response_text)} chars)")
             return response_text, llm_trace
 
         except Exception as e:
-            logger.warning(f"LLM opening enhancement failed: {e}")
+            logger.warning(f"LLM opening generation failed: {e}")
             return opening_context, llm_trace
+
+    def _load_case_facts(self, case_id: int) -> str:
+        """Load the Facts section for a case from document_sections."""
+        try:
+            from sqlalchemy import text as sql_text
+            from app.models import db
+            result = db.session.execute(
+                sql_text("SELECT content FROM document_sections WHERE document_id = :cid AND section_type = 'facts'"),
+                {'cid': case_id}
+            ).fetchone()
+            if result:
+                return result[0][:2000]
+        except Exception as e:
+            logger.debug(f"Could not load case facts for case {case_id}: {e}")
+        return ""
 
 
 # =============================================================================

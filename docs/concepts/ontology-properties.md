@@ -1,151 +1,71 @@
-# ProEthica Ontology ObjectProperties Reference
+# Ontology Properties
 
-**Generated**: 2026-01-12
-**Source**: OntServe/ontologies/proethica-intermediate.ttl
+An OWL object property connects two individuals. In Case 24-1, **Risk Notification** `isPerformedBy` **Engineer L** and `fulfillsObligation` **Engineer L Risk Disclosure Duty**. Follow the object to inspect its type and supporting evidence. A text field such as `initiatesText` records an extracted phrase. [Risk Notification in OntServe](https://ontserve.ontorealm.net/entity/proethica-case-8/Risk_Notification) · [Extraction example](ontology-guided-extraction.md)
 
-This document lists all ObjectProperties defined in the ProEthica ontology. These should be used for extracted relations instead of ad-hoc property names.
+The tables use the local names of properties. In OntServe, `proeth-core:` denotes the core vocabulary, `proeth:` the intermediate vocabulary and `proeth-cases:` the synthesis vocabulary. [Core](https://ontserve.ontorealm.net/ontology/proethica-core) · [Intermediate](https://ontserve.ontorealm.net/ontology/proethica-intermediate) · [Case analysis](https://ontserve.ontorealm.net/ontology/proethica-cases)
 
----
+## Normative relations
 
-## Normative Relations (Nine-Component Framework)
+| From | Property | To |
+| --- | --- | --- |
+| Role | `hasObligation`, `adheresToPrinciple` | Obligation, Principle respectively |
+| Obligation | `derivedFromPrinciple`, `requiresCapability` | Principle, Capability respectively |
+| Action | `guidedByPrinciple` | Principle |
+| Action | `fulfillsObligation`, `violatesObligation` or `raisesObligation` | The duty fulfilled, breached or brought into play |
 
-These connect the core extracted concept types:
+The last three properties are pairwise disjoint. For a particular Action and Obligation, at most one can hold. An Action can fulfill one duty and raise another.
 
-| Property | Domain | Range | Description |
-|----------|--------|-------|-------------|
-| `:guidedByPrinciple` | Action | Principle | Action guided by ethical principle |
-| `:fulfillsObligation` | Action | Obligation | Action fulfills professional obligation |
-| `:violatesObligation` | Action | Obligation | Action violates professional obligation |
-| `:constrainedBy` | Action | Constraint | Action limited by constraint |
-| `:hasAgentRole` | Action | Role | Role of agent performing action |
-| `:hasObligation` | Role | Obligation | Role carries professional obligation |
-| `:adheresToPrinciple` | Role | Principle | Role governed by ethical principle |
-| `:hasRole` | IndependentContinuant | Role | Entity bears a role |
-| `:hasState` | Process | State | Process affected by state |
-| `:hasResource` | Process | Resource | Process uses resource |
-| `:performsAction` | MaterialEntity | Action | Agent performs action |
-| `:hasCapability` | MaterialEntity | Capability | Entity has capability |
+## Actor relations
 
-## Role-to-Role Instance Relations
+An Agent bears a Role (`hasRole`), performs an Action (`performsAction`) and can possess a Capability (`hasCapability`). Their inverse properties are `isRoleOf`, `isPerformedBy` and `possessedBy`. Follow `obligatedParty` from a duty to its bearer and `constrainedEntity` from a prohibition to the Agent it limits.
 
-Model professional relationships between role instances in cases:
+Other properties identify who a State `affects`, who invoked a Principle (`invokedBy`), and who cited or had access to a Resource (`citedByAgent`, `availableTo`).
 
-| Property | Domain | Range | Inverse | Description |
-|----------|--------|-------|---------|-------------|
-| `:retainedBy` | Role | Role | `:retains` | Professional retained by client |
-| `:retains` | Role | Role | `:retainedBy` | Client retains professional |
-| `:employedBy` | Role | Role | `:employs` | Professional employed by organization |
-| `:employs` | Role | Role | `:employedBy` | Organization employs professional |
-| `:supervises` | Role | Role | `:supervisedBy` | Role supervises another |
-| `:supervisedBy` | Role | Role | `:supervises` | Role supervised by another |
-| `:mentors` | Role | Role | `:mentoredBy` | Role mentors another |
-| `:mentoredBy` | Role | Role | `:mentors` | Role mentored by another |
-| `:reportsTo` | Role | Role | `:receivesReportFrom` | Role reports to another |
-| `:receivesReportFrom` | Role | Role | `:reportsTo` | Role receives reports from another |
-| `:collaboratesWith` | Role | Role | (symmetric) | Roles collaborate as peers |
+Between Roles, `hasClient` points from provider to client, `employedBy` from employee to employer and `reviewsWorkOf` from reviewer to the Role whose work is under review. The inverse is `workReviewedBy`. The peer relation `professionalPeerOf` is symmetric.
 
-## Provision Relations
+The intermediate property `owesDutyToward` connects a ProfessionalRole to a PublicInterest. The core vocabulary includes `relatedTo` for relationships without a more specific classification.
 
-Connect guidelines to ethical concepts:
+## Fluent and temporal relations
 
-| Property | Domain | Range | Description |
-|----------|--------|-------|-------------|
-| `:establishes` | Resource | Principle/Obligation/Constraint | Provision establishes ethical concept |
-| `:establishedBy` | Principle/Obligation/Constraint | Resource | Inverse of establishes |
-| `:governedByCode` | Role | EthicalCode | Role governed by code of ethics |
+| From | Property | To |
+| --- | --- | --- |
+| Action or Event | `initiates`, `terminates` | The State that begins or ends |
+| State | `activatedByEvent`, `terminatedByEvent` | The Event recorded as the trigger or endpoint |
+| State | `activatesObligation`, `activatesConstraint` | The duty or boundary in force under that condition |
+| Event | `causedByAction` | The Action identified as its cause |
+| CausalChain | `cause`, `effect`, `responsibleAgent` | The cause, effect and Agent identified in the causal analysis |
+| TemporalRelation | `fromEntity`, `toEntity` | The two Actions or Events whose timing is compared |
 
-## Case Analysis Relations (Step 4)
+An Action or Event can also have a `time:hasTime` link to an instant or interval. Temporal ordering and causal attribution are separate claims. [Time Ontology in OWL](https://www.w3.org/TR/owl-time/)
 
-| Property | Domain | Range | Description |
-|----------|--------|-------|-------------|
-| `:hasQuestion` | Case | EthicalQuestion | Case poses ethical question |
-| `:hasConclusion` | Case | BoardConclusion | Case has board conclusion |
-| `:hasDecisionPoint` | Case | DecisionPoint | Case contains decision point |
-| `:answersQuestion` | BoardConclusion | EthicalQuestion | Conclusion answers question |
+## Provision relations
 
-## Decision Point Relations
+| From | Property | To |
+| --- | --- | --- |
+| Guideline | `containsProvision` | CodeProvision. The inverse is `partOfGuideline`. |
+| CodeProvision | `establishes` | Principle, Obligation or Constraint. The inverse is `establishedBy`. |
+| Information content entity | `citesProvision` | CodeProvision cited as authority |
+| ProfessionalRole | `governedByCode` | EthicalCode |
 
-| Property | Domain | Range | Description |
-|----------|--------|-------|-------------|
-| `:hasOption` | DecisionPoint | DecisionOption | Decision point has option |
-| `:involvesRole` | DecisionPoint | Role | Decision point involves role |
-| `:appliesProvision` | DecisionPoint | EthicalCode | Decision point applies provision |
+## Analysis-record relations
 
-## Argument Relations
+Step 4 uses these properties to connect the synthesis to its evidence. In **Q&C**, use the conclusion label to distinguish a Board finding from an analytical conclusion. Both can answer a question. [Viewing Extractions](../viewing/viewing-extractions.md)
 
-| Property | Domain | Range | Description |
-|----------|--------|-------|-------------|
-| `:hasArgument` | DecisionOption | EthicalArgument | Option has argument |
-| `:argumentFor` | EthicalArgument | DecisionOption | PRO argument for option |
-| `:argumentAgainst` | EthicalArgument | DecisionOption | CON argument against option |
-| `:citesProvision` | EthicalArgument | EthicalCode | Argument cites code provision |
+| From | Property | To |
+| --- | --- | --- |
+| EthicalConclusion | `answersQuestion` | EthicalQuestion |
+| EthicalQuestion | `extendsQuestion` | The question it develops |
+| QuestionEmergence | `explainsQuestion` | The question whose origin the analysis explains |
+| ResolutionPattern | `describesResolutionOf` | EthicalConclusion |
+| CodeProvisionReference | `referencesProvision`, `appliesTo` | The Code provision and a case individual to which it applies |
+| CausalNormativeLink | `analyzesAction` | Action |
+| DecisionPoint | `decidesQuestion`, `addressesQuestion`, `alignsWithConclusion` | The questions and conclusion associated with the choice |
+| DecisionPoint | `involvesObligation`, `involvesAction`, `involvesConstraint`, `decidedByAgent` | The duty, act, boundary and decision maker |
 
-## Deprecated
+## Defeasibility relations
 
-| Property | Replacement | Reason |
-|----------|-------------|--------|
-| `:hasCondition` | `:hasState` | Terminology alignment |
+Follow the three relations in Case 24-1. The watershed safety duty `competesWith` the faithful agent duty. The safety duty `prevailsOver` the faithful agent duty under the circumstances the Board considered. From the faithful agent duty, `defeasibleUnder` points to the State named **Public Safety Faithful Agent Conflict**. Competition is symmetric. Precedence has a direction, and a duty cannot prevail over itself. [Obligation Conflicts in Case 24-1](/cases/8/defeasibility)
 
----
+## Deprecated properties
 
-## JSON Key to ObjectProperty Mapping
-
-For migrating embedded JSON relations to proper triples:
-
-### CausalNormativeLink Relations
-
-| JSON Key | ObjectProperty |
-|----------|----------------|
-| `fulfills_obligations` | `:fulfillsObligation` |
-| `violates_obligations` | `:violatesObligation` |
-| `guided_by_principles` | `:guidedByPrinciple` |
-| `constrained_by` | `:constrainedBy` |
-| `agent_role` | `:hasAgentRole` |
-
-### Role Instance Relations
-
-| JSON type value | ObjectProperty |
-|-----------------|----------------|
-| `retained_by` | `:retainedBy` |
-| `retains` | `:retains` |
-| `employed_by` | `:employedBy` |
-| `employs` | `:employs` |
-| `supervises` | `:supervises` |
-| `supervised_by` | `:supervisedBy` |
-| `mentors` | `:mentors` |
-| `mentored_by` | `:mentoredBy` |
-| `reports_to` | `:reportsTo` |
-| `collaborates_with` | `:collaboratesWith` |
-
----
-
-## Usage in Extraction Prompts
-
-When updating extraction prompts, require the LLM to use ONLY these property names for relationships:
-
-```
-## Allowed Relationship Properties
-
-For Action relationships:
-- guidedByPrinciple: action guided by ethical principle
-- fulfillsObligation: action fulfills professional obligation
-- violatesObligation: action violates professional obligation
-- constrainedBy: action limited by constraint
-- hasAgentRole: role performing the action
-
-For Role relationships:
-- hasObligation: role carries professional obligation
-- adheresToPrinciple: role governed by ethical principle
-- retainedBy: professional retained by client
-- employedBy: professional employed by organization
-- supervises: role supervises another role
-- supervisedBy: role supervised by another
-- mentors: role mentors another
-- mentoredBy: role mentored by another
-- reportsTo: role reports to another
-- collaboratesWith: roles work together as peers
-```
-
----
-
-**Last Updated**: 2026-01-12
+Older graphs can contain `hasState`, `triggersEvent`, `refersToDocument` or `hasTemporalRelation`. Look for `initiates` or `terminates` for State changes, `causedByAction` for the cause of an Event, and `fromEntity` and `toEntity` for temporal endpoints. The core ontology also reserves `usesResource`, `constrainedBy` and `realizesCapability` for Action enrichment. Consult the case graph to see which links a commit produced.

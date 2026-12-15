@@ -178,14 +178,7 @@
                                 <tr>
                                     <td>{{ ont.name }}</td>
                                     <td>
-                                        {% if ont.related_document_id and ont.related_world_id %}
-                                        <a href="{{ url_for('worlds.view_guideline', id=ont.related_world_id, document_id=ont.related_document_id) }}"
-                                            class="text-primary text-decoration-none">
-                                            {{ ont.related_guideline_title }}
-                                        </a>
-                                        {% else %}
                                         <span class="text-muted">{{ ont.related_guideline_title }}</span>
-                                        {% endif %}
                                         <br>
                                         <small class="text-muted">{{ ont.domain_id }}</small>
                                     </td>
@@ -481,13 +474,5 @@
 
 </div>
 
-<script>
-    function syncOntologies() {
-        if (!confirm('Sync TTL files to database? This will update the database with the latest ontology definitions.')) {
-            return;
-        }
-
-        alert('Please run: python scripts/sync_ontology_to_database.py\n\nThis operation should be run from the command line.');
-    }
-</script>
+<script src="{{ url_for('static', filename='js/dashboard/index.js') }}"></script>
 {% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Double-Blind Comparison{% endblock %}
+
+{% block content %}
+<h1 class="h3">Double-Blind Comparison</h1>
+<p>{{ document.title }} needs predictions from both systems before comparison.</p>
+{% if not demo_readonly and (current_user.is_authenticated or environment != 'production') %}
+<form method="post" action="{{ url_for('experiment.prepare_double_blind', case_id=document.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-primary">Generate Missing Predictions</button>
+</form>
+{% elif not current_user.is_authenticated %}
+<a href="{{ url_for('auth.login', next=request.path) }}">Sign In to Generate Predictions</a>
+{% endif %}
+{% endblock %}

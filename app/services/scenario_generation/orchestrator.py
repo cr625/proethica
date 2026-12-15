@@ -2,9 +2,7 @@
 Unified Scenario Generation Orchestrator
 
 Coordinates all 9 stages of scenario generation with progress callback support.
-Can be used by both Flask SSE endpoints and future MCP servers.
-
-Documentation: docs/SCENARIO_GENERATION_MCP_SSE_ARCHITECTURE.md
+Can be used by Flask SSE endpoints and other callers.
 """
 
 import logging

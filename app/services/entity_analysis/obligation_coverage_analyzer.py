@@ -256,7 +256,11 @@ class ObligationCoverageAnalyzer:
         """Load entities of a specific type from the database."""
         return TemporaryRDFStorage.query.filter_by(
             case_id=case_id,
-            entity_type=entity_type
+            entity_type=entity_type,
+            # Individuals only: class rows (labels like 'DisclosureObligation')
+            # carry no case grounding and would pollute the coverage analysis
+            # on fresh-architecture cases.
+            storage_type='individual'
         ).all()
 
     def _build_role_lookup(self, roles: List[TemporaryRDFStorage]) -> Dict[str, str]:
@@ -348,15 +352,18 @@ class ObligationCoverageAnalyzer:
         """
         Check if a label represents an instantiated (role-bound) entity.
 
-        Instantiated labels typically follow patterns like:
-        - EngineerA_AI_Disclosure_ClientW
-        - Responsible_Charge_Constraint_EngineerA
+        Legacy-corpus labels are underscore-joined (EngineerA_AI_Disclosure_ClientW);
+        fresh-architecture labels are space-separated (Engineer M Report Validity
+        Challenge Duty). Both count: an underscore-only split would make every
+        fresh obligation non-instantiated, zeroing decision_relevant, so that
+        E1-E3 compose no candidates and synthesis falls back to the ungrounded
+        LLM path.
         """
-        # Contains underscore and has a role-like prefix or suffix
-        if '_' not in label:
+        import re as _re
+        if '_' not in label and ' ' not in label:
             return False
 
-        parts = label.split('_')
+        parts = _re.split(r'[_\s]+', label)
         # Check if any part looks like a role reference
         for part in parts:
             part_lower = part.lower()
@@ -630,43 +637,23 @@ class ObligationCoverageAnalyzer:
             for i, c in enumerate(conclusions[:5])  # Limit to first 5
         ])
 
-        prompt = f"""Analyze these ethical obligations and constraints from an NSPE ethics case.
-
-OBLIGATIONS:
-{obligations_text}
-
-CONSTRAINTS:
-{constraints_text}
-
-QUESTIONS THE BOARD CONSIDERED:
-{questions_text}
-
-BOARD'S CONCLUSIONS:
-{conclusions_text}
-
-TASK: Identify which obligations/constraints are DECISION-RELEVANT - meaning they are central to the ethical dilemma and the board's analysis.
-
-Return a JSON object with this structure:
-{{
-  "decision_relevant_indices": [1, 3, 5],  // Indices from the lists above
-  "reasoning": "Brief explanation of why these are central to the case"
-}}
-
-Focus on obligations that:
-1. Are directly referenced in the questions or conclusions
-2. Create ethical tension or conflict
-3. Require the engineer to make a difficult choice
-
-Return ONLY the JSON object, no other text."""
+        from app.services.step4_synthesis.template_loader import get_step4_template
+        prompt = get_step4_template('step4_obligation_relevance').render(
+            obligations_text=obligations_text,
+            constraints_text=constraints_text,
+            questions_text=questions_text,
+            conclusions_text=conclusions_text,
+        )
 
         try:
-            response = llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=1000,
-                messages=[{"role": "user", "content": prompt}]
-            )
+            from app.services.llm.factory import provider_for_client
 
-            response_text = response.content[0].text.strip()
+            model = ModelConfig.get_tier_model("default")
+            provider = provider_for_client(llm_client, model)
+            response_text = provider.complete(
+                messages=[{"role": "user", "content": prompt}],
+                max_tokens=1000, temperature=None, model=model,
+            ).text.strip()
 
             # Parse response
             import json

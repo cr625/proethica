@@ -218,8 +218,9 @@ def generate_scenario_from_case(case_id):
                     'stage': 'error',
                     'stage_number': -1,
                     'progress': 0,
-                    'message': f'Error: {str(e)}',
-                    'error': str(e),
+                    'message': 'Scenario generation failed.',
+                    'error': 'Scenario generation failed.',
+                    'code': 'internal_server_error',
                     'timestamp': datetime.utcnow().isoformat()
                 })}\n\n"
 

@@ -1,4 +1,4 @@
-from flask import Blueprint, request, jsonify, render_template, redirect, url_for, flash, session
+from flask import current_app, Blueprint, abort, request, jsonify, make_response, render_template, redirect, url_for, flash, session
 from flask_login import login_required, current_user
 from app.utils.auth_utils import admin_required, data_owner_required
 from app.utils.environment_auth import (
@@ -9,16 +9,14 @@ from app.utils.environment_auth import (
 )
 import json
 from datetime import datetime
-import os
 import logging
-from werkzeug.utils import secure_filename
+from app.utils.upload_storage import UPLOAD_FOLDER, save_upload
 from app import db
 from app.models.world import World
 from app.models.ontology import Ontology
 from app.models import Document
-from app.services.mcp_client import MCPClient
+from app.services.ontserve.mcp_client import MCPClient
 from app.services.task_queue import BackgroundTaskQueue
-from app.services.ontology_entity_service import OntologyEntityService
 
 from app.routes.worlds.helpers import _get_dynamic_entity_type_config
 
@@ -27,7 +25,13 @@ logger = logging.getLogger(__name__)
 # Get singleton instances
 mcp_client = MCPClient.get_instance()
 task_queue = BackgroundTaskQueue.get_instance()
-ontology_entity_service = OntologyEntityService.get_instance()
+
+
+def _editable_world(world_id):
+    world = World.query.filter_by(id=world_id).with_for_update().populate_existing().first_or_404()
+    if not world.can_edit(current_user):
+        abort(make_response({'error': 'You do not have permission to edit this world.'}, 403))
+    return world
 
 
 def register_core_routes(bp):
@@ -85,7 +89,7 @@ def register_core_routes(bp):
                 db.session.commit()
                 ontologies = [bfo_ontology]
             except Exception as e:
-                print(f"Error creating BFO ontology: {str(e)}")
+                logger.warning(f"Error creating BFO ontology: {str(e)}")
 
         return render_template('create_world.html', ontologies=ontologies)
 
@@ -152,8 +156,9 @@ def register_core_routes(bp):
             ontology = Ontology.query.get(world.ontology_id)
 
             try:
-                # Get entities using our direct service
-                entities = ontology_entity_service.get_entities_for_world(world)
+                # World-entity listing is served by OntServe, so this view
+                # shows no entities.
+                entities = []
 
                 # Optionally check ontology status from MCP if we have an ontology source
                 if world.ontology_source:
@@ -161,23 +166,23 @@ def register_core_routes(bp):
                         status_result = mcp_client.get_ontology_status(world.ontology_source)
                         ontology_status = status_result.get('status', 'current')
                     except Exception as e:
-                        print(f"Error checking ontology status: {str(e)}")
+                        logger.warning(f"Error checking ontology status: {str(e)}")
 
                 # Debug logging
-                print(f"Retrieved entities result: {entities.keys() if isinstance(entities, dict) else 'not a dict'}")
+                logger.debug(f"Retrieved entities result: {entities.keys() if isinstance(entities, dict) else 'not a dict'}")
                 if isinstance(entities, dict):
-                    print(f"is_mock value: {entities.get('is_mock', 'not found')}")
+                    logger.debug(f"is_mock value: {entities.get('is_mock', 'not found')}")
                 if 'entities' in entities:
                     entity_types = entities['entities'].keys() if isinstance(entities['entities'], dict) else 'not a dict'
-                    print(f"Entity types: {entity_types}")
+                    logger.debug(f"Entity types: {entity_types}")
 
             except Exception as e:
                 import traceback
                 stack_trace = traceback.format_exc()
                 error_message = f"Error retrieving world entities: {str(e)}"
                 entities = {"entities": {}, "error": error_message}
-                print(error_message)
-                print(stack_trace)
+                logger.error(error_message)
+                logger.debug(stack_trace)
 
         # Get all guidelines for this world
         from app.models.guideline import Guideline
@@ -273,39 +278,25 @@ def register_core_routes(bp):
             if file and file.filename:
                 # Check if file type is allowed
                 if '.' in file.filename and file.filename.rsplit('.', 1)[1].lower() in {'pdf', 'docx', 'txt', 'html', 'htm'}:
-                    # Configure upload folder
-                    UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'uploads')
-                    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
-                    # Save file
-                    filename = secure_filename(file.filename)
-                    file_path = os.path.join(UPLOAD_FOLDER, filename)
-                    file.save(file_path)
-
-                    # Get file type
-                    file_type = filename.rsplit('.', 1)[1].lower()
-
-                    # Create guideline record
                     from app.models.guideline import Guideline
-                    guideline = Guideline(
-                        title=request.form.get('guidelines_title', f"Guidelines for {world.name}"),
-                        world_id=world.id,
-                        file_path=file_path,
-                        file_type=file_type,
-                        guideline_metadata={},  # Initialize with empty metadata
-                        created_by=current_user.id,
-                        data_type='user'
-                    )
-                    db.session.add(guideline)
-                    db.session.commit()
 
-                    # Read and store content from file
                     try:
-                        with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
-                            guideline.content = f.read()
-                        db.session.commit()
-                    except Exception as e:
-                        logger.error(f"Error reading guideline file: {e}")
+                        with save_upload(file, current_app.config.get("UPLOAD_FOLDER", UPLOAD_FOLDER)) as path:
+                            guideline = Guideline(
+                                title=request.form.get('guidelines_title', f"Guidelines for {world.name}"),
+                                world_id=world.id,
+                                file_path=str(path),
+                                file_type=path.suffix[1:].lower(),
+                                guideline_metadata={},
+                                created_by=current_user.id,
+                                data_type='user',
+                                content=path.read_text(encoding='utf-8', errors='ignore'),
+                            )
+                            db.session.add(guideline)
+                            db.session.commit()
+                    except Exception:
+                        db.session.rollback()
+                        raise
 
                     flash('Guideline uploaded successfully', 'success')
                 else:
@@ -369,9 +360,10 @@ def register_core_routes(bp):
         return redirect(url_for('worlds.view_world', id=world.id))
 
     @bp.route('/<int:id>', methods=['PUT'])
+    @auth_required_for_write
     def update_world(id):
         """Update an existing world via API."""
-        world = World.query.get_or_404(id)
+        world = _editable_world(id)
         data = request.json
 
         # Update world fields
@@ -404,7 +396,7 @@ def register_core_routes(bp):
             # Process guidelines URL
             if 'url' in guidelines and guidelines['url']:
                 from app.models import Document
-                from app.services.embedding_service import EmbeddingService
+                from app.services.embedding.embedding_service import EmbeddingService
 
                 try:
                     # Process the URL using the embedding service
@@ -439,7 +431,7 @@ def register_core_routes(bp):
                 db.session.add(document)
 
                 # Create chunks and embeddings for the document
-                from app.services.embedding_service import EmbeddingService
+                from app.services.embedding.embedding_service import EmbeddingService
                 try:
                     embedding_service = EmbeddingService()
                     chunks = embedding_service._split_text(guidelines['text'])
@@ -504,16 +496,11 @@ def register_core_routes(bp):
 
     # Case management routes
     @bp.route('/<int:id>/cases', methods=['POST'])
+    @auth_required_for_write
     def add_case(id):
         """Add a case to a world."""
-        world = World.query.get_or_404(id)
+        world = _editable_world(id)
         data = request.json
-
-        # If no cases field exists in metadata, create it
-        if not world.metadata:
-            world.metadata = {}
-        if 'cases' not in world.metadata:
-            world.metadata['cases'] = []
 
         # Create case object
         case = {
@@ -525,8 +512,7 @@ def register_core_routes(bp):
             'date': data.get('date') or datetime.now().strftime('%Y-%m-%d')
         }
 
-        # Add to metadata
-        world.metadata['cases'].append(case)
+        world.cases = (world.cases or []) + [case]
         db.session.commit()
 
         return jsonify({
@@ -536,26 +522,25 @@ def register_core_routes(bp):
         })
 
     @bp.route('/<int:id>/cases/<int:case_id>', methods=['DELETE'])
+    @auth_required_for_write
     def delete_case(id, case_id):
         """Delete a case from a world."""
-        world = World.query.get_or_404(id)
+        world = _editable_world(id)
 
-        # Check if cases exist in metadata
-        if not world.metadata or 'cases' not in world.metadata:
+        if not world.cases:
             return jsonify({
                 'success': False,
                 'message': 'No cases found for this world'
             }), 404
 
         # Check if case_id is valid
-        if case_id < 0 or case_id >= len(world.metadata['cases']):
+        if case_id < 0 or case_id >= len(world.cases):
             return jsonify({
                 'success': False,
                 'message': f'Case with ID {case_id} not found'
             }), 404
 
-        # Remove case
-        world.metadata['cases'].pop(case_id)
+        world.cases = world.cases[:case_id] + world.cases[case_id + 1:]
         db.session.commit()
 
         return jsonify({
@@ -565,16 +550,11 @@ def register_core_routes(bp):
 
     # Ruleset management routes
     @bp.route('/<int:id>/rulesets', methods=['POST'])
+    @auth_required_for_write
     def add_ruleset(id):
         """Add a ruleset to a world."""
-        world = World.query.get_or_404(id)
+        world = _editable_world(id)
         data = request.json
-
-        # If no rulesets field exists in metadata, create it
-        if not world.metadata:
-            world.metadata = {}
-        if 'rulesets' not in world.metadata:
-            world.metadata['rulesets'] = []
 
         # Create ruleset object
         ruleset = {
@@ -583,8 +563,7 @@ def register_core_routes(bp):
             'rules': data.get('rules', [])
         }
 
-        # Add to metadata
-        world.metadata['rulesets'].append(ruleset)
+        world.rulesets = (world.rulesets or []) + [ruleset]
         db.session.commit()
 
         return jsonify({
@@ -594,26 +573,25 @@ def register_core_routes(bp):
         })
 
     @bp.route('/<int:id>/rulesets/<int:ruleset_id>', methods=['DELETE'])
+    @auth_required_for_write
     def delete_ruleset(id, ruleset_id):
         """Delete a ruleset from a world."""
-        world = World.query.get_or_404(id)
+        world = _editable_world(id)
 
-        # Check if rulesets exist in metadata
-        if not world.metadata or 'rulesets' not in world.metadata:
+        if not world.rulesets:
             return jsonify({
                 'success': False,
                 'message': 'No rulesets found for this world'
             }), 404
 
         # Check if ruleset_id is valid
-        if ruleset_id < 0 or ruleset_id >= len(world.metadata['rulesets']):
+        if ruleset_id < 0 or ruleset_id >= len(world.rulesets):
             return jsonify({
                 'success': False,
                 'message': f'Ruleset with ID {ruleset_id} not found'
             }), 404
 
-        # Remove ruleset
-        world.metadata['rulesets'].pop(ruleset_id)
+        world.rulesets = world.rulesets[:ruleset_id] + world.rulesets[ruleset_id + 1:]
         db.session.commit()
 
         return jsonify({

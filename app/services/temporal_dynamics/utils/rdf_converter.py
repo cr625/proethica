@@ -5,11 +5,107 @@ Converts actions, events, causal chains, and timeline to RDF format.
 Stores in database with proper entity_type separation.
 """
 
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 import logging
+import re
 import uuid
 
 logger = logging.getLogger(__name__)
+
+
+def _case_ns(case_id: int) -> str:
+    """Canonical per-case namespace base. Single scheme for every producer so the
+    persisted graph is self-describing. Matches the edge materialisers + commit
+    serializer (commit_case_versioned). IRIs under the older
+    http://proethica.org/cases/<id># scheme are mapped at read time by
+    ontserve_commit_service._remap_legacy_iri."""
+    return f"http://proethica.org/ontology/case/{case_id}#"
+
+# A "clean" agent string is a single name followed by exactly one trailing
+# parenthetical role group and nothing else, e.g.
+#   "Engineer A (Professional Engineer, Structural)"
+# Strings with zero or multiple parenthetical groups (e.g.
+#   "Engineer A (Original Engineer) and Engineer B (Reviewing Engineer)")
+# are conjunctive/composite agents that cannot be split into a single role
+# context; they are left intact for decompose_agents.
+_CLEAN_AGENT_RE = re.compile(r'^([^()]+?)\s*\(([^()]+)\)\s*$')
+
+
+def split_agent_role(agent: str) -> Tuple[str, Optional[str]]:
+    """Split a "Name (role)" agent string into (name, role_context).
+
+    Returns ``(clean_name, role_context)`` when the string is a clean single
+    "Name (role)" form, otherwise ``(agent_unchanged, None)``. Shared by the
+    live converter and the corpus backfill so both apply identical
+    normalization.
+    """
+    if not agent:
+        return agent, None
+    m = _CLEAN_AGENT_RE.match(agent.strip())
+    if not m:
+        return agent, None
+    name = m.group(1).strip()
+    role = m.group(2).strip()
+    if not name or not role:
+        return agent, None
+    return name, role
+
+
+# Top-level conjunctions joining multiple actors. Matched only at paren depth 0
+# (parenthetical role groups are masked first) so a comma or "and" inside a role
+# string ("superintendent and chief engineer") does not split the actors.
+_AGENT_CONJ_RE = re.compile(r'\s+(and/or|and|or|&|with|in conjunction with)\s+', re.I)
+
+
+def decompose_agents(agent: str):
+    """Decompose a composite multi-actor agent string into structured agents.
+
+    Handles the common conjunction forms, e.g.
+      "Engineer A (Original Engineer) and Engineer B (Reviewing Engineer)"
+      "ZZZ (project owner) and Firm C (design firm)"
+      "Engineer A and Engineer B"   (bare names, no roles)
+    Returns ``(agents, relation)`` where ``agents`` is a list of
+    ``{"name", "role"}`` (role may be None) and ``relation`` is the joining
+    keyword (``and`` / ``or`` / ``and/or`` / ``with`` / ``in_conjunction_with``),
+    or ``None`` when the string is single-actor / not a conjunction (the caller
+    then keeps the existing single-actor ``split_agent_role`` behaviour).
+
+    Decomposes multi-actor strings generically, without a hand-maintained table.
+    Precedent cross-references and free-text Discussion notes are NOT extracted
+    here (the precedent filter handles the former).
+    """
+    if not agent or not agent.strip():
+        return None
+    s = agent.strip()
+    # Mask parenthetical groups so conjunctions inside a role do not split actors.
+    groups: list = []
+
+    def _mask(m):
+        groups.append(m.group(0))
+        return f"\x00{len(groups) - 1}\x00"
+
+    masked = re.sub(r'\([^()]*\)', _mask, s)
+    parts = _AGENT_CONJ_RE.split(masked)
+    if len(parts) < 3:  # no top-level conjunction -> single actor
+        return None
+    segments = parts[0::2]
+    separators = parts[1::2]
+    relation = separators[0].lower().replace(' ', '_') if separators else None
+
+    def _unmask(x: str) -> str:
+        return re.sub(r'\x00(\d+)\x00', lambda mm: groups[int(mm.group(1))], x).strip()
+
+    agents = []
+    for seg in segments:
+        seg = _unmask(seg)
+        if not seg:
+            continue
+        name, role = split_agent_role(seg)
+        if name:
+            agents.append({"name": name, "role": role})
+    if len(agents) < 2:
+        return None
+    return agents, relation
 
 
 def convert_action_to_rdf(action: Dict, case_id: int) -> Dict:
@@ -23,13 +119,12 @@ def convert_action_to_rdf(action: Dict, case_id: int) -> Dict:
     Returns:
         RDF JSON-LD dictionary
     """
-    action_uri = f"http://proethica.org/cases/{case_id}#Action_{_safe_id(action.get('label', 'Unknown'))}"
+    action_uri = f"{_case_ns(case_id)}Action_{_safe_id(action.get('label', 'Unknown'))}"
 
     rdf_entity = {
         '@context': {
             'proeth': 'http://proethica.org/ontology/intermediate#',
-            'proeth-case': f'http://proethica.org/cases/{case_id}#',
-            'proeth-scenario': 'http://proethica.org/ontology/scenario#',
+            'proeth-case': _case_ns(case_id),
             'time': 'http://www.w3.org/2006/time#',
             'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
             'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'
@@ -41,6 +136,28 @@ def convert_action_to_rdf(action: Dict, case_id: int) -> Dict:
         'proeth:hasAgent': action.get('agent', 'Unknown'),
         'proeth:temporalMarker': action.get('temporal_marker', 'Unknown time')
     }
+
+    # Split a clean "Name (role)" agent into name + per-event role context.
+    # Composite agents are left intact (role_context None) for
+    # decompose_agents below.
+    _agent_name, _role_ctx = split_agent_role(rdf_entity['proeth:hasAgent'])
+    if _role_ctx is not None:
+        rdf_entity['proeth:hasAgent'] = _agent_name
+        rdf_entity['proeth:eventRoleContext'] = _role_ctx
+    else:
+        # Composite multi-actor string: capture the structured decomposition.
+        # hasAgent is kept as the original string for provenance. Flattened to
+        # one 'Name (role)' string per operand actor: the commit serializer
+        # drops dict values, so a list-of-dicts shape would never reach the
+        # committed graph.
+        _decomp = decompose_agents(rdf_entity['proeth:hasAgent'])
+        if _decomp:
+            _agents, _relation = _decomp
+            rdf_entity['proeth:agents'] = [
+                f"{a['name']} ({a['role']})" if a.get('role') else a['name']
+                for a in _agents]
+            if _relation:
+                rdf_entity['proeth:agentRelation'] = _relation
 
     # Add intention if present
     intention = action.get('intention', {})
@@ -60,14 +177,9 @@ def convert_action_to_rdf(action: Dict, case_id: int) -> Dict:
         if ethical_context.get('guiding_principles'):
             rdf_entity['proeth:guidedByPrinciple'] = ethical_context['guiding_principles']
 
-    # Add competing priorities
-    competing = action.get('competing_priorities', {})
-    if competing.get('has_tradeoffs'):
-        rdf_entity['proeth:hasCompetingPriorities'] = {
-            '@type': 'proeth:CompetingPriorities',
-            'proeth:priorityConflict': competing.get('priority_conflict', ''),
-            'proeth:resolutionReasoning': competing.get('resolution_reasoning', '')
-        }
+    # Competing priorities are not extracted at Step 3: the tension is captured by the
+    # obligation-level defeasibility edges (competesWith / prevailsOver) + the action's
+    # fulfils/violates.
 
     # Add professional context
     prof_context = action.get('professional_context', {})
@@ -76,21 +188,95 @@ def convert_action_to_rdf(action: Dict, case_id: int) -> Dict:
         if prof_context.get('required_capabilities'):
             rdf_entity['proeth:requiresCapability'] = prof_context['required_capabilities']
 
-    # Add scenario metadata (for interactive teaching scenarios)
-    scenario_meta = action.get('scenario_metadata', {})
-    if scenario_meta:
-        rdf_entity['proeth-scenario:characterMotivation'] = scenario_meta.get('character_motivation', '')
-        rdf_entity['proeth-scenario:ethicalTension'] = scenario_meta.get('ethical_tension', '')
-        rdf_entity['proeth-scenario:decisionSignificance'] = scenario_meta.get('decision_significance', '')
-        rdf_entity['proeth-scenario:narrativeRole'] = scenario_meta.get('narrative_role', '')
-        rdf_entity['proeth-scenario:stakes'] = scenario_meta.get('stakes', '')
-        rdf_entity['proeth-scenario:isDecisionPoint'] = scenario_meta.get('is_decision_point', False)
-        if scenario_meta.get('alternative_actions'):
-            rdf_entity['proeth-scenario:alternativeActions'] = scenario_meta['alternative_actions']
-        if scenario_meta.get('consequences_if_alternative'):
-            rdf_entity['proeth-scenario:consequencesIfAlternative'] = scenario_meta['consequences_if_alternative']
+    # Case documents the action consults, produces, or relies on (names from the closed list
+    # the prompt offers); the document_use_edges family resolves them to usesDocument edges.
+    documents = [str(x).strip() for x in (action.get('uses_documents') or []) if str(x).strip()]
+    if documents:
+        rdf_entity['proeth:usesDocument'] = documents
 
+    # Verbatim grounding, in parity with the event path. Same top-level
+    # proeth:textReferences key the commit serializer already routes.
+    _add_text_references(rdf_entity, action)
+    _add_source_section(rdf_entity, action)
+
+    # Modality: performed vs prescribed, set by the model and confirmed by
+    # happening_checks. Emitted only when present and valid.
+    modality = str(action.get('modality') or '').strip().lower()
+    if modality in ('performed', 'prescribed'):
+        rdf_entity['proeth:modality'] = modality
+
+    _add_fluent_and_time(rdf_entity, action)
+    _stamp_generated(rdf_entity)
     return rdf_entity
+
+
+def _stamp_generated(rdf_entity: Dict) -> None:
+    """Stamp the extraction-time prov:generatedAtTime source on a temporal
+    individual's JSON record. The converter is the only point in the temporal
+    path that runs at extraction time (temp_rdf rows and the commit serializer
+    both run later), so the timestamp is minted here and the serializer turns
+    it into the typed PROV-O triple. Plain top-level key (no proeth: prefix):
+    the serializer's generic literal loop must not double-emit it."""
+    from datetime import datetime, timezone
+    rdf_entity['generatedAtTime'] = datetime.now(timezone.utc).isoformat()
+
+
+def _add_source_section(rdf_entity: Dict, src: Dict) -> None:
+    """Attach the source-section provenance a happening or chain carries (which case
+    section, 'facts' or 'discussion', grounds it). Shared by the action, event, and
+    causal-chain converters; the prompts request the field on all three but only the
+    chain converter emitted it, so committed Actions/Events carried no section
+    provenance (unrecoverable after storage: the converter runs before temp_rdf).
+    Emitted under proeth:discoveredInSection; the commit serializer routes it to the
+    typed PROV-O predicate. Absent/empty is not emitted -- a minted default would be
+    indistinguishable from a real attribution."""
+    section = str(src.get('source_section') or '').strip()
+    if section:
+        rdf_entity['proeth:discoveredInSection'] = section
+
+
+def _add_text_references(rdf_entity: Dict, src: Dict) -> None:
+    """Attach the verbatim-grounding quotes a happening (action or event) carries, shared
+    by the action and event converters. Trims each span, drops empties, and normalizes
+    single-string model drift to a one-item list; absent/empty grounding is not emitted.
+    Stored under the same proeth:textReferences key the commit serializer already routes
+    for the pass-1/2 components, so committed happenings carry the file-wide
+    proeth:textReferences predicate."""
+    refs = src.get('text_references') or []
+    if not isinstance(refs, list):
+        refs = [refs]
+    refs = [str(x).strip() for x in refs if str(x).strip()]
+    if refs:
+        rdf_entity['proeth:textReferences'] = refs
+
+
+def _add_fluent_and_time(rdf_entity: Dict, src: Dict) -> None:
+    """Attach the Event-Calculus fluent transitions and the OWL-Time anchor a happening
+    (action or event) carries, shared by the action and event converters.
+
+    - proeth:initiates / proeth:terminates: the State (fluent) labels this happening brings
+      into / takes out of holding (Kowalski & Sergot 1986; Berreby et al. 2017). Kept as the
+      raw label lists; the fluent_edges family (edge_spec.py) resolves them to the case State individuals and
+      materialises proeth-core:initiates / terminates edges at commit.
+    - proeth:temporalExtent: the OWL-Time extent classification, "instant" (point
+      occurrence, OWL-Time time:Instant) or "interval" (extended, time:ProperInterval). The
+      relational ordering is carried by the Allen-relation individuals (time:intervalBefore
+      etc., separate individuals) and the discrete order by temporalSequence. A proper
+      per-happening time:hasTime -> time:Instant/Interval individual is materialized at
+      commit by time_anchor.py: the commit serializer emits only literal and IRI property
+      values, so a nested anonymous time entity would not survive (which is why the anchor is
+      minted as a separate first-class time individual rather than a nested blank node).
+    """
+    initiates = src.get('initiates') or []
+    terminates = src.get('terminates') or []
+    if isinstance(initiates, list) and initiates:
+        rdf_entity['proeth:initiates'] = [str(x).strip() for x in initiates if str(x).strip()]
+    if isinstance(terminates, list) and terminates:
+        rdf_entity['proeth:terminates'] = [str(x).strip() for x in terminates if str(x).strip()]
+
+    extent = (src.get('temporal_extent') or '').strip().lower()
+    if extent in ('instant', 'interval'):
+        rdf_entity['proeth:temporalExtent'] = extent
 
 
 def convert_event_to_rdf(event: Dict, case_id: int) -> Dict:
@@ -104,13 +290,12 @@ def convert_event_to_rdf(event: Dict, case_id: int) -> Dict:
     Returns:
         RDF JSON-LD dictionary
     """
-    event_uri = f"http://proethica.org/cases/{case_id}#Event_{_safe_id(event.get('label', 'Unknown'))}"
+    event_uri = f"{_case_ns(case_id)}Event_{_safe_id(event.get('label', 'Unknown'))}"
 
     rdf_entity = {
         '@context': {
             'proeth': 'http://proethica.org/ontology/intermediate#',
-            'proeth-case': f'http://proethica.org/cases/{case_id}#',
-            'proeth-scenario': 'http://proethica.org/ontology/scenario#',
+            'proeth-case': _case_ns(case_id),
             'time': 'http://www.w3.org/2006/time#',
             'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
             'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'
@@ -122,67 +307,80 @@ def convert_event_to_rdf(event: Dict, case_id: int) -> Dict:
         'proeth:temporalMarker': event.get('temporal_marker', 'Unknown time')
     }
 
-    # Add classification
+    # Verbatim grounding + confidence, as every other component carries them.
+    # Emission shared with the action converter via _add_text_references.
+    _add_text_references(rdf_entity, event)
+    _add_source_section(rdf_entity, event)
+    confidence = event.get('confidence')
+    if isinstance(confidence, (int, float)) and not isinstance(confidence, bool):
+        # Plain string is fine here: proeth:confidence declares rdfs:range
+        # xsd:decimal and the commit serializer parses the
+        # value through _confidence_literal, emitting a typed xsd:decimal
+        # regardless of the JSON-LD spelling.
+        rdf_entity['proeth:confidence'] = str(float(confidence))
+
+    # Add origin classification. eventType is the load-bearing Event Calculus origin signal
+    # (Berreby et al. 2017): "outcome" (agent-caused), "exogenous" (external), "automatic"
+    # (precondition-triggered). The commit bridge maps the value to the three disjoint origin
+    # subclasses (AgentCausedEvent / ExogenousEvent / AutomaticEvent). The Event field set has
+    # no per-event severity triage literal: emergency salience is carried structurally by the
+    # RiskState / EmergencyState the event initiates.
     classification = event.get('classification', {})
-    if classification:
-        rdf_entity['proeth:eventType'] = classification.get('event_type', 'unknown')
-        rdf_entity['proeth:emergencyStatus'] = classification.get('emergency_status', 'routine')
+    # Emit only a present value: a minted 'unknown' default would be
+    # indistinguishable from a drifted LLM value at the origin-routing stage
+    # (which warns on unrecognized present values).
+    if classification and classification.get('event_type'):
+        rdf_entity['proeth:eventType'] = classification['event_type']
 
-    # Add urgency
-    urgency = event.get('urgency', {})
-    if urgency:
-        rdf_entity['proeth:urgencyLevel'] = urgency.get('urgency_level', 'low')
-        if urgency.get('activates_constraints'):
-            rdf_entity['proeth:activatesConstraint'] = urgency['activates_constraints']
-
-    # Add triggers
-    triggers = event.get('triggers', {})
-    if triggers:
-        if triggers.get('creates_obligations'):
-            rdf_entity['proeth:createsObligation'] = triggers['creates_obligations']
-        if triggers.get('state_change'):
-            rdf_entity['proeth:causesStateChange'] = triggers['state_change']
+    # The constraint/obligation consequences of an event are NOT emitted as direct event
+    # links: in the Event Calculus an event does not activate a constraint or create an
+    # obligation directly, it initiates a STATE (fluent) that then makes the
+    # constraint/obligation apply. That grounded two-step path is materialized by
+    # the fluent_edges family (edge_spec.py) (Event -> State) + state_edges.py (State activatesConstraint /
+    # activatesObligation -> the real Cs/O individual). Free-text state-change prose belongs
+    # in the description; the structured, grounded form is initiates / terminates, added by
+    # _add_fluent_and_time.
 
     # Add causal context
     causal = event.get('causal_context', {})
     if causal and causal.get('caused_by_action'):
-        action_ref = f"http://proethica.org/cases/{case_id}#Action_{_safe_id(causal['caused_by_action'])}"
+        action_ref = f"{_case_ns(case_id)}Action_{_safe_id(causal['caused_by_action'])}"
         rdf_entity['proeth:causedByAction'] = action_ref
 
-    # Add scenario metadata (for interactive teaching scenarios)
-    scenario_meta = event.get('scenario_metadata', {})
-    if scenario_meta:
-        rdf_entity['proeth-scenario:emotionalImpact'] = scenario_meta.get('emotional_impact', '')
-        rdf_entity['proeth-scenario:stakeholderConsequences'] = scenario_meta.get('stakeholder_consequences', {})
-        rdf_entity['proeth-scenario:dramaticTension'] = scenario_meta.get('dramatic_tension', 'low')
-        rdf_entity['proeth-scenario:narrativePacing'] = scenario_meta.get('narrative_pacing', '')
-        rdf_entity['proeth-scenario:crisisIdentification'] = scenario_meta.get('crisis_identification', False)
-        rdf_entity['proeth-scenario:learningMoment'] = scenario_meta.get('learning_moment', '')
-        if scenario_meta.get('discussion_prompts'):
-            rdf_entity['proeth-scenario:discussionPrompts'] = scenario_meta['discussion_prompts']
-        rdf_entity['proeth-scenario:ethicalImplications'] = scenario_meta.get('ethical_implications', '')
-
+    _add_fluent_and_time(rdf_entity, event)
+    _stamp_generated(rdf_entity)
     return rdf_entity
 
 
-def convert_causal_chain_to_rdf(chain: Dict, case_id: int) -> Dict:
+def convert_causal_chain_to_rdf(chain: Dict, case_id: int,
+                                chain_index: Optional[int] = None) -> Dict:
     """
     Convert causal chain dictionary to RDF JSON-LD format.
+
+    The CausalChain is reified (it carries the irreducible NESS analysis, the
+    causal-language evidence span, and the responsibility attribution), so it gets an
+    OPAQUE identifier (case#CausalChain_<n>, the W3C n-ary-relations convention), NOT
+    one built from "cause -> effect" prose (a label-derived IRI would concatenate both
+    endpoint labels into an IRI of 90 to 140 characters); the cause/effect are
+    properties resolved post-commit by causal_edges.
+    The readable "cause -> effect" text stays in entity_label/rdfs:label for display.
 
     Args:
         chain: Causal chain data from Stage 5
         case_id: Case ID for URI generation
+        chain_index: 1-based position in the case's causal-chain list, used for the
+            opaque IRI. ``None`` -> a uuid suffix (still short and opaque).
 
     Returns:
         RDF JSON-LD dictionary
     """
-    chain_id = str(uuid.uuid4())[:8]
-    chain_uri = f"http://proethica.org/cases/{case_id}#CausalChain_{chain_id}"
+    chain_id = str(chain_index) if chain_index is not None else str(uuid.uuid4())[:8]
+    chain_uri = f"{_case_ns(case_id)}CausalChain_{chain_id}"
 
     rdf_entity = {
         '@context': {
             'proeth': 'http://proethica.org/ontology/intermediate#',
-            'proeth-case': f'http://proethica.org/cases/{case_id}#',
+            'proeth-case': _case_ns(case_id),
             'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
             'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'
         },
@@ -192,6 +390,12 @@ def convert_causal_chain_to_rdf(chain: Dict, case_id: int) -> Dict:
         'proeth:effect': chain.get('effect', 'Unknown'),
         'proeth:causalLanguage': chain.get('causal_language', '')
     }
+
+    # Source-section provenance: which case section grounds this causal claim, so the
+    # (irreducible) NESS analysis can be audited against the original text. Shared
+    # helper with the action/event converters. The causalLanguage quote above is the
+    # supporting span.
+    _add_source_section(rdf_entity, chain)
 
     # Add NESS test
     ness = chain.get('ness_test', {})
@@ -209,6 +413,19 @@ def convert_causal_chain_to_rdf(chain: Dict, case_id: int) -> Dict:
         rdf_entity['proeth:responsibleAgent'] = responsibility.get('responsible_agent', 'Unknown')
         rdf_entity['proeth:responsibilityType'] = responsibility.get('responsibility_type', 'unknown')
         rdf_entity['proeth:withinAgentControl'] = responsibility.get('within_control', False)
+        # Responsibility-attribution knowledge fields: the prompt requests both
+        # (what the agent knew; circumstances between contribution and effect).
+        # Emitted only when present -- the
+        # 'Unknown' defaults above are the legacy contract, not extended here.
+        knowledge = str(responsibility.get('agent_knowledge') or '').strip()
+        if knowledge:
+            rdf_entity['proeth:agentKnowledge'] = knowledge
+        factors = responsibility.get('intervening_factors') or []
+        if not isinstance(factors, list):
+            factors = [factors]
+        factors = [str(x).strip() for x in factors if str(x).strip()]
+        if factors:
+            rdf_entity['proeth:interveningFactors'] = factors
 
     # Add causal chain sequence
     causal_chain_data = chain.get('causal_chain', {})
@@ -222,6 +439,7 @@ def convert_causal_chain_to_rdf(chain: Dict, case_id: int) -> Dict:
             for step in causal_chain_data['sequence']
         ]
 
+    _stamp_generated(rdf_entity)
     return rdf_entity
 
 
@@ -236,12 +454,12 @@ def convert_timeline_to_rdf(timeline_data: Dict, case_id: int) -> Dict:
     Returns:
         RDF JSON-LD dictionary
     """
-    timeline_uri = f"http://proethica.org/cases/{case_id}#Timeline"
+    timeline_uri = f"{_case_ns(case_id)}Timeline"
 
     rdf_entity = {
         '@context': {
             'proeth': 'http://proethica.org/ontology/intermediate#',
-            'proeth-case': f'http://proethica.org/cases/{case_id}#',
+            'proeth-case': _case_ns(case_id),
             'time': 'http://www.w3.org/2006/time#',
             'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
             'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'
@@ -275,19 +493,45 @@ def convert_timeline_to_rdf(timeline_data: Dict, case_id: int) -> Dict:
             'proeth:contradictions': consistency.get('contradictions', [])
         }
 
+    _stamp_generated(rdf_entity)
     return rdf_entity
 
 
-def convert_allen_relation_to_rdf(allen_relation: Dict, case_id: int) -> Dict:
+def convert_allen_relation_to_rdf(allen_relation: Dict, case_id: int,
+                                  relation_index: Optional[int] = None) -> Dict:
     """
-    Convert Allen relation dictionary to RDF JSON-LD format with OWL-Time integration.
+    Convert an Allen relation to RDF JSON-LD as a REIFIED temporal relation node.
+
+    The relation is reified (a proeth:TemporalRelation individual) only because it
+    carries metadata of its own -- the verbatim proeth:evidence span, the Allen
+    relation name, and the OWL-Time property. This is the W3C "Defining N-ary
+    Relations on the Semantic Web" pattern, whose guidance is to give the relation
+    instance an OPAQUE/sequential identifier (their `Purchase_1`) and attach the
+    participants as PROPERTIES of the node -- never to build the identity out of the
+    participant prose. So the IRI is `TemporalRelation_<n>` (n = ``relation_index``,
+    1-based, assigned by the caller in extraction order; a short uuid suffix when no
+    index is supplied), NOT an
+    `AllenRelation_<fromClause>_<relation>_<toClause>` concatenation.
+
+    The endpoints (entity1/entity2) are NOT resolved to individual URIs here: they
+    are free-text timeline phrasings ("Engineer A preparing the summary memo") that
+    do not match the noun-phrase Action/Event individuals by string, and `_safe_id`
+    URIs minted from them would be lossy (50-char truncation) and leave the OWL-Time
+    triples dangling. The committed individuals are resolved
+    post-commit by embedding in the data-driven edge framework
+    (``edge_spec.materialize_edge_family`` over the ``temporal_relation_edges`` spec),
+    which writes the proeth:fromEntity /
+    proeth:toEntity object edges and the time:* triple onto real individuals. So this
+    converter emits only the clean labels + metadata that resolver consumes.
 
     Args:
         allen_relation: Allen relation data from Stage 2
         case_id: Case ID for URI generation
+        relation_index: 1-based position in the case's Allen-relation list, used for
+            the opaque IRI. ``None`` -> a uuid suffix (still short and opaque).
 
     Returns:
-        RDF JSON-LD dictionary with both ProEthica custom and OWL-Time properties
+        RDF JSON-LD dictionary (descriptive fields only; no precomputed endpoint URIs).
     """
     from .allen_owl_time_mapper import create_allen_relation_metadata
 
@@ -298,18 +542,15 @@ def convert_allen_relation_to_rdf(allen_relation: Dict, case_id: int) -> Dict:
     # Get OWL-Time mapping
     allen_metadata = create_allen_relation_metadata(relation)
 
-    # Create unique URI for this relation instance
-    relation_id = f"{_safe_id(entity1)}_{_safe_id(relation)}_{_safe_id(entity2)}"
-    relation_uri = f"http://proethica.org/cases/{case_id}#AllenRelation_{relation_id}"
-
-    # Entity URIs (assume they're actions or events)
-    entity1_uri = f"http://proethica.org/cases/{case_id}#Action_{_safe_id(entity1)}"
-    entity2_uri = f"http://proethica.org/cases/{case_id}#Action_{_safe_id(entity2)}"
+    # Opaque, short, stable identifier (N-ary-relations convention). The readable
+    # "entity1 relation entity2" text lives in rdfs:label for display, not the IRI.
+    suffix = str(relation_index) if relation_index is not None else str(uuid.uuid4())[:8]
+    relation_uri = f"{_case_ns(case_id)}TemporalRelation_{suffix}"
 
     rdf_entity = {
         '@context': {
             'proeth': 'http://proethica.org/ontology/intermediate#',
-            'proeth-case': f'http://proethica.org/cases/{case_id}#',
+            'proeth-case': _case_ns(case_id),
             'time': 'http://www.w3.org/2006/time#',
             'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
             'rdfs': 'http://www.w3.org/2000/01/rdf-schema#'
@@ -318,28 +559,23 @@ def convert_allen_relation_to_rdf(allen_relation: Dict, case_id: int) -> Dict:
         '@type': 'proeth:TemporalRelation',
         'rdfs:label': f'{entity1} {relation} {entity2}',
 
-        # ProEthica custom properties (preserved for backward compatibility)
+        # Clean endpoint labels (resolved to individuals post-commit by the
+        # temporal_relation_edges applier). fromEntity/toEntity are declared
+        # owl:ObjectProperty, so these literals land on the fromEntityText/toEntityText
+        # datatype siblings at commit the resolver adds the resolved edges alongside them.
         'proeth:fromEntity': entity1,
         'proeth:toEntity': entity2,
         'proeth:allenRelation': relation,
-        'proeth:fromEntityURI': entity1_uri,
-        'proeth:toEntityURI': entity2_uri,
 
-        # OWL-Time standard property
+        # OWL-Time standard property name/URI (drives which time:* predicate the
+        # resolver emits) and the supporting evidence span + human description.
         'proeth:owlTimeProperty': allen_metadata.get('owl_time_property', ''),
         'proeth:owlTimeURI': allen_metadata.get('owl_time_uri', ''),
-
-        # Evidence and description
         'proeth:evidence': allen_relation.get('evidence', ''),
         'proeth:description': allen_metadata.get('description', '')
     }
 
-    # Add the actual OWL-Time property assertion (makes this queryable with standard SPARQL)
-    owl_time_prop = allen_metadata.get('owl_time_property')
-    if owl_time_prop:
-        # Add the OWL-Time property directly to the RDF
-        rdf_entity[owl_time_prop] = entity2_uri  # Entity1 [relation] Entity2
-
+    _stamp_generated(rdf_entity)
     return rdf_entity
 
 

@@ -34,6 +34,7 @@ class SynthesisEvent:
             data['result'] = self.result
         if self.error:
             data['error'] = True
+            data['code'] = 'extraction_failed'
         if self.prompt:
             data['prompt'] = self.prompt
         if self.raw_llm_response:

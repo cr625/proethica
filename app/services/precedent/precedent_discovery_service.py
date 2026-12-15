@@ -43,6 +43,8 @@ class PrecedentMatch:
     target_outcome: Optional[str] = None
     target_transformation: Optional[str] = None
     per_component_scores: Optional[Dict[str, float]] = None
+    matching_tags: List[str] = field(default_factory=list)  # the scorer's shared subject tags
+    weights_used: Optional[Dict[str, float]] = None  # weights behind overall_score
 
 
 @dataclass
@@ -51,12 +53,30 @@ class PrecedentAnalysis:
     source_case_id: int
     target_case_id: int
     similarity_score: float
-    relationship_type: str  # 'supporting', 'distinguishing', 'analogous', 'contrasting'
+    relationship_type: str  # a RELATIONSHIP_TYPES key
     key_similarities: List[str]
     key_differences: List[str]
     applicable_principles: List[str]
     recommendation: str
     llm_reasoning: str
+
+
+# Precedent relationship vocabulary. AUTHORITATIVE SOURCE:
+# OntServe/ontologies/proethica-cases.ttl (skos:definition on the
+# PrecedentRelationshipScheme concepts; browsable at
+# /ontology/proethica-cases). tests/unit/test_precedent_vocabulary.py asserts
+# this dict matches the ontology. Distinct from the CITATION_TREATMENTS
+# vocabulary in step4/precedents.py: that one classifies BOARD-AUTHORED
+# citations; this one classifies SIMILARITY-DISCOVERED case relationships.
+RELATIONSHIP_TYPES = {
+    'supporting': 'The discovered case reaches the same outcome on comparable facts, reinforcing the analysis of the source case.',
+    'distinguishing': 'The discovered case is comparable in subject but differs in a material fact or principle, so its holding does not transfer to the source case.',
+    'analogous': 'The discovered case presents a parallel fact situation useful for reasoning by analogy, without outcome agreement being established.',
+    'contrasting': 'The discovered case reaches a different outcome on comparable facts, marking a boundary of the principle at work in the source case.',
+}
+
+_RELATIONSHIP_PROMPT_BLOCK = "\n".join(
+    f'   - {term}: {defn}' for term, defn in RELATIONSHIP_TYPES.items())
 
 
 class PrecedentDiscoveryService:
@@ -80,6 +100,12 @@ class PrecedentDiscoveryService:
         self.llm_client = llm_client
         self.feature_extractor = CaseFeatureExtractor()
         self.similarity_service = PrecedentSimilarityService(llm_client)
+
+    def _llm_text(self, prompt: str, max_tokens: int, temperature: float) -> str:
+        """One completion through the provider protocol (default tier)."""
+        from app.services.llm.factory import complete_text
+
+        return complete_text(self.llm_client, prompt, max_tokens, temperature)
 
     def find_precedents(
         self,
@@ -406,7 +432,9 @@ class PrecedentDiscoveryService:
             outcome_match=similarity.outcome_match,
             target_outcome=features[0] if features else None,
             target_transformation=features[1] if features else None,
-            per_component_scores=similarity.per_component_scores
+            per_component_scores=similarity.per_component_scores,
+            matching_tags=list(similarity.matching_tags or []),
+            weights_used=dict(similarity.weights_used or {}),
         )
 
     def _get_case_sections(self, case_id: int) -> Dict[str, str]:
@@ -449,13 +477,7 @@ In 2-3 sentences, explain:
 2. How it might inform analysis of the source case"""
 
         try:
-            response = self.llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=200,
-                temperature=0.3,
-                messages=[{"role": "user", "content": prompt}]
-            )
-            text = response.content[0].text
+            text = self._llm_text(prompt, max_tokens=200, temperature=0.3)
 
             return {
                 'summary': text[:500],
@@ -500,7 +522,8 @@ Conclusion: {truncate(target_sections.get('conclusion', ''))}
 
 Analyze this precedent relationship:
 
-1. RELATIONSHIP_TYPE: Choose one: supporting, distinguishing, analogous, contrasting
+1. RELATIONSHIP_TYPE: Choose the one term whose definition fits:
+{_RELATIONSHIP_PROMPT_BLOCK}
 2. KEY_SIMILARITIES: List 3-5 key similarities
 3. KEY_DIFFERENCES: List 3-5 key differences
 4. APPLICABLE_PRINCIPLES: List relevant NSPE principles
@@ -510,13 +533,7 @@ Analyze this precedent relationship:
 Format your response with clear section headers."""
 
         try:
-            response = self.llm_client.messages.create(
-                model=ModelConfig.get_claude_model("default"),
-                max_tokens=1000,
-                temperature=0.2,
-                messages=[{"role": "user", "content": prompt}]
-            )
-            text = response.content[0].text
+            text = self._llm_text(prompt, max_tokens=1000, temperature=0.2)
 
             # Parse response
             return self._parse_analysis_response(text)
@@ -593,8 +610,8 @@ Format your response with clear section headers."""
                 content = match.group(1).strip()
 
                 if key == 'relationship_type':
-                    # Extract single word
-                    for rt in ['supporting', 'distinguishing', 'analogous', 'contrasting']:
+                    # Extract single word, validated against the vocabulary
+                    for rt in RELATIONSHIP_TYPES:
                         if rt in content.lower():
                             result[key] = rt
                             break

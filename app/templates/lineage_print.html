@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lineage Print View</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #fff; overflow: hidden; }
+
+    /* ── Preset aspect ratios ── */
+    .preset-teaser    { width: 1400px; height: 700px; }   /* 2:1 */
+    .preset-teaser-w  { width: 1400px; height: 560px; }   /* 5:2 */
+    .preset-column    { width: 960px;  height: 720px; }   /* 4:3 */
+    .preset-column-w  { width: 960px;  height: 540px; }   /* 16:9 */
+    .preset-square    { width: 960px;  height: 960px; }   /* 1:1 */
+
+    #print-frame {
+        position: relative;
+        border: 1px dashed #ccc;
+        background: #fafafa;
+    }
+
+    #print-svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .node { cursor: pointer; }
+    .node circle {
+        stroke: #fff;
+        stroke-width: 2px;
+    }
+    .node.focus circle {
+        stroke: #ffc107;
+        stroke-width: 4px;
+    }
+    .node text {
+        font-size: 11px;
+        font-family: 'Segoe UI', sans-serif;
+        pointer-events: none;
+        text-anchor: middle;
+        fill: #333;
+    }
+    .citation-link {
+        fill: none;
+        stroke: #999;
+        stroke-opacity: 0.4;
+    }
+    .year-label {
+        font-size: 12px;
+        fill: #aaa;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .year-gridline {
+        stroke: #eee;
+        stroke-width: 1;
+        stroke-dasharray: 4,4;
+    }
+
+    /* ── Detail panel (inside the frame) ── */
+    #details-panel {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 300px;
+        max-height: calc(100% - 24px);
+        overflow-y: auto;
+        background: white;
+        border: 1px solid #dee2e6;
+        border-radius: 0.25rem;
+        padding: 14px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: none;
+        z-index: 100;
+        font-size: 0.9rem;
+    }
+    #details-panel.visible { display: block; }
+    #details-panel h6 {
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid;
+    }
+    .citation-list-item {
+        padding: 3px 0;
+        font-size: 0.82rem;
+        color: #0d6efd;
+    }
+
+    /* ── Legend strip (inside the frame, bottom) ── */
+    #legend-strip {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255,255,255,0.92);
+        border-top: 1px solid #eee;
+        padding: 6px 16px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 12px;
+        color: #555;
+        z-index: 50;
+    }
+    .legend-dot {
+        display: inline-block;
+        width: 12px; height: 12px;
+        border-radius: 50%;
+        margin-right: 4px;
+        vertical-align: middle;
+        border: 1.5px solid #fff;
+        box-shadow: 0 0 2px rgba(0,0,0,0.3);
+    }
+    .legend-sep { color: #ccc; }
+
+    /* ── Toolbar (outside the frame, for controls) ── */
+    #toolbar {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        padding: 8px 16px;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+    }
+    #toolbar select, #toolbar button { font-size: 13px; }
+    #toolbar .form-select-sm { width: auto; }
+
+    #print-frame-wrapper {
+        padding-top: 52px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-bottom: 20px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Toolbar: controls sit outside the screenshot area -->
+<div id="toolbar">
+    <label class="mb-0">Case:</label>
+    <select id="case-selector" class="form-select form-select-sm">
+        <option value="">All cases</option>
+        {% for c in cases %}
+        <option value="{{ c.id }}" {% if focus_case_id == c.id %}selected{% endif %}>
+            {{ c.case_number }} - {{ c.title[:40] }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <div id="hops-control" style="display:none;" class="d-flex align-items-center gap-1">
+        <label class="mb-0">Depth:</label>
+        <button class="btn btn-sm btn-outline-secondary py-0 px-1" id="hops-minus">&minus;</button>
+        <span id="hops-value" class="fw-semibold" style="min-width:20px; text-align:center;">{{ hops }}</span>
+        <button class="btn btn-sm btn-outline-secondary py-0 px-1" id="hops-plus">+</button>
+    </div>
+
+    <span class="text-muted">|</span>
+    <label class="mb-0">Size:</label>
+    <select id="preset-selector" class="form-select form-select-sm">
+        <option value="teaser" {% if preset == 'teaser' %}selected{% endif %}>Wide 2:1 (1400x700)</option>
+        <option value="teaser-w" {% if preset == 'teaser-w' %}selected{% endif %}>Wide 5:2 (1400x560)</option>
+        <option value="column" {% if preset == 'column' %}selected{% endif %}>Standard 4:3 (960x720)</option>
+        <option value="column-w" {% if preset == 'column-w' %}selected{% endif %}>Standard 16:9 (960x540)</option>
+        <option value="square" {% if preset == 'square' %}selected{% endif %}>Square 1:1 (960x960)</option>
+    </select>
+
+    <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" id="show-panel" {% if show_panel %}checked{% endif %}>
+        <label class="form-check-label" for="show-panel">Detail panel</label>
+    </div>
+
+    <div class="form-check mb-0">
+        <input class="form-check-input" type="checkbox" id="show-labels" checked>
+        <label class="form-check-label" for="show-labels">Labels</label>
+    </div>
+
+    <span class="text-muted ms-auto" id="stats-text"></span>
+</div>
+
+<!-- Screenshot area: just this div and its contents -->
+<div id="print-frame-wrapper">
+    <div id="print-frame" class="preset-{{ preset }}">
+        <svg id="print-svg"></svg>
+
+        <div id="legend-strip">
+            <span><span class="legend-dot" style="background:#198754;"></span>Ethical</span>
+            <span><span class="legend-dot" style="background:#dc3545;"></span>Unethical</span>
+            <span><span class="legend-dot" style="background:#fd7e14;"></span>Mixed</span>
+            <span class="legend-sep">|</span>
+            <span>Node size = citation count</span>
+            <span class="legend-sep">|</span>
+            <span>Older cases at top</span>
+        </div>
+
+        <div id="details-panel">
+            <div class="d-flex justify-content-between align-items-start">
+                <h6 id="detail-title" style="border-color: #666;"></h6>
+                <button class="btn btn-sm btn-light" id="close-details">&times;</button>
+            </div>
+            <div id="detail-content"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script>
+    window.LINEAGE_PRINT = { hops: {{ hops }} };
+</script>
+<script src="{{ url_for('static', filename='js/precedents/lineage_print.js') }}"></script>
+</body>
+</html>

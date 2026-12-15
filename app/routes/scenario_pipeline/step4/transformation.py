@@ -10,6 +10,8 @@ Transformation types based on Marchais-Roubelat & Roubelat (2015):
 """
 
 import logging
+
+from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 from datetime import datetime
 from typing import Dict, List, Callable
@@ -18,8 +20,8 @@ from flask import Blueprint, request, jsonify, Response, stream_with_context
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
-from app.routes.scenario_pipeline.step4.config import (
-    STEP4_SECTION_TYPE, STEP4_DEFAULT_MODEL, STEP4_POWERFUL_MODEL,
+from app.services.step4_synthesis.config import (
+    STEP4_SECTION_TYPE, STEP4_DEFAULT_MODEL,
 )
 from app.utils.environment_auth import auth_required_for_llm
 
@@ -94,7 +96,8 @@ def register_transformation_routes(bp: Blueprint, get_all_case_entities: Callabl
                     'reasoning': result.reasoning
                 },
                 'metadata': {
-                    'model': STEP4_POWERFUL_MODEL,
+                    # The classifier runs on the default tier.
+                    'model': STEP4_DEFAULT_MODEL,
                     'timestamp': datetime.utcnow().isoformat()
                 }
             })
@@ -116,9 +119,6 @@ def register_transformation_routes(bp: Blueprint, get_all_case_entities: Callabl
         Uses academic framework from Marchais-Roubelat & Roubelat (2015).
         """
         import json as json_module
-
-        def sse_msg(data):
-            return f"data: {json_module.dumps(data)}\n\n"
 
         def generate():
             try:
@@ -330,7 +330,7 @@ def register_transformation_routes(bp: Blueprint, get_all_case_entities: Callabl
                 logger.error(f"Streaming transformation error: {e}")
                 import traceback
                 traceback.print_exc()
-                yield sse_msg({'stage': 'ERROR', 'progress': 100, 'messages': [f'Error: {str(e)}'], 'error': True})
+                yield sse_msg(stream_failure(e))
 
         return Response(stream_with_context(generate()), mimetype='text/event-stream')
 

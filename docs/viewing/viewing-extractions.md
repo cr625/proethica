@@ -1,149 +1,33 @@
 # Viewing Extractions
 
-Completed cases display extracted entities organized by pipeline step. The extraction results show the nine component types identified from case text.
+Choose **Synthesis** on a case to open its completed analysis. In Case 24-1, you can trace a Board question to its conclusion and the Code provisions ProEthica linked to it. [Open Q&C for Case 24-1](/scenario_pipeline/case/8/step4/review#questions)
 
-## Accessing Extraction Results
+## Read the whole-case synthesis
 
-Extraction results are organized by pipeline step:
+Choose **Q&C** and read a Board question alongside its **Board conclusion**. Expand the analytical questions beneath it to see what ProEthica derived from the Board's question. A **Theoretical** question explores the case from a perspective such as duty ethics or virtue ethics. ProEthica labels its own conclusions **Analytical**. Return to **Discussion** and **Conclusions** on the case page to check the Board's reasoning.
 
-- **Step 1** -- Contextual Framework (Roles, States, Resources)
-- **Step 2** -- Normative Requirements (Principles, Obligations, Constraints, Capabilities)
-- **Step 3** -- Temporal Dynamics (Actions, Events, causal chains, temporal relations)
-- **Step 4** -- Whole-Case Synthesis (Code Provisions, Precedent References, Ethical Questions, Conclusions, Decision Points, Resolution Patterns, Causal-Normative Links, Question Emergence)
+![The eight synthesis tabs with Q&C selected](../assets/images/screenshots/step4-review-content.png)
 
-Authenticated users access results via the pipeline status bar on the case detail page. Completed steps show a green filled button. The case detail page itself displays extracted entities as interactive RDF triple labels for all users.
+Participants in the AAAI reader study rated five views.
 
-## Entity Review Display
+| View in Synthesis | What to inspect |
+| --- | --- |
+| **Narrative** | The account ProEthica assembled from the case and the tensions it identified for each person. |
+| **Timeline** | The sequence of actions and events. |
+| **Q&C** (Questions and Conclusions) | The Board's questions and answers alongside ProEthica's analysis. The study interface labeled this view **Conclusions**. |
+| **Decisions** | The choices an engineer faced and the reasons for each option. |
+| **Provisions** | The sections of the Code and how they apply to the case. |
 
-![Entity Review - Step 1 Facts](../assets/images/screenshots/entity-review-pass1-facts-content.png)
-*Extraction results showing entities from the Facts section*
+Three other tabs let you examine the record. **Entities** shows a graph of the extracted components. **Flow** links provisions, questions and conclusions. **Precedents** identifies the opinions the Board cited and lists similar cases.
 
-### Interface Layout
+### Decision arguments and ethical tensions
 
-| Section | Description |
-|---------|-------------|
-| **Available Classes** | Existing ontology classes (collapsed by default) |
-| **Extracted Entities** | Entities identified from case text |
-| **Section Toggle** | Switch between Facts and Discussion results |
+In **Decisions**, expand a decision to read the **Options considered**. Where ProEthica marks an option **Board's choice**, compare it with the **Board conclusion** in **Q&C**. [Open Decisions for Case 24-1](/scenario_pipeline/case/8/step4/review#decision-points)
 
-### Entity Table
+The argument beneath the options gives the **Grounds**, the case facts offered in support of the claim, and the **Warrant**, the rule connecting those facts to the claim. Under **Backing**, look for the Code provisions cited in support of that rule.
 
-The entity table displays extracted concepts with their labels, definitions, types, and status.
+In **Narrative**, expand a tension under a person's name to read why the duties or constraints conflict. The model's ratings on six dimensions of moral intensity help determine the order of the tensions. [Moral intensity](../references.md#moral-intensity)
 
-| Column | Description |
-|--------|-------------|
-| **Label** | Short entity identifier |
-| **Type** | Concept type (Role, State, Principle, etc.) |
-| **Definition** | Full description from extraction |
-| **Status** | New, Existing, or Modified |
-| **View Extraction** | See original LLM prompt and response |
+## Inspect an extraction pass
 
-### Section Toggle
-
-Steps 1-2 extract from Facts and Discussion sections separately. Toggle between sections to view entities from each pass.
-
-Step 3 extracts from the full case text in a single unified pass and does not have a section toggle.
-
-## Extraction Steps
-
-### Step 1: Contextual Framework
-
-Identifies situational elements:
-
-| Type | Symbol | Description |
-|------|--------|-------------|
-| **Roles** | R | Professional positions with duties and authority |
-| **States** | S | Situational context and conditions |
-| **Resources** | Rs | Professional knowledge including codes and precedents |
-
-### Step 2: Normative Requirements
-
-Identifies ethical guidance elements:
-
-| Type | Symbol | Description |
-|------|--------|-------------|
-| **Principles** | P | High-level ethical guidelines |
-| **Obligations** | O | Specific requirements for action or restraint |
-| **Constraints** | Cs | Inviolable boundaries on conduct |
-| **Capabilities** | Ca | Competencies for professional practice |
-
-![Step 2 Entity Review](../assets/images/screenshots/entity-review-pass2-discussion-content.png)
-*Normative requirements extracted from case discussion*
-
-### Step 3: Temporal Dynamics
-
-Identifies action and event elements via unified LangGraph extraction:
-
-| Type | Symbol | Description |
-|------|--------|-------------|
-| **Actions** | A | Volitional professional interventions |
-| **Events** | E | Occurrences outside agent control |
-| **Causal Chains** | - | NESS test causal analysis |
-| **Allen Relations** | - | OWL-Time temporal ordering |
-| **Timeline** | - | Chronological sequence of actions and events |
-
-## View Extraction Details
-
-Click **View Extraction** on any entity to see the original LLM interaction:
-
-- **Prompt** - The template-rendered prompt sent to the model
-- **Response** - Raw JSON response from the LLM
-- **Timestamp** - When extraction occurred
-- **Model** - Which LLM model was used
-
-This provides transparency into the extraction process.
-
-## Available Classes
-
-The "Available Classes" section shows existing ontology classes from OntServe. Expand this section to see what classes were available during extraction:
-
-| Category | Examples |
-|----------|----------|
-| **Roles** | Engineer, Client, Employer |
-| **States** | Competent, Conflicted, Authorized |
-| **Resources** | NSPE Code, State Regulations |
-| **Principles** | Public Safety, Competence |
-| **Obligations** | Disclose, Verify, Report |
-| **Constraints** | Cannot Certify, Must Not |
-| **Capabilities** | Can Consult, May Decline |
-| **Events** | Request, Discovery, Violation |
-| **Actions** | Certify, Disclose, Decline |
-
-## Status Indicators
-
-| Status | Icon | Meaning |
-|--------|------|---------|
-| **New** | Star | No matching ontology class found |
-| **Existing** | Check | Matched to existing ontology class |
-| **Modified** | Pencil | User-edited after extraction |
-
-## Step 4: Whole-Case Synthesis
-
-Step 4 analyzes extracted entities and case text to produce 8 additional entity types:
-
-| Entity Type | Phase | Description |
-|-------------|-------|-------------|
-| Code Provision Reference | 2A | NSPE code sections cited in the case |
-| Precedent Case Reference | 2B | BER cases referenced in discussion |
-| Ethical Question | 2C | Questions posed to the Board |
-| Ethical Conclusion | 2C | Board's formal determinations |
-| Canonical Decision Point | Phase 3 | Points where ethical choices must be made |
-| Resolution Pattern | 2E | How ethical tensions are resolved |
-| Causal-Normative Link | 2E | Connections between causal factors and norms |
-| Question Emergence | 2E | How ethical questions arise from case facts |
-
-Step 4 has three sub-views accessible from the pipeline sidebar:
-
-| View | Description |
-|------|-------------|
-| **Extraction** | Phase overview and re-run controls |
-| **Review** | Entity review and OntServe commit |
-| **Full View** | Tabbed interface: Entities (graph), Flow, Provisions, Precedents, Q&C, Analysis, Decisions, Narrative |
-
-![Step 4 Full View](../assets/images/screenshots/step4-review-content.png)
-
-## Related Pages
-
-- [Browsing Cases](browsing-cases.md) - Navigate the case repository
-- [Nine-Component Framework](../concepts/nine-components.md) - Formal definitions of concept types
-- [Color Scheme](../concepts/color-scheme.md) - Visual coding for entity types
+Signed-in readers can open a completed step from **Analysis Pipeline** on the case page. Steps 1 and 2 have separate results for **Facts** and **Discussion**. In Step 1, ProEthica extracts Roles, States and Resources. In Step 2, it extracts Principles, Obligations, Constraints and Capabilities. Step 3 covers Actions, Events and their temporal relationships across the case. Compare the definition and supporting text for an entity with the relevant passage of the opinion. [Entity Review](../analysis/entity-review.md) · [Nine-Component Framework](../concepts/nine-components.md)

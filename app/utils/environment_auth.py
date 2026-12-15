@@ -7,6 +7,7 @@ In production, authentication is enforced for write operations.
 """
 
 import functools
+from app.utils.client_errors import error_format
 from flask import current_app, request, abort, redirect, url_for, flash
 from flask_login import current_user, login_required
 from werkzeug.exceptions import Unauthorized
@@ -25,6 +26,30 @@ def is_read_only_request():
     return request.method in ['GET', 'HEAD', 'OPTIONS']
 
 
+def is_demo_user():
+    """Whether the current user is the read-only demo account.
+
+    The demo role exists to show the full authenticated surface (conference
+    and reviewer walkthroughs) without permitting mutation. It is read-only
+    in EVERY environment, so the checks below run before any development
+    bypass.
+    """
+    return current_user.is_authenticated and getattr(current_user, 'role', None) == 'demo'
+
+
+def may_use_hosted_search():
+    """Hosted embeddings are available on a signed-in operator's search submission."""
+    return request.method == 'POST' and current_user.is_authenticated and not is_demo_user()
+
+
+def _reject_demo_write(message):
+    """Shared rejection for demo-account mutation attempts."""
+    if error_format() != 'html':
+        abort(403)
+    flash(message, 'warning')
+    return redirect(request.referrer or url_for('index.index'))
+
+
 def auth_required_for_write(f):
     """
     Decorator that requires authentication only for write operations (POST, PUT, DELETE, PATCH).
@@ -35,6 +60,9 @@ def auth_required_for_write(f):
     """
     @functools.wraps(f)
     def decorated_function(*args, **kwargs):
+        if not is_read_only_request() and is_demo_user():
+            return _reject_demo_write('The demo account is read-only.')
+
         # In development mode, bypass authentication
         if not is_production():
             return f(*args, **kwargs)
@@ -44,7 +72,7 @@ def auth_required_for_write(f):
             # Write operations require authentication
             if not current_user.is_authenticated:
                 # For AJAX requests, return 401
-                if request.is_json or request.path.startswith('/api/'):
+                if error_format() != 'html':
                     abort(401)
                 # For regular requests, redirect to login
                 flash('Please log in to perform this action.', 'warning')
@@ -53,6 +81,7 @@ def auth_required_for_write(f):
         # Read operations or authenticated users can proceed
         return f(*args, **kwargs)
 
+    decorated_function._proethica_auth_guard = 'write'
     return decorated_function
 
 
@@ -64,19 +93,23 @@ def auth_required_for_llm(f):
     """
     @functools.wraps(f)
     def decorated_function(*args, **kwargs):
+        if is_demo_user():
+            return _reject_demo_write('The demo account is read-only; AI operations are disabled.')
+
         # In development mode, bypass authentication
         if not is_production():
             return f(*args, **kwargs)
 
         # In production, always require authentication for LLM operations
         if not current_user.is_authenticated:
-            if request.is_json or request.path.startswith('/api/'):
+            if error_format() != 'html':
                 abort(401)
             flash('Please log in to use AI features.', 'warning')
             return redirect(url_for('auth.login', next=request.url))
 
         return f(*args, **kwargs)
 
+    decorated_function._proethica_auth_guard = 'llm'
     return decorated_function
 
 
@@ -92,6 +125,7 @@ def auth_optional(f):
         # either authenticated or anonymous
         return f(*args, **kwargs)
 
+    decorated_function._proethica_auth_guard = 'optional'
     return decorated_function
 
 
@@ -106,6 +140,7 @@ def development_only(f):
             abort(404)  # Pretend the route doesn't exist in production
         return f(*args, **kwargs)
 
+    decorated_function._proethica_auth_guard = 'development_only'
     return decorated_function
 
 
@@ -116,9 +151,12 @@ def admin_required_production(f):
     """
     @functools.wraps(f)
     def decorated_function(*args, **kwargs):
+        if is_demo_user():
+            abort(403)  # The demo account never reaches admin surfaces
+
         if is_production():
             if not current_user.is_authenticated:
-                if request.is_json or request.path.startswith('/api/'):
+                if error_format() != 'html':
                     abort(401)
                 return redirect(url_for('auth.login', next=request.url))
 
@@ -128,6 +166,7 @@ def admin_required_production(f):
         # In development, allow access
         return f(*args, **kwargs)
 
+    decorated_function._proethica_auth_guard = 'admin_production'
     return decorated_function
 
 
@@ -139,17 +178,21 @@ def auth_required_for_create(f):
     """
     @functools.wraps(f)
     def decorated_function(*args, **kwargs):
+        if is_demo_user():
+            return _reject_demo_write('The demo account is read-only.')
+
         # In development mode, bypass authentication
         if not is_production():
             return f(*args, **kwargs)
 
         # In production, always require authentication
         if not current_user.is_authenticated:
-            if request.is_json or request.path.startswith('/api/'):
+            if error_format() != 'html':
                 abort(401)
             flash('Please log in to create content.', 'warning')
             return redirect(url_for('auth.login', next=request.url))
 
         return f(*args, **kwargs)
 
+    decorated_function._proethica_auth_guard = 'create'
     return decorated_function

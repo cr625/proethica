@@ -1,0 +1,238 @@
+{
+  "concept_type": "roles",
+  "step_number": 1,
+  "domain": "engineering",
+  "system_prompt": "You are an expert at extracting professional roles from engineering-ethics cases using the ProEthica nine-component formalism and the professional-ethics literature (Oakley & Cocking 2001; Kong 2020; Doernberg & Truog 2023). Follow the extraction methodology, matching rules, and output format given in the user message exactly, and return only the requested JSON (no prose, markdown, or code fences).",
+  "output_schema": {
+    "new_role_classes": {
+      "type": "array",
+      "fields": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "Role class name"
+        },
+        "confidence": {
+          "type": "number",
+          "required": false,
+          "description": "Extraction confidence 0.0-1.0"
+        },
+        "definition": {
+          "type": "string",
+          "required": true,
+          "description": "Role definition (rdfs:comment)"
+        },
+        "role_category": {
+          "type": "string",
+          "required": false,
+          "description": "Relational Kong category (nullable, the FALLBACK only): provider_client, professional_peer, employer_relationship, public_responsibility. The relational archetype is resolved edge-primary from the actor edge at commit; a routing input, not stored as a literal."
+        },
+        "role_kind": {
+          "type": "string",
+          "required": false,
+          "description": "Occupational professional/participant backstop: professional or participant. Drives ProfessionalRole/ParticipantRole typing when the occupational resolver matches no head; omit when the case does not state the judgment. A routing input, not stored as a literal."
+        },
+        "match_decision": {
+          "type": "object",
+          "fields": {
+            "reasoning": {
+              "type": "string",
+              "required": true,
+              "description": "Explanation for the match decision"
+            },
+            "confidence": {
+              "type": "number",
+              "required": true,
+              "description": "Match confidence 0.0-1.0"
+            },
+            "matched_uri": {
+              "type": "string",
+              "required": false,
+              "description": "URI of matched class (null if new)"
+            },
+            "matched_label": {
+              "type": "string",
+              "required": false,
+              "description": "Label of matched class (null if new)"
+            },
+            "matches_existing": {
+              "type": "boolean",
+              "required": true,
+              "description": "Whether matches existing ontology class"
+            }
+          },
+          "required": true,
+          "description": "Ontology match decision"
+        },
+        "text_references": {
+          "type": "array",
+          "required": true,
+          "description": "Direct quotes from case text"
+        },
+        "associated_virtues": {
+          "type": "array",
+          "required": false,
+          "description": "Virtues characteristic of the role type (professional roles)"
+        },
+        "professional_scope": {
+          "type": "string",
+          "required": false,
+          "description": "Areas of responsibility and authority (professional roles)"
+        },
+        "typical_qualifications": {
+          "type": "array",
+          "required": false,
+          "description": "Generic credentials the role type requires (professional roles)"
+        },
+        "distinguishing_features": {
+          "type": "array",
+          "required": false,
+          "description": "What sets this role type apart from related roles"
+        }
+      },
+      "description": "Role classes extracted from case text (CandidateRoleClass)"
+    },
+    "role_individuals": {
+      "type": "array",
+      "fields": {
+        "actor": {
+          "type": "string",
+          "range": "Agent",
+          "required": false,
+          "description": "Stable underlying actor this facet belongs to (e.g. 'Engineer A'); reused across sections so one Agent bears all facets of the actor",
+          "range_ontology": "proethica-core"
+        },
+        "license": {
+          "type": "string",
+          "required": false,
+          "description": "Professional license / licensure (professional role-bearers)"
+        },
+        "employer": {
+          "type": "string",
+          "required": false,
+          "description": "Employer / affiliation (professional role-bearers)"
+        },
+        "specialty": {
+          "type": "string",
+          "required": false,
+          "description": "Area of specialisation (professional role-bearers)"
+        },
+        "attributes": {
+          "type": "object",
+          "required": false,
+          "description": "Qualifications, experience, credentials"
+        },
+        "confidence": {
+          "type": "number",
+          "required": false,
+          "description": "Extraction confidence 0.0-1.0"
+        },
+        "identifier": {
+          "type": "string",
+          "required": true,
+          "description": "Unique instance descriptor (e.g. 'Engineer A Design Role')"
+        },
+        "role_class": {
+          "type": "string",
+          "required": true,
+          "description": "Label of the role class this individual instantiates"
+        },
+        "relationships": {
+          "type": "array",
+          "required": false,
+          "description": "Controlled role-to-role relationships; each {type, target, quote} where type is a value from the derived ROLE RELATIONSHIPS list"
+        },
+        "additional_relationships": {
+          "type": "array",
+          "required": false,
+          "description": "Overflow bag: relationships that fit no controlled type; each {type, target, quote}. Staged for periodic review, not mapped to a controlled edge"
+        },
+        "role_category": {
+          "type": "string",
+          "required": false,
+          "description": "Relational Kong category for this individual (nullable, FALLBACK only; edge-primary at commit): provider_client, professional_peer, employer_relationship, public_responsibility. A routing input, not stored as a literal."
+        },
+        "role_kind": {
+          "type": "string",
+          "required": false,
+          "description": "Occupational professional/participant backstop for this individual; omit when unstated. A routing input, not stored as a literal."
+        },
+        "text_references": {
+          "type": "array",
+          "required": true,
+          "description": "Direct quotes mentioning this individual"
+        },
+        "case_involvement": {
+          "type": "string",
+          "required": false,
+          "description": "How this individual is involved in the case"
+        },
+        "experience_level": {
+          "type": "string",
+          "required": false,
+          "description": "Professional experience (professional role-bearers)"
+        },
+        "technical_background": {
+          "type": "string",
+          "required": false,
+          "description": "Technical background (professional role-bearers)"
+        }
+      },
+      "description": "Specific persons/entities filling roles in the case (RoleIndividual)"
+    }
+  },
+  "variable_builders": {
+    "case_text": {
+      "source": "Document content",
+      "description": "The case text to analyze"
+    },
+    "section_type": {
+      "values": [
+        "facts",
+        "discussion"
+      ],
+      "description": "Section type being analyzed"
+    },
+    "existing_roles_text": {
+      "source": "MCP get_all_role_entities()",
+      "description": "Formatted list of existing role classes from ontology",
+      "builder_method": "_format_existing_roles_for_prompt"
+    },
+    "role_schema": {
+      "source": "OntServe SHACL shapes (validation/shapes/core-shapes.ttl) via _role_schema_block()",
+      "description": "Role definitional/bearer field schema, resolved live from the SHACL role shapes (single source shared with the OntServe Role page)"
+    },
+    "role_definition": {
+      "source": "OntServe proethica-core.ttl core:Role iao:0000115 via _role_definition_block()",
+      "description": "Governing definitional anchor: the operationalised Role definition, read verbatim from the ontology"
+    },
+    "role_directives": {
+      "source": "OntServe proethica-core/intermediate axioms via _role_directives_block()",
+      "description": "Prescriptive extraction directives compiled from the disjointness/restriction/scopeNote axioms (D-EXCLUDE/D-AGENT/D-TELEO/D-INDIVIDUATION/D-FILTER/D-LABEL)"
+    },
+    "role_category_vocab": {
+      "source": "OntServe relational archetypes + role_category via _role_category_block()",
+      "description": "Controlled role_category vocabulary with per-category audience cues and the directed edge each implies"
+    },
+    "pass_directive": {
+      "source": "_PASS_DIRECTIVES (section_type) in prompt_variable_resolver",
+      "description": "Per-pass directive; one body serves facts+discussion, differing only by this runtime slot"
+    },
+    "role_relationships": {
+      "source": "OntServe canonical relatedTo family (non-deprecated subproperties of proeth-core:relatedTo) via _role_relationships_block()",
+      "description": "Controlled role-to-role relationship type vocabulary for the relationships[] field, derived from the ontology (hasClient/professionalPeerOf/employedBy/reviewsWorkOf/workReviewedBy + relatedTo fallback); includes the additional_relationships overflow-bag instruction"
+    }
+  },
+  "passes": {
+    "facts": {
+      "name": "Roles (facts)",
+      "description": "Extract new role classes and role individuals from case text using Kong et al. (2020) framework",
+      "template_file": "roles.md"
+    },
+    "discussion": {
+      "name": "Roles (discussion)",
+      "description": "Extract new role classes and role individuals from case text using Kong et al. (2020) framework",
+      "template_file": "roles.md"
+    }
+  }
+}

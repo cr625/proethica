@@ -5,8 +5,9 @@ from flask import render_template, redirect, url_for, flash
 from app.utils.environment_auth import auth_optional
 from app.models import Document
 from app.models.world import World
-from app.services.entity_triple_service import EntityTripleService
+from app.services.entity.entity_triple_service import EntityTripleService
 from app.services.pipeline_status_service import PipelineStatusService
+from app.utils.nspe_source import nspe_source_url
 from app import db
 
 logger = logging.getLogger(__name__)
@@ -29,7 +30,7 @@ def register_view_routes(bp):
             if isinstance(document.doc_metadata, dict):
                 metadata = document.doc_metadata
             else:
-                print(f"Warning: doc_metadata for document {document.id} is not a dictionary: {type(document.doc_metadata)}")
+                logger.warning(f"doc_metadata for document {document.id} is not a dictionary: {type(document.doc_metadata)}")
 
         case = {
             'id': document.id,
@@ -39,6 +40,7 @@ def register_view_routes(bp):
             'outcome': metadata.get('outcome', ''),
             'ethical_analysis': metadata.get('ethical_analysis', ''),
             'source': document.source,
+            'nspe_source_url': nspe_source_url(document.source),
             'document_id': document.id,
             'is_document': True,
             'case_number': metadata.get('case_number', ''),
@@ -76,17 +78,6 @@ def register_view_routes(bp):
         except Exception as e:
             flash(f"Warning: Could not retrieve entity triples or related cases: {str(e)}", 'warning')
 
-        term_links_by_section = {}
-        try:
-            from app.models.section_term_link import SectionTermLink
-            document_term_links = SectionTermLink.get_document_term_links(document.id)
-
-            if document_term_links:
-                term_links_by_section = document_term_links
-                logger.info(f"Loaded term links for document {document.id}: {len(document_term_links)} sections")
-        except Exception as e:
-            logger.warning(f"Could not load term links for document {document.id}: {str(e)}")
-
         annotation_count = 0
         try:
             from app.models.document_concept_annotation import DocumentConceptAnnotation
@@ -104,9 +95,17 @@ def register_view_routes(bp):
         question_count = 0
         conclusion_count = 0
         transformation_type = None
+        entities_typed_total = 0
         try:
             from app.models import TemporaryRDFStorage
             entity_count = TemporaryRDFStorage.query.filter_by(case_id=document.id).count()
+
+            # User-facing entity number: the typed Steps 1-3 summary total, not the
+            # raw storage row count (which also counts links, markers, and other
+            # extraction artifacts and so overstates the entity inventory).
+            if entity_count > 0:
+                from app.services.step4_synthesis.step4_data_helpers import get_entities_summary
+                entities_typed_total = get_entities_summary(document.id).get('total', 0)
 
             if metadata:
                 questions_list = metadata.get('questions_list', [])
@@ -116,24 +115,27 @@ def register_view_routes(bp):
                 conclusion_count = len(conclusion_items) if conclusion_items else 0
 
             if pipeline_status.get('step4', {}).get('complete'):
-                from app.models import ExtractionPrompt
-                transform_prompt = ExtractionPrompt.query.filter_by(
-                    case_id=document.id,
-                    concept_type='transformation_classification'
-                ).first()
-                if transform_prompt and transform_prompt.raw_response:
-                    transform_data = transform_prompt.raw_response
-                    if isinstance(transform_data, dict):
-                        transformation_type = transform_data.get('transformation_type') or transform_data.get('type')
+                # raw_response is JSON text, so the record is read through
+                # load_latest_transformation, which parses it and returns the
+                # most recent classification.
+                from app.services.case_analysis.transformation_classifier import load_latest_transformation
+                latest_transformation = load_latest_transformation(document.id)
+                if latest_transformation:
+                    transformation_type = latest_transformation.get('type')
         except Exception as e:
             logger.warning(f"Could not get summary counts for case {document.id}: {str(e)}")
 
+        # Entity popovers read the committed case TTL in OntServe, never the
+        # in-progress temp_rdf: this page shows a case in its completed state,
+        # and the committed ontology existing IS the gate. Uncommitted cases
+        # render without entity annotations.
         entity_lookup = {}
         entity_lookup_by_label = {}
-        if entity_count > 0:
+        from app.services.entity.committed_case_graph import committed_case_exists
+        if committed_case_exists(document.id):
             try:
-                from app.services.unified_entity_resolver import UnifiedEntityResolver
-                resolver = UnifiedEntityResolver(case_id=document.id)
+                from app.services.entity.unified_entity_resolver import UnifiedEntityResolver
+                resolver = UnifiedEntityResolver(case_id=document.id, case_source='committed')
                 entity_lookup = resolver.get_lookup_dict()
                 entity_lookup_by_label = resolver.get_label_index()
             except Exception as e:
@@ -143,7 +145,7 @@ def register_view_routes(bp):
         ontserve_individual_count = None
         try:
             import psycopg2
-            from app.services.ontserve_config import get_ontserve_db_config
+            from app.services.ontserve.ontserve_config import get_ontserve_db_config
             conn = psycopg2.connect(**get_ontserve_db_config())
             cur = conn.cursor()
             cur.execute("""
@@ -159,19 +161,31 @@ def register_view_routes(bp):
         except Exception as e:
             logger.debug(f"Could not query OntServe for case {document.id}: {str(e)}")
 
+        # Obligation Conflicts navigation renders when the committed graph
+        # carries competition edges OR a ResolutionPattern classified with
+        # proeth:resolutionKind (boundary specification / dissolution); an
+        # empty conflicts view helps nobody.
+        has_obligation_conflicts = False
+        try:
+            from app.services.defeasibility_view_service import case_has_conflicts
+            has_obligation_conflicts = case_has_conflicts(document.id)
+        except Exception as e:
+            logger.warning(f"Could not check obligation conflicts for case {document.id}: {e}")
+
         return render_template('case_detail.html', case=case, world=world,
                               entity_triples=entity_triples,
                               knowledge_graph_connections=knowledge_graph_connections,
-                              term_links_by_section=term_links_by_section,
                               annotation_count=annotation_count,
                               pipeline_status=pipeline_status,
                               entity_count=entity_count,
+                              entities_typed_total=entities_typed_total,
                               question_count=question_count,
                               conclusion_count=conclusion_count,
                               transformation_type=transformation_type,
                               entity_lookup=entity_lookup,
                               entity_lookup_by_label=entity_lookup_by_label,
-                              ontserve_individual_count=ontserve_individual_count)
+                              ontserve_individual_count=ontserve_individual_count,
+                              has_obligation_conflicts=has_obligation_conflicts)
 
     @bp.route('/<int:id>/annotations', methods=['GET'])
     def view_case_annotations(id):

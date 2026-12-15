@@ -1,52 +1,13 @@
 {% extends "base.html" %}
 {% from '_macros.html' import synthesis_link %}
+{% from 'macros/_nspe_notice.html' import nspe_attribution %}
 
-{% block title %}{{ case.title }} - AI Ethical Decision-Making Simulator{% endblock %}
+{% block title %}{{ case.title }} - ProEthica{% endblock %}
 
 {% block styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/structure-viewer.css') }}">
-<style>
-/* Improve readability of case content, especially facts section */
-[data-extraction-style="true"] .card-body {
-    line-height: 1.8;
-    font-size: 0.95rem;
-}
-[data-extraction-style="true"] .card-body > p {
-    text-align: justify;
-    hyphens: auto;
-    word-spacing: 0.05em;
-}
-
-/* Entity link emphasis */
-.entity-link {
-    box-shadow: 0 1px 4px rgba(13, 110, 253, 0.25);
-    transition: all 0.2s;
-}
-.entity-link:hover {
-    box-shadow: 0 3px 8px rgba(13, 110, 253, 0.35);
-    transform: translateY(-1px);
-}
-
-/* Entity Popover Styles */
-.onto-label { cursor: help; border-bottom: 1px dotted currentColor; text-decoration: none; }
-.onto-label[style*="pointer"] { border-bottom-style: solid; }
-.onto-label:hover { background-color: rgba(var(--bs-primary-rgb), 0.1); border-radius: 2px; }
-.onto-popover-content { max-width: 350px; }
-.onto-popover-content .onto-type-badge { font-size: 0.7rem; padding: 0.15rem 0.4rem; }
-.onto-popover-content .onto-uri { font-size: 0.7rem; word-break: break-all; color: #6c757d; background: #f8f9fa; padding: 4px 6px; border-radius: 3px; margin-top: 8px; }
-.onto-popover-content .onto-definition { font-size: 0.85rem; margin: 8px 0; color: #495057; }
-/* Entity type colors */
-.onto-type-roles, .onto-type-role { background-color: #0d6efd; color: white; }
-.onto-type-states, .onto-type-state { background-color: #6f42c1; color: white; }
-.onto-type-resources, .onto-type-resource { background-color: #0dcaf0; color: black; }
-.onto-type-principles, .onto-type-principle { background-color: #198754; color: white; }
-.onto-type-obligations, .onto-type-obligation { background-color: #dc3545; color: white; }
-.onto-type-constraints, .onto-type-constraint { background-color: #6c757d; color: white; }
-.onto-type-capabilities, .onto-type-capability { background-color: #ffc107; color: black; }
-.onto-type-actions, .onto-type-action { background-color: #212529; color: white; }
-.onto-type-events, .onto-type-event { background-color: #e9ecef; color: #212529; }
-.onto-source-ontology { border: 2px solid #0d6efd; }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ontology-labels.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/case_detail.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -92,9 +53,9 @@
                    class="btn btn-primary text-decoration-none entity-link" title="View {{ ontserve_individual_count }} named individuals in OntServe">
                     <i class="bi bi-diagram-3 me-1"></i>{{ ontserve_individual_count }} Individuals <i class="bi bi-box-arrow-up-right ms-1"></i>
                 </a>
-                {% elif entity_count is defined and entity_count > 0 %}
+                {% elif entities_typed_total is defined and entities_typed_total > 0 %}
                 <span class="badge bg-secondary fs-6 py-2 px-3">
-                    <i class="bi bi-diagram-3 me-1"></i>{{ entity_count }} Entities (not yet committed)
+                    <i class="bi bi-diagram-3 me-1"></i>{{ entities_typed_total }} Entities (not yet committed)
                 </span>
                 {% endif %}
                 {% if transformation_type is defined and transformation_type %}
@@ -107,16 +68,34 @@
                 </span>
                 {% endif %}
             </div>
-            {% if case.document_id %}
-            <div class="btn-group btn-group-sm" role="group">
-                <a href="{{ url_for('cases.view_case_structure', id=case.id) }}" class="btn btn-outline-secondary" title="Document sections and embeddings">
-                    <i class="bi bi-layers me-1"></i>Structure
+            <div class="d-flex align-items-center gap-2">
+                {# Builders reach Synthesis via the pipeline card's Step 4 button; that
+                   card is auth-gated in production, so anonymous readers get the
+                   Synthesis entry here instead. Exactly one of the two renders. #}
+                {% if pipeline_status.step4.complete and environment == 'production' and not (current_user and current_user.is_authenticated) %}
+                <a href="{{ url_for('step4.step4_review', case_id=case.id) }}" class="btn btn-sm btn-primary" title="The extracted results: entities, provisions, precedents, questions and conclusions, decision points, narrative">
+                    <i class="bi bi-journal-richtext me-1"></i>Synthesis
                 </a>
-                <a href="{{ url_for('provenance.provenance_cases', selected=case.id) }}" class="btn btn-outline-secondary" title="Processing history">
-                    <i class="bi bi-clock-history me-1"></i>Provenance
+                {% endif %}
+                <a href="{{ url_for('precedents.find_precedents', case_id=case.id) }}" class="btn btn-sm btn-outline-info" title="Find similar precedent cases by component embedding, provision overlap, and topics">
+                    <i class="bi bi-diagram-2 me-1"></i>Find Similar
                 </a>
+                {% if has_obligation_conflicts %}
+                <a href="{{ url_for('cases.case_defeasibility', id=case.id) }}" class="btn btn-sm btn-outline-primary" title="Obligation conflicts: which duty prevails, under what context, and how comparable cases resolved the same tension; includes resolutions the board reached by setting a duty's boundary rather than by defeat">
+                    <i class="bi bi-shuffle me-1"></i>Obligation Conflicts
+                </a>
+                {% endif %}
+                {% if case.document_id %}
+                <div class="btn-group btn-group-sm" role="group">
+                    <a href="{{ url_for('cases.view_case_structure', id=case.id) }}" class="btn btn-outline-secondary" title="Document sections and embeddings">
+                        <i class="bi bi-layers me-1"></i>Structure
+                    </a>
+                    <a href="{{ url_for('provenance.case_provenance', case_id=case.id) }}" class="btn btn-outline-secondary" title="Processing history">
+                        <i class="bi bi-clock-history me-1"></i>Provenance
+                    </a>
+                </div>
+                {% endif %}
             </div>
-            {% endif %}
         </div>
     </div>
     {% endif %}
@@ -177,7 +156,7 @@
 
             {% if case.doc_metadata and case.doc_metadata.display_format == 'extraction_style' %}
             <div data-extraction-style="true">
-                {{ case.description|safe }}
+                {{ case.description|upgrade_references(case.doc_metadata.provision_references) }}
             </div>
             {% else %}
             <!-- Check if we have sections in metadata -->
@@ -202,8 +181,36 @@
             </div>
             {% endif %}
 
-            <!-- NSPE Code of Ethics References Section -->
-            {% if case.doc_metadata.sections_dual.references and case.doc_metadata.sections_dual.references.html %}
+            <!-- NSPE Code of Ethics References Section: structured render
+                 from the parsed board-stated provision set, linked to the
+                 NSPE Code ontology on OntServe; raw scraped HTML fallback
+                 for cases the parser has not covered. -->
+            {% if case.doc_metadata.provision_references %}
+            <div class="mb-4" id="references-section">
+                <h4>NSPE Code of Ethics References</h4>
+                {% for ref in case.doc_metadata.provision_references %}
+                <div class="mb-3">
+                    <div>
+                        {% set ref_url = ref.code|nspe_ontology_url %}
+                        {% if ref_url %}
+                        <a href="{{ ref_url }}" target="_blank" class="fw-bold text-decoration-none" title="View this provision in the NSPE Code of Ethics ontology">{{ ref.code_raw }} <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a>
+                        {% else %}
+                        <span class="fw-bold">{{ ref.code_raw }}</span>
+                        {% endif %}
+                        <span class="ms-1">{{ ref.text }}</span>
+                    </div>
+                    {% if ref.subjects %}
+                    <div class="mt-1">
+                        <small class="text-muted me-1">Subject Reference:</small>
+                        {% for subj in ref.subjects %}
+                        <span class="badge bg-light text-dark border" style="font-size: 0.7rem;">{{ subj }}</span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% elif case.doc_metadata.sections_dual.references and case.doc_metadata.sections_dual.references.html %}
             <div class="mb-4" id="references-section">
                 <h4>NSPE Code of Ethics References</h4>
                 {{ case.doc_metadata.sections_dual.references.html|safe }}
@@ -248,6 +255,15 @@
                 </div>
             </div>
             {% endif %}
+            {% endif %}
+
+            {% if case.nspe_source_url %}
+            {{ nspe_attribution(case.case_number, case.nspe_source_url) }}
+            {% elif case.source %}
+            {# A source that is not an nspe.org page is named without attributing the text to NSPE #}
+            <aside class="small text-muted border-top pt-2 mt-3">Source:
+                {% if case.source.startswith(('http://', 'https://')) %}<a href="{{ case.source }}" target="_blank" rel="noopener" class="link-secondary">{{ case.source }}</a>{% else %}{{ case.source }}{% endif %}
+            </aside>
             {% endif %}
 
             {% if case.decision %}
@@ -310,12 +326,6 @@
                         {% endif %}
                     </div>
                 </div>
-            </div>
-            {% endif %}
-
-            {% if case.source %}
-            <div class="mt-3">
-                <strong>Source:</strong> <a href="{{ case.source }}" target="_blank">{{ case.source }}</a>
             </div>
             {% endif %}
         </div>
@@ -461,158 +471,7 @@
 
 <!-- Pass case ID to JS -->
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        // Add document ID to page for JS to use
-        const docIdEl = document.createElement('input');
-        docIdEl.type = 'hidden';
-        docIdEl.id = 'document-id';
-        docIdEl.value = '{{ case.id }}';
-        document.body.appendChild(docIdEl);
-
-        // Format dense facts paragraph into readable chunks with expand/collapse
-        const factsCard = document.querySelector('[data-extraction-style="true"] .card-body > p.mb-0');
-        if (factsCard && factsCard.textContent.length > 500) {
-            const text = factsCard.innerHTML;
-            // Split on sentence boundaries (period followed by capital letter)
-            const sentences = text.split(/\.(?=\s*[A-Z])/);
-            if (sentences.length > 5) {
-                // Create preview (first 4 sentences) and remaining content
-                const previewSentences = sentences.slice(0, 4).join('. ') + '.';
-                const remainingSentences = sentences.slice(4);
-
-                // Group remaining sentences into paragraphs (3 sentences each)
-                const remainingParagraphs = [];
-                for (let i = 0; i < remainingSentences.length; i += 3) {
-                    const chunk = remainingSentences.slice(i, i + 3).join('. ');
-                    remainingParagraphs.push(chunk + (chunk.endsWith('.') ? '' : '.'));
-                }
-
-                // Build expandable structure
-                const expandId = 'factsExpand';
-                factsCard.innerHTML = `
-                    <span class="d-block mb-2">${previewSentences.trim()}</span>
-                    <div class="collapse" id="${expandId}">
-                        ${remainingParagraphs.map(p => '<span class="d-block mb-3">' + p.trim() + '</span>').join('')}
-                    </div>
-                    <button class="btn btn-sm btn-link text-muted p-0" type="button"
-                            data-bs-toggle="collapse" data-bs-target="#${expandId}"
-                            aria-expanded="false" aria-controls="${expandId}">
-                        <span class="expand-text"><i class="bi bi-chevron-down"></i> Show more (${remainingSentences.length} more sentences)</span>
-                        <span class="collapse-text d-none"><i class="bi bi-chevron-up"></i> Show less</span>
-                    </button>
-                `;
-
-                // Toggle button text on expand/collapse
-                const collapseEl = document.getElementById(expandId);
-                if (collapseEl) {
-                    collapseEl.addEventListener('show.bs.collapse', function() {
-                        const btn = factsCard.querySelector('button');
-                        btn.querySelector('.expand-text').classList.add('d-none');
-                        btn.querySelector('.collapse-text').classList.remove('d-none');
-                    });
-                    collapseEl.addEventListener('hide.bs.collapse', function() {
-                        const btn = factsCard.querySelector('button');
-                        btn.querySelector('.expand-text').classList.remove('d-none');
-                        btn.querySelector('.collapse-text').classList.add('d-none');
-                    });
-                }
-            }
-        }
-
-        // Add synthesis deep links to extraction_style card headers (only if Step 4 complete)
-        {% if pipeline_status.step4.complete %}
-        const extractionContainer = document.querySelector('[data-extraction-style="true"]');
-        if (extractionContainer) {
-            const caseId = {{ case.id }};
-            const synthesisUrl = '{{ url_for("step4.step4_review", case_id=case.id) }}';
-
-            // Create link element helper
-            function createSynthesisLink(tab, tooltip) {
-                const link = document.createElement('a');
-                link.href = synthesisUrl + '#' + tab;
-                link.className = 'synthesis-link text-primary ms-2';
-                link.title = tooltip;
-                link.style.cssText = 'text-decoration: none; font-size: 0.85em;';
-                link.innerHTML = '<i class="bi bi-box-arrow-up-right"></i>';
-                return link;
-            }
-
-            // Find card headers and add synthesis links
-            extractionContainer.querySelectorAll('.card-header h5').forEach(function(header) {
-                const text = header.textContent.trim().toLowerCase();
-                if (text.includes('facts')) {
-                    header.appendChild(createSynthesisLink('narrative', 'View Initial Fluents in Synthesis'));
-                } else if (text.includes('question')) {
-                    header.appendChild(createSynthesisLink('questions', 'View Questions & Conclusions analysis'));
-                } else if (text.includes('conclusion')) {
-                    header.appendChild(createSynthesisLink('questions', 'View Questions & Conclusions analysis'));
-                }
-            });
-        }
-        {% endif %}
-
-        // Collapse NSPE Code References to section numbers
-        const extractionStyleContainer = document.querySelector('[data-extraction-style="true"]');
-        if (extractionStyleContainer) {
-            extractionStyleContainer.querySelectorAll('.card').forEach(function(card) {
-                const header = card.querySelector('.card-header h5');
-                if (header && header.textContent.toLowerCase().includes('nspe')) {
-                    const cardBody = card.querySelector('.card-body');
-                    if (cardBody) {
-                        const fullText = cardBody.innerHTML;
-                        // Extract section numbers in multiple formats:
-                        // - "Section II.1.a" style
-                        // - "I.1." bare style (from NSPE website)
-                        // - "II.3.a" with letter suffixes
-                        const sectionMatches = fullText.match(/(?:Section\s+)?([IVX]+\.\d+(?:\.[a-z])?\.?)/gi) || [];
-                        const sectionNumbers = sectionMatches.map(m => m.replace(/Section\s+/i, '').replace(/\.$/, ''));
-
-                        if (sectionNumbers.length > 0) {
-                            const expandId = 'nspeExpand';
-                            const uniqueSections = [...new Set(sectionNumbers)];
-                            cardBody.innerHTML = `
-                                <div class="mb-2">
-                                    <strong class="text-muted">Referenced Sections:</strong>
-                                    ${uniqueSections.map(s => '<span class="badge bg-secondary me-1">' + s + '</span>').join('')}
-                                </div>
-                                <div class="collapse" id="${expandId}">
-                                    ${fullText}
-                                </div>
-                                <button class="btn btn-sm btn-link text-muted p-0" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#${expandId}"
-                                        aria-expanded="false" aria-controls="${expandId}">
-                                    <span class="expand-text"><i class="bi bi-chevron-down"></i> Show full text</span>
-                                    <span class="collapse-text d-none"><i class="bi bi-chevron-up"></i> Show less</span>
-                                </button>
-                            `;
-
-                            // Toggle button text on expand/collapse
-                            const collapseEl = document.getElementById(expandId);
-                            if (collapseEl) {
-                                collapseEl.addEventListener('show.bs.collapse', function() {
-                                    const btn = cardBody.querySelector('button');
-                                    btn.querySelector('.expand-text').classList.add('d-none');
-                                    btn.querySelector('.collapse-text').classList.remove('d-none');
-                                });
-                                collapseEl.addEventListener('hide.bs.collapse', function() {
-                                    const btn = cardBody.querySelector('button');
-                                    btn.querySelector('.expand-text').classList.remove('d-none');
-                                    btn.querySelector('.collapse-text').classList.add('d-none');
-                                });
-                            }
-                        }
-                    }
-                }
-            });
-        }
-    });
-
-    // Disable old term links highlighting (will be replaced with annotation-based highlighting)
-    window.termLinksData = {};
-
-    // Entity lookup data for popovers
-    {% if entity_lookup_by_label %}
-    var ENTITY_LOOKUP_BY_LABEL = {
+    window.CASE_DETAIL = { caseId: {{ case.id }}, step4Complete: {% if pipeline_status.step4.complete %}true{% else %}false{% endif %}, synthesisUrl: '{{ url_for("step4.step4_review", case_id=case.id) }}', ontserveWebUrl: '{{ ontserve_web_url }}', csrfToken: '{{ csrf_token() }}', entityLookup: {% if entity_lookup_by_label %}{
         {% for label, entity in entity_lookup_by_label.items() %}
         "{{ label|e }}": {
             label: "{{ (entity.label or '')|e }}",
@@ -622,126 +481,12 @@
             sourcePass: {{ entity.source_pass or 'null' }},
             uri: "{{ (entity.uri or '')|e }}",
             aliasTypes: {{ (entity.alias_types or [])|tojson }},
+            aliasEntities: {{ (entity.alias_entities or [])|tojson }},
+            aliasActors: {{ (entity.alias_actors or [])|tojson }},
             ontologyTarget: "{{ (entity.ontology_target or '')|e }}"
         }{% if not loop.last %},{% endif %}
         {% endfor %}
-    };
-
-    // Apply entity popovers to case text after page load
-    document.addEventListener('DOMContentLoaded', function() {
-        const caseDetailsCard = document.getElementById('case-details');
-        if (!caseDetailsCard) return;
-
-        const ontserveBaseUrl = '{{ ontserve_web_url }}';
-
-        // Scan text for entity labels and wrap in .onto-label spans
-        scanTextForEntities(caseDetailsCard, ENTITY_LOOKUP_BY_LABEL, {
-            skipSectionTest: function(cardBody) {
-                var parentCard = cardBody.closest('.card');
-                if (parentCard) {
-                    var cardHeader = parentCard.querySelector('.card-header h5');
-                    if (cardHeader && cardHeader.textContent.toLowerCase().includes('nspe')) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        });
-
-        // Initialize popovers with OntServe links on the newly created spans
-        initializePopovers(caseDetailsCard, ontserveBaseUrl);
-    });
-    {% endif %}
-
-    // Annotation generation functions
-    window.generateAnnotations = function (caseId) {
-        const btn = event.target;
-        const originalHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Generating...';
-
-        fetch(`/api/document-annotations/case/${caseId}/annotate`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRFToken': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify({
-                ontologies: [],
-                world_id: null
-            })
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    location.reload();
-                } else {
-                    alert('Failed to generate annotations: ' + (data.error || 'Unknown error'));
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Error generating annotations: ' + error.message);
-            })
-            .finally(() => {
-                btn.disabled = false;
-                btn.innerHTML = originalHtml;
-            });
-    };
-
-    window.regenerateAnnotations = function (caseId) {
-        if (!confirm('This will replace existing annotations. Continue?')) {
-            return;
-        }
-
-        const btn = event.target;
-        const originalHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Regenerating...';
-
-        // First clear existing annotations, then generate new ones
-        fetch(`/api/document-annotations/case/${caseId}/annotations/clear`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRFToken': '{{ csrf_token() }}'
-            }
-        })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // Now generate new annotations
-                    return fetch(`/api/document-annotations/case/${caseId}/annotate`, {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': '{{ csrf_token() }}'
-                        },
-                        body: JSON.stringify({
-                            ontologies: [],
-                            world_id: null
-                        })
-                    });
-                } else {
-                    throw new Error('Failed to clear existing annotations');
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    location.reload();
-                } else {
-                    alert('Failed to regenerate annotations: ' + (data.error || 'Unknown error'));
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                alert('Error regenerating annotations: ' + error.message);
-            })
-            .finally(() => {
-                btn.disabled = false;
-                btn.innerHTML = originalHtml;
-            });
-    };
-
+    }{% else %}null{% endif %} };
 </script>
+<script src="{{ url_for('static', filename='js/cases/case_detail_page.js') }}"></script>
 {% endblock %}

@@ -1,101 +1,26 @@
 # ProEthica Documentation
 
-ProEthica is a research prototype demonstrating how case-based reasoning, ontology-supported validation, and large language models might be combined to support professional ethics review. The system provides a reference implementation for analyzing ethical scenarios against established standards and precedents.
-
-## Documentation by Access Level
-
-The documentation is organized by access level and task:
-
-| Audience | Access | Documentation |
-|----------|--------|---------------|
-| **Viewers** | No login required | [Viewing](#viewing-cases) - Browse cases, view extractions, explore precedents |
-| **Analysts** | Login required | [Analysis](#running-analysis) - Run extractions, review entities, upload cases |
-| **Administrators** | Admin login | [Administration](#administration) - Configure templates, manage users, system settings |
+Read published engineering ethics opinions alongside the duties, decisions and precedents ProEthica identifies. In the stormwater case from the AAAI paper, a client asks an engineer to suspend work before the engineer can assess a risk to the local drinking water supply. [Follow the stormwater case](getting-started/welcome.md#read-your-first-case) · [Browse Cases](/cases/)
 
 ## Viewing Cases
 
-Browse and explore ethics cases without authentication.
+| To find | Open |
+| --- | --- |
+| The source opinion and the Board's conclusions | [Case Corpus and Sources](viewing/case-corpus.md) · [Browsing Cases](viewing/browsing-cases.md) |
+| The evidence behind a case analysis | [Viewing Extractions](viewing/viewing-extractions.md) · [Guidelines](viewing/guidelines.md) |
+| Comparable cases or citations to earlier opinions | [Precedent Network](viewing/precedent-network.md) |
+| Competing duties or choices the engineer faced | [Defeasibility View](viewing/defeasibility.md) · [Decision arguments and ethical tensions](viewing/viewing-extractions.md#decision-arguments-and-ethical-tensions) |
 
-| Guide | Description |
-|-------|-------------|
-| [Browsing Cases](viewing/browsing-cases.md) | Navigate the case repository with filtering |
-| [Viewing Extractions](viewing/viewing-extractions.md) | View extracted entities from completed cases |
-| [Precedent Network](viewing/precedent-network.md) | Explore case similarity relationships |
-| [Guidelines](viewing/guidelines.md) | Browse professional codes of ethics |
+These views are public. The framework describes the nine component types used to represent a case. [Nine-Component Framework](concepts/nine-components.md)
 
 ## Running Analysis
 
-Run extractions and manage case analysis (requires login).
-
-| Guide | Description |
-|-------|-------------|
-| [Running Extractions](analysis/running-extractions.md) | Execute the extraction pipeline |
-| [Entity Review](analysis/entity-review.md) | Validate and edit extracted entities |
-| [Pipeline Automation](analysis/pipeline-automation.md) | Batch processing for multiple cases |
-| [Uploading Cases](analysis/uploading-cases.md) | Add new cases to the repository |
+Sign in to inspect the extraction passes for a case. A case editor can also import an opinion, run the pipeline and reconcile candidate entities. [Upload Cases](analysis/uploading-cases.md) · [Running Extractions](analysis/running-extractions.md) · [Entity Review](analysis/entity-review.md)
 
 ## Administration
 
-System configuration and management (requires admin access).
+Administrators manage the batch queue, edit prompt templates and monitor the installation. The administration guide also covers installation, database settings and the ontology. [Pipeline Automation](analysis/pipeline-automation.md) · [Administration Guide](admin-guide/index.md) · [Interface Overview](getting-started/first-login.md)
 
-| Guide | Description |
-|-------|-------------|
-| [Admin Overview](admin-guide/index.md) | Dashboard and administrative functions |
-| [Prompt Editor](admin-guide/prompt-editor.md) | Edit extraction templates |
-| [Settings](admin-guide/settings.md) | Environment and configuration options |
-| [Architecture](admin-guide/architecture.md) | System components and data flow |
+## Citing a Case { #citation }
 
-## About ProEthica
-
-ProEthica demonstrates a methodology for computational support of professional ethics review. In regulated professions, designated authorities assess whether practitioner actions align with established standards. These evaluations apply codes and precedents developed through practice over time, using standards specific to professional roles and specialized knowledge.
-
-Many technical specialists who serve on ethics review boards lack formal training in ethical analysis, yet their domain expertise is essential for evaluating professional conduct. ProEthica explores whether computational tools could augment this process by making professional resources more accessible and by exposing analytical pathways that connect specific situations to established standards.
-
-The current implementation demonstrates feasibility through engineering ethics cases from the NSPE Board of Ethical Review.
-
-## Nine-Component Framework
-
-The system extracts nine types of components from case text, organized into three functional dimensions:
-
-| Component | Symbol | Description | Dimension |
-|-----------|--------|-------------|-----------|
-| [Roles](concepts/nine-components.md#roles-r) | R | Professional positions with associated duties | Contextual |
-| [States](concepts/nine-components.md#states-s) | S | Situational context including facts and conditions | Contextual |
-| [Resources](concepts/nine-components.md#resources-rs) | Rs | Professional knowledge including codes and precedents | Contextual |
-| [Principles](concepts/nine-components.md#principles-p) | P | High-level ethical guidelines | Normative |
-| [Obligations](concepts/nine-components.md#obligations-o) | O | Specific requirements for action or restraint | Normative |
-| [Constraints](concepts/nine-components.md#constraints-cs) | Cs | Inviolable boundaries on conduct | Normative |
-| [Capabilities](concepts/nine-components.md#capabilities-ca) | Ca | Competencies for professional practice | Normative |
-| [Actions](concepts/nine-components.md#actions-a) | A | Volitional professional interventions | Temporal |
-| [Events](concepts/nine-components.md#events-e) | E | Occurrences outside agent control | Temporal |
-
-See [Nine-Component Framework](concepts/nine-components.md) for detailed definitions and [Color Scheme](concepts/color-scheme.md) for visual coding.
-
-## Analysis Workflow
-
-ProEthica guides case analysis through a structured workflow:
-
-| Step | Name | Task |
-|------|------|------|
-| 1 | Contextual Framework | Extract Roles, States, Resources |
-| 2 | Normative Requirements | Extract Principles, Obligations, Constraints, Capabilities |
-| 3 | Temporal Dynamics | Extract Actions, Events, Causal Relationships |
-| Reconcile | Entity Deduplication | Merge overlapping entities across passes |
-| 4 | Whole-Case Synthesis | Provisions, Precedents, Questions, Conclusions, Decision Points, Resolution Patterns, Causal-Normative Links, Question Emergence |
-
-Steps 1-2 extract from Facts and Discussion sections separately. Step 3 performs a unified extraction from the full case text. Step 4 synthesizes across all extracted entities and case text, producing 8 additional entity types (17 total). Pipeline operations require authentication; case browsing and entity viewing are available without login.
-
-## Citation
-
-> Rauch, C. B., & Weber, R. O. (2026). ProEthica: A Professional Role-Based Ethical Analysis Tool Using LLM-Orchestrated, Ontology-Supported Case-Based Reasoning. *Proceedings of the AAAI Conference on Artificial Intelligence*, 40.
-
-```bibtex
-@article{rauch_weber_2026,
-  title     = {ProEthica: A Professional Role-Based Ethical Analysis Tool
-               Using LLM-Orchestrated, Ontology-Supported Case-Based Reasoning},
-  author    = {Rauch, Christopher B. and Weber, Rosina O.},
-  journal   = {Proceedings of the AAAI Conference on Artificial Intelligence},
-  volume    = {40},
-  year      = {2026}
-}
-```
+When citing a Board opinion, give its NSPE case number and link to the original opinion. When citing a ProEthica extraction, link to the case's **Provenance** page and identify the component and date of the run. [Case Corpus and Sources](viewing/case-corpus.md) · [Extraction example from Case 24-1](concepts/ontology-guided-extraction.md#trace-risk-notification-in-case-24-1)

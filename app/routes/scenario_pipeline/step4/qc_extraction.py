@@ -10,6 +10,8 @@ Keeps only:
 
 import json as json_mod
 import logging
+
+from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 
 from flask import jsonify, request, Response, stream_with_context
@@ -18,11 +20,11 @@ from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
 from app.utils.environment_auth import auth_required_for_llm
 
-from app.services.question_analyzer import QuestionAnalyzer
-from app.services.conclusion_analyzer import ConclusionAnalyzer
-from app.services.question_conclusion_linker import QuestionConclusionLinker
+from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer
+from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
+from app.services.step4_synthesis.question_conclusion_linker import QuestionConclusionLinker
 
-from app.services.entity_graph_service import (
+from app.services.entity.entity_graph_service import (
     build_entity_graph,
     build_qc_flow,
     extract_questions_conclusions,
@@ -142,9 +144,6 @@ def register_qc_routes(bp):
         """Part B UNIFIED with SSE streaming: Extract Questions, Conclusions, and Link them."""
         from app.routes.scenario_pipeline.step4.helpers import get_all_case_entities
 
-        def sse_msg(data):
-            return f"data: {json_mod.dumps(data)}\n\n"
-
         def generate():
             try:
                 case = Document.query.get_or_404(case_id)
@@ -211,7 +210,8 @@ def register_qc_routes(bp):
                     all_entities=all_entities,
                     code_provisions=provisions,
                     case_facts=facts_text,
-                    case_conclusion=conclusions_text
+                    case_conclusion=conclusions_text,
+                    questions_list=(case.doc_metadata or {}).get('questions_list')
                 )
 
                 for q_type in ['board_explicit', 'implicit', 'principle_tension', 'theoretical', 'counterfactual']:
@@ -251,7 +251,8 @@ def register_qc_routes(bp):
                     code_provisions=provisions,
                     board_questions=board_questions,
                     analytical_questions=analytical_questions,
-                    case_facts=facts_text
+                    case_facts=facts_text,
+                    conclusion_items=(case.doc_metadata or {}).get('conclusion_items')
                 )
 
                 # Flatten all conclusion types into single list
@@ -385,12 +386,7 @@ def register_qc_routes(bp):
                 logger.error(f"Error in streaming Q+C extraction for case {case_id}: {e}")
                 import traceback
                 traceback.print_exc()
-                yield sse_msg({
-                    'stage': 'ERROR',
-                    'progress': 100,
-                    'messages': [f'Error: {str(e)}'],
-                    'error': True
-                })
+                yield sse_msg(stream_failure(e))
 
         return Response(
             stream_with_context(generate()),

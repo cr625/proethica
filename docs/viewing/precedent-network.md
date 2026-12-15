@@ -1,203 +1,39 @@
 # Precedent Network
 
-The precedent network provides case-based reasoning through semantic similarity matching. Cases with similar ethical situations connect through embedding-based similarity scores.
+Choose **Find Similar** on a case to see other opinions ranked against it. From **Case Relations** > **Similar Cases**, select a source opinion and choose **Find Similar Cases**. [Compare Case 24-1 with other opinions](/cases/precedents/?case_id=8)
 
-## Overview
+## Read a similarity score
 
-Precedent discovery identifies cases with similar:
+Under **Retrieval Scores**, read the weight and contribution of each factor. In the example below, D-tuple similarity is 60%. At a weight of 0.40, it accounts for 24 of the 52.8 points.
 
-- Fact patterns
-- Ethical reasoning
-- Code provisions
-- Professional contexts
+| Factor | Weight | What ProEthica compares |
+| --- | ---: | --- |
+| D-tuple Similarity | 40% | The nine ethical components, including the roles, duties and actions in each case. |
+| Provision Overlap | 25% | The intersection of the cases' cited Code provisions divided by their union. |
+| Outcome Alignment | 15% | Agreement between the recorded Board outcomes. |
+| Subject Tags | 10% | The intersection of the NSPE subject tags divided by their union. |
+| Tension Overlap | 10% | Similarity between the cases' descriptions of ethical tensions. |
 
-## Accessing Precedent Discovery
+![Retrieval Scores showing the five factors, their weights and their contributions for one match](../assets/images/screenshots/precedent-discovery-content.png)
 
-### From Navigation
+Open **D-tuple breakdown** to see which individual components contributed. **Section-based comparison** shows similarities for Facts and Discussion separately. Only the five factors in the table enter the ranking. Open a matched opinion to check whether the circumstances that mattered to the Board also apply to the source case.
 
-Navigate to **Case Relations** > **Similar Cases** in the navigation bar.
+### How the AAAI paper evaluated retrieval
 
-Direct URL: `/cases/precedents/`
+Of the 119 opinions in the study, 93 cited at least one other opinion in the collection, for 228 citations in total. Each of the 93 served as a query against the other 118. Recall@20 is the fraction of cited opinions that appeared in the first 20 results, averaged across queries.
 
-### From Cases List
+The authors compared three representations of case content. Recall@20 was 53.6% for Facts and Discussion, 57.7% for the nine components combined and 55.4% for a weighted average of similarities across component types. All three rankings also used provision overlap, outcome alignment and subject tags. [Published retrieval study (ICCBR 2026)](https://doi.org/10.1007/978-3-032-33865-5_13)
 
-Each case card includes a **Find Similar** link (blue badge) that opens precedent discovery with that case pre-selected.
+**Find Similar** on the site adds **Tension Overlap** to those four factors.
 
-### From Case Structure
+## Explore the network
 
-On any case Structure page, click **Find More Precedents** in the Similar Cases sidebar.
+Choose **Case Relations** > **Similarity Network**. Select a node to inspect a case or an edge to inspect the relationship between two cases. Green nodes indicate an ethical outcome, red an unethical outcome, orange a mixed outcome and gray an unclear one. Use **Min** to change the threshold, **Layout** to rearrange the graph and **Hide unconnected** to show only cases with connections. [Open the Similarity Network](/cases/precedents/network)
 
-![Precedent Discovery](../assets/images/screenshots/precedent-discovery-content.png)
-*Precedent discovery page showing similar cases ranked by combined similarity score*
+Use **D-tuple**, **Provisions** or **Tags** to examine a particular source of similarity. The adjacent tag menu restricts the graph to a subject such as **Employer**. Under **Entity overlap**, choose a component such as **O** for Obligations to see which cases share entity labels of that type. Select an edge to read the labels.
 
-## Using Precedent Discovery
+![Similarity Network filtered to Employer, showing Case 24-1 and two other connected opinions](../assets/images/screenshots/similarity-network-content.png)
 
-### Select Source Case
+## Follow a Board citation
 
-1. Open Precedents page
-2. Select a case from the dropdown
-3. View similar cases ranked by similarity
-
-### View Matches
-
-The results table displays:
-
-| Column | Description |
-|--------|-------------|
-| **Case** | Case title with link |
-| **Facts Score** | Facts embedding similarity |
-| **Discussion Score** | Discussion embedding similarity |
-| **Combined** | Average similarity score |
-
-### Explore Matches
-
-Click any match to view case details and compare analysis.
-
-## Similarity Filters
-
-### Minimum Threshold
-
-| Threshold | Typical Results |
-|-----------|-----------------|
-| **0.9** | Nearly identical cases |
-| **0.7** | Similar situations |
-| **0.5** | Related topics |
-| **0.3** | Broadly relevant |
-
-### Section Focus
-
-- **Both** - Requires similarity in both sections
-- **Facts Only** - Match situational similarity
-- **Discussion Only** - Match reasoning similarity
-
-## Interpreting Results
-
-### High Similarity (0.8+)
-
-Cases with very similar fact patterns, ethical issues, and professional contexts. Suitable for direct precedent comparison.
-
-### Moderate Similarity (0.5-0.8)
-
-Cases sharing related ethical concepts, similar role structures, or comparable dilemmas. Provides broader context.
-
-### Low Similarity (< 0.5)
-
-Cases with limited connection but potential insights.
-
-## Similarity Network Visualization
-
-The Similarity Network provides a visual overview of all cases and their relationships.
-
-Navigate to **Case Relations** > **Similarity Network** or direct URL: `/cases/precedents/network`
-
-![Similarity Network](../assets/images/screenshots/similarity-network-content.png)
-*Force-directed graph showing case relationships with color-coded outcomes*
-
-### Node Colors (by Outcome)
-
-| Color | Outcome |
-|-------|---------|
-| Green | Ethical |
-| Red | Unethical |
-| Orange | Mixed |
-| Gray | Unknown/Unclear |
-
-### Edge Colors (by Similarity Score)
-
-| Color | Score Range | Meaning |
-|-------|-------------|---------|
-| Green | > 0.5 | High similarity |
-| Yellow | 0.3 - 0.5 | Moderate similarity |
-| Red | < 0.3 | Low similarity |
-
-### Interacting with the Network
-
-**Click a Node** - Displays case details panel showing title, outcome type, NSPE Code provisions, entity count, and connection count.
-
-**Click an Edge** - Displays similarity breakdown with component scores for facts, discussion, provisions, outcome, tags, and principles.
-
-**Navigation** - Drag nodes to reposition, scroll to zoom, click background to pan.
-
-### Filtering Options
-
-#### Minimum Score Threshold
-
-Use the **Min** dropdown to filter edges:
-
-| Threshold | Result |
-|-----------|--------|
-| 0.2 | Most relationships |
-| 0.3 | Default balanced view |
-| 0.4 | Higher similarity only |
-| 0.5 | Strong relationships only |
-
-#### Similarity Component Filters
-
-| Filter | Description |
-|--------|-------------|
-| **All** | Default weighted combination |
-| **Provisions** | Cases sharing NSPE Code sections |
-| **Discussion** | Semantic similarity in ethical analysis |
-| **Facts** | Semantic similarity in case situations |
-| **Outcome** | Same ethical/unethical verdict |
-| **Tag Similarity** | Shared subject tags |
-| **Principle Tensions** | Similar ethical principle conflicts |
-
-#### Entity Overlap Filters
-
-Filter by shared entities using the concept buttons (R, P, O, S, Rs, A, E, Ca, Cs).
-
-### Layout Options
-
-| Layout | Description | Best For |
-|--------|-------------|----------|
-| **Force** | Physics-based simulation | Discovering clusters |
-| **Circular** | All cases in a circle | Seeing all connections |
-| **Grid** | Regular grid pattern | Dense networks |
-| **Radial** | Grouped by outcome | Comparing outcomes |
-
-### Focus Mode
-
-![Focused Network](../assets/images/screenshots/similarity-network-focused-content.png)
-*Network with a specific case focused and highlighted*
-
-Use URL parameter to focus: `/cases/precedents/network?case_id=7`
-
-## Similarity Components
-
-The network uses six similarity factors:
-
-| Component | Method | Description |
-|-----------|--------|-------------|
-| Facts Similarity | Cosine | Semantic similarity of case facts |
-| Discussion Similarity | Cosine | Semantic similarity of ethical analysis |
-| Provision Overlap | Jaccard | NSPE Code section overlap |
-| Outcome Alignment | Categorical | Ethical/unethical match |
-| Tag Overlap | Jaccard | Subject tag overlap |
-| Principle Overlap | Jaccard | Ethical principle conflicts |
-
-## Technical Details
-
-### Embedding Model
-
-Default: `all-MiniLM-L6-v2` (sentence-transformers)
-
-- 384 dimensions
-- Optimized for semantic similarity
-
-### Similarity Calculation
-
-Cosine distance between embeddings:
-
-- **1.0** = Identical
-- **0.8+** = Very similar
-- **0.5-0.8** = Moderately similar
-- **< 0.5** = Dissimilar
-
-Combined score: `(Facts Score + Discussion Score) / 2`
-
-## Related Pages
-
-- [Browsing Cases](browsing-cases.md) - Navigate the case repository
-- [Viewing Extractions](viewing-extractions.md) - View extracted entities
-- [Guidelines](guidelines.md) - Browse professional codes
+Choose **Case Relations** > **Lineage Graph** to follow citations recorded from the opinions. An arrow runs from the citing case to the earlier opinion it cites. Select a case and adjust **Depth** to trace more than one citation. For the references in one opinion, open **Precedents** in its synthesis. [Open the Lineage Graph for Case 24-1](/cases/precedents/lineage?case_id=8)

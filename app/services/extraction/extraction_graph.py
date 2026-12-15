@@ -1,18 +1,10 @@
 """
-LangGraph StateGraph for D-Tuple extraction pipeline.
+Conversion and storage helpers for the extraction pipeline.
 
-Orchestrates the 3-pass extraction system:
-  Pass 1 (Contextual): roles, states, resources
-  Pass 2 (Normative):  principles, obligations, constraints, capabilities
-  Pass 3 (Temporal):   actions, events
-
-Within each pass, concepts are extracted sequentially (the LLM calls are the
-bottleneck, not orchestration overhead). Between passes, earlier results are
-available for cross-concept context.
-
-Usage:
-    from app.services.extraction.extraction_graph import run_extraction_pipeline
-    result = run_extraction_pipeline(case_id=7, model='claude-haiku-4-5-20251022')
+The live pipeline is Celery (steps) + the temporal_dynamics LangGraph (Step 3
+only); this module supplies the shared Pydantic-to-RDF conversion and
+temporary_rdf_storage persistence they use (pydantic_to_rdf_data,
+store_extraction_result, _extract_properties, and the label/name helpers).
 """
 
 from __future__ import annotations
@@ -21,10 +13,11 @@ import logging
 import time
 import uuid
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, TypedDict
+from typing import Any, Dict, List, Optional
 
-from langgraph.graph import StateGraph, END
 
+from app.services.commit import naming
+from app.services.commit.match_policy import linked_existing_class, match_link_threshold
 from app.services.extraction.schemas import (
     CATEGORY_TO_ONTOLOGY_IRI,
     CONCEPT_EXTRACTION_TYPES,
@@ -43,33 +36,6 @@ logger = logging.getLogger(__name__)
 # State definition
 # ---------------------------------------------------------------------------
 
-class ConceptResult(TypedDict, total=False):
-    """Result from a single concept extraction."""
-    concept: str
-    classes_count: int
-    individuals_count: int
-    elapsed: float
-    error: Optional[str]
-    session_id: str
-
-
-class ExtractionState(TypedDict, total=False):
-    """LangGraph state for the full pipeline."""
-    case_id: int
-    model: str
-    sections: Dict[str, str]           # facts, discussion
-    pass1_results: Dict[str, ConceptResult]   # R, S, Rs
-    pass2_results: Dict[str, ConceptResult]   # P, O, Cs, Ca
-    pass3_results: Dict[str, ConceptResult]   # A, E
-    errors: List[str]
-    started_at: str
-    completed_at: Optional[str]
-
-
-# ---------------------------------------------------------------------------
-# Pydantic model -> rdf_data conversion
-# ---------------------------------------------------------------------------
-
 # Maps concept type to the category field on its candidate class model.
 _CONCEPT_CATEGORY_FIELD = {
     'roles': 'role_category',
@@ -79,9 +45,10 @@ _CONCEPT_CATEGORY_FIELD = {
     'resources': 'resource_category',
     'actions': 'action_category',
     'events': 'event_category',
-    'capabilities': 'capability_category',
+    # capabilities: the kind rides the class label via match_decision (no category field)
     'constraints': 'constraint_type',
 }
+
 
 # Maps concept type to the core parent class URI (fallback when no category).
 _CORE_PARENT = {
@@ -97,6 +64,7 @@ _CORE_PARENT = {
 }
 
 
+
 def pydantic_to_rdf_data(
     classes: list,
     individuals: list,
@@ -109,7 +77,7 @@ def pydantic_to_rdf_data(
 ) -> Dict[str, Any]:
     """
     Convert Pydantic model lists from UnifiedDualExtractor to the rdf_data dict
-    expected by TemporaryRDFStorage.store_extraction_results().
+    expected by store_extraction_results().
 
     Args:
         classes: List of Pydantic candidate class models
@@ -135,8 +103,11 @@ def pydantic_to_rdf_data(
 
     for cls_obj in classes:
         label = cls_obj.label
-        safe_label = _sanitize_label(label, space_char='')
-        uri = f'{INTERMEDIATE_NS}{safe_label}'
+        # The class IRI is minted with the commit path's sanitizer (naming.safe_local_name)
+        # so the working store carries the IRI the commit will write and the individuals
+        # typed to this class (below) reference the same IRI (ProviderClientRole, not a
+        # hyphen-keeping intermediate#Provider-ClientRole).
+        uri = f'{INTERMEDIATE_NS}{naming.safe_local_name(label)}'
 
         # Resolve parent from category if available
         resolved_parent = parent_uri
@@ -226,8 +197,7 @@ def pydantic_to_rdf_data(
         class_ref = getattr(ind_obj, class_ref_field, None)
         types = []
         if class_ref:
-            safe_class = _sanitize_label(class_ref, space_char='')
-            types.append(f'{INTERMEDIATE_NS}{safe_class}')
+            types.append(individual_type_iri(class_ref, ind_obj.match_decision))
 
         properties = _extract_properties(
             ind_obj, concept_type, timestamp, case_id, section_type, pass_number,
@@ -243,20 +213,32 @@ def pydantic_to_rdf_data(
         # Build individual definition from concept-specific descriptor fields.
         # Individuals don't have a 'definition' field like classes do -- the
         # meaningful descriptor varies by concept type (e.g. concrete_expression
-        # for principles, obligation_statement for obligations).
+        # for principles, obligation_statement for obligations). The field named
+        # here becomes rdfs:comment + skos:definition on the committed individual
+        # (via the definitions entry below), so it must be a description of the
+        # individual, not a pointer to another entity. States have no such
+        # descriptor field (subject is who the state is about, not a description),
+        # so they take the description/definition fallback or no comment at all.
         _INDIVIDUAL_DESCRIPTOR = {
             'roles': 'case_involvement',
-            'states': 'subject',
-            'resources': 'used_in_context',
+            # resources: no single descriptor field; composed below from document_title +
+            # topic instead.
             'principles': 'concrete_expression',
             'obligations': 'obligation_statement',
             'constraints': 'constraint_statement',
-            'capabilities': 'capability_statement',
+            'capabilities': 'case_context',
         }
         ind_definition = ''
         descriptor_field = _INDIVIDUAL_DESCRIPTOR.get(concept_type)
         if descriptor_field:
             ind_definition = getattr(ind_obj, descriptor_field, None) or ''
+        if not ind_definition and concept_type == 'resources':
+            title = getattr(ind_obj, 'document_title', None) or ''
+            topic = getattr(ind_obj, 'topic', None) or ''
+            if title and topic:
+                ind_definition = f"{title} (topic: {topic})"
+            else:
+                ind_definition = title or topic
         if not ind_definition:
             ind_definition = (
                 getattr(ind_obj, 'description', None)
@@ -302,6 +284,155 @@ def pydantic_to_rdf_data(
     }
 
 
+def case_documents_to_rdf_data(
+    documents: list,
+    case_id: int,
+    section_type: str = 'facts',
+    pass_number: int = None,
+    step_number: int = None,
+) -> Dict[str, Any]:
+    """Convert the case_documents of a resources pass to the rdf_data dict that
+    store_extraction_results() expects: individuals typed
+    proeth:CaseDocument, the description as the definition, and held_by as the heldBy
+    property that the case_document_edges family resolves to case agents at commit. No
+    classes and no match decision: the type is always proeth:CaseDocument."""
+    timestamp = datetime.now(timezone.utc).isoformat()
+    new_individuals = []
+    for doc in documents:
+        identifier = (getattr(doc, 'identifier', '') or '').strip()
+        if not identifier:
+            continue
+        properties = _extract_properties(
+            doc, 'case_documents', timestamp, case_id, section_type, pass_number,
+        )
+        properties.pop('description', None)  # carried as the definition
+        refs = getattr(doc, 'text_references', None) or []
+        source_text = doc.source_text or (refs[0] if refs else '')
+        description = doc.description or ''
+        new_individuals.append({
+            'uri': f'http://proethica.org/ontology/case/{case_id}#{_sanitize_label(identifier, space_char="_")}',
+            'label': identifier,
+            'definition': description,
+            'definitions': [{
+                'text': description,
+                'source_type': 'extraction',
+                'source_section': section_type,
+                'source_step': step_number,
+                'source_case': case_id,
+                'is_primary': True,
+                'timestamp': timestamp,
+            }],
+            'types': [f'{INTERMEDIATE_NS}CaseDocument'],
+            'properties': properties,
+            'source_text': source_text,
+            'section_sources': [section_type],
+            'source_texts': {section_type: source_text} if source_text else {},
+        })
+    return {'new_classes': [], 'new_individuals': new_individuals}
+
+
+# Side-output array -> rdf_data converter; the array is stored under the extraction type of
+# the same name (schemas.CONCEPT_SIDE_OUTPUTS).
+_SIDE_OUTPUT_CONVERTERS = {
+    'case_documents': case_documents_to_rdf_data,
+}
+
+
+def individual_type_iri(class_ref: str, match_decision) -> str:
+    """The rdf:type IRI an individual carries in the working store.
+
+    When the matcher LINKED the class reference to an EXISTING ontology class, that
+    class is the type: it is the class the commit honors, so the store and the
+    committed graph name the same class. Otherwise the IRI is minted from the class
+    reference with the commit path's sanitizer, ``naming.safe_local_name``, so a
+    label such as "Provider-Client Role" yields ``intermediate#ProviderClientRole``
+    here as at commit, not ``#Provider-ClientRole`` (an IRI that exists in no
+    ontology).
+
+    A decision counts as a link under the conditions the honoring rule of the
+    commit (``_matched_class_override``) checks before it retypes an individual: a
+    confidence at or above the shared link threshold
+    (``match_policy.match_link_threshold``), a ``matched_uri`` in the intermediate
+    namespace the commit writes types in, and a local name the URI sanitizer leaves
+    unchanged. The conditions matter because the commit treats a row whose type
+    already is the matched class as "nothing to honor" and skips its floor and
+    chain checks for it. Adopting every matched IRI here typed a 0.75 match
+    ("matched to parent with medium confidence") at storage time, where the floor
+    keeps the minted type, and stored a core# or concepts# match under that
+    namespace, which the commit re-mints as a new intermediate class named after
+    the matched local name. Such a row now keeps the minted type here and the
+    commit applies its own rule to it, as to every other row.
+    """
+    md = {
+        'matches_existing': getattr(match_decision, 'matches_existing', False),
+        'matched_uri': getattr(match_decision, 'matched_uri', None),
+        'confidence': getattr(match_decision, 'confidence', None),
+    }
+    local = linked_existing_class({'match_decision': md}, match_link_threshold())
+    iri = str(md['matched_uri'] or '')
+    if local and iri == f'{INTERMEDIATE_NS}{local}' and naming.safe_local_name(local) == local:
+        return iri
+    return f'{INTERMEDIATE_NS}{naming.safe_local_name(class_ref)}'
+
+
+def extraction_activity_name(concept_type: str) -> str:
+    """Provenance activity name of a step 1 or 2 concept extraction
+    (``dual_<concept>_extraction``): the name the provenance page resolves, together
+    with the prompt's session id, through its CONCEPT_ACTIVITY_MAP."""
+    return f'dual_{concept_type}_extraction'
+
+
+def _record_llm_query_provenance(prompt_row, extractor, classes: list, individuals: list,
+                                 origin: Optional[str]) -> None:
+    """Record the model call behind a saved extraction prompt as one ``llm_query``
+    activity (the row's session id, agent = the model, the extractor's call timestamps
+    and the derived duration, case id, concept type and section) with the prompt and
+    response as provenance entities, the way the temporal pass records its calls.
+
+    Best-effort inside a savepoint: a failure here never costs the extraction its
+    entities, and the activity is committed on its own because the model call did
+    happen whatever the later storage steps do.
+    """
+    from app.models import db
+    from app.services.provenance_service import get_provenance_service
+
+    try:
+        ended_at = getattr(extractor, 'last_llm_ended_at', None) or datetime.utcnow()
+        started_at = getattr(extractor, 'last_llm_started_at', None) or ended_at
+        metadata = {
+            'concept_type': prompt_row.concept_type,
+            'section_type': prompt_row.section_type,
+            'step_number': prompt_row.step_number,
+            'extraction_prompt_id': prompt_row.id,
+            'classes': len(classes),
+            'individuals': len(individuals),
+        }
+        if origin:
+            metadata['origin'] = origin
+        with db.session.begin_nested():
+            get_provenance_service().record_llm_query(
+                activity_name=extraction_activity_name(prompt_row.concept_type),
+                case_id=prompt_row.case_id,
+                session_id=prompt_row.extraction_session_id,
+                model_name=prompt_row.llm_model or getattr(extractor, 'model_name', None),
+                prompt_text=prompt_row.prompt_text,
+                response_text=prompt_row.raw_response,
+                started_at=started_at,
+                ended_at=ended_at,
+                execution_plan={
+                    'concept_type': prompt_row.concept_type,
+                    'section': prompt_row.section_type,
+                    'step': prompt_row.step_number,
+                    'injection_mode': getattr(prompt_row, 'injection_mode', None),
+                },
+                activity_metadata=metadata,
+            )
+        db.session.commit()
+    except Exception:
+        logger.warning("llm_query provenance skipped for %s (best-effort)",
+                       getattr(prompt_row, 'concept_type', '?'), exc_info=True)
+
+
 def store_extraction_result(
     case_id: int,
     concept_type: str,
@@ -313,15 +444,19 @@ def store_extraction_result(
     individuals: list,
     pass_number: int = None,
     extraction_pass: str = None,
+    origin: Optional[str] = None,
 ) -> None:
     """
     Persist extraction results to the database.
 
-    Consolidates the 3-call storage pattern used by both streaming and
+    Consolidates the storage pattern used by both streaming and
     non-streaming extraction paths:
-      1. ExtractionPrompt.save_prompt()
-      2. pydantic_to_rdf_data()
-      3. TemporaryRDFStorage.store_extraction_results()
+      1. ExtractionPrompt.save_prompt() (prompt, raw response, extracted counts)
+      2. one llm_query provenance activity for the model call, keyed by the
+         saved prompt's session id (_record_llm_query_provenance)
+      3. pydantic_to_rdf_data()
+      4. store_extraction_results()
+      5. results_summary rewritten from the stored rows (stored and merged counts)
 
     Args:
         case_id: Case database ID.
@@ -331,22 +466,29 @@ def store_extraction_result(
         section_type: Source section (facts, discussion, etc.).
         session_id: UUID extraction session identifier.
         extractor: UnifiedDualExtractor instance (provides last_prompt,
-                   last_raw_response, model_name).
+                   last_raw_response, model_name, and the call bounds
+                   last_llm_started_at / last_llm_ended_at).
         classes: Pydantic candidate class model instances.
         individuals: Pydantic individual model instances.
         pass_number: Extraction pass number (1 or 2).
         extraction_pass: Provenance label ('contextual_framework' or
                          'normative_requirements').
+        origin: Provenance origin stored on the activity
+                ('automated_pipeline' for the Celery pipeline). None leaves
+                the origin to the display heuristics.
     """
     from app.models import db
     from app.models.extraction_prompt import ExtractionPrompt
-    from app.models.temporary_rdf_storage import TemporaryRDFStorage
+    from app.services.entity.rdf_storage_service import storage_summary, store_extraction_results
 
     model_name = extractor.model_name
 
-    # 1. Save prompt + raw response
+    # 1. Save prompt + raw response. The extracted counts go in now so the prompt
+    #    record is complete even if storage fails; step 5 replaces them with the
+    #    stored and merged counts once the rows exist.
+    prompt_row = None
     try:
-        ExtractionPrompt.save_prompt(
+        prompt_row = ExtractionPrompt.save_prompt(
             case_id=case_id,
             concept_type=concept_type,
             prompt_text=extractor.last_prompt or f'[streaming] {concept_type}',
@@ -365,7 +507,11 @@ def store_extraction_result(
     except Exception as e:
         logger.warning(f"Could not save extraction prompt for {concept_type}: {e}")
 
-    # 2 + 3. Convert Pydantic models to rdf_data, then store
+    # 2. The model call as an llm_query activity of the prompt's session
+    if prompt_row is not None:
+        _record_llm_query_provenance(prompt_row, extractor, classes, individuals, origin)
+
+    # 3 + 4. Convert Pydantic models to rdf_data, then store
     try:
         # Collect ontology definitions from the extractor if available
         ont_defs = getattr(extractor, 'ontology_definitions', None)
@@ -390,7 +536,7 @@ def store_extraction_result(
         if extraction_pass:
             provenance_data['extraction_pass'] = extraction_pass
 
-        TemporaryRDFStorage.store_extraction_results(
+        store_extraction_results(
             case_id=case_id,
             extraction_session_id=session_id,
             extraction_type=concept_type,
@@ -398,6 +544,35 @@ def store_extraction_result(
             extraction_model=model_name,
             provenance_data=provenance_data,
         )
+
+        # 4b. Side arrays (resources: case_documents) under their own extraction type in the
+        #     same session, so the concept's rows stay clean. Stored even when empty: the
+        #     store first clears the uncommitted rows an earlier run of this section left,
+        #     found through the sessions of this concept's prompts.
+        side_outputs = getattr(extractor, 'side_outputs', None) or {}
+        for side_key in (getattr(extractor, 'side_output_models', None) or {}):
+            store_extraction_results(
+                case_id=case_id,
+                extraction_session_id=session_id,
+                extraction_type=side_key,
+                rdf_data=_SIDE_OUTPUT_CONVERTERS[side_key](
+                    side_outputs.get(side_key, []), case_id, section_type,
+                    pass_number=pass_number, step_number=step_number,
+                ),
+                extraction_model=model_name,
+                provenance_data=provenance_data,
+                prompt_concept_type=concept_type,
+            )
+
+        # 5. The summary the provenance card shows is written AFTER storage, from the
+        #    stored rows, so an extracted-versus-stored difference carries its own
+        #    explanation (merged_into_existing). Written before storage it could read
+        #    "individuals 4" beside 3 stored rows.
+        if prompt_row is not None:
+            prompt_row.results_summary = storage_summary(
+                case_id, session_id, concept_type,
+                extracted_classes=len(classes), extracted_individuals=len(individuals),
+            )
 
         db.session.commit()
         logger.info(
@@ -473,7 +648,10 @@ def _extract_properties(
     props['discoveredInSection'] = [section_type]
 
     if pass_number is not None:
-        props['discoveredInPass'] = [str(pass_number)]
+        # The value is the pipeline STEP that discovered the entity
+        # (1 contextual, 2 normative, 3 temporal) -- not the facts/discussion
+        # pass within a step.
+        props['discoveredInStep'] = [str(pass_number)]
 
     # Add source text to properties as well
     source_text = getattr(obj, 'source_text', None)
@@ -492,330 +670,13 @@ def _sanitize_label(label: str, space_char: str = '') -> str:
 
 
 def _to_camel_case(snake_str: str) -> str:
-    """Convert snake_case to camelCase."""
-    parts = snake_str.split('_')
-    return parts[0] + ''.join(p.capitalize() for p in parts[1:])
+    """Convert snake_case to camelCase. Delegates to the single shared converter
+    so storage and commit cannot drift. Behavior-preserving for the
+    lowercase snake_case field names this receives."""
+    from app.utils.predicate_naming import to_camel_case
+    return to_camel_case(snake_str)
 
 
 # ---------------------------------------------------------------------------
 # Extraction node factory
 # ---------------------------------------------------------------------------
-
-def _make_extraction_node(concept_type: str, step_number: int):
-    """
-    Create a LangGraph node function for a single concept extraction.
-
-    The returned function:
-    1. Loads case text from state
-    2. Calls UnifiedDualExtractor
-    3. Converts Pydantic output to rdf_data
-    4. Stores to TemporaryRDFStorage
-    5. Returns updated state
-    """
-    pass_key = f'pass{step_number}_results'
-
-    def node_fn(state: ExtractionState) -> dict:
-        case_id = state['case_id']
-        model = state.get('model')
-        sections = state.get('sections', {})
-        errors = list(state.get('errors', []))
-
-        # Primary section for this pass
-        if step_number == 1:
-            section_type = 'facts'
-        elif step_number == 2:
-            section_type = 'discussion'
-        else:
-            section_type = 'discussion'
-
-        case_text = sections.get(section_type, '')
-        if not case_text:
-            errors.append(f"No {section_type} text for {concept_type}")
-            result = ConceptResult(
-                concept=concept_type,
-                classes_count=0,
-                individuals_count=0,
-                elapsed=0.0,
-                error=f"No {section_type} text",
-                session_id='',
-            )
-            current_results = dict(state.get(pass_key, {}))
-            current_results[concept_type] = result
-            return {pass_key: current_results, 'errors': errors}
-
-        session_id = str(uuid.uuid4())
-        start = time.time()
-
-        try:
-            from app.services.extraction.unified_dual_extractor import UnifiedDualExtractor
-
-            extractor = UnifiedDualExtractor(
-                concept_type=concept_type,
-                model=model,
-            )
-
-            classes, individuals = extractor.extract(
-                case_text=case_text,
-                case_id=case_id,
-                section_type=section_type,
-            )
-
-            # Save prompt/response record
-            _save_extraction_prompt(
-                case_id=case_id,
-                concept_type=concept_type,
-                step_number=step_number,
-                section_type=section_type,
-                extractor=extractor,
-                session_id=session_id,
-                model=model or extractor.model_name,
-                classes_count=len(classes),
-                individuals_count=len(individuals),
-            )
-
-            # Convert and store
-            rdf_data = pydantic_to_rdf_data(
-                classes=classes,
-                individuals=individuals,
-                concept_type=concept_type,
-                case_id=case_id,
-                section_type=section_type,
-            )
-
-            from app.models import TemporaryRDFStorage
-            extraction_type = CONCEPT_EXTRACTION_TYPES.get(concept_type, concept_type)
-
-            TemporaryRDFStorage.store_extraction_results(
-                case_id=case_id,
-                extraction_session_id=session_id,
-                extraction_type=extraction_type,
-                rdf_data=rdf_data,
-                extraction_model=model or extractor.model_name,
-                provenance_data={'section_type': section_type},
-            )
-
-            from app import db
-            db.session.commit()
-
-            elapsed = time.time() - start
-            logger.info(
-                f"[Pass {step_number}] {concept_type}: "
-                f"{len(classes)} classes, {len(individuals)} individuals "
-                f"({elapsed:.1f}s)"
-            )
-
-            result = ConceptResult(
-                concept=concept_type,
-                classes_count=len(classes),
-                individuals_count=len(individuals),
-                elapsed=elapsed,
-                session_id=session_id,
-            )
-
-        except Exception as e:
-            elapsed = time.time() - start
-            error_msg = f"{concept_type} extraction failed: {e}"
-            logger.error(error_msg, exc_info=True)
-            errors.append(error_msg)
-            result = ConceptResult(
-                concept=concept_type,
-                classes_count=0,
-                individuals_count=0,
-                elapsed=elapsed,
-                error=str(e),
-                session_id=session_id,
-            )
-
-        current_results = dict(state.get(pass_key, {}))
-        current_results[concept_type] = result
-        return {pass_key: current_results, 'errors': errors}
-
-    node_fn.__name__ = f'extract_{concept_type}'
-    return node_fn
-
-
-def _save_extraction_prompt(
-    case_id: int,
-    concept_type: str,
-    step_number: int,
-    section_type: str,
-    extractor: Any,
-    session_id: str,
-    model: str,
-    classes_count: int,
-    individuals_count: int,
-) -> None:
-    """Save the prompt and LLM response to the extraction_prompts table."""
-    try:
-        from app.models.extraction_prompt import ExtractionPrompt
-        ExtractionPrompt.save_prompt(
-            case_id=case_id,
-            concept_type=concept_type,
-            prompt_text=extractor.last_prompt or f'[Pipeline] {concept_type}',
-            raw_response=extractor.last_raw_response,
-            step_number=step_number,
-            section_type=section_type,
-            llm_model=model,
-            extraction_session_id=session_id,
-            results_summary={
-                'classes': classes_count,
-                'individuals': individuals_count,
-            },
-            injection_mode=getattr(extractor, 'injection_mode', 'full'),
-            tool_call_log=getattr(extractor, 'tool_call_log', None) or None,
-        )
-    except Exception as e:
-        logger.warning(f"Could not save extraction prompt for {concept_type}: {e}")
-
-
-# ---------------------------------------------------------------------------
-# Graph construction
-# ---------------------------------------------------------------------------
-
-def build_extraction_graph() -> StateGraph:
-    """
-    Build the LangGraph StateGraph for the 3-pass extraction pipeline.
-
-    Pass 1 (Contextual): roles -> states -> resources
-    Pass 2 (Normative):  principles -> obligations -> constraints -> capabilities
-    Pass 3 (Temporal):   actions -> events
-
-    Within each pass, concepts run sequentially to avoid LLM rate limits
-    and to allow each concept's context to build on the previous.
-    """
-    graph = StateGraph(ExtractionState)
-
-    # Add a loader node that reads case sections from the DB
-    graph.add_node('load_case', _load_case_node)
-
-    # Pass 1 nodes
-    pass1_concepts = EXTRACTION_STEPS[1]
-    for concept in pass1_concepts:
-        graph.add_node(f'extract_{concept}', _make_extraction_node(concept, 1))
-
-    # Pass 2 nodes
-    pass2_concepts = EXTRACTION_STEPS[2]
-    for concept in pass2_concepts:
-        graph.add_node(f'extract_{concept}', _make_extraction_node(concept, 2))
-
-    # Pass 3 nodes
-    pass3_concepts = EXTRACTION_STEPS[3]
-    for concept in pass3_concepts:
-        graph.add_node(f'extract_{concept}', _make_extraction_node(concept, 3))
-
-    # Edges: load -> pass1 -> pass2 -> pass3 -> END
-    graph.set_entry_point('load_case')
-
-    # Chain pass 1
-    graph.add_edge('load_case', f'extract_{pass1_concepts[0]}')
-    for i in range(len(pass1_concepts) - 1):
-        graph.add_edge(f'extract_{pass1_concepts[i]}', f'extract_{pass1_concepts[i+1]}')
-
-    # Pass 1 -> Pass 2
-    graph.add_edge(f'extract_{pass1_concepts[-1]}', f'extract_{pass2_concepts[0]}')
-    for i in range(len(pass2_concepts) - 1):
-        graph.add_edge(f'extract_{pass2_concepts[i]}', f'extract_{pass2_concepts[i+1]}')
-
-    # Pass 2 -> Pass 3
-    graph.add_edge(f'extract_{pass2_concepts[-1]}', f'extract_{pass3_concepts[0]}')
-    for i in range(len(pass3_concepts) - 1):
-        graph.add_edge(f'extract_{pass3_concepts[i]}', f'extract_{pass3_concepts[i+1]}')
-
-    # Pass 3 -> END
-    graph.add_edge(f'extract_{pass3_concepts[-1]}', END)
-
-    return graph.compile()
-
-
-def _load_case_node(state: ExtractionState) -> dict:
-    """Load case sections from the database."""
-    from app.models.document import Document
-
-    case_id = state['case_id']
-    case = Document.query.get(case_id)
-    if not case:
-        return {
-            'errors': [f'Case {case_id} not found'],
-            'sections': {},
-        }
-
-    metadata = case.doc_metadata or {}
-    sections_data = metadata.get('sections_dual', {})
-
-    sections = {}
-    for key in ('facts', 'discussion', 'questions', 'conclusion'):
-        val = sections_data.get(key, '')
-        if isinstance(val, dict):
-            val = val.get('text', '')
-        sections[key] = val
-
-    return {
-        'sections': sections,
-        'started_at': datetime.now(timezone.utc).isoformat(),
-    }
-
-
-# ---------------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------------
-
-def run_extraction_pipeline(
-    case_id: int,
-    model: Optional[str] = None,
-    concepts: Optional[List[str]] = None,
-) -> Dict[str, Any]:
-    """
-    Run the full D-Tuple extraction pipeline for a case.
-
-    Args:
-        case_id: The case to extract from
-        model: LLM model override (default: per-concept config)
-        concepts: Optional list to extract only specific concepts
-                  (e.g., ['roles', 'obligations']). If None, extracts all 9.
-
-    Returns:
-        Final ExtractionState dict with results from all passes
-    """
-    graph = build_extraction_graph()
-
-    initial_state: ExtractionState = {
-        'case_id': case_id,
-        'model': model or '',
-        'sections': {},
-        'pass1_results': {},
-        'pass2_results': {},
-        'pass3_results': {},
-        'errors': [],
-    }
-
-    logger.info(f"Starting extraction pipeline for case {case_id}")
-    start = time.time()
-
-    result = graph.invoke(initial_state)
-
-    elapsed = time.time() - start
-    result['completed_at'] = datetime.now(timezone.utc).isoformat()
-
-    # Summary
-    total_classes = sum(
-        r.get('classes_count', 0)
-        for pass_results in [result.get('pass1_results', {}),
-                             result.get('pass2_results', {}),
-                             result.get('pass3_results', {})]
-        for r in pass_results.values()
-    )
-    total_individuals = sum(
-        r.get('individuals_count', 0)
-        for pass_results in [result.get('pass1_results', {}),
-                             result.get('pass2_results', {}),
-                             result.get('pass3_results', {})]
-        for r in pass_results.values()
-    )
-
-    logger.info(
-        f"Pipeline complete for case {case_id}: "
-        f"{total_classes} classes, {total_individuals} individuals "
-        f"in {elapsed:.1f}s"
-    )
-
-    return result

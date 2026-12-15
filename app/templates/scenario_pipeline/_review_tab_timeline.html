@@ -1,0 +1,25 @@
+{# Step 4 Review -- Timeline tab.
+   Renders the shared Timeline view body (templates/shared/synthviews/_timeline.html)
+   fed by synth_views.timeline (SynthesisViewBuilder), so this tab and the
+   validation-study interface present identical processed timeline data
+   (clean agents + per-event role popovers, obligation nesting: at stake /
+   fulfills / violates). Shared CSS/JS loaded by step4_review.html.
+   Parent provides: case, synth_views. #}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Event Timeline
+            ({{ synth_views.timeline.count if synth_views and synth_views.timeline else 0 }})</h5>
+        {% if show_pipeline_nav %}
+        <div>
+            <a href="{{ url_for('entity_review.review_enhanced_temporal', case_id=case.id) }}" class="btn btn-sm btn-outline-info me-1" title="Full temporal extraction">
+                <i class="bi bi-diagram-3"></i> Temporal Extraction
+            </a>
+            {{ view_extraction_link('phase4-card') }}
+        </div>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        {% set view = synth_views.timeline if synth_views else none %}
+        {% include 'shared/synthviews/_timeline.html' with context %}
+    </div>
+</div>

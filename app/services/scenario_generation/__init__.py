@@ -13,9 +13,6 @@ Architecture: 9-stage pipeline
 7. Scenario Assembly & Enrichment
 8. Interactive Scenario Model Generation
 9. Validation & Quality Assurance
-
-Documentation: docs/SCENARIO_GENERATION_FROM_EXTRACTED_ENTITIES_PLAN.md
-Cross-Reference: docs/SCENARIO_GENERATION_CROSS_REFERENCE.md
 """
 
 from .data_collection import ScenarioDataCollector

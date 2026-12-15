@@ -3,11 +3,8 @@ Document Annotation Service - Modular service for handling annotations across di
 """
 from typing import Dict, List, Optional, Any, Tuple
 from flask import current_app
-from sqlalchemy import and_
 
 from ..models.document_concept_annotation import DocumentConceptAnnotation
-from ..models.guideline import Guideline
-from ..models.document import Document
 from .. import db
 
 
@@ -15,29 +12,21 @@ class DocumentAnnotationService:
     """Service for handling document annotations across different document types"""
     
     @staticmethod
-    def get_document_by_id_and_type(document_id: int, document_type: str) -> Optional[Any]:
+    def get_document_by_id_and_type(document_id: int, document_type: str, world_id=None) -> Optional[Any]:
         """Get a document by ID and type"""
-        if document_type == 'guideline':
-            return Guideline.query.get(document_id)
-        elif document_type == 'case':
-            return Document.query.get(document_id)
-        else:
+        if document_type not in ('case', 'guideline'):
             raise ValueError(f"Unsupported document type: {document_type}")
-    
+        return DocumentConceptAnnotation.resolve_document(document_type, document_id, world_id)
+
     @staticmethod
-    def get_annotations_by_document(document_id: int, document_type: str) -> List[DocumentConceptAnnotation]:
+    def get_annotations_by_document(document_id: int, document_type: str, world_id=None) -> List[DocumentConceptAnnotation]:
         """Get all annotations for a specific document"""
-        return DocumentConceptAnnotation.query.filter(
-            and_(
-                DocumentConceptAnnotation.document_id == document_id,
-                DocumentConceptAnnotation.document_type == document_type
-            )
-        ).all()
-    
+        return DocumentConceptAnnotation.query_for_world_document(document_type, document_id, world_id).all()
+
     @staticmethod
-    def get_annotations_grouped_by_ontology(document_id: int, document_type: str) -> Dict[str, List[DocumentConceptAnnotation]]:
+    def get_annotations_grouped_by_ontology(document_id: int, document_type: str, world_id=None) -> Dict[str, List[DocumentConceptAnnotation]]:
         """Get annotations grouped by ontology for a specific document"""
-        annotations = DocumentAnnotationService.get_annotations_by_document(document_id, document_type)
+        annotations = DocumentAnnotationService.get_annotations_by_document(document_id, document_type, world_id)
         
         grouped_annotations = {}
         for annotation in annotations:
@@ -49,9 +38,9 @@ class DocumentAnnotationService:
         return grouped_annotations
     
     @staticmethod
-    def get_annotation_statistics(document_id: int, document_type: str) -> Dict[str, Any]:
+    def get_annotation_statistics(document_id: int, document_type: str, world_id=None) -> Dict[str, Any]:
         """Get annotation statistics for a specific document"""
-        annotations = DocumentAnnotationService.get_annotations_by_document(document_id, document_type)
+        annotations = DocumentAnnotationService.get_annotations_by_document(document_id, document_type, world_id)
         
         # Count total annotations
         total_annotations = len(annotations)
@@ -75,18 +64,19 @@ class DocumentAnnotationService:
     @staticmethod
     def prepare_annotation_context(document_id: int, document_type: str, world=None) -> Dict[str, Any]:
         """Prepare all annotation context data for a document"""
+        world_id = world.id if world is not None else None
         # Get the document
-        document = DocumentAnnotationService.get_document_by_id_and_type(document_id, document_type)
+        document = DocumentAnnotationService.get_document_by_id_and_type(document_id, document_type, world_id)
         if not document:
             return None
         
         # Get annotations grouped by ontology
         annotations_by_ontology = DocumentAnnotationService.get_annotations_grouped_by_ontology(
-            document_id, document_type
+            document_id, document_type, world_id
         )
         
         # Get statistics
-        stats = DocumentAnnotationService.get_annotation_statistics(document_id, document_type)
+        stats = DocumentAnnotationService.get_annotation_statistics(document_id, document_type, world_id)
         
         # Prepare context
         context = {
@@ -112,11 +102,9 @@ class DocumentAnnotationService:
         return context
     
     @staticmethod
-    def get_document_content_for_annotation(document_id: int, document_type: str) -> Optional[str]:
+    def get_document_content_for_annotation(document_id: int, document_type: str, world_id=None) -> Optional[str]:
         """Get the content of a document for annotation processing"""
-        from flask import current_app
-        
-        document = DocumentAnnotationService.get_document_by_id_and_type(document_id, document_type)
+        document = DocumentAnnotationService.get_document_by_id_and_type(document_id, document_type, world_id)
         if not document:
             current_app.logger.error(f"Document {document_id} of type {document_type} not found")
             return None
@@ -124,7 +112,6 @@ class DocumentAnnotationService:
         current_app.logger.info(f"Processing document {document_id} of type {document_type}")
         current_app.logger.info(f"Document title: {document.title}")
         current_app.logger.info(f"Document content length: {len(document.content) if document.content else 'None'}")
-        current_app.logger.info(f"Document has metadata: {bool(document.doc_metadata)}")
         
         if document_type == 'guideline':
             return document.content
@@ -206,43 +193,26 @@ class DocumentAnnotationService:
         return annotation
     
     @staticmethod
-    def get_pending_annotations_count(document_id: int, document_type: str) -> int:
+    def get_pending_annotations_count(document_id: int, document_type: str, world_id=None) -> int:
         """Get count of pending annotations for a document"""
-        return DocumentConceptAnnotation.query.filter(
-            and_(
-                DocumentConceptAnnotation.document_id == document_id,
-                DocumentConceptAnnotation.document_type == document_type,
-                DocumentConceptAnnotation.approval_stage == 'pending'
-            )
-        ).count()
-    
+        return (DocumentConceptAnnotation.query_for_world_document(document_type, document_id, world_id)
+                .filter_by(approval_stage='pending').count())
+
     @staticmethod
-    def get_approved_annotations_count(document_id: int, document_type: str) -> int:
+    def get_approved_annotations_count(document_id: int, document_type: str, world_id=None) -> int:
         """Get count of approved annotations for a document"""
-        return DocumentConceptAnnotation.query.filter(
-            and_(
-                DocumentConceptAnnotation.document_id == document_id,
-                DocumentConceptAnnotation.document_type == document_type,
-                DocumentConceptAnnotation.approval_stage == 'user_approved'
-            )
-        ).count()
-    
+        return (DocumentConceptAnnotation.query_for_world_document(document_type, document_id, world_id)
+                .filter_by(approval_stage='user_approved').count())
+
     @staticmethod
     def get_annotation_by_id(annotation_id: int) -> Optional[DocumentConceptAnnotation]:
         """Get a specific annotation by ID"""
         return DocumentConceptAnnotation.query.get(annotation_id)
     
     @staticmethod
-    def delete_all_annotations_for_document(document_id: int, document_type: str) -> int:
-        """Delete all annotations for a specific document. Returns count of deleted annotations."""
-        deleted_count = DocumentConceptAnnotation.query.filter(
-            and_(
-                DocumentConceptAnnotation.document_id == document_id,
-                DocumentConceptAnnotation.document_type == document_type
-            )
-        ).delete()
-        return deleted_count
-    
+    def delete_all_annotations_for_document(document_id: int, document_type: str, world_id: int) -> int:
+        return DocumentConceptAnnotation.query_for_world_document(document_type, document_id, world_id).delete()
+
     @staticmethod
     def get_document_url_for_type(document_id: int, document_type: str, world=None) -> str:
         """Get the appropriate URL for a document based on its type"""
@@ -268,3 +238,49 @@ class DocumentAnnotationService:
             return f"/cases/{document_id}/annotations"
         else:
             return "#"
+
+    @staticmethod
+    def get_annotation_summary(document_type: str, document_id: int, world_id=None) -> Dict[str, Any]:
+        """Get a summary of annotations for a document."""
+        annotations = DocumentConceptAnnotation.get_annotations_for_document(
+            document_type, document_id, world_id=world_id
+        )
+
+        if not annotations:
+            return {
+                'total_annotations': 0,
+                'by_ontology': {},
+                'by_confidence': {'high': 0, 'medium': 0, 'low': 0},
+                'by_status': {'pending': 0, 'approved': 0, 'rejected': 0}
+            }
+
+        # Group by ontology
+        by_ontology = {}
+        for ann in annotations:
+            if ann.ontology_name not in by_ontology:
+                by_ontology[ann.ontology_name] = 0
+            by_ontology[ann.ontology_name] += 1
+
+        # Group by confidence level
+        by_confidence = {'high': 0, 'medium': 0, 'low': 0}
+        for ann in annotations:
+            level = ann.get_confidence_level()
+            if level == 'high':
+                by_confidence['high'] += 1
+            elif level == 'medium':
+                by_confidence['medium'] += 1
+            else:
+                by_confidence['low'] += 1
+
+        # Group by validation status
+        by_status = {'pending': 0, 'approved': 0, 'rejected': 0}
+        for ann in annotations:
+            by_status[ann.validation_status] += 1
+
+        return {
+            'total_annotations': len(annotations),
+            'by_ontology': by_ontology,
+            'by_confidence': by_confidence,
+            'by_status': by_status,
+            'created_at': max(ann.created_at for ann in annotations).isoformat()
+        }

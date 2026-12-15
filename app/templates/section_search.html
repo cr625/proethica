@@ -19,7 +19,8 @@
             <h3>Search Query</h3>
         </div>
         <div class="card-body">
-            <form method="post" action="{{ url_for('doc_structure.search_similar_sections') }}">
+            <form data-read-only method="post" action="{{ url_for('doc_structure.search_similar_sections') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="mb-3">
                     <label for="query" class="form-label">Search Text</label>
                     <textarea id="query" name="query" class="form-control" rows="4"

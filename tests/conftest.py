@@ -31,13 +31,30 @@ def setup_test_database():
     print("Setting up test database with db.create_all()...")
 
     with app.app_context():
-        # Full schema reset: drop everything and recreate from models.
-        # CASCADE handles views and other dependent objects.
-        db.session.execute(db.text('DROP SCHEMA IF EXISTS public CASCADE'))
-        db.session.execute(db.text('CREATE SCHEMA public'))
+        # Drop all tables/views inside the public schema individually instead of
+        # `DROP SCHEMA public CASCADE`. The schema-level drop also removes
+        # extensions installed in public (notably pgvector), which on managed
+        # hosts can only be reinstalled by a superuser. Per-object drops leave
+        # the schema and its extensions intact.
+        db.session.execute(db.text("""
+            DO $$
+            DECLARE r RECORD;
+            BEGIN
+                FOR r IN SELECT viewname FROM pg_views WHERE schemaname = 'public' LOOP
+                    EXECUTE 'DROP VIEW IF EXISTS public.' || quote_ident(r.viewname) || ' CASCADE';
+                END LOOP;
+                FOR r IN SELECT tablename FROM pg_tables WHERE schemaname = 'public' LOOP
+                    EXECUTE 'DROP TABLE IF EXISTS public.' || quote_ident(r.tablename) || ' CASCADE';
+                END LOOP;
+            END $$;
+        """))
+        # No-op once installed. pgvector is not marked trusted on the
+        # production server, so a fresh ai_ethical_dm_test needs a one-time
+        # superuser install: `sudo -u postgres psql -d ai_ethical_dm_test
+        # -c "CREATE EXTENSION IF NOT EXISTS vector;"`.
         db.session.execute(db.text('CREATE EXTENSION IF NOT EXISTS vector'))
         db.session.commit()
-        print("Reset public schema.")
+        print("Reset public schema (tables/views only; extensions preserved).")
 
         # Create all tables from models
         db.create_all()
@@ -85,22 +102,33 @@ def app(setup_test_database):
     
     # Start a fresh database session
     with app.app_context():
-        # Truncate all tables to start with a clean slate for each test
-        # but keep the schema intact
-        db.session.execute(db.text('BEGIN'))
-        for table in reversed(db.metadata.sorted_tables):
+        # Reset all tables to a clean slate for each test, keeping the schema.
+        #
+        # ANTI-HANG: a per-table TRUNCATE loop acquires ACCESS EXCLUSIVE locks incrementally
+        # (deadlock-prone) and on any error leaves the connection idle-in-transaction holding
+        # those locks, so the NEXT test's TRUNCATE waits forever. Instead: lock_timeout and
+        # statement_timeout make a blocked statement ABORT (never hang), ALL tables are
+        # truncated in ONE atomic statement (single lock acquisition, no incremental
+        # deadlock), and the commit goes via the ORM (releases the connection -- no idle-in-tx leak).
+        db.session.execute(db.text("SET lock_timeout = '15s'"))
+        db.session.execute(db.text("SET statement_timeout = '120s'"))
+        tables = [f'"{t.name}"' for t in db.metadata.sorted_tables]
+        if tables:
             try:
-                db.session.execute(db.text(f'TRUNCATE TABLE "{table.name}" CASCADE'))
+                db.session.execute(db.text(f'TRUNCATE TABLE {", ".join(tables)} CASCADE'))
+                db.session.commit()
             except Exception as e:
-                print(f"Warning: Could not truncate table {table.name}: {e}")
-                # Continue anyway - the table might not exist yet
-                pass
-        db.session.execute(db.text('COMMIT'))
-    
+                # A lock_timeout/abort here means a leftover connection holds a lock; roll back
+                # so we do not poison the session, and surface it instead of hanging.
+                db.session.rollback()
+                print(f"Warning: table reset failed (no hang): {e}")
+
     yield app
-    
-    # Clean up after the test
+
+    # Clean up after the test: roll back any open transaction and return the connection
+    # to the pool (prevents an idle-in-transaction connection from blocking the next test).
     with app.app_context():
+        db.session.rollback()
         db.session.remove()
 
 
@@ -142,7 +170,7 @@ def create_test_world(app_context):
             name=name,
             description=description,
             ontology_source=ontology_source,
-            metadata={}
+            world_metadata={}
         )
         db.session.add(world)
         db.session.commit()

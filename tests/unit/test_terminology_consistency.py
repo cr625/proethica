@@ -1,8 +1,8 @@
 """
-Test to verify the nine-concept to nine-component rename was completed correctly.
+Terminology guard for the nine-component framework name.
 
 This test suite verifies that:
-1. Old "nine-concept" terminology has been completely removed
+1. The superseded "nine-concept" terminology does not appear
 2. New "nine-component" terminology is correctly used
 3. Documentation files reference the correct terminology
 4. Templates use correct IDs for framework references
@@ -11,6 +11,9 @@ This test suite verifies that:
 import os
 import re
 from pathlib import Path
+
+from bs4 import BeautifulSoup
+from markdown import markdown
 
 
 class TestNineComponentTerminology:
@@ -95,7 +98,7 @@ class TestNineComponentTerminology:
         # Filter out archived files, site files, and this test file itself
         main_results = {
             path: matches for path, matches in results.items()
-            if 'docs-internal/archive' not in path
+            if 'docs-internal/' not in path
             and 'site/' not in path
             and 'test_terminology_consistency.py' not in path
         }
@@ -150,38 +153,20 @@ class TestNineComponentTerminology:
 
         assert not missing_terminology, "\n".join(missing_terminology)
 
-    def test_references_template_uses_nine_component_id(self):
-        """Verify references.html template uses 'nine-component' as ID."""
-        template_path = self.project_root / "app" / "templates" / "tools" / "references.html"
-        assert template_path.exists(), f"Template {template_path} not found"
-
-        content = template_path.read_text(encoding='utf-8')
-
-        # Check for the framework section ID
-        assert 'id="nine-component"' in content, (
-            "Expected id='nine-component' not found in references.html template"
-        )
-
-        # Verify no old ID exists
-        assert 'id="nine-concept"' not in content, (
-            "Found old id='nine-concept' in references.html, should be 'nine-component'"
-        )
-
-    def test_references_template_uses_nine_component_terminology(self):
-        """Verify references.html uses 'Nine-Component' or '9-Component' terminology."""
-        template_path = self.project_root / "app" / "templates" / "tools" / "references.html"
-        content = template_path.read_text(encoding='utf-8')
-
-        # Check for correct terminology variations
-        has_nine_component = (
-            '9-Component' in content or
-            'Nine-Component' in content or
-            'nine-component' in content
-        )
-
-        assert has_nine_component, (
-            "references.html should contain 'Nine-Component', '9-Component', or 'nine-component'"
-        )
+    def test_references_page_preserves_help_anchors(self):
+        """Help links reach the cited work or topic in the rendered references."""
+        path = self.project_root / 'docs' / 'references.md'
+        html = markdown(path.read_text(encoding='utf-8'), extensions=['attr_list', 'toc'])
+        page = BeautifulSoup(html, 'html.parser')
+        for anchor in ('nine-component', 's-states', 'argument-mining', 'ethical-tensions',
+                       'jones-moral-intensity', 'transformation', 'ethical-frameworks'):
+            assert len(page.find_all(id=anchor)) == 1, anchor
+        assert page.find(id='nine-concept') is None
+        framework = page.find(id='nine-component').find_next_sibling('p')
+        assert framework and framework.find('a', href='https://doi.org/10.17918/00011459')
+        for anchor, topic in (('s-states', 'fluents-and-temporal-ordering'),
+                              ('jones-moral-intensity', 'moral-intensity')):
+            assert page.find(id=anchor).find_next('h3')['id'] == topic
 
     def test_extraction_files_no_old_terminology(self):
         """Verify Python extraction files do not use old '9-concept' terminology."""

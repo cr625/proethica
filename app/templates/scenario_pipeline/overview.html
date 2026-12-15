@@ -1,0 +1,127 @@
+{% extends "scenario_pipeline/base_step.html" %}
+
+{% block step_title %}Content Review{% endblock %}
+{% block step_header %}Content Review{% endblock %}
+{% block step_subtitle %}Review and analyze the case content divided by sections{% endblock %}
+
+{% block step_content %}
+<div class="alert alert-primary border-primary mb-4">
+    <h5 class="alert-heading"><i class="bi bi-diagram-3 me-2"></i>Analysis Pipeline</h5>
+    <p class="mb-2">
+        The system extracts nine entity types <strong>D = (R, S, Rs, P, O, Cs, Ca, A, E)</strong> then synthesizes case analysis:
+    </p>
+    <ul class="mb-2">
+        <li><strong>Step 1 - Contextual:</strong> Roles (R), States (S), Resources (Rs)</li>
+        <li><strong>Step 2 - Normative:</strong> Principles (P), Obligations (O), Constraints (Cs), Capabilities (Ca)</li>
+        <li><strong>Step 3 - Temporal:</strong> Actions (A), Events (E)</li>
+        <li><strong>Step 4 - Synthesis:</strong> Provisions, Questions, Decision Points, Narrative</li>
+    </ul>
+    <p class="mb-0">
+        <a href="/docs/" class="alert-link">
+            <i class="bi bi-book me-1"></i>Documentation
+        </a>
+    </p>
+</div>
+
+<div class="step-card">
+    <div class="step-header">
+        <h4 class="mb-0">
+            <i class="bi bi-file-text"></i> Case Content Analysis
+        </h4>
+    </div>
+    <div class="step-content">
+
+        {% if sections|length > 1 %}
+        <div class="mb-3">
+            <strong>Sections identified:</strong> {{ sections|length }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% for section_key, section_data in sections.items() %}
+<div class="step-card">
+    <div class="step-header">
+        <h5 class="mb-0">
+            <i class="bi bi-file-earmark-text"></i>
+            {{ section_data.title }}
+            {% if section_data.raw_key != section_key %}
+            <small class="text-muted">({{ section_data.raw_key }})</small>
+            {% endif %}
+        </h5>
+    </div>
+    <div class="step-content">
+        <!-- Original enumerated format (exactly as in case detail page) - HIDDEN -->
+        <!-- 
+        {% if section_data.html %}
+        <div class="section-content mb-4">
+            <div class="case-detail-format border rounded p-3">
+                {{ section_data.html|safe }}
+            </div>
+        </div>
+        {% elif section_data.individual_questions %}
+        <div class="section-content mb-4">
+            <div class="case-detail-format border rounded p-3">
+                <ol class="case-questions">
+                    {% for question in section_data.individual_questions %}
+                    <li>{{ question }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+        {% elif section_data.individual_conclusions %}
+        <div class="section-content mb-4">
+            <div class="case-detail-format border rounded p-3">
+                <ol class="case-conclusions">
+                    {% for conclusion in section_data.individual_conclusions %}
+                    <li>{{ conclusion }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </div>
+        {% endif %}
+        -->
+
+        <!-- LLM-optimized clean text format -->
+        {% if section_data.llm_text %}
+        <div class="alert alert-info mb-3">
+            <h6 class="mb-2"><i class="bi bi-robot"></i> LLM-Optimized Format (Clean Text):</h6>
+            <pre class="llm-text">{{ section_data.llm_text }}</pre>
+        </div>
+        {% endif %}
+
+        <!-- Additional debug info for questions/conclusions - HIDDEN -->
+        <!-- 
+        {% if section_data.individual_questions or section_data.individual_conclusions %}
+        <div class="alert alert-secondary mb-3">
+            <h6 class="mb-2"><i class="bi bi-list-ol"></i> Extracted Individual Items:</h6>
+            <div class="small">
+                {% if section_data.individual_questions %}
+                <strong>Questions ({{ section_data.individual_questions|length }}):</strong>
+                <ul class="mb-0 mt-1">
+                    {% for question in section_data.individual_questions %}
+                    <li>{{ question[:100] }}{% if question|length > 100 %}...{% endif %}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                {% if section_data.individual_conclusions %}
+                <strong>Conclusions ({{ section_data.individual_conclusions|length }}):</strong>
+                <ul class="mb-0 mt-1">
+                    {% for conclusion in section_data.individual_conclusions %}
+                    <li>{{ conclusion[:100] }}{% if conclusion|length > 100 %}...{% endif %}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        -->
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
+
+{% block step_styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/overview.css') }}">
+{% endblock %}

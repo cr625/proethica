@@ -7,7 +7,7 @@ This demonstrates that new classes are added without removing existing ones.
 
 from app import create_app, db
 from app.models.temporary_rdf_storage import TemporaryRDFStorage
-from app.services.ontserve_commit_service import OntServeCommitService
+from app.services.commit.ontserve_commit_service import OntServeCommitService
 from datetime import datetime
 import json
 
@@ -90,7 +90,10 @@ def create_test_state_entities():
         print("Checking cumulative result...")
 
         # Read the TTL file
-        ttl_file = "/home/chris/onto/OntServe/ontologies/proethica-intermediate-extended.ttl"
+        from app.services.ontserve.ontserve_config import get_ontserve_ontologies_path
+
+        ttl_file = str(get_ontserve_ontologies_path()
+                       / "proethica-intermediate-extended.ttl")
         with open(ttl_file) as f:
             content = f.read()
 

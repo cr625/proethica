@@ -80,7 +80,7 @@ def register_reconciliation_routes(bp):
                 }
 
         return render_template(
-            'scenarios/reconcile.html',
+            'scenario_pipeline/reconcile.html',
             case=case_doc,
             pipeline_status=pipeline_status,
             unpublished_count=unpublished_count,
@@ -102,7 +102,7 @@ def register_reconciliation_routes(bp):
         Persists results in ReconciliationRun + ReconciliationDecision tables
         so page reloads don't lose state.
         """
-        from app.services.entity_reconciliation_service import EntityReconciliationService
+        from app.services.entity.entity_reconciliation_service import EntityReconciliationService
         from app.models.reconciliation_run import ReconciliationRun, ReconciliationDecision
 
         try:
@@ -206,7 +206,7 @@ def register_reconciliation_routes(bp):
         if not keep_id or not merge_id:
             return jsonify({'success': False, 'error': 'Missing keep_id or merge_id'}), 400
 
-        from app.services.entity_reconciliation_service import EntityReconciliationService
+        from app.services.entity.entity_reconciliation_service import EntityReconciliationService
         from app.models.reconciliation_run import ReconciliationDecision
 
         service = EntityReconciliationService()
@@ -257,7 +257,7 @@ def register_reconciliation_routes(bp):
         if not snapshots or 'keep' not in snapshots or 'merge' not in snapshots:
             return jsonify({'success': False, 'error': 'Missing snapshots'}), 400
 
-        from app.services.entity_reconciliation_service import EntityReconciliationService
+        from app.services.entity.entity_reconciliation_service import EntityReconciliationService
         from app.models.reconciliation_run import ReconciliationDecision
 
         service = EntityReconciliationService()
@@ -383,7 +383,7 @@ def register_reconciliation_routes(bp):
         are auto-applied at commit time.
         Logs commit to provenance.
         """
-        from app.services.ontserve_commit_service import OntServeCommitService
+        from app.services.commit.ontserve_commit_service import OntServeCommitService
         from app.models.reconciliation_run import ReconciliationRun
         from app.models.provenance import ProvenanceActivity, ProvenanceAgent
 
@@ -436,7 +436,7 @@ def register_reconciliation_routes(bp):
                     ended_at=commit_end,
                     duration_ms=int((commit_end - commit_start).total_seconds() * 1000),
                     agent_id=agent.id,
-                    status='completed',
+                    status='completed' if result.get('success') else 'failed',
                     activity_metadata={
                         'manifest': {
                             'entity_ids': entity_ids,
@@ -464,6 +464,13 @@ def register_reconciliation_routes(bp):
             # Keep the reconciliation run record -- it preserves
             # unresolved pairs and decision history for future analysis.
 
+            # A failed TTL write leaves the rows honestly unpublished; the UI
+            # must not render it as a green commit banner.
+            if not result.get('success'):
+                return jsonify({'success': False,
+                                'error': result.get('error', 'commit failed'),
+                                'result': result}), 500
+
             return jsonify({
                 'success': True,
                 'result': result
@@ -476,7 +483,7 @@ def register_reconciliation_routes(bp):
     @auth_required_for_write
     def reconcile_uncommit(case_id):
         """Reverse a commit: remove entities from OntServe, reset is_published."""
-        from app.services.ontserve_commit_service import OntServeCommitService
+        from app.services.commit.ontserve_commit_service import OntServeCommitService
         from app.models.provenance import ProvenanceActivity, ProvenanceAgent
 
         published_count = TemporaryRDFStorage.query.filter_by(

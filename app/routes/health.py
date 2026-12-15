@@ -20,15 +20,6 @@ logger = logging.getLogger(__name__)
 health_bp = Blueprint('health', __name__, url_prefix='/health')
 
 
-def init_health_csrf_exemption(app):
-    """Exempt health API routes from CSRF protection."""
-    if hasattr(app, 'csrf'):
-        from app.routes.health import test_alert, clear_errors, test_error, clear_activities
-        app.csrf.exempt(test_alert)
-        app.csrf.exempt(clear_errors)
-        app.csrf.exempt(test_error)
-        app.csrf.exempt(clear_activities)
-
 # Cache for health check results (avoid hammering services)
 _health_cache = {
     'ready': {'result': None, 'timestamp': 0},
@@ -118,23 +109,11 @@ def check_mcp():
     """Check OntServe MCP server."""
     try:
         mcp_url = current_app.config.get('ONTSERVE_MCP_URL', 'http://localhost:8082')
-        # Extract host and port from URL
-        from urllib.parse import urlparse
-        parsed = urlparse(mcp_url)
-        host = parsed.hostname or 'localhost'
-        port = parsed.port or 8082
+        from app.services.ontserve.ontserve_config import get_mcp_address
 
-        # Simple socket connection test
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.settimeout(2)
         start = time.time()
-        result = sock.connect_ex((host, port))
-        latency = (time.time() - start) * 1000
-        sock.close()
-
-        if result == 0:
-            return {'status': 'up', 'latency_ms': round(latency, 2)}
-        return {'status': 'down', 'error': 'Connection refused'}
+        with socket.create_connection(get_mcp_address(mcp_url), timeout=2):
+            return {'status': 'up', 'latency_ms': round((time.time() - start) * 1000, 2)}
     except Exception as e:
         logger.error(f"MCP health check failed: {e}")
         return {'status': 'down', 'error': str(e)}
@@ -284,7 +263,7 @@ def demo():
     }), 200 if status != 'unhealthy' else 503
 
 
-@health_bp.route('/clear-cache')
+@health_bp.post('/clear-cache')
 @admin_required_production
 def clear_cache():
     """Clear health check cache (for testing)."""

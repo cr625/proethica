@@ -2,7 +2,7 @@
 Authentication utilities for ProEthica.
 
 This module provides authentication decorators and utilities for the ProEthica system.
-With the removal of the bypass system, all authentication now goes through Flask-Login.
+All authentication goes through Flask-Login.
 """
 
 import functools

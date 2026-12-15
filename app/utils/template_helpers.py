@@ -7,9 +7,11 @@ This module provides helper functions for rendering templates with specialized f
 import uuid
 import json
 import re
-from flask import render_template
+from flask import current_app, g, render_template, session
 from flask_login import current_user
 from app.models.character import Character
+from app.models.world import World
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm.exc import NoResultFound
 
 def parse_llm_analysis(analysis_text):
@@ -200,9 +202,34 @@ def get_permission_class(item, action='edit'):
     return 'no-permission'
 
 
+def get_domain_navigation():
+    """Load the navigation domains once per request and honor the selected domain."""
+    if "domain_navigation" not in g:
+        try:
+            domains = World.query.order_by(World.name.desc()).all()
+        except SQLAlchemyError:
+            if current_app.config["ENVIRONMENT"] == "development":
+                raise
+            current_app.logger.warning("Could not load navigation domains", exc_info=True)
+            domains = []
+        selected_id = session.get("selected_domain_id")
+        selected = next((domain for domain in domains if domain.id == selected_id), None)
+        if selected is None and domains:
+            selected = next(
+                (domain for domain in domains if domain.name == "Engineering"), domains[0]
+            )
+        g.domain_navigation = {
+            "domains": domains,
+            "selected": selected,
+            "selected_id": selected.id if selected else None,
+        }
+    return g.domain_navigation
+
+
 def register_template_helpers(app):
     """Register all template helpers with the Flask app."""
     app.jinja_env.globals.update(
+        get_domain_navigation=get_domain_navigation,
         can_edit_item=can_edit_item,
         can_delete_item=can_delete_item,
         can_view_item=can_view_item,

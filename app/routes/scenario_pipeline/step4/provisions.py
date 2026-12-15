@@ -6,21 +6,23 @@ Code provision extraction (streaming + individual), store_provisions_to_rdf, hel
 
 import json
 import logging
+
+from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 from datetime import datetime
 
 from flask import request, jsonify, Response, stream_with_context
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
-from app.services.nspe_references_parser import NSPEReferencesParser
-from app.services.universal_provision_detector import UniversalProvisionDetector
-from app.services.provision_grouper import ProvisionGrouper
-from app.services.provision_group_validator import ProvisionGroupValidator
-from app.services.code_provision_linker import CodeProvisionLinker
+from app.services.provision.nspe_references_parser import NSPEReferencesParser
+from app.services.provision.universal_provision_detector import UniversalProvisionDetector
+from app.services.provision.provision_grouper import ProvisionGrouper
+from app.services.provision.provision_group_validator import ProvisionGroupValidator
+from app.services.provision.code_provision_linker import CodeProvisionLinker
 from app.utils.llm_utils import get_llm_client
 from app.utils.environment_auth import auth_required_for_llm
 
-from app.routes.scenario_pipeline.step4.config import STEP4_POWERFUL_MODEL
+from app.services.step4_synthesis.config import STEP4_DEFAULT_MODEL
 from app.routes.scenario_pipeline.step4.helpers import get_all_case_entities
 
 logger = logging.getLogger(__name__)
@@ -49,6 +51,7 @@ def store_provisions_to_rdf(case_id, provisions, session_id):
             entity_type='provisions',
             entity_label=provision.get('code_provision', 'Unknown'),
             entity_definition=provision.get('provision_text', ''),
+            extraction_model=STEP4_DEFAULT_MODEL,
             rdf_json_ld={
                 '@type': 'proeth-case:CodeProvisionReference',
                 'codeProvision': provision.get('code_provision', ''),
@@ -166,7 +169,9 @@ def extract_and_link_provisions(case_id: int, case: Document):
         step_number=4,
         section_type='references',
         prompt_text=linker.last_linking_prompt or 'Code provision extraction',
-        llm_model=STEP4_POWERFUL_MODEL,
+        # Provenance: validator + linker calls above run the DEFAULT tier
+        # (no call in this family uses STEP4_POWERFUL_MODEL).
+        llm_model=STEP4_DEFAULT_MODEL,
         extraction_session_id=session_id,
         raw_response=linker.last_linking_response or '',
         results_summary={
@@ -191,6 +196,7 @@ def extract_and_link_provisions(case_id: int, case: Document):
             entity_type='resources',
             entity_label=label,
             entity_definition=provision['provision_text'],
+            extraction_model=STEP4_DEFAULT_MODEL,
             rdf_json_ld={
                 '@type': 'proeth-case:CodeProvisionReference',
                 'label': label,
@@ -208,6 +214,16 @@ def extract_and_link_provisions(case_id: int, case: Document):
 
     db.session.commit()
     logger.info(f"Part A complete: Stored {len(linked_provisions)} code provisions")
+
+    # Keep the harmonized provision set current (board-stated UNION
+    # analysis-found). Same hook as
+    # the batch path in step4_synthesis_service._run_provisions.
+    try:
+        from app.utils.provision_references import update_provisions_cited
+        update_provisions_cited(case_id)
+    except Exception as e:
+        logger.warning(f"provisions_cited harmonization failed for case {case_id}: {e}")
+
     return linked_provisions
 
 
@@ -218,9 +234,6 @@ def register_provision_routes(bp):
     @auth_required_for_llm
     def extract_provisions_streaming(case_id):
         """Extract code provisions with SSE streaming for real-time progress."""
-        def sse_msg(data):
-            return f"data: {json.dumps(data)}\n\n"
-
         def generate():
             try:
                 case = Document.query.get_or_404(case_id)
@@ -315,6 +328,38 @@ def register_provision_routes(bp):
                 session_id = str(uuid.uuid4())
                 store_provisions_to_rdf(case_id, provisions, session_id)
 
+                # Prompt provenance: store an extraction_prompts row for this
+                # streaming path. Validator retains only its LAST group's call;
+                # linker retains the batch-joined prompts.
+                _parts_p, _parts_r = [], []
+                if getattr(validator, 'last_validation_prompt', None):
+                    _parts_p.append("=== GROUP_VALIDATION (last group only) ===\n"
+                                    f"{validator.last_validation_prompt}")
+                    _parts_r.append("=== GROUP_VALIDATION (last group only) ===\n"
+                                    f"{validator.last_validation_response or ''}")
+                if getattr(linker, 'last_linking_prompt', None):
+                    _parts_p.append(f"=== PROVISION_LINKING ===\n{linker.last_linking_prompt}")
+                    _parts_r.append(f"=== PROVISION_LINKING ===\n{linker.last_linking_response or ''}")
+                db.session.add(ExtractionPrompt(
+                    case_id=case_id,
+                    concept_type='code_provision_reference',
+                    step_number=4,
+                    section_type='references',
+                    prompt_text="\n\n".join(_parts_p) or 'Code provision extraction (no LLM prompt retained)',
+                    llm_model=STEP4_DEFAULT_MODEL,
+                    extraction_session_id=session_id,
+                    raw_response="\n\n".join(_parts_r),
+                    results_summary={
+                        'total_provisions': len(provisions),
+                        'total_links': total_links,
+                    },
+                    is_active=True,
+                    times_used=1,
+                    created_at=datetime.utcnow(),
+                    last_used_at=datetime.utcnow()
+                ))
+                db.session.commit()
+
                 status_messages = []
                 for p in provisions:
                     code = p.get('code_provision', 'Unknown')
@@ -358,7 +403,7 @@ def register_provision_routes(bp):
                 logger.error(f"Streaming provisions error: {e}")
                 import traceback
                 traceback.print_exc()
-                yield sse_msg({'stage': 'ERROR', 'progress': 100, 'messages': [f'Error: {str(e)}'], 'error': True})
+                yield sse_msg(stream_failure(e))
 
         return Response(stream_with_context(generate()), mimetype='text/event-stream')
 

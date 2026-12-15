@@ -25,16 +25,16 @@ from model_config import ModelConfig
 from .base import SynthesisEvent, SynthesisResult, BaseSynthesizer
 
 # Import extraction services
-from app.services.nspe_references_parser import NSPEReferencesParser
-from app.services.universal_provision_detector import UniversalProvisionDetector
-from app.services.provision_grouper import ProvisionGrouper
-from app.services.provision_group_validator import ProvisionGroupValidator
-from app.services.code_provision_linker import CodeProvisionLinker
-from app.services.question_analyzer import QuestionAnalyzer
-from app.services.conclusion_analyzer import ConclusionAnalyzer
-from app.services.question_conclusion_linker import QuestionConclusionLinker
+from app.services.provision.nspe_references_parser import NSPEReferencesParser
+from app.services.provision.universal_provision_detector import UniversalProvisionDetector
+from app.services.provision.provision_grouper import ProvisionGrouper
+from app.services.provision.provision_group_validator import ProvisionGroupValidator
+from app.services.provision.code_provision_linker import CodeProvisionLinker
+from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer
+from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
+from app.services.step4_synthesis.question_conclusion_linker import QuestionConclusionLinker
 from app.services.case_analysis.transformation_classifier import TransformationClassifier
-from app.services.entity_grounding_service import EntityGroundingService
+from app.services.entity.entity_grounding_service import EntityGroundingService
 # Rich analysis is handled by CaseSynthesizer._run_rich_analysis()
 
 logger = logging.getLogger(__name__)
@@ -106,8 +106,6 @@ class Phase2Extractor(BaseSynthesizer):
             'obligations': 'obligations',
             'constraints': 'constraints',
             'capabilities': 'capabilities',
-            'actions': 'actions_events',
-            'events': 'temporal_dynamics_enhanced',
         }
 
         all_entities = {}
@@ -117,6 +115,17 @@ class Phase2Extractor(BaseSynthesizer):
                 extraction_type=extraction_type
             ).all()
             all_entities[key] = entities
+
+        # Step 3 stores actions and events together under extraction_type
+        # 'temporal_dynamics_enhanced'; entity_type discriminates them. The
+        # other entity_type values there (causal_chains, allen_relations,
+        # timeline) are relational structure, not entities, and are excluded.
+        for key in ('actions', 'events'):
+            all_entities[key] = TemporaryRDFStorage.query.filter_by(
+                case_id=self.case_id,
+                extraction_type='temporal_dynamics_enhanced',
+                entity_type=key
+            ).all()
 
         return all_entities
 
@@ -189,7 +198,7 @@ class Phase2Extractor(BaseSynthesizer):
             logger.error(f"Phase 2 extraction failed: {e}")
             import traceback
             traceback.print_exc()
-            yield self._emit('ERROR', 100, [f'Error: {str(e)}'], error=True)
+            yield self._emit('ERROR', 100, ['Phase 2 extraction failed.'], error=True)
 
     def _lookup_provisions_from_db(self, provision_codes: list) -> list:
         """
@@ -397,7 +406,8 @@ class Phase2Extractor(BaseSynthesizer):
             all_entities=all_entities_formatted,
             code_provisions=provisions_for_linking,
             case_facts=facts_text,
-            case_conclusion=conclusions_text
+            case_conclusion=conclusions_text,
+            questions_list=(self._case.doc_metadata or {}).get('questions_list')
         )
 
         stage1_source = questions_result.get('stage1_source', 'unknown')
@@ -561,7 +571,7 @@ class Phase2Extractor(BaseSynthesizer):
 
         except Exception as e:
             logger.warning(f"Transformation classification failed: {e}")
-            yield self._emit('PART_C_WARNING', 68, [f'Transformation classification failed: {e}'])
+            yield self._emit('PART_C_WARNING', 68, ['Transformation classification failed.'])
 
     def _run_rich_analysis(self) -> Generator[SynthesisEvent, None, None]:
         """Part D: Run rich analysis (causal links, question emergence, resolution patterns)."""
@@ -636,7 +646,7 @@ class Phase2Extractor(BaseSynthesizer):
             logger.warning(f"Rich analysis failed: {e}")
             import traceback
             traceback.print_exc()
-            yield self._emit('PART_D_WARNING', 90, [f'Rich analysis partial: {e}'])
+            yield self._emit('PART_D_WARNING', 90, ['Some rich analysis results are unavailable.'])
 
     def _store_transformation(self, result) -> None:
         """Store transformation classification to database."""

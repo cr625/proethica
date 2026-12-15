@@ -188,7 +188,7 @@
             </div>
             <div id="collapse-case-{{ case_id }}" class="collapse" aria-labelledby="heading-case-{{ case_id }}" data-parent="#accordion-case-{{ case_id }}">
               <div class="card-body">
-                {% if documents[case_id].doc_metadata.document_structure and documents[case_id].doc_metadata.document_structure.sections %}
+                {% if documents[case_id].doc_metadata and documents[case_id].doc_metadata.document_structure and documents[case_id].doc_metadata.document_structure.sections %}
                   {% for section_id, section in documents[case_id].doc_metadata.document_structure.sections.items() %}
                     <h5>{{ section.type.title() }}</h5>
                     <p>{{ section.content }}</p>
@@ -299,19 +299,19 @@
     <nav aria-label="Page navigation">
       <ul class="pagination">
         <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
-          <a class="page-link" href="{{ url_for('experiment.view_results', experiment_id=experiment.id, page=current_page-1) }}" aria-label="Previous">
+          <a class="page-link" href="{{ url_for('experiment.results', id=experiment.id, page=current_page-1) }}" aria-label="Previous">
             <span aria-hidden="true">&laquo;</span>
           </a>
         </li>
         
         {% for page in range(1, total_pages + 1) %}
         <li class="page-item {% if page == current_page %}active{% endif %}">
-          <a class="page-link" href="{{ url_for('experiment.view_results', experiment_id=experiment.id, page=page) }}">{{ page }}</a>
+          <a class="page-link" href="{{ url_for('experiment.results', id=experiment.id, page=page) }}">{{ page }}</a>
         </li>
         {% endfor %}
         
         <li class="page-item {% if current_page == total_pages %}disabled{% endif %}">
-          <a class="page-link" href="{{ url_for('experiment.view_results', experiment_id=experiment.id, page=current_page+1) }}" aria-label="Next">
+          <a class="page-link" href="{{ url_for('experiment.results', id=experiment.id, page=current_page+1) }}" aria-label="Next">
             <span aria-hidden="true">&raquo;</span>
           </a>
         </li>
@@ -328,30 +328,5 @@
   </div>
 </div>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Highlight ontology terms in prediction text
-    const predictions = document.querySelectorAll('.prediction-container');
-    
-    predictions.forEach(container => {
-      const entityTags = container.querySelectorAll('.entity-tag');
-      const predictionText = container.querySelector('.prediction-content');
-      
-      if (entityTags.length > 0 && predictionText) {
-        let text = predictionText.innerHTML;
-        
-        entityTags.forEach(tag => {
-          const term = tag.textContent;
-          // Only highlight if term is substantial (not just a few characters)
-          if (term && term.length > 3) {
-            const regex = new RegExp(`\\b${term}\\b`, 'gi');
-            text = text.replace(regex, `<span class="highlighted-term">$&</span>`);
-          }
-        });
-        
-        predictionText.innerHTML = text;
-      }
-    });
-  });
-</script>
+<script src="{{ url_for('static', filename='js/experiment/conclusion_results.js') }}"></script>
 {% endblock %}

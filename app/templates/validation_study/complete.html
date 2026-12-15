@@ -1,58 +1,149 @@
-{% extends "base.html" %}
+{% extends "validation_study/_base_study.html" %}
 
-{% block title %}Study Complete - View Utility Study{% endblock %}
+{% block title %}Study Complete{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card border-success">
-                <div class="card-body text-center py-5">
-                    <div class="mb-4">
-                        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
-                    </div>
-
-                    <h1 class="h2 mb-3">Thank You!</h1>
-                    <p class="lead text-muted">
-                        You have successfully completed the View Utility Study.
-                    </p>
-
-                    <hr class="my-4">
-
-                    <div class="mb-4">
-                        <p><strong>Participant ID:</strong> {{ participant_id }}</p>
-                        <p class="text-muted small">
-                            Please save this ID for your records. Your responses have been recorded anonymously.
-                        </p>
-                    </div>
-
-                    <div class="alert alert-info text-start">
-                        <h6><i class="bi bi-info-circle me-2"></i>What happens next?</h6>
-                        <ul class="mb-0 small">
-                            <li>Your evaluations will be analyzed along with other participants</li>
-                            <li>Results will inform improvements to the ProEthica synthesis system</li>
-                            <li>Aggregate findings may be published in academic research</li>
-                            <li>Individual responses remain anonymous</li>
-                        </ul>
-                    </div>
-
-                    <div class="d-grid gap-2 d-md-flex justify-content-center mt-4">
-                        <a href="{{ url_for('study.index') }}" class="btn btn-outline-primary">
-                            <i class="bi bi-arrow-left me-1"></i> Return to Dashboard
-                        </a>
-                        <a href="{{ url_for('index.home') }}" class="btn btn-primary">
-                            <i class="bi bi-house me-1"></i> Return to Home
-                        </a>
-                    </div>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-success">
+            <div class="card-body text-center py-5">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
                 </div>
-            </div>
 
-            <div class="text-center mt-4 text-muted small">
-                <p>
-                    Questions about this study? Contact: <a href="mailto:cr625@drexel.edu">cr625@drexel.edu</a>
+                <h1 class="h2 mb-3">Thank You.</h1>
+                <p class="lead text-muted">
+                    You have successfully completed the study.
+                </p>
+
+                <hr class="my-4">
+
+                {% if is_preview %}
+                  <p>You have reached the end of the study preview. Participants recruited through Prolific see their return link here.</p>
+                {% elif is_prolific %}
+                  {% if prolific_return_url %}
+                  {# Happy path: env-configured Prolific submission redirect #}
+                  <div class="alert alert-primary text-start">
+                    <h5 class="mb-2"><i class="bi bi-box-arrow-up-right me-2"></i>Return to Prolific to receive payment</h5>
+                    <p class="mb-3 small">
+                      Click the button below to return to Prolific. Your completion will be recorded automatically and payment will be processed.
+                    </p>
+                    <div class="d-grid mb-3">
+                      <a href="{{ prolific_return_url }}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-arrow-return-right me-2"></i>Return to Prolific and submit
+                      </a>
+                    </div>
+
+                    <details class="small">
+                      <summary class="text-muted">Button not working? Paste this code into Prolific instead.</summary>
+                      <div class="mt-2 d-flex align-items-center gap-2">
+                        <code class="fs-5 px-3 py-2 bg-white border rounded">{{ prolific_completion_code }}</code>
+                        <button type="button" class="btn btn-sm btn-outline-primary"
+                                onclick="navigator.clipboard.writeText('{{ prolific_completion_code }}'); this.innerHTML='<i class=&quot;bi bi-check2&quot;></i> Copied';">
+                          <i class="bi bi-clipboard me-1"></i>Copy code
+                        </button>
+                      </div>
+                      <p class="text-muted small mb-0 mt-2">
+                        Paste this code into Prolific to receive payment.
+                      </p>
+                    </details>
+                  </div>
+
+                  {% else %}
+                  {# Configuration issue path: env var unset for a Prolific arrival.
+                     This should never happen in production once the Prolific account
+                     exists. We refuse to display the per-session audit code as if it
+                     were the Prolific redemption code (Prolific would reject it).
+                     Instead we tell the participant honestly that something went wrong
+                     and give them a recovery path: contact the research team with
+                     their participant code as a reference. #}
+                  <div class="alert alert-warning text-start">
+                    <h5 class="mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Configuration issue</h5>
+                    <p class="mb-2 small">
+                      Your participation has been fully recorded, but the automatic
+                      Prolific return is not configured at this time. To receive your
+                      payment, please contact the research team
+                      {% if completion_code %}and quote the reference number below{% else %}and include your Prolific ID{% endif %}.
+                      Payment will be processed manually within 1&ndash;3 business days.
+                    </p>
+                    {% if completion_code %}
+                    <p class="mb-2 small">
+                      <strong>Reference number:</strong>
+                      <code class="px-2 py-1 bg-white border rounded">{{ completion_code }}</code>
+                    </p>
+                    {% endif %}
+                    <p class="mb-0 small">
+                      <strong>Contact:</strong>
+                      Christopher Rauch (cr625@drexel.edu) or Rosina Weber (rw37@drexel.edu).
+                      {% if completion_code %}Do not paste the reference number into Prolific; it is for the
+                      research team only.{% endif %}
+                    </p>
+                  </div>
+                  {% if config.get('ENVIRONMENT') == 'development' %}
+                  <div class="alert alert-secondary text-start small">
+                    <strong>Dev notice.</strong>
+                    <code>PROLIFIC_COMPLETION_CODE_SUCCESS</code> is not set in <code>.env</code>.
+                    Populate this env var once the Prolific researcher account and study exist
+                    and the participant-facing flow will activate the auto-redirect button.
+                  </div>
+                  {% endif %}
+                  {% endif %}
+
+                  {# Per-session completion_code is retained as an audit
+                     reference on validation_sessions and surfaced below
+                     under "Participant code"; it is not the Prolific cc
+                     and is not the code participants paste into Prolific. #}
+
+                {% elif completion_code %}
+                {# Drexel channel: per-session code as confirmation reference.
+                   Distinct from a Prolific completion code; the Drexel
+                   channel does not redirect anywhere. The code is shown
+                   so participants who later contact the research team
+                   can quote it. #}
+                <div class="alert alert-light text-start border">
+                    <p class="mb-2"><strong>Confirmation reference:</strong> <code>{{ completion_code }}</code></p>
+                    <p class="small text-muted mb-0">
+                        Your participation has been recorded. No further action is
+                        required. Quote this reference if you contact the research
+                        team about this session.
+                    </p>
+                </div>
+                {% endif %}
+
+                {% if participant_code %}
+                <div class="mb-4">
+                    <p class="small text-muted mb-0">
+                        Participant code: <code class="text-muted">{{ participant_code }}</code>.
+                        For your records only; not used in submission or
+                        analysis lookup.
+                    </p>
+                </div>
+                {% endif %}
+
+                <div class="alert alert-info text-start">
+                    <h6><i class="bi bi-info-circle me-2"></i>Data handling</h6>
+                    <p class="mb-0 small">
+                        Responses are analyzed in aggregate with those of other participants
+                        and may appear in academic research as anonymous summary statistics.
+                        Individual answers are not identifiable.
+                    </p>
+                </div>
+
+                <p class="text-muted small mt-4 mb-0">
+                    Questions about this research may be directed to the research team at the
+                    contact information on the information sheet you acknowledged at enrollment.
                 </p>
             </div>
         </div>
     </div>
 </div>
+{# Replace the back-stack so browser Back from completion does not
+   re-enter a mid-case state. Without this, pressing Back after the
+   thank-you screen lands the participant on /validation/case/<id>?step=facts
+   (the most recent push in history), inviting accidental edits. #}
+<script>
+  if (window.history && typeof window.history.replaceState === 'function') {
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
 {% endblock %}

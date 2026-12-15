@@ -1,0 +1,10 @@
+{% extends "validation_study/_base_study.html" %}
+{% block title %}Study Preview{% endblock %}
+{% block content %}
+<h1>Study Preview</h1>
+<p>Explore the participant screens with a separate preview session.</p>
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn btn-primary">Start Preview</button>
+</form>
+{% endblock %}

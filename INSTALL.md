@@ -16,6 +16,10 @@ source venv-proethica/bin/activate
 pip install -r requirements.txt
 cp .env.production.example .env
 # Edit .env with your database and API credentials
+# After restoring the project database
+python -m nltk.downloader punkt punkt_tab stopwords
+flask --app app verify-nltk
+flask --app app seed-prompts
 python run.py
 ```
 

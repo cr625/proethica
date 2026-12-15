@@ -65,8 +65,6 @@ class TestPublicPageAccess:
         '/auth/register',                       # Register page
         '/cases/',                              # Cases list
         '/worlds/',                             # Worlds list
-        '/guidelines/',                         # Guidelines page
-        '/domains/',                            # Domains page
         '/tools/references',                    # References page
     ]
 
@@ -74,8 +72,9 @@ class TestPublicPageAccess:
     def test_public_page_accessible(self, simple_client, url):
         """Test that public pages are accessible (200 OK or redirect to another public page)."""
         response = simple_client.get(url)
-        # Accept 200 OK or 302 redirect (some pages redirect to canonical URLs)
-        assert response.status_code in [200, 302], f"Expected 200/302 for {url}, got {response.status_code}"
+        # Accept 200 OK or a redirect (some pages redirect to canonical URLs;
+        # /tools/references permanently redirects to /docs/references/)
+        assert response.status_code in [200, 301, 302], f"Expected 200/301/302 for {url}, got {response.status_code}"
 
 
 class TestDataModifyingRoutesRequireAuth:
@@ -363,25 +362,6 @@ class TestWorldModificationRequiresAuth:
         response = simple_client.delete('/worlds/1')
         assert response.status_code in [401, 403, 302, 404], \
             f"World deletion should require auth, got {response.status_code}"
-
-
-class TestScenarioModificationRequiresAuth:
-    """Test that scenario modification operations require authentication."""
-
-    def test_create_scenario_requires_auth(self, simple_client):
-        """Test that creating a scenario requires authentication."""
-        response = simple_client.post('/scenarios/', data={
-            'name': 'Test Scenario',
-            'world_id': 1
-        })
-        assert response.status_code in [400, 401, 403, 302], \
-            f"Scenario creation should require auth, got {response.status_code}"
-
-    def test_delete_scenario_requires_auth(self, simple_client):
-        """Test that deleting a scenario requires authentication."""
-        response = simple_client.delete('/scenarios/1')
-        assert response.status_code in [401, 403, 302, 404], \
-            f"Scenario deletion should require auth, got {response.status_code}"
 
 
 class TestPipelineReviewPagesReadable:

@@ -17,11 +17,6 @@ logger = logging.getLogger(__name__)
 interactive_scenario_bp = Blueprint('scenario_pipeline', __name__, url_prefix='/scenario_pipeline')
 
 
-def init_csrf_exemption(app):
-    """No-op. Step 1-3 endpoints that required CSRF exemption have been removed."""
-    pass
-
-
 @interactive_scenario_bp.route('/case/<int:case_id>')
 @auth_optional
 def scenario_pipeline_builder(case_id):
@@ -51,21 +46,12 @@ def debug_overview_route(case_id):
 @interactive_scenario_bp.route('/case/<int:case_id>/step2')
 @interactive_scenario_bp.route('/case/<int:case_id>/step2b')
 @interactive_scenario_bp.route('/case/<int:case_id>/step3')
+@interactive_scenario_bp.route('/case/<int:case_id>/complete')
 @auth_optional
 def legacy_step_redirect(case_id):
-    """Redirect removed step1-3 extraction pages to the pipeline dashboard."""
+    """Redirect removed step1-3 / complete-analysis pages to the pipeline dashboard.
+
+    The ``/complete`` ("complete modular analysis") URL is kept for bookmarks;
+    the per-step ``cases.case_pipeline`` dashboard replaces it.
+    """
     return redirect(url_for('cases.case_pipeline', case_id=case_id))
-
-
-@interactive_scenario_bp.route('/case/<int:case_id>/complete')
-def complete_analysis(case_id):
-    """Route handler for Complete Analysis: Modular Pipeline for All Case Elements"""
-    from .complete_analysis import complete_analysis as complete_handler
-    return complete_handler(case_id)
-
-
-@interactive_scenario_bp.route('/case/<int:case_id>/complete_analysis_execute', methods=['POST'])
-def execute_complete_analysis(case_id):
-    """API endpoint to execute complete modular analysis"""
-    from .complete_analysis import execute_complete_analysis as execute_handler
-    return execute_handler(case_id)

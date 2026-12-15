@@ -7,6 +7,7 @@ managing the type mapping workflow.
 """
 
 from flask import Blueprint, request, jsonify, render_template, redirect, url_for, flash
+from flask_login import current_user
 from sqlalchemy import desc, func
 import logging
 
@@ -15,12 +16,20 @@ from app.models.entity_triple import EntityTriple
 from app.models.guideline import Guideline
 from app.models.concept_type_mapping import ConceptTypeMapping
 from app.models.pending_concept_type import PendingConceptType
+from app.utils.environment_auth import admin_required_production, is_demo_user, is_production
 
 # Set up logging
 logger = logging.getLogger(__name__)
 
 # Create blueprint
 type_management_bp = Blueprint('type_management', __name__, url_prefix='/type-management')
+
+
+@type_management_bp.context_processor
+def type_review_permissions():
+    allowed = not is_production() or getattr(current_user, "is_admin", False)
+    return {"can_review_types": allowed and not is_demo_user()}
+
 
 @type_management_bp.route('/')
 def dashboard():
@@ -181,6 +190,7 @@ def concept_detail(concept_id):
         return redirect(url_for('type_management.dashboard'))
 
 @type_management_bp.route('/concept/<int:concept_id>/update', methods=['POST'])
+@admin_required_production
 def update_concept_type(concept_id):
     """
     Update the type of a concept and its review status.
@@ -290,6 +300,7 @@ def pending_types():
         return redirect(url_for('type_management.dashboard'))
 
 @type_management_bp.route('/api/batch-approve', methods=['POST'])
+@admin_required_production
 def batch_approve_concepts():
     """
     API endpoint for batch approving concept types.

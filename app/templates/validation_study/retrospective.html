@@ -1,6 +1,6 @@
-{% extends "base.html" %}
+{% extends "validation_study/_base_study.html" %}
 
-{% block title %}Retrospective Reflection - View Utility Study{% endblock %}
+{% block title %}Retrospective Reflection - Study{% endblock %}
 
 {% block styles %}
 <style>
@@ -38,6 +38,21 @@
         width: 40px;
         text-align: center;
     }
+    .rank-item .rank-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-left: auto;
+    }
+    .rank-item .rank-controls button {
+        padding: 0.15rem 0.4rem;
+        font-size: 0.85rem;
+        line-height: 1;
+    }
+    .rank-item .rank-controls button[disabled] {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
 </style>
 {% endblock %}
 
@@ -63,6 +78,8 @@
     {% endif %}
 
     <form method="POST" action="{{ url_for('study.retrospective') }}">
+        <input type="hidden" name="study_session_id" value="{{ session.session_id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="row">
             <div class="col-lg-8">
                 <!-- View Ranking -->
@@ -71,51 +88,31 @@
                         <h5 class="mb-0"><i class="bi bi-sort-numeric-down me-2"></i>View Ranking</h5>
                     </div>
                     <div class="card-body">
-                        <p>Rank the four synthesis views from most valuable (1) to least valuable (4) for understanding cases.</p>
+                        <p>Rank the five views from most valuable (1) to least valuable (5) for understanding cases.</p>
 
                         <div id="rankContainer">
-                            <div class="rank-item" data-view="provisions">
-                                <span class="rank-number">1</span>
-                                <span class="view-icon text-primary"><i class="bi bi-book"></i></span>
-                                <div>
-                                    <strong>Provisions View</strong>
-                                    <br><small class="text-muted">Code provisions mapped to case elements</small>
+                            {% for v in ranking_views %}
+                            <div class="rank-item" data-view="{{ v.slug }}">
+                                <span class="rank-number">{{ loop.index }}</span>
+                                <span class="view-icon {{ v.icon_color_class }}"{% if v.icon_style %} style="{{ v.icon_style }}"{% endif %}><i class="{{ v.icon_class }}"></i></span>
+                                <div class="flex-grow-1">
+                                    <strong>{{ v.name }}</strong>
+                                    <br><small class="text-muted">{{ v.description }}</small>
                                 </div>
-                                <input type="hidden" name="rank_provisions_view" value="1">
-                            </div>
-
-                            <div class="rank-item" data-view="questions">
-                                <span class="rank-number">2</span>
-                                <span class="view-icon" style="color: #6f42c1;"><i class="bi bi-question-circle"></i></span>
-                                <div>
-                                    <strong>Questions View</strong>
-                                    <br><small class="text-muted">Ethical questions and their structure</small>
+                                <div class="rank-controls">
+                                    <button type="button" class="btn btn-outline-secondary rank-up" aria-label="Move {{ v.name }} up">
+                                        <i class="bi bi-chevron-up"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-outline-secondary rank-down" aria-label="Move {{ v.name }} down">
+                                        <i class="bi bi-chevron-down"></i>
+                                    </button>
                                 </div>
-                                <input type="hidden" name="rank_questions_view" value="2">
+                                <input type="hidden" name="rank_{{ v.slug }}_view" value="{{ loop.index }}">
                             </div>
-
-                            <div class="rank-item" data-view="decisions">
-                                <span class="rank-number">3</span>
-                                <span class="view-icon" style="color: #fd7e14;"><i class="bi bi-signpost-split"></i></span>
-                                <div>
-                                    <strong>Decisions View</strong>
-                                    <br><small class="text-muted">Decision points and alternatives</small>
-                                </div>
-                                <input type="hidden" name="rank_decisions_view" value="3">
-                            </div>
-
-                            <div class="rank-item" data-view="narrative">
-                                <span class="rank-number">4</span>
-                                <span class="view-icon text-success"><i class="bi bi-journal-text"></i></span>
-                                <div>
-                                    <strong>Narrative View</strong>
-                                    <br><small class="text-muted">Timeline, characters, scenarios</small>
-                                </div>
-                                <input type="hidden" name="rank_narrative_view" value="4">
-                            </div>
+                            {% endfor %}
                         </div>
 
-                        <small class="text-muted">Drag and drop to reorder</small>
+                        <small class="text-muted">Drag and drop to reorder, or use the up/down buttons. The initial order is randomized.</small>
                     </div>
                 </div>
 
@@ -130,7 +127,7 @@
                                 Did the structured presentation surface considerations you might have missed reading only the facts?
                             </label>
                             <div class="btn-group w-100" role="group">
-                                <input type="radio" class="btn-check" name="surfaced_missed_considerations" id="surfaced_yes" value="yes" required
+                                <input type="radio" class="btn-check" name="surfaced_missed_considerations" id="surfaced_yes" value="yes"
                                        {% if existing and existing.surfaced_missed_considerations %}checked{% endif %}>
                                 <label class="btn btn-outline-success" for="surfaced_yes">
                                     <i class="bi bi-check-lg me-1"></i> Yes
@@ -147,6 +144,7 @@
                         <div class="mb-0" id="surfacedTextContainer" style="display: none;">
                             <label for="surfaced_considerations_text" class="form-label">
                                 If yes, what considerations did the presentation help you identify?
+                                <span class="text-muted ms-1">[Optional]</span>
                             </label>
                             <textarea class="form-control" id="surfaced_considerations_text" name="surfaced_considerations_text"
                                       rows="3">{{ existing.surfaced_considerations_text if existing else '' }}</textarea>
@@ -163,6 +161,7 @@
                         <div class="mb-3">
                             <label for="missing_elements" class="form-label fw-bold">
                                 What information or structure was missing that would have helped your analysis?
+                                <span class="fw-normal text-muted ms-1">[Optional]</span>
                             </label>
                             <textarea class="form-control" id="missing_elements" name="missing_elements"
                                       rows="3">{{ existing.missing_elements if existing else '' }}</textarea>
@@ -171,6 +170,7 @@
                         <div class="mb-3">
                             <label for="improvement_suggestions" class="form-label fw-bold">
                                 What changes would make this type of synthesis more useful?
+                                <span class="fw-normal text-muted ms-1">[Optional]</span>
                             </label>
                             <textarea class="form-control" id="improvement_suggestions" name="improvement_suggestions"
                                       rows="3">{{ existing.improvement_suggestions if existing else '' }}</textarea>
@@ -179,6 +179,7 @@
                         <div class="mb-0">
                             <label for="general_comments" class="form-label fw-bold">
                                 Any other comments or observations?
+                                <span class="fw-normal text-muted ms-1">[Optional]</span>
                             </label>
                             <textarea class="form-control" id="general_comments" name="general_comments"
                                       rows="3">{{ existing.general_comments if existing else '' }}</textarea>
@@ -195,9 +196,8 @@
                     </div>
                     <div class="card-body">
                         <p class="mb-3">
-                            <strong>Participant:</strong> {{ participant_id }}<br>
-                            <strong>Domain:</strong> {{ domain|title }}<br>
-                            <strong>Cases Evaluated:</strong> {{ session.completed_cases|length if session.completed_cases else 0 }}
+                            <strong>Participant code:</strong> <code>{{ participant_code }}</code><br>
+                            <strong>Cases completed:</strong> {{ session.completed_cases|length if session.completed_cases else 0 }}
                         </p>
 
                         <hr>
@@ -220,77 +220,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Show/hide surfaced considerations text based on radio selection
-    const surfacedRadios = document.querySelectorAll('input[name="surfaced_missed_considerations"]');
-    const surfacedTextContainer = document.getElementById('surfacedTextContainer');
-
-    surfacedRadios.forEach(radio => {
-        radio.addEventListener('change', function() {
-            surfacedTextContainer.style.display = this.value === 'yes' ? 'block' : 'none';
-        });
-    });
-
-    // Check initial state
-    const checkedRadio = document.querySelector('input[name="surfaced_missed_considerations"]:checked');
-    if (checkedRadio && checkedRadio.value === 'yes') {
-        surfacedTextContainer.style.display = 'block';
-    }
-
-    // Drag and drop ranking
-    const container = document.getElementById('rankContainer');
-    const items = container.querySelectorAll('.rank-item');
-    let draggedItem = null;
-
-    items.forEach(item => {
-        item.setAttribute('draggable', 'true');
-
-        item.addEventListener('dragstart', function(e) {
-            draggedItem = this;
-            this.classList.add('dragging');
-        });
-
-        item.addEventListener('dragend', function() {
-            this.classList.remove('dragging');
-            updateRankNumbers();
-        });
-
-        item.addEventListener('dragover', function(e) {
-            e.preventDefault();
-            const afterElement = getDragAfterElement(container, e.clientY);
-            if (afterElement == null) {
-                container.appendChild(draggedItem);
-            } else {
-                container.insertBefore(draggedItem, afterElement);
-            }
-        });
-    });
-
-    function getDragAfterElement(container, y) {
-        const draggableElements = [...container.querySelectorAll('.rank-item:not(.dragging)')];
-        return draggableElements.reduce((closest, child) => {
-            const box = child.getBoundingClientRect();
-            const offset = y - box.top - box.height / 2;
-            if (offset < 0 && offset > closest.offset) {
-                return { offset: offset, element: child };
-            } else {
-                return closest;
-            }
-        }, { offset: Number.NEGATIVE_INFINITY }).element;
-    }
-
-    function updateRankNumbers() {
-        const items = container.querySelectorAll('.rank-item');
-        items.forEach((item, index) => {
-            const rankNum = index + 1;
-            item.querySelector('.rank-number').textContent = rankNum;
-
-            const view = item.dataset.view;
-            const input = item.querySelector('input[type="hidden"]');
-            input.value = rankNum;
-        });
-    }
-});
-</script>
+<script src="{{ url_for('static', filename='js/validation_study/retrospective.js') }}"></script>
 {% endblock %}

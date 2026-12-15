@@ -16,15 +16,52 @@ Components extracted:
 """
 
 import logging
+import re
 from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass, field, asdict
 
 from app import db
 from app.models import TemporaryRDFStorage
 from app.utils.llm_utils import get_llm_client
+from app.services.extraction.moral_intensity import JONES_DIMS, parse_tension_response
+from app.services.prompt_style import STYLE_FORMATTING_LINE
+from app.services.step4_synthesis.template_loader import get_step4_template
 from model_config import ModelConfig
 
 logger = logging.getLogger(__name__)
+
+# Role labels that reference a prior BER opinion ("BER Case 19-3", "Case 20-1")
+# name actors from cited precedent cases, not the present case. They must not
+# become narrative characters. Detection is centralized in precedent_filter so the
+# same rule applies at Step-1 role extraction, here (Step-4 narrative), and at the
+# synthesis_view_builder display layer.
+from app.services.extraction.precedent_filter import is_precedent_reference
+
+# Committed conclusion keys are case-<id>#Conclusion_<conclusionNumber>; board
+# conclusions are numbered below 100 and analytical conclusion families use
+# 100-offset numbering (commit/enrichment._readable_conclusion_label).
+_CONCLUSION_NUMBER_IN_URI = re.compile(r'Conclusion_(\d+)$')
+
+
+def is_board_explicit_conclusion_uri(uri: Optional[str]) -> bool:
+    """True when a conclusion URI names a board_explicit conclusion (its
+    conclusionNumber is below 100). None, positional legacy keys and
+    analytical (100-offset) conclusions are not board holdings."""
+    if not uri:
+        return False
+    match = _CONCLUSION_NUMBER_IN_URI.search(str(uri).strip())
+    return bool(match) and int(match.group(1)) < 100
+
+
+def _is_board_conclusion_uri(uri: str) -> bool:
+    """A committed-URI conclusion reference (``...#Conclusion_<n>``) is the
+    Board's when n is below the generated offset; the legacy positional form
+    (``#C<k>``) cannot be classified and counts as the Board's."""
+    from app.services.step4_synthesis.qc_refs import GENERATED_NUMBER_BASE
+    m = re.search(r'#Conclusion_(\d+)$', str(uri or ''))
+    if not m:
+        return True
+    return int(m.group(1)) < GENERATED_NUMBER_BASE
 
 
 # =============================================================================
@@ -105,7 +142,7 @@ class NarrativeConflict:
     - Temporal immediacy: How soon will consequences occur?
     - Proximity: How close is the decision-maker to those affected?
     - Concentration of effect: Are harms concentrated or diffuse?
-    - Social consensus: Is there agreement that the action is wrong?
+    - Social consensus: How widely do people agree on whether the act is right or wrong?
     """
     conflict_id: str
     description: str
@@ -126,6 +163,7 @@ class NarrativeConflict:
 
     # Jones (1991) Moral Intensity Factors (optional, LLM-enhanced)
     magnitude_of_consequences: Optional[str] = None  # 'high', 'medium', 'low'
+    social_consensus: Optional[str] = field(default=None, kw_only=True)
     probability_of_effect: Optional[str] = None  # 'high', 'medium', 'low'
     temporal_immediacy: Optional[str] = None  # 'immediate', 'near-term', 'long-term'
     proximity: Optional[str] = None  # 'direct', 'indirect', 'remote'
@@ -164,6 +202,10 @@ class DecisionMoment:
     # What's at stake
     competing_obligations: List[str] = field(default_factory=list)
     board_choice: Optional[str] = None
+    # Whether a Board conclusion resolves this point: the scenario generator
+    # authors a board_rationale only then.
+    has_board_conclusion: bool = False
+    board_conclusion_uri: Optional[str] = None
 
     def to_dict(self) -> Dict:
         return asdict(self)
@@ -340,6 +382,16 @@ class NarrativeElementExtractor:
                 logger.debug(f"Skipping meta-authority: {role.label}")
                 continue
 
+            # Secondary guard against cited-precedent actors (BER Case NN-N): they belong to the
+            # cited case, not the present one. These roles already passed the full contamination
+            # check (marker + clean-label + foreign-actor) at Step-1 extraction, so a foreign
+            # actor cannot reach here; the label-marker primitive is a cheap belt-and-suspenders
+            # over the committed roles. (Computing the foreign-actor set needs the case sections,
+            # which this consumer does not load -- the upstream extractor is the right place.)
+            if is_precedent_reference(role.label):
+                logger.debug(f"Skipping cited-case actor: {role.label}")
+                continue
+
             # Determine role type based on position in case
             # Only allow one protagonist per case
             role_type = self._classify_role_type(role.label)
@@ -454,9 +506,45 @@ class NarrativeElementExtractor:
 
     def _extract_setting(self, foundation) -> NarrativeSetting:
         """Extract setting from States and Resources."""
-        # Build initial states as fluents
+        # Opening states are the fluents that hold at t0. Taking the first
+        # states in extraction order would present mid-case fluents ("Post-Accident
+        # Realization", "Construction Claim Litigation Phase") as opening
+        # conditions. The event-calculus layer gives the principled filter: a State that some
+        # in-case happening INITIATES (proeth-core:initiates in the committed
+        # graph) begins mid-case and is definitionally not initial. Matched
+        # by normalized label (temp-extraction and committed URIs differ).
+        initiated_labels = set()
+        if getattr(foundation, 'case_id', None):
+            try:
+                import re as _re
+                import rdflib as _rdflib
+                from rdflib import RDFS as _RDFS
+                from app.services.entity.committed_case_graph import load_case_graph
+                _CORE = _rdflib.Namespace('http://proethica.org/ontology/core#')
+                _g = load_case_graph(foundation.case_id)
+                # A state begun mid-case appears as the OBJECT of initiates
+                # (happening -> State, core v2.7.0) or the SUBJECT of
+                # activatedByEvent (the older State-side fluent family).
+                for _s, _o in _g.subject_objects(_CORE.initiates):
+                    for _l in _g.objects(_o, _RDFS.label):
+                        initiated_labels.add(
+                            _re.sub(r'[^a-z0-9 ]', '', str(_l).lower()).strip())
+                for _s, _o in _g.subject_objects(_CORE.activatedByEvent):
+                    for _l in _g.objects(_s, _RDFS.label):
+                        initiated_labels.add(
+                            _re.sub(r'[^a-z0-9 ]', '', str(_l).lower()).strip())
+            except Exception:  # noqa: BLE001 - no committed graph yet
+                logger.info(f"Initial-state EC filter unavailable for case "
+                            f"{foundation.case_id}; using unfiltered states")
+
+        import re as _re2
+
+        def _is_initial(state) -> bool:
+            n = _re2.sub(r'[^a-z0-9 ]', '', (state.label or '').lower()).strip()
+            return n not in initiated_labels
+
         initial_states = []
-        for state in foundation.states[:10]:
+        for state in [s for s in foundation.states if _is_initial(s)][:10]:
             fluent_expr = f"holds(case, {state.label.replace(' ', '_')}, 0)"
             initial_states.append({
                 'uri': state.uri,
@@ -483,46 +571,78 @@ class NarrativeElementExtractor:
             resources_involved=resources
         )
 
+    def _committed_temporal_order(self, case_id) -> Dict[str, Dict]:
+        """{local fragment: {'sequence', 'agent_uri', 'agent_label'}} of the
+        committed Action/Event individuals, from proeth:temporalSequence and
+        proeth:performedBy in the case TTL. Empty when no committed graph
+        exists (the stored rows then supply the order). Never raises."""
+        if not case_id:
+            return {}
+        try:
+            from rdflib import RDFS, URIRef
+            from app.services.entity.committed_case_graph import load_case_graph
+            g = load_case_graph(case_id)
+        except Exception as exc:  # noqa: BLE001 - no committed TTL yet
+            logger.info(f"Committed timeline unavailable for case {case_id}: {exc}")
+            return {}
+        seq_pred = URIRef("http://proethica.org/ontology/intermediate#temporalSequence")
+        agent_pred = URIRef("http://proethica.org/ontology/intermediate#performedBy")
+        out: Dict[str, Dict] = {}
+        for s, o in g.subject_objects(seq_pred):
+            try:
+                seq = int(str(o))
+            except (TypeError, ValueError):
+                continue
+            frag = str(s).rsplit('#', 1)[-1]
+            out.setdefault(frag, {})['sequence'] = seq
+        for s, o in g.subject_objects(agent_pred):
+            frag = str(s).rsplit('#', 1)[-1]
+            entry = out.setdefault(frag, {})
+            entry['agent_uri'] = str(o)
+            label = next((str(l) for l in g.objects(o, RDFS.label)), None)
+            entry['agent_label'] = label or str(o).rsplit('#', 1)[-1].replace('_', ' ')
+        return out
+
     def _extract_events(self, foundation) -> List[NarrativeEvent]:
-        """Extract events from Actions and Events with Event Calculus attributes."""
+        """Extract events from Actions and Events with Event Calculus attributes.
+
+        Order: the committed proeth:temporalSequence (fallback: the sequence
+        stored on the Step-3 rows), then storage order for unsequenced items.
+        Agents come from the committed proeth:performedBy edge (fallback: the
+        row's proeth:hasAgent). Storage order alone can invert the chronology,
+        for example placing a suspension request before the contract accepted
+        earlier."""
+        committed = self._committed_temporal_order(getattr(foundation, 'case_id', None))
+
+        def _frag(uri):
+            return str(uri or '').rsplit('#', 1)[-1]
+
+        items = []
+        for idx, (summary, kind) in enumerate(
+                [(a, 'action') for a in foundation.actions] + [(e, 'automatic') for e in foundation.events]):
+            committed_entry = committed.get(_frag(summary.uri), {})
+            seq = committed_entry.get('sequence')
+            if seq is None:
+                seq = getattr(summary, 'temporal_sequence', None)
+            items.append((seq is None, seq if seq is not None else 0, idx, summary, kind, committed_entry))
+        items.sort(key=lambda t: t[:3])
+
         narrative_events = []
-        time_point = 1
-
-        # First, add actions
-        for action in foundation.actions:
-            # Parse agent from action if available
-            agent_uri = None
-            agent_label = None
-
-            # Try to extract agent from RDF or definition
-            if hasattr(action, 'entity_type') and action.entity_type:
-                # Check if we have agent info
-                pass
-
+        for time_point, (_, _, _, summary, kind, committed_entry) in enumerate(items, 1):
+            agent_uri = committed_entry.get('agent_uri')
+            agent_label = committed_entry.get('agent_label') or getattr(summary, 'agent_label', None)
             narrative_events.append(NarrativeEvent(
-                uri=action.uri,
-                label=action.label,
-                event_type='action',
-                agent_uri=agent_uri,
-                agent_label=agent_label,
+                uri=summary.uri,
+                label=summary.label,
+                event_type=kind,
+                agent_uri=agent_uri if kind == 'action' else None,
+                agent_label=agent_label if kind == 'action' else None,
                 time_point=time_point,
                 preconditions=[],  # To be enriched from causal analysis
                 initiates=[],
                 terminates=[],
-                description=action.definition or action.label
+                description=summary.definition or summary.label
             ))
-            time_point += 1
-
-        # Then add events (automatic occurrences)
-        for event in foundation.events:
-            narrative_events.append(NarrativeEvent(
-                uri=event.uri,
-                label=event.label,
-                event_type='automatic',
-                time_point=time_point,
-                description=event.definition or event.label
-            ))
-            time_point += 1
 
         return narrative_events
 
@@ -531,24 +651,72 @@ class NarrativeElementExtractor:
         foundation,
         canonical_points: List
     ) -> List[NarrativeConflict]:
-        """Extract ethical conflicts from obligation tensions."""
+        """Extract ethical conflicts from obligation tensions.
+
+        Endpoints are typed from the stored entity the URI resolves to, not
+        from the decision-point slot: the DP "constraint" slot can carry an
+        Obligation (for example "Engineer L Faithful Agent Duty"), which slot
+        typing would record as a constraint in an obligation_vs_constraint
+        tension. Conflicts are deduplicated by unordered entity pair, as the
+        LLM branch already does, so two decision points over the same pair
+        yield one tension.
+        """
         conflicts = []
         conflict_id = 1
+        types_by_uri = self._entity_types_by_uri(foundation)
+        seen_pairs = set()
 
-        # Extract conflicts from canonical decision points
+        # Extract conflicts from canonical decision points. A point whose
+        # competition is between two obligations (the committed competesWith /
+        # prevailsOver pair) is an obligation-vs-obligation tension;
+        # the constraint slot is read only when it holds a Constraint.
         for dp in canonical_points:
-            if hasattr(dp, 'obligation_label') and hasattr(dp, 'constraint_label'):
+            obligation_label = getattr(dp, 'obligation_label', None)
+            competing_label = getattr(dp, 'competing_obligation_label', None)
+            if obligation_label and competing_label:
+                # The pair dedup of the constraint-slot branch applies here as
+                # well: two decision points can share an obligation pair, and
+                # without the dedup this branch repeats the tension when the
+                # pair comes from the committed edges.
+                uri1 = getattr(dp, 'obligation_uri', '') or ''
+                uri2 = getattr(dp, 'competing_obligation_uri', '') or ''
+                pair = self._pair_key(uri1, obligation_label, uri2, competing_label)
+                if pair in seen_pairs:
+                    continue
+                seen_pairs.add(pair)
+                conflicts.append(NarrativeConflict(
+                    conflict_id=f"conflict_{conflict_id}",
+                    description=f"Tension between {obligation_label} and {competing_label}",
+                    conflict_type='obligation_vs_obligation',
+                    entity1_uri=uri1,
+                    entity1_label=obligation_label,
+                    entity1_type='obligation',
+                    entity2_uri=uri2,
+                    entity2_label=competing_label,
+                    entity2_type='obligation',
+                    affected_role_uris=[getattr(dp, 'role_uri', '')] if hasattr(dp, 'role_uri') else []
+                ))
+                conflict_id += 1
+            elif hasattr(dp, 'obligation_label') and hasattr(dp, 'constraint_label'):
                 if dp.obligation_label and dp.constraint_label:
+                    uri1 = getattr(dp, 'obligation_uri', '') or ''
+                    uri2 = getattr(dp, 'constraint_uri', '') or ''
+                    pair = self._pair_key(uri1, dp.obligation_label, uri2, dp.constraint_label)
+                    if pair in seen_pairs:
+                        continue
+                    seen_pairs.add(pair)
+                    type1 = types_by_uri.get(uri1, 'obligation')
+                    type2 = types_by_uri.get(uri2, 'constraint')
                     conflicts.append(NarrativeConflict(
                         conflict_id=f"conflict_{conflict_id}",
                         description=f"Tension between {dp.obligation_label} and {dp.constraint_label}",
-                        conflict_type='obligation_vs_constraint',
-                        entity1_uri=getattr(dp, 'obligation_uri', '') or '',
+                        conflict_type=self._conflict_type_for(type1, type2),
+                        entity1_uri=uri1,
                         entity1_label=dp.obligation_label,
-                        entity1_type='obligation',
-                        entity2_uri=getattr(dp, 'constraint_uri', '') or '',
+                        entity1_type=type1,
+                        entity2_uri=uri2,
                         entity2_label=dp.constraint_label,
-                        entity2_type='constraint',
+                        entity2_type=type2,
                         affected_role_uris=[getattr(dp, 'role_uri', '')] if hasattr(dp, 'role_uri') else []
                     ))
                     conflict_id += 1
@@ -561,6 +729,10 @@ class NarrativeElementExtractor:
                 for obl2 in obligations[i+1:]:
                     # Simple heuristic: obligations with opposite-sounding terms
                     if self._potentially_conflicting(obl1.label, obl2.label):
+                        pair = self._pair_key(obl1.uri, obl1.label, obl2.uri, obl2.label)
+                        if pair in seen_pairs:
+                            continue
+                        seen_pairs.add(pair)
                         conflicts.append(NarrativeConflict(
                             conflict_id=f"conflict_{conflict_id}",
                             description=f"Potential tension between {obl1.label} and {obl2.label}",
@@ -579,6 +751,44 @@ class NarrativeElementExtractor:
                     break
 
         return conflicts
+
+    # Singular entity type per EntityFoundation list, for typing conflict
+    # endpoints from the stored entity rather than from the decision-point slot.
+    _FOUNDATION_TYPES = (
+        ('roles', 'role'), ('states', 'state'), ('resources', 'resource'),
+        ('principles', 'principle'), ('obligations', 'obligation'),
+        ('constraints', 'constraint'), ('capabilities', 'capability'),
+        ('actions', 'action'), ('events', 'event'),
+    )
+
+    def _entity_types_by_uri(self, foundation) -> Dict[str, str]:
+        """URI -> singular entity type over every foundation list."""
+        types = {}
+        for attr, singular in self._FOUNDATION_TYPES:
+            for entity in getattr(foundation, attr, None) or []:
+                uri = getattr(entity, 'uri', None)
+                if uri and uri not in types:
+                    types[uri] = singular
+        return types
+
+    @staticmethod
+    def _conflict_type_for(type1: str, type2: str) -> str:
+        """Conflict type from the endpoint types (not from the DP slots)."""
+        kinds = {type1, type2}
+        if kinds == {'obligation'}:
+            return 'obligation_vs_obligation'
+        if kinds == {'obligation', 'constraint'}:
+            return 'obligation_vs_constraint'
+        if 'role' in kinds:
+            return 'role_conflict'
+        return f'{type1}_vs_{type2}'
+
+    @staticmethod
+    def _pair_key(uri1: str, label1: str, uri2: str, label2: str):
+        """Unordered endpoint pair, keyed by URI when present, else by label."""
+        key1 = uri1 or (label1 or '').lower()
+        key2 = uri2 or (label2 or '').lower()
+        return tuple(sorted((key1, key2)))
 
     def _potentially_conflicting(self, label1: str, label2: str) -> bool:
         """Heuristic check for potentially conflicting obligations."""
@@ -625,12 +835,28 @@ class NarrativeElementExtractor:
                         'is_board_choice': opt.get('is_board_choice', False)
                     })
 
-            # Find board's choice
+            # The Board's choice is asserted only when the decision point is
+            # aligned to a board_explicit conclusion (conclusionNumber below
+            # 100). A model-generated analytical conclusion (100-offset) does
+            # not carry the Board's holding.
             board_choice = None
-            for opt in options:
-                if opt.get('is_board_choice'):
-                    board_choice = opt['label']
-                    break
+            if is_board_explicit_conclusion_uri(getattr(dp, 'aligned_conclusion_uri', None)):
+                for opt in options:
+                    if opt.get('is_board_choice'):
+                        board_choice = opt['label']
+                        break
+
+            # A Board conclusion resolves the point only when the aligned
+            # conclusion is board_explicit and the point is not an analytical
+            # extension: board_rationale is authored only then.
+            aligned_c = getattr(dp, 'aligned_conclusion_uri', None)
+            has_board_conclusion = bool(
+                aligned_c
+                and getattr(dp, 'synthesis_method', '') != 'analytical_extension'
+                and _is_board_conclusion_uri(aligned_c)
+            )
+            competing = getattr(dp, 'competing_obligation_label', None) \
+                or getattr(dp, 'constraint_label', '')
 
             moments.append(DecisionMoment(
                 uri=getattr(dp, 'uri', f"decision_{i}"),
@@ -640,11 +866,17 @@ class NarrativeElementExtractor:
                 decision_maker_uri=getattr(dp, 'role_uri', ''),
                 decision_maker_label=getattr(dp, 'role_label', ''),
                 options=options,
+                # Empty slots are dropped, so a decision point without a
+                # constraint carries no null competing obligation.
                 competing_obligations=[
-                    getattr(dp, 'obligation_label', ''),
-                    getattr(dp, 'constraint_label', '')
+                    label for label in (
+                        getattr(dp, 'obligation_label', None),
+                        competing,
+                    ) if label
                 ],
-                board_choice=board_choice
+                board_choice=board_choice if has_board_conclusion else None,
+                has_board_conclusion=has_board_conclusion,
+                board_conclusion_uri=aligned_c if has_board_conclusion else None,
             ))
 
         return moments
@@ -710,21 +942,18 @@ class NarrativeElementExtractor:
             for o in foundation.obligations[:5]
         ])
 
-        prompt = f"""Analyze these roles from an NSPE ethics case and provide brief character insights.
+        # Load the Facts section so the LLM can rescan for present-case actors
+        # that the role-extraction pass omitted (e.g. case 60's "Engineer B").
+        facts_text = self._load_case_facts(case_id)
+        facts_block = facts_text if facts_text else "(Facts section unavailable)"
 
-ROLES:
-{character_list}
-
-OBLIGATIONS IN THE CASE:
-{obligations_list}
-
-For each role, provide a 1-sentence professional description and likely motivation.
-Output as JSON array:
-```json
-[
-  {{"role": "Role label", "description": "...", "motivation": "..."}}
-]
-```"""
+        variables = {
+            'facts_block': facts_block,
+            'character_list': character_list,
+            'obligations_list': obligations_list,
+            'style_formatting_line': STYLE_FORMATTING_LINE,
+        }
+        prompt = get_step4_template('step4_narrative_characters').render(**variables)
 
         llm_trace = None
         try:
@@ -734,7 +963,7 @@ Output as JSON array:
             response_text = streaming_completion(
                 self.llm_client,
                 model=ModelConfig.get_claude_model("default"),
-                max_tokens=500,
+                max_tokens=1500,
                 prompt=prompt,
                 temperature=0.3
             )
@@ -742,13 +971,22 @@ Output as JSON array:
             # Capture LLM trace
             llm_trace = {
                 'stage': 'CHARACTER_ENHANCEMENT',
-                'description': 'Enhance character descriptions with professional context',
+                'description': 'Enhance character descriptions and rescan facts for omitted present-case actors',
                 'prompt': prompt,
                 'response': response_text,
                 'model': ModelConfig.get_claude_model("default")
             }
 
-            enhancements = parse_json_response(response_text, context="character_enhancement")
+            parsed = parse_json_response(response_text, context="character_enhancement")
+
+            # Output is an object {enhancements, missing_characters}; tolerate
+            # the legacy bare-array shape so older traces still parse.
+            if isinstance(parsed, dict):
+                enhancements = parsed.get('enhancements', [])
+                missing_characters = parsed.get('missing_characters', [])
+            else:
+                enhancements = parsed or []
+                missing_characters = []
 
             enhanced_count = 0
             if enhancements:
@@ -778,12 +1016,55 @@ Output as JSON array:
                         best_char.llm_enhanced = True
                         enhanced_count += 1
 
-            logger.info(f"Enhanced {enhanced_count} characters with LLM")
+            # Append present-case actors recovered by the missing-character rescan.
+            recovered_count = 0
+            existing_labels = {c.label.lower().strip() for c in characters}
+            base_uri = characters[0].uri.split('#')[0] if characters and '#' in characters[0].uri else f"urn:proethica:case-{case_id}"
+            for mc in missing_characters:
+                label = (mc.get('label') or '').strip()
+                if not label:
+                    continue
+                ml = label.lower()
+                # Skip duplicates and anything that fuzzily matches an existing actor.
+                if ml in existing_labels or any(ml in el or el in ml for el in existing_labels):
+                    continue
+                if self._is_meta_authority(label):
+                    continue
+                slug = ''.join(w.capitalize() for w in label.split() if w.isalnum() or w.isalpha())
+                characters.append(NarrativeCharacter(
+                    uri=f"{base_uri}#{slug or 'RescannedCharacter'}_{recovered_count + 1}",
+                    label=label,
+                    role_type=mc.get('role_type') or 'stakeholder',
+                    professional_position=mc.get('description', ''),
+                    motivations=[mc['motivation']] if mc.get('motivation') else [],
+                    llm_enhanced=True
+                ))
+                existing_labels.add(ml)
+                recovered_count += 1
+
+            logger.info(
+                f"Enhanced {enhanced_count} characters with LLM; "
+                f"recovered {recovered_count} omitted present-case actor(s) via rescan"
+            )
 
         except Exception as e:
             logger.warning(f"LLM character enhancement failed: {e}")
 
         return characters, llm_trace
+
+    def _load_case_facts(self, case_id: int) -> str:
+        """Load the Facts section for a case from document_sections (rescan input)."""
+        try:
+            from sqlalchemy import text as sql_text
+            result = db.session.execute(
+                sql_text("SELECT content FROM document_sections WHERE document_id = :cid AND section_type = 'facts'"),
+                {'cid': case_id}
+            ).fetchone()
+            if result and result[0]:
+                return result[0][:2000]
+        except Exception as e:
+            logger.debug(f"Could not load case facts for case {case_id}: {e}")
+        return ""
 
     def _enhance_tensions_with_llm(
         self,
@@ -794,17 +1075,7 @@ Output as JSON array:
         """
         Use LLM to identify and enhance ethical tensions. Returns (tensions, llm_trace).
 
-        Based on Jones (1991) Moral Intensity model:
-        - Magnitude of consequences
-        - Probability of effect
-        - Temporal immediacy
-        - Proximity
-        - Concentration of effect
-
-        This method:
-        1. Identifies additional tensions from obligations/constraints not caught by heuristics
-        2. Enhances existing tensions with moral intensity factors
-        3. Provides richer descriptions of the ethical dilemma
+        Request all six moral-intensity ratings for existing and additional tensions.
         """
         if not self.llm_client:
             return tensions, None
@@ -825,56 +1096,31 @@ Output as JSON array:
             for r in foundation.roles[:10]
         ])
 
-        # Existing tensions found algorithmically
-        existing_tensions = "\n".join([
-            f"- {t.entity1_label} vs {t.entity2_label}: {t.description}"
-            for t in tensions[:5]
-        ]) if tensions else "None identified yet"
+        # Existing tensions found algorithmically (ALL of them, not just first 5).
+        # Each tension is passed with its conflict_id so the LLM can return
+        # ratings keyed back to the originating tension, avoiding the fragile
+        # substring matching the previous prompt relied on.
+        if tensions:
+            existing_tensions = "\n".join([
+                f"[{t.conflict_id}] {t.entity1_label} vs {t.entity2_label}"
+                + (f": {t.description}" if t.description else "")
+                for t in tensions
+            ])
+        else:
+            existing_tensions = "None identified yet"
 
-        prompt = f"""Analyze these extracted entities from an NSPE engineering ethics case and identify ethical tensions.
-
-OBLIGATIONS (duties the engineer must fulfill):
-{obligations_list}
-
-CONSTRAINTS (limitations on what the engineer can do):
-{constraints_list}
-
-ROLES INVOLVED:
-{roles_list}
-
-TENSIONS ALREADY IDENTIFIED:
-{existing_tensions}
-
-Identify ethical tensions between obligations and/or constraints. For each tension, assess its moral intensity using Jones (1991) factors.
-
-Focus on tensions that create genuine ethical dilemmas - where fulfilling one duty may compromise another.
-
-Output as JSON array (identify 2-5 key tensions):
-```json
-[
-  {{
-    "entity1_id": "URI fragment of first entity",
-    "entity1_label": "Label of first entity",
-    "entity1_type": "obligation or constraint",
-    "entity2_id": "URI fragment of second entity",
-    "entity2_label": "Label of second entity",
-    "entity2_type": "obligation or constraint",
-    "description": "Clear description of why these are in tension",
-    "conflict_type": "obligation_vs_obligation or obligation_vs_constraint",
-    "affected_roles": ["Role labels affected by this tension"],
-    "magnitude_of_consequences": "high/medium/low - how serious are potential harms?",
-    "probability_of_effect": "high/medium/low - how likely are negative outcomes?",
-    "temporal_immediacy": "immediate/near-term/long-term - when will consequences occur?",
-    "proximity": "direct/indirect/remote - how close is decision-maker to affected parties?",
-    "concentration_of_effect": "concentrated/diffuse - are harms focused or spread out?"
-  }}
-]
-```"""
+        variables = {
+            'obligations_list': obligations_list,
+            'constraints_list': constraints_list,
+            'roles_list': roles_list,
+            'existing_tensions': existing_tensions,
+            'style_formatting_line': STYLE_FORMATTING_LINE,
+        }
+        prompt = get_step4_template('step4_narrative_tensions').render(**variables)
 
         llm_trace = None
         try:
             from app.utils.llm_utils import streaming_completion
-            from app.utils.llm_json_utils import parse_json_response
 
             response_text = streaming_completion(
                 self.llm_client,
@@ -893,73 +1139,71 @@ Output as JSON array (identify 2-5 key tensions):
                 'model': ModelConfig.get_claude_model("default")
             }
 
-            llm_tensions = parse_json_response(response_text, context="ethical_tension_detection")
+            parsed = parse_tension_response(response_text, context="ethical_tension_detection")
 
-            if llm_tensions:
+            # New response shape: {"ratings": [...], "additional": [...]}.
+            # Stay tolerant of the older shape (a bare list of tensions) so a
+            # stale prompt elsewhere does not regress silently.
+            if isinstance(parsed, dict):
+                ratings = parsed.get('ratings') or []
+                additional = parsed.get('additional') or []
+            elif isinstance(parsed, list):
+                ratings, additional = [], parsed
+            else:
+                ratings, additional = [], []
 
-                # Build lookup for existing tensions to avoid duplicates
-                existing_pairs = set()
-                for t in tensions:
-                    pair = tuple(sorted([t.entity1_label.lower(), t.entity2_label.lower()]))
+            # Apply ratings to existing tensions by exact conflict_id match.
+            if ratings:
+                by_id = {t.conflict_id: t for t in tensions}
+                for r in ratings:
+                    cid = r.get('conflict_id')
+                    existing = by_id.get(cid) if cid else None
+                    if not existing:
+                        continue
+                    for dimension in JONES_DIMS:
+                        if r.get(dimension):
+                            setattr(existing, dimension, r[dimension])
+                    existing.llm_enhanced = True
+
+            # Add new tensions proposed by the LLM (deduped by entity pair).
+            if additional:
+                existing_pairs = {
+                    tuple(sorted([t.entity1_label.lower(), t.entity2_label.lower()]))
+                    for t in tensions
+                }
+                next_id = len(tensions) + 1
+                for lt in additional:
+                    e1 = lt.get('entity1_label') or ''
+                    e2 = lt.get('entity2_label') or ''
+                    if not e1 or not e2:
+                        continue
+                    pair = tuple(sorted([e1.lower(), e2.lower()]))
+                    if pair in existing_pairs:
+                        continue
+                    entity1_uri = self._find_entity_uri(lt.get('entity1_id', ''), e1, foundation)
+                    entity2_uri = self._find_entity_uri(lt.get('entity2_id', ''), e2, foundation)
+                    tensions.append(NarrativeConflict(
+                        conflict_id=f"tension_{next_id}",
+                        description=lt.get('description', ''),
+                        conflict_type=lt.get('conflict_type', 'obligation_vs_obligation'),
+                        entity1_uri=entity1_uri,
+                        entity1_label=e1,
+                        entity1_type=lt.get('entity1_type', 'obligation'),
+                        entity2_uri=entity2_uri,
+                        entity2_label=e2,
+                        entity2_type=lt.get('entity2_type', 'obligation'),
+                        affected_role_labels=lt.get('affected_roles', []),
+                        llm_enhanced=True,
+                        **{dim: lt.get(dim) for dim in JONES_DIMS},
+                    ))
+                    next_id += 1
                     existing_pairs.add(pair)
 
-                # Add new tensions from LLM
-                tension_id = len(tensions) + 1
-                for lt in llm_tensions:
-                    pair = tuple(sorted([
-                        lt.get('entity1_label', '').lower(),
-                        lt.get('entity2_label', '').lower()
-                    ]))
-
-                    if pair not in existing_pairs and lt.get('entity1_label') and lt.get('entity2_label'):
-                        # Find URIs for entities
-                        entity1_uri = self._find_entity_uri(
-                            lt.get('entity1_id', ''),
-                            lt.get('entity1_label', ''),
-                            foundation
-                        )
-                        entity2_uri = self._find_entity_uri(
-                            lt.get('entity2_id', ''),
-                            lt.get('entity2_label', ''),
-                            foundation
-                        )
-
-                        tensions.append(NarrativeConflict(
-                            conflict_id=f"tension_{tension_id}",
-                            description=lt.get('description', ''),
-                            conflict_type=lt.get('conflict_type', 'obligation_vs_obligation'),
-                            entity1_uri=entity1_uri,
-                            entity1_label=lt.get('entity1_label', ''),
-                            entity1_type=lt.get('entity1_type', 'obligation'),
-                            entity2_uri=entity2_uri,
-                            entity2_label=lt.get('entity2_label', ''),
-                            entity2_type=lt.get('entity2_type', 'obligation'),
-                            affected_role_labels=lt.get('affected_roles', []),
-                            magnitude_of_consequences=lt.get('magnitude_of_consequences'),
-                            probability_of_effect=lt.get('probability_of_effect'),
-                            temporal_immediacy=lt.get('temporal_immediacy'),
-                            proximity=lt.get('proximity'),
-                            concentration_of_effect=lt.get('concentration_of_effect'),
-                            llm_enhanced=True
-                        ))
-                        tension_id += 1
-                        existing_pairs.add(pair)
-
-                # Also enhance existing tensions with moral intensity if not already present
-                for existing_tension in tensions:
-                    if not existing_tension.llm_enhanced:
-                        for lt in llm_tensions:
-                            if (existing_tension.entity1_label.lower() in lt.get('entity1_label', '').lower() or
-                                existing_tension.entity2_label.lower() in lt.get('entity2_label', '').lower()):
-                                existing_tension.magnitude_of_consequences = lt.get('magnitude_of_consequences')
-                                existing_tension.probability_of_effect = lt.get('probability_of_effect')
-                                existing_tension.temporal_immediacy = lt.get('temporal_immediacy')
-                                existing_tension.proximity = lt.get('proximity')
-                                existing_tension.concentration_of_effect = lt.get('concentration_of_effect')
-                                existing_tension.llm_enhanced = True
-                                break
-
-                logger.info(f"Enhanced tensions with LLM: {len(tensions)} total tensions for case {case_id}")
+            rated_count = sum(1 for t in tensions if t.llm_enhanced)
+            logger.info(
+                "Enhanced tensions with LLM for case %s: %d rated of %d total (%d additional)",
+                case_id, rated_count, len(tensions), len(additional)
+            )
 
         except Exception as e:
             logger.warning(f"LLM tension enhancement failed: {e}")

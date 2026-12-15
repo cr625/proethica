@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block title %}Obligation-Conflict Resolution - {{ case.title }}{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ontology-labels.css') }}">
+<style>
+  /* Type-recurrence table: rows matching BOTH duty types are direct evidence
+     about this pairing; rows matching only ONE are context, not a ruling on it.
+     The left rule and the muted treatment keep that difference visible without
+     a second table. */
+  .deft-grp td { font-weight: 600; font-size: .8rem; letter-spacing: .02em;
+                 text-transform: uppercase; color: var(--bs-secondary-color);
+                 background: var(--bs-tertiary-bg); }
+  /* Space each band off the one above it; :not(:first-child) leaves the first
+     band flush against the header where the gap would just look like a bug. */
+  .deft-grp:not(:first-child) td { padding-top: 1.1rem; }
+  tr.deft-same    td:first-child,
+  tr.deft-related td:first-child { padding-left: .85rem; }
+  tr.deft-same    td:first-child { box-shadow: inset 3px 0 0 var(--bs-primary); }
+  tr.deft-related td:first-child { box-shadow: inset 3px 0 0 var(--bs-border-color); }
+  tr.deft-related .deft-types .badge { opacity: .75; }
+  .deft-key { display: inline-block; width: .65rem; height: .65rem;
+              border-radius: 2px; vertical-align: baseline; margin-right: .3rem; }
+  .deft-key-same    { background: var(--bs-primary); }
+  .deft-key-related { background: var(--bs-border-color); }
+</style>
+{% endblock %}
+
+{% block content %}
+{% set L = view.entity_lookup or {} %}
+{%- macro onto(text, lookup, cls='') -%}
+{%- set e = lookup.get(text|lower) -%}
+{%- if e -%}
+<span class="{{ ('badge ' ~ cls ~ ' ') if cls else '' }}onto-label" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-html="true" data-bs-placement="top" data-bs-container="body" data-entity-type="{{ e.entityType }}" data-entity-source="{{ e.source }}" data-entity-definition="{{ e.definition|replace('\n', ' ')|replace('\r', '') }}" data-entity-uri="{{ e.uri }}" data-ontology-target="{{ e.ontologyTarget }}" title="{{ text }}">{{ text }}</span>
+{%- elif cls -%}
+<span class="badge {{ cls }}">{{ text }}</span>
+{%- else -%}{{ text }}{%- endif -%}
+{%- endmacro -%}
+<div class="container my-4" id="defeasibility-content">
+
+  <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap">
+    <div>
+      <h2 class="mb-1">Obligation-Conflict Resolution
+        <a tabindex="0" role="button" class="info-popover text-muted fs-6 align-middle ms-1" data-bs-toggle="popover"
+           data-bs-trigger="focus hover" data-bs-placement="bottom" data-bs-container="body"
+           data-bs-title="How resolutions are recorded"
+           data-bs-content="Professional obligations conflict, and the board applies no fixed rule for which one wins. Each resolution is recorded as three edges: competesWith (the tension), prevailsOver (the obligation the board allowed to win in this case), and defeasibleUnder (the situation under which the yielding obligation gives way). The same tension is then traced across comparable cases, where its resolution shifts with context. Hover any obligation, state or person named on this page to see its definition; click to open it in OntServe.">
+          <i class="bi bi-info-circle"></i>
+        </a>
+      </h2>
+      <p class="text-muted mb-0">
+        {% if case.case_number %}Case {{ case.case_number }}{% if case.year %} ({{ case.year }}){% endif %} &middot; {% endif %}{{ case.title }}
+      </p>
+    </div>
+    <div class="btn-group">
+      <a href="{{ url_for('cases.view_case', id=case.id) }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Case
+      </a>
+      <a href="{{ url_for('precedents.find_precedents', case_id=case.id) }}" class="btn btn-outline-info btn-sm">
+        <i class="bi bi-diagram-2"></i> Precedents
+      </a>
+    </div>
+  </div>
+
+  <h5 class="mt-4 mb-3"><i class="bi bi-1-circle me-1"></i>How this case resolved it
+    {% if view.case_conflicts.conflicts %}
+    <a href="{{ ontserve_web_url }}{{ view.ontserve_panel_path }}" target="_blank" rel="noopener"
+       class="small fw-normal ms-2 text-decoration-none" title="The Obligation Competition panel on the OntServe case-ontology page">
+      <i class="bi bi-box-arrow-up-right me-1"></i>competition structure in OntServe
+    </a>
+    {% endif %}
+  </h5>
+
+  {% if view.case_conflicts.conflicts %}
+  <div class="row g-3">
+    {% for c in view.case_conflicts.conflicts %}
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="mb-2">
+            {{ onto(c.winner, L, 'bg-success') }}
+            <span class="text-muted small mx-1"><i class="bi bi-arrow-right"></i> prevails over <i class="bi bi-arrow-right"></i></span>
+            {{ onto(c.loser, L, 'bg-secondary') }}
+          </div>
+          {% if c.competes %}
+          <div class="small text-muted mb-2"><i class="bi bi-arrow-left-right"></i> the two obligations are in tension (competesWith)</div>
+          {% endif %}
+          {% if c.ontserve_triple_path %}
+          <div class="small mb-2">
+            <a href="{{ ontserve_web_url }}{{ c.ontserve_triple_path }}" target="_blank" rel="noopener" class="text-decoration-none"
+               title="The reified prevailsOver triple in OntServe: both endpoints, the verbatim grounding quote, source field, and confidence">
+              <i class="bi bi-box-arrow-up-right me-1"></i>this resolution as a triple in OntServe
+            </a>
+          </div>
+          {% endif %}
+          {% if c.contexts %}
+          <div class="small">
+            <span class="text-muted">the yielding obligation gives way only under (defeasibleUnder):</span>
+            <ul class="mb-0 mt-1">
+              {% for ctx in c.contexts %}<li>{{ onto(ctx, L) }}</li>{% endfor %}
+            </ul>
+          </div>
+          {% else %}
+          <div class="small text-muted fst-italic">No State context committed for this edge.</div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% elif view.case_conflicts.boundary_resolutions %}
+  <p class="text-muted">No obligation was overridden in this case: the board resolved the
+    apparent tension without defeat, as recorded below.</p>
+  {% else %}
+  <p class="text-muted">No resolved obligation competitions are committed for this case.</p>
+  {% endif %}
+
+  {% if view.case_conflicts.unresolved %}
+  <div class="mt-3 small">
+    <span class="text-muted me-1">Open tensions recorded without a resolution:</span>
+    {% for pair in view.case_conflicts.unresolved %}
+    <span class="badge bg-light text-dark border me-1">{{ onto(pair[0], L) }} vs {{ onto(pair[1], L) }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if view.case_conflicts.boundary_resolutions %}
+  <h6 class="mt-4"><i class="bi bi-signpost-split me-1"></i>Resolved without defeat</h6>
+  <p class="small text-body-secondary mb-2">
+    The board resolved the apparent tension here by setting a duty's boundary
+    (<strong>specification</strong>) or by finding no genuine conflict on the facts
+    (<strong>dissolution</strong>), rather than by allowing one obligation to prevail over another.
+  </p>
+  <div class="row g-3">
+    {% for br in view.case_conflicts.boundary_resolutions %}
+    <div class="col-md-6">
+      <div class="card h-100 defeasibility-case-text">
+        <div class="card-body py-2">
+          <span class="badge {% if br.kind == 'specification' %}bg-info text-dark{% else %}bg-secondary{% endif %} float-end">{{ br.kind }}</span>
+          {% if br.conclusion %}<div class="small fw-semibold">{{ br.conclusion }}
+            {% if br.conclusion_type %}<span class="badge bg-light text-dark border ms-1">{{ br.conclusion_type }}</span>{% endif %}</div>{% endif %}
+          {% if br.text %}<div class="small text-body-secondary mt-1">{{ br.text|truncate(360) }}</div>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if view.case_conflicts.conclusions %}
+  <h6 class="mt-4"><i class="bi bi-chat-quote me-1"></i>What the board concluded</h6>
+  <div class="card defeasibility-case-text border-0 border-start border-4 border-primary-subtle">
+    <div class="card-body py-2">
+      <div class="small text-body-secondary mb-1">From the Board's conclusions in {% if case.case_number %}Case {{ case.case_number }}{% else %}this case{% endif %}:</div>
+      <ul class="mb-0">
+        {% for con in view.case_conflicts.conclusions[:3] %}<li>{{ con|truncate(400) }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endif %}
+
+  {% if view.case_conflicts.violations %}
+  <div class="small mt-2">
+    <span class="text-muted me-1">Recorded violations:</span>
+    {% for v in view.case_conflicts.violations %}
+    <span class="badge bg-warning text-dark border me-1">{{ v.action }} violates {{ v.obligation }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if view.cross_case %}
+  <h5 class="mt-5 mb-2"><i class="bi bi-2-circle me-1"></i>How comparable cases resolved this and related tensions
+    <a tabindex="0" role="button" class="info-popover text-muted ms-1" data-bs-toggle="popover"
+       data-bs-trigger="focus hover" data-bs-placement="right" data-bs-container="body"
+       data-bs-title="Context-indexed resolutions"
+       data-bs-content="The board applies no fixed ranking between duty types. Each case records which obligation prevailed under that case's circumstances, so the same duty type can prevail in one case and yield in another. Comparing cases at the type level therefore shows a pattern of resolutions indexed by context, rather than a single rule.">
+      <i class="bi bi-info-circle small"></i>
+    </a>
+  </h5>
+  {% set tp = view.cross_case.type_patterns %}
+  {% if tp and tp.loser_type_display and tp.winner_type_display %}
+  <p class="text-muted small">
+    Read at the type level, this resolution is: <em>{{ tp.loser_type_display }}</em> yields to
+    <em>{{ tp.winner_type_display }}</em>. Comparison across cases happens at this level; the duty types
+    recur while each case's obligations instantiate them. Cases below are grouped by how much of that
+    pairing they share. A duty type that yields here may prevail elsewhere, which is the
+    context-dependence itself, not an inconsistency.
+  </p>
+  {% endif %}
+  {% if tp and tp.rows %}
+  {% set same_rows = tp.rows | selectattr('group', 'equalto', 'same') | list %}
+  {% set related_rows = tp.rows | selectattr('group', 'equalto', 'related') | list %}
+  <p class="small text-muted mb-2">
+    <span class="me-3"><span class="deft-key deft-key-same"></span><strong>Same tension:</strong>
+      both duty types match, so the board ruled on this exact pairing.</span>
+    <span><span class="deft-key deft-key-related"></span><strong>Related tension:</strong>
+      only one duty type matches; the other duty differs, so these show how a type behaves
+      elsewhere rather than a ruling on this pairing.</span>
+  </p>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Case</th>
+          <th>Prevailing type</th>
+          <th>Yielding type</th>
+          <th>Relation to this case</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for group, rows_in_group, heading in [
+             ('same', same_rows, 'Same tension: both duty types match'),
+             ('related', related_rows, 'Related tension: one duty type matches')] %}
+        {% if rows_in_group %}
+        <tr class="deft-grp"><td colspan="4">{{ heading|safe }} ({{ rows_in_group|length }})</td></tr>
+        {% for t in rows_in_group %}
+        <tr class="deft-{{ group }}">
+          <td>
+            <a href="{{ url_for('cases.case_defeasibility', id=t.case_id) }}">{% if t.case_number %}{{ t.case_number }}{% else %}Case {{ t.case_id }}{% endif %}</a>
+            <div class="small text-muted">{{ t.title|truncate(46) }}</div>
+          </td>
+          <td class="deft-types"><span class="badge bg-success">{{ t.winner_type_display }}</span></td>
+          <td class="deft-types"><span class="badge bg-secondary">{{ t.loser_type_display }}</span></td>
+          <td class="small{% if group == 'related' %} text-muted{% endif %}">{{ t.relation }}</td>
+        </tr>
+        {% endfor %}
+        {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted small">No other committed case yet involves these duty types in a resolved tension.</p>
+  {% endif %}
+  {% if view.cross_case.rows %}
+  <p class="text-muted small mb-1 mt-3">Closest instance-level matches, ranked on the specific obligations
+    and contexts of this case:</p>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Case</th>
+          <th>Obligation that prevailed</th>
+          <th>Yielding obligation</th>
+          <th>Context (defeasibleUnder)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in view.cross_case.rows %}
+        {% for m in row.matches %}
+        <tr>
+          <td>
+            {% if loop.first %}
+            <a href="{{ url_for('cases.view_case', id=row.case_id) }}">{% if row.case_number %}{{ row.case_number }}{% else %}Case {{ row.case_id }}{% endif %}</a>
+            <div class="small text-muted">{{ row.title|truncate(46) }}</div>
+            {% endif %}
+          </td>
+          <td>{{ onto(m.winner, L, 'bg-success') }}</td>
+          <td>{{ onto(m.loser, L, 'bg-secondary') }}</td>
+          <td class="small">
+            {%- if m.contexts -%}
+              {%- for ctx in m.contexts -%}{{ onto(ctx, L) }}{% if not loop.last %}; {% endif %}{%- endfor -%}
+            {%- else -%}--{%- endif -%}
+          </td>
+        </tr>
+        {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% elif tp and tp.rows %}
+  <p class="text-muted small mt-2">No other committed case closely matches this exact pair of obligations yet.</p>
+  {% endif %}
+  {% endif %}
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/ontology-popovers.js') }}"></script>
+<script>
+    window.CASE_DEFEASIBILITY = {
+        ontserveWebUrl: "{{ ontserve_web_url }}",
+        textEntityLookup: {% if text_entity_lookup %}{{ text_entity_lookup|tojson }}{% else %}null{% endif %}
+    };
+</script>
+<script src="{{ url_for('static', filename='js/cases/case_defeasibility.js') }}"></script>
+{% endblock %}

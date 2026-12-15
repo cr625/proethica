@@ -2,6 +2,7 @@ import json
 import pytest
 from datetime import datetime
 from unittest.mock import MagicMock
+from app.models import db
 from app.models.world import World
 from app.models.scenario import Scenario
 
@@ -98,7 +99,7 @@ def test_view_world(client, create_test_world, monkeypatch):
             }
         }
 
-    from app.services.mcp_client import MCPClient
+    from app.services.ontserve.mcp_client import MCPClient
     monkeypatch.setattr(MCPClient, 'get_world_entities', mock_get_world_entities)
 
     response = client.get(f'/worlds/{world.id}')
@@ -206,10 +207,10 @@ def test_delete_world_with_scenarios(app, admin_client, create_test_world, creat
 
 
 # Case management routes tests
-def test_add_case(client, create_test_world):
+def test_add_case(admin_client, create_test_world):
     """Test the add_case route."""
     world = create_test_world()
-    response = client.post(f'/worlds/{world.id}/cases', json={
+    response = admin_client.post(f'/worlds/{world.id}/cases', json={
         'title': 'Test Case',
         'description': 'This is a test case',
         'decision': 'Test decision',
@@ -223,17 +224,16 @@ def test_add_case(client, create_test_world):
     assert data['message'] == 'Case added successfully'
     assert data['data']['title'] == 'Test Case'
 
-    world = World.query.get(world.id)
-    assert 'cases' in world.metadata
-    assert len(world.metadata['cases']) == 1
-    assert world.metadata['cases'][0]['title'] == 'Test Case'
-    assert world.metadata['cases'][0]['date'] == '2023-01-01'
+    db.session.refresh(world)
+    assert len(world.cases) == 1
+    assert world.cases[0]['title'] == 'Test Case'
+    assert world.cases[0]['date'] == '2023-01-01'
 
 
-def test_add_case_with_default_date(client, create_test_world):
+def test_add_case_with_default_date(admin_client, create_test_world):
     """Test the add_case route with default date."""
     world = create_test_world()
-    response = client.post(f'/worlds/{world.id}/cases', json={
+    response = admin_client.post(f'/worlds/{world.id}/cases', json={
         'title': 'Test Case',
         'description': 'This is a test case',
         'decision': 'Test decision',
@@ -244,39 +244,37 @@ def test_add_case_with_default_date(client, create_test_world):
     data = json.loads(response.data)
     assert data['success'] is True
 
-    world = World.query.get(world.id)
-    assert 'cases' in world.metadata
-    assert len(world.metadata['cases']) == 1
-    assert 'date' in world.metadata['cases'][0]
-    assert len(world.metadata['cases'][0]['date']) == 10
+    db.session.refresh(world)
+    assert len(world.cases) == 1
+    assert 'date' in world.cases[0]
+    assert len(world.cases[0]['date']) == 10
 
 
-def test_delete_case(client, create_test_world):
+def test_delete_case(admin_client, create_test_world):
     """Test the delete_case route."""
     world = create_test_world()
-    client.post(f'/worlds/{world.id}/cases', json={
+    admin_client.post(f'/worlds/{world.id}/cases', json={
         'title': 'Test Case',
         'description': 'This is a test case'
     })
-    response = client.delete(f'/worlds/{world.id}/cases/0')
+    response = admin_client.delete(f'/worlds/{world.id}/cases/0')
     assert response.status_code == 200
     data = json.loads(response.data)
     assert data['success'] is True
     assert data['message'] == 'Case deleted successfully'
 
-    world = World.query.get(world.id)
-    assert 'cases' in world.metadata
-    assert len(world.metadata['cases']) == 0
+    db.session.refresh(world)
+    assert len(world.cases) == 0
 
 
-def test_delete_case_invalid_index(client, create_test_world):
+def test_delete_case_invalid_index(admin_client, create_test_world):
     """Test the delete_case route with an invalid index."""
     world = create_test_world()
-    client.post(f'/worlds/{world.id}/cases', json={
+    admin_client.post(f'/worlds/{world.id}/cases', json={
         'title': 'Test Case',
         'description': 'This is a test case'
     })
-    response = client.delete(f'/worlds/{world.id}/cases/999')
+    response = admin_client.delete(f'/worlds/{world.id}/cases/999')
     assert response.status_code == 404
     data = json.loads(response.data)
     assert data['success'] is False
@@ -284,10 +282,10 @@ def test_delete_case_invalid_index(client, create_test_world):
 
 
 # Ruleset management routes tests
-def test_add_ruleset(client, create_test_world):
+def test_add_ruleset(admin_client, create_test_world):
     """Test the add_ruleset route."""
     world = create_test_world()
-    response = client.post(f'/worlds/{world.id}/rulesets', json={
+    response = admin_client.post(f'/worlds/{world.id}/rulesets', json={
         'name': 'Test Ruleset',
         'description': 'This is a test ruleset',
         'rules': [
@@ -301,41 +299,39 @@ def test_add_ruleset(client, create_test_world):
     assert data['message'] == 'Ruleset added successfully'
     assert data['data']['name'] == 'Test Ruleset'
 
-    world = World.query.get(world.id)
-    assert 'rulesets' in world.metadata
-    assert len(world.metadata['rulesets']) == 1
-    assert world.metadata['rulesets'][0]['name'] == 'Test Ruleset'
-    assert len(world.metadata['rulesets'][0]['rules']) == 2
+    db.session.refresh(world)
+    assert len(world.rulesets) == 1
+    assert world.rulesets[0]['name'] == 'Test Ruleset'
+    assert len(world.rulesets[0]['rules']) == 2
 
 
-def test_delete_ruleset(client, create_test_world):
+def test_delete_ruleset(admin_client, create_test_world):
     """Test the delete_ruleset route."""
     world = create_test_world()
-    client.post(f'/worlds/{world.id}/rulesets', json={
+    admin_client.post(f'/worlds/{world.id}/rulesets', json={
         'name': 'Test Ruleset',
         'description': 'This is a test ruleset',
         'rules': [{'id': 1, 'text': 'Rule 1'}]
     })
-    response = client.delete(f'/worlds/{world.id}/rulesets/0')
+    response = admin_client.delete(f'/worlds/{world.id}/rulesets/0')
     assert response.status_code == 200
     data = json.loads(response.data)
     assert data['success'] is True
     assert data['message'] == 'Ruleset deleted successfully'
 
-    world = World.query.get(world.id)
-    assert 'rulesets' in world.metadata
-    assert len(world.metadata['rulesets']) == 0
+    db.session.refresh(world)
+    assert len(world.rulesets) == 0
 
 
-def test_delete_ruleset_invalid_index(client, create_test_world):
+def test_delete_ruleset_invalid_index(admin_client, create_test_world):
     """Test the delete_ruleset route with an invalid index."""
     world = create_test_world()
-    client.post(f'/worlds/{world.id}/rulesets', json={
+    admin_client.post(f'/worlds/{world.id}/rulesets', json={
         'name': 'Test Ruleset',
         'description': 'This is a test ruleset',
         'rules': [{'id': 1, 'text': 'Rule 1'}]
     })
-    response = client.delete(f'/worlds/{world.id}/rulesets/999')
+    response = admin_client.delete(f'/worlds/{world.id}/rulesets/999')
     assert response.status_code == 404
     data = json.loads(response.data)
     assert data['success'] is False
@@ -347,7 +343,7 @@ def test_world_references(client, create_test_world, monkeypatch):
     """Test the world_references route."""
     world = create_test_world()
 
-    from app.services.mcp_client import MCPClient
+    from app.services.ontserve.mcp_client import MCPClient
     from app.services.zotero_client import ZoteroClient
 
     MCPClient._instance = None
@@ -373,7 +369,7 @@ def test_world_references_with_search(client, create_test_world, monkeypatch):
     """Test the world_references route with search query."""
     world = create_test_world()
 
-    from app.services.mcp_client import MCPClient
+    from app.services.ontserve.mcp_client import MCPClient
     from app.services.zotero_client import ZoteroClient
 
     MCPClient._instance = None

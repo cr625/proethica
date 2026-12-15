@@ -9,6 +9,8 @@ Handles board conclusion extraction with entity grounding:
 """
 
 import logging
+
+from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 from datetime import datetime
 from flask import jsonify, Response, stream_with_context
@@ -16,10 +18,10 @@ from flask import jsonify, Response, stream_with_context
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
 from app.utils.environment_auth import auth_required_for_llm
-from app.routes.scenario_pipeline.step4.config import STEP4_DEFAULT_MODEL
+from app.services.step4_synthesis.config import STEP4_DEFAULT_MODEL
 
-from app.services.conclusion_analyzer import ConclusionAnalyzer
-from app.services.entity_grounding_service import EntityGroundingService
+from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
+from app.services.entity.entity_grounding_service import EntityGroundingService
 
 logger = logging.getLogger(__name__)
 
@@ -308,9 +310,6 @@ def register_conclusion_routes(bp, get_all_case_entities):
         Now includes analytical conclusion generation (extensions, question responses, etc.)
         """
         import json
-
-        def sse_msg(data):
-            return f"data: {json.dumps(data)}\n\n"
 
         def generate():
             try:
@@ -621,6 +620,6 @@ def register_conclusion_routes(bp, get_all_case_entities):
                 logger.error(f"Streaming conclusions error: {e}")
                 import traceback
                 traceback.print_exc()
-                yield sse_msg({'stage': 'ERROR', 'progress': 100, 'messages': [f'Error: {str(e)}'], 'error': True})
+                yield sse_msg(stream_failure(e))
 
         return Response(stream_with_context(generate()), mimetype='text/event-stream')

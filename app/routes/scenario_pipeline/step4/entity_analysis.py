@@ -15,7 +15,7 @@ from flask import jsonify
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.environment_auth import auth_optional
 
-from app.routes.scenario_pipeline.step4.config import STEP4_SECTION_TYPE
+from app.services.step4_synthesis.config import STEP4_SECTION_TYPE
 
 logger = logging.getLogger(__name__)
 

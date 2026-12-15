@@ -1,18 +1,20 @@
 """
 Action Extractor for Enhanced Temporal Dynamics Pass
 
-Two-phase extraction for reliability:
-- Phase 1: Core action data (intentions, ethics, priorities, professional context)
-- Phase 2: Scenario metadata enrichment (motivations, tensions, stakes, alternatives)
+Single-pass extraction of core action data: intentions (DCEC double-effect), ethical
+context (obligations fulfilled/violated, principles, constraints),
+professional context, and the Event-Calculus fluent transitions (initiates/terminates).
 
-This split reduces timeout risk by making each LLM call smaller and faster.
+Scenario metadata (character motivation, dramatic tension, stakes, alternatives, learning
+moments) is not extracted here: that content is narrative gloss derivable on demand from
+the committed entities at scenario/lesson-generation time (competing obligations -> ethical
+tension, intention + role -> motivation, decision points + options -> alternatives).
 """
 
 from typing import Dict, List, Optional
 import logging
-import os
 
-from model_config import ModelConfig
+from app.services.prompt_style import STYLE_FORMATTING_LINE
 from datetime import datetime
 
 logger = logging.getLogger(__name__)
@@ -24,14 +26,13 @@ def extract_actions_with_metadata(
     case_id: int,
     llm_trace: List[Dict],
     facts_text: str = '',
-    discussion_text: str = ''
+    discussion_text: str = '',
+    state_labels: Optional[List[str]] = None,
+    document_labels: Optional[List[str]] = None,
 ) -> List[Dict]:
     """
-    Extract actions (volitional professional decisions) with rich metadata.
-
-    Uses two-phase extraction:
-    1. Phase 1: Core action data (faster, critical)
-    2. Phase 2: Scenario metadata enrichment (optional enhancement)
+    Extract actions (volitional professional decisions) with their core metadata
+    (intentions, ethics, professional context, fluent transitions).
 
     Args:
         narrative: Unified narrative from Stage 1
@@ -40,45 +41,34 @@ def extract_actions_with_metadata(
         llm_trace: List to append LLM interactions to
         facts_text: Raw facts section text (grounding context)
         discussion_text: Raw discussion section text (grounding context)
+        state_labels: The case's State individual labels (the closed list for initiates /
+            terminates; empty disables the closed-list check)
+        document_labels: The case's CaseDocument labels (the closed list for uses_documents;
+            empty leaves the field out of the prompt)
 
     Returns:
         List of action dictionaries with full metadata
     """
     logger.info(f"[Stage 3] Extracting actions for case {case_id}")
 
-    # Initialize Anthropic client
+    # Provider from the powerful tier (LLM_POWERFUL_REF or legacy tier).
     try:
-        import anthropic
-        api_key = os.getenv('ANTHROPIC_API_KEY')
-        if not api_key:
-            raise RuntimeError("ANTHROPIC_API_KEY not found in environment")
-        llm_client = anthropic.Anthropic(api_key=api_key, timeout=180.0, max_retries=2)
-        model_name = ModelConfig.get_claude_model('default')
-        logger.info(f"[Stage 3] Initialized Anthropic client with model {model_name}")
+        from app.services.llm.factory import get_tier_provider
+
+        provider = get_tier_provider('powerful')
+        model_name = provider.model
+        logger.info(f"[Stage 3] Initialized {provider.name} provider with model {model_name}")
     except Exception as e:
-        logger.error(f"[Stage 3] Failed to initialize LLM client: {e}")
-        raise RuntimeError(f"No LLM client available: {e}")
+        logger.error(f"[Stage 3] Failed to initialize LLM provider: {e}")
+        raise RuntimeError(f"No LLM provider available: {e}")
 
-    # Phase 1: Extract core actions
     actions = _extract_core_actions(
-        narrative, temporal_markers, case_id, llm_client, model_name, llm_trace,
-        facts_text=facts_text, discussion_text=discussion_text
+        narrative, temporal_markers, case_id, provider, model_name, llm_trace,
+        facts_text=facts_text, discussion_text=discussion_text, state_labels=state_labels,
+        document_labels=document_labels,
     )
-
-    if not actions:
-        logger.warning(f"[Stage 3] Phase 1 returned 0 actions, skipping Phase 2")
-        return []
-
-    logger.info(f"[Stage 3] Phase 1 complete: {len(actions)} core actions")
-
-    # Phase 2: Enrich with scenario metadata
-    enriched_actions = _enrich_with_scenario_metadata(
-        actions, narrative, case_id, llm_client, model_name, llm_trace
-    )
-
-    logger.info(f"[Stage 3] Phase 2 complete: {len(enriched_actions)} enriched actions")
-
-    return enriched_actions
+    logger.info(f"[Stage 3] Extracted {len(actions)} actions")
+    return actions
 
 
 def _call_llm_with_streaming(
@@ -98,15 +88,19 @@ def _call_llm_with_streaming(
     """
     logger.info(f"[Stage 3] {phase} - LLM streaming call")
 
-    with llm_client.messages.stream(
-        model=model_name,
-        max_tokens=8000,
-        temperature=0.7,
-        messages=[{"role": "user", "content": prompt}]
-    ) as stream:
-        response = stream.get_final_message()
+    # stream_complete keeps the adapter budget floor / temperature gates;
+    # 8000 stays the requested budget for non-thinking models. A raw
+    # vendor client is still accepted and wrapped, for injected fakes.
+    from app.services.llm.anthropic_provider import AnthropicProvider
+    from app.services.llm.protocol import BaseLLMProvider
 
-    return response.content[0].text, response
+    provider = llm_client if isinstance(llm_client, BaseLLMProvider) else (
+        AnthropicProvider(model=model_name, client=llm_client))
+    response = provider.stream_complete(
+        messages=[{"role": "user", "content": prompt}],
+        max_tokens=8000, temperature=None, model=model_name,
+    )
+    return response.text, response
 
 
 def _extract_core_actions(
@@ -117,7 +111,9 @@ def _extract_core_actions(
     model_name: str,
     llm_trace: List[Dict],
     facts_text: str = '',
-    discussion_text: str = ''
+    discussion_text: str = '',
+    state_labels: Optional[List[str]] = None,
+    document_labels: Optional[List[str]] = None,
 ) -> List[Dict]:
     """
     Phase 1: Extract core action data (no scenario metadata).
@@ -125,7 +121,8 @@ def _extract_core_actions(
     Includes raw case text for grounding when narrative summary is available,
     and as primary source when narrative summary is missing or degraded.
     """
-    prompt = _build_phase1_prompt(narrative, temporal_markers, facts_text, discussion_text)
+    prompt = _build_phase1_prompt(narrative, temporal_markers, facts_text, discussion_text,
+                                  state_labels=state_labels, document_labels=document_labels)
     logger.info(f"[Stage 3] Phase 1 prompt length: {len(prompt)} chars")
 
     trace_entry = {
@@ -143,9 +140,14 @@ def _extract_core_actions(
 
         trace_entry['response'] = response_text
 
-        # Parse response
+        # Parse response, then the post-parse checks: a Board normative sentence
+        # routes an action to modality "prescribed"; initiates / terminates are validated
+        # against the case State labels and may not name another happening.
         actions = _parse_action_response(response_text)
-        trace_entry['parsed_output'] = {'action_count': len(actions)}
+        from app.services.temporal_dynamics.utils.happening_checks import finalize_actions
+        actions, check_report = finalize_actions(actions, discussion_text, state_labels)
+        trace_entry['parsed_output'] = {'action_count': len(actions),
+                                        'fluent_links_dropped': check_report}
 
         # Token usage
         if hasattr(response, 'usage'):
@@ -172,74 +174,26 @@ def _extract_core_actions(
         llm_trace.append(trace_entry)
 
 
-def _enrich_with_scenario_metadata(
-    actions: List[Dict],
-    narrative: Dict,
-    case_id: int,
-    llm_client,
-    model_name: str,
-    llm_trace: List[Dict]
-) -> List[Dict]:
-    """
-    Phase 2: Enrich actions with scenario metadata.
-
-    This is optional enhancement - if it fails, we still have core actions.
-    """
-    prompt = _build_phase2_prompt(actions, narrative)
-
-    trace_entry = {
-        'stage': 'action_extraction',
-        'phase': 'phase2_scenario',
-        'timestamp': datetime.utcnow().isoformat(),
-        'prompt': prompt,
-        'model': model_name,
-    }
-
-    try:
-        response_text, response = _call_llm_with_streaming(
-            llm_client, model_name, prompt, "Phase 2", case_id
-        )
-
-        trace_entry['response'] = response_text
-
-        # Parse enrichment
-        enrichments = _parse_enrichment_response(response_text)
-        trace_entry['parsed_output'] = {'enrichment_count': len(enrichments)}
-
-        # Token usage
-        if hasattr(response, 'usage'):
-            trace_entry['tokens'] = {
-                'input_tokens': response.usage.input_tokens,
-                'output_tokens': response.usage.output_tokens,
-                'total_tokens': response.usage.input_tokens + response.usage.output_tokens
-            }
-
-        # Merge enrichments into actions
-        enriched = _merge_enrichments(actions, enrichments)
-        logger.info(f"[Stage 3] Phase 2: Enriched {len(enriched)} actions with scenario metadata")
-
-        return enriched
-
-    except Exception as e:
-        logger.warning(f"[Stage 3] Phase 2 failed: {e} - returning core actions without enrichment")
-        trace_entry['error'] = str(e)
-        trace_entry['warning'] = 'Enrichment failed - using core actions only'
-
-        # Add empty scenario_metadata to each action
-        for action in actions:
-            if 'scenario_metadata' not in action:
-                action['scenario_metadata'] = {}
-
-        return actions
-
-    finally:
-        trace_entry['end_timestamp'] = datetime.utcnow().isoformat()
-        llm_trace.append(trace_entry)
-
-
 def _build_phase1_prompt(narrative: Dict, temporal_markers: Dict,
-                         facts_text: str = '', discussion_text: str = '') -> str:
+                         facts_text: str = '', discussion_text: str = '',
+                         state_labels: Optional[List[str]] = None,
+                         document_labels: Optional[List[str]] = None) -> str:
     """Build Phase 1 prompt - core action extraction with source text grounding."""
+    from app.services.temporal_dynamics.utils.happening_checks import state_label_block
+    state_block = state_label_block(state_labels)
+    # The case's documents (proeth:CaseDocument from the resources pass): the closed list
+    # uses_documents names from. Without documents the field stays out of the prompt.
+    documents = [d for d in (document_labels or []) if str(d).strip()]
+    document_block = ""
+    document_field = ""
+    document_example = ""
+    if documents:
+        document_example = ',\n    "uses_documents": []'
+        document_block = ("\n\nCASE DOCUMENTS (the reports, data, drawings, and photographs of the case "
+                          "events; name them exactly as listed):\n"
+                          + "\n".join(f"- {d}" for d in documents))
+        document_field = ("\n14. uses_documents: the CASE DOCUMENTS above that this action consults, "
+                          "produces, or relies on, named exactly as listed. Empty list if none.")
 
     temporal_context = ""
     if temporal_markers.get('absolute'):
@@ -276,19 +230,87 @@ COMPETING PRIORITIES:
 {chr(10).join(f"- {cp}" for cp in competing)}
 """
 
+    # Ontology-sourced definition anchor + typing boundary (disjointness + scope-note individuation),
+    # single-sourced from the ontology via concept_ontology_slots so the live Step-3 typing matches the
+    # other components. concept_ontology_slots reads the ontology TTL/SHACL files, so it works without a
+    # Flask app context (this extractor runs inside the context-free LangGraph pipeline). action_definition
+    # is the same {{ action_definition }} block the seeded actions prompt renders (iao:0000115 + the 116
+    # extraction framing, citation-trimmed at injection).
+    from app.services.prompt_variable_resolver import concept_ontology_slots
+    _slots = concept_ontology_slots('actions', 'all')
+    definition_block = (_slots.get('action_definition') or '').strip()
+    typing_block = "\n".join(s for s in (_slots.get('action_boundary'), _slots.get('action_individuation')) if s).strip()
+    # The same {{ action_schema }} block the seeded actions prompt renders: the per-case field
+    # contract read from the SHACL ActionPropertyShape (PropertyShape-only; Action deliberately
+    # has no DefinitionShape).
+    schema_block = (_slots.get('action_schema') or '').strip()
+    # Shared cross-component extraction directives (no-fabrication, actor-scope, quote fidelity),
+    # the same {{ pass_directive }} block every other component prompt renders, so actions
+    # receive them too.
+    directives_block = (_slots.get('pass_directive') or '').strip()
+
     return f"""Extract ACTIONS (volitional professional decisions) from this ethics case.
 {source_text_section}{narrative_section}{temporal_context}
 
+{definition_block}
+
+TYPING (rules the ontology enforces):
+{typing_block}
+
+EXTRACTION DIRECTIVES (shared across components):
+{directives_block}
+
+{schema_block}
+
+{state_block}{document_block}
+
 For each ACTION, extract:
-1. label: Concise name (3-5 words)
-2. description: 1-2 sentences
+1. label: A SHORT, GENERAL action name of AT MOST 4 words. Name the KIND of action,
+   not the case scenario: write "Advisory Recommendation", NOT "Advising City on
+   Projects Generating Personal Commissions"; write "Task Assignment", NOT "Assigning
+   Complex Bridge Analysis to Inexperienced Intern". All case-specific detail (who,
+   what, where, conditions) goes in description / agent / temporal_marker below, never
+   in the label. The label becomes the action's entity URI, so keep it terse and reusable.
+2. description: 1-2 sentences (put the case-specific detail HERE)
 3. agent: Person and role
 4. temporal_marker: When it occurred
 5. source_section: "facts" or "discussion"
-6. intention: {{mental_state, intended_outcome, foreseen_unintended_effects, agent_knowledge}}
-7. ethical_context: {{obligations_fulfilled, obligations_violated, guiding_principles, active_constraints, competing_obligations}}
-8. competing_priorities: {{has_tradeoffs, priority_conflict, conflicting_factors, resolution_reasoning}}
-9. professional_context: {{within_competence, required_capabilities, required_resources}}
+6. intention: {{mental_state, intended_outcome, foreseen_unintended_effects}}
+7. ethical_context: {{obligations_fulfilled, obligations_violated, guiding_principles}}. Name
+   the obligations and principles using the SAME names they carry elsewhere in the case
+   (the obligation/principle individuals already extracted), not fresh paraphrases: these
+   are resolved downstream to those actual individuals (Action fulfillsObligation /
+   violatesObligation / guidedByPrinciple edges). Do NOT list constraints or competing
+   obligation pairs here; constraint activation is carried by the State an action
+   initiates, and obligation competition by the case's defeasibility edges.
+   Each guiding_principles entry must name a Principle extracted for this case (a label
+   match to one of the case's principle individuals). When an extracted principle
+   plausibly guided the action, name it here; most deliberate professional actions are
+   guided by at least one of the case's principles. A motive, goal, or adverb such as
+   "Speed", "Efficiency", or "Meeting the deadline" is NOT a principle and is invalid
+   here; use an empty list only when no extracted principle applies.
+8. professional_context: {{within_competence, required_capabilities}}
+9. initiates: list of STATES (fluents) this action brings into holding. In the Event
+   Calculus (Kowalski & Sergot 1986; Berreby et al. 2017) a happening initiates a fluent
+   that then holds until terminated. Name the conditions/states that become true because
+   of this action (for example "Conflict of Interest", "Public Safety Risk Disclosed"),
+   using the same state names used elsewhere in the case. Empty list if it changes no state.
+10. terminates: list of STATES (fluents) this action ends (conditions that stop holding).
+    Empty list if none. An action must not terminate a state it initiates: never list the
+    same state in both initiates and terminates; if a state would appear in both, keep it
+    only in initiates.
+11. temporal_extent: "instant" if the action is a point occurrence, "interval" if it
+    extends over a period. This anchors the action in OWL-Time; temporal_marker stays the
+    textual when.
+12. text_references: verbatim quotes from the CASE FACTS / CASE DISCUSSION text grounding
+    this action. Each must be an EXACT contiguous span copied from the case text (not the
+    narrative summary); never paraphrase, summarize, or stitch fragments together.
+13. modality: "performed" when the case narrates the agent doing (or omitting) the act;
+    "prescribed" when the act is one the Board says the agent must, must not, or cannot
+    ethically do (a holding stated in the discussion, e.g. "cannot ethically acquiesce"),
+    not something the case narrates as done. A prescribed act carries no performed
+    temporal_marker (never "present" or "ongoing"); give it the holding's temporal frame
+    or leave temporal_marker empty.{document_field}
 
 Return JSON:
 ```json
@@ -298,106 +320,35 @@ Return JSON:
     "description": "Engineer assigned complex task to intern",
     "agent": "John Smith (Senior Engineer)",
     "temporal_marker": "Month 3",
+    "modality": "performed",
     "source_section": "facts",
     "intention": {{
       "mental_state": "deliberate",
       "intended_outcome": "Meet deadline",
-      "foreseen_unintended_effects": ["Quality risk"],
-      "agent_knowledge": "Knew intern lacked experience"
+      "foreseen_unintended_effects": ["Quality risk"]
     }},
     "ethical_context": {{
       "obligations_fulfilled": [],
       "obligations_violated": ["Competence", "Supervision"],
-      "guiding_principles": ["Efficiency"],
-      "active_constraints": ["Registration"],
-      "competing_obligations": [{{"obligation_1": "Deadline", "obligation_2": "Quality", "resolution": "Chose deadline"}}]
-    }},
-    "competing_priorities": {{
-      "has_tradeoffs": true,
-      "priority_conflict": "Urgency vs Competence",
-      "conflicting_factors": ["Time", "Quality"],
-      "resolution_reasoning": "Deadline prioritized"
+      "guiding_principles": ["Loyalty Principle"]
     }},
     "professional_context": {{
       "within_competence": true,
-      "required_capabilities": ["Engineering judgment"],
-      "required_resources": ["Specifications"]
-    }}
+      "required_capabilities": ["Engineering judgment"]
+    }},
+    "initiates": ["Quality Risk State"],
+    "terminates": [],
+    "temporal_extent": "instant",
+    "text_references": ["assigned the complex bridge analysis to the intern"]{document_example}
   }}
 ]}}
 ```
 
-Only extract volitional decisions, not occurrences/events. Be specific with obligations and principles.
+Only extract volitional decisions, not occurrences/events. An omission, a required or expected act not performed, is extractable as an Action when the case treats the non-performance as the agent's conduct. Be specific with obligations and principles.
+
+{STYLE_FORMATTING_LINE}
 
 JSON:"""
-
-
-def _build_phase2_prompt(actions: List[Dict], narrative: Dict) -> str:
-    """Build Phase 2 prompt - scenario metadata enrichment."""
-
-    # Summarize actions for context
-    action_summaries = []
-    for i, action in enumerate(actions):
-        action_summaries.append(f"{i+1}. {action.get('label', 'Unknown')}: {action.get('description', '')}")
-
-    return f"""Enrich these extracted actions with scenario metadata for teaching scenarios.
-
-CASE NARRATIVE:
-{narrative.get('unified_timeline_summary', '')}
-
-EXTRACTED ACTIONS:
-{chr(10).join(action_summaries)}
-
-For each action (by number), provide scenario_metadata:
-- character_motivation: Why did the agent take this action?
-- ethical_tension: What competing values created tension?
-- decision_significance: Key learning point for ethics education
-- narrative_role: "inciting_incident", "rising_action", "climax", "falling_action", or "resolution"
-- stakes: What's at risk? What could go wrong?
-- is_decision_point: true/false - Could the story branch here?
-- alternative_actions: 2-3 other realistic choices
-- consequences_if_alternative: What would have happened for each alternative
-
-Return JSON:
-```json
-{{"enrichments": [
-  {{
-    "action_index": 1,
-    "scenario_metadata": {{
-      "character_motivation": "Felt deadline pressure",
-      "ethical_tension": "Professional duty vs organizational pressure",
-      "decision_significance": "Teaching moment about delegation limits",
-      "narrative_role": "inciting_incident",
-      "stakes": "Design quality, public safety",
-      "is_decision_point": true,
-      "alternative_actions": ["Decline assignment", "Request extension"],
-      "consequences_if_alternative": ["Management pushback", "Timeline impact"]
-    }}
-  }}
-]}}
-```
-
-JSON:"""
-
-
-def _merge_enrichments(actions: List[Dict], enrichments: List[Dict]) -> List[Dict]:
-    """Merge scenario metadata enrichments into actions."""
-
-    # Build index map
-    enrichment_map = {}
-    for e in enrichments:
-        idx = e.get('action_index', 0)
-        if idx > 0:
-            enrichment_map[idx - 1] = e.get('scenario_metadata', {})
-
-    # Merge
-    for i, action in enumerate(actions):
-        if i in enrichment_map:
-            action['scenario_metadata'] = enrichment_map[i]
-        else:
-            action['scenario_metadata'] = {}
-
-    return actions
 
 
 def _parse_action_response(response_text: str) -> List[Dict]:
@@ -416,18 +367,3 @@ def _parse_action_response(response_text: str) -> List[Dict]:
     actions = result.get('actions', [])
     logger.info(f"[Stage 3] Parsed {len(actions)} actions")
     return actions
-
-
-def _parse_enrichment_response(response_text: str) -> List[Dict]:
-    """Parse Phase 2 enrichment response using shared JSON parser."""
-    from app.utils.llm_json_utils import parse_json_object
-
-    if not response_text or not response_text.strip():
-        return []
-
-    result = parse_json_object(response_text, context="action_enrichment")
-    if result is None:
-        logger.warning("[Stage 3] Enrichment parsing failed")
-        return []
-
-    return result.get('enrichments', [])

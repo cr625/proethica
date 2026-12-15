@@ -1,0 +1,23 @@
+/* Improve readability of case content, especially facts section */
+[data-extraction-style="true"] .card-body {
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+[data-extraction-style="true"] .card-body > p {
+    text-align: justify;
+    hyphens: auto;
+    word-spacing: 0.05em;
+}
+
+/* Entity link emphasis */
+.entity-link {
+    box-shadow: 0 1px 4px rgba(13, 110, 253, 0.25);
+    transition: all 0.2s;
+}
+.entity-link:hover {
+    box-shadow: 0 3px 8px rgba(13, 110, 253, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Entity popover styles come from the shared css/ontology-labels.css,
+   linked by the template alongside this file. Do not duplicate them here. */

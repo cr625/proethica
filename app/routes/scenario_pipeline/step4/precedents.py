@@ -12,6 +12,8 @@ records so downstream tools can link to the full case text.
 
 import json as json_mod
 import logging
+
+from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 from datetime import datetime
 
@@ -21,84 +23,16 @@ from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
 from app.utils.llm_json_utils import parse_json_response
 from app.utils.environment_auth import auth_required_for_llm
-from app.routes.scenario_pipeline.step4.config import (
+from app.services.step4_synthesis.config import (
     STEP4_SECTION_TYPE, STEP4_DEFAULT_MODEL,
 )
 
+from app.services.step4_synthesis.precedents import (
+    CITATION_TREATMENTS as CITATION_TREATMENTS, _treatments_block as _treatments_block,
+    _precedent_llm_text, _update_cited_cases, build_precedent_prompt, normalize_precedents,
+)
+
 logger = logging.getLogger(__name__)
-
-
-# ---------------------------------------------------------------------------
-# Prompt
-# ---------------------------------------------------------------------------
-
-PRECEDENT_EXTRACTION_PROMPT = """You are analyzing an ethics case from the NSPE Board of Ethical Review (BER).
-Identify ALL prior cases, decisions, or rulings cited by the board in their discussion.
-
-CASE TEXT:
-{case_text}
-
-For each cited case, extract:
-1. caseCitation: The exact citation as it appears in the text (e.g., "BER Case 94-8", "Case No. 85-3")
-2. caseNumber: Normalized case number (e.g., "94-8", "85-3")
-3. citationContext: A 1-2 sentence summary of WHY the board cited this case -- what point it supports
-4. citationType: One of: "supporting" (cited to support the current analysis), "distinguishing" (cited to show how the current case differs), "analogizing" (cited as a parallel situation), "overruling" (cited as being superseded)
-5. principleEstablished: The key principle, holding, or precedent that the cited case establishes
-6. relevantExcerpts: Array of objects with "section" (facts/discussion/question/conclusion) and "text" (the exact passage where the citation appears, up to 200 characters)
-
-Return a JSON array. If no prior cases are cited, return an empty array [].
-
-Example output:
-[
-  {{
-    "caseCitation": "BER Case 94-8",
-    "caseNumber": "94-8",
-    "citationContext": "The Board cited this case to establish that engineers must have an objective basis to assess another engineer's competency before delegating work.",
-    "citationType": "supporting",
-    "principleEstablished": "Engineers must verify that colleagues have sufficient education, experience, and training before delegating professional responsibilities.",
-    "relevantExcerpts": [
-      {{"section": "discussion", "text": "In BER Case 94-8, Engineer A, a professional engineer, was working with..."}}
-    ]
-  }}
-]
-
-Respond ONLY with the JSON array, no other text."""
-
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def _update_cited_cases(case_id: int, precedents: list):
-    """Update case_precedent_features with cited case numbers from extraction."""
-    from app.models import CasePrecedentFeatures
-
-    if not precedents:
-        return
-
-    case_numbers = [p.get('caseNumber', '') for p in precedents if p.get('caseNumber')]
-    case_ids = [p.get('internalCaseId') for p in precedents if p.get('internalCaseId')]
-
-    try:
-        features = CasePrecedentFeatures.query.filter_by(case_id=case_id).first()
-        if features:
-            features.cited_case_numbers = case_numbers
-            features.cited_case_ids = case_ids if case_ids else None
-        else:
-            features = CasePrecedentFeatures(
-                case_id=case_id,
-                cited_case_numbers=case_numbers,
-                cited_case_ids=case_ids if case_ids else None,
-                outcome_type='unclear',
-                outcome_confidence=0.0,
-                outcome_reasoning='',
-                extraction_method='precedent_extraction'
-            )
-            db.session.add(features)
-        db.session.commit()
-    except Exception as e:
-        logger.error(f"Error updating cited cases for case {case_id}: {e}")
-        db.session.rollback()
 
 
 # ---------------------------------------------------------------------------
@@ -116,9 +50,6 @@ def register_precedent_routes(bp):
     @auth_required_for_llm
     def extract_precedents_streaming(case_id):
         """Extract precedent case references with SSE streaming for real-time progress."""
-
-        def sse_msg(data):
-            return f"data: {json_mod.dumps(data)}\n\n"
 
         def generate():
             try:
@@ -151,17 +82,11 @@ def register_precedent_routes(bp):
                 yield sse_msg({'stage': 'PREPARED', 'progress': 15, 'messages': [f'Prepared {len(case_text_parts)} case sections for analysis']})
 
                 # Build prompt
-                prompt = PRECEDENT_EXTRACTION_PROMPT.format(case_text=case_text)
+                prompt = build_precedent_prompt(case_text)
                 yield sse_msg({'stage': 'PROMPTING', 'progress': 25, 'messages': ['Sending to LLM for precedent analysis...']})
 
                 # Call LLM
-                response = llm_client.messages.create(
-                    model=STEP4_DEFAULT_MODEL,
-                    max_tokens=4096,
-                    temperature=0.1,
-                    messages=[{'role': 'user', 'content': prompt}]
-                )
-                raw_response = response.content[0].text
+                raw_response = _precedent_llm_text(llm_client, prompt)
                 yield sse_msg({'stage': 'RECEIVED', 'progress': 60, 'messages': ['LLM response received, parsing...']})
 
                 # Parse JSON response
@@ -172,6 +97,7 @@ def register_precedent_routes(bp):
                                    'messages': ['Failed to parse LLM response as JSON'], 'error': True})
                     return
 
+                precedents = normalize_precedents(precedents)
                 yield sse_msg({'stage': 'PARSED', 'progress': 70,
                                'messages': [f'Found {len(precedents)} cited precedent cases']})
 
@@ -181,7 +107,11 @@ def register_precedent_routes(bp):
                     if case_number:
                         try:
                             resolved = Document.query.filter(
-                                Document.doc_metadata['case_number'].astext == case_number
+                                Document.doc_metadata['case_number'].astext == case_number,
+                                # Shadow-gate clones share the gold's case_number; a
+                                # precedent must never bind to a shadow document
+                                # (deleted at shadow-cleanup -> dangling internalCaseId).
+                                Document.doc_metadata['shadow_of'].astext.is_(None)
                             ).first()
                             if resolved:
                                 p['internalCaseId'] = resolved.id
@@ -207,6 +137,7 @@ def register_precedent_routes(bp):
                         entity_type='precedent_references',
                         entity_label=p.get('caseCitation', 'Unknown Case'),
                         entity_definition=p.get('citationContext', ''),
+                        extraction_model=STEP4_DEFAULT_MODEL,
                         rdf_json_ld={
                             '@type': 'proeth-case:PrecedentCaseReference',
                             'caseCitation': p.get('caseCitation', ''),
@@ -282,7 +213,7 @@ def register_precedent_routes(bp):
                 logger.error(f"Streaming precedents error: {e}")
                 import traceback
                 traceback.print_exc()
-                yield sse_msg({'stage': 'ERROR', 'progress': 100, 'messages': [f'Error: {str(e)}'], 'error': True})
+                yield sse_msg(stream_failure(e))
 
         return Response(stream_with_context(generate()), mimetype='text/event-stream')
 
@@ -314,21 +245,16 @@ def register_precedent_routes(bp):
                 return jsonify({'success': False, 'error': 'No case sections found'}), 400
 
             case_text = '\n\n'.join(case_text_parts)
-            prompt = PRECEDENT_EXTRACTION_PROMPT.format(case_text=case_text)
+            prompt = build_precedent_prompt(case_text)
 
             # Call LLM
-            response = llm_client.messages.create(
-                model=STEP4_DEFAULT_MODEL,
-                max_tokens=4096,
-                temperature=0.1,
-                messages=[{'role': 'user', 'content': prompt}]
-            )
-            raw_response = response.content[0].text
+            raw_response = _precedent_llm_text(llm_client, prompt)
 
             # Parse
             precedents = parse_json_response(raw_response, context="precedent_extraction")
             if precedents is None:
                 precedents = []
+            precedents = normalize_precedents(precedents)
 
             # Resolve + store
             session_id = str(uuid.uuid4())
@@ -337,7 +263,11 @@ def register_precedent_routes(bp):
                 if case_number:
                     try:
                         resolved = Document.query.filter(
-                            Document.doc_metadata['case_number'].astext == case_number
+                            Document.doc_metadata['case_number'].astext == case_number,
+                            # Shadow-gate clones share the gold's case_number; a
+                            # precedent must never bind to a shadow document
+                            # (deleted at shadow-cleanup -> dangling internalCaseId).
+                            Document.doc_metadata['shadow_of'].astext.is_(None)
                         ).first()
                         p['internalCaseId'] = resolved.id if resolved else None
                         p['resolved'] = resolved is not None
@@ -353,6 +283,7 @@ def register_precedent_routes(bp):
                     entity_type='precedent_references',
                     entity_label=p.get('caseCitation', 'Unknown Case'),
                     entity_definition=p.get('citationContext', ''),
+                    extraction_model=STEP4_DEFAULT_MODEL,
                     rdf_json_ld={
                         '@type': 'proeth-case:PrecedentCaseReference',
                         'caseCitation': p.get('caseCitation', ''),
