@@ -8,8 +8,10 @@ Use Python 3.12 or later, PostgreSQL with the matching pgvector extension, and R
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m nltk.downloader punkt punkt_tab stopwords
+(umask 022 && python -m nltk.downloader punkt punkt_tab stopwords)
 ```
+
+NLTK refuses to load data from a directory that other accounts can write to. The `umask 022` keeps the downloaded data private to its owner. For an existing data directory that is group-writable, run `chmod -R go-w ~/nltk_data` and download the three packages again.
 
 ## Restore the application data
 
