@@ -717,8 +717,15 @@ case:Constraint_C a proeth-core:Constraint ;
 @pytest.mark.llm
 class TestRealLLMIntegration:
     """End-to-end test against a real Anthropic client. Requires
-    ANTHROPIC_API_KEY. Run with: pytest -m llm tests/extraction/test_defeasibility_edges.py
+    ANTHROPIC_API_KEY and the active 'defeasibility_edges' template in the
+    development database. Run with: pytest -m llm tests/extraction/test_defeasibility_edges.py
     """
+
+    @pytest.fixture(autouse=True)
+    def _stub_def_template(self):
+        """Overrides the module-level stub: the live call sends the prompt the
+        pipeline sends, rendered from the database template."""
+        yield
 
     @pytest.fixture(autouse=True)
     def _flask_app_context(self):
