@@ -115,6 +115,15 @@ class TestFooterNote:
             assert NSPE_NOTE in _text(str(note))
             assert "Licensed under the" in note.find_next_sibling("p").get_text(" ", strip=True)
 
+    def test_footer_links_to_the_issue_tracker(self, monkeypatch):
+        monkeypatch.setenv("TEST_DATABASE_URL", "sqlite://")
+        navigation = {"selected": None, "domains": [], "selected_id": None}
+        with create_app("testing").test_request_context():
+            html = render_template("base.html", get_domain_navigation=lambda: navigation)
+
+        footer = BeautifulSoup(html, "html.parser").select_one(".footer")
+        assert footer.select_one('a[href="https://github.com/cr625/proethica/issues"]') is not None
+
 
 class TestCaseAttribution:
 

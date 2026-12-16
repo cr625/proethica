@@ -23,7 +23,6 @@ class Config:
     ENABLE_ONTOLOGY_DRIVEN_LANGEXTRACT = True
     MOCK_LLM_ENABLED = False
     MONITOR_ENABLED = True
-    ANONYMOUS_MODE = False
     VALIDATION_STUDY_OPEN = False
     ALERT_EMAIL_ENABLED = False
     ALERT_SMTP_PORT = 587
@@ -115,7 +114,6 @@ def configure_app(app, config_name, default_config_name):
         "ENABLE_ONTOLOGY_DRIVEN_LANGEXTRACT",
         "MOCK_LLM_ENABLED",
         "MONITOR_ENABLED",
-        "ANONYMOUS_MODE",
         "VALIDATION_STUDY_OPEN",
         "ALERT_EMAIL_ENABLED",
     ):
@@ -125,7 +123,6 @@ def configure_app(app, config_name, default_config_name):
         app.config[key] = int(os.environ.get(key, app.config[key]))
 
     if app.testing:
-        app.config["ANONYMOUS_MODE"] = False
         app.config["VALIDATION_STUDY_OPEN"] = True
     if app.config["ENVIRONMENT"] == "production":
         if app.config["SECRET_KEY"].strip() in {

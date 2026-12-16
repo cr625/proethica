@@ -109,5 +109,10 @@ def test_login_redirects_only_within_the_site(app, next_page, expected):
     assert response.location == expected
 
 
+def test_login_page_names_the_account_contact(client):
+    body = client.get("/auth/login").get_data(as_text=True)
+    assert "mailto:cr625@drexel.edu" in body
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__]))

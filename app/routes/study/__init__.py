@@ -41,13 +41,7 @@ register_flow_demo_routes(study_bp)
 @study_bp.before_request
 def _gate_study_routes():
     """
-    Withhold or close the validation-study routes.
-
-    Under ANONYMOUS_MODE every study route renders the neutral withheld notice:
-    the consent documents (`_info_sheet_v2.html`, `_info_sheet_v3_prolific.html`)
-    and the completion page name the investigators and the reviewing IRB, and
-    their wording is bound to the approved protocol, so the routes are made
-    unreachable instead of the documents being edited.
+    Close the validation-study routes.
 
     When VALIDATION_STUDY_OPEN is false, the participant routes render the
     closed-study page (HTTP 410 for submissions and API calls), so no new
@@ -55,8 +49,6 @@ def _gate_study_routes():
     exports remain available.
     """
     from flask import current_app
-    if current_app.config.get('ANONYMOUS_MODE', False):
-        return render_template('withheld.html'), 404
     if current_app.config.get('VALIDATION_STUDY_OPEN', False):
         return None
     if (request.endpoint or '').startswith('study.admin_'):
