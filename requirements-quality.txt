@@ -2,6 +2,6 @@ ruff==0.16.1
 mypy==2.3.0
 # Typed dependencies used by the modules checked in CI.
 Flask==3.1.3
-Werkzeug==3.1.8
+Werkzeug==3.1.9
 SQLAlchemy==2.0.51
 alembic==1.19.0
