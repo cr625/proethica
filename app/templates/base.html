@@ -270,7 +270,8 @@
 
         <div class="footer">
             {% from 'macros/_nspe_notice.html' import nspe_note %}
-            {% if domain_nav.selected and domain_nav.selected.name == 'Engineering' %}
+            {% if request.blueprint in ('cases', 'precedents')
+                  and domain_nav.selected and domain_nav.selected.name == 'Engineering' %}
             {{ nspe_note() }}
             {% endif %}
             <p>&copy; Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>

@@ -12,4 +12,4 @@ On the case page you can read the Facts, Questions, Code references, Discussion,
 
 ## Attribution
 
-Follow the source attribution beneath the opinion to read the publication on nspe.org. In the Engineering domain, the footer includes the NSPE attribution and reprinting statement. Select **Full NSPE note** for the Board's description of the scope and purpose of its opinions. [Browsing Cases](browsing-cases.md)
+Follow the source attribution beneath the opinion to read the publication on nspe.org. In the Engineering domain, the footer of the case pages includes the NSPE attribution and reprinting statement. Select **Full NSPE note** for the Board's description of the scope and purpose of its opinions. [Browsing Cases](browsing-cases.md)

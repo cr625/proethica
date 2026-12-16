@@ -4,7 +4,7 @@ NSPE reuse notice.
 NSPE permits reprinting a Board of Ethical Review opinion provided that its
 NOTE statement is included before or after the text of the case, with
 attribution to the Board. The shared macros in macros/_nspe_notice.html carry
-the NOTE in the site footer while the Engineering world is selected
+the NOTE in the footer of the pages under /cases/ while the Engineering world is selected
 (nspe_note), and the attribution line of a case on the case view directly
 after the opinion text, for a case whose stored source is a page on nspe.org
 (nspe_attribution).
@@ -95,8 +95,11 @@ class TestFooterNote:
         assert '<div class="collapse d-print-block" id="nspe-note-full">' in html
         assert re.search(r'<button[^>]*class="[^"]*\bd-print-none\b[^"]*"[^>]*data-bs-toggle="collapse"', html)
 
+    @pytest.mark.parametrize("path", ["/cases/", "/cases/7", "/cases/precedents/", "/", "/docs/"])
     @pytest.mark.parametrize("domain_name", ["Engineering", "Medicine", None])
-    def test_footer_carries_the_note_for_the_engineering_world(self, domain_name, monkeypatch):
+    def test_footer_carries_the_note_on_case_pages_for_the_engineering_world(
+        self, domain_name, path, monkeypatch
+    ):
         monkeypatch.setenv("TEST_DATABASE_URL", "sqlite://")
         domain = {"name": domain_name, "id": 1} if domain_name else None
         navigation = {
@@ -104,13 +107,14 @@ class TestFooterNote:
             "domains": [domain] if domain else [],
             "selected_id": 1 if domain else None,
         }
-        with create_app("testing").test_request_context():
+        with create_app("testing").test_request_context(path):
             html = render_template("base.html", get_domain_navigation=lambda: navigation)
 
         footer = BeautifulSoup(html, "html.parser").select_one(".footer")
         assert footer is not None
         note = footer.select_one(".nspe-note")
-        assert (note is not None) == (domain_name == "Engineering")
+        on_case_page = path.startswith("/cases/")
+        assert (note is not None) == (on_case_page and domain_name == "Engineering")
         if note is not None:
             assert NSPE_NOTE in _text(str(note))
             assert "Licensed under the" in note.find_next_sibling("p").get_text(" ", strip=True)

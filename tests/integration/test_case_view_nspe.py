@@ -1,9 +1,10 @@
 """
 NSPE reuse notice on rendered pages.
 
-The site footer carries the NSPE NOTE while the Engineering world is selected;
-the case view adds the linked NSPE attribution line only for a case whose
-stored source is a page on nspe.org, and names any other source plainly.
+The footer of the pages under /cases/ carries the NSPE NOTE while the Engineering
+world is selected; the case view adds the linked NSPE attribution line only for
+a case whose stored source is a page on nspe.org, and names any other source
+plainly.
 """
 
 import pytest
@@ -42,13 +43,20 @@ def _case(world_id, source, case_number='24-1'):
 
 class TestFooterNote:
 
-    def test_engineering_world_shows_the_note_on_every_page(self, client, app_context):
+    def test_engineering_world_shows_the_note_on_case_pages(self, client, app_context):
         _world('Engineering')
-        for path in ('/', '/cases/'):
+        for path in ('/cases/', '/cases/precedents/'):
             response = client.get(path)
             assert response.status_code == 200, path
             assert b'id="nspe-note-full"' in response.data, path
             assert response.data.count(REPRINT) == 1, path
+
+    def test_note_stays_off_other_pages(self, client, app_context):
+        _world('Engineering')
+        response = client.get('/')
+        assert response.status_code == 200
+        assert b'nspe-note-full' not in response.data
+        assert REPRINT not in response.data
 
     def test_other_world_shows_no_note(self, client, app_context):
         _world('Test World')
