@@ -12,6 +12,7 @@ from typing import List, Dict, Any, Optional, Set
 from sqlalchemy import create_engine, Table, MetaData, Column, Integer, Float, String, \
                       ForeignKey, text, DateTime, Boolean, func
 from sqlalchemy.sql import select
+from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
@@ -63,7 +64,8 @@ class SectionTripleAssociationStorage:
         """Create database connection."""
         if self.engine is None:
             try:
-                logger.info(f"Connecting to database: {self.db_url}")
+                logger.info("Connecting to database: %s",
+                            make_url(self.db_url).render_as_string(hide_password=True))
                 self.engine = create_engine(self.db_url)
                 logger.info("Database connection established")
                 return True
