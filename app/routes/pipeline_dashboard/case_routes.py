@@ -182,7 +182,7 @@ def register_case_routes(bp):
         JSON with reprocessing result and new task ID
     """
         from app.models.temporary_rdf_storage import TemporaryRDFStorage
-        from app.models.extraction_prompt import ExtractionPrompt
+        from app.services.extraction.defeasibility_curation import delete_uncurated_records
 
         # Verify case exists
         case = Document.query.get(case_id)
@@ -200,6 +200,7 @@ def register_case_routes(bp):
         cleared_stats = {
             'rdf_entities': 0,
             'extraction_prompts': 0,
+            'curated_records_kept': 0,
             'previous_runs': 0
         }
 
@@ -219,11 +220,14 @@ def register_case_routes(bp):
                 cleared_stats['rdf_entities'] = deleted
                 logger.info(f"Cleared {deleted} uncommitted RDF entities for case {case_id}")
 
-            # Clear extraction prompts
+            # Clear extraction prompts, except curated defeasibility records:
+            # a reviewed layer that the next commit replays
             if clear_prompts:
-                deleted = ExtractionPrompt.query.filter_by(case_id=case_id).delete()
+                deleted, kept = delete_uncurated_records(case_id)
                 cleared_stats['extraction_prompts'] = deleted
-                logger.info(f"Cleared {deleted} extraction prompts for case {case_id}")
+                cleared_stats['curated_records_kept'] = kept
+                logger.info(f"Cleared {deleted} extraction prompts for case {case_id}; "
+                            f"kept {kept} curated records")
 
             # Mark previous runs as superseded (don't delete, keep history)
             previous_runs = PipelineRun.query.filter_by(case_id=case_id).all()

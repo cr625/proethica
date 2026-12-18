@@ -15,7 +15,9 @@ derives the layer again, so the replay is what keeps reviewed edges, and the
 individuals added for them, across recommits. When a name in the record no
 longer resolves (a later extraction renamed or dropped an individual), the
 replay writes nothing and reports curated_unresolved: a reviewed layer is not
-replaced by model output without an explicit override.
+replaced by model output without an explicit override. A reset of the case
+keeps its curated records (delete_uncurated_records), so the commit after a
+new extraction replays the layer as well.
 
 Payload, schema proethica-curated-defeasibility/1::
 
@@ -341,6 +343,26 @@ def activate_record(case_id: int, record_id: int) -> None:
         db.session.rollback()
         raise ValueError(f"case {case_id} has no defeasibility record {record_id}")
     db.session.commit()
+
+
+def delete_uncurated_records(case_id: int) -> tuple[int, int]:
+    """Delete the extraction records of a case for a reset, keeping the curated
+    ones, and return how many were deleted and how many were kept.
+
+    A curated record holds a layer settled against the Board's text, which a
+    new extraction does not reproduce. Every curated record of the case is
+    kept, the inactive ones with the active one; the commit after the reset
+    replays the active one, or writes nothing and logs the names that no
+    longer resolve. Needs an application context; the caller commits."""
+    from sqlalchemy import or_
+
+    from app.models.extraction_prompt import ExtractionPrompt
+    curated = ExtractionPrompt.llm_model.startswith(CURATION_MODEL_PREFIX, autoescape=True)
+    of_case = ExtractionPrompt.query.filter(ExtractionPrompt.case_id == case_id)
+    kept = of_case.filter(curated).count()
+    deleted = of_case.filter(or_(ExtractionPrompt.llm_model.is_(None), ~curated)).delete(
+        synchronize_session="fetch")
+    return deleted, kept
 
 
 # ---------------------------------------------------------------------------
