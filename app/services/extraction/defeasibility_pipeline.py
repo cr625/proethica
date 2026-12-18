@@ -234,9 +234,10 @@ def _write_derivation_node(g: Graph, prov_iri: URIRef, ed: DefeasibilityEdge,
         f"Defeasibility edge from {ed.source_field}"
     )))
     g.add((prov_iri, PROV.value, Literal(ed.source_text)))
-    g.add((prov_iri, RDFS.comment, Literal(
-        f"source_field={ed.source_field}; confidence={ed.confidence}"
-    )))
+    comment = f"source_field={ed.source_field}; confidence={ed.confidence}"
+    if ed.source_section:
+        comment += f"; section={ed.source_section}"
+    g.add((prov_iri, RDFS.comment, Literal(comment)))
     g.add((prov_iri, PROV.generatedAtTime, Literal(generated_at, datatype=XSD.dateTime)))
     if record_iri is not None:
         g.add((prov_iri, PROV.wasGeneratedBy, record_iri))
@@ -381,6 +382,7 @@ def apply_defeasibility_edges(
     extractor: Optional[DefeasibilityEdgeExtractor] = None,
     write_back: bool = True,
     replace_prior: bool = True,
+    respect_curated: bool = True,
 ) -> Dict[str, Any]:
     """Run defeasibility extraction over one case TTL.
 
@@ -409,18 +411,40 @@ def apply_defeasibility_edges(
         replace_prior: Remove the case's existing defeasibility layer before
             applying this run's edges (default). False refreshes in place and
             refuses to persist a layer that still carries stale derivations.
+        respect_curated: When the case's active defeasibility record is a
+            curated layer (defeasibility_curation), replay it instead of
+            calling the extractor (default). False runs the extractor anyway;
+            only an explicit override of a reviewed layer passes False.
 
     Returns:
         A status dict with one of: ok, dry_run, no_edges, stale_derivations,
-        insufficient_obligations, missing_ttl. Successful runs include
-        edge counts (edges_emitted is the model output, triples_added what
-        reached the graph).
+        insufficient_obligations, missing_ttl, and for a curated record
+        curated, curated_unresolved or curated_check_failed. Successful runs
+        include edge counts (edges_emitted is the model output or the curated
+        edge count, triples_added what reached the graph).
     """
     if not ttl_path.exists():
         return {"case_id": case_id, "status": "missing_ttl"}
 
     g = Graph()
     g.parse(ttl_path, format="turtle")
+
+    if respect_curated:
+        # A reviewed layer is never replaced by model output: the curated
+        # record is replayed, or nothing is written.
+        from .defeasibility_curation import (
+            CuratedCheckFailed, active_curated_record, replay_curated_layer,
+        )
+        try:
+            curated = active_curated_record(case_id)
+        except CuratedCheckFailed as e:
+            logger.error("Case %s: could not check for a curated defeasibility "
+                         "record; the layer is left as it is: %s", case_id, e)
+            return {"case_id": case_id, "status": "curated_check_failed",
+                    "error": str(e)}
+        if curated is not None:
+            return replay_curated_layer(g, case_id, ttl_path, curated,
+                                        write_back=write_back)
 
     entities = parse_case_graph(g, case_id)
     if len(entities.obligations) < 2:

@@ -1162,11 +1162,15 @@ class DefeasibilityEdge(BaseModel):
         "interpretation",
         "obligationstatement",
         "casecontext",
+        "boardtext",
     ] = Field(
         ...,
         description=(
             "Datatype field whose narrative supplied evidence for the edge. "
-            "Used as PROV-O provenance key on the emitted triple."
+            "Used as PROV-O provenance key on the emitted triple. 'boardtext' "
+            "is reserved for curated edges grounded in the Board's own text "
+            "(defeasibility_curation); the extractor discards a model edge that "
+            "claims it, since the model never sees that text."
         ),
     )
     source_text: str = Field(
@@ -1180,6 +1184,13 @@ class DefeasibilityEdge(BaseModel):
             "IRI of the individual whose datatype field supplied source_text. "
             "May differ from subject_iri (e.g. a Principle's interpretation "
             "field justifying an Obligation-Obligation edge)."
+        ),
+    )
+    source_section: Optional[str] = Field(
+        None,
+        description=(
+            "Board section of a 'boardtext' quote (facts, questions, discussion, "
+            "conclusions, dissent). Set by curation only."
         ),
     )
 

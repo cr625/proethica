@@ -116,6 +116,7 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
             return []
 
         edges = self._parse_edges(raw_response)
+        edges = self._drop_reserved_source_fields(edges, case_id)
         if not edges:
             return []
 
@@ -194,6 +195,22 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
                         i, inner_e, ed,
                     )
             return edges
+
+    @staticmethod
+    def _drop_reserved_source_fields(
+        edges: List[DefeasibilityEdge], case_id: int,
+    ) -> List[DefeasibilityEdge]:
+        """Discard model edges that claim the source field 'boardtext'. That
+        value marks edges a curated review grounded in the Board's own text
+        (defeasibility_curation); the prompt carries no Board text, so a model
+        edge claiming it has no verifiable source."""
+        kept = [e for e in edges if e.source_field != "boardtext"]
+        if len(kept) != len(edges):
+            logger.warning(
+                "Case %s: discarded %d model edge(s) claiming the reserved "
+                "source field 'boardtext'", case_id, len(edges) - len(kept),
+            )
+        return kept
 
     @staticmethod
     def _recover_partial_edges(raw: str) -> List[DefeasibilityEdge]:

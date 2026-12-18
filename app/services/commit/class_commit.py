@@ -152,6 +152,10 @@ class ClassCommitMixin:
                     # disjoint core branch, making every case that loads the
                     # extended store Pellet-inconsistent. The existing chain is
                     # trusted over the incoming category claim.
+                    # A class whose parent set was curated (proeth-prov:parentsCurated)
+                    # keeps it as curated.
+                    if (class_uri, PROETHICA_PROV.parentsCurated, None) in g:
+                        continue
                     existing_cat = self._graph_core_category(g, class_uri)
                     existing_parents = set(g.objects(class_uri, RDFS.subClassOf))
                     for sc_uri in self._resolve_subclass_uris(entity, rdf_data):
@@ -162,6 +166,21 @@ class ClassCommitMixin:
                                 "chain -> %s, incoming parent %s -> %s "
                                 "(re-discovery under a different category)",
                                 class_uri, existing_cat, sc_uri, parent_cat)
+                            continue
+                        # A bare core parent is implied once the existing chain
+                        # reaches the same core class (a re-discovery without a
+                        # category value falls back to it).
+                        if (existing_parents and existing_cat
+                                and str(sc_uri) == f'{PROETHICA_CORE}{existing_cat}'):
+                            continue
+                        # Occupational gate for roles: one occupational parent, and
+                        # none across the ProfessionalRole/ParticipantRole disjointness
+                        # (ExpertWitnessRole and AdvocacyRole stood on both sides).
+                        blocking = self._occupational_axis_conflict(sc_uri, existing_parents)
+                        if blocking is not None:
+                            logger.warning(
+                                "occupational subClassOf VETOED on %s: already parented "
+                                "under %s, incoming %s", class_uri, blocking, sc_uri)
                             continue
                         # Archetype-axis gate: one archetype
                         # parent per class on a single-archetype axis. The core-
@@ -309,7 +328,28 @@ class ClassCommitMixin:
     # the axis; the state archetypes are the nine content kinds (RiskState,
     # EpistemicState, ...), all subClassOf core:State, so only this gate keeps a
     # re-discovery under a different kind from stacking a second parent.
-    _SINGLE_ARCHETYPE_AXES = ('states',)
+    # Principles carry one of the four principle kinds, constraints one of the ten
+    # closed boundary types, roles one of the four relational archetypes (the roles map
+    # holds the relational axis only; the occupational axis has its own gate below).
+    _SINGLE_ARCHETYPE_AXES = ('states', 'principles', 'constraints', 'roles')
+    # The obligation categories form two such axes: the content kind of the duty
+    # (disclosure, safety, competence, confidentiality, reporting, collegial,
+    # attribution) and the source of its bindingness (legal, ethical), so a duty
+    # class carries at most one parent from each. Without this gate a class took
+    # one more kind from every case that re-discovered it.
+    _OBLIGATION_SOURCE_KEYS = ('legal', 'ethical')
+
+    @classmethod
+    def _single_parent_axes(cls) -> list:
+        """The member-IRI sets of the axes on which a class carries one parent."""
+        axes = [set(CATEGORY_TO_ONTOLOGY_IRI.get(axis, {}).values())
+                for axis in cls._SINGLE_ARCHETYPE_AXES]
+        obligations = CATEGORY_TO_ONTOLOGY_IRI.get('obligations', {})
+        axes.append({iri for key, iri in obligations.items()
+                     if key not in cls._OBLIGATION_SOURCE_KEYS})
+        axes.append({iri for key, iri in obligations.items()
+                     if key in cls._OBLIGATION_SOURCE_KEYS})
+        return [members for members in axes if members]
 
     def _archetype_axis_conflict(self, incoming_parent, existing_parents) -> "str | None":
         """The existing parent that blocks ``incoming_parent`` on a single-
@@ -319,12 +359,37 @@ class ClassCommitMixin:
         existing = {str(p) for p in existing_parents}
         if incoming in existing:
             return None
-        for axis in self._SINGLE_ARCHETYPE_AXES:
-            members = set(CATEGORY_TO_ONTOLOGY_IRI.get(axis, {}).values())
+        for members in self._single_parent_axes():
             if incoming in members:
                 prior = sorted(existing & members)
                 if prior:
                     return prior[0]
+        return None
+
+    def _occupational_axis_conflict(self, incoming_parent, existing_parents) -> "str | None":
+        """The existing parent that blocks ``incoming_parent`` on the occupational
+        axis of roles, or None. A parent on the other side of the ProfessionalRole/
+        ParticipantRole disjointness always blocks; a second occupational parent
+        (one that is not a relational archetype) blocks too."""
+        def local(iri):
+            return str(iri).split('#')[-1].split('/')[-1]
+        index = self._base_ontology_index
+        incoming = str(incoming_parent)
+        side_in = index.occupational_side(local(incoming))
+        if side_in is None:
+            return None
+        relational = set(CATEGORY_TO_ONTOLOGY_IRI.get('roles', {}).values())
+        for parent in sorted(str(p) for p in existing_parents):
+            if parent == incoming:
+                return None
+        for parent in sorted(str(p) for p in existing_parents):
+            side = index.occupational_side(local(parent))
+            if side is None:
+                continue
+            if side != side_in:
+                return parent
+            if incoming not in relational and parent not in relational:
+                return parent
         return None
 
     # Per-instance override of the reference-sheet directory (tests); None uses

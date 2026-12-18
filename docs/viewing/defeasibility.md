@@ -8,8 +8,8 @@ Under **How this case resolved it**, identify the two obligations and the circum
 
 | Property | How to read it |
 | --- | --- |
-| `competesWith` | The two obligations are in tension. The relation is symmetric. |
-| `prevailsOver` | The first obligation takes precedence over the second in this case. |
+| `competesWith` | Two obligations of the same agent are in tension. The relation is symmetric. |
+| `prevailsOver` | The first obligation takes precedence over the second in this case. Precedence implies competition. |
 | `defeasibleUnder` | The yielding obligation gives way under the specified State. |
 
 When a State is available, the view names it beneath the obligations. An open tension lists the two duties when no resolution has been recorded. The OntServe link beside a recorded resolution opens the triple and its supporting evidence. **What the board concluded** gives the findings recorded from the opinion. [Ontology Properties](../concepts/ontology-properties.md)
@@ -22,6 +22,6 @@ Sometimes the Board resolves an apparent conflict by specifying the limits of a 
 
 Under **How comparable cases resolved this and related tensions**, read the prevailing and yielding duty types together. **Same tension** means both duty types match, including related classes in the ontology hierarchy. The duties may prevail in the same order or the opposite order. **Related tension** means one type recurs against a different duty.
 
-In the stormwater case, **Same tension** includes two opinions about reporting a hazard. In 89-7, the Board concluded that the engineer should have reported building safety violations to the authorities. In 97-13, the engineer could withhold a report to another authority as long as the responsible public agency took prompt corrective action. [Case 89-7, Board opinion](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases/duty-report-safety-violations) · [Case 97-13, Board conclusion 2 (PDF)](https://www.nspe.org/sites/default/files/Ber97-13-app.pdf#page=4)
+In the stormwater case, **Same tension** lists four opinions in which a safety duty prevails over the faithful agent duty. In 89-7, the Board concluded that the engineer should have reported building safety violations to the authorities. In 18-9, the engineer should withdraw from the project if the client refuses to build to the higher storm-surge standard. [Case 89-7, Board opinion](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases/duty-report-safety-violations)
 
 The instance-level comparison ranks matches to the particular obligations and circumstances of this case. The prevailing and yielding obligations together account for 70% of the comparison and the State context accounts for 30%. ProEthica shows up to five other cases with scores of at least 0.45. Follow the case link to read the other Board opinion before interpreting the comparison. [How ProEthica records the edges](../admin-guide/architecture.md#edge-materialization)

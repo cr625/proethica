@@ -64,7 +64,7 @@ Step 4 uses these properties to connect the synthesis to its evidence. In **Q&C*
 
 ## Defeasibility relations
 
-Follow the three relations in Case 24-1. The watershed safety duty `competesWith` the faithful agent duty. The safety duty `prevailsOver` the faithful agent duty under the circumstances the Board considered. From the faithful agent duty, `defeasibleUnder` points to the State named **Public Safety Faithful Agent Conflict**. Competition is symmetric. Precedence has a direction, and a duty cannot prevail over itself. [Obligation Conflicts in Case 24-1](/cases/8/defeasibility)
+Follow the three relations in Case 24-1. The watershed safety duty `competesWith` the faithful agent duty, and both duties bind Engineer L. The safety duty `prevailsOver` the faithful agent duty. From the faithful agent duty, the duty that gives way, `defeasibleUnder` points to the State named **Unsafeguarded Project Failure Risk**, in which Client X insists on proceeding without the protective measures Engineer L identified. Competition is symmetric, and no duty competes with itself. Precedence has a direction and implies competition. [Obligation Conflicts in Case 24-1](/cases/8/defeasibility)
 
 ## Deprecated properties
 

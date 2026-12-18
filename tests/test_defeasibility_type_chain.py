@@ -63,6 +63,27 @@ def test_types_related_up_and_down_the_chain_but_not_across_siblings():
     assert not svc._types_related(None, "SafetyObligation", anc)
 
 
+def test_parents_of_a_class_with_more_than_two_asserted_parents_are_not_walked():
+    # A class that commits of different cases each gave a parent carries their union;
+    # walking them would relate it to most duty kinds.
+    g = _tiers()
+    g.remove((INT.ObjectivityObligation, RDFS.subClassOf, CORE.Obligation))
+    for parent in ("SafetyObligation", "ConfidentialityObligation", "ProfessionalObligation"):
+        g.add((INT.ObjectivityObligation, RDFS.subClassOf, INT[parent]))
+    g.add((INT.ProactiveObjectivityObligation, RDFS.subClassOf, INT.ObjectivityObligation))
+    anc = lambda local: svc._type_ancestors(local, g)
+    assert anc("ObjectivityObligation") == {"ObjectivityObligation"}
+    assert not svc._types_related("ObjectivityObligation", "SafetyObligation", anc)
+    assert not svc._types_related("ObjectivityObligation", "FaithfulAgentObligation", anc)
+    # The class still relates to itself and to its own subclasses.
+    assert svc._types_related("ObjectivityObligation", "ObjectivityObligation", anc)
+    assert svc._types_related("ProactiveObjectivityObligation", "ObjectivityObligation", anc)
+    # Two asserted parents are still walked.
+    g.add((INT.DualObligation, RDFS.subClassOf, INT.SafetyObligation))
+    g.add((INT.DualObligation, RDFS.subClassOf, INT.ConfidentialityObligation))
+    assert anc("DualObligation") == {"DualObligation", "SafetyObligation", "ConfidentialityObligation"}
+
+
 def test_type_relation_ranks_use_the_chain():
     g = _tiers()
     anc = lambda local: svc._type_ancestors(local, g)

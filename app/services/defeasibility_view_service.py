@@ -345,11 +345,19 @@ def _split_types(type_value) -> list:
     return [t.strip() for t in str(type_value or "").split(";") if t.strip()]
 
 
+# A class with more asserted intermediate-namespace parents than this carries the union
+# of the parents that commits of different cases gave it, not a classification: following
+# those parents would make it "the same tension" as most duty kinds. Such a class keeps its
+# own name in the comparison, but its parents are not walked.
+_MAX_ASSERTED_PARENTS = 2
+
+
 def _type_ancestors(type_local, g=None) -> set:
     """The intermediate-namespace class local names reachable from
     ``type_local`` by rdfs:subClassOf* (the class itself included). The walk
     stops at the nine core categories, so two duties are never related merely
-    by both being Obligations."""
+    by both being Obligations, and it does not follow the parents of a class
+    with more than ``_MAX_ASSERTED_PARENTS`` asserted intermediate parents."""
     if not type_local:
         return set()
     g = g if g is not None else _intermediate_graph()
@@ -360,10 +368,13 @@ def _type_ancestors(type_local, g=None) -> set:
         if c in seen:
             continue
         seen.add(c)
-        for sup in g.objects(c, RDFS.subClassOf):
-            if isinstance(sup, rdflib.URIRef) and str(sup).startswith(_INTERMEDIATE_NS):
-                out.add(str(sup).rsplit("#", 1)[-1])
-                stack.append(sup)
+        parents = [sup for sup in g.objects(c, RDFS.subClassOf)
+                   if isinstance(sup, rdflib.URIRef) and str(sup).startswith(_INTERMEDIATE_NS)]
+        if len(parents) > _MAX_ASSERTED_PARENTS:
+            continue
+        for sup in parents:
+            out.add(str(sup).rsplit("#", 1)[-1])
+            stack.append(sup)
     return out
 
 

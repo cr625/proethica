@@ -185,6 +185,129 @@ def test_one_archetype_parent_per_state_class(tmp_path):
     assert svc._archetype_axis_conflict(str(INT.RiskState), set()) is None
 
 
+def test_one_content_kind_and_one_source_parent_per_obligation_class(tmp_path):
+    svc = _svc(tmp_path)
+    g = Graph()
+    g.add((INT.ObjectivityObligation, RDF.type, OWL.Class))
+    g.add((INT.ObjectivityObligation, RDFS.subClassOf, INT.DisclosureObligation))
+    g.serialize(destination=tmp_path / 'proethica-intermediate-extended.ttl', format='turtle')
+    # Re-discovered under three other content kinds and both sources of bindingness: the
+    # content kinds are vetoed, and the first source of bindingness is admitted.
+    rows = [(_entity('Objectivity Obligation', extraction_type='obligations'),
+             {'properties': {'obligation_type': [cat], 'discoveredInCase': [8]}})
+            for cat in ('safety', 'collegial', 'reporting', 'ethical', 'legal')]
+    result = svc._commit_classes_to_intermediate(rows)
+    assert result.get('error') is None, result
+    g2 = _extended(tmp_path)
+    assert set(g2.objects(INT.ObjectivityObligation, RDFS.subClassOf)) == {
+        INT.DisclosureObligation, INT.EthicalObligation}
+    assert svc._archetype_axis_conflict(str(INT.SafetyObligation), {INT.DisclosureObligation}) \
+        == str(INT.DisclosureObligation)
+    assert svc._archetype_axis_conflict(str(INT.LegalObligation), {INT.DisclosureObligation}) is None
+    assert svc._archetype_axis_conflict(str(INT.LegalObligation), {INT.EthicalObligation}) \
+        == str(INT.EthicalObligation)
+    assert svc._archetype_axis_conflict(str(CORE.Obligation), {INT.DisclosureObligation}) is None
+
+
+def test_one_kind_per_principle_and_one_boundary_type_per_constraint(tmp_path):
+    svc = _svc(tmp_path)
+    g = Graph()
+    g.add((INT.PrivacyPrinciple, RDF.type, OWL.Class))
+    g.add((INT.PrivacyPrinciple, RDFS.subClassOf, INT.FundamentalEthicalPrinciple))
+    g.add((INT.ReportingDutyLimitConstraint, RDF.type, OWL.Class))
+    g.add((INT.ReportingDutyLimitConstraint, RDFS.subClassOf, INT.EthicalConstraint))
+    g.serialize(destination=tmp_path / 'proethica-intermediate-extended.ttl', format='turtle')
+    rows = [(_entity('Privacy Principle', extraction_type='principles'),
+             {'properties': {'principle_category': ['relational'], 'discoveredInCase': [8]}}),
+            (_entity('Reporting Duty Limit Constraint', extraction_type='constraints'),
+             {'properties': {'constraint_type': ['temporal'], 'discoveredInCase': [8]}})]
+    result = svc._commit_classes_to_intermediate(rows)
+    assert result.get('error') is None, result
+    g2 = _extended(tmp_path)
+    assert set(g2.objects(INT.PrivacyPrinciple, RDFS.subClassOf)) == {INT.FundamentalEthicalPrinciple}
+    assert set(g2.objects(INT.ReportingDutyLimitConstraint, RDFS.subClassOf)) == {INT.EthicalConstraint}
+    # One of the four relational archetypes per role class.
+    assert svc._archetype_axis_conflict(str(INT.EmployerRelationshipRole), {INT.ProviderClientRole}) \
+        == str(INT.ProviderClientRole)
+
+
+def _role_base(tmp_path):
+    base = Graph()
+    for cls, parent in ((INT.ProfessionalRole, CORE.Role), (INT.ParticipantRole, CORE.Role),
+                        (INT.RelationalRole, CORE.Role), (INT.EngineerRole, INT.ProfessionalRole),
+                        (INT.PublicResponsibilityRole, INT.ProfessionalRole),
+                        (INT.ProviderClientRole, INT.RelationalRole),
+                        (INT.RegulatoryAuthorityRole, INT.ParticipantRole)):
+        base.add((cls, RDF.type, OWL.Class))
+        base.add((cls, RDFS.subClassOf, parent))
+    base.add((INT.PublicResponsibilityRole, RDFS.subClassOf, INT.RelationalRole))
+    base.serialize(destination=tmp_path / 'proethica-intermediate.ttl', format='turtle')
+
+
+def test_role_class_keeps_one_side_of_the_occupational_disjointness(tmp_path):
+    _role_base(tmp_path)
+    svc = _svc(tmp_path)
+    conflict = svc._occupational_axis_conflict
+    # Across the ProfessionalRole/ParticipantRole disjointness (ExpertWitnessRole, AdvocacyRole).
+    assert conflict(str(INT.ParticipantRole), {INT.ProfessionalRole}) == str(INT.ProfessionalRole)
+    assert conflict(str(INT.PublicResponsibilityRole), {INT.ParticipantRole}) == str(INT.ParticipantRole)
+    assert conflict(str(INT.RegulatoryAuthorityRole), {INT.EngineerRole}) == str(INT.EngineerRole)
+    # A second occupational parent on the same side.
+    assert conflict(str(INT.EngineerRole), {INT.ProfessionalRole}) == str(INT.ProfessionalRole)
+    # Admissible: a professional-side relational archetype, an axis-neutral one, the same parent.
+    assert conflict(str(INT.PublicResponsibilityRole), {INT.EngineerRole}) is None
+    assert conflict(str(INT.ProviderClientRole), {INT.ParticipantRole}) is None
+    assert conflict(str(INT.ProfessionalRole), {INT.ProfessionalRole}) is None
+    assert conflict(str(INT.ParticipantRole), set()) is None
+    # Through the commit path: a public-responsibility re-discovery of a participant-side class.
+    g = Graph()
+    g.add((INT.AdvocacyRole, RDF.type, OWL.Class))
+    g.add((INT.AdvocacyRole, RDFS.subClassOf, INT.ParticipantRole))
+    g.serialize(destination=tmp_path / 'proethica-intermediate-extended.ttl', format='turtle')
+    rows = [(_entity('Advocacy Role', extraction_type='roles'),
+             {'properties': {'role_category': ['public_responsibility'], 'discoveredInCase': [8]}})]
+    result = svc._commit_classes_to_intermediate(rows)
+    assert result.get('error') is None, result
+    assert set(_extended(tmp_path).objects(INT.AdvocacyRole, RDFS.subClassOf)) == {INT.ParticipantRole}
+
+
+def test_bare_core_parent_is_not_added_beside_a_chain_to_it(tmp_path):
+    svc = _svc(tmp_path)
+    svc._base_ontology_index._base_cat_cache = {'ParticipantRole': 'Role'}
+    g = Graph()
+    g.add((INT.EthicsReviewBoardRole, RDF.type, OWL.Class))
+    g.add((INT.EthicsReviewBoardRole, RDFS.subClassOf, INT.ParticipantRole))
+    g.serialize(destination=tmp_path / 'proethica-intermediate-extended.ttl', format='turtle')
+    # No role_category and no occupational signal: the resolver falls back to core:Role.
+    rows = [(_entity('Ethics Review Board Role', extraction_type='roles'),
+             {'properties': {'discoveredInCase': [8]}})]
+    result = svc._commit_classes_to_intermediate(rows)
+    assert result.get('error') is None, result
+    assert set(_extended(tmp_path).objects(INT.EthicsReviewBoardRole, RDFS.subClassOf)) \
+        == {INT.ParticipantRole}
+
+
+def test_curated_parents_are_not_reconciled(tmp_path):
+    svc = _svc(tmp_path)
+    g = Graph()
+    g.add((INT.CorrectiveActionMonitoringObligation, RDF.type, OWL.Class))
+    g.add((INT.CorrectiveActionMonitoringObligation, RDFS.subClassOf, INT.EthicalObligation))
+    g.add((INT.CorrectiveActionMonitoringObligation, PROV_NS.parentsCurated,
+           Literal('curated 2026-12-18')))
+    g.serialize(destination=tmp_path / 'proethica-intermediate-extended.ttl', format='turtle')
+    # The topic axis is empty, so without the marker 'safety' would be admitted.
+    rows = [(_entity('Corrective Action Monitoring Obligation', extraction_type='obligations'),
+             {'properties': {'obligation_type': ['safety'], 'discoveredInCase': [8]}})]
+    result = svc._commit_classes_to_intermediate(rows)
+    assert result.get('error') is None, result
+    g2 = _extended(tmp_path)
+    assert set(g2.objects(INT.CorrectiveActionMonitoringObligation, RDFS.subClassOf)) \
+        == {INT.EthicalObligation}
+    # The case context still accumulates.
+    assert (INT.CorrectiveActionMonitoringObligation, PROV_NS.discoveredInCase,
+            Literal(8, datatype=XSD.integer)) in g2
+
+
 def _sheet(tmp_path):
     sheet = tmp_path / 'sheet'
     sheet.mkdir()
