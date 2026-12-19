@@ -1,8 +1,8 @@
 """
 Unit tests for MCPTransport (ProEthica -> OntServe MCP client).
 
-Tests SSE parsing, session management, error handling, and tool call
-result extraction. All HTTP responses are mocked -- no live server needed.
+Tests SSE parsing, session management and renewal, error handling, and tool
+call result extraction. All HTTP responses are mocked -- no live server needed.
 """
 
 import json
@@ -202,6 +202,79 @@ class TestCallTool:
         with patch.object(transport, '_send', return_value=mcp_result):
             with pytest.raises(MCPTransportError, match="Invalid request"):
                 transport.call_tool("bad_tool", {})
+
+
+def _response(status, payload=None, session_id=None):
+    response = MagicMock()
+    response.status_code = status
+    response.headers = {"content-type": "application/json"}
+    if session_id:
+        response.headers["Mcp-Session-Id"] = session_id
+    response.json.return_value = payload
+    return response
+
+
+class TestSessionRenewal:
+    """A server answers 404 to the ID of a session it closed (idle timeout or
+    restart); the client starts a new session and repeats the request once."""
+
+    INIT = {"jsonrpc": "2.0", "id": 2, "result": {"protocolVersion": "2024-11-05"}}
+
+    def test_closed_session_is_renewed_and_the_call_repeated(self, transport):
+        transport._session_id = "closed"
+        transport._initialized = True
+        tool_payload = {"entities": [{"label": "Engineer"}], "total_count": 1}
+        transport._session.post.side_effect = [
+            _response(404),
+            _response(200, self.INIT, session_id="renewed"),
+            _response(200, {"jsonrpc": "2.0", "id": 3, "result": {
+                "content": [{"type": "text", "text": json.dumps(tool_payload)}]}}),
+        ]
+
+        result = transport.call_tool("get_entities_by_category", {"category": "Role"})
+
+        assert result == tool_payload
+        assert transport._session_id == "renewed"
+        assert transport._initialized is True
+        calls = transport._session.post.call_args_list
+        assert [c.kwargs["json"]["method"] for c in calls] == [
+            "tools/call", "initialize", "tools/call"]
+        assert calls[0].kwargs["headers"]["Mcp-Session-Id"] == "closed"
+        assert "Mcp-Session-Id" not in calls[1].kwargs["headers"]
+        assert calls[2].kwargs["headers"]["Mcp-Session-Id"] == "renewed"
+
+    def test_a_404_in_the_new_session_is_raised(self, transport):
+        transport._session_id = "closed"
+        transport._initialized = True
+        transport._session.post.side_effect = [
+            _response(404),
+            _response(200, self.INIT, session_id="renewed"),
+            _response(404),
+        ]
+
+        with pytest.raises(MCPTransportError, match="HTTP 404"):
+            transport.call_tool("get_entities_by_category", {"category": "Role"})
+        assert transport._session.post.call_count == 3
+
+    def test_failed_renewal_is_raised(self, transport):
+        transport._session_id = "closed"
+        transport._initialized = True
+        transport._session.post.side_effect = [
+            _response(404),
+            _response(200, {"jsonrpc": "2.0", "id": 2,
+                            "error": {"code": -1, "message": "fail"}}),
+        ]
+
+        with pytest.raises(MCPTransportError, match="new session"):
+            transport.call_tool("get_entities_by_category", {"category": "Role"})
+        assert transport._session.post.call_count == 2
+
+    def test_a_404_without_a_session_is_raised_at_once(self, transport):
+        transport._session.post.return_value = _response(404)
+
+        with pytest.raises(MCPTransportError, match="HTTP 404"):
+            MCPTransport._send(transport, "initialize", {})
+        assert transport._session.post.call_count == 1
 
 
 class TestHealthCheck:

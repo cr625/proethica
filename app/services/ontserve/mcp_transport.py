@@ -2,7 +2,8 @@
 MCP Streamable HTTP Transport
 
 Sync client for communicating with a FastMCP server over Streamable HTTP.
-Handles session initialization, SSE response parsing, and tool dispatch.
+Handles session initialization and renewal, SSE response parsing, and tool
+dispatch.
 
 Used by all ProEthica services that call OntServe MCP tools.
 """
@@ -39,8 +40,14 @@ class MCPTransport:
         self._request_id += 1
         return self._request_id
 
-    def _send(self, method: str, params: Optional[dict] = None) -> dict:
-        """Send a JSON-RPC request to the MCP endpoint, parse SSE response."""
+    def _send(self, method: str, params: Optional[dict] = None,
+              *, _renewed: bool = False) -> dict:
+        """Send a JSON-RPC request to the MCP endpoint, parse SSE response.
+
+        A server answers HTTP 404 to the ID of a session it has closed, after an
+        idle period or a restart. The MCP specification asks the client to start
+        a new session then, so the request is sent once more in a new session.
+        """
         payload = {
             "jsonrpc": "2.0",
             "id": self._next_id(),
@@ -52,8 +59,9 @@ class MCPTransport:
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
         }
-        if self._session_id:
-            headers["Mcp-Session-Id"] = self._session_id
+        sent_session_id = self._session_id
+        if sent_session_id:
+            headers["Mcp-Session-Id"] = sent_session_id
 
         response = self._session.post(
             self.mcp_endpoint,
@@ -61,6 +69,10 @@ class MCPTransport:
             headers=headers,
             timeout=self.timeout,
         )
+
+        if (response.status_code == 404 and sent_session_id and not _renewed
+                and method != "initialize"):
+            return self._renew_session_and_resend(method, params)
 
         # Capture session ID
         session_id = response.headers.get("Mcp-Session-Id")
@@ -77,6 +89,19 @@ class MCPTransport:
         if "text/event-stream" in content_type:
             return self._parse_sse(response.text)
         return response.json()
+
+    def _renew_session_and_resend(self, method: str, params: dict | None) -> dict:
+        """Start a new session after the server closed the old one, then repeat
+        the request once."""
+        logger.info("MCP session closed by %s; starting a new session", self.base_url)
+        self._session_id = None
+        self._initialized = False
+        self.initialize()
+        if not self._initialized:
+            raise MCPTransportError(
+                "MCP session closed and a new session could not be initialized"
+            )
+        return self._send(method, params, _renewed=True)
 
     @staticmethod
     def _parse_sse(text: str) -> dict:
