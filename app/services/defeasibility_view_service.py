@@ -143,10 +143,13 @@ def _conclusions(g):
 
 
 def _violations(g):
+    """Action-level obligation violations, sorted by action and obligation label
+    (graph iteration follows set order, which changes with the hash seed)."""
     out = []
     for s, p, o in g:
         if _local(p) == "violatesObligation":
             out.append({"action": _label(g, s), "obligation": _label(g, o)})
+    out.sort(key=lambda v: (v["action"], v["obligation"]))
     return out
 
 
