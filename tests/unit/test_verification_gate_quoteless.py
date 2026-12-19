@@ -148,8 +148,8 @@ def _duty(idx, label, storage_type='class', class_ref=''):
 
 def test_overreach_drop_covers_label_variant_twins():
     """Label variants collapse to the SAME committed URI, so a 5/5 drop on one
-    variant must drop the whole group (and cascade to individuals referencing
-    either spelling) -- otherwise the twin silently commits the dropped duty."""
+    variant must drop the whole group -- otherwise the twin silently commits the
+    dropped duty. An individual referencing either spelling takes its own panel."""
     from app.services.extraction.verification_gate import verify_case_entities
     from app.services.extraction.extraction_verifier import OverreachVerdict
     entities = [
@@ -161,15 +161,18 @@ def test_overreach_drop_covers_label_variant_twins():
     verdict = OverreachVerdict(label='ProfessionalAccountabilityObligation', overreach=True,
                                votes_for=5, votes_total=5, reason='broader than the case holds',
                                limiting_quote='')
+    own = OverreachVerdict(label='Some Individual', overreach=True, votes_for=4, votes_total=5,
+                           reason='unconditional where the case is conditional', limiting_quote='')
     with patch('app.services.extraction.verification_gate.detect_overreach',
-               return_value=[verdict]) as mock_over, \
+               side_effect=[[verdict], [own]]) as mock_over, \
          patch('app.services.extraction.verification_gate.verify_and_reground',
                return_value=[MagicMock(kept_verbatim=['q'], regrounded=[], unsupported=[])] * 3), \
          patch('model_config.ModelConfig') as mock_cfg:
         mock_cfg.get_claude_model.return_value = 'test-model'
         res = verify_case_entities(entities, CASE_TEXT, case_id=9)
-    # One panel for the deduped group, all three rows dropped.
-    assert len(mock_over.call_args[0][1]) == 1
+    # One panel for the deduped group, then one for the individual; all three rows dropped.
+    assert len(mock_over.call_args_list[0][0][1]) == 1
+    assert [r['id'] for r in mock_over.call_args_list[1][0][1]] == [3]
     assert res.dropped_ids == {1, 2, 3}
 
 

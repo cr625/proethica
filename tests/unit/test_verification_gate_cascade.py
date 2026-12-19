@@ -1,14 +1,16 @@
 """Verification gate and publish guard rules.
 
 When the gate drops a class row as over-reach (for example
-ProactiveRiskDisclosureObligation, 4 of 5 votes), the individual typed to it
-must not be vetted and committed, and the case TTL must not redeclare the
-rejected class. The cascade follows every class reference a row carries
-(properties.*Class, rdf_json_ld.types, the matched class), the commit refuses
-to publish an individual whose type class is an unpublished class row, and the
-writer never redeclares such a class. Rows the matcher linked at 0.9 and above
-with quotes already verbatim are left unjudged (re-judging them would be the
-largest model cost of the commit).
+ProactiveRiskDisclosureObligation, 4 of 5 votes), each duty individual typed to
+it is judged by the same panel on its own statement: 4 of 5 votes drop it, a
+lower majority flags it, otherwise it is kept, and the commit task types a kept
+individual of a class no shared ontology tier establishes to the parent recorded
+on the class row. The search for these individuals follows every class reference
+a row carries (properties.*Class, rdf_json_ld.types, the matched class). The
+commit refuses to publish an individual whose type class is an unpublished class
+row, and the writer never redeclares such a class. Rows the matcher linked at 0.9
+and above with quotes already verbatim are left unjudged by the grounding pass
+(re-judging them would be the largest model cost of the commit).
 
 DB-free: the model calls are patched, the service is built with __new__ or the
 shared stub, rows are SimpleNamespace stand-ins.
@@ -26,7 +28,8 @@ from app.services.commit.publish_guard import (
 )
 from app.services.extraction.extraction_verifier import OverreachVerdict
 from app.services.extraction.verification_gate import (
-    LINKED_SKIP_CONFIDENCE, class_ref_of, class_refs_of, match_confidence_of, verify_case_entities,
+    LINKED_SKIP_CONFIDENCE, GateResult, class_ref_of, class_refs_of, kept_instance_retypes,
+    match_confidence_of, parent_of, retype_individual, verify_case_entities,
 )
 from tests.mocks.commit_service_stub import make_stub_commit_service
 
@@ -46,15 +49,29 @@ def _row(idx, label, component='obligations', storage_type='class', quotes=None,
 
 
 def _verdict(label, votes_for):
-    return OverreachVerdict(label=label, overreach=votes_for > 0, votes_for=votes_for, votes_total=5,
+    # A strict majority of the five votes is over-reach, as in detect_overreach.
+    return OverreachVerdict(label=label, overreach=votes_for * 2 > 5, votes_for=votes_for, votes_total=5,
                             reason='broader than the case holds', limiting_quote='')
 
 
-def _gate(entities, verdicts, reground=None):
+def _gate(entities, verdicts, reground=None, instance_verdicts=None):
+    """Run the gate with the model calls patched. The first over-reach call is the class panel
+    (``verdicts``), the second the panel on the individuals of dropped classes
+    (``instance_verdicts``; by default no vote for over-reach)."""
     reground_mock = MagicMock(side_effect=reground) if reground else MagicMock(
         side_effect=lambda text, rows, model=None: [
             MagicMock(kept_verbatim=list(r['quotes']), regrounded=[], unsupported=[]) for r in rows])
-    with patch('app.services.extraction.verification_gate.detect_overreach', return_value=verdicts) as over, \
+    calls = []
+
+    def panel(text, rows, model=None, votes=1):
+        calls.append(rows)
+        if len(calls) == 1:
+            return verdicts
+        if instance_verdicts is not None:
+            return instance_verdicts
+        return [_verdict(r['label'], 0) for r in rows]
+
+    with patch('app.services.extraction.verification_gate.detect_overreach', side_effect=panel) as over, \
          patch('app.services.extraction.verification_gate.verify_and_reground', reground_mock), \
          patch('model_config.ModelConfig') as cfg:
         cfg.get_claude_model.return_value = 'test-model'
@@ -82,9 +99,10 @@ def test_match_confidence_of_prefers_the_column_then_the_linked_decision():
     assert match_confidence_of({}) is None
 
 
-def test_class_drop_cascades_through_a_types_only_reference():
+def test_an_individual_of_a_dropped_class_is_found_through_a_types_only_reference():
     """The individual carried no properties.obligationClass; its class reference lived in
-    rdf_json_ld.types only, which a cascade over class_ref alone would miss."""
+    rdf_json_ld.types only, which a search over class_ref alone would miss. Its own panel
+    drops it at 4 of 5 votes."""
     entities = [
         _row(1, 'ProactiveRiskDisclosureObligation'),
         _row(2, 'Engineer L Proactive Risk Disclosure Duty', storage_type='individual',
@@ -92,20 +110,78 @@ def test_class_drop_cascades_through_a_types_only_reference():
         _row(3, 'Engineer L Watershed Safety Duty', storage_type='individual',
              class_refs=['SafetyObligation']),
     ]
-    res, _over, _re = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)])
+    res, over, _re = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)],
+                           instance_verdicts=[_verdict('Engineer L Proactive Risk Disclosure Duty', 4)])
+    # The second panel judges the individual of the dropped class, and only it.
+    assert [r['id'] for r in over.call_args_list[1][0][1]] == [2]
     assert res.dropped_ids == {1, 2}
     reasons = {i: r for i, _l, r in res.dropped}
-    assert reasons[2].startswith("over-reach cascade: instance of dropped class 'ProactiveRiskDisclosureObligation'")
+    assert reasons[2] == ("over-reach (4/5): broader than the case holds "
+                          "(instance of dropped class 'ProactiveRiskDisclosureObligation')")
+    assert res.kept_instances == []
 
 
-def test_cascade_covers_a_non_duty_component_typed_to_the_dropped_class():
+def test_an_individual_of_a_dropped_class_is_kept_when_its_own_statement_holds():
+    """The panel rejected the definition the run gave the class; the conditional duty the
+    individual states is judged on its own and kept, with the parent of the class row."""
+    entities = [
+        _row(1, 'Reporting Obligation', parent=f'{INT_NS}EthicalObligation'),
+        _row(2, 'Engineer A Conditional Authority Reporting Duty', storage_type='individual',
+             definition='If the client takes no remedial steps, Engineer A reports to the authorities.',
+             class_refs=['Reporting Obligation', 'ReportingObligation']),
+    ]
+    res, over, _re = _gate(entities, [_verdict('Reporting Obligation', 4)],
+                           instance_verdicts=[_verdict('Engineer A Conditional Authority Reporting Duty', 1)])
+    judged = over.call_args_list[1][0][1]
+    assert [(r['label'], r['definition']) for r in judged] == [
+        ('Engineer A Conditional Authority Reporting Duty',
+         'If the client takes no remedial steps, Engineer A reports to the authorities.')]
+    assert res.dropped_ids == {1}
+    assert res.flagged == []
+    assert res.kept_instances == [(2, 'Engineer A Conditional Authority Reporting Duty', 'Reporting Obligation',
+                                   f'{INT_NS}EthicalObligation', 1, 5)]
+    assert res.report['kept_instances'] == 1
+    assert res.report['kept_instances_detail'] == [
+        {'label': 'Engineer A Conditional Authority Reporting Duty', 'class': 'Reporting Obligation',
+         'votes': '1/5'}]
+
+
+def test_a_lower_majority_on_an_individual_flags_and_keeps_it():
+    entities = [
+        _row(1, 'ProactiveRiskDisclosureObligation'),
+        _row(2, 'Engineer L Proactive Risk Disclosure Duty', storage_type='individual',
+             class_refs=['ProactiveRiskDisclosureObligation']),
+    ]
+    res, _over, _re = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 5)],
+                            instance_verdicts=[_verdict('Engineer L Proactive Risk Disclosure Duty', 3)])
+    assert res.dropped_ids == {1}
+    assert [f[0] for f in res.flagged] == [2]
+    assert [k[0] for k in res.kept_instances] == [2]
+
+
+def test_no_second_panel_without_an_individual_of_a_dropped_class():
+    entities = [
+        _row(1, 'ProactiveRiskDisclosureObligation'),
+        _row(2, 'Engineer L Watershed Safety Duty', storage_type='individual',
+             class_refs=['SafetyObligation']),
+    ]
+    res, over, _re = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)])
+    assert over.call_count == 1
+    assert res.dropped_ids == {1}
+
+
+def test_a_non_duty_row_typed_to_a_dropped_duty_class_is_dropped_without_a_panel():
     entities = [
         _row(1, 'ProactiveRiskDisclosureObligation'),
         _row(2, 'Disclosure Action', component='temporal_dynamics_enhanced', storage_type='individual',
              class_refs=['Proactive Risk Disclosure Obligation']),
     ]
-    res, _over, _re = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)])
+    res, over, _re = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)])
+    assert over.call_count == 1
     assert res.dropped_ids == {1, 2}
+    reasons = {i: r for i, _l, r in res.dropped}
+    assert reasons[2] == ("instance of dropped duty class 'Proactive Risk Disclosure Obligation' "
+                          "(no duty statement to judge)")
 
 
 def test_linked_verbatim_rows_are_left_unjudged():
@@ -137,15 +213,58 @@ def test_all_rows_skipped_means_no_model_call_at_all():
     assert [s[0] for s in res.skipped] == [1]
 
 
-def test_skipped_row_still_takes_the_cascade():
+def test_a_skipped_linked_individual_of_a_dropped_class_is_judged():
     entities = [
         _row(1, 'ProactiveRiskDisclosureObligation'),
         _row(2, 'Engineer L Proactive Risk Disclosure Duty', storage_type='individual',
              match_confidence=0.95, class_refs=['ProactiveRiskDisclosureObligation']),
     ]
-    res, _over, reground = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)])
+    res, over, reground = _gate(entities, [_verdict('ProactiveRiskDisclosureObligation', 4)],
+                                instance_verdicts=[_verdict('Engineer L Proactive Risk Disclosure Duty', 5)])
     assert [r['id'] for r in reground.call_args[0][1]] == [1]
+    assert [r['id'] for r in over.call_args_list[1][0][1]] == [2]
     assert res.dropped_ids == {1, 2}
+
+
+# --- re-typing a kept individual -------------------------------------------------
+
+def test_parent_of_reads_the_parent_recorded_on_a_class_row():
+    assert parent_of({'parent': f'{INT_NS}ProceduralConstraint'}) == f'{INT_NS}ProceduralConstraint'
+    assert parent_of({'parent': [f'{INT_NS}LegalObligation']}) == f'{INT_NS}LegalObligation'
+    assert parent_of({}) == ''
+    assert parent_of(None) == ''
+
+
+def test_kept_instance_retypes_only_an_unestablished_class_with_an_established_parent():
+    gate = GateResult(kept_instances=[
+        (1, 'Roe Gift Condition Duty', 'Contract Condition Exclusion Constraint',
+         f'{INT_NS}ProceduralConstraint', 0, 5),                       # minted class, parent known
+        (2, 'Engineer A Faithful Agent Duty', 'Faithful Agent Obligation',
+         f'{INT_NS}EthicalObligation', 1, 5),                          # established class: keeps it
+        (3, 'Firm B Supplanting Duty', 'Supplanting Prohibition Constraint',
+         f'{INT_NS}NewParentConstraint', 0, 5),                        # parent not established either
+        (4, 'Firm C Duty', 'Fee Splitting Constraint', '', 0, 5),       # no parent recorded
+    ])
+    established = {'FaithfulAgentObligation': 'Obligation', 'ProceduralConstraint': 'Constraint',
+                   'EthicalObligation': 'Obligation'}.get
+    type_locals = {1: ['ContractConditionExclusionConstraint'], 2: ['FaithfulAgentObligation'],
+                   3: ['SupplantingProhibitionConstraint'], 4: ['FeeSplittingConstraint']}
+    assert kept_instance_retypes(gate, type_locals, established) == {1: f'{INT_NS}ProceduralConstraint'}
+
+
+def test_retype_individual_replaces_the_dropped_type_and_class_label():
+    jl = {'types': [f'{INT_NS}ContractConditionExclusionConstraint', f'{INT_NS}OtherConstraint'],
+          'properties': {'constraintClass': ['Contract Condition Exclusion Constraint'],
+                         'constrainedEntity': ['Engineer Roe']}}
+    out = retype_individual(jl, 'Contract Condition Exclusion Constraint', f'{INT_NS}ProceduralConstraint')
+    assert out['types'] == [f'{INT_NS}ProceduralConstraint', f'{INT_NS}OtherConstraint']
+    assert out['properties']['constraintClass'] == ['Procedural Constraint']
+    assert out['properties']['constrainedEntity'] == ['Engineer Roe']
+    # The stored row is not changed in place.
+    assert jl['types'][0] == f'{INT_NS}ContractConditionExclusionConstraint'
+    assert retype_individual({'properties': {'obligationClass': 'X Duty'}}, 'X Duty',
+                             f'{INT_NS}LegalObligation') == {
+        'types': [f'{INT_NS}LegalObligation'], 'properties': {'obligationClass': 'Legal Obligation'}}
 
 
 # --- publish guard -----------------------------------------------------------

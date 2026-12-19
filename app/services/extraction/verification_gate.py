@@ -5,10 +5,11 @@ canonicalized into the extended ontology (wired in run_commit_task, just before
 commit_selected_entities -> _commit_classes_to_intermediate writes discoveredInCase to disk). Two
 jobs, matching the two verifier checks:
 
-  - Over-reach (the loop-breaker): a duty whose definition asserts more than the case holds is
-    DROPPED at high confidence (votes=3/3) so it never canonicalizes and never gets injected back
-    into later extractions. Lower-confidence flags are recorded, not deleted. Runs on the direct
-    entity_label / entity_definition columns -- no quote parsing needed.
+  - Over-reach (the loop-breaker): a duty class whose definition asserts more than the case holds
+    is DROPPED at high confidence (4 of 5 votes) so it never canonicalizes and never gets injected
+    back into later extractions. Each duty individual typed to a dropped class is judged by the
+    same panel on its own statement (step 2b). Lower-confidence flags are recorded, not deleted.
+    Runs on the direct entity_label / entity_definition columns -- no quote parsing needed.
   - Verbatim grounding: each non-verbatim quote is re-grounded to a confirmed span; an entity whose
     every quote is unsupportable is a fabrication and is dropped. Operates on the entity 'quotes'.
 
@@ -21,7 +22,7 @@ from __future__ import annotations
 import logging
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Callable, Dict, List, Optional
 
 from app.services.extraction.extraction_verifier import (
     verify_and_reground, detect_overreach, _verbatim,
@@ -67,6 +68,7 @@ class GateResult:
     repaired_quoteless: set = field(default_factory=set)                      # entity_ids whose quotes are GATE-ATTACHED (model emitted none)
     snapped_only: set = field(default_factory=set)                            # entity_ids whose quotes were all verbatim and only changed spelling (the L5 snap)
     skipped: List[tuple] = field(default_factory=list)                        # [(entity_id, label, reason)] linked rows left unjudged
+    kept_instances: List[tuple] = field(default_factory=list)                 # [(entity_id, label, dropped class, parent IRI of its row, votes_for, votes_total)] step 2b
     report: Dict = field(default_factory=dict)
 
     @property
@@ -81,7 +83,9 @@ def verify_case_entities(entities: List[Dict], case_text: str, case_id, model: O
     'storage_type' ('class'|'individual'), 'class_ref' (the class label a duty individual instantiates) and
     optionally 'class_refs' (every class the individual references: properties.*Class, rdf_json_ld.types,
     the matched class) and 'match_confidence' (the matcher's link confidence, see LINKED_SKIP_CONFIDENCE).
-    Returns a GateResult; the caller applies the drops and quote rewrites. Pure / no side effects."""
+    A class row may carry 'parent' (the parent IRI recorded on the row, see parent_of), reported with
+    a kept individual of that class when the class is dropped.
+    Returns a GateResult; the caller applies the drops, quote rewrites and re-typing. Pure / no side effects."""
     from model_config import ModelConfig
     model = model or ModelConfig.get_claude_model("gate")
     res = GateResult()
@@ -97,8 +101,8 @@ def verify_case_entities(entities: List[Dict], case_text: str, case_id, model: O
         else:
             live.append(e)
 
-    # 0b. Linked rows with verbatim quotes need no model judgment. They stay
-    #     subject to the deterministic over-reach cascade in step 2b.
+    # 0b. Linked rows with verbatim quotes need no model judgment here. An individual
+    #     among them that is typed to a class dropped in step 2 is judged in step 2b.
     token_string = " ".join(_tokens(case_text))
     skipped_rows: List[Dict] = []
     judged: List[Dict] = []
@@ -151,10 +155,8 @@ def verify_case_entities(entities: List[Dict], case_text: str, case_id, model: O
                     res.repaired_quoteless.add(e.get('id'))
 
     # 2. Over-reach over the surviving duty CLASSES (obligations + constraints), multi-vote. Detection runs
-    #    on classes because that is where the canonicalization/injection loop lives. The DROP then cascades
-    #    to the duty individuals that instantiate a dropped class (step 2b), so an over-reaching duty does not
-    #    survive as a committed individual -- including when the individual matched a PRE-EXISTING (dirty)
-    #    class of the same label rather than minting a new one, which the class-only drop would miss.
+    #    on classes because that is where the canonicalization/injection loop lives. The duty individuals
+    #    typed to a dropped class are then judged on their own statements (step 2b).
     duties = [e for e in live
               if (e.get('component') or '').lower() in _DUTY_COMPONENTS
               and (e.get('storage_type') or 'class') == 'class'
@@ -185,14 +187,22 @@ def verify_case_entities(entities: List[Dict], case_text: str, case_id, model: O
                 for e in members:
                     res.flagged.append((e.get('id'), e.get('label'), v.reason, v.limiting_quote))
 
-    # 2b. Cascade the over-reach drop to EVERY individual typed to a dropped class in this run (matched by
-    #     every NORMALIZED class reference the row carries -- properties.*Class, rdf_json_ld.types and the
-    #     matched class -- so a label-variant or a types-only reference cannot dodge the cascade, e.g. the
-    #     individual of ProactiveRiskDisclosureObligation after the class row was dropped).
-    #     The class drop alone breaks the loop, but a matched over-reaching individual would still commit
-    #     and assert the duty; dropping it keeps the over-reach out of the committed case. Skipped linked
-    #     rows take the cascade too: it is deterministic, not a model judgment.
+    # 2b. The individuals typed to a dropped class (matched by every NORMALIZED class reference the row
+    #     carries -- properties.*Class, rdf_json_ld.types and the matched class -- so a label variant or a
+    #     types-only reference is found). The panel rejected the DEFINITION the run gave the class; an
+    #     individual states its own duty, which may hold at the scope the case gives it (the conditional
+    #     reporting duty of 86 under a class defined as unconditional). So the same panel judges each duty
+    #     individual of a dropped class on its own label and statement: 4/5 drops it, a lower majority
+    #     flags it, otherwise it is kept and reported in kept_instances with the parent recorded on the
+    #     dropped class row (the caller types it to that parent when the shared ontology does not
+    #     establish the class, see kept_instance_retypes). Skipped linked rows are judged too. A row of
+    #     another component typed to a dropped duty class states no duty to judge and is dropped.
     if overreach_dropped_labels:
+        parents = {}
+        for e in duties:
+            if _norm_label(e.get('label')) in overreach_dropped_labels and e.get('parent'):
+                parents.setdefault(_norm_label(e.get('label')), str(e.get('parent')))
+        instances: List[tuple] = []
         for e in live + skipped_rows:
             if e.get('id') in res.dropped_ids:
                 continue
@@ -200,9 +210,26 @@ def verify_case_entities(entities: List[Dict], case_text: str, case_id, model: O
                 continue
             hit = next((ref for ref in _class_refs(e)
                         if _norm_label(ref) in overreach_dropped_labels), None)
-            if hit:
+            if not hit:
+                continue
+            if (e.get('component') or '').lower() in _DUTY_COMPONENTS:
+                instances.append((e, hit))
+            else:
                 res.dropped.append((e.get('id'), e.get('label'),
-                                    f"over-reach cascade: instance of dropped class '{hit}'"))
+                                    f"instance of dropped duty class '{hit}' (no duty statement to judge)"))
+        if instances:
+            iverdicts = detect_overreach(case_text, [e for e, _hit in instances], model=model,
+                                         votes=_OVERREACH_VOTES)
+            for (e, hit), v in zip(instances, iverdicts):
+                if v.overreach and v.votes_for >= _OVERREACH_DROP_AT:
+                    res.dropped.append((e.get('id'), e.get('label'),
+                                        f"over-reach ({v.votes_for}/{v.votes_total}): {v.reason} "
+                                        f"(instance of dropped class '{hit}')"))
+                    continue
+                if v.overreach:
+                    res.flagged.append((e.get('id'), e.get('label'), v.reason, v.limiting_quote))
+                res.kept_instances.append((e.get('id'), e.get('label'), hit,
+                                           parents.get(_norm_label(hit), ''), v.votes_for, v.votes_total))
 
     res.report = {
         'case_id': case_id,
@@ -218,9 +245,13 @@ def verify_case_entities(entities: List[Dict], case_text: str, case_id, model: O
         'dropped_detail': [{'label': l, 'reason': r} for _, l, r in res.dropped],
         'flagged_detail': [{'label': l, 'reason': r, 'limit': q} for _, l, r, q in res.flagged],
         'skipped_detail': [{'label': l, 'reason': r} for _, l, r in res.skipped],
+        'kept_instances': len(res.kept_instances),
+        'kept_instances_detail': [{'label': l, 'class': c, 'votes': f'{vf}/{vt}'}
+                                  for _, l, c, _p, vf, vt in res.kept_instances],
     }
     logger.info(f"[verification-gate] case {case_id}: {len(res.corrected_quotes)} re-grounded, "
                 f"{len(res.dropped)} dropped, {len(res.flagged)} flagged, "
+                f"{len(res.kept_instances)} individuals of dropped classes kept, "
                 f"{len(res.skipped)} linked rows left unjudged")
     return res
 
@@ -311,8 +342,8 @@ def quotes_of(rdf_json_ld: Dict) -> List[str]:
 
 def class_ref_of(rdf_json_ld: Dict) -> str:
     """The class label a duty individual instantiates, from temp_rdf rdf_json_ld (properties.*Class), for
-    the over-reach cascade -- so an individual whose duty class was dropped for over-reach can be dropped
-    with it, even when it matched a pre-existing class of that label rather than minting a new one."""
+    step 2b -- so an individual whose duty class was dropped for over-reach is found and judged, even
+    when it matched a pre-existing class of that label rather than minting a new one."""
     props = (rdf_json_ld or {}).get('properties') or {}
     for k in ('obligationClass', 'constraintClass'):
         v = props.get(k)
@@ -322,10 +353,10 @@ def class_ref_of(rdf_json_ld: Dict) -> str:
 
 
 def class_refs_of(rdf_json_ld: Dict) -> List[str]:
-    """Every class an individual row references, for the over-reach cascade: the properties.*Class
-    labels, the local names of rdf_json_ld.types (the class the commit types the individual to) and the
-    matched class local name. The cascade normalizes each reference, so a label and its CamelCase IRI
-    local name collapse to the same key."""
+    """Every class an individual row references, for step 2b: the properties.*Class labels, the local
+    names of rdf_json_ld.types (the class the commit types the individual to) and the matched class
+    local name. Step 2b normalizes each reference, so a label and its CamelCase IRI local name collapse
+    to the same key."""
     jl = rdf_json_ld or {}
     props = jl.get('properties') or {}
     refs: List[str] = []
@@ -349,6 +380,66 @@ def class_refs_of(rdf_json_ld: Dict) -> List[str]:
             seen.add(r)
             out.append(r)
     return out
+
+
+def parent_of(rdf_json_ld: Dict) -> str:
+    """The parent IRI recorded on a class row (rdf_json_ld.parent), or ''."""
+    v = (rdf_json_ld or {}).get('parent')
+    if isinstance(v, list):
+        v = v[0] if v else ''
+    return str(v or '').strip()
+
+
+def _iri_local(iri) -> str:
+    s = str(iri or '')
+    return s.split('#')[-1] if '#' in s else s.rsplit('/', 1)[-1]
+
+
+def kept_instance_retypes(gate: GateResult, type_locals_by_id: Dict[object, List[str]],
+                          established: Callable[[str], Optional[str]]) -> Dict[object, str]:
+    """{entity_id: parent IRI} for the individuals step 2b kept that the publish guard would refuse:
+    typed to the dropped class while no shared ontology tier establishes it (a class minted in this
+    run). Each takes the parent recorded on the dropped class row when a shared tier establishes that
+    parent. An individual of an established class keeps it; one without an established parent is left
+    to the guard (unpublished, for review). ``type_locals_by_id`` gives the local names of each row's
+    rdf_json_ld.types (publish_guard.individual_type_locals); ``established`` returns the core
+    category of an established class local name, or None."""
+    out: Dict[object, str] = {}
+    for eid, _label, cls, parent, _vf, _vt in gate.kept_instances:
+        key = _norm_label(cls)
+        locals_ = type_locals_by_id.get(eid) or []
+        if not any(_norm_label(loc) == key and established(loc) is None for loc in locals_):
+            continue
+        if parent and established(_iri_local(parent)) is not None:
+            out[eid] = parent
+    return out
+
+
+def retype_individual(rdf_json_ld: Dict, dropped_class: str, parent_iri: str) -> Dict:
+    """A copy of an individual's rdf_json_ld typed to ``parent_iri`` in place of ``dropped_class``:
+    the matching entries of ``types`` and of the properties.*Class labels are replaced (the label by
+    the parent's local name, split at its capitals). Other types and properties are kept."""
+    jl = dict(rdf_json_ld or {})
+    key = _norm_label(dropped_class)
+    types: List[str] = []
+    for t in (jl.get('types') or []):
+        t = parent_iri if _norm_label(_iri_local(t)) == key else str(t)
+        if t not in types:
+            types.append(t)
+    jl['types'] = types or [parent_iri]
+    parent_label = re.sub(r'(?<=[a-z0-9])(?=[A-Z])', ' ', _iri_local(parent_iri))
+    props = dict(jl.get('properties') or {})
+    for k in _CLASS_REF_KEYS:
+        v = props.get(k)
+        if not v:
+            continue
+        vals = v if isinstance(v, list) else [v]
+        if any(_norm_label(x) == key for x in vals):
+            new_vals = [parent_label if _norm_label(x) == key else x for x in vals]
+            props[k] = new_vals if isinstance(v, list) else new_vals[0]
+    if props:
+        jl['properties'] = props
+    return jl
 
 
 def match_confidence_of(rdf_json_ld: Dict, column_value=None):

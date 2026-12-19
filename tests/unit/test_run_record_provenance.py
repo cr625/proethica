@@ -231,6 +231,7 @@ def test_run_commit_task_persists_guard_stats():
     gate.dropped_ids = set()
     gate.dropped = []
     gate.flagged = []
+    gate.kept_instances = []
     gate.corrected_quotes = {}
     gate.repaired_quoteless = set()
     gate.report = {'dropped_detail': []}

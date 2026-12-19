@@ -1388,7 +1388,8 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
         # the gate input (the audit tag in review_notes), so the vote panel runs ONCE per row.
         from app.services.extraction.verification_gate import (
             verify_case_entities, quotes_of, class_ref_of, class_refs_of,
-            match_confidence_of, apply_corrected_quotes, gate_quote_marker)
+            match_confidence_of, apply_corrected_quotes, gate_quote_marker,
+            parent_of, kept_instance_retypes, retype_individual)
         from sqlalchemy.orm.attributes import flag_modified
         _sec = get_case_sections(run.case_id)
         _case_text = (_sec.get('facts') or '') + '\n\n' + (_sec.get('discussion_full') or _sec.get('discussion') or '')
@@ -1399,7 +1400,7 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
             [{'id': e.id, 'label': e.entity_label, 'definition': e.entity_definition,
               'component': (e.extraction_type or '').lower(), 'storage_type': e.storage_type,
               'quotes': quotes_of(e.rdf_json_ld), 'class_ref': class_ref_of(e.rdf_json_ld),
-              'class_refs': class_refs_of(e.rdf_json_ld),
+              'class_refs': class_refs_of(e.rdf_json_ld), 'parent': parent_of(e.rdf_json_ld),
               'match_confidence': match_confidence_of(e.rdf_json_ld, e.match_confidence)}
              for e in _gate_rows],
             _case_text, run.case_id,
@@ -1452,6 +1453,33 @@ def run_commit_task(self, run_id: int, step_name: str = "commit_extraction"):
             if _regrounded:
                 db.session.commit()
                 logger.info(f"[verification-gate] case {run.case_id} re-grounded {_regrounded} entities to verbatim")
+        # Individuals of a dropped duty class that their own panel kept (gate
+        # step 2b): one typed to a class no shared ontology tier establishes (a
+        # class minted in this run) takes the parent recorded on the dropped
+        # class row, so the publish guard does not refuse it. The review notes
+        # name the class, the votes on the statement and any new type.
+        if _gate.kept_instances:
+            from app.services.commit.publish_guard import individual_type_locals
+            _by_id = {e.id: e for e in entities}
+            _retypes = kept_instance_retypes(
+                _gate, {k[0]: individual_type_locals(_by_id[k[0]].rdf_json_ld)
+                        for k in _gate.kept_instances if k[0] in _by_id},
+                OntServeCommitService()._established_core_category)
+            _retyped = []
+            for _eid, _label, _cls, _parent, _vf, _vt in _gate.kept_instances:
+                _row = _by_id.get(_eid)
+                if _row is None:
+                    continue
+                _note = (f"kept as an instance of the dropped class '{_cls}' "
+                         f"({_vf}/{_vt} over-reach votes on its own statement)")
+                if _eid in _retypes:
+                    _row.rdf_json_ld = retype_individual(_row.rdf_json_ld, _cls, _retypes[_eid])
+                    flag_modified(_row, 'rdf_json_ld')
+                    _note += f"; typed to the parent {_retypes[_eid].split('#')[-1]}"
+                    _retyped.append({'label': _label, 'class': _cls, 'parent': _retypes[_eid]})
+                _row.review_notes = f"{_row.review_notes or f'{_GATE_VETTED} run {run_id}'}; {_note}"[:1000]
+            _gate.report['retyped'] = _retyped
+            db.session.commit()
         # The gate report (drop/flag/requote detail incl. limiting quotes) is
         # the most consequential decision record of a run; review_notes alone
         # does not survive a re-prep, the provenance activity does.

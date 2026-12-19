@@ -10,7 +10,7 @@ ProEthica is a research prototype, and the case data are revised as the extracti
 
 **Timelines.** The timeline of a case shows the actions and events that occurred in the case. Those that the opinion prescribes, anticipates, mentions as background or cites from earlier cases remain in the case data but are not placed on the timeline.
 
-**New cases.** Each relation between obligations extracted for a new case cites the Discussion or Conclusions of the Board, and each extracted action or event records whether it occurred in the case.
+**New cases.** Each relation between obligations extracted for a new case cites the Discussion or Conclusions of the Board, and each extracted action or event records whether it occurred in the case. An obligation or constraint whose proposed class the verification gate excludes is judged on its own statement and kept when the opinion supports it. [Verification Gate](admin-guide/architecture.md#verification-gate)
 
 ## 2026-12-18
 
