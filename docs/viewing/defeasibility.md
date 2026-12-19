@@ -16,12 +16,21 @@ When a State is available, the view names it beneath the obligations. An open te
 
 ### Resolved Without Defeat
 
-Sometimes the Board resolves an apparent conflict by specifying the limits of a duty (**specification**) or by finding that the conflict disappears on the facts (**dissolution**). **Resolved without defeat** shows the passage and associated conclusion when the case records either form of resolution.
+Sometimes the Board resolves an apparent conflict by specifying the limits of a duty (**specification**) or by finding that the conflict disappears on the facts (**dissolution**). **Resolved without defeat** shows one card for each pair of obligations of the same agent that the case resolves in either form. A specification names the obligation whose scope the Board limits and the obligation that therefore applies; a dissolution names two obligations that both hold on the facts. The card lists the conclusions whose resolutions settle the pair, the Board conclusions before those of the analysis, and quotes the sentence of the Board opinion on which the reading rests, with the section it comes from.
+
+| Property | How to read it |
+| --- | --- |
+| `concernsObligation` | The resolution settles an apparent conflict between this obligation and one other obligation of the same agent. |
+| `limitsScopeOf` | The Board limits the scope of this obligation, so the other obligation of the resolution applies. Recorded for a specification only. |
+
+Each pair was checked against the Board's own text; the quoted sentence is kept as the provenance of the link. A resolution that relates a single duty, or a duty and an interest that is not a duty, records no form of resolution and does not appear here.
 
 ## Compare cases
 
-Under **How comparable cases resolved this and related tensions**, read the prevailing and yielding duty types together. **Same tension** means both duty types match, including related classes in the ontology hierarchy. The duties may prevail in the same order or the opposite order. **Related tension** means one type recurs against a different duty.
+Under **How comparable cases resolved this and related tensions**, read the two duty types of each case together with **How the board resolved it there**. A row resolved by one duty prevailing shows the duty type that prevailed and the one that yielded; a row resolved without defeat shows the type that applied and the one whose scope was limited, or two types that both held. **Same tension** means both duty types match, including related classes in the ontology hierarchy. The duties may prevail in the same order or the opposite order, or the other case may settle the same pair without defeat. **Related tension** means one type recurs against a different duty.
+
+A case without a resolved conflict compares its own pair in the same table: the pair of its resolution without defeat, or the two duties of an open tension.
 
 In the stormwater case, **Same tension** lists four opinions in which a safety duty prevails over the faithful agent duty. In 89-7, the Board concluded that the engineer should have reported building safety violations to the authorities. In 18-9, the engineer should withdraw from the project if the client refuses to build to the higher storm-surge standard. [Case 89-7, Board opinion](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases/duty-report-safety-violations)
 
-The instance-level comparison ranks matches to the particular obligations and circumstances of this case. The prevailing and yielding obligations together account for 70% of the comparison and the State context accounts for 30%. ProEthica shows up to five other cases that share at least one duty type with this case and score at least 0.45. Follow the case link to read the other Board opinion before interpreting the comparison. [How ProEthica records the edges](../admin-guide/architecture.md#edge-materialization)
+For a case whose conflict was resolved by one duty prevailing, the instance-level comparison ranks matches to the particular obligations and circumstances of this case. The prevailing and yielding obligations together account for 70% of the comparison and the State context accounts for 30%. ProEthica shows up to five other cases that share at least one duty type with this case and score at least 0.45. Follow the case link to read the other Board opinion before interpreting the comparison. [How ProEthica records the edges](../admin-guide/architecture.md#edge-materialization)

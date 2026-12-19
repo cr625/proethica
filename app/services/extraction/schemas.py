@@ -1178,9 +1178,9 @@ class DefeasibilityEdge(BaseModel):
         description=(
             "Datatype field whose narrative supplied evidence for the edge. "
             "Used as PROV-O provenance key on the emitted triple. 'boardtext' "
-            "is reserved for curated edges grounded in the Board's own text "
-            "(defeasibility_curation); the extractor discards a model edge that "
-            "claims it, since the model never sees that text."
+            "marks an edge grounded in a quote of the Board's own text, which "
+            "only a review of the Board opinion writes; the extractor discards a "
+            "model edge that claims it, since the model never sees that text."
         ),
     )
     source_text: str = Field(
@@ -1200,7 +1200,7 @@ class DefeasibilityEdge(BaseModel):
         None,
         description=(
             "Board section of a 'boardtext' quote (facts, questions, discussion, "
-            "conclusions, dissent). Set by curation only."
+            "conclusions, dissent). Set only with a 'boardtext' quote."
         ),
     )
 

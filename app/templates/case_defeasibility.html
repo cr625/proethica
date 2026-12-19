@@ -24,6 +24,11 @@
               border-radius: 2px; vertical-align: baseline; margin-right: .3rem; }
   .deft-key-same    { background: var(--bs-primary); }
   .deft-key-related { background: var(--bs-border-color); }
+  /* Role of each duty type in the resolution of the row (prevailed, yielded,
+     applied, limited, held), aligned so the badges line up. */
+  .deft-types > div { display: flex; align-items: baseline; }
+  .deft-role { flex: 0 0 4.6rem; font-size: .75rem; color: var(--bs-secondary-color); }
+  .deft-types > div + div { margin-top: .2rem; }
 </style>
 {% endblock %}
 
@@ -131,6 +136,8 @@
     The board resolved the apparent tension here by setting a duty's boundary
     (<strong>specification</strong>) or by finding no genuine conflict on the facts
     (<strong>dissolution</strong>), rather than by allowing one obligation to prevail over another.
+    Each card names the two obligations and the conclusions that settle them, and quotes the sentence
+    of the Board on which the reading rests.
   </p>
   <div class="row g-3">
     {% for br in view.case_conflicts.boundary_resolutions %}
@@ -138,9 +145,30 @@
       <div class="card h-100 defeasibility-case-text">
         <div class="card-body py-2">
           <span class="badge {% if br.kind == 'specification' %}bg-info text-dark{% else %}bg-secondary{% endif %} float-end">{{ br.kind }}</span>
-          {% if br.conclusion %}<div class="small fw-semibold">{{ br.conclusion }}
-            {% if br.conclusion_type %}<span class="badge bg-light text-dark border ms-1">{{ br.conclusion_type }}</span>{% endif %}</div>{% endif %}
-          {% if br.text %}<div class="small text-body-secondary mt-1">{{ br.text|truncate(360) }}</div>{% endif %}
+          {% if br.first and br.second %}
+          <div class="small">
+            {% if br.kind == 'specification' %}
+            {{ onto(br.second, L, 'bg-secondary') }} <span class="text-muted mx-1">is limited in scope, so</span>
+            {{ onto(br.first, L, 'bg-success') }} <span class="text-muted ms-1">applies</span>
+            {% else %}
+            {{ onto(br.first, L, 'bg-light text-dark border') }} <span class="text-muted mx-1">and</span>
+            {{ onto(br.second, L, 'bg-light text-dark border') }} <span class="text-muted ms-1">are jointly satisfiable</span>
+            {% endif %}
+          </div>
+          {% endif %}
+          {% if br.conclusions %}
+          <ul class="list-unstyled small fw-semibold mt-2 mb-0">
+            {% for c in br.conclusions %}
+            <li>{{ c.label }}{% if c.type %} <span class="badge bg-light text-dark border ms-1">{{ c.type }}</span>{% endif %}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% for q in br.quotes %}
+          <blockquote class="small text-body-secondary border-start border-3 ps-2 mt-2 mb-0">
+            <span class="text-muted">From the Board's {{ {'conclusion': 'conclusions'}.get(q.section, q.section) or 'opinion' }}:</span>
+            &ldquo;{{ q.text }}&rdquo;
+          </blockquote>
+          {% endfor %}
         </div>
       </div>
     </div>
@@ -174,18 +202,34 @@
     <a tabindex="0" role="button" class="info-popover text-muted ms-1" data-bs-toggle="popover"
        data-bs-trigger="focus hover" data-bs-placement="right" data-bs-container="body"
        data-bs-title="Context-indexed resolutions"
-       data-bs-content="The board applies no fixed ranking between duty types. Each case records which obligation prevailed under that case's circumstances, so the same duty type can prevail in one case and yield in another. Comparing cases at the type level therefore shows a pattern of resolutions indexed by context, rather than a single rule.">
+       data-bs-content="The board applies no fixed ranking between duty types. Each case records which obligation prevailed under that case's circumstances, so the same duty type can prevail in one case and yield in another, and a case can also settle a pair without defeat, by limiting the scope of one duty or by finding no real conflict. Comparing cases at the type level therefore shows a pattern of resolutions indexed by context, rather than a single rule.">
       <i class="bi bi-info-circle small"></i>
     </a>
   </h5>
   {% set tp = view.cross_case.type_patterns %}
   {% if tp and tp.loser_type_display and tp.winner_type_display %}
   <p class="text-muted small">
+    {% if tp.anchor_kind == 'override' %}
     Read at the type level, this resolution is: <em>{{ tp.loser_type_display }}</em> yields to
-    <em>{{ tp.winner_type_display }}</em>. Comparison across cases happens at this level; the duty types
+    <em>{{ tp.winner_type_display }}</em>.
+    {% elif tp.anchor_kind == 'specification' %}
+    Read at the type level, this resolution is: the scope of <em>{{ tp.loser_type_display }}</em> is
+    limited, so <em>{{ tp.winner_type_display }}</em> applies.
+    {% elif tp.anchor_kind == 'dissolution' %}
+    Read at the type level, this resolution is:
+    {% if tp.winner_type_display == tp.loser_type_display %}two duties of the type <em>{{ tp.winner_type_display }}</em>
+    {% else %}<em>{{ tp.winner_type_display }}</em> and <em>{{ tp.loser_type_display }}</em>{% endif %}
+    are jointly satisfiable, so the board found no real conflict.
+    {% else %}
+    Read at the type level, this open tension is between
+    {% if tp.winner_type_display == tp.loser_type_display %}two duties of the type <em>{{ tp.winner_type_display }}</em>,
+    {% else %}<em>{{ tp.winner_type_display }}</em> and <em>{{ tp.loser_type_display }}</em>,{% endif %}
+    which the board left unresolved.
+    {% endif %}
+    Comparison across cases happens at this level; the duty types
     recur while each case's obligations instantiate them. Cases below are grouped by how much of that
-    pairing they share. A duty type that yields here may prevail elsewhere, which is the
-    context-dependence itself, not an inconsistency.
+    pairing they share, with the way the board resolved it in each. A duty type that gives way here may
+    prevail elsewhere, which is the context-dependence itself, not an inconsistency.
   </p>
   {% endif %}
   {% if tp and tp.rows %}
@@ -203,8 +247,8 @@
       <thead class="table-light">
         <tr>
           <th>Case</th>
-          <th>Prevailing type</th>
-          <th>Yielding type</th>
+          <th>Duty types there</th>
+          <th>How the board resolved it there</th>
           <th>Relation to this case</th>
         </tr>
       </thead>
@@ -220,8 +264,16 @@
             <a href="{{ url_for('cases.case_defeasibility', id=t.case_id) }}">{% if t.case_number %}{{ t.case_number }}{% else %}Case {{ t.case_id }}{% endif %}</a>
             <div class="small text-muted">{{ t.title|truncate(46) }}</div>
           </td>
-          <td class="deft-types"><span class="badge bg-success">{{ t.winner_type_display }}</span></td>
-          <td class="deft-types"><span class="badge bg-secondary">{{ t.loser_type_display }}</span></td>
+          <td class="deft-types">
+            {% if t.kind == 'dissolution' %}
+            <div><span class="deft-role">held</span><span class="badge bg-light text-dark border">{{ t.winner_type_display }}</span></div>
+            <div><span class="deft-role">held</span><span class="badge bg-light text-dark border">{{ t.loser_type_display }}</span></div>
+            {% else %}
+            <div><span class="deft-role">{{ 'applied' if t.kind == 'specification' else 'prevailed' }}</span><span class="badge bg-success">{{ t.winner_type_display }}</span></div>
+            <div><span class="deft-role">{{ 'limited' if t.kind == 'specification' else 'yielded' }}</span><span class="badge bg-secondary">{{ t.loser_type_display }}</span></div>
+            {% endif %}
+          </td>
+          <td class="small">{{ t.how }}</td>
           <td class="small{% if group == 'related' %} text-muted{% endif %}">{{ t.relation }}</td>
         </tr>
         {% endfor %}
@@ -269,7 +321,7 @@
       </tbody>
     </table>
   </div>
-  {% elif tp and tp.rows %}
+  {% elif tp and tp.rows and view.cross_case.anchor_kind == 'override' %}
   <p class="text-muted small mt-2">No other committed case closely matches this exact pair of obligations yet.</p>
   {% endif %}
   {% endif %}

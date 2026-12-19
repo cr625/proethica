@@ -57,6 +57,7 @@ Step 4 uses these properties to connect the synthesis to its evidence. In **Q&C*
 | EthicalQuestion | `extendsQuestion` | The question it develops |
 | QuestionEmergence | `explainsQuestion` | The question whose origin the analysis explains |
 | ResolutionPattern | `describesResolutionOf` | EthicalConclusion |
+| ResolutionPattern | `concernsObligation`, `limitsScopeOf` | The two obligations of the same agent that a resolution without defeat settles, and for a specification the one whose scope the Board limits. [Defeasibility View](../viewing/defeasibility.md#resolved-without-defeat) |
 | CodeProvisionReference | `referencesProvision`, `appliesTo` | The Code provision and a case individual to which it applies |
 | CausalNormativeLink | `analyzesAction` | Action |
 | DecisionPoint | `decidesQuestion`, `addressesQuestion`, `alignsWithConclusion` | The questions and conclusion associated with the choice |

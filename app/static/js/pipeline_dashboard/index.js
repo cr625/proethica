@@ -190,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const msg = `Reprocess Case ${caseId} from scratch?\n\n` +
                         `This will:\n` +
                         `- Clear ALL extracted entities (including committed)\n` +
-                        `- Clear all extraction prompts except curated defeasibility records\n` +
+                        `- Clear all extraction prompts\n` +
                         `- Mark previous runs as superseded\n` +
                         `- Start a fresh pipeline run\n\n` +
                         `Previous status: ${runStatus}`;
@@ -209,14 +209,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 const data = await response.json();
                 if (data.success) {
                     const cleared = data.cleared || {};
-                    const kept = cleared.curated_records_kept || 0;
                     alert(`Reprocessing started!\n\n` +
                           `Cleared:\n` +
                           `- ${cleared.rdf_entities || 0} RDF entities\n` +
                           `- ${cleared.extraction_prompts || 0} prompts\n` +
                           `- ${cleared.previous_runs || 0} previous runs marked superseded\n\n` +
-                          (kept ? `Kept ${kept} curated defeasibility record(s); ` +
-                                  `the next commit writes their edges again.\n\n` : '') +
                           `New task: ${data.task_id}`);
                     location.reload();
                 } else {

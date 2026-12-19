@@ -190,40 +190,158 @@ def case_has_conflicts(case_id: int) -> bool:
     return False
 
 
+_RESOLUTION_KINDS = ("specification", "dissolution")
+_CASES_NS = "http://proethica.org/ontology/cases#"
+_CONCERNS = rdflib.URIRef(_CASES_NS + "concernsObligation")
+_LIMITS = rdflib.URIRef(_CASES_NS + "limitsScopeOf")
+
+
+def _resolution_obligations(g, s, kind):
+    """(first, second) obligation IRIs of a resolution pattern, from its links
+    (proethica-cases v3.9.0): for a specification the obligation that applies,
+    then the one whose scope the Board limits (limitsScopeOf); for a
+    dissolution the two in label order. None unless the pattern concerns
+    exactly two obligations and a specification limits one of them."""
+    obls = sorted(set(g.objects(s, _CONCERNS)), key=lambda u: (_label(g, u), str(u)))
+    if len(obls) != 2:
+        return None
+    if kind != "specification":
+        return obls[0], obls[1]
+    limited = set(g.objects(s, _LIMITS))
+    if len(limited) != 1:
+        return None
+    lim = next(iter(limited))
+    if lim not in obls:
+        return None
+    return (obls[1] if obls[0] == lim else obls[0]), lim
+
+
+def _resolution_pairs(g) -> list:
+    """The obligation pairs the case's resolutions without defeat settle, one
+    entry per distinct (kind, first, second) with the patterns that settle
+    it; ordered by the number of patterns, then kind and labels, so the first
+    entry is the case's principal resolution."""
+    pairs = {}
+    for s, o in g.subject_objects(rdflib.URIRef(_INTERMEDIATE_NS + "resolutionKind")):
+        kind = str(o)
+        if kind not in _RESOLUTION_KINDS:
+            continue
+        if not any(_local(t) == "ResolutionPattern" for t in g.objects(s, rdflib.RDF.type)):
+            continue
+        ends = _resolution_obligations(g, s, kind)
+        if ends is None:
+            continue
+        first, second = ends
+        entry = pairs.setdefault((kind, str(first), str(second)), {
+            "kind": kind,
+            "first": _label(g, first),
+            "second": _label(g, second),
+            "first_type": _intermediate_type(g, first),
+            "second_type": _intermediate_type(g, second),
+            "patterns": [],
+        })
+        entry["patterns"].append(_label(g, s))
+    out = sorted(pairs.values(),
+                 key=lambda e: (-len(e["patterns"]), e["kind"], e["first"], e["second"]))
+    for e in out:
+        e["patterns"].sort()
+    return out
+
+
+_PROV_NS = "http://www.w3.org/ns/prov#"
+_PROV_VALUE = rdflib.URIRef(_PROV_NS + "value")
+_PROV_DERIVED = rdflib.URIRef(_PROV_NS + "wasDerivedFrom")
+_LINK_PROV_PREFIX = "resolution_link_provenance_"
+
+
+def _resolution_quote(g, pattern):
+    """The Board sentence recorded as the ground of a resolution's links: the
+    prov:value of its resolution_link_provenance_ node, with the section named
+    in that node's comment ("...; section=discussion"). None when the pattern
+    has no such node."""
+    import re
+    for node in g.subjects(_PROV_DERIVED, pattern):
+        if not _local(node).startswith(_LINK_PROV_PREFIX):
+            continue
+        value = g.value(node, _PROV_VALUE)
+        if value is None:
+            continue
+        m = re.search(r"section=(\w+)", str(g.value(node, RDFS.comment) or ""))
+        return {"text": str(value), "section": m.group(1) if m else None}
+    return None
+
+
+def _conclusion_order(label: str):
+    """Board conclusions first, then analytical ones, each by number."""
+    import re
+    m = re.match(r"(Board|Analytical) conclusion (\d+)", label or "")
+    if not m:
+        return (2, 0, label or "")
+    return (0 if m.group(1) == "Board" else 1, int(m.group(2)), label)
+
+
 def _boundary_resolutions(g) -> list:
-    """ResolutionPattern individuals classified specification or dissolution:
-    the board's record of resolving an apparent duty tension WITHOUT defeat.
+    """The case's resolutions without defeat (ResolutionPattern individuals
+    classified specification or dissolution), one entry per distinct
+    (kind, first, second) pair: first applies and second is limited for a
+    specification, two in label order for a dissolution. Each entry lists the
+    conclusions whose resolutions settle the pair (Board conclusions first)
+    and the distinct Board sentences recorded as their ground, with the
+    section each comes from. A kind without links has an entry of its own with
+    no obligations. The analysis account of each pattern is not carried: it
+    states the analysis step's inferences, not the Board's words. Entries are
+    ordered like _resolution_pairs, the pair settled most often first.
     Override markers live on the prevailsOver derivation records and render
     through the conflicts band, not here."""
-    kind_by_subject = {}
-    for s, p, o in g:
-        if _local(p) == "resolutionKind" and str(o) in ("specification", "dissolution"):
-            kind_by_subject[s] = str(o)
-    out = []
-    for s, kind in kind_by_subject.items():
-        types = {_local(t) for t in g.objects(s, rdflib.RDF.type)}
-        if "ResolutionPattern" not in types:
+    entries = {}
+    for s, o in g.subject_objects(rdflib.URIRef(_INTERMEDIATE_NS + "resolutionKind")):
+        kind = str(o)
+        if kind not in _RESOLUTION_KINDS:
             continue
-        text = None
-        conclusion_label = None
-        conclusion_type = None
-        for p, o in g.predicate_objects(s):
-            lp = _local(p)
-            if lp == "definition" or (lp == "comment" and text is None):
-                text = str(o)
-            elif lp == "describesResolutionOf":
-                conclusion_label = _label(g, o)
-                for cp, co in g.predicate_objects(o):
-                    if _local(cp) == "boardConclusionType":
-                        conclusion_type = str(co)
-        out.append({
-            "pattern": _label(g, s),
+        if not any(_local(t) == "ResolutionPattern" for t in g.objects(s, rdflib.RDF.type)):
+            continue
+        ends = _resolution_obligations(g, s, kind)
+        key = (kind, str(ends[0]), str(ends[1])) if ends else (kind, str(s), "")
+        entry = entries.setdefault(key, {
             "kind": kind,
-            "text": text,
-            "conclusion": conclusion_label,
-            "conclusion_type": conclusion_type,
+            "first": _label(g, ends[0]) if ends else None,
+            "second": _label(g, ends[1]) if ends else None,
+            "patterns": [],
+            "conclusions": [],
+            "quotes": [],
         })
-    out.sort(key=lambda r: (r["kind"], r["pattern"]))
+        entry["patterns"].append(_label(g, s))
+        own = []
+        for p, c in g.predicate_objects(s):
+            if _local(p) != "describesResolutionOf":
+                continue
+            label = _label(g, c)
+            own.append(label)
+            if any(x["label"] == label for x in entry["conclusions"]):
+                continue
+            ctype = next((str(co) for cp, co in g.predicate_objects(c)
+                          if _local(cp) == "boardConclusionType"), None)
+            entry["conclusions"].append({"label": label, "type": ctype})
+        quote = _resolution_quote(g, s)
+        if quote:
+            # A quote follows the first conclusion its pattern settles; a quote
+            # recorded for several patterns appears once, at its earliest place.
+            order = min((_conclusion_order(x) for x in own),
+                        default=(3, 0, _label(g, s)))
+            seen = next((x for x in entry["quotes"] if x["text"] == quote["text"]), None)
+            if seen is None:
+                entry["quotes"].append({**quote, "_order": order})
+            elif order < seen["_order"]:
+                seen.update(quote, _order=order)
+    out = sorted(entries.values(), key=lambda e: (
+        -len(e["patterns"]), e["first"] is None, e["kind"],
+        e["first"] or "", e["second"] or "", sorted(e["patterns"])))
+    for e in out:
+        e["patterns"].sort()
+        e["conclusions"].sort(key=lambda c: _conclusion_order(c["label"]))
+        e["quotes"].sort(key=lambda q: q["_order"])
+        for q in e["quotes"]:
+            del q["_order"]
     return out
 
 
@@ -275,10 +393,31 @@ def get_case_conflicts(case_id: int) -> dict:
     for i, c in enumerate(conflicts):
         c["featured"] = (i == featured)
 
+    # The open tensions with the duty types of their two obligations: the
+    # anchor of the type-level comparison when the case resolves nothing.
+    open_tensions = []
+    seen_open = set()
+    for s, o in g.subject_objects(rdflib.URIRef(_CORE_NS + "competesWith")):
+        pair = frozenset((_label(g, s), _label(g, o)))
+        if pair in resolved_pairs or pair in seen_open:
+            continue
+        seen_open.add(pair)
+        a, b = sorted((s, o), key=lambda u: (_label(g, u), str(u)))
+        open_tensions.append({
+            "kind": "open",
+            "first": _label(g, a),
+            "second": _label(g, b),
+            "first_type": _intermediate_type(g, a),
+            "second_type": _intermediate_type(g, b),
+        })
+    open_tensions.sort(key=lambda e: (e["first"], e["second"]))
+
     return {
         "conflicts": conflicts,
         "unresolved": unresolved,
+        "open_tensions": open_tensions,
         "boundary_resolutions": _boundary_resolutions(g),
+        "resolution_pairs": _resolution_pairs(g),
         "conclusions": _conclusions(g),
         "violations": _violations(g),
     }
@@ -419,6 +558,83 @@ def _type_relation(row_winner, row_loser, wt, lt, related=None):
     return None
 
 
+# How the Board settled a pair, as the type-level table names it.
+RESOLUTION_HOW = {
+    "override": "One duty prevailed",
+    "specification": "A scope was limited",
+    "dissolution": "No real conflict",
+}
+_DIRECTED = ("override", "specification")
+_KIND_ORDER = {"override": 0, "specification": 1, "dissolution": 2}
+# The two roles of a directed pair as the anchor sentence names them (here) and
+# as the row's resolution states them (there); {also} marks a match of the same
+# role on both sides.
+_ROLE_HERE = {
+    "override": ("The prevailing type here", "The yielding type here"),
+    "specification": ("The applying type here", "The limited type here"),
+}
+_ROLE_THERE = {
+    "override": (("{also}prevails there", ", over a different duty"),
+                 ("{also}yields there", ", to a different duty")),
+    "specification": (("{also}applies there", ", against a different duty"),
+                      ("is {also}limited there", ", in favour of a different duty")),
+    "dissolution": (("{also}meets a different duty there without conflict", ""),
+                    ("{also}meets a different duty there without conflict", "")),
+}
+
+
+def _pair_relation(row_kind, r1, r2, anchor_kind, a1, a2, related=None):
+    """Classify a row's type pair (``r1``, ``r2``) settled by ``row_kind``
+    against the anchor's pair (``a1``, ``a2``) of ``anchor_kind``.
+
+    A directed pair (override, specification) lists the duty that prevails or
+    applies first and the one that yields or is limited second; a dissolution
+    and an open tension have no direction. Returns (rank, text) or None when
+    no duty type matches. Ranks 1 and 2 match both types (the same tension);
+    ranks 3 to 8 match one, 7 and 8 for a dissolution there. Between two
+    overrides the relation is _type_relation's."""
+    related = related or _types_related
+    if row_kind == "override" and anchor_kind == "override":
+        return _type_relation(r1, r2, a1, a2, related)
+    both_directed = row_kind in _DIRECTED and anchor_kind in _DIRECTED
+    same_way = related(r1, a1) and related(r2, a2)
+    other_way = related(r1, a2) and related(r2, a1)
+    if both_directed:
+        if same_way:
+            return 1, ("Same tension, resolved the same way" if row_kind == anchor_kind
+                       else "Same tension, the same duty type gave way")
+        if other_way:
+            return 2, ("Same tension, resolved the opposite way" if row_kind == anchor_kind
+                       else "Same tension, the other duty type gave way")
+    elif same_way or other_way:
+        return 1, "Same pair of duty types"
+    # One type matches: the strongest single match, in the order of
+    # _type_relation's ranks 3 to 6 (row role, anchor role).
+    anchor_directed = anchor_kind in _DIRECTED
+    row_directed = row_kind in _DIRECTED
+    for rank, ri, ai in ((3, 0, 1), (4, 1, 0), (5, 1, 1), (6, 0, 0)):
+        if not related((r1, r2)[ri], (a1, a2)[ai]):
+            continue
+        here = _ROLE_HERE[anchor_kind][ai] if anchor_directed else "A duty type here"
+        also = ((both_directed and ri == ai)
+                or (row_kind == "dissolution" and anchor_kind == "dissolution"))
+        verb, other = _ROLE_THERE[row_kind][ri]
+        # The other duty there is named when the roles match ("also") or the
+        # anchor has no direction; otherwise the role change says enough.
+        suffix = other if (also or not anchor_directed) else ""
+        # A pair without direction lists its duties in label order, so the side
+        # that matched carries no role there and must not set the rank: rows of
+        # one text stay together. A dissolution there ranks by the role here
+        # alone, after the directed rows; a directed row against an anchor
+        # without direction ranks by its role there alone.
+        if not row_directed:
+            rank = 7 + ai if anchor_directed else 7
+        elif not anchor_directed:
+            rank = 3 + ri
+        return rank, f"{here} {verb.format(also='also ' if also else '')}{suffix}"
+    return None
+
+
 def _type_display(type_local, g=None) -> str | None:
     """Prose form of a type: the class rdfs:label from the shared ontology tiers
     (the CamelCase split mangles a fragment lacking a capital, for example
@@ -440,7 +656,8 @@ def refresh_band_index(case_id: int) -> int:
     """Rebuild this case's rows in the cross-case defeasibility index from its committed
     TTL. One row per resolved prevailsOver (winner, loser) pair, with embeddings of both
     obligation labels and of the joined defeasibleUnder context labels precomputed
-    for the pairwise ranking. Rows are marked fresh when the TTL carries the
+    for the pairwise ranking, and one row per obligation pair a resolution without
+    defeat settles (kind specification or dissolution). Rows are marked fresh when the TTL carries the
     fresh-architecture proeth-prov:synthesisLiteral marker; only fresh rows enter the
     dynamic band. Idempotent (clears the case's existing rows first). Returns the number
     of rows written. Called at commit time after edge materialization."""
@@ -480,6 +697,7 @@ def refresh_band_index(case_id: int) -> int:
         ctx_txt = _context_text(contexts)
         db.session.add(DefeasibilityBandIndex(
             case_id=case_id,
+            kind="override",
             winner_label=winner,
             loser_label=loser,
             context_labels=contexts,
@@ -490,8 +708,26 @@ def refresh_band_index(case_id: int) -> int:
             loser_type=_intermediate_type(g, l_uri),
             fresh=fresh,
         ))
+    # The pairs the resolutions without defeat settle: first applies (or, for a
+    # dissolution, comes first in label order), second is limited. They carry no
+    # defeasibleUnder context and enter the type-level table only.
+    resolutions = _resolution_pairs(g)
+    for r in resolutions:
+        db.session.add(DefeasibilityBandIndex(
+            case_id=case_id,
+            kind=r["kind"],
+            winner_label=r["first"],
+            loser_label=r["second"],
+            context_labels=[],
+            winner_embedding=_vec(r["first"]),
+            loser_embedding=_vec(r["second"]),
+            context_embedding=None,
+            winner_type=r["first_type"],
+            loser_type=r["second_type"],
+            fresh=fresh,
+        ))
     db.session.commit()
-    return len(pairs)
+    return len(pairs) + len(resolutions)
 
 
 def _cosine(a, b) -> float:
@@ -538,32 +774,69 @@ def _band_score(anchor_vecs: dict, row) -> float | None:
     return 0.7 * pair + 0.3 * ctx
 
 
-def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | None:
-    """Cross-case band assembled from the commit-time index instead of a curated set.
-
-    Ranks every other fresh-architecture case's resolved tension that shares at least
-    one duty type with the anchor's featured conflict (the relation of the type-level
-    table) with the pairwise metric in _band_score, keeps the best-scoring pattern per
-    case, applies the MIN_BAND_SCORE floor, and returns up to five rows. The duty-type
-    condition holds by construction as the index grows, which a similarity floor alone
-    cannot: an anchor or row without recorded types yields no closest match.
-    Only fresh index rows are ranked: legacy prior-extraction patterns carry
-    citation-bearing labels and predate the entity contract, so they are excluded.
-    The band label is generated from the
-    anchor's winner/loser pair. Returns None when the anchor has no resolved conflict
-    or the index holds no other fresh cases; returns a band with empty rows when
-    candidates exist but none clears the floor (the view renders that state
-    explicitly).
-    """
+def _band_anchor(case_data: dict) -> dict | None:
+    """The pair the cross-case band compares: the featured resolved conflict
+    (kind override); else the principal resolution without defeat (kind
+    specification or dissolution); else the first open tension (kind open).
+    first is the duty that prevails or applies, second the one that yields or
+    is limited; a dissolution or an open tension has no direction."""
     conflicts = case_data.get("conflicts") or []
     featured = next((c for c in conflicts if c.get("featured")),
                     conflicts[0] if conflicts else None)
-    if not featured:
+    if featured:
+        return {"kind": "override", "first": featured["winner"], "second": featured["loser"],
+                "first_type": featured.get("winner_type"),
+                "second_type": featured.get("loser_type"),
+                "contexts": featured.get("contexts", [])}
+    for key in ("resolution_pairs", "open_tensions"):
+        items = case_data.get(key) or []
+        if items:
+            e = items[0]
+            return {"kind": e["kind"], "first": e["first"], "second": e["second"],
+                    "first_type": e.get("first_type"), "second_type": e.get("second_type"),
+                    "contexts": []}
+    return None
+
+
+def _band_label(anchor: dict) -> str:
+    """The band label, generated from the anchor pair (no hand-written prose).
+    Kept article-free so it reads correctly whether the labels are common-noun
+    obligations or engineer-prefixed."""
+    first, second = anchor["first"], anchor["second"]
+    if anchor["kind"] == "override":
+        return f"{second} yields to {first}"
+    if anchor["kind"] == "specification":
+        return f"{second} limited in scope, {first} applies"
+    if anchor["kind"] == "dissolution":
+        return f"{first} and {second}, no real conflict"
+    return f"{first} and {second}, open tension"
+
+
+def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | None:
+    """Cross-case band assembled from the commit-time index instead of a curated set.
+
+    The anchor is the featured resolved conflict, else the principal resolution
+    without defeat, else the first open tension (_band_anchor). Every other
+    fresh-architecture case's indexed pair that shares at least one duty type with
+    the anchor enters the type-level table, whatever the kind of its resolution
+    (_pair_relation). When the anchor is a resolved conflict, the override rows
+    that share a duty type are also ranked with the pairwise metric in
+    _band_score: the best-scoring pattern per case, the MIN_BAND_SCORE floor, up
+    to five rows. The duty-type condition holds by construction as the index
+    grows, which a similarity floor alone cannot: an anchor or row without
+    recorded types yields no closest match. Only fresh index rows are ranked:
+    legacy prior-extraction patterns carry citation-bearing labels and predate the
+    entity contract, so they are excluded. Returns None when the case has no
+    anchor or the index holds no other fresh cases; returns a band with empty rows
+    when candidates exist but none clears the floor (the view renders that state
+    explicitly).
+    """
+    anchor = _band_anchor(case_data)
+    if not anchor:
         return None
 
     from app.models import Document
     from app.models.defeasibility_band_index import DefeasibilityBandIndex
-    from app.services.embedding.embedding_service import EmbeddingService
 
     candidates = DefeasibilityBandIndex.query.filter(
         DefeasibilityBandIndex.case_id != anchor_case_id,
@@ -572,17 +845,11 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
     if not candidates:
         return None
 
-    anchor_loser = featured["loser"]
-    anchor_winner = featured["winner"]
-    emb = EmbeddingService.get_instance()
-    anchor_ctx_txt = _context_text(featured.get("contexts", []))
-    anchor_vecs = {
-        "winner": emb.get_embedding(anchor_winner),
-        "loser": emb.get_embedding(anchor_loser),
-        "context": emb.get_embedding(anchor_ctx_txt) if anchor_ctx_txt else None,
-    }
+    def _kind(r):
+        return getattr(r, "kind", None) or "override"
 
-    lt, wt = featured.get("loser_type"), featured.get("winner_type")
+    a_kind = anchor["kind"]
+    a1, a2 = anchor["first_type"], anchor["second_type"]
 
     # Type comparison walks the rdfs:subClassOf chain of the shared ontology
     # tiers, with the ancestors memoized per call.
@@ -601,57 +868,68 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
     # closest matches and builds the type-level rows.
     relation = {}
     for r in candidates:
-        if r.winner_type and r.loser_type and (lt or wt):
-            relation[id(r)] = _type_relation(r.winner_type, r.loser_type, wt, lt, _related)
+        if r.winner_type and r.loser_type and (a1 or a2):
+            relation[id(r)] = _pair_relation(_kind(r), r.winner_type, r.loser_type,
+                                             a_kind, a1, a2, _related)
 
-    best = {}  # case_id -> (score, row)
-    for r in candidates:
-        if relation.get(id(r)) is None:
-            continue  # shares no duty type with the anchor
-        score = _band_score(anchor_vecs, r)
-        if score is None:
-            continue
-        current = best.get(r.case_id)
-        if current is None or score > current[0]:
-            best[r.case_id] = (score, r)
-
-    top = sorted(best.values(), key=lambda pair: pair[0], reverse=True)[:5]
     rows = []
-    for score, r in top:
-        if score < MIN_BAND_SCORE:
-            continue
-        doc = Document.query.get(r.case_id)
-        meta = doc.doc_metadata if (doc and isinstance(doc.doc_metadata, dict)) else {}
-        rows.append({
-            "case_id": r.case_id,
-            "title": doc.title if doc else f"Case {r.case_id}",
-            "case_number": meta.get("case_number", ""),
-            "matches": [{
-                "winner": r.winner_label,
-                "loser": r.loser_label,
-                "contexts": sorted(r.context_labels or []),
-            }],
-            "score": round(score, 3),
-        })
-    # Type-level recurrence: exact match on the generic duty concepts the
-    # endpoints instantiate (winner_type / loser_type). Types are shared
-    # vocabulary across cases, so this needs no embedding and no floor, and it
-    # surfaces the patterns the similarity ranking cannot: the same duty TYPE
-    # yielding in another case, or appearing on the OPPOSITE side of a
-    # resolution (the context-indexed defeasibility the learning claim needs).
+    if a_kind == "override":
+        from app.services.embedding.embedding_service import EmbeddingService
+        emb = EmbeddingService.get_instance()
+        anchor_ctx_txt = _context_text(anchor["contexts"])
+        anchor_vecs = {
+            "winner": emb.get_embedding(anchor["first"]),
+            "loser": emb.get_embedding(anchor["second"]),
+            "context": emb.get_embedding(anchor_ctx_txt) if anchor_ctx_txt else None,
+        }
+        best = {}  # case_id -> (score, row)
+        for r in candidates:
+            if _kind(r) != "override" or relation.get(id(r)) is None:
+                continue  # a resolution without defeat, or no shared duty type
+            score = _band_score(anchor_vecs, r)
+            if score is None:
+                continue
+            current = best.get(r.case_id)
+            if current is None or score > current[0]:
+                best[r.case_id] = (score, r)
+
+        top = sorted(best.values(), key=lambda pair: pair[0], reverse=True)[:5]
+        for score, r in top:
+            if score < MIN_BAND_SCORE:
+                continue
+            doc = Document.query.get(r.case_id)
+            meta = doc.doc_metadata if (doc and isinstance(doc.doc_metadata, dict)) else {}
+            rows.append({
+                "case_id": r.case_id,
+                "title": doc.title if doc else f"Case {r.case_id}",
+                "case_number": meta.get("case_number", ""),
+                "matches": [{
+                    "winner": r.winner_label,
+                    "loser": r.loser_label,
+                    "contexts": sorted(r.context_labels or []),
+                }],
+                "score": round(score, 3),
+            })
+    # Type-level recurrence: match on the generic duty concepts the endpoints
+    # instantiate (winner_type / loser_type, along the subClassOf chain). Types are
+    # shared vocabulary across cases, so this needs no embedding and no floor, and
+    # it surfaces the patterns the similarity ranking cannot: the same duty TYPE
+    # yielding in another case, appearing on the OPPOSITE side of a resolution, or
+    # meeting the same other type without conflict (the context-indexed
+    # defeasibility the learning claim needs).
     type_rows = []
     seen_pairs = set()
     for r in candidates:
         rel = relation.get(id(r))
         if rel is None:
             continue
-        key = (r.case_id, r.winner_type, r.loser_type)
+        key = (r.case_id, _kind(r), r.winner_type, r.loser_type)
         if key in seen_pairs:
             continue
         seen_pairs.add(key)
         doc = Document.query.get(r.case_id)
         meta = doc.doc_metadata if (doc and isinstance(doc.doc_metadata, dict)) else {}
-        # Ranks 1-2 match BOTH endpoints (genuinely the same tension); ranks 3-6
+        # Rank 1-2 match BOTH endpoints (genuinely the same tension); ranks 3-8
         # share only one duty type. The heading promises "the same tension", so
         # the weaker rows have to be visually separated or they read as if the
         # board had ruled on this pairing when it did not.
@@ -659,25 +937,29 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
             "rank": rel[0],
             "relation": rel[1],
             "group": "same" if rel[0] <= 2 else "related",
+            "kind": _kind(r),
+            "how": RESOLUTION_HOW.get(_kind(r), _kind(r)),
             "case_id": r.case_id,
             "case_number": meta.get("case_number", ""),
             "title": doc.title if doc else f"Case {r.case_id}",
             "winner_type_display": _type_display(r.winner_type, ontology),
             "loser_type_display": _type_display(r.loser_type, ontology),
         })
-    type_rows.sort(key=lambda t: (t["rank"], t["case_id"]))
+    # Within a rank the kind comes before the case, so the rows of one
+    # relation text sit together.
+    type_rows.sort(key=lambda t: (t["rank"], _KIND_ORDER.get(t["kind"], len(_KIND_ORDER)),
+                                  t["case_id"]))
 
     type_patterns = {
-        "loser_type_display": _type_display(lt, ontology),
-        "winner_type_display": _type_display(wt, ontology),
+        "anchor_kind": a_kind,
+        # first: prevails or applies; second: yields or is limited (no direction
+        # for a dissolution or an open tension).
+        "winner_type_display": _type_display(a1, ontology),
+        "loser_type_display": _type_display(a2, ontology),
         "rows": type_rows,
     }
-
-    # Generated from the matched pair (no hand-written prose). Kept article-free so it
-    # reads correctly whether the labels are common-noun obligations or engineer-prefixed.
-    label = f"{anchor_loser} yields to {anchor_winner}"
-    return {"label": label, "keyword": anchor_loser, "rows": rows,
-            "floor": MIN_BAND_SCORE, "dynamic": True,
+    return {"label": _band_label(anchor), "keyword": anchor["second"], "rows": rows,
+            "floor": MIN_BAND_SCORE, "dynamic": True, "anchor_kind": a_kind,
             "type_patterns": type_patterns}
 
 

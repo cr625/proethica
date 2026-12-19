@@ -330,38 +330,6 @@ class TestPipelineRunTracking:
         assert db.session.get(ExtractionPrompt, prompt_id).prompt_text == 'Preserve on rollback'
         assert PipelineRun.query.filter_by(case_id=7).count() == 0
 
-    def test_reprocess_keeps_curated_defeasibility_records(self, client, app_context):
-        from app.tasks.pipeline_tasks import execute_case_dispatch
-
-        def record(concept_type, section_type, step_number, llm_model, is_active=True):
-            return ExtractionPrompt(case_id=7, concept_type=concept_type,
-                                    section_type=section_type, step_number=step_number,
-                                    prompt_text=f'{concept_type} {llm_model}',
-                                    llm_model=llm_model, is_active=is_active)
-
-        extracted = [record('roles', 'facts', 1, 'claude-sonnet-4-5'),
-                     record('states', 'facts', 1, None),
-                     record('defeasibility_edges', 'synthesis', 0, 'claude-opus-4-1', False)]
-        curated = [record('defeasibility_edges', 'synthesis', 0, 'curation:review-b'),
-                   record('defeasibility_edges', 'synthesis', 0, 'curation:review-a', False)]
-        db.session.add_all(extracted + curated)
-        db.session.add(ExtractionPrompt(case_id=97, concept_type='roles', section_type='facts',
-                                        step_number=1, prompt_text='Other case'))
-        db.session.commit()
-        curated_ids = {r.id for r in curated}
-
-        with patch.object(execute_case_dispatch, 'apply_async') as publish:
-            response = client.post('/pipeline/api/reprocess/7',
-                                   json={'clear_committed': True, 'clear_prompts': True})
-        assert response.status_code == 200
-        assert response.json['cleared']['extraction_prompts'] == 3
-        assert response.json['cleared']['curated_records_kept'] == 2
-        publish.assert_called_once()
-        assert {r.id for r in ExtractionPrompt.query.filter_by(case_id=7)} == curated_ids
-        assert ExtractionPrompt.query.filter_by(case_id=97).count() == 1
-        active = ExtractionPrompt.get_active_prompt(7, 'defeasibility_edges', 'synthesis')
-        assert active.llm_model == 'curation:review-b'
-
     def test_late_delivery_cannot_claim_next_interactive_step(self, client, app_context):
         from app.models.pipeline_run import PipelineRun
         from app.tasks.pipeline_tasks import execute_case_dispatch, run_step1_task

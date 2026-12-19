@@ -46,6 +46,7 @@ The commit writes relations as RDF triples. PROV-O derivation records identify t
 | --- | --- |
 | `hasObligation`, `adheresToPrinciple`, `derivedFromPrinciple` | How a role relates to an obligation and which principle supports it. |
 | `competesWith`, `prevailsOver`, `defeasibleUnder` | Which duties compete, which prevails and the conditions under which a duty can yield. |
+| `concernsObligation`, `limitsScopeOf` | Which two duties a resolution without defeat settles and, for a specification, whose scope the Board limits. A review of the Board text recorded these links in the committed cases; the extraction does not write them. |
 
 The ontology reference defines these properties. The Defeasibility view shows how they apply to a case. [Ontology Properties](../concepts/ontology-properties.md) · [Defeasibility View](../viewing/defeasibility.md)
 

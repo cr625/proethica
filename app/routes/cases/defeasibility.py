@@ -50,8 +50,10 @@ def register_defeasibility_routes(bp):
         # Only the labels that occur in that text travel with the page (the full index is
         # several hundred entries), matched like the scanner: whole word, case-insensitive.
         conflicts = view.get('case_conflicts') or {}
+        boundary = conflicts.get('boundary_resolutions') or []
         case_text = ' '.join(list(conflicts.get('conclusions') or [])[:3]
-                             + [br.get('text') or '' for br in conflicts.get('boundary_resolutions') or []]).lower()
+                             + [c.get('label') or '' for br in boundary for c in br.get('conclusions') or []]
+                             + [q.get('text') or '' for br in boundary for q in br.get('quotes') or []]).lower()
         text_entity_lookup = {
             label: entry for label, entry in text_entity_lookup.items()
             if re.search(r'\b' + re.escape(label) + r'(?![a-z0-9_])', case_text)

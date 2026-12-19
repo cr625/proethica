@@ -19,7 +19,7 @@ The remove button beside a waiting case takes it out of the queue. **Clear** rem
 | --- | --- |
 | **Cancel** under **Active Runs** | Marks the run cancelled and asks the worker to stop active work. |
 | **Resume** beside a failed run | Restarts at the failed step using the progress already recorded. |
-| **Reprocess** beside a finished or failed run | Clears the extracted entities and extraction prompts of the case and starts a fresh extraction; earlier runs are marked as superseded. A curated defeasibility record (model `curation:<review>`) is kept, and the next commit writes its edges again; when the new extraction lacks an obligation or state that the record names, the commit writes no defeasibility edges and logs the missing names. |
+| **Reprocess** beside a finished or failed run | Clears the extracted entities and extraction prompts of the case and starts a fresh extraction; earlier runs are marked as superseded. |
 
 ## Celery Integration
 

@@ -201,9 +201,9 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
         edges: List[DefeasibilityEdge], case_id: int,
     ) -> List[DefeasibilityEdge]:
         """Discard model edges that claim the source field 'boardtext'. That
-        value marks edges a curated review grounded in the Board's own text
-        (defeasibility_curation); the prompt carries no Board text, so a model
-        edge claiming it has no verifiable source."""
+        value marks edges grounded in a quote of the Board's own text; the
+        prompt carries no Board text, so a model edge claiming it has no
+        verifiable source."""
         kept = [e for e in edges if e.source_field != "boardtext"]
         if len(kept) != len(edges):
             logger.warning(
