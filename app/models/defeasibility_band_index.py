@@ -5,8 +5,8 @@ cross-case defeasibility band can rank comparable cases without scanning every
 case TTL per request. One row per resolved ``prevailsOver`` (winner, loser)
 pair, carrying the licensing State context and precomputed all-MiniLM-L6-v2
 embeddings for similarity ranking, and one row per obligation pair that a
-resolution without defeat settles (``kind`` specification or dissolution,
-proethica-cases v3.9.0), which enters the type-level table only.
+resolution without defeat settles (``kind`` specification, proethica-cases
+v3.9.0), which enters the type-level table only.
 
 The ranking is pairwise. A tension is the PAIR of obligations, so the row
 carries embeddings of both labels plus one embedding of the joined context
@@ -53,9 +53,8 @@ class DefeasibilityBandIndex(db.Model):
     loser_type = db.Column(db.String(255))
     # How the Board settled the pair: 'override' (winner prevailsOver loser),
     # 'specification' (winner_* the obligation that applies, loser_* the one whose
-    # scope the Board limits, proeth-cases:limitsScopeOf) or 'dissolution' (the two
-    # obligations of the resolution in label order, no direction). Every kind enters
-    # the type-level table; only override rows enter the closest-match ranking.
+    # scope the Board limits, proeth-cases:limitsScopeOf). Every kind enters the
+    # type-level table; only override rows enter the closest-match ranking.
     kind = db.Column(db.String(32), nullable=False, default='override',
                      server_default='override')
     # True when the source TTL is a fresh-architecture commit (carries the

@@ -1,6 +1,6 @@
 """resolutionKind classifier for ResolutionPattern individuals.
 
-Assigns proeth:resolutionKind (override, specification, dissolution) to a
+Assigns proeth:resolutionKind (override, specification) to a
 case's existing proeth-cases:ResolutionPattern individuals. Unlike the edge
 extractors, this module mints nothing: it adds at most one datatype triple
 per already-committed pattern, and abstains where the pattern records plain
@@ -25,7 +25,7 @@ from .schemas import ResolutionKindAssignment, ResolutionKindResult
 
 logger = logging.getLogger(__name__)
 
-_VALID_KINDS = {"override", "specification", "dissolution"}
+_VALID_KINDS = {"override", "specification"}
 
 
 @dataclass
@@ -46,14 +46,14 @@ DEFAULT TO ABSTAINING. Most patterns record ordinary violation or compliance rea
 Kinds:
 - "override": the pattern records both duties applying, with the board resolving which one PREVAILS (one duty yields, is overridden, or is subordinated). Reserve this for explicit priority language between two named duties.
 - "specification": the pattern records the board resolving the apparent tension by defining a duty's SCOPE or BOUNDARY so that only one duty actually applies (the duty "does not extend to", "applies only when", "arises only if").
-- "dissolution": the pattern records the board finding the apparent conflict not real on the facts (no genuine tension existed, or the duties are jointly satisfiable and were both discharged).
 
 NEVER assign for:
 - a duty weighed against a party's interest, preference, cost concern, or convenience (that is not a second duty);
 - application of a single duty, rule, or code section to facts, however contested;
 - duties of two DIFFERENT people or parties adjudicated separately;
 - a tension a party alleged but the board did not itself analyze;
-- generic balancing rhetoric that does not name both duties.
+- generic balancing rhetoric that does not name both duties;
+- a finding that the two duties do not collide on the facts, or that both were met: no tension is resolved.
 
 Rules:
 - Use ONLY the pattern IRIs supplied. Never invent an IRI.
@@ -65,13 +65,13 @@ Output JSON only:
 {"assignments": [{"pattern_iri": "...", "kind": "specification", "evidence": "...", "confidence": 0.8}]}
 """
 
-_REFUTER_SYSTEM_PROMPT = """You adversarially audit proposed classifications of engineering-ethics resolution patterns. Each proposal claims a pattern records the board resolving a tension between TWO professional obligations of the SAME professional, by override (one duty prevails), specification (a duty boundary is defined so only one applies), or dissolution (the conflict is not real on the facts).
+_REFUTER_SYSTEM_PROMPT = """You adversarially audit proposed classifications of engineering-ethics resolution patterns. Each proposal claims a pattern records the board resolving a tension between TWO professional obligations of the SAME professional, by override (one duty prevails) or specification (a duty boundary is defined so only one applies).
 
 For each proposal, try to REFUTE it:
 - Does the pattern text actually name two obligations of the same professional, or is one side an interest, preference, cost, or another party's duty?
 - Does the board itself do the resolving in the quoted text, or is this single-duty application dressed in balancing rhetoric?
 - Is the evidence fragment verbatim and does it carry the resolving language?
-- Is the kind right (priority language for override; boundary language for specification; no-real-conflict language for dissolution)?
+- Is the kind right (priority language for override; boundary language for specification)? A finding that the two duties do not collide, or that both were met, resolves no tension: refute it.
 
 DEFAULT TO REFUTING when uncertain. Output JSON only:
 {"verdicts": [{"pattern_iri": "...", "upheld": true, "note": "..."}]}

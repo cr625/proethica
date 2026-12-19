@@ -133,9 +133,9 @@
   {% if view.case_conflicts.boundary_resolutions %}
   <h6 class="mt-4"><i class="bi bi-signpost-split me-1"></i>Resolved without defeat</h6>
   <p class="small text-body-secondary mb-2">
-    The board resolved the apparent tension here by setting a duty's boundary
-    (<strong>specification</strong>) or by finding no genuine conflict on the facts
-    (<strong>dissolution</strong>), rather than by allowing one obligation to prevail over another.
+    The board resolved the apparent tension here by limiting the scope of one obligation, so that
+    the other applies (<strong>specification</strong>), rather than by allowing one obligation to
+    prevail over another.
     Each card names the two obligations and the conclusions that settle them, and quotes the sentence
     of the Board on which the reading rests.
   </p>
@@ -144,16 +144,11 @@
     <div class="col-md-6">
       <div class="card h-100 defeasibility-case-text">
         <div class="card-body py-2">
-          <span class="badge {% if br.kind == 'specification' %}bg-info text-dark{% else %}bg-secondary{% endif %} float-end">{{ br.kind }}</span>
+          <span class="badge bg-info text-dark float-end">{{ br.kind }}</span>
           {% if br.first and br.second %}
           <div class="small">
-            {% if br.kind == 'specification' %}
             {{ onto(br.second, L, 'bg-secondary') }} <span class="text-muted mx-1">is limited in scope, so</span>
             {{ onto(br.first, L, 'bg-success') }} <span class="text-muted ms-1">applies</span>
-            {% else %}
-            {{ onto(br.first, L, 'bg-light text-dark border') }} <span class="text-muted mx-1">and</span>
-            {{ onto(br.second, L, 'bg-light text-dark border') }} <span class="text-muted ms-1">are jointly satisfiable</span>
-            {% endif %}
           </div>
           {% endif %}
           {% if br.conclusions %}
@@ -202,7 +197,7 @@
     <a tabindex="0" role="button" class="info-popover text-muted ms-1" data-bs-toggle="popover"
        data-bs-trigger="focus hover" data-bs-placement="right" data-bs-container="body"
        data-bs-title="Context-indexed resolutions"
-       data-bs-content="The board applies no fixed ranking between duty types. Each case records which obligation prevailed under that case's circumstances, so the same duty type can prevail in one case and yield in another, and a case can also settle a pair without defeat, by limiting the scope of one duty or by finding no real conflict. Comparing cases at the type level therefore shows a pattern of resolutions indexed by context, rather than a single rule.">
+       data-bs-content="The board applies no fixed ranking between duty types. Each case records which obligation prevailed under that case's circumstances, so the same duty type can prevail in one case and yield in another, and a case can also settle a pair without defeat, by limiting the scope of one duty. Comparing cases at the type level therefore shows a pattern of resolutions indexed by context, rather than a single rule.">
       <i class="bi bi-info-circle small"></i>
     </a>
   </h5>
@@ -215,11 +210,6 @@
     {% elif tp.anchor_kind == 'specification' %}
     Read at the type level, this resolution is: the scope of <em>{{ tp.loser_type_display }}</em> is
     limited, so <em>{{ tp.winner_type_display }}</em> applies.
-    {% elif tp.anchor_kind == 'dissolution' %}
-    Read at the type level, this resolution is:
-    {% if tp.winner_type_display == tp.loser_type_display %}two duties of the type <em>{{ tp.winner_type_display }}</em>
-    {% else %}<em>{{ tp.winner_type_display }}</em> and <em>{{ tp.loser_type_display }}</em>{% endif %}
-    are jointly satisfiable, so the board found no real conflict.
     {% else %}
     Read at the type level, this open tension is between
     {% if tp.winner_type_display == tp.loser_type_display %}two duties of the type <em>{{ tp.winner_type_display }}</em>,
@@ -265,13 +255,8 @@
             <div class="small text-muted">{{ t.title|truncate(46) }}</div>
           </td>
           <td class="deft-types">
-            {% if t.kind == 'dissolution' %}
-            <div><span class="deft-role">held</span><span class="badge bg-light text-dark border">{{ t.winner_type_display }}</span></div>
-            <div><span class="deft-role">held</span><span class="badge bg-light text-dark border">{{ t.loser_type_display }}</span></div>
-            {% else %}
             <div><span class="deft-role">{{ 'applied' if t.kind == 'specification' else 'prevailed' }}</span><span class="badge bg-success">{{ t.winner_type_display }}</span></div>
             <div><span class="deft-role">{{ 'limited' if t.kind == 'specification' else 'yielded' }}</span><span class="badge bg-secondary">{{ t.loser_type_display }}</span></div>
-            {% endif %}
           </td>
           <td class="small">{{ t.how }}</td>
           <td class="small{% if group == 'related' %} text-muted{% endif %}">{{ t.relation }}</td>

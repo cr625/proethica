@@ -165,9 +165,9 @@ def _featured_index(conflicts):
 def case_has_conflicts(case_id: int) -> bool:
     """Whether the committed case graph gives the conflicts view content:
     an obligation-competition edge (prevailsOver or competesWith), or a
-    ResolutionPattern classified with proeth:resolutionKind (the board
-    resolved the apparent tension by boundary specification or dissolution
-    rather than defeat). False when the case has no committed ontology.
+    ResolutionPattern classified with proeth:resolutionKind specification (the
+    board resolved the apparent tension by limiting the scope of a duty rather
+    than by defeat). False when the case has no committed ontology.
     defeasibleUnder alone does not count: it enriches a conflict but cannot
     render one by itself."""
     try:
@@ -182,7 +182,7 @@ def case_has_conflicts(case_id: int) -> bool:
         lp = _local(p)
         if lp in ("prevailsOver", "competesWith"):
             return True
-        if lp == "resolutionKind" and str(o) in ("specification", "dissolution"):
+        if lp == "resolutionKind" and str(o) in _RESOLUTION_KINDS:
             kind_subjects.append(s)
     for s in kind_subjects:
         if any(_local(t) == "ResolutionPattern" for t in g.objects(s, rdflib.RDF.type)):
@@ -190,23 +190,20 @@ def case_has_conflicts(case_id: int) -> bool:
     return False
 
 
-_RESOLUTION_KINDS = ("specification", "dissolution")
+_RESOLUTION_KINDS = ("specification",)
 _CASES_NS = "http://proethica.org/ontology/cases#"
 _CONCERNS = rdflib.URIRef(_CASES_NS + "concernsObligation")
 _LIMITS = rdflib.URIRef(_CASES_NS + "limitsScopeOf")
 
 
-def _resolution_obligations(g, s, kind):
-    """(first, second) obligation IRIs of a resolution pattern, from its links
-    (proethica-cases v3.9.0): for a specification the obligation that applies,
-    then the one whose scope the Board limits (limitsScopeOf); for a
-    dissolution the two in label order. None unless the pattern concerns
-    exactly two obligations and a specification limits one of them."""
+def _resolution_obligations(g, s):
+    """(first, second) obligation IRIs of a specification, from its links
+    (proethica-cases v3.9.0): the obligation that applies, then the one whose
+    scope the Board limits (limitsScopeOf). None unless the pattern concerns
+    exactly two obligations and limits one of them."""
     obls = sorted(set(g.objects(s, _CONCERNS)), key=lambda u: (_label(g, u), str(u)))
     if len(obls) != 2:
         return None
-    if kind != "specification":
-        return obls[0], obls[1]
     limited = set(g.objects(s, _LIMITS))
     if len(limited) != 1:
         return None
@@ -228,7 +225,7 @@ def _resolution_pairs(g) -> list:
             continue
         if not any(_local(t) == "ResolutionPattern" for t in g.objects(s, rdflib.RDF.type)):
             continue
-        ends = _resolution_obligations(g, s, kind)
+        ends = _resolution_obligations(g, s)
         if ends is None:
             continue
         first, second = ends
@@ -282,9 +279,8 @@ def _conclusion_order(label: str):
 
 def _boundary_resolutions(g) -> list:
     """The case's resolutions without defeat (ResolutionPattern individuals
-    classified specification or dissolution), one entry per distinct
-    (kind, first, second) pair: first applies and second is limited for a
-    specification, two in label order for a dissolution. Each entry lists the
+    classified specification), one entry per distinct (kind, first, second)
+    pair: first applies and second is limited. Each entry lists the
     conclusions whose resolutions settle the pair (Board conclusions first)
     and the distinct Board sentences recorded as their ground, with the
     section each comes from. A kind without links has an entry of its own with
@@ -300,7 +296,7 @@ def _boundary_resolutions(g) -> list:
             continue
         if not any(_local(t) == "ResolutionPattern" for t in g.objects(s, rdflib.RDF.type)):
             continue
-        ends = _resolution_obligations(g, s, kind)
+        ends = _resolution_obligations(g, s)
         key = (kind, str(ends[0]), str(ends[1])) if ends else (kind, str(s), "")
         entry = entries.setdefault(key, {
             "kind": kind,
@@ -562,10 +558,9 @@ def _type_relation(row_winner, row_loser, wt, lt, related=None):
 RESOLUTION_HOW = {
     "override": "One duty prevailed",
     "specification": "A scope was limited",
-    "dissolution": "No real conflict",
 }
 _DIRECTED = ("override", "specification")
-_KIND_ORDER = {"override": 0, "specification": 1, "dissolution": 2}
+_KIND_ORDER = {"override": 0, "specification": 1}
 # The two roles of a directed pair as the anchor sentence names them (here) and
 # as the row's resolution states them (there); {also} marks a match of the same
 # role on both sides.
@@ -578,8 +573,6 @@ _ROLE_THERE = {
                  ("{also}yields there", ", to a different duty")),
     "specification": (("{also}applies there", ", against a different duty"),
                       ("is {also}limited there", ", in favour of a different duty")),
-    "dissolution": (("{also}meets a different duty there without conflict", ""),
-                    ("{also}meets a different duty there without conflict", "")),
 }
 
 
@@ -588,11 +581,11 @@ def _pair_relation(row_kind, r1, r2, anchor_kind, a1, a2, related=None):
     against the anchor's pair (``a1``, ``a2``) of ``anchor_kind``.
 
     A directed pair (override, specification) lists the duty that prevails or
-    applies first and the one that yields or is limited second; a dissolution
-    and an open tension have no direction. Returns (rank, text) or None when
-    no duty type matches. Ranks 1 and 2 match both types (the same tension);
-    ranks 3 to 8 match one, 7 and 8 for a dissolution there. Between two
-    overrides the relation is _type_relation's."""
+    applies first and the one that yields or is limited second; an open
+    tension has no direction. A row is always directed, since the index holds
+    resolved pairs only. Returns (rank, text) or None when no duty type
+    matches. Ranks 1 and 2 match both types (the same tension); ranks 3 to 6
+    match one. Between two overrides the relation is _type_relation's."""
     related = related or _types_related
     if row_kind == "override" and anchor_kind == "override":
         return _type_relation(r1, r2, a1, a2, related)
@@ -611,25 +604,19 @@ def _pair_relation(row_kind, r1, r2, anchor_kind, a1, a2, related=None):
     # One type matches: the strongest single match, in the order of
     # _type_relation's ranks 3 to 6 (row role, anchor role).
     anchor_directed = anchor_kind in _DIRECTED
-    row_directed = row_kind in _DIRECTED
     for rank, ri, ai in ((3, 0, 1), (4, 1, 0), (5, 1, 1), (6, 0, 0)):
         if not related((r1, r2)[ri], (a1, a2)[ai]):
             continue
         here = _ROLE_HERE[anchor_kind][ai] if anchor_directed else "A duty type here"
-        also = ((both_directed and ri == ai)
-                or (row_kind == "dissolution" and anchor_kind == "dissolution"))
+        also = both_directed and ri == ai
         verb, other = _ROLE_THERE[row_kind][ri]
         # The other duty there is named when the roles match ("also") or the
         # anchor has no direction; otherwise the role change says enough.
         suffix = other if (also or not anchor_directed) else ""
-        # A pair without direction lists its duties in label order, so the side
-        # that matched carries no role there and must not set the rank: rows of
-        # one text stay together. A dissolution there ranks by the role here
-        # alone, after the directed rows; a directed row against an anchor
-        # without direction ranks by its role there alone.
-        if not row_directed:
-            rank = 7 + ai if anchor_directed else 7
-        elif not anchor_directed:
+        # An open tension lists its duties in label order, so the side of the
+        # anchor that matched carries no role and must not set the rank: rows of
+        # one text stay together, ranked by their role there alone.
+        if not anchor_directed:
             rank = 3 + ri
         return rank, f"{here} {verb.format(also='also ' if also else '')}{suffix}"
     return None
@@ -657,7 +644,7 @@ def refresh_band_index(case_id: int) -> int:
     TTL. One row per resolved prevailsOver (winner, loser) pair, with embeddings of both
     obligation labels and of the joined defeasibleUnder context labels precomputed
     for the pairwise ranking, and one row per obligation pair a resolution without
-    defeat settles (kind specification or dissolution). Rows are marked fresh when the TTL carries the
+    defeat settles (kind specification). Rows are marked fresh when the TTL carries the
     fresh-architecture proeth-prov:synthesisLiteral marker; only fresh rows enter the
     dynamic band. Idempotent (clears the case's existing rows first). Returns the number
     of rows written. Called at commit time after edge materialization."""
@@ -708,8 +695,8 @@ def refresh_band_index(case_id: int) -> int:
             loser_type=_intermediate_type(g, l_uri),
             fresh=fresh,
         ))
-    # The pairs the resolutions without defeat settle: first applies (or, for a
-    # dissolution, comes first in label order), second is limited. They carry no
+    # The pairs the resolutions without defeat settle: first applies, second is
+    # limited. They carry no
     # defeasibleUnder context and enter the type-level table only.
     resolutions = _resolution_pairs(g)
     for r in resolutions:
@@ -777,9 +764,9 @@ def _band_score(anchor_vecs: dict, row) -> float | None:
 def _band_anchor(case_data: dict) -> dict | None:
     """The pair the cross-case band compares: the featured resolved conflict
     (kind override); else the principal resolution without defeat (kind
-    specification or dissolution); else the first open tension (kind open).
-    first is the duty that prevails or applies, second the one that yields or
-    is limited; a dissolution or an open tension has no direction."""
+    specification); else the first open tension (kind open). first is the duty
+    that prevails or applies, second the one that yields or is limited; an open
+    tension has no direction."""
     conflicts = case_data.get("conflicts") or []
     featured = next((c for c in conflicts if c.get("featured")),
                     conflicts[0] if conflicts else None)
@@ -807,8 +794,6 @@ def _band_label(anchor: dict) -> str:
         return f"{second} yields to {first}"
     if anchor["kind"] == "specification":
         return f"{second} limited in scope, {first} applies"
-    if anchor["kind"] == "dissolution":
-        return f"{first} and {second}, no real conflict"
     return f"{first} and {second}, open tension"
 
 
@@ -915,7 +900,7 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
     # shared vocabulary across cases, so this needs no embedding and no floor, and
     # it surfaces the patterns the similarity ranking cannot: the same duty TYPE
     # yielding in another case, appearing on the OPPOSITE side of a resolution, or
-    # meeting the same other type without conflict (the context-indexed
+    # limited in scope against the same other type (the context-indexed
     # defeasibility the learning claim needs).
     type_rows = []
     seen_pairs = set()
@@ -929,7 +914,7 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
         seen_pairs.add(key)
         doc = Document.query.get(r.case_id)
         meta = doc.doc_metadata if (doc and isinstance(doc.doc_metadata, dict)) else {}
-        # Rank 1-2 match BOTH endpoints (genuinely the same tension); ranks 3-8
+        # Rank 1-2 match BOTH endpoints (genuinely the same tension); ranks 3-6
         # share only one duty type. The heading promises "the same tension", so
         # the weaker rows have to be visually separated or they read as if the
         # board had ruled on this pairing when it did not.
@@ -953,7 +938,7 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
     type_patterns = {
         "anchor_kind": a_kind,
         # first: prevails or applies; second: yields or is limited (no direction
-        # for a dissolution or an open tension).
+        # for an open tension).
         "winner_type_display": _type_display(a1, ontology),
         "loser_type_display": _type_display(a2, ontology),
         "rows": type_rows,

@@ -1221,7 +1221,7 @@ class ResolutionKindAssignment(BaseModel):
     pattern_iri: str = Field(
         ..., description="Full IRI of the ResolutionPattern individual"
     )
-    kind: Literal["override", "specification", "dissolution"]
+    kind: Literal["override", "specification"]
     evidence: str = Field(
         ...,
         description=(

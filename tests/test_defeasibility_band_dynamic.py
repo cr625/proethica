@@ -280,8 +280,8 @@ case:NotAPattern a proeth-cases:EthicalConclusion ;
 
 def test_boundary_resolutions_and_button(monkeypatch):
     """A case with no trio edges but a classified ResolutionPattern gets the
-    conflicts button; the boundary band lists specification and dissolution
-    patterns only, and only on ResolutionPattern individuals."""
+    conflicts button; the boundary band lists specification patterns only,
+    and only on ResolutionPattern individuals."""
     import rdflib
     g = rdflib.Graph()
     g.parse(data=_BOUNDARY_TTL, format="turtle")
@@ -325,17 +325,18 @@ case:ResolutionPattern_2 a proeth-cases:ResolutionPattern ; rdfs:label "Resoluti
     proeth-cases:concernsObligation case:Report, case:Agent ;
     proeth-cases:limitsScopeOf case:Report .
 case:ResolutionPattern_3 a proeth-cases:ResolutionPattern ; rdfs:label "ResolutionPattern_3" ;
-    proeth:resolutionKind "dissolution" ;
-    proeth-cases:concernsObligation case:Civic, case:Agent .
+    proeth:resolutionKind "specification" ;
+    proeth-cases:concernsObligation case:Civic, case:Agent ;
+    proeth-cases:limitsScopeOf case:Civic .
 case:ResolutionPattern_4 a proeth-cases:ResolutionPattern ; rdfs:label "ResolutionPattern_4" ;
-    proeth:resolutionKind "dissolution" .
+    proeth:resolutionKind "specification" .
 """
 
 
 def test_resolution_pairs_read_the_links():
     """A specification lists the obligation that applies first and the limited
-    one second; a dissolution lists its two in label order; a kind without
-    links enters no pair; pairs settled by several patterns come first."""
+    one second; a kind without links enters no pair; pairs settled by several
+    patterns come first."""
     import rdflib
     g = rdflib.Graph()
     g.parse(data=_LINKED_TTL, format="turtle")
@@ -343,7 +344,7 @@ def test_resolution_pairs_read_the_links():
     assert [(p["kind"], p["first"], p["second"], p["patterns"]) for p in pairs] == [
         ("specification", "Agent Duty", "Reporting Duty",
          ["ResolutionPattern_1", "ResolutionPattern_2"]),
-        ("dissolution", "Agent Duty", "Civic Duty", ["ResolutionPattern_3"]),
+        ("specification", "Agent Duty", "Civic Duty", ["ResolutionPattern_3"]),
     ]
     assert pairs[0]["first_type"] == "FaithfulAgentObligation"
     assert pairs[0]["second_type"] == "ReportingObligation"
@@ -352,8 +353,8 @@ def test_resolution_pairs_read_the_links():
     assert [(c["kind"], c["first"], c["second"], c["patterns"]) for c in cards] == [
         ("specification", "Agent Duty", "Reporting Duty",
          ["ResolutionPattern_1", "ResolutionPattern_2"]),
-        ("dissolution", "Agent Duty", "Civic Duty", ["ResolutionPattern_3"]),
-        ("dissolution", None, None, ["ResolutionPattern_4"]),
+        ("specification", "Agent Duty", "Civic Duty", ["ResolutionPattern_3"]),
+        ("specification", None, None, ["ResolutionPattern_4"]),
     ]
 
 
@@ -376,17 +377,20 @@ case:Conclusion_101 a proeth-cases:EthicalConclusion ; rdfs:label "Analytical co
 
 case:ResolutionPattern_9 a proeth-cases:ResolutionPattern ; rdfs:label "ResolutionPattern_9" ;
     skos:definition "Given the facts, the board concluded what it never said." ;
-    proeth:resolutionKind "dissolution" ;
+    proeth:resolutionKind "specification" ;
     proeth-cases:describesResolutionOf case:Conclusion_101 ;
-    proeth-cases:concernsObligation case:Agent, case:Channel .
+    proeth-cases:concernsObligation case:Agent, case:Channel ;
+    proeth-cases:limitsScopeOf case:Channel .
 case:ResolutionPattern_2 a proeth-cases:ResolutionPattern ; rdfs:label "ResolutionPattern_2" ;
-    proeth:resolutionKind "dissolution" ;
+    proeth:resolutionKind "specification" ;
     proeth-cases:describesResolutionOf case:Conclusion_2 ;
-    proeth-cases:concernsObligation case:Agent, case:Channel .
+    proeth-cases:concernsObligation case:Agent, case:Channel ;
+    proeth-cases:limitsScopeOf case:Channel .
 case:ResolutionPattern_1 a proeth-cases:ResolutionPattern ; rdfs:label "ResolutionPattern_1" ;
-    proeth:resolutionKind "dissolution" ;
+    proeth:resolutionKind "specification" ;
     proeth-cases:describesResolutionOf case:Conclusion_1 ;
-    proeth-cases:concernsObligation case:Agent, case:Channel .
+    proeth-cases:concernsObligation case:Agent, case:Channel ;
+    proeth-cases:limitsScopeOf case:Channel .
 
 case:resolution_link_provenance_ResolutionPattern_9 a prov:Derivation ;
     rdfs:comment "source_field=boardtext; confidence=1.0; section=discussion" ;
@@ -414,7 +418,7 @@ def test_boundary_resolutions_group_a_pair_and_quote_the_board():
     cards = svc._boundary_resolutions(g)
     assert len(cards) == 1
     card = cards[0]
-    assert (card["kind"], card["first"], card["second"]) == ("dissolution", "Agent Duty", "Channel Duty")
+    assert (card["kind"], card["first"], card["second"]) == ("specification", "Agent Duty", "Channel Duty")
     assert card["patterns"] == ["ResolutionPattern_1", "ResolutionPattern_2", "ResolutionPattern_9"]
     assert card["conclusions"] == [
         {"label": "Board conclusion 1: may say they exist", "type": "recommendation"},
@@ -443,12 +447,12 @@ def test_a_resolution_without_defeat_anchors_the_type_table_only():
         # The same pair, limited the same way.
         _Row(41, "a", "r", None, None, winner_type="FaithfulAgentObligation",
              loser_type="ReportingObligation", kind="specification"),
-        # The applying type meets a different duty without conflict.
-        _Row(42, "a", "c", None, None, winner_type="FaithfulAgentObligation",
-             loser_type="CivicServiceObligation", kind="dissolution"),
+        # The applying type is limited there, in favour of a different duty.
+        _Row(42, "c", "a", None, None, winner_type="CivicServiceObligation",
+             loser_type="FaithfulAgentObligation", kind="specification"),
         # No shared type.
         _Row(43, "x", "y", None, None, winner_type="SafetyObligation",
-             loser_type="ObjectivityObligation", kind="dissolution"),
+             loser_type="ObjectivityObligation", kind="specification"),
     ]
     band = _run(rows, case_data=case_data)
     assert band["anchor_kind"] == "specification" and band["rows"] == []
@@ -458,34 +462,30 @@ def test_a_resolution_without_defeat_anchors_the_type_table_only():
     assert got == [
         (41, 1, "specification", "A scope was limited", "Same tension, resolved the same way"),
         (40, 2, "override", "One duty prevailed", "Same tension, the other duty type gave way"),
-        (42, 7, "dissolution", "No real conflict",
-         "The applying type here meets a different duty there without conflict"),
+        (42, 4, "specification", "A scope was limited",
+         "The applying type here is limited there"),
     ]
     assert band["label"] == "Reporting Duty limited in scope, Agent Duty applies"
 
 
 def test_rows_of_one_relation_text_sit_together():
-    """A dissolution lists its duties in label order, so the side of a row or of
-    the anchor that matched carries no role and must not split the rows of one
-    relation text: the rank follows the roles that carry meaning, and within a
-    rank the kind comes before the case."""
-    case_data = {"conflicts": [], "resolution_pairs": [
-        {"kind": "dissolution", "first": "Agent Duty", "second": "Monitoring Duty",
-         "first_type": "FaithfulAgentObligation", "second_type": "MonitoringObligation",
-         "patterns": ["ResolutionPattern_1"]}]}
+    """An open tension lists its duties in label order, so the side of the
+    anchor that matched carries no role and must not split the rows of one
+    relation text: the rank follows the role there, and within a rank the kind
+    comes before the case."""
+    case_data = {"conflicts": [], "resolution_pairs": [], "open_tensions": [
+        {"kind": "open", "first": "Agent Duty", "second": "Monitoring Duty",
+         "first_type": "FaithfulAgentObligation", "second_type": "MonitoringObligation"}]}
     rows = [
-        # Dissolutions with the shared type first, then second, in label order.
-        _Row(70, "a", "r", None, None, winner_type="FaithfulAgentObligation",
-             loser_type="ReportingObligation", kind="dissolution"),
-        _Row(71, "c", "a", None, None, winner_type="CivicServiceObligation",
-             loser_type="FaithfulAgentObligation", kind="dissolution"),
-        # Directed rows: the shared type prevails, applies, then yields.
+        # The shared type prevails, applies, yields, then is limited there.
         _Row(72, "a", "p", [1, 0, 0], [0, 1, 0], winner_type="FaithfulAgentObligation",
              loser_type="PeerReviewObligation"),
         _Row(73, "a", "r", None, None, winner_type="FaithfulAgentObligation",
              loser_type="ReportingObligation", kind="specification"),
         _Row(74, "s", "a", [1, 0, 0], [0, 1, 0], winner_type="SafetyObligation",
              loser_type="FaithfulAgentObligation"),
+        _Row(76, "c", "a", None, None, winner_type="CivicServiceObligation",
+             loser_type="FaithfulAgentObligation", kind="specification"),
         # The other anchor type, matched first there.
         _Row(75, "m", "q", [1, 0, 0], [0, 1, 0], winner_type="MonitoringObligation",
              loser_type="QualityObligation"),
@@ -497,8 +497,7 @@ def test_rows_of_one_relation_text_sit_together():
         (75, 3, "A duty type here prevails there, over a different duty"),
         (73, 3, "A duty type here applies there, against a different duty"),
         (74, 4, "A duty type here yields there, to a different duty"),
-        (70, 7, "A duty type here also meets a different duty there without conflict"),
-        (71, 7, "A duty type here also meets a different duty there without conflict"),
+        (76, 4, "A duty type here is limited there, in favour of a different duty"),
     ]
 
 

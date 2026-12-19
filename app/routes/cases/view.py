@@ -163,7 +163,7 @@ def register_view_routes(bp):
 
         # Obligation Conflicts navigation renders when the committed graph
         # carries competition edges OR a ResolutionPattern classified with
-        # proeth:resolutionKind (boundary specification / dissolution); an
+        # proeth:resolutionKind specification (a scope the Board limits); an
         # empty conflicts view helps nobody.
         has_obligation_conflicts = False
         try:

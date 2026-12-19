@@ -324,8 +324,8 @@ prevailsOver between duties; defeasibleUnder duty-to-state). When the text's
 conflict has a side that is NOT among the committed obligation individuals
 (e.g. a principle-level philosophy vs a duty -- the case-97 pattern), an empty
 structure is VOCABULARY-CORRECT: report vocabulary_boundary, not a mismatch.
-Rubric: scope-specification and dissolution resolutions (duty met / no error /
-enumerated non-competing duties) warrant NO edges; a genuine conflict BETWEEN
+Rubric: a limited scope or a duty found met (duty met / no error /
+enumerated non-competing duties) warrants NO edges; a genuine conflict BETWEEN
 COMMITTED OBLIGATIONS that the board RESOLVES warrants prevailsOver with the
 winner matching the holding; one left unresolved warrants competesWith without
 prevailsOver. Output JSON: {{"structure_matches_holding": true/false,
