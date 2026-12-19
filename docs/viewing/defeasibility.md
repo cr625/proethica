@@ -16,14 +16,14 @@ When a State is available, the view names it beneath the obligations. An open te
 
 ### Resolved Without Defeat
 
-Sometimes the Board resolves an apparent conflict by limiting the scope of one duty, so that the other applies (**specification**). **Resolved without defeat** shows one card for each pair of obligations of the same agent that the case resolves in this way, naming the obligation whose scope the Board limits and the obligation that therefore applies. The card lists the conclusions whose resolutions settle the pair, the Board conclusions before those of the analysis, and quotes the sentence of the Board opinion on which the reading rests, with the section it comes from.
+Sometimes the Board resolves an apparent conflict by limiting the scope of one duty, so that the other applies (**specification**). **Resolved without defeat** shows one card for each pair of obligations of the same agent that the case resolves in this way, naming the obligation whose scope the Board limits and the obligation that therefore applies. The card lists the conclusions whose resolutions settle the pair, the Board conclusions before those of the analysis, and quotes the sentence of the Board opinion on which the resolution rests, with the section it comes from.
 
 | Property | How to read it |
 | --- | --- |
 | `concernsObligation` | The resolution settles an apparent conflict between this obligation and one other obligation of the same agent. |
 | `limitsScopeOf` | The Board limits the scope of this obligation, so the other obligation of the resolution applies. |
 
-Each pair was checked against the Board's own text; the quoted sentence is kept as the provenance of the link. A resolution that relates a single duty, or a duty and an interest that is not a duty, records no form of resolution and does not appear here. Neither does a finding that two duties do not collide on the facts, since no conflict is resolved there.
+Each link keeps the quoted sentence of the Board opinion as its provenance. Resolutions that do not settle a conflict between two duties, such as a finding that the duties do not collide, do not appear here.
 
 ## Compare cases
 
@@ -31,6 +31,6 @@ Under **How comparable cases resolved this and related tensions**, read the two 
 
 A case without a resolved conflict compares its own pair in the same table: the pair of its resolution without defeat, or the two duties of an open tension.
 
-In the stormwater case, **Same tension** lists four opinions in which a safety duty prevails over the faithful agent duty. In 89-7, the Board concluded that the engineer should have reported building safety violations to the authorities. In 18-9, the engineer should withdraw from the project if the client refuses to build to the higher storm-surge standard. [Case 89-7, Board opinion](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases/duty-report-safety-violations)
+In the stormwater case, **Same tension** lists four opinions in which a safety duty prevails over the faithful agent duty, and two in which the Board limits the scope of the safety duty so that the faithful agent duty applies. In 89-7, the Board concluded that the engineer should have reported building safety violations to the authorities. In 18-9, the engineer should withdraw from the project if the client refuses to build to the higher storm-surge standard. [Case 89-7, Board opinion](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases/duty-report-safety-violations)
 
 For a case whose conflict was resolved by one duty prevailing, the instance-level comparison ranks matches to the particular obligations and circumstances of this case. The prevailing and yielding obligations together account for 70% of the comparison and the State context accounts for 30%. ProEthica shows up to five other cases that share at least one duty type with this case and score at least 0.45. Follow the case link to read the other Board opinion before interpreting the comparison. [How ProEthica records the edges](../admin-guide/architecture.md#edge-materialization)
