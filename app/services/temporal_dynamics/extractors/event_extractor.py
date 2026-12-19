@@ -199,6 +199,16 @@ For each event, identify:
      terse and reusable; put all case-specific detail in the description.
    - Event description (1-2 sentences; put the case-specific detail HERE)
    - Temporal marker (when it occurred)
+   - Modality: "occurred" when the case narrates the event as having happened by the time
+     the case is put to the Board; "projected" when it did not happen but the case or the
+     Board anticipates it, makes it conditional on something that has not happened, or
+     imagines it (a scenario weighed in a risk assessment, a possible consequence, the
+     outcome of a decision not yet taken); "context" when it happened outside the story of
+     the case (background the Board mentions, such as an amendment of the code or a trend
+     in the profession, or the Board's own finding). Only occurred events are events of
+     the case timeline: never record as occurred what the case does not narrate as having
+     happened. A projected or context event initiates and terminates nothing (leave both
+     lists empty).
 
 2. ORIGIN CLASSIFICATION:
    - Event type: "outcome" (result of a case agent's action) | "exogenous" (external,
@@ -247,6 +257,7 @@ Return your analysis as a JSON array:
       "label": "Design Structural Failure",
       "description": "Critical structural flaw discovered during independent review of intern's design work",
       "temporal_marker": "Month 5",
+      "modality": "occurred",
       "source_section": "facts",
 
       "classification": {{
@@ -270,6 +281,8 @@ Return your analysis as a JSON array:
 
 IMPORTANT:
 - Only extract occurrences (events), not volitional decisions (those are actions)
+- Only an event the case narrates as having happened is "occurred"; mark the others
+  "projected" or "context" (section 1), never "occurred"
 - Use the identified actions to infer causal relationships
 - Capture what changes as the STATES the event initiates / terminates (section 3), not as
   free-text obligation or constraint names

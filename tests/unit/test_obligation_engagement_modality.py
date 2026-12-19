@@ -102,7 +102,8 @@ def test_prompt_carries_modality_and_obligation_status(monkeypatch):
     assert "OBLIGATION STATUS" in prompt
     assert "Duty to Disclose Runoff Risk: complianceStatus=met" in prompt
     assert "text reference: Engineer L notified Client X of the runoff risk" in prompt
-    assert "PRESCRIBED action" in prompt
+    assert "modality is not performed (PRESCRIBED" in prompt
+    assert "PROJECTED: anticipated but not done" in prompt and "fulfils nothing" in prompt
     # Without status contexts the prompt stays as before (no status block).
     bare = oe.build_user_prompt(8, "Case 24-1", actions, "")
     assert "OBLIGATION STATUS" not in bare

@@ -24,6 +24,11 @@
           "required": false,
           "description": "When the action occurred (the textual when)"
         },
+        "modality": {
+          "type": "string",
+          "required": false,
+          "description": "performed (the case narrates the act, or the omission, as done), prescribed (the Board says the agent must, should, must not or cannot do it), projected (did not happen and nobody prescribes it: anticipated, planned, imagined) or context (outside the story of the case); only performed actions are events of the case timeline, and the others initiate and terminate nothing"
+        },
         "source_section": {
           "type": "string",
           "required": false,

@@ -28,6 +28,9 @@ class EntitySummary:
     # the other seven categories.
     temporal_sequence: Optional[int] = None
     agent_label: Optional[str] = None
+    # Step-3 rows only: the stored proeth:modality (happening_checks), so the narrative
+    # leaves happenings that are no events of the case story off its timeline.
+    modality: Optional[str] = None
 
 
 @dataclass

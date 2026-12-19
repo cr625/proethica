@@ -53,7 +53,7 @@ from app.services.extraction.edge_resolution import (
     remove_edge_prov,
 )
 from app.services.extraction.edge_coherence import (
-    MODALITY_PRESCRIBED,
+    MODALITY_PERFORMED,
     agents_named_in,
     allen_relation_problems,
     content_tokens,
@@ -197,7 +197,7 @@ class EdgeSpec:
     extra_emit: Optional[Callable[[Graph, "EdgeSpec", URIRef, str, URIRef, SubjectRow], None]] = None
     no_data_status: str = "no_data"
     # Family hooks. row_adjust edits a temporal row's field lists before
-    # resolution (obligation family: a prescribed action fulfils nothing).
+    # resolution (obligation family: an action that is not performed fulfils nothing).
     # post_process validates the family's edges on the graph after every predicate
     # resolved (temporal relations: Allen validation); its dict lands under
     # res["post_process"]. case_text_loader supplies the case text for the
@@ -1328,15 +1328,15 @@ def _temporal_relation_extra_emit(g: Graph, spec: EdgeSpec, subj, prop, tgt, row
 
 def _demote_prescribed_fulfills(rdf: Dict[str, Any], fields: Dict[str, List[str]]) -> None:
     """fulfillsObligation only for performed actions: an action whose record carries
-    or derives the prescribed modality (the stored proeth:modality first, else the
-    Board's conclusion restated as an action, "must not continue", "unresolved
-    endpoint") has its fulfills labels moved to raises before resolution."""
+    or derives another modality (the stored proeth:modality first, else the Board's
+    conclusion restated as an action, "must not continue", "unresolved endpoint") has
+    its fulfills labels moved to raises before resolution."""
     modality = derive_action_modality(
         str(rdf.get("proeth:description") or rdf.get("description") or ""),
         str(rdf.get("proeth:temporalMarker") or rdf.get("temporalMarker") or ""),
         str(rdf.get("proeth:discoveredInSection") or rdf.get("discoveredInSection") or ""),
         explicit=rdf.get("proeth:modality") or rdf.get("modality"))
-    if modality != MODALITY_PRESCRIBED:
+    if modality == MODALITY_PERFORMED:
         return
     moved = fields.get("fulfillsObligation") or []
     if not moved:
@@ -1347,8 +1347,8 @@ def _demote_prescribed_fulfills(rdf: Dict[str, Any], fields: Dict[str, List[str]
             raises.append(lbl)
     fields["raisesObligation"] = raises
     fields["fulfillsObligation"] = []
-    logger.info("obligation_edges: prescribed action %r fulfils nothing; %d label(s) moved "
-                "to raisesObligation", str(rdf.get("rdfs:label") or "")[:80], len(moved))
+    logger.info("obligation_edges: %s action %r fulfils nothing; %d label(s) moved "
+                "to raisesObligation", modality, str(rdf.get("rdfs:label") or "")[:80], len(moved))
 
 
 def _load_case_text(case_id: int) -> str:

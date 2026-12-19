@@ -54,7 +54,7 @@ def _frag(iri) -> str:
 
 def _timeline_and_members(g: Graph) -> Tuple[URIRef, Set[URIRef]]:
     """Resolve THE timeline individual (by rdf:type time:TemporalEntity) and
-    its member set (the committed core Action/Event individuals).
+    its member set (the committed core Action/Event individuals of the case story).
 
     Returns (None, members) when the graph has no timeline, and raises
     ValueError when more than one candidate is typed time:TemporalEntity
@@ -73,7 +73,10 @@ def _timeline_and_members(g: Graph) -> Tuple[URIRef, Set[URIRef]]:
     members = set(_individuals_in_category(g, "Action"))
     members |= set(_individuals_in_category(g, "Event"))
     members.discard(timeline)
-    return timeline, members
+    # Only happenings of the case story are parts of the timeline: prescribed,
+    # projected, cited and context happenings stay out (edge_coherence.detach_from_timeline).
+    from app.services.extraction.edge_coherence import happening_occurred
+    return timeline, {m for m in members if happening_occurred(g, m)}
 
 
 def _refresh_counts(g: Graph, timeline: URIRef, members: Set[URIRef]) -> Dict[str, Any]:

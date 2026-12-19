@@ -9,10 +9,11 @@ from app.services.extraction.discussion_segmenter import (
     segment_discussion,
 )
 from app.services.temporal_dynamics.utils.happening_checks import (
-    apply_action_modality, classify_action_modality, finalize_events, state_label_block,
-    validate_fluent_links,
+    apply_action_modality, classify_action_modality, finalize_actions, finalize_events,
+    state_label_block, validate_fluent_links,
 )
-from app.services.temporal_dynamics.utils.rdf_converter import convert_action_to_rdf
+from app.services.temporal_dynamics.utils.rdf_converter import convert_action_to_rdf, convert_event_to_rdf
+from app.services.temporal_dynamics.utils.timeline_builder import build_timeline
 from app.services.temporal_dynamics.extractors.action_extractor import _build_phase1_prompt
 from app.services.temporal_dynamics.extractors.event_extractor import _build_event_extraction_prompt
 
@@ -241,3 +242,61 @@ def test_event_prompt_carries_closed_state_list_only_when_known():
     without = _build_event_extraction_prompt(_NARRATIVE, {}, [], facts_text="f", discussion_text="d")
     assert "CASE STATE LABELS" not in without
     assert state_label_block([]) == "" and state_label_block(None) == ""
+
+
+# ---------------------------------------------------------------------------
+# only the happenings of the case story are on the timeline
+# ---------------------------------------------------------------------------
+
+def test_event_modality_defaults_to_occurred_and_projected_events_change_no_state():
+    events = [{"label": "Permit Denial", "initiates": ["Project Halted State"]},
+              {"label": "Employment Termination", "modality": "projected",
+               "terminates": ["Employment State"]},
+              {"label": "Code Amendment", "modality": "Context", "initiates": ["Project Halted State"]},
+              {"label": "Odd", "modality": "maybe"}]
+    _, report = finalize_events(events, [], state_labels=["Project Halted State", "Employment State"])
+    assert [e["modality"] for e in events] == ["occurred", "projected", "context", "occurred"]
+    assert events[0]["initiates"] == ["Project Halted State"]
+    assert events[1]["terminates"] == [] and events[2]["initiates"] == []
+    assert {(r["label"], r["reason"]) for r in report} == {
+        ("Employment Termination", "no event of the case story (projected)"),
+        ("Code Amendment", "no event of the case story (context)")}
+
+
+def test_projected_action_keeps_its_modality_and_changes_no_state():
+    actions = [{"label": "Resignation", "modality": "projected", "terminates": ["Employment State"],
+                "text_references": ["Engineer Z will likely be compelled to resign"],
+                "source_section": "discussion"}]
+    _, report = finalize_actions(actions, "Engineer Z will likely be compelled to resign",
+                                 state_labels=["Employment State"])
+    assert actions[0]["modality"] == "projected"
+    assert actions[0]["terminates"] == []
+    assert report[0]["reason"] == "no event of the case story (projected)"
+
+
+def test_timeline_and_json_ld_leave_unoccurred_happenings_out():
+    actions = [{"label": "Relocation Request", "modality": "performed", "temporal_marker": "Month 1"},
+               {"label": "Resignation", "modality": "projected", "temporal_marker": "Later"}]
+    events = [{"label": "Employment Termination", "modality": "projected"},
+              {"label": "Project Completion", "modality": "occurred", "temporal_marker": "Month 2"}]
+    timeline = build_timeline(actions, events, {})
+    labels = {el["label"] for tp in timeline["timeline"] for el in tp["elements"]}
+    assert labels == {"Relocation Request", "Project Completion"}
+    assert (timeline["actions"], timeline["events"]) == (1, 1)
+    rdf = convert_event_to_rdf({"label": "Employment Termination", "modality": "projected",
+                                "terminates": ["Employment State"]}, 8)
+    assert rdf["proeth:modality"] == "projected"
+    assert "proeth:terminates" not in rdf
+    assert convert_action_to_rdf({"label": "Resignation", "modality": "projected"}, 8)[
+        "proeth:modality"] == "projected"
+
+
+def test_prompts_keep_unoccurred_happenings_off_the_timeline():
+    action_prompt = " ".join(_build_phase1_prompt(
+        _NARRATIVE, {"absolute": [], "relative": []}, facts_text="f", discussion_text="d").split())
+    assert '"projected"' in action_prompt
+    assert "Only performed actions are events of the case timeline" in action_prompt
+    event_prompt = " ".join(_build_event_extraction_prompt(
+        _NARRATIVE, {}, [], facts_text="f", discussion_text="d").split())
+    assert '"modality": "occurred"' in event_prompt
+    assert "Only occurred events are events of the case timeline" in event_prompt

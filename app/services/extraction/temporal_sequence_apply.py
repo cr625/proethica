@@ -8,7 +8,8 @@ Reads the case's `temporal_dynamics_enhanced` Action/Event rows, asks the
 TemporalSequenceExtractor for a chronological permutation of their IRIs, and
 writes a 1-based `proeth:temporalSequence` integer onto each row. The
 validation timeline view (`synthesis_view_builder.get_timeline_view`) orders by
-this field and falls back to row id when it is absent.
+this field and falls back to row id when it is absent. A happening that is no event of
+the case story (prescribed, projected, cited, context) gets no position.
 """
 from __future__ import annotations
 
@@ -49,12 +50,18 @@ def apply_temporal_sequence(
         .all()
     )
 
+    from app.services.temporal_dynamics.utils.happening_checks import OFF_TIMELINE
+
     entries: List[TemporalEntryContext] = []
     iri_to_row: Dict[str, Any] = {}
+    off_timeline: List[Any] = []
     for r in rows:
         rdf = r.rdf_json_ld or {}
         kind = _row_kind(rdf.get("@type", "") or "")
         if not kind:
+            continue
+        if str(rdf.get("proeth:modality") or "").strip().lower() in OFF_TIMELINE:
+            off_timeline.append(r)
             continue
         iri = rdf.get("@id", "")
         if not iri:
@@ -101,6 +108,12 @@ def apply_temporal_sequence(
         row.rdf_json_ld = rdf
         flag_modified(row, "rdf_json_ld")
         rows_updated += 1
+    for row in off_timeline:
+        rdf = dict(row.rdf_json_ld or {})
+        if rdf.pop("proeth:temporalSequence", None) is not None:
+            row.rdf_json_ld = rdf
+            flag_modified(row, "rdf_json_ld")
+            rows_updated += 1
     db.session.commit()
 
     return {

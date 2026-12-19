@@ -27,6 +27,11 @@
           "required": false,
           "description": "When the event occurred (the textual when)"
         },
+        "modality": {
+          "type": "string",
+          "required": false,
+          "description": "occurred (the case narrates it as having happened), projected (did not happen: anticipated, conditional, imagined) or context (outside the story of the case); only occurred events are events of the case timeline, and the others initiate and terminate nothing"
+        },
         "temporal_extent": {
           "type": "string",
           "required": false,

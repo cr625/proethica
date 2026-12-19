@@ -305,12 +305,20 @@ For each ACTION, extract:
 12. text_references: verbatim quotes from the CASE FACTS / CASE DISCUSSION text grounding
     this action. Each must be an EXACT contiguous span copied from the case text (not the
     narrative summary); never paraphrase, summarize, or stitch fragments together.
-13. modality: "performed" when the case narrates the agent doing (or omitting) the act;
-    "prescribed" when the act is one the Board says the agent must, must not, or cannot
-    ethically do (a holding stated in the discussion, e.g. "cannot ethically acquiesce"),
-    not something the case narrates as done. A prescribed act carries no performed
-    temporal_marker (never "present" or "ongoing"); give it the holding's temporal frame
-    or leave temporal_marker empty.{document_field}
+13. modality: whether the act is an event of the case timeline. "performed" when the case
+    narrates the agent doing (or omitting) the act; "prescribed" when the act is one the
+    Board says the agent must, should, must not, or cannot ethically do and the case does
+    not narrate as done (a holding stated in the discussion, e.g. "cannot ethically
+    acquiesce", conditional holdings included: "if the client refuses, Engineer A should
+    withdraw"); "projected" when the act did not happen and nobody prescribes it, but the
+    case or the Board anticipates it, plans it for later, or imagines it (e.g. "Engineer Z
+    will likely be compelled to resign"); "context" when the act happened outside the story
+    of the case (background the Board mentions, such as a revision of the code, or the
+    Board's own finding). Only performed actions are events of the case timeline: never
+    record as performed an act the case does not narrate as done. A prescribed, projected,
+    or context act initiates and terminates nothing (leave both lists empty) and carries no
+    performed temporal_marker (never "present" or "ongoing"); give it the frame the text
+    gives it (the holding, the condition) or leave temporal_marker empty.{document_field}
 
 Return JSON:
 ```json

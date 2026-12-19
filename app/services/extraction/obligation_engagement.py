@@ -56,10 +56,11 @@ class ActionEngagementContext:
     # Included in the validation pool so a re-run is idempotent (does not flag a
     # previously-raised obligation as an extra).
     raises: List[str] = field(default_factory=list)
-    # "performed" or "prescribed" (edge_coherence.derive_action_modality, from the
-    # action record's description, temporal marker and source section). A
-    # prescribed action (the Board's conclusion restated as an action) fulfils
-    # nothing; its obligations are raised.
+    # "performed", "prescribed", "projected", "context" or "cited"
+    # (edge_coherence.derive_action_modality: the stored modality, else from the
+    # action record's description, temporal marker and source section). An action
+    # that is not performed (the Board's conclusion restated as an action, an act
+    # only anticipated, background) fulfils nothing; its obligations are raised.
     modality: str = "performed"
 
 
@@ -97,7 +98,7 @@ def build_user_prompt(
     Each action carries its modality, and when the obligations' status contexts are
     supplied an OBLIGATION STATUS block (complianceStatus + text references) is
     appended to the actions block, with the rule that a met obligation cited by an
-    action is fulfilled by it and that a prescribed action fulfils nothing."""
+    action is fulfilled by it and that an action not performed fulfils nothing."""
     block_lines: List[str] = []
     for a in actions:
         block_lines.append(f"IRI: {a.iri}")
@@ -127,9 +128,10 @@ def build_user_prompt(
                 block_lines.append(f"      text reference: {ref[:200]}")
         block_lines.append(
             "An obligation whose complianceStatus is met and whose text references cite an "
-            "action is FULFILLED by that action, not raised. A PRESCRIBED action (the "
-            "Board's conclusion restated as an action; not performed in the case) fulfils "
-            "nothing: its obligations are raised.")
+            "action is FULFILLED by that action, not raised. An action whose modality is "
+            "not performed (PRESCRIBED: the Board's conclusion restated as an action; "
+            "PROJECTED: anticipated but not done; CONTEXT: outside the story of the case; "
+            "CITED: from a cited case) fulfils nothing: its obligations are raised.")
         block_lines.append("")
     return _load_obligation_engagement_template().render(
         case_id=case_id, case_title=case_title, action_count=len(actions),

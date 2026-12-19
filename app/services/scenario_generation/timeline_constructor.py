@@ -19,6 +19,13 @@ from .models import (
 logger = logging.getLogger(__name__)
 
 
+def _off_timeline(json_ld: Dict) -> bool:
+    """A prescribed, projected, cited or context happening (proeth:modality) is no event of
+    the case story, so the scenario timeline leaves it out."""
+    from app.services.temporal_dynamics.utils.happening_checks import OFF_TIMELINE
+    return str(json_ld.get('proeth:modality') or '').strip().lower() in OFF_TIMELINE
+
+
 @dataclass
 class TimelinePhase:
     """A phase in the scenario timeline."""
@@ -133,6 +140,8 @@ class TimelineConstructor:
         actions = []
         for row in results:
             json_ld = row.rdf_json_ld or {}
+            if _off_timeline(json_ld):
+                continue
             actions.append({
                 'uri': row.entity_uri,
                 'label': row.entity_label,
@@ -160,6 +169,8 @@ class TimelineConstructor:
         events = []
         for row in results:
             json_ld = row.rdf_json_ld or {}
+            if _off_timeline(json_ld):
+                continue
             # The temporal converter emits a FLAT proeth:severity (a heuristic triage
             # indicator), not nested proeth:classification / proeth:urgency structures.
             # 'urgency' and 'emergency' below are both derived from it.

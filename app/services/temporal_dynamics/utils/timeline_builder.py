@@ -28,6 +28,10 @@ def build_timeline(
     Returns:
         Timeline dictionary with ordered timepoints
     """
+    # Only the happenings of the case story are on the timeline; a prescribed, projected, cited
+    # or context happening (happening_checks.OFF_TIMELINE) stays in the case but out of the sequence.
+    actions = [a for a in actions if _on_timeline(a)]
+    events = [e for e in events if _on_timeline(e)]
     logger.info(f"[Stage 6] Building timeline from {len(actions)} actions and {len(events)} events")
 
     # Collect all temporal elements
@@ -73,6 +77,12 @@ def build_timeline(
         'actions': len(actions),
         'events': len(events)
     }
+
+
+def _on_timeline(happening: Dict) -> bool:
+    """False for a happening that is no event of the case story (happening_checks.OFF_TIMELINE)."""
+    from app.services.temporal_dynamics.utils.happening_checks import OFF_TIMELINE
+    return str(happening.get('modality') or '').strip().lower() not in OFF_TIMELINE
 
 
 def _group_by_temporal_marker(elements: List[Dict]) -> Dict[str, List[Dict]]:

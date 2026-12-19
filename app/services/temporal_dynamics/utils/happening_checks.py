@@ -4,6 +4,12 @@
   are all Board normative sentences from the discussion ("cannot ethically acquiesce", "must
   not", "would not be ethical") is a PRESCRIBED act (what the Board says the agent must or must
   not do), not a PERFORMED one.
+* ``apply_event_modality``: an Event is ``occurred`` or ``projected`` (anticipated, conditional,
+  imagined), ``context`` (outside the story of the case) or ``cited`` (of a cited case), the
+  model's own call.
+* ``clear_off_timeline_fluents``: a happening that is no event of the case story (an action that
+  is not performed, an event that did not occur) initiates and terminates nothing; only the
+  happenings of the case story are on its timeline.
 * ``validate_fluent_links``: initiates / terminates entries are validated against the case's
   State labels (the closed list the prompt offers) and an entry equal to another Event or
   Action label is rejected.
@@ -18,7 +24,16 @@ from typing import Dict, Iterable, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
-MODALITIES = ('performed', 'prescribed')
+# Action modality: performed (the case narrates the act, or the omission, as done),
+# prescribed (the Board says the agent must, should, must not, or cannot do it, and the case
+# does not narrate it as done), projected (it did not happen and nobody prescribes it), context
+# (it happened outside the story of the case: background, or the Board's own finding). Event
+# modality: occurred, projected or context. cited marks a happening of a cited earlier case in
+# data committed before the Step-3 precedent filter. Only performed actions and occurred
+# events are events of the case timeline.
+MODALITIES = ('performed', 'prescribed', 'projected', 'context', 'cited')
+EVENT_MODALITIES = ('occurred', 'projected', 'context', 'cited')
+OFF_TIMELINE = ('prescribed', 'projected', 'context', 'cited')
 
 # A Board normative sentence: the Board stating what an agent must, must not, or cannot
 # ethically do, or that a course would not be ethical.
@@ -52,7 +67,7 @@ def classify_action_modality(action: Dict, discussion_text: str = "") -> str:
         return base
     from_discussion = (str(action.get("source_section") or "").strip().lower() == "discussion"
                        or (bool(discussion_text) and all(_in_text(r, discussion_text) for r in refs)))
-    if from_discussion and all(BOARD_NORMATIVE_RE.search(r) for r in refs):
+    if base == "performed" and from_discussion and all(BOARD_NORMATIVE_RE.search(r) for r in refs):
         return "prescribed"
     return base
 
@@ -67,6 +82,48 @@ def apply_action_modality(actions: List[Dict], discussion_text: str = "") -> Lis
             logger.info("[happening_checks] action %r modality %s", a.get("label"), modality)
         a["modality"] = modality
     return actions
+
+
+def classify_event_modality(event: Dict) -> str:
+    """The model's own event modality when it is a known value, else 'occurred'."""
+    explicit = str(event.get("modality") or "").strip().lower()
+    return explicit if explicit in EVENT_MODALITIES else "occurred"
+
+
+def apply_event_modality(events: List[Dict]) -> List[Dict]:
+    """Set ``modality`` on every event (in place); returns the list."""
+    for e in events or []:
+        if not isinstance(e, dict):
+            continue
+        modality = classify_event_modality(e)
+        if modality != str(e.get("modality") or "").strip().lower():
+            logger.info("[happening_checks] event %r modality %s", e.get("label"), modality)
+        e["modality"] = modality
+    return events
+
+
+def clear_off_timeline_fluents(happenings: List[Dict], kind: str = "happening") -> List[Dict]:
+    """Empty, in place, the initiates / terminates of every happening that is no event of the
+    case story (modality in OFF_TIMELINE) and return a report of the dropped entries: such a
+    happening changes no state of the case."""
+    report: List[Dict] = []
+    for h in happenings or []:
+        if not isinstance(h, dict):
+            continue
+        modality = str(h.get("modality") or "").strip().lower()
+        if modality not in OFF_TIMELINE:
+            continue
+        for field in ("initiates", "terminates"):
+            vals = h.get(field)
+            if not isinstance(vals, list) or not vals:
+                continue
+            for v in vals:
+                report.append({"kind": kind, "label": h.get("label"), "field": field,
+                               "value": v, "reason": f"no event of the case story ({modality})"})
+            logger.info("[happening_checks] %s %r (%s): %d %s entr(ies) dropped",
+                        kind, h.get("label"), modality, len(vals), field)
+            h[field] = []
+    return report
 
 
 def _norm_state(label: str) -> str:
@@ -133,17 +190,23 @@ def state_label_block(state_labels: Optional[Iterable[str]]) -> str:
 
 def finalize_actions(actions: List[Dict], discussion_text: str = "",
                      state_labels: Optional[Iterable[str]] = None) -> Tuple[List[Dict], List[Dict]]:
-    """Modality routing plus fluent-link validation for a parsed action batch."""
+    """Modality routing, no state change for an act that is no event of the case story,
+    then fluent-link validation for a parsed action batch."""
     apply_action_modality(actions, discussion_text)
+    report = clear_off_timeline_fluents(actions, kind="action")
     labels = [a.get("label", "") for a in actions if isinstance(a, dict)]
-    report = validate_fluent_links(actions, state_labels, other_labels=labels, kind="action")
+    report += validate_fluent_links(actions, state_labels, other_labels=labels, kind="action")
     return actions, report
 
 
 def finalize_events(events: List[Dict], actions: Optional[List[Dict]] = None,
                     state_labels: Optional[Iterable[str]] = None) -> Tuple[List[Dict], List[Dict]]:
-    """Fluent-link validation for a parsed event batch (against the action and event labels)."""
+    """Modality (occurred, projected or context), no state change for an event that is no
+    event of the case story, then fluent-link validation for a parsed event batch (against
+    the action and event labels)."""
+    apply_event_modality(events)
+    report = clear_off_timeline_fluents(events, kind="event")
     labels = [a.get("label", "") for a in (actions or []) if isinstance(a, dict)]
     labels += [e.get("label", "") for e in events if isinstance(e, dict)]
-    report = validate_fluent_links(events, state_labels, other_labels=labels, kind="event")
+    report += validate_fluent_links(events, state_labels, other_labels=labels, kind="event")
     return events, report

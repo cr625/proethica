@@ -340,3 +340,84 @@ def test_drop_scope_postdating_activations():
     s2 = _ind(g, "State_Open", "Ongoing Risk State", "State")
     g.add((s2, CORE.activatesObligation, late))
     assert ec.drop_scope_postdating_activations(g, 8) == 0
+
+
+# --- happenings that are no event of the case story ----------------------------
+
+def test_stored_modality_decides_occurrence():
+    g = Graph()
+    projected = _ind(g, "Event_Employment_Termination", "Employment Termination", "Event")
+    g.add((projected, PROETH.modality, Literal("projected")))
+    context = _ind(g, "Event_Code_Amendment", "Code Amendment", "Event")
+    g.add((context, PROETH.modality, Literal("context")))
+    occurred = _ind(g, "Event_Rainfall", "Heavy Rainfall", "Event")
+    g.add((occurred, PROETH.modality, Literal("occurred")))
+    # a stored modality wins over the wording
+    performed = _ind(g, "Action_Refusal", "Refusal", "Action",
+                     description="Engineer L must not continue work", marker="Present")
+    g.add((performed, PROETH.modality, Literal("performed")))
+    assert not ec.happening_occurred(g, projected)
+    assert not ec.happening_occurred(g, context)
+    assert ec.happening_occurred(g, occurred)
+    assert ec.happening_occurred(g, performed)
+    assert ec.derive_action_modality("", "", "", explicit="occurred") == ec.MODALITY_PERFORMED
+    assert ec.derive_action_modality("", "", "", explicit="projected") == ec.MODALITY_PROJECTED
+
+
+def test_detach_from_timeline_keeps_the_happening_off_the_timeline():
+    dct = Namespace("http://purl.org/dc/terms/")
+    provns = Namespace("http://proethica.org/provenance#")
+    g = Graph()
+    timeline = CASE["Case_8_Timeline"]
+    g.add((timeline, RDF.type, TIME.TemporalEntity))
+    for prop, n in (("actionCount", 1), ("eventCount", 1), ("totalElements", 2)):
+        g.add((timeline, PROETH[prop], Literal(n)))
+    state = _ind(g, "State_Employment", "Employment at Firm A", "State")
+    done = _ind(g, "Action_Request", "Relocation Request", "Action", seq=1)
+    g.add((done, PROETH.modality, Literal("performed")))
+    gone = _ind(g, "Event_Termination", "Employment Termination", "Event", seq=2)
+    g.add((gone, PROETH.modality, Literal("projected")))
+    g.add((gone, PROETH.terminatesText, Literal("Employment at Firm A")))
+    for name in ("terminatesText", "temporalSequence"):
+        g.add((gone, provns.synthesisLiteral, Literal(name)))
+    g.add((gone, CORE.terminates, state))
+    _prov(g, ec.FLUENT_PROV_PREFIX, "terminates", gone, state)
+    g.add((state, CORE.terminatedByEvent, gone))
+    _prov(g, ec.STATE_PROV_PREFIX, "terminatedByEvent", state, gone)
+    for h in (done, gone):
+        g.add((timeline, dct.hasPart, h))
+        _prov(g, ec.TIMELINE_PROV_PREFIX, "hasPart", timeline, h)
+        t = CASE["time_" + str(h).rsplit("#", 1)[-1]]
+        g.add((h, TIME.hasTime, t))
+        g.add((t, RDF.type, TIME.Instant))
+    rel = CASE["TemporalRelation_1"]
+    g.add((rel, RDF.type, PROETH.TemporalRelation))
+    g.add((rel, PROETH.fromEntity, done))
+    _prov(g, ec.TEMPORAL_RELATION_PROV_PREFIX, "fromEntity", rel, done)
+    g.add((rel, PROETH.toEntity, gone))
+    _prov(g, ec.TEMPORAL_RELATION_PROV_PREFIX, "toEntity", rel, gone)
+    g.add((rel, TIME.before, gone))
+
+    counts = ec.detach_from_timeline(g, 8)
+    assert counts == {"happenings": 1, "state_changes": 2, "timeline_membership": 1,
+                      "time_anchors": 1, "temporal_relations": 1, "literals": 2}
+    # the happening stays in the case, with its modality and label
+    assert (gone, RDF.type, CORE.Event) in g
+    assert g.value(gone, PROETH.modality) == Literal("projected")
+    assert g.value(gone, RDFS.label) == Literal("Employment Termination")
+    # and keeps nothing that places it on the timeline
+    for p in (CORE.terminates, TIME.hasTime, PROETH.temporalSequence, PROETH.terminatesText,
+              provns.synthesisLiteral):
+        assert g.value(gone, p) is None
+    assert (state, CORE.terminatedByEvent, gone) not in g
+    assert set(g.objects(timeline, dct.hasPart)) == {done}
+    assert (CASE["time_Event_Termination"], None, None) not in g
+    assert set(g.predicate_objects(rel)) == {(RDF.type, PROETH.TemporalRelation)}
+    assert [g.value(timeline, PROETH[p]).toPython()
+            for p in ("actionCount", "eventCount", "totalElements")] == [1, 0, 1]
+    # provenance only for the edges that remain
+    derivations = {str(s) for s in g.subjects(RDF.type, PROV.Derivation)}
+    assert len(derivations) == 1 and ec.TIMELINE_PROV_PREFIX + "Case_8_Timeline" in next(iter(derivations))
+    # the performed action keeps its place, and a second pass changes nothing
+    assert g.value(done, TIME.hasTime) is not None and g.value(done, PROETH.temporalSequence) is not None
+    assert ec.detach_from_timeline(g, 8)["happenings"] == 0

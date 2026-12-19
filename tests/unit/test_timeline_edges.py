@@ -146,3 +146,16 @@ def test_two_timelines_is_a_skip_not_a_guess(tmp_path):
     assert "multiple" in res["reason"]
     g2 = Graph(); g2.parse(str(p), format="turtle")
     assert list(g2.subject_objects(DCTERMS.hasPart)) == []
+
+
+def test_happening_that_did_not_occur_is_no_member(tmp_path):
+    p = _graph(tmp_path)
+    g = Graph(); g.parse(str(p), format="turtle")
+    g.add((CASE["Structural_Failure"], PROETH.modality, Literal("projected")))
+    g.serialize(destination=str(p), format="turtle")
+    res = apply_timeline_haspart(15, p, write_back=True)
+    assert res["added"] == 2
+    g = Graph(); g.parse(str(p), format="turtle")
+    assert set(g.objects(CASE["Case_15_Timeline"], DCTERMS.hasPart)) == {
+        CASE["Design_Review"], CASE["Report_Submission"]}
+    assert g.value(CASE["Case_15_Timeline"], PROETH.eventCount) == Literal(0)

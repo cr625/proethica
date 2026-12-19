@@ -572,7 +572,7 @@ class NarrativeElementExtractor:
         )
 
     def _committed_temporal_order(self, case_id) -> Dict[str, Dict]:
-        """{local fragment: {'sequence', 'agent_uri', 'agent_label'}} of the
+        """{local fragment: {'sequence', 'agent_uri', 'agent_label', 'on_timeline'}} of the
         committed Action/Event individuals, from proeth:temporalSequence and
         proeth:performedBy in the case TTL. Empty when no committed graph
         exists (the stored rows then supply the order). Never raises."""
@@ -601,6 +601,9 @@ class NarrativeElementExtractor:
             entry['agent_uri'] = str(o)
             label = next((str(l) for l in g.objects(o, RDFS.label)), None)
             entry['agent_label'] = label or str(o).rsplit('#', 1)[-1].replace('_', ' ')
+        from app.services.extraction.edge_coherence import happening_occurred, happenings
+        for s in happenings(g):
+            out.setdefault(str(s).rsplit('#', 1)[-1], {})['on_timeline'] = happening_occurred(g, s)
         return out
 
     def _extract_events(self, foundation) -> List[NarrativeEvent]:
@@ -621,6 +624,15 @@ class NarrativeElementExtractor:
         for idx, (summary, kind) in enumerate(
                 [(a, 'action') for a in foundation.actions] + [(e, 'automatic') for e in foundation.events]):
             committed_entry = committed.get(_frag(summary.uri), {})
+            # A happening that is no event of the case story (prescribed, projected, cited,
+            # context) stays out of the narrative events: the committed graph decides, else
+            # the modality of the stored Step-3 row.
+            on_timeline = committed_entry.get('on_timeline')
+            if on_timeline is None:
+                from app.services.temporal_dynamics.utils.happening_checks import OFF_TIMELINE
+                on_timeline = (getattr(summary, 'modality', None) or '') not in OFF_TIMELINE
+            if not on_timeline:
+                continue
             seq = committed_entry.get('sequence')
             if seq is None:
                 seq = getattr(summary, 'temporal_sequence', None)

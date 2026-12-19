@@ -372,6 +372,7 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
                 entity_type=etype,
                 temporal_sequence=seq,
                 agent_label=str(agent).strip() if agent else None,
+                modality=str(rdf.get('proeth:modality') or '').strip().lower() or None,
             )
             if 'action' in etype.lower():
                 foundation.actions.append(summary)

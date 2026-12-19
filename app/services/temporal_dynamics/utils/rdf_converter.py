@@ -199,10 +199,11 @@ def convert_action_to_rdf(action: Dict, case_id: int) -> Dict:
     _add_text_references(rdf_entity, action)
     _add_source_section(rdf_entity, action)
 
-    # Modality: performed vs prescribed, set by the model and confirmed by
+    # Modality (happening_checks.MODALITIES), set by the model and confirmed by
     # happening_checks. Emitted only when present and valid.
+    from app.services.temporal_dynamics.utils.happening_checks import MODALITIES
     modality = str(action.get('modality') or '').strip().lower()
-    if modality in ('performed', 'prescribed'):
+    if modality in MODALITIES:
         rdf_entity['proeth:modality'] = modality
 
     _add_fluent_and_time(rdf_entity, action)
@@ -269,6 +270,9 @@ def _add_fluent_and_time(rdf_entity: Dict, src: Dict) -> None:
     """
     initiates = src.get('initiates') or []
     terminates = src.get('terminates') or []
+    from app.services.temporal_dynamics.utils.happening_checks import OFF_TIMELINE
+    if str(src.get('modality') or '').strip().lower() in OFF_TIMELINE:
+        initiates, terminates = [], []  # no event of the case story: changes no state
     if isinstance(initiates, list) and initiates:
         rdf_entity['proeth:initiates'] = [str(x).strip() for x in initiates if str(x).strip()]
     if isinstance(terminates, list) and terminates:
@@ -346,6 +350,13 @@ def convert_event_to_rdf(event: Dict, case_id: int) -> Dict:
     if causal and causal.get('caused_by_action'):
         action_ref = f"{_case_ns(case_id)}Action_{_safe_id(causal['caused_by_action'])}"
         rdf_entity['proeth:causedByAction'] = action_ref
+
+    # Modality (happening_checks.EVENT_MODALITIES), set by the model and confirmed by
+    # happening_checks. Emitted only when present and valid.
+    from app.services.temporal_dynamics.utils.happening_checks import EVENT_MODALITIES
+    modality = str(event.get('modality') or '').strip().lower()
+    if modality in EVENT_MODALITIES:
+        rdf_entity['proeth:modality'] = modality
 
     _add_fluent_and_time(rdf_entity, event)
     _stamp_generated(rdf_entity)

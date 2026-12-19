@@ -55,3 +55,17 @@ def test_idempotent(tmp_path):
     g = Graph(); g.parse(str(p), format="turtle")
     # exactly one time entity per happening
     assert len(list(g.objects(CASE["Notification_Consent"], TIME.hasTime))) == 1
+
+
+def test_happening_that_did_not_occur_gets_no_anchor(tmp_path):
+    p = _graph(tmp_path)
+    g = Graph(); g.parse(str(p), format="turtle")
+    g.add((CASE["Dual_Tower_Design"], PROETH.modality, Literal("projected")))
+    g.add((CASE["Notification_Consent"], PROETH.modality, Literal("prescribed")))
+    g.serialize(destination=str(p), format="turtle")
+    res = apply_time_anchors(15, p, write_back=True)
+    assert res["time_anchors"] == 1
+    g = Graph(); g.parse(str(p), format="turtle")
+    assert g.value(CASE["Dual_Tower_Design"], TIME.hasTime) is None
+    assert g.value(CASE["Notification_Consent"], TIME.hasTime) is None
+    assert g.value(CASE["No_Extent"], TIME.hasTime) is not None

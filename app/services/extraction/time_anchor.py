@@ -60,10 +60,13 @@ def apply_time_anchors(case_id: int, ttl_path, write_back: bool = True) -> Dict[
     for htype in _HAPPENING_TYPES:
         happenings.update(g.subjects(RDF.type, htype))
 
+    from app.services.extraction.edge_coherence import happening_occurred
     added = 0
     for subj in happenings:
         if (subj, TIME.hasTime, None) in g:
             continue  # idempotent
+        if not happening_occurred(g, subj):
+            continue  # no event of the case story: no place in time on its timeline
         ext = g.value(subj, PROETH.temporalExtent)
         ttype = _EXTENT_TYPE.get(str(ext).strip().lower()) if ext is not None else None
         if ttype is None:

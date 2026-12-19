@@ -13,7 +13,7 @@ Participants in the AAAI reader study rated five views.
 | View in Synthesis | What to inspect |
 | --- | --- |
 | **Narrative** | The account ProEthica assembled from the case and the tensions it identified for each person. |
-| **Timeline** | The sequence of actions and events. |
+| **Timeline** | The sequence of the actions and events that happened in the case. A step the Board recommends, a happening the case only anticipates, background the Board mentions and the events of cited cases remain part of the record but are not placed on the timeline. |
 | **Q&C** (Questions and Conclusions) | The Board's questions and answers alongside ProEthica's analysis. The study interface labeled this view **Conclusions**. |
 | **Decisions** | The choices an engineer faced and the reasons for each option. |
 | **Provisions** | The sections of the Code and how they apply to the case. |

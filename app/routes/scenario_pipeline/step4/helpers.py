@@ -641,8 +641,12 @@ def _load_temporal_timeline(case_id: int, decision_points: List[Dict]) -> Dict:
     events = []
     timeline_timepoints = []
 
+    from app.services.temporal_dynamics.utils.happening_checks import OFF_TIMELINE
+
     for entity in temporal_entities:
         rdf = entity.rdf_json_ld or {}
+        if str(rdf.get('proeth:modality') or '').strip().lower() in OFF_TIMELINE:
+            continue  # no event of the case story: not on the timeline
         etype = rdf.get('@type', '')
         marker = rdf.get('proeth:temporalMarker', '')
         rdf_id = rdf.get('@id', '')

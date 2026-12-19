@@ -840,8 +840,12 @@ class ActionIndividual(BaseModel):
     # Modality: "performed" when the case narrates the agent doing or omitting the
     # act; "prescribed" when the act is one the Board says the agent must, must not, or cannot
     # ethically do (a holding stated in the discussion), so that a Board holding such as "cannot
-    # ethically acquiesce" is not stored as a performed Action. Set by the model and confirmed by happening_checks.classify_action_modality.
-    modality: Optional[Literal['performed', 'prescribed']] = Field(None, alias="proeth:modality")
+    # ethically acquiesce" is not stored as a performed Action; "projected" when it did not happen
+    # and nobody prescribes it; "context" when it happened outside the story of the case; "cited"
+    # when it happened in a cited earlier case. Only performed actions are events of the case
+    # timeline. Set by the model and confirmed by happening_checks.classify_action_modality.
+    modality: Optional[Literal['performed', 'prescribed', 'projected', 'context', 'cited']] = Field(
+        None, alias="proeth:modality")
 
     # Intention block
     has_mental_state: Optional[str] = Field(None, alias="proeth:hasMentalState")
@@ -933,6 +937,12 @@ class EventIndividual(BaseModel):
     # Core descriptive fields
     description: Optional[str] = Field(None, alias="proeth:description")
     temporal_marker: Optional[str] = Field(None, alias="proeth:temporalMarker")
+    # Modality: "occurred" when the case narrates the event as having happened; "projected" when
+    # it did not happen (anticipated, conditional, imagined); "context" when it happened outside
+    # the story of the case; "cited" when it happened in a cited earlier case. Only occurred
+    # events are events of the case timeline (happening_checks.apply_event_modality).
+    modality: Optional[Literal['occurred', 'projected', 'context', 'cited']] = Field(
+        None, alias="proeth:modality")
 
     # Classification. eventType is the
     # load-bearing ORIGIN signal and drives the three-way subClassOf typing: outcome ->

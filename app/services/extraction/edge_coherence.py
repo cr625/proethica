@@ -45,6 +45,20 @@ FLUENT_PROV_PREFIX = "fluent_edge_provenance_"
 
 MODALITY_PERFORMED = "performed"
 MODALITY_PRESCRIBED = "prescribed"
+# Happenings that are no events of the case story. projected: it did not happen and
+# nobody prescribes it (anticipated, planned for later, conditional, imagined); cited: it
+# happened in a cited earlier case; context: it happened outside the story of the case
+# (background the Board mentions, or the Board's own finding). With prescribed, these
+# stay in the case but off its timeline (detach_from_timeline).
+MODALITY_PROJECTED = "projected"
+MODALITY_OCCURRED = "occurred"
+MODALITY_CITED = "cited"
+MODALITY_CONTEXT = "context"
+ACTION_MODALITIES = (MODALITY_PERFORMED, MODALITY_PRESCRIBED, MODALITY_PROJECTED,
+                     MODALITY_CONTEXT, MODALITY_CITED)
+EVENT_MODALITIES = (MODALITY_OCCURRED, MODALITY_PROJECTED, MODALITY_CONTEXT, MODALITY_CITED)
+OFF_TIMELINE = frozenset({MODALITY_PRESCRIBED, MODALITY_PROJECTED, MODALITY_CONTEXT,
+                          MODALITY_CITED})
 
 
 def _frag(iri) -> str:
@@ -277,18 +291,19 @@ _DEONTIC = re.compile(
 
 
 def explicit_modality(value: Any) -> Optional[str]:
-    """The stored modality (the ``proeth:modality`` of the action record, set at
-    parse time by happening_checks.classify_action_modality from the verdict of the
-    model and the Board-normative text references) when it is one of the two
-    values, else None."""
+    """The stored modality (the ``proeth:modality`` of the happening record, set at
+    parse time by happening_checks from the verdict of the model and, for actions,
+    the Board-normative text references) when it is a known value (ACTION_MODALITIES
+    or EVENT_MODALITIES), else None."""
     v = str(value or "").strip().lower()
-    return v if v in (MODALITY_PERFORMED, MODALITY_PRESCRIBED) else None
+    return v if v in ACTION_MODALITIES + EVENT_MODALITIES else None
 
 
 def derive_action_modality(description: Optional[str], temporal_marker: Optional[str] = "",
                            source_section: Optional[str] = "", explicit: Any = None) -> str:
-    """``performed`` or ``prescribed``. A stored modality (``explicit``) is taken as
-    it stands, so the commit-time resolvers agree with the parse-time verdict.
+    """``performed``, ``prescribed``, or another stored value. A stored modality
+    (``explicit``) is taken as it stands, so the commit-time resolvers agree with
+    the parse-time verdict.
     Without one (rows extracted before the field existed), an action is prescribed
     when its description or temporal marker carries one of the prescription
     phrases (the Board's conclusion restated as an action: "must not continue",
@@ -297,7 +312,7 @@ def derive_action_modality(description: Optional[str], temporal_marker: Optional
     is performed."""
     stored = explicit_modality(explicit)
     if stored is not None:
-        return stored
+        return MODALITY_PERFORMED if stored == MODALITY_OCCURRED else stored
     text = f"{description or ''} {temporal_marker or ''}".lower()
     if any(p in text for p in PRESCRIBED_PHRASES):
         return MODALITY_PRESCRIBED
@@ -319,17 +334,96 @@ def happening_description(g: Graph, h) -> str:
 
 
 def happening_occurred(g: Graph, h) -> bool:
-    """A happening occurred unless its committed record derives the prescribed
-    modality (events are always occurrences). The committed ``proeth:modality``
-    literal decides when present."""
+    """True for a happening of the case story, the events of the case timeline. The
+    committed ``proeth:modality`` literal decides when present: prescribed, projected,
+    cited and context happenings are not. Without one, an event occurred, and an
+    action occurred unless derive_action_modality finds it prescribed."""
+    stored = explicit_modality(g.value(h, PROETH.modality))
+    if stored is not None:
+        return stored not in OFF_TIMELINE
     if (h, RDF.type, CORE.Event) in g and (h, RDF.type, CORE.Action) not in g:
         return True
     modality = derive_action_modality(
         happening_description(g, h),
         str(g.value(h, PROETH.temporalMarker) or ""),
-        literal_by_local(g, h, "discoveredInSection"),
-        explicit=g.value(h, PROETH.modality))
+        literal_by_local(g, h, "discoveredInSection"))
     return modality == MODALITY_PERFORMED
+
+
+TIMELINE_PROV_PREFIX = "timeline_edge_provenance_"
+TEMPORAL_RELATION_PROV_PREFIX = "temporal_relation_edge_provenance_"
+_DCTERMS = Namespace("http://purl.org/dc/terms/")
+_PROV_NS = Namespace("http://proethica.org/provenance#")
+# Literals that place a happening on the timeline; each also has a synthesis marker.
+_TIMELINE_LITERALS = ("temporalSequence", "initiatesText", "terminatesText")
+
+
+def detach_from_timeline(g: Graph, case_id: int) -> Dict[str, int]:
+    """Take every happening that is no event of the case story off the case timeline.
+
+    happening_occurred decides: an act the Board prescribes, an act or event the case
+    only anticipates or imagines (projected), a happening of a cited case (cited), and
+    background or the Board's own finding (context) are not events of the case story.
+    Such a happening stays in the graph with its modality and its analysis edges; it
+    loses what places it on the timeline: its state changes (initiates / terminates
+    and the state-side activatedByEvent / terminatedByEvent edges, each with its
+    provenance node), its membership of the timeline individual (dcterms:hasPart, whose
+    count literals are refreshed), its time anchor, the endpoint edges and time:*
+    assertion of every temporal relation that names it, and its temporalSequence,
+    initiatesText and terminatesText literals. Returns the counts removed per kind."""
+    counts = {"happenings": 0, "state_changes": 0, "timeline_membership": 0,
+              "time_anchors": 0, "temporal_relations": 0, "literals": 0}
+    timelines: Set[URIRef] = set()
+    for h in sorted(happenings(g)):
+        if happening_occurred(g, h):
+            continue
+        before = sum(counts.values())
+        for prop in ("initiates", "terminates"):
+            for s in list(g.objects(h, CORE[prop])):
+                g.remove((h, CORE[prop], s))
+                remove_edge_prov(g, case_id, FLUENT_PROV_PREFIX, prop, h, s)
+                counts["state_changes"] += 1
+        for prop in ("activatedByEvent", "terminatedByEvent"):
+            for s in list(g.subjects(CORE[prop], h)):
+                g.remove((s, CORE[prop], h))
+                remove_edge_prov(g, case_id, STATE_PROV_PREFIX, prop, s, h)
+                counts["state_changes"] += 1
+        for tl in list(g.subjects(_DCTERMS.hasPart, h)):
+            g.remove((tl, _DCTERMS.hasPart, h))
+            remove_edge_prov(g, case_id, TIMELINE_PROV_PREFIX, "hasPart", tl, h)
+            timelines.add(tl)
+            counts["timeline_membership"] += 1
+        for t in list(g.objects(h, TIME.hasTime)):
+            g.remove((h, TIME.hasTime, t))
+            if next(iter(g.subjects(None, t)), None) is None:
+                for triple in list(g.triples((t, None, None))):
+                    g.remove(triple)
+            counts["time_anchors"] += 1
+        for rel in sorted(set(g.subjects(PROETH.fromEntity, h)) | set(g.subjects(PROETH.toEntity, h))):
+            for prop in ("fromEntity", "toEntity"):
+                for end in list(g.objects(rel, PROETH[prop])):
+                    g.remove((rel, PROETH[prop], end))
+                    remove_edge_prov(g, case_id, TEMPORAL_RELATION_PROV_PREFIX, prop, rel, end)
+            for p, o in list(g.predicate_objects(rel)):
+                if isinstance(o, URIRef) and str(p).startswith(str(TIME)):
+                    g.remove((rel, p, o))
+            counts["temporal_relations"] += 1
+        for name in _TIMELINE_LITERALS:
+            values = list(g.objects(h, PROETH[name]))
+            for v in values:
+                g.remove((h, PROETH[name], v))
+                counts["literals"] += 1
+            if values:
+                g.remove((h, _PROV_NS.synthesisLiteral, Literal(name)))
+        if sum(counts.values()) > before:
+            counts["happenings"] += 1
+            logger.info("Case %s: %s is no event of the case story (%s); taken off the timeline",
+                        case_id, _frag(h), g.value(h, PROETH.modality))
+    if timelines:
+        from app.services.extraction.timeline_edges import _refresh_counts
+        for tl in timelines:
+            _refresh_counts(g, tl, set(g.objects(tl, _DCTERMS.hasPart)))
+    return counts
 
 
 # --- Allen relations -----------------------------------------------------------

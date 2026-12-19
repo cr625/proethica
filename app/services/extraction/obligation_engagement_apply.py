@@ -27,6 +27,7 @@ from typing import Any, Dict, List, Optional
 
 from app.services.extraction.edge_coherence import (
     MODALITY_PRESCRIBED,
+    OFF_TIMELINE,
     cites_state,
     derive_action_modality,
 )
@@ -122,8 +123,9 @@ def _reconcile_to_pool(ctx, pa, statuses: Optional[Dict[str, Any]] = None,
     valid (union == pool, no duplicates), so the case always gets its raises
     buckets instead of none.
 
-    Two rules the model cannot override: a PRESCRIBED action
-    fulfils nothing, so its fulfills land in raises; and an obligation whose
+    Two rules the model cannot override: an action that is not performed
+    (prescribed, projected, context, cited) fulfils nothing, so its fulfills land
+    in raises; and an obligation whose
     complianceStatus is met and whose text references cite the action stays in
     fulfills when the model moved it to raises. ``stats`` (optional) accumulates
     the counts under ``prescribed_fulfills_demoted`` / ``met_fulfills_restored``.
@@ -146,7 +148,8 @@ def _reconcile_to_pool(ctx, pa, statuses: Optional[Dict[str, Any]] = None,
     for o in pa.raises:
         llm_bucket.setdefault(_norm(o), "raises")
 
-    prescribed = getattr(ctx, "modality", "performed") == MODALITY_PRESCRIBED
+    # Only a performed act fulfils: prescribed, projected, cited and context acts do not.
+    prescribed = getattr(ctx, "modality", "performed") in OFF_TIMELINE
     out = {"fulfills": [], "violates": [], "raises": []}
     for n, original in disp.items():
         bucket = llm_bucket.get(n, orig_bucket[n])
@@ -246,6 +249,8 @@ def apply_obligation_engagement(
             "actions": len(actions),
             "obligations": sum(len(a.fulfills) + len(a.violates) for a in actions),
             "prescribed_actions": sum(1 for a in actions if a.modality == MODALITY_PRESCRIBED),
+            "other_unperformed_actions": sum(
+                1 for a in actions if a.modality in OFF_TIMELINE and a.modality != MODALITY_PRESCRIBED),
         }
 
     try:

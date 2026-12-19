@@ -96,6 +96,9 @@ class TimelineViewMixin:
             if _is_precedent_narrative(rdf):
                 precedent_context_excluded += 1
                 continue
+            if str(rdf.get('proeth:modality') or '').strip().lower() in (
+                    'prescribed', 'projected', 'cited', 'context'):
+                continue  # no event of the case story (happening_checks.OFF_TIMELINE)
             seq += 1
             alternatives = rdf.get('proeth-scenario:alternativeActions', []) or []
 
