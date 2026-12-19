@@ -508,7 +508,10 @@ def _cosine(a, b) -> float:
 # Band-2 score floor: candidates below it are omitted and the view says no
 # sufficiently similar resolution is indexed, instead of showing top-5
 # regardless of similarity (without a floor, matches scoring around 0.36
-# appear under a "same tension" heading).
+# appear under a "same tension" heading). The floor ranks only candidates that
+# share a duty type with the anchor (get_cross_case_band_dynamic), so a later
+# case cannot carry a tension between other duties past it; on the index of
+# 2026-12-19 no pair of different tensions scored above 0.392.
 MIN_BAND_SCORE = 0.45
 
 
@@ -538,9 +541,12 @@ def _band_score(anchor_vecs: dict, row) -> float | None:
 def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | None:
     """Cross-case band assembled from the commit-time index instead of a curated set.
 
-    Ranks every other fresh-architecture case's resolved tension against the anchor's
-    featured conflict with the pairwise metric in _band_score, keeps the best-scoring
-    pattern per case, applies the MIN_BAND_SCORE floor, and returns up to five rows.
+    Ranks every other fresh-architecture case's resolved tension that shares at least
+    one duty type with the anchor's featured conflict (the relation of the type-level
+    table) with the pairwise metric in _band_score, keeps the best-scoring pattern per
+    case, applies the MIN_BAND_SCORE floor, and returns up to five rows. The duty-type
+    condition holds by construction as the index grows, which a similarity floor alone
+    cannot: an anchor or row without recorded types yields no closest match.
     Only fresh index rows are ranked: legacy prior-extraction patterns carry
     citation-bearing labels and predate the entity contract, so they are excluded.
     The band label is generated from the
@@ -576,8 +582,32 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
         "context": emb.get_embedding(anchor_ctx_txt) if anchor_ctx_txt else None,
     }
 
+    lt, wt = featured.get("loser_type"), featured.get("winner_type")
+
+    # Type comparison walks the rdfs:subClassOf chain of the shared ontology
+    # tiers, with the ancestors memoized per call.
+    ontology = _intermediate_graph()
+    _ancestor_cache: dict = {}
+
+    def _ancestors(local):
+        if local not in _ancestor_cache:
+            _ancestor_cache[local] = _type_ancestors(local, ontology)
+        return _ancestor_cache[local]
+
+    def _related(a, b):
+        return _types_related(a, b, _ancestors)
+
+    # Type relation of every candidate to the anchor, computed once: it gates the
+    # closest matches and builds the type-level rows.
+    relation = {}
+    for r in candidates:
+        if r.winner_type and r.loser_type and (lt or wt):
+            relation[id(r)] = _type_relation(r.winner_type, r.loser_type, wt, lt, _related)
+
     best = {}  # case_id -> (score, row)
     for r in candidates:
+        if relation.get(id(r)) is None:
+            continue  # shares no duty type with the anchor
         score = _band_score(anchor_vecs, r)
         if score is None:
             continue
@@ -609,27 +639,10 @@ def get_cross_case_band_dynamic(anchor_case_id: int, case_data: dict) -> dict | 
     # surfaces the patterns the similarity ranking cannot: the same duty TYPE
     # yielding in another case, or appearing on the OPPOSITE side of a
     # resolution (the context-indexed defeasibility the learning claim needs).
-    lt, wt = featured.get("loser_type"), featured.get("winner_type")
-
-    # Type comparison walks the rdfs:subClassOf chain of the shared ontology
-    # tiers, with the ancestors memoized per call.
-    ontology = _intermediate_graph()
-    _ancestor_cache: dict = {}
-
-    def _ancestors(local):
-        if local not in _ancestor_cache:
-            _ancestor_cache[local] = _type_ancestors(local, ontology)
-        return _ancestor_cache[local]
-
-    def _related(a, b):
-        return _types_related(a, b, _ancestors)
-
     type_rows = []
     seen_pairs = set()
     for r in candidates:
-        if not (r.winner_type and r.loser_type and (lt or wt)):
-            continue
-        rel = _type_relation(r.winner_type, r.loser_type, wt, lt, _related)
+        rel = relation.get(id(r))
         if rel is None:
             continue
         key = (r.case_id, r.winner_type, r.loser_type)

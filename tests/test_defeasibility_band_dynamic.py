@@ -2,8 +2,9 @@
 
 These cover get_cross_case_band_dynamic with the DB index and embedding service
 mocked, so the pairwise scoring (0.7 * mean of winner/loser label cosines +
-0.3 * joined-context cosine), the MIN_BAND_SCORE floor, the legacy-row skip,
-best-per-case dedup, and the top-5 cap are verified deterministically. Index
+0.3 * joined-context cosine), the shared-duty-type condition, the MIN_BAND_SCORE
+floor, the legacy-row skip, best-per-case dedup, and the top-5 cap are verified
+deterministically. Index
 population (refresh_band_index, including the fresh-marker detection) is
 exercised end-to-end by the backfill script.
 """
@@ -53,7 +54,10 @@ _ANCHOR_VOCAB = {
     "L": [0.0, 1.0, 0.0],
     "C1; C2": [0.0, 0.0, 1.0],
 }
-_ANCHOR = {"winner": "W", "loser": "L", "contexts": ["C2", "C1"], "featured": True}
+_ANCHOR = {"winner": "W", "loser": "L", "contexts": ["C2", "C1"], "featured": True,
+           "winner_type": "SafetyObligation", "loser_type": "FaithfulAgentObligation"}
+# Duty types of the anchor: a closest match must share one of them.
+_SAME_TYPES = {"winner_type": "SafetyObligation", "loser_type": "FaithfulAgentObligation"}
 
 
 def _run(rows, anchor_featured=_ANCHOR, vocab=None):
@@ -97,11 +101,11 @@ def test_band_score_pairwise_formula():
 def test_ranks_pairwise_and_applies_floor():
     rows = [
         # Identical tension + context -> 1.0.
-        _Row(10, "Wa", "La", [1, 0, 0], [0, 1, 0], ctx=["C"], ctx_emb=[0, 0, 1]),
+        _Row(10, "Wa", "La", [1, 0, 0], [0, 1, 0], ctx=["C"], ctx_emb=[0, 0, 1], **_SAME_TYPES),
         # Pair cosines 0.8 each, no contexts -> 0.56 (above floor).
-        _Row(11, "Wb", "Lb", [0.8, 0.6, 0], [0.6, 0.8, 0]),
+        _Row(11, "Wb", "Lb", [0.8, 0.6, 0], [0.6, 0.8, 0], **_SAME_TYPES),
         # Orthogonal everything -> 0.0 (below floor; excluded).
-        _Row(12, "Wc", "Lc", [0, 0, 1], [0, 0, 1]),
+        _Row(12, "Wc", "Lc", [0, 0, 1], [0, 0, 1], **_SAME_TYPES),
     ]
     band = _run(rows)
     assert band is not None
@@ -133,14 +137,40 @@ def test_best_pattern_per_case_and_top_five_cap():
     # Case 10 appears twice; the higher-scoring pattern must represent it (Lb is
     # parallel to the anchor loser, La is not). Seven distinct cases, six fillers
     # scoring 0.56 -> only the top five returned.
-    rows = [_Row(10, "Wa", "La", [1, 0, 0], [1, 0, 0]),
-            _Row(10, "Wb", "Lb", [1, 0, 0], [0, 1, 0])]
-    rows += [_Row(20 + i, f"W{i}", f"L{i}", [0.8, 0.6, 0], [0.6, 0.8, 0]) for i in range(6)]
+    rows = [_Row(10, "Wa", "La", [1, 0, 0], [1, 0, 0], **_SAME_TYPES),
+            _Row(10, "Wb", "Lb", [1, 0, 0], [0, 1, 0], **_SAME_TYPES)]
+    rows += [_Row(20 + i, f"W{i}", f"L{i}", [0.8, 0.6, 0], [0.6, 0.8, 0], **_SAME_TYPES)
+             for i in range(6)]
     band = _run(rows)
     assert len(band["rows"]) == 5
     top = band["rows"][0]
     assert top["case_id"] == 10
     assert top["matches"][0]["loser"] == "Lb"
+
+
+def test_closest_match_requires_a_shared_duty_type():
+    """A closest match shares at least one duty type with the anchor, whatever its
+    similarity: a perfect-scoring tension between other duties is not listed, the
+    best row of a case is chosen among its type-related rows, and rows or anchors
+    without recorded types give no closest match."""
+    rows = [
+        # Perfect similarity, but neither duty type of the anchor -> not listed.
+        _Row(40, "Wa", "La", [1, 0, 0], [0, 1, 0], ctx=["C"], ctx_emb=[0, 0, 1],
+             winner_type="CompetenceObligation", loser_type="DisclosureObligation"),
+        # Case 41: the higher-scoring row shares no type, the lower one shares the
+        # yielding type (rank 5) and represents the case.
+        _Row(41, "Wb", "Lb", [1, 0, 0], [0, 1, 0],
+             winner_type="CompetenceObligation", loser_type="DisclosureObligation"),
+        _Row(41, "Wc", "Lc", [0.8, 0.6, 0], [0.6, 0.8, 0],
+             winner_type="ObjectivityObligation", loser_type="FaithfulAgentObligation"),
+        # No types recorded -> not listed.
+        _Row(42, "Wd", "Ld", [1, 0, 0], [0, 1, 0]),
+    ]
+    band = _run(rows)
+    assert [(r["case_id"], r["matches"][0]["loser"]) for r in band["rows"]] == [(41, "Lc")]
+    # An anchor without types gets no closest match, not the untyped ranking.
+    untyped = {"winner": "W", "loser": "L", "contexts": ["C2", "C1"], "featured": True}
+    assert _run(rows, untyped)["rows"] == []
 
 
 def test_type_level_patterns():
