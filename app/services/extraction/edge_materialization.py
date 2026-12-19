@@ -90,16 +90,6 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     ttl_path = Path(ttl_path)
     results: Dict[str, Any] = {}
 
-    # 1. Defeasibility edges (LLM).
-    try:
-        from app.services.extraction.defeasibility_pipeline import apply_defeasibility_edges
-        results["defeasibility"] = apply_defeasibility_edges(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: defeasibility applier failed for case %s", case_id)
-        results["defeasibility"] = {"error": str(e)}
-
     # 2. State-anchored edges (DB-driven, embedding-resolved): the state
     # extractor's obligation_activation / action_constraints / activation+
     # termination_conditions become activatesObligation / activatesConstraint /
@@ -181,6 +171,21 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # deterministically to the single case-scoped NSPE Board Agent (minted on first
     # use, excluded from every actor candidate pool).
     _run_family(results, "participant_edges", case_id, ttl_path)
+
+    # 2d1. Defeasibility edges (LLM). Runs after the participant edges, so that the
+    # prompt names the obligatedParty of each obligation: competesWith and
+    # prevailsOver relate two obligations of the same agent, and the model can tell
+    # such a pair from a conflict between two parties only when the parties are
+    # listed. The readers of these relations (obligation engagement, R->P->O, the
+    # guard, the agent annotations, the band index) all run later.
+    try:
+        from app.services.extraction.defeasibility_pipeline import apply_defeasibility_edges
+        results["defeasibility"] = apply_defeasibility_edges(
+            case_id=case_id, ttl_path=ttl_path, write_back=True,
+        )
+    except Exception as e:
+        logger.exception("materialize: defeasibility applier failed for case %s", case_id)
+        results["defeasibility"] = {"error": str(e)}
 
     # 2d-bis. Obligation -> Capability requirement edges (DB-driven,
     # embedding-resolved): the capability individuals' requiredForObligations labels

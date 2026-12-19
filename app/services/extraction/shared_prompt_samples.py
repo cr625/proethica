@@ -136,12 +136,13 @@ def _rpo_edges_sample() -> Dict[str, object]:
 
 
 def _defeasibility_edges_sample() -> Dict[str, object]:
-    """Two competing obligations, one conflict state, one narrative justification. Blocks come from the
+    """Two competing obligations, one conflict state, one narrative pointer and the Board text. Blocks come from the
     live defeasibility formatters; property_axioms_block is the verbatim proethica-core.ttl block the
     system prompt injects."""
     from app.services.extraction.enhanced_prompts_defeasibility import (
         ObligationContext, StateContext, NarrativeContext,
-        _format_obligations, _format_states, _format_narratives, property_axioms_block)
+        _format_obligations, _format_states, _format_narratives, _format_board_text,
+        property_axioms_block)
     obligations = [
         ObligationContext(iri="http://proethica.org/case7#Safety_Obligation", label="Safety",
                           statement="protect the public welfare", obligated_party="Engineer A"),
@@ -159,6 +160,11 @@ def _defeasibility_edges_sample() -> Dict[str, object]:
         'obligations_block': _format_obligations(obligations),
         'states_block': _format_states(states),
         'narratives_block': _format_narratives(narratives),
+        'board_text_block': _format_board_text([
+            ('discussion', 'Engineer A is confronted with the duty to the public, which the Code makes '
+                           'paramount over the duty to serve the client faithfully.'),
+            ('conclusion', 'Engineer A must report the condition to the appropriate authority.'),
+        ]),
     }
 
 

@@ -223,3 +223,30 @@ def test_materialize_is_best_effort(monkeypatch, tmp_path):
     assert "error" in result["defeasibility"]
     assert "error" in result["rpo"]
     assert "error" in result["cites_provision"]
+
+
+def test_defeasibility_runs_after_the_participant_edges(monkeypatch, tmp_path):
+    """The defeasibility prompt lists the obligatedParty of each obligation, which
+    the participant family writes; the applier must therefore run after it."""
+    ttl_file = tmp_path / "proethica-case-9999.ttl"
+    _fixture_graph().serialize(destination=str(ttl_file), format="turtle")
+
+    import app.services.extraction.edge_materialization as em
+
+    calls = []
+
+    def _family(results, key, case_id, ttl_path):
+        calls.append(key)
+        results[key] = {}
+
+    def _defeasibility(*a, **k):
+        calls.append("defeasibility")
+        return {}
+
+    monkeypatch.setattr(em, "_run_family", _family)
+    monkeypatch.setattr(
+        "app.services.extraction.defeasibility_pipeline.apply_defeasibility_edges",
+        _defeasibility, raising=True,
+    )
+    em.materialize_edges_on_ttl(9999, ttl_file)
+    assert calls.index("participant_edges") < calls.index("defeasibility")

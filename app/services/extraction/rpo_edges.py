@@ -59,8 +59,8 @@ _OWL_NS = "http://www.w3.org/2002/07/owl#"
 
 
 def property_axioms_block(core_ttl=None, properties=_RPO_PROMPT_PROPERTIES) -> str:
-    """Property axiom blocks (rdf:type incl. characteristics, domain, range,
-    label, rdfs:comment), parsed live from proethica-core.ttl at render time so
+    """Property axiom blocks (rdf:type incl. characteristics, rdfs:subPropertyOf,
+    domain, range, label, rdfs:comment), parsed live from proethica-core.ttl at render time so
     prompt text can never drift from the ontology. Shared by the
     R->P->O and defeasibility passes (enhanced_prompts_defeasibility delegates
     here). Raises when a block is incomplete (no fallback)."""
@@ -81,8 +81,12 @@ def property_axioms_block(core_ttl=None, properties=_RPO_PROMPT_PROPERTIES) -> s
         extra = sorted(str(t)[len(_OWL_NS):] for t in cg.objects(uri, RDF.type)
                        if str(t).startswith(_OWL_NS) and str(t) != _OWL_NS + "ObjectProperty")
         type_str = ", ".join(["owl:ObjectProperty"] + [f"owl:{t}" for t in extra])
-        block = (f"proeth-core:{name} a {type_str} ;\n"
-                 f"    rdfs:domain proeth-core:{str(dom).split('#')[-1]} ; "
+        block = f"proeth-core:{name} a {type_str} ;\n"
+        for sup in sorted(cg.objects(uri, RDFS.subPropertyOf), key=str):
+            sup_str = (f"proeth-core:{str(sup)[len(str(PROETH_CORE)):]}"
+                       if str(sup).startswith(str(PROETH_CORE)) else f"<{sup}>")
+            block += f"    rdfs:subPropertyOf {sup_str} ;\n"
+        block += (f"    rdfs:domain proeth-core:{str(dom).split('#')[-1]} ; "
                  f"rdfs:range proeth-core:{str(rng).split('#')[-1]} ;\n")
         if label is not None:
             block += f'    rdfs:label "{label}"@en ;\n'

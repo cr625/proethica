@@ -141,6 +141,7 @@ def parse_case_graph(g: Graph, case_id: int) -> CaseEntities:
             obligated_party=_obligated_party_from_edges(g, s),
             temporal_scope=_lit(g, s, "temporalScope"),
             compliance_status=_lit(g, s, "complianceStatus"),
+            party_iris=tuple(sorted(str(p) for p in g.objects(s, PROETH_CORE.obligatedParty))),
         )
         for s in _individuals_in_category(g, "Obligation")
     ]
@@ -376,12 +377,34 @@ def count_edges(g: Graph) -> Dict[str, int]:
 # Public entry point
 # ---------------------------------------------------------------------------
 
+BOARD_SECTION_TYPES = ("discussion", "conclusion")
+
+
+def load_board_sections(case_id: int) -> List[Tuple[str, str]]:
+    """The Discussion and Conclusions of the Board opinion of a case, as
+    (section type, text) pairs in that order, from document_sections. Empty when
+    the case has neither or no database is available."""
+    try:
+        from app.models.document_section import DocumentSection
+        rows = DocumentSection.query.filter(
+            DocumentSection.document_id == case_id,
+            DocumentSection.section_type.in_(BOARD_SECTION_TYPES),
+        ).all()
+    except Exception as e:  # outside an app context
+        logger.warning("Case %s: Board text not loaded: %s", case_id, e)
+        return []
+    order = {kind: i for i, kind in enumerate(BOARD_SECTION_TYPES)}
+    rows = sorted(rows, key=lambda r: (order[r.section_type], r.position or 0))
+    return [(r.section_type, r.content) for r in rows if (r.content or "").strip()]
+
+
 def apply_defeasibility_edges(
     case_id: int,
     ttl_path: Path,
     extractor: Optional[DefeasibilityEdgeExtractor] = None,
     write_back: bool = True,
     replace_prior: bool = True,
+    board_sections: Optional[List[Tuple[str, str]]] = None,
 ) -> Dict[str, Any]:
     """Run defeasibility extraction over one case TTL.
 
@@ -410,10 +433,13 @@ def apply_defeasibility_edges(
         replace_prior: Remove the case's existing defeasibility layer before
             applying this run's edges (default). False refreshes in place and
             refuses to persist a layer that still carries stale derivations.
+        board_sections: The Discussion and Conclusions of the Board opinion as
+            (section type, text) pairs, the evidence every edge must quote.
+            Loaded from document_sections when not given.
 
     Returns:
         A status dict with one of: ok, dry_run, no_edges, stale_derivations,
-        insufficient_obligations, missing_ttl. Successful runs include
+        insufficient_obligations, no_board_text, missing_ttl. Successful runs include
         edge counts (edges_emitted is the model output, triples_added what
         reached the graph).
     """
@@ -431,6 +457,13 @@ def apply_defeasibility_edges(
             "obligations": len(entities.obligations),
         }
 
+    if board_sections is None:
+        board_sections = load_board_sections(case_id)
+    if not board_sections:
+        # Every edge must quote the Board, so without its text no edge can be
+        # written; the layer on disk is left as it is.
+        return {"case_id": case_id, "status": "no_board_text"}
+
     if extractor is None:
         extractor = DefeasibilityEdgeExtractor()
 
@@ -439,6 +472,7 @@ def apply_defeasibility_edges(
         obligations=entities.obligations,
         states=entities.states,
         additional_narratives=entities.narratives,
+        board_sections=board_sections,
     )
     model_used = extractor._resolve_model()
     if not edges:

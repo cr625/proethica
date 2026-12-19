@@ -94,7 +94,12 @@ For EACH conclusion above, analyze:
 2. What PRINCIPLES were determinative? (up to 3 key principles)
 3. What FACTS were determinative? (up to 3 key facts)
 4. What PROVISIONS were cited? (by P number)
-5. How were COMPETING OBLIGATIONS weighed? (1 sentence)
+5. How did the Board WEIGH the obligations at issue? (1 sentence) Name a ranking only
+   when the Board states one between two duties of the same agent, and in the direction
+   the Board gives it. When the Board found a duty met within its scope, or found that the
+   duties do not collide, say so instead of ranking them. An interest, a wish of the
+   client, a right and a permission of the Code are not obligations and are not weighed
+   as one.
 6. Under WHAT CONDITIONS does this resolution hold, and what would defeat or
    reverse it? Phrase as "Holds when <conditions>; would not hold if/unless
    <defeating conditions>." (1-2 sentences)
@@ -110,7 +115,7 @@ Output as JSON array:
     "determinative_principles": ["principle 1", "principle 2"],
     "determinative_facts": ["fact 1", "fact 2"],
     "cited_provisions": [1, 3],
-    "weighing_process": "One sentence on how competing obligations were balanced.",
+    "weighing_process": "One sentence on how the Board weighed the obligations at issue.",
     "resolution_conditions": "Holds when the engineer disclosed the conflict in writing; would not hold if the disclosure were withheld.",
     "resolution_narrative": "Given that X obtained, the board concluded Y because...",
     "confidence": 0.8

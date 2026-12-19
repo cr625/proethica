@@ -91,6 +91,10 @@ def test_remove_defeasibility_layer_clears_trio_and_nodes_only():
     assert len(g) < before
 
 
+# The applier needs the Board text the extractor quotes; the stub ignores it.
+_BOARD = [("discussion", "The Board text of the fixture case.")]
+
+
 class _StubExtractor:
     def __init__(self, edges):
         self._edges = edges
@@ -132,7 +136,7 @@ def test_apply_replaces_prior_layer_and_stamps_the_new_record(tmp_path, monkeypa
     _stub_record(monkeypatch, 8570)
     new_edge = _edge("prevailsOver", SAFETY, FAITHFUL, "obligationstatement", "new quote", 0.9)
 
-    res = apply_defeasibility_edges(8, ttl, extractor=_StubExtractor([new_edge]), write_back=True)
+    res = apply_defeasibility_edges(8, ttl, board_sections=_BOARD, extractor=_StubExtractor([new_edge]), write_back=True)
 
     assert res["status"] == "ok"
     assert res["edges_emitted"] == 1 and res["triples_added"] == 1
@@ -161,7 +165,7 @@ def test_refresh_only_mode_refuses_a_layer_with_stale_derivations(tmp_path, monk
     _stub_record(monkeypatch, 8570)
     new_edge = _edge("prevailsOver", SAFETY, FAITHFUL, "obligationstatement", "new quote", 0.9)
 
-    res = apply_defeasibility_edges(8, ttl, extractor=_StubExtractor([new_edge]),
+    res = apply_defeasibility_edges(8, ttl, board_sections=_BOARD, extractor=_StubExtractor([new_edge]),
                                     write_back=True, replace_prior=False)
 
     assert res["status"] == "stale_derivations"
@@ -177,7 +181,7 @@ def test_refresh_only_mode_accepts_a_fully_rederived_layer(tmp_path, monkeypatch
     rederived = [_edge("competesWith", SAFETY, FAITHFUL, text="new"),
                  _edge("competesWith", FAITHFUL, SAFETY, text="new")]
 
-    res = apply_defeasibility_edges(8, ttl, extractor=_StubExtractor(rederived),
+    res = apply_defeasibility_edges(8, ttl, board_sections=_BOARD, extractor=_StubExtractor(rederived),
                                     write_back=True, replace_prior=False)
 
     assert res["status"] == "ok"
@@ -192,7 +196,7 @@ def test_refresh_only_mode_accepts_a_fully_rederived_layer(tmp_path, monkeypatch
 def test_zero_edge_run_reports_the_unreflected_prior_layer(tmp_path, monkeypatch):
     ttl = _prior_layer_ttl(tmp_path)
     _stub_record(monkeypatch, 8570)
-    res = apply_defeasibility_edges(8, ttl, extractor=_StubExtractor([]), write_back=True)
+    res = apply_defeasibility_edges(8, ttl, board_sections=_BOARD, extractor=_StubExtractor([]), write_back=True)
     assert res["status"] == "no_edges"
     assert res["prior_layer_derivations"] == 2
     assert res["reflects_active_record"] is False

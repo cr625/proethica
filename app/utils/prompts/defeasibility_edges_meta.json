@@ -1,0 +1,78 @@
+{
+  "name": "Defeasibility edges",
+  "description": "Shared LLM prompt: emit defeasibility edges (competesWith / prevailsOver / defeasibleUnder) between already-extracted Obligation and State individuals. Property axioms injected from proethica-core.ttl.",
+  "extraction_type": "case",
+  "concept_type": "defeasibility_edges",
+  "step_number": 0,
+  "pass_type": "all",
+  "domain": "engineering",
+  "extractor_file": "app/services/extraction/enhanced_prompts_defeasibility.py",
+  "prompt_method": "create_defeasibility_prompt + DefeasibilityEdgeExtractor._system_prompt",
+  "output_schema": {
+    "edges": {
+      "fields": {
+        "predicate": {
+          "enum": [
+            "competesWith",
+            "prevailsOver",
+            "defeasibleUnder"
+          ],
+          "type": "str"
+        },
+        "confidence": {
+          "type": "float",
+          "required": false
+        },
+        "object_iri": {
+          "type": "str",
+          "required": true
+        },
+        "source_text": {
+          "type": "str",
+          "required": true
+        },
+        "subject_iri": {
+          "type": "str",
+          "required": true
+        },
+        "source_field": {
+          "enum": [
+            "boardtext"
+          ],
+          "type": "str",
+          "required": true
+        },
+        "source_individual_iri": {
+          "type": "str",
+          "required": false
+        }
+      }
+    }
+  },
+  "variable_builders": {
+    "case_tag": {
+      "source": "create_defeasibility_prompt (case_id)",
+      "description": "\"case N\" or \"this case\""
+    },
+    "states_block": {
+      "source": "enhanced_prompts_defeasibility._format_states(states)",
+      "description": "Formatted State individuals"
+    },
+    "narratives_block": {
+      "source": "enhanced_prompts_defeasibility._format_narratives(additional_narratives)",
+      "description": "Formatted additional narrative context (or a placeholder)"
+    },
+    "obligations_block": {
+      "source": "enhanced_prompts_defeasibility._format_obligations(obligations)",
+      "description": "Formatted Obligation individuals (IRI/label/fields)"
+    },
+    "property_axioms_block": {
+      "source": "enhanced_prompts_defeasibility.PROPERTY_AXIOMS_BLOCK (system prompt)",
+      "description": "The three defeasibility property axioms, verbatim from proethica-core.ttl"
+    },
+    "board_text_block": {
+      "source": "enhanced_prompts_defeasibility._format_board_text(board_sections)",
+      "description": "The Discussion and Conclusions of the Board opinion (document_sections), the only evidence an edge may quote"
+    }
+  }
+}

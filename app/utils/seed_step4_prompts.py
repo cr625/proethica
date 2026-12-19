@@ -59,9 +59,11 @@ def check_variables(path: Path, meta: dict, body: str):
         print(f'  NOTE {path.name}: declared but unreferenced variables: {unused}')
 
 
-def seed_one(path: Path, replace: bool) -> str:
+def seed_one(path: Path, replace: bool, note: str = None) -> str:
     from app.models import db
-    from app.models.extraction_prompt_template import ExtractionPromptTemplate
+    from app.models.extraction_prompt_template import (
+        ExtractionPromptTemplate, ExtractionPromptTemplateVersion,
+    )
 
     concept_type = path.stem
     meta, body = parse_sidecar(path)
@@ -98,6 +100,12 @@ def seed_one(path: Path, replace: bool) -> str:
         return 'created'
     if not replace:
         return 'skipped (exists; use --replace)'
+    if row.template_text != body:
+        # Keep the replaced text in the version history.
+        db.session.add(ExtractionPromptTemplateVersion(
+            template_id=row.id, version_number=row.version, template_text=row.template_text,
+            variables_schema=row.variables_schema, change_description=note,
+            changed_by='seed_step4_prompts'))
     for key, value in fields.items():
         setattr(row, key, value)
     row.version += 1
@@ -109,6 +117,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--replace', action='store_true')
     parser.add_argument('--only', nargs='+', metavar='CONCEPT_TYPE')
+    parser.add_argument('--note', help='change description kept with the replaced text')
     args = parser.parse_args()
 
     sidecars = sorted(SIDECAR_DIR.glob('*.md'))
@@ -130,7 +139,7 @@ def main():
     with app.app_context():
         for path in sidecars:
             try:
-                outcome = seed_one(path, args.replace)
+                outcome = seed_one(path, args.replace, args.note)
                 print(f'{path.stem}: {outcome}')
             except Exception as exc:
                 failures += 1

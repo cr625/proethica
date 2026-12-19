@@ -20,15 +20,18 @@ import sys
 from pathlib import Path
 
 from app import db
-from app.models.extraction_prompt_template import ExtractionPromptTemplate
+from app.models.extraction_prompt_template import (
+    ExtractionPromptTemplate, ExtractionPromptTemplateVersion,
+)
 
 logger = logging.getLogger(__name__)
 _DIR = Path(__file__).parent / "prompts"
 
 
-def seed_obligations_prompt(replace_existing: bool = False):
+def seed_obligations_prompt(replace_existing: bool = False, note: str = None):
     """Seed the obligations facts + discussion templates from the sidecar files. Idempotent: skips
-    existing unless replace_existing. Returns (created, updated, skipped)."""
+    existing unless replace_existing; a replaced text is kept in extraction_prompt_template_versions
+    with the note. Returns (created, updated, skipped)."""
     meta = json.loads((_DIR / "obligations_meta.json").read_text())
     created = updated = skipped = 0
 
@@ -63,6 +66,11 @@ def seed_obligations_prompt(replace_existing: bool = False):
         t = existing or ExtractionPromptTemplate(
             extraction_type='case', concept_type='obligations', pass_type=pass_type,
             is_active=True, created_by='seed_obligations_prompt', version=0)
+        if existing and existing.template_text != template_text:
+            db.session.add(ExtractionPromptTemplateVersion(
+                template_id=existing.id, version_number=existing.version,
+                template_text=existing.template_text, variables_schema=existing.variables_schema,
+                change_description=note, changed_by='seed_obligations_prompt'))
         t.name = p["name"]
         t.description = p["description"]
         t.template_text = template_text
@@ -90,4 +98,5 @@ def seed_obligations_prompt(replace_existing: bool = False):
 if __name__ == '__main__':
     from app import create_app
     with create_app().app_context():
-        seed_obligations_prompt(replace_existing='--replace' in sys.argv)
+        _note = sys.argv[sys.argv.index('--note') + 1] if '--note' in sys.argv else None
+        seed_obligations_prompt(replace_existing='--replace' in sys.argv, note=_note)

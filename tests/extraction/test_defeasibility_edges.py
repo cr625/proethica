@@ -37,11 +37,12 @@ from app.services.extraction.schemas import DefeasibilityEdge
 # TestPromptBuilder stay meaningful; full-prompt fidelity is proven by the golden-diff verification,
 # not by these unit tests.
 _STUB_DEF_USER = (
-    "Extract proethica-core v2.5.0 defeasibility edges from {{ case_tag }}.\n\n"
+    "Extract proethica-core defeasibility edges from {{ case_tag }}.\n\n"
     "OBLIGATIONS (eligible for subject_iri and object_iri on competesWith / prevailsOver, and "
     "subject_iri on defeasibleUnder):\n{{ obligations_block }}\n\n"
     "STATES (eligible for object_iri on defeasibleUnder):\n{{ states_block }}\n\n"
-    "ADDITIONAL NARRATIVE CONTEXT:\n{{ narratives_block }}\n"
+    "ADDITIONAL NARRATIVE CONTEXT:\n{{ narratives_block }}\n\n"
+    "BOARD TEXT:\n{{ board_text_block }}\n"
 )
 _STUB_DEF_SYS = "SYSTEM\n{{ property_axioms_block }}"
 
@@ -75,6 +76,24 @@ PUBLIC_WELFARE_IRI = (
 PUBLIC_SAFETY_STATE_IRI = (
     f"{CASE72_NS}Public_Safety_at_Risk_—_Water_Quality_Degradation"
 )
+
+# Board text of the fixture: every quote of the mocked model outputs below occurs in
+# it, since the extractor keeps an edge only when its quote is found in the Board text.
+SECOND_READING = "The second reading sets the duty to the client against the duty to the public."
+CASE72_BOARD = [
+    ("discussion",
+     "The faithful agent obligation was fully discharged when Doe completed his studies and "
+     "advised the client of his findings; the subsequent instruction to suppress the report and "
+     "the client's presentation of contradictory data at the public hearing activated the "
+     "overriding public welfare obligation. Public Safety at Risk -- Water Quality Degradation "
+     "licenses the defeat of the faithful agent obligation. The first reading sets the duty to "
+     "the client against the duty to the public. " + SECOND_READING + " The faithful agent duty "
+     "and the public welfare duty stand in tension. The faithful agent duty yields while the "
+     "public is at risk."),
+    ("conclusion",
+     "Doe must report the findings to the proper authorities. Section 2(a) requires that his "
+     "duty to the public be paramount."),
+]
 
 
 @pytest.fixture
@@ -165,7 +184,7 @@ GOLD_LLM_OUTPUT = {
             "predicate": "competesWith",
             "subject_iri": FAITHFUL_AGENT_IRI,
             "object_iri": PUBLIC_WELFARE_IRI,
-            "source_field": "tensionresolution",
+            "source_field": "boardtext",
             "source_text": (
                 "the subsequent instruction to suppress the report and the "
                 "client's presentation of contradictory data at the public "
@@ -181,7 +200,7 @@ GOLD_LLM_OUTPUT = {
             "predicate": "prevailsOver",
             "subject_iri": PUBLIC_WELFARE_IRI,
             "object_iri": FAITHFUL_AGENT_IRI,
-            "source_field": "tensionresolution",
+            "source_field": "boardtext",
             "source_text": "activated the overriding public welfare obligation",
             "confidence": 0.9,
         },
@@ -189,7 +208,7 @@ GOLD_LLM_OUTPUT = {
             "predicate": "defeasibleUnder",
             "subject_iri": FAITHFUL_AGENT_IRI,
             "object_iri": PUBLIC_SAFETY_STATE_IRI,
-            "source_field": "tensionresolution",
+            "source_field": "boardtext",
             "source_text": (
                 "Public Safety at Risk -- Water Quality Degradation licenses "
                 "the defeat of the faithful agent obligation"
@@ -219,6 +238,20 @@ class TestPromptBuilder:
         assert "owl:IrreflexiveProperty" in block
         assert "rdfs:domain proeth-core:Obligation" in block
         assert "rdfs:range proeth-core:State" in block
+        # prevailsOver is a subproperty of competesWith (core v2.10.25): every
+        # defeat is also a competition.
+        assert ("proeth-core:prevailsOver a owl:ObjectProperty, owl:AsymmetricProperty, "
+                "owl:IrreflexiveProperty ;\n    rdfs:subPropertyOf proeth-core:competesWith ;") in block
+        assert block.count("rdfs:subPropertyOf") == 1
+
+    def test_rpo_axioms_carry_no_superproperty(self):
+        from app.services.extraction.rpo_edges import property_axioms_block as rpo_block
+        assert "subPropertyOf" not in rpo_block()
+
+    def test_prompt_texts_name_no_core_version(self):
+        from app.utils.seed_defeasibility_edges_prompt import prompt_files
+        _meta, template_text, system_prompt = prompt_files()
+        assert "v2.5.0" not in template_text and "v2.5.0" not in system_prompt
 
     def test_iris_passed_verbatim(self, case72_obligations, case72_states):
         prompt = create_defeasibility_prompt(
@@ -264,6 +297,7 @@ class TestExtractorWithMockedLLM:
 
         edges = extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=case72_obligations,
             states=case72_states,
             additional_narratives=case72_narratives,
@@ -303,8 +337,8 @@ class TestExtractorWithMockedLLM:
                     "predicate": "competesWith",
                     "subject_iri": f"{CASE72_NS}Made_Up_Obligation",
                     "object_iri": PUBLIC_WELFARE_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "fabricated",
+                    "source_field": "boardtext",
+                    "source_text": "Doe must report the findings to the proper authorities.",
                     "confidence": 0.9,
                 },
                 {
@@ -312,8 +346,8 @@ class TestExtractorWithMockedLLM:
                     "predicate": "prevailsOver",
                     "subject_iri": PUBLIC_WELFARE_IRI,
                     "object_iri": FAITHFUL_AGENT_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "real",
+                    "source_field": "boardtext",
+                    "source_text": "Section 2(a) requires that his duty to the public be paramount.",
                     "confidence": 0.8,
                 },
             ]
@@ -324,6 +358,7 @@ class TestExtractorWithMockedLLM:
         )
         edges = extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=case72_obligations,
             states=case72_states,
         )
@@ -338,6 +373,7 @@ class TestExtractorWithMockedLLM:
         )
         edges = extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=[
                 ObligationContext(iri=FAITHFUL_AGENT_IRI, label="single")
             ],
@@ -357,16 +393,16 @@ class TestExtractorWithMockedLLM:
                     "predicate": "prevailsOver",
                     "subject_iri": PUBLIC_WELFARE_IRI,
                     "object_iri": FAITHFUL_AGENT_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "first",
+                    "source_field": "boardtext",
+                    "source_text": "The first reading sets the duty to the client against the duty to the public.",
                     "confidence": 0.6,
                 },
                 {
                     "predicate": "prevailsOver",
                     "subject_iri": PUBLIC_WELFARE_IRI,
                     "object_iri": FAITHFUL_AGENT_IRI,
-                    "source_field": "balancingwith",
-                    "source_text": "second",
+                    "source_field": "boardtext",
+                    "source_text": SECOND_READING,
                     "confidence": 0.92,
                 },
             ]
@@ -377,12 +413,13 @@ class TestExtractorWithMockedLLM:
         )
         edges = extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=case72_obligations,
             states=case72_states,
         )
         assert len(edges) == 1
         assert edges[0].confidence == pytest.approx(0.92)
-        assert edges[0].source_text == "second"
+        assert edges[0].source_text == SECOND_READING
 
 
 class TestPartialRecovery:
@@ -398,17 +435,17 @@ class TestPartialRecovery:
             '  {"predicate": "competesWith", '
             f'"subject_iri": "{FAITHFUL_AGENT_IRI}", '
             f'"object_iri": "{PUBLIC_WELFARE_IRI}", '
-            '"source_field": "tensionresolution", '
-            '"source_text": "first", "confidence": 0.9},\n'
+            '"source_field": "boardtext", '
+            '"source_text": "The first reading sets the duty to the client against the duty to the public.", "confidence": 0.9},\n'
             '  {"predicate": "prevailsOver", '
             f'"subject_iri": "{PUBLIC_WELFARE_IRI}", '
             f'"object_iri": "{FAITHFUL_AGENT_IRI}", '
-            '"source_field": "tensionresolution", '
-            '"source_text": "second", "confidence": 0.85},\n'
+            '"source_field": "boardtext", '
+            '"source_text": "' + SECOND_READING + '", "confidence": 0.85},\n'
             '  {"predicate": "defeasibleUnder", '
             f'"subject_iri": "{FAITHFUL_AGENT_IRI}", '
             f'"object_iri": "{PUBLIC_SAFETY_STATE_IRI}", '
-            '"source_field": "tensionresolution", '
+            '"source_field": "boardtext", '
             '"source_text": "third was cut off mid-string by max_tokens'
             # Note: no closing quote, no closing brace, no closing array
         )
@@ -418,6 +455,7 @@ class TestPartialRecovery:
         )
         edges = extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=case72_obligations,
             states=case72_states,
         )
@@ -500,6 +538,7 @@ class TestRun21ZeroYield:
             case_id=7,
             obligations=case72_obligations,
             states=case72_states,
+            board_sections=CASE72_BOARD,
         )
         assert edges == []
         assert extractor.last_raw_response == '{"edges": []}'
@@ -613,6 +652,7 @@ case:Constraint_C a proeth-core:Constraint ;
         ):
             res = apply_defeasibility_edges(
                 7, ttl, extractor=self._StubExtractor([]), write_back=False,
+                board_sections=CASE72_BOARD,
             )
 
         assert res["status"] == "no_edges"
@@ -656,7 +696,7 @@ case:Constraint_C a proeth-core:Constraint ;
         ):
             res = apply_defeasibility_edges(
                 7, ttl, extractor=self._StubExtractor([edge], raw='{"edges": [...]}'),
-                write_back=False,
+                write_back=False, board_sections=CASE72_BOARD,
             )
 
         assert res["status"] == "ok"
@@ -687,31 +727,34 @@ case:Constraint_C a proeth-core:Constraint ;
         )
         res = apply_defeasibility_edges(
             7, ttl, extractor=self._StubExtractor([]), write_back=False,
+            board_sections=CASE72_BOARD,
         )
         assert res["status"] == "no_edges"
 
-    def test_seed_template_carries_decision_rubric_and_no_fabrication(self):
-        """The editable template's decision rubric (worked competition/defeat
-        example grounded in narrative fields) is present, and the
-        no-fabrication posture is retained in both prompts."""
-        import importlib.util
-        from pathlib import Path
-        seed_path = (
-            Path(__file__).resolve().parents[2]
-            / "docs-internal/scripts/seed_defeasibility_edges_template.py"
-        )
-        spec = importlib.util.spec_from_file_location("seed_def_tmpl", seed_path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        assert "DECISION RUBRIC" in mod.TEMPLATE_TEXT
-        assert "empty edges array ONLY" in mod.TEMPLATE_TEXT
-        # Worked example maps narrative wording to all three predicates.
-        assert "competesWith" in mod.TEMPLATE_TEXT
-        assert "prevailsOver" in mod.TEMPLATE_TEXT
-        assert "defeasibleUnder" in mod.TEMPLATE_TEXT
+    def test_prompt_files_carry_rubric_board_text_and_no_fabrication(self):
+        """The prompt files seeded to the editable template keep the decision
+        rubric, give the Board text as the only evidence, and keep the
+        no-fabrication posture in both prompts."""
+        from app.utils.seed_defeasibility_edges_prompt import prompt_files
+        meta, template_text, system_prompt = prompt_files()
+        assert "DECISION RUBRIC" in template_text
+        assert "empty edges array is the correct answer" in template_text
+        assert "commonly 2-8" not in template_text
+        assert "successive steps of one course" in template_text
+        assert "case-172" not in system_prompt and "case 8: the Board holds" in system_prompt
+        assert "properly balancing the obligation" in template_text
+        assert "are not obligations and can neither prevail nor be defeated" in template_text
+        # The worked example covers all three predicates.
+        for predicate in ("competesWith", "prevailsOver", "defeasibleUnder"):
+            assert predicate in template_text
+        # The Board text is supplied and is the only evidence.
+        assert "{{ board_text_block }}" in template_text
+        assert "board_text_block" in meta["variable_builders"]
+        assert "boardtext" in system_prompt
+        assert "not evidence" in system_prompt
         # No-fabrication posture retained.
-        assert "Do NOT invent edges" in mod.TEMPLATE_TEXT
-        assert "verbatim source_text" in mod.SYSTEM_TEXT
+        assert "Do NOT invent edges" in template_text
+        assert "verbatim source_text" in system_prompt
 
 
 @pytest.mark.llm
@@ -748,6 +791,7 @@ class TestRealLLMIntegration:
         extractor = DefeasibilityEdgeExtractor(llm_client=client)
         edges = extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=case72_obligations,
             states=case72_states,
             additional_narratives=case72_narratives,
@@ -782,6 +826,7 @@ class TestJointEmission:
         )
         return extractor.extract(
             case_id=72,
+            board_sections=CASE72_BOARD,
             obligations=case72_obligations,
             states=case72_states,
         )
@@ -795,15 +840,15 @@ class TestJointEmission:
                     "predicate": "defeasibleUnder",
                     "subject_iri": FAITHFUL_AGENT_IRI,
                     "object_iri": PUBLIC_SAFETY_STATE_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "yields under risk",
+                    "source_field": "boardtext",
+                    "source_text": "The faithful agent duty yields while the public is at risk.",
                     "confidence": 0.8,
                 },
             ]
         }
         assert self._extract(output, case72_obligations, case72_states) == []
 
-    def test_defeasible_under_with_named_competitor_is_kept(
+    def test_defeasible_under_with_only_a_competitor_is_dropped(
         self, case72_obligations, case72_states
     ):
         output = {
@@ -812,16 +857,16 @@ class TestJointEmission:
                     "predicate": "competesWith",
                     "subject_iri": FAITHFUL_AGENT_IRI,
                     "object_iri": PUBLIC_WELFARE_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "the two duties stand in tension",
+                    "source_field": "boardtext",
+                    "source_text": "The faithful agent duty and the public welfare duty stand in tension.",
                     "confidence": 0.9,
                 },
                 {
                     "predicate": "defeasibleUnder",
                     "subject_iri": FAITHFUL_AGENT_IRI,
                     "object_iri": PUBLIC_SAFETY_STATE_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "yields under risk",
+                    "source_field": "boardtext",
+                    "source_text": "The faithful agent duty yields while the public is at risk.",
                     "confidence": 0.8,
                 },
             ]
@@ -830,9 +875,10 @@ class TestJointEmission:
         by_pred = {}
         for e in edges:
             by_pred.setdefault(e.predicate, []).append(e)
-        # competesWith closed symmetrically; the grounded defeasibleUnder kept.
+        # competesWith closed symmetrically; an obligation that only competes has
+        # not yielded, so its defeasibleUnder is dropped.
         assert len(by_pred["competesWith"]) == 2
-        assert len(by_pred["defeasibleUnder"]) == 1
+        assert "defeasibleUnder" not in by_pred
 
     def test_prevails_over_participation_grounds_defeasible_under(
         self, case72_obligations, case72_states
@@ -843,7 +889,7 @@ class TestJointEmission:
                     "predicate": "prevailsOver",
                     "subject_iri": PUBLIC_WELFARE_IRI,
                     "object_iri": FAITHFUL_AGENT_IRI,
-                    "source_field": "tensionresolution",
+                    "source_field": "boardtext",
                     "source_text": "the overriding public welfare obligation",
                     "confidence": 0.9,
                 },
@@ -851,8 +897,8 @@ class TestJointEmission:
                     "predicate": "defeasibleUnder",
                     "subject_iri": FAITHFUL_AGENT_IRI,
                     "object_iri": PUBLIC_SAFETY_STATE_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "yields under risk",
+                    "source_field": "boardtext",
+                    "source_text": "The faithful agent duty yields while the public is at risk.",
                     "confidence": 0.8,
                 },
             ]
@@ -860,6 +906,32 @@ class TestJointEmission:
         edges = self._extract(output, case72_obligations, case72_states)
         preds = sorted(e.predicate for e in edges)
         assert preds == ["defeasibleUnder", "prevailsOver"]
+
+    def test_defeasible_under_on_the_winner_is_dropped(
+        self, case72_obligations, case72_states
+    ):
+        output = {
+            "edges": [
+                {
+                    "predicate": "prevailsOver",
+                    "subject_iri": PUBLIC_WELFARE_IRI,
+                    "object_iri": FAITHFUL_AGENT_IRI,
+                    "source_field": "boardtext",
+                    "source_text": "the overriding public welfare obligation",
+                    "confidence": 0.9,
+                },
+                {
+                    "predicate": "defeasibleUnder",
+                    "subject_iri": PUBLIC_WELFARE_IRI,
+                    "object_iri": PUBLIC_SAFETY_STATE_IRI,
+                    "source_field": "boardtext",
+                    "source_text": "The faithful agent duty yields while the public is at risk.",
+                    "confidence": 0.8,
+                },
+            ]
+        }
+        edges = self._extract(output, case72_obligations, case72_states)
+        assert [e.predicate for e in edges] == ["prevailsOver"]
 
 
 class TestSpecificationVsDefeat:
@@ -893,8 +965,8 @@ class TestSpecificationVsDefeat:
                     "predicate": "prevailsOver",
                     "subject_iri": PUBLIC_WELFARE_IRI,
                     "object_iri": FAITHFUL_AGENT_IRI,
-                    "source_field": "tensionresolution",
-                    "source_text": "overriding public welfare obligation",
+                    "source_field": "boardtext",
+                    "source_text": "activated the overriding public welfare obligation",
                     "confidence": 0.9,
                 },
             ]
@@ -906,6 +978,7 @@ class TestSpecificationVsDefeat:
         with caplog.at_level(logging.WARNING):
             edges = extractor.extract(
                 case_id=72,
+                board_sections=CASE72_BOARD,
                 obligations=case72_obligations,
                 states=case72_states,
             )
@@ -947,3 +1020,216 @@ class TestResolutionKindEmission:
         prov_iri, kind = marked[0]
         assert "prevailsOver" in str(prov_iri)
         assert kind == Literal("override")
+
+
+class TestBoardQuotes:
+    """Every edge must quote the Board text: an edge citing a synthesized field
+    or quoting text the Board did not write is discarded, and the section of a
+    verified quote is recorded."""
+
+    def _extract(self, output, case72_obligations, case72_states, board=CASE72_BOARD):
+        client = _make_mock_client(output)
+        extractor = DefeasibilityEdgeExtractor(llm_client=client, model="claude-test-model")
+        edges = extractor.extract(case_id=72, obligations=case72_obligations,
+                                  states=case72_states, board_sections=board)
+        return edges, client
+
+    @staticmethod
+    def _edge(source_field, source_text, predicate="prevailsOver"):
+        return {"predicate": predicate, "subject_iri": PUBLIC_WELFARE_IRI,
+                "object_iri": FAITHFUL_AGENT_IRI, "source_field": source_field,
+                "source_text": source_text, "confidence": 0.9}
+
+    def test_a_synthesized_field_is_not_evidence(self, case72_obligations, case72_states):
+        quote = "Section 2(a) requires that his duty to the public be paramount."
+        edges, _ = self._extract({"edges": [self._edge("tensionresolution", quote)]},
+                                 case72_obligations, case72_states)
+        assert edges == []
+
+    def test_a_quote_the_board_did_not_write_is_discarded(self, case72_obligations, case72_states):
+        edges, _ = self._extract(
+            {"edges": [self._edge("boardtext", "The Board holds that the client duty prevails here.")]},
+            case72_obligations, case72_states)
+        assert edges == []
+
+    def test_a_short_quote_is_discarded(self, case72_obligations, case72_states):
+        edges, _ = self._extract({"edges": [self._edge("boardtext", "duty to the public")]},
+                                 case72_obligations, case72_states)
+        assert edges == []
+
+    def test_a_verified_quote_keeps_the_edge_and_its_section(self, case72_obligations, case72_states):
+        # Line breaks and curly quotation marks do not hinder the match.
+        quote = "Section 2(a) requires that his\nduty to the public be paramount."
+        edges, _ = self._extract({"edges": [self._edge("boardtext", quote)]},
+                                 case72_obligations, case72_states)
+        assert len(edges) == 1
+        assert edges[0].source_section == "conclusion"
+        assert edges[0].source_individual_iri is None
+        board = [("discussion", "the client\u2019s presentation of contradictory data at the public hearing")]
+        edges, _ = self._extract(
+            {"edges": [self._edge("boardtext", "the client's presentation of contradictory data")]},
+            case72_obligations, case72_states, board=board)
+        assert len(edges) == 1 and edges[0].source_section == "discussion"
+
+    def test_the_inverse_competition_keeps_the_section(self, case72_obligations, case72_states):
+        quote = "The faithful agent duty and the public welfare duty stand in tension."
+        edges, _ = self._extract({"edges": [self._edge("boardtext", quote, "competesWith")]},
+                                 case72_obligations, case72_states)
+        assert len(edges) == 2
+        assert {e.source_section for e in edges} == {"discussion"}
+
+    def test_no_board_text_means_no_call(self, case72_obligations, case72_states):
+        edges, client = self._extract({"edges": []}, case72_obligations, case72_states, board=[])
+        assert edges == []
+        client.messages.stream.assert_not_called()
+
+    def test_the_prompt_carries_the_board_text(self, case72_obligations, case72_states):
+        prompt = create_defeasibility_prompt(case72_obligations, case72_states, case_id=72,
+                                             board_sections=CASE72_BOARD)
+        assert "DISCUSSION:\nThe faithful agent obligation was fully discharged" in prompt
+        assert "CONCLUSIONS:\nDoe must report the findings" in prompt
+
+    def test_the_applier_writes_nothing_without_board_text(self, tmp_path):
+        from app.services.extraction.defeasibility_pipeline import apply_defeasibility_edges
+        ttl = tmp_path / "proethica-case-7.ttl"
+        ttl.write_text(TestRun21ZeroYield._TTL_TWO_OBLIGATIONS, encoding="utf-8")
+        before = ttl.read_text(encoding="utf-8")
+        res = apply_defeasibility_edges(7, ttl, extractor=MagicMock(), board_sections=[])
+        assert res["status"] == "no_board_text"
+        assert ttl.read_text(encoding="utf-8") == before
+
+
+class TestSameAgent:
+    """competesWith and prevailsOver relate two obligations of the same agent: a
+    pair whose known parties share none is dropped, as the SHACL rule flags it."""
+
+    QUOTE = "The faithful agent duty and the public welfare duty stand in tension."
+
+    def _extract(self, parties, case72_obligations, case72_states):
+        for ob in case72_obligations:
+            ob.party_iris = parties.get(ob.iri, ())
+        output = {"edges": [{
+            "predicate": "competesWith", "subject_iri": FAITHFUL_AGENT_IRI,
+            "object_iri": PUBLIC_WELFARE_IRI, "source_field": "boardtext",
+            "source_text": self.QUOTE, "confidence": 0.9}]}
+        extractor = DefeasibilityEdgeExtractor(llm_client=_make_mock_client(output),
+                                               model="claude-test-model")
+        return extractor.extract(case_id=72, obligations=case72_obligations,
+                                 states=case72_states, board_sections=CASE72_BOARD)
+
+    def test_a_pair_of_two_parties_is_dropped(self, case72_obligations, case72_states):
+        parties = {FAITHFUL_AGENT_IRI: (f"{CASE72_NS}Doe",),
+                   PUBLIC_WELFARE_IRI: (f"{CASE72_NS}XYZ_Corporation",)}
+        assert self._extract(parties, case72_obligations, case72_states) == []
+
+    def test_a_shared_party_keeps_the_pair(self, case72_obligations, case72_states):
+        parties = {FAITHFUL_AGENT_IRI: (f"{CASE72_NS}Doe",),
+                   PUBLIC_WELFARE_IRI: (f"{CASE72_NS}Doe", f"{CASE72_NS}Firm")}
+        assert len(self._extract(parties, case72_obligations, case72_states)) == 2
+
+    def test_an_unknown_party_keeps_the_pair(self, case72_obligations, case72_states):
+        parties = {FAITHFUL_AGENT_IRI: (f"{CASE72_NS}Doe",)}
+        assert len(self._extract(parties, case72_obligations, case72_states)) == 2
+
+    def test_the_graph_supplies_the_party_iris(self):
+        from rdflib import Graph
+        from app.services.extraction.defeasibility_pipeline import parse_case_graph
+        g = Graph()
+        g.parse(data=TestRun21ZeroYield._TTL_TWO_OBLIGATIONS + """
+case:Engineer_A rdfs:label "Engineer A" .
+case:Client_B rdfs:label "Client B" .
+case:Obl_A proeth-core:obligatedParty case:Engineer_A, case:Client_B .
+""", format="turtle")
+        obligations = {ob.iri.rsplit("#", 1)[1]: ob for ob in parse_case_graph(g, 7).obligations}
+        case = "http://proethica.org/ontology/case/7#"
+        assert obligations["Obl_A"].party_iris == (f"{case}Client_B", f"{case}Engineer_A")
+        assert obligations["Obl_A"].obligated_party == "Client B; Engineer A"
+        assert obligations["Obl_B"].party_iris == ()
+
+    def test_the_system_prompt_states_the_rule(self):
+        from app.utils.seed_defeasibility_edges_prompt import prompt_files
+        _meta, _template, system_prompt = prompt_files()
+        assert "SAME agent" in system_prompt
+
+    def test_the_system_prompt_says_what_a_context_is(self):
+        from app.utils.seed_defeasibility_edges_prompt import prompt_files
+        _meta, _template, system_prompt = prompt_files()
+        assert "names the circumstance that licenses the defeat" in system_prompt
+        assert "ConflictOfInterestState" in system_prompt
+
+
+class TestShaclMirrors:
+    """Irreflexive competesWith and acyclic prevailsOver, mirrored in the extractor
+    so that a model error does not reach the graph."""
+
+    def _extract(self, output, obligations, states):
+        client = _make_mock_client(output)
+        extractor = DefeasibilityEdgeExtractor(llm_client=client, model="claude-test-model")
+        return extractor.extract(
+            case_id=72, board_sections=CASE72_BOARD, obligations=obligations, states=states,
+        )
+
+    @staticmethod
+    def _edge(predicate, subject, obj, quote):
+        return {"predicate": predicate, "subject_iri": subject, "object_iri": obj,
+                "source_field": "boardtext", "source_text": quote, "confidence": 0.9}
+
+    @staticmethod
+    def _triples(edges):
+        return sorted((e.predicate, e.subject_iri, e.object_iri) for e in edges)
+
+    def test_self_edges_are_dropped(self, case72_obligations, case72_states):
+        output = {"edges": [
+            self._edge("competesWith", FAITHFUL_AGENT_IRI, FAITHFUL_AGENT_IRI,
+                       "The faithful agent duty and the public welfare duty stand in tension."),
+            self._edge("prevailsOver", PUBLIC_WELFARE_IRI, PUBLIC_WELFARE_IRI,
+                       "Section 2(a) requires that his duty to the public be paramount."),
+        ]}
+        assert self._extract(output, case72_obligations, case72_states) == []
+
+    def test_a_two_cycle_keeps_the_competition_only(self, case72_obligations, case72_states):
+        output = {"edges": [
+            self._edge("prevailsOver", PUBLIC_WELFARE_IRI, FAITHFUL_AGENT_IRI,
+                       "Section 2(a) requires that his duty to the public be paramount."),
+            self._edge("prevailsOver", FAITHFUL_AGENT_IRI, PUBLIC_WELFARE_IRI,
+                       "The first reading sets the duty to the client against the duty to the public."),
+            self._edge("defeasibleUnder", FAITHFUL_AGENT_IRI, PUBLIC_SAFETY_STATE_IRI,
+                       "The faithful agent duty yields while the public is at risk."),
+        ]}
+        edges = self._extract(output, case72_obligations, case72_states)
+        # The contradictory rankings become the competition they entail; the
+        # defeasibleUnder loses its defeat and is dropped.
+        assert self._triples(edges) == sorted([
+            ("competesWith", PUBLIC_WELFARE_IRI, FAITHFUL_AGENT_IRI),
+            ("competesWith", FAITHFUL_AGENT_IRI, PUBLIC_WELFARE_IRI),
+        ])
+
+    def test_a_longer_cycle_is_broken_and_other_rankings_stay(self, case72_obligations, case72_states):
+        report = f"{CASE72_NS}Doe_Report_Findings_Duty"
+        other = f"{CASE72_NS}Doe_Contract_Termination_Duty"
+        obligations = case72_obligations + [
+            ObligationContext(iri=report, label="Doe Report Findings Duty",
+                              statement="Doe must report the findings to the proper authorities.",
+                              obligated_party="Engineer Doe"),
+            ObligationContext(iri=other, label="Doe Contract Termination Duty",
+                              statement="Doe must honor the termination of the contract.",
+                              obligated_party="Engineer Doe"),
+        ]
+        w, f = PUBLIC_WELFARE_IRI, FAITHFUL_AGENT_IRI
+        output = {"edges": [
+            self._edge("prevailsOver", w, f, "Section 2(a) requires that his duty to the public be paramount."),
+            self._edge("prevailsOver", f, report, SECOND_READING),
+            self._edge("prevailsOver", report, w,
+                       "The first reading sets the duty to the client against the duty to the public."),
+            self._edge("prevailsOver", w, other, "the overriding public welfare obligation"),
+            self._edge("defeasibleUnder", other, PUBLIC_SAFETY_STATE_IRI,
+                       "The faithful agent duty yields while the public is at risk."),
+        ]}
+        edges = self._extract(output, obligations, case72_states)
+        assert self._triples(edges) == sorted([
+            ("competesWith", w, f), ("competesWith", f, w),
+            ("competesWith", f, report), ("competesWith", report, f),
+            ("competesWith", report, w), ("competesWith", w, report),
+            ("prevailsOver", w, other),
+            ("defeasibleUnder", other, PUBLIC_SAFETY_STATE_IRI),
+        ])

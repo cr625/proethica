@@ -1,7 +1,7 @@
 """
 Defeasibility edge extractor.
 
-Emits proethica-core v2.5.0 object-property triples
+Emits proethica-core object-property triples
 (competesWith, prevailsOver, defeasibleUnder) between previously-extracted
 Obligation and State individuals. Unlike the nine concept extractors, this
 module does not emit individuals -- only IRI-valued edges between them.
@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 from .edge_extractor_base import StreamingEdgeExtractor
@@ -34,6 +35,19 @@ logger = logging.getLogger(__name__)
 
 
 _VALID_PREDICATES = {"competesWith", "prevailsOver", "defeasibleUnder"}
+
+
+# A quote shorter than this cannot show a competition or a precedence.
+MIN_QUOTE_WORDS = 5
+
+_QUOTE_MARKS = str.maketrans({"\u201c": '"', "\u201d": '"', "\u2018": "'", "\u2019": "'"})
+
+
+def normalize_quote_text(text: Optional[str]) -> str:
+    """Whitespace collapsed and typographic quotation marks made straight, so a
+    quote is compared with the Board text independently of line breaks and of
+    the quotation marks the model chose."""
+    return re.sub(r"\s+", " ", (text or "").translate(_QUOTE_MARKS)).strip()
 
 
 class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
@@ -86,11 +100,18 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
         obligations: List[ObligationContext],
         states: List[StateContext],
         additional_narratives: Optional[List[NarrativeContext]] = None,
+        board_sections: Optional[List[Tuple[str, str]]] = None,
     ) -> List[DefeasibilityEdge]:
         """Extract defeasibility edges for one case.
 
+        ``board_sections`` holds the Discussion and Conclusions of the Board
+        opinion as (section type, text) pairs. Every edge must quote them: an
+        edge is kept only when its source_field is 'boardtext' and its quote is
+        found in one of the sections (see ``_verify_board_quotes``).
+
         Returns an empty list when:
           - there are fewer than two obligations (no competition possible),
+          - no Board text is supplied (no evidence an edge could quote),
           - the LLM returns no edges, or
           - every edge produced fails IRI validation.
         """
@@ -100,12 +121,18 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
                 case_id, len(obligations),
             )
             return []
+        if not board_sections:
+            logger.info(
+                "Case %s: skipping defeasibility extraction (no Board text)", case_id,
+            )
+            return []
 
         prompt = create_defeasibility_prompt(
             obligations=obligations,
             states=states,
             additional_narratives=additional_narratives,
             case_id=case_id,
+            board_sections=board_sections,
         )
         self.last_prompt = prompt
 
@@ -116,7 +143,7 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
             return []
 
         edges = self._parse_edges(raw_response)
-        edges = self._drop_reserved_source_fields(edges, case_id)
+        edges = self._verify_board_quotes(edges, board_sections, case_id)
         if not edges:
             return []
 
@@ -125,6 +152,8 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
         edges = self._filter_invalid_edges(
             edges, valid_obligation_iris, valid_state_iris, case_id
         )
+        edges = self._drop_cross_party_pairs(edges, obligations, case_id)
+        edges = self._break_prevails_cycles(edges, case_id)
 
         edges = self._close_symmetric_competesWith(edges)
         edges = self._enforce_joint_emission(edges, case_id)
@@ -197,18 +226,38 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
             return edges
 
     @staticmethod
-    def _drop_reserved_source_fields(
-        edges: List[DefeasibilityEdge], case_id: int,
+    def _verify_board_quotes(
+        edges: List[DefeasibilityEdge],
+        board_sections: Optional[List[Tuple[str, str]]],
+        case_id: int,
     ) -> List[DefeasibilityEdge]:
-        """Discard model edges that claim the source field 'boardtext'. That
-        value marks edges grounded in a quote of the Board's own text; the
-        prompt carries no Board text, so a model edge claiming it has no
-        verifiable source."""
-        kept = [e for e in edges if e.source_field != "boardtext"]
-        if len(kept) != len(edges):
+        """Keep an edge only when it quotes the Board: source_field 'boardtext'
+        and a source_text of at least MIN_QUOTE_WORDS words that occurs, after
+        normalization of whitespace and quotation marks, in one of the supplied
+        sections. The section is recorded as source_section. The synthesized
+        fields of earlier extraction steps are pointers, not evidence: an edge
+        that cites one of them is discarded."""
+        sections = [(kind, normalize_quote_text(text)) for kind, text in board_sections or []]
+        kept: List[DefeasibilityEdge] = []
+        other_field = unverified = 0
+        for e in edges:
+            if e.source_field != "boardtext":
+                other_field += 1
+                continue
+            quote = normalize_quote_text(e.source_text)
+            section = None
+            if len(quote.split()) >= MIN_QUOTE_WORDS:
+                section = next((kind for kind, text in sections if quote in text), None)
+            if section is None:
+                unverified += 1
+                continue
+            kept.append(e.model_copy(update={"source_section": section,
+                                             "source_individual_iri": None}))
+        if other_field or unverified:
             logger.warning(
-                "Case %s: discarded %d model edge(s) claiming the reserved "
-                "source field 'boardtext'", case_id, len(edges) - len(kept),
+                "Case %s: discarded %d edge(s) citing a synthesized field and %d "
+                "edge(s) whose quote is not found in the Board text",
+                case_id, other_field, unverified,
             )
         return kept
 
@@ -269,6 +318,14 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
                 )
                 continue
 
+            if ed.predicate != "defeasibleUnder" and ed.subject_iri == ed.object_iri:
+                logger.warning(
+                    "Case %s: dropped %s edge -- an obligation does not compete "
+                    "with itself (irreflexive): %r",
+                    case_id, ed.predicate, ed.subject_iri,
+                )
+                continue
+
             if ed.predicate == "defeasibleUnder":
                 if ed.object_iri not in valid_state_iris:
                     logger.warning(
@@ -286,6 +343,78 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
                     continue
 
             kept.append(ed)
+        return kept
+
+    @staticmethod
+    def _break_prevails_cycles(
+        edges: List[DefeasibilityEdge], case_id: int,
+    ) -> List[DefeasibilityEdge]:
+        """Acyclic prevailsOver, the test of the SHACL rule.
+
+        A prevailsOver edge lies on a cycle when its loser reaches its winner
+        through prevailsOver (A over B and B over A, or longer). The rankings of
+        a cycle contradict one another, so each such edge is replaced by a
+        competesWith edge with the same quote: prevailsOver is a subproperty of
+        competesWith, so the competition the edges entail stands and only the
+        ranking goes. A defeasibleUnder that loses its defeat is then dropped by
+        the joint-emission invariant.
+        """
+        adj: Dict[str, Set[str]] = {}
+        for e in edges:
+            if e.predicate == "prevailsOver":
+                adj.setdefault(e.subject_iri, set()).add(e.object_iri)
+
+        def reaches(start: str, goal: str) -> bool:
+            seen, stack = set(), [start]
+            while stack:
+                node = stack.pop()
+                if node == goal:
+                    return True
+                if node in seen:
+                    continue
+                seen.add(node)
+                stack.extend(adj.get(node, ()))
+            return False
+
+        out: List[DefeasibilityEdge] = []
+        for e in edges:
+            if e.predicate == "prevailsOver" and reaches(e.object_iri, e.subject_iri):
+                logger.warning(
+                    "Case %s: prevailsOver %r -> %r lies on a cycle; kept as "
+                    "competesWith (acyclic prevailsOver)",
+                    case_id, e.subject_iri, e.object_iri,
+                )
+                out.append(e.model_copy(update={"predicate": "competesWith"}))
+                continue
+            out.append(e)
+        return out
+
+    @staticmethod
+    def _drop_cross_party_pairs(
+        edges: List[DefeasibilityEdge],
+        obligations: List[ObligationContext],
+        case_id: int,
+    ) -> List[DefeasibilityEdge]:
+        """Drop a competesWith or prevailsOver edge between two obligations whose
+        parties are both known and share none: the two relations link duties of
+        the same agent (proethica-core v2.10.25), and a conflict between the
+        duties of two parties is not one of them. The test is that of the SHACL
+        rule CompetingObligationsSameAgentShape; a pair with an unknown party is
+        kept and left to that rule. A defeasibleUnder edge that loses its
+        competitor here is dropped later by the joint-emission check."""
+        parties = {ob.iri: set(ob.party_iris) for ob in obligations}
+        kept: List[DefeasibilityEdge] = []
+        for e in edges:
+            if e.predicate in ("competesWith", "prevailsOver"):
+                a, b = parties.get(e.subject_iri), parties.get(e.object_iri)
+                if a and b and not (a & b):
+                    logger.warning(
+                        "Case %s: dropped %s edge between obligations of different "
+                        "parties: %s -> %s", case_id, e.predicate,
+                        e.subject_iri, e.object_iri,
+                    )
+                    continue
+            kept.append(e)
         return kept
 
     @staticmethod
@@ -323,28 +452,21 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
     ) -> List[DefeasibilityEdge]:
         """Joint-emission invariant.
 
-        defeasibleUnder records the State under which an obligation yields to a
-        COMPETING obligation -- the core property definition presupposes the
-        competitor -- so a defeasibleUnder edge is kept only when its subject
-        obligation participates in at least one competesWith or prevailsOver
-        edge in the same extraction. The prompt asks the LLM to name the
-        competition first; a drop here means the model asserted yielding
-        without any recorded tension, which is exactly the pattern this
-        invariant exists to prevent (9 of 15 gold cases carried defeasibleUnder
-        edges with no competition structure at all).
+        defeasibleUnder links the DEFEATED obligation of a prevailsOver edge to
+        the State under which it yields (proethica-core v2.10.25), so a
+        defeasibleUnder edge is kept only when a prevailsOver edge of the same
+        extraction has its subject as object: the test of the SHACL rule
+        DefeasibleSubjectIsDefeatedShape. An obligation that only competes has
+        not yielded. The prompt asks the LLM to name the defeat first.
         """
-        engaged: Set[str] = set()
-        for e in edges:
-            if e.predicate in ("competesWith", "prevailsOver"):
-                engaged.add(e.subject_iri)
-                engaged.add(e.object_iri)
+        defeated: Set[str] = {e.object_iri for e in edges if e.predicate == "prevailsOver"}
         kept: List[DefeasibilityEdge] = []
         for e in edges:
-            if e.predicate == "defeasibleUnder" and e.subject_iri not in engaged:
+            if e.predicate == "defeasibleUnder" and e.subject_iri not in defeated:
                 logger.warning(
-                    "Case %s: dropped defeasibleUnder edge -- subject has no "
-                    "competesWith/prevailsOver in this extraction "
-                    "(joint-emission invariant): %r",
+                    "Case %s: dropped defeasibleUnder edge -- no prevailsOver edge "
+                    "of this extraction defeats its subject (joint-emission "
+                    "invariant): %r",
                     case_id, e.subject_iri,
                 )
                 continue
@@ -388,6 +510,7 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
                     source_text=e.source_text,
                     confidence=e.confidence,
                     source_individual_iri=e.source_individual_iri,
+                    source_section=e.source_section,
                 )
             )
             existing.add(inverse_key)

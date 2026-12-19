@@ -160,6 +160,16 @@ def test_obligations_discussion_directive_confirms_or_revises_every_status():
     assert 'SAME identifier' in d
 
 
+def test_obligations_prompt_asks_for_both_duties_of_a_conflict():
+    # A competing pair needs both duties as individuals, the one set aside included.
+    from pathlib import Path
+    body = (Path(__file__).resolve().parents[2] / 'app/utils/prompts/obligations.md').read_text()
+    assert 'extract BOTH duties as obligation individuals, the one set aside included' in body
+    assert 'Do not assert obligation competition, defeat, or precedence here.' in body
+    # One individual per obligation the Board names; its conduct goes into the statement.
+    assert 'one obligation the Board names is one individual' in body
+
+
 def test_constraints_facts_directive_routes_holdings_to_discussion():
     d = concept_ontology_slots('constraints', 'facts')['pass_directive']
     assert 'is a HOLDING' in d and 'return empty arrays' in d

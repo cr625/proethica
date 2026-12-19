@@ -1,7 +1,7 @@
 """
 Defeasibility edge extraction prompt builder.
 
-Generates the LLM prompt for proethica-core v2.5.0 object properties
+Generates the LLM prompt for the proethica-core object properties
 (competesWith, prevailsOver, defeasibleUnder) over already-extracted
 Obligation and State individuals. The prompt:
 
@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +43,10 @@ class ObligationContext:
     # because a duty the board found SATISFIED is presumptively not a prevailsOver
     # loser: that pattern is scope-specification, not defeat.
     compliance_status: Optional[str] = None
+    # IRIs of the obligatedParty agents. competesWith and prevailsOver relate two
+    # obligations of the same agent; the extractor drops a pair whose known
+    # parties share none (the test of the SHACL rule CompetingObligationsSameAgentShape).
+    party_iris: Tuple[str, ...] = ()
 
 
 @dataclass
@@ -156,16 +160,32 @@ def _format_narratives(narratives: List[NarrativeContext]) -> str:
     return "\n\n".join(lines)
 
 
+BOARD_SECTION_HEADINGS = {"discussion": "DISCUSSION", "conclusion": "CONCLUSIONS"}
+
+
+def _format_board_text(board_sections: Optional[List[tuple]]) -> str:
+    """The Board opinion as (section type, text) pairs, each under its heading. The
+    model quotes this text as the evidence of an edge; the quote is checked against it."""
+    if not board_sections:
+        return "(no Board text supplied)"
+    return "\n\n".join(
+        f"{BOARD_SECTION_HEADINGS.get(kind, kind.upper())}:\n{(text or '').strip()}"
+        for kind, text in board_sections
+    )
+
+
 def create_defeasibility_prompt(
     obligations: List[ObligationContext],
     states: List[StateContext],
     additional_narratives: Optional[List[NarrativeContext]] = None,
     case_id: Optional[int] = None,
+    board_sections: Optional[List[tuple]] = None,
 ) -> str:
     """Render the defeasibility user prompt from the editable DB template.
 
     The per-entity blocks are assembled here (via _format_obligations / _format_states /
-    _format_narratives) and passed as template variables; the static framing and the JSON output
+    _format_narratives, and _format_board_text for the Board opinion, the only evidence an
+    edge may quote) and passed as template variables; the static framing and the JSON output
     example live in the editable template. The system prompt (with the property axioms) is rendered
     separately by ``defeasibility_system_prompt()``.
     """
@@ -176,4 +196,5 @@ def create_defeasibility_prompt(
         obligations_block=_format_obligations(obligations),
         states_block=_format_states(states),
         narratives_block=_format_narratives(additional_narratives),
+        board_text_block=_format_board_text(board_sections),
     )
