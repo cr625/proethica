@@ -1,6 +1,6 @@
 # Case Corpus and Sources
 
-The Engineering collection in ProEthica contains published opinions of the National Society of Professional Engineers (NSPE) Board of Ethical Review. On 13 December 2026, the public collection contained 119 opinions dated from 1958 through 2024. [Browse the Engineering collection](/cases/?world_id=1) · [NSPE opinion archive](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases)
+The Engineering collection in ProEthica contains published opinions of the National Society of Professional Engineers (NSPE) Board of Ethical Review. On 19 December 2026, the public collection contained 120 opinions dated from 1958 through 2026. [Browse the Engineering collection](/cases/?world_id=1) · [NSPE opinion archive](https://www.nspe.org/career-growth/ethics/board-ethical-review-cases)
 
 ## The Board and the Code
 
