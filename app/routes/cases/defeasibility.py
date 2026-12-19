@@ -13,7 +13,7 @@ from flask import render_template, redirect, url_for, flash
 
 from app.utils.environment_auth import auth_optional
 from app.models import Document
-from app.services.defeasibility_view_service import build_defeasibility_view
+from app.services.defeasibility_view_service import build_defeasibility_view, current_case_version
 
 logger = logging.getLogger(__name__)
 
@@ -68,5 +68,6 @@ def register_defeasibility_routes(bp):
                 'year': meta.get('year', ''),
             },
             view=view,
+            case_version=current_case_version(id),
             text_entity_lookup=text_entity_lookup,
         )

@@ -1,6 +1,6 @@
 # Defeasibility View
 
-Choose **Obligation Conflicts** on a case to inspect competing duties and any resolution the Board reached. The link appears when the committed case ontology includes a conflict or a finding that limits the scope of a duty. [Inspect the obligations in Case 24-1](/cases/8/defeasibility)
+Choose **Obligation Conflicts** on a case to inspect competing duties and any resolution the Board reached. The link appears when the committed case ontology includes a conflict or a finding that limits the scope of a duty. The line beneath the case title gives the date and the OntServe version of the case data that the page shows; [Changes](../changes.md) lists the changes to the data. [Inspect the obligations in Case 24-1](/cases/8/defeasibility)
 
 ## Read the resolution
 

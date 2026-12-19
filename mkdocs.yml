@@ -99,6 +99,7 @@ nav:
       - Production Server: admin-guide/production-server.md
       - Settings: admin-guide/settings.md
   - References: references.md
+  - Changes: changes.md
   - "Back to ProEthica": "/"
 
 extra_css:

@@ -21,6 +21,7 @@ Predicates are matched by local name so the service is robust to namespace form.
 """
 
 import logging
+from datetime import timezone
 
 import rdflib
 from rdflib import RDFS
@@ -160,6 +161,37 @@ def _featured_index(conflicts):
         if "Report" in c["winner"] or "Disclos" in c["winner"]:
             return i
     return 0 if conflicts else None
+
+
+def current_case_version(case_id: int):
+    """{'number', 'date'} of the current version of the case ontology in OntServe,
+    the date in UTC as YYYY-MM-DD, so that the view can state which data it shows.
+    None when OntServe has no current version or cannot be reached."""
+    try:
+        import psycopg2
+        from app.services.ontserve.ontserve_config import get_ontserve_db_config
+        conn = psycopg2.connect(**get_ontserve_db_config())
+        try:
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT v.version_number, v.created_at FROM ontology_versions v "
+                    "JOIN ontologies o ON o.id = v.ontology_id "
+                    "WHERE o.name = %s AND v.is_current "
+                    "ORDER BY v.version_number DESC LIMIT 1",
+                    (f"proethica-case-{case_id}",),
+                )
+                row = cur.fetchone()
+        finally:
+            conn.close()
+    except Exception as e:
+        logger.debug("Could not read the OntServe version of case %s: %s", case_id, e)
+        return None
+    if not row or row[1] is None:
+        return None
+    created = row[1]
+    if created.tzinfo is not None:
+        created = created.astimezone(timezone.utc)
+    return {"number": row[0], "date": created.date().isoformat()}
 
 
 def case_has_conflicts(case_id: int) -> bool:

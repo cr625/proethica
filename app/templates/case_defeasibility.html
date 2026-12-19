@@ -57,6 +57,13 @@
       <p class="text-muted mb-0">
         {% if case.case_number %}Case {{ case.case_number }}{% if case.year %} ({{ case.year }}){% endif %} &middot; {% endif %}{{ case.title }}
       </p>
+      {% if case_version %}
+      <p class="text-muted small mb-0 mt-1">
+        Case data as of {{ case_version.date }}, version {{ case_version.number }} in
+        <a href="{{ ontserve_web_url }}/ontology/proethica-case-{{ case.id }}" target="_blank" rel="noopener">OntServe</a>
+        &middot; <a href="{{ url_for('docs.index', path='changes/') }}" target="_blank" rel="noopener">Changes to the case data</a>
+      </p>
+      {% endif %}
     </div>
     <div class="btn-group">
       <a href="{{ url_for('cases.view_case', id=case.id) }}" class="btn btn-outline-secondary btn-sm">
