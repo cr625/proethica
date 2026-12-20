@@ -166,6 +166,12 @@ function formatQCDetails(check) {
         case 'V9':
             if (d.total !== undefined) parts.push(`${d.published || 0}/${d.total} published`);
             break;
+        case 'V19':
+            if (d.issues && d.issues.length > 0) parts.push(d.issues.join('; '));
+            else if (d.in_step) parts.push('in step with the commit');
+            else if (d.note) parts.push(d.note);
+            if (d.error) parts.push(d.error);
+            break;
         default:
             if (d.note) parts.push(d.note);
             break;

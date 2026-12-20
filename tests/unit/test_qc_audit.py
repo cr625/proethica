@@ -212,3 +212,101 @@ class TestEmpiricalRanges:
         for t, (lo, hi) in EMPIRICAL_RANGES.items():
             assert hi < 100, f"{t}: hi ({hi}) seems too high"
             assert lo >= 1, f"{t}: lo ({lo}) too low"
+
+
+# ===========================================================================
+# V19: Deterministic Steps (the report of check_deterministic_steps is given)
+# ===========================================================================
+
+def _step_report(**over):
+    report = {
+        'in_step': True, 'added_by_predicate': {}, 'removed_by_predicate': {},
+        'examples_added': [], 'examples_removed': [], 'errors': {},
+        'guard': {'clean': True, 'triples': 0, 'examples': []},
+    }
+    report.update(over)
+    return report
+
+
+class TestCheckV19:
+    """V19 reads the committed case file against the commit steps that need no model."""
+
+    def _run(self, monkeypatch, tmp_path, report=None, committed=True):
+        import app.services.entity.committed_case_graph as ccg
+        import app.services.extraction.edge_materialization as em
+        from app.services.qc.run_qc_audit import check_v19
+        path = tmp_path / "proethica-case-999.ttl"
+        if committed:
+            path.write_text("")
+        monkeypatch.setattr(ccg, "case_ttl_path", lambda case_id: path)
+        calls = []
+        monkeypatch.setattr(em, "check_deterministic_steps",
+                            lambda case_id, ttl_path: calls.append((case_id, ttl_path)) or report)
+        return check_v19(999), calls
+
+    def test_file_in_step_passes(self, monkeypatch, tmp_path):
+        result, calls = self._run(monkeypatch, tmp_path, _step_report())
+        assert result['check_id'] == 'V19' and result['severity'] == 'WARNING'
+        assert result['status'] == 'PASS'
+        assert result['details']['in_step'] is True and result['details']['issues'] == []
+        assert calls == [(999, tmp_path / "proethica-case-999.ttl")]
+
+    def test_case_without_a_committed_file_is_not_applicable(self, monkeypatch, tmp_path):
+        result, calls = self._run(monkeypatch, tmp_path, committed=False)
+        assert result['status'] == 'NOT_APPLICABLE' and calls == []
+
+    def test_missing_links_and_stale_literals_fail(self, monkeypatch, tmp_path):
+        report = _step_report(
+            in_step=False,
+            added_by_predicate={'(derivation record)': 24, 'decidedByAgent': 3, 'citesProvision': 1,
+                                'definition': 2, 'actionCount': 1},
+            removed_by_predicate={'definition': 2, 'actionCount': 1},
+            examples_added=['DP1 decidedByAgent Agent_Engineer_A'])
+        result, _ = self._run(monkeypatch, tmp_path, report)
+        details = result['details']
+        assert result['status'] == 'FAIL'
+        assert details['missing'] == {'decidedByAgent': 3, 'citesProvision': 1}
+        assert details['out_of_date'] == {'definition': 2, 'actionCount': 1}
+        assert details['no_longer_derived'] == {}
+        assert details['issues'] == ['missing: decidedByAgent (3), citesProvision (1)',
+                                     'out of date: definition (2), actionCount (1)']
+        assert details['examples'] == ['DP1 decidedByAgent Agent_Engineer_A']
+
+    def test_definition_that_is_no_longer_derived_is_named(self, monkeypatch, tmp_path):
+        report = _step_report(in_step=False, removed_by_predicate={'definition': 1})
+        result, _ = self._run(monkeypatch, tmp_path, report)
+        assert result['status'] == 'FAIL'
+        assert result['details']['issues'] == ['no longer derived: definition (1)']
+
+    def test_edge_the_guard_would_remove_fails_a_file_in_step(self, monkeypatch, tmp_path):
+        report = _step_report(guard={'clean': False, 'triples': 7,
+                                      'examples': ['Doe_Awareness activatedByEvent Hearing_Called']})
+        result, _ = self._run(monkeypatch, tmp_path, report)
+        assert result['status'] == 'FAIL'
+        assert result['details']['in_step'] is True and result['details']['guard_would_remove'] == 7
+        assert result['details']['issues'] == [
+            'the guard of the commit would remove 7 triples (Doe_Awareness activatedByEvent Hearing_Called)']
+
+    def test_failing_step_is_reported(self, monkeypatch, tmp_path):
+        report = _step_report(in_step=False, errors={'cites_provision': 'no connection'})
+        result, _ = self._run(monkeypatch, tmp_path, report)
+        assert result['status'] == 'FAIL'
+        assert result['details']['issues'] == ['step cites_provision failed: no connection']
+
+    def test_error_of_the_check_itself_fails(self, monkeypatch, tmp_path):
+        import app.services.entity.committed_case_graph as ccg
+        import app.services.extraction.edge_materialization as em
+        from app.services.qc.run_qc_audit import check_v19
+        path = tmp_path / "proethica-case-999.ttl"
+        path.write_text("")
+        monkeypatch.setattr(ccg, "case_ttl_path", lambda case_id: path)
+
+        def boom(case_id, ttl_path):
+            raise ValueError("file does not parse")
+        monkeypatch.setattr(em, "check_deterministic_steps", boom)
+        result = check_v19(999)
+        assert result['status'] == 'FAIL' and result['details'] == {'error': 'file does not parse'}
+
+    def test_v19_is_part_of_the_audit(self):
+        from app.services.qc.run_qc_audit import ALL_CHECKS, check_v19
+        assert ALL_CHECKS[-1] is check_v19

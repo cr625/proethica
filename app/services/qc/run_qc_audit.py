@@ -2,7 +2,7 @@
 """
 Post-extraction QC audit for ProEthica cases.
 
-Runs V0-V9 verification checks against extracted case data and stores
+Runs the V0-V9 and V19 verification checks against extracted case data and stores
 results in the case_verification_results table for provenance tracking.
 
 Usage:
@@ -21,6 +21,7 @@ Checks:
     V7  Count Sanity              INFO      Counts within empirical Phase 1 ranges
     V8  Model Consistency         WARNING   Single LLM model used throughout
     V9  Publish Status            WARNING   All entities committed to OntServe
+    V19 Deterministic Steps      WARNING   Committed file holds what the model-free commit steps write
 """
 
 import json
@@ -36,7 +37,7 @@ from app import create_app
 from app.models import Document, db
 from sqlalchemy import text
 
-PROTOCOL_VERSION = '1.0'
+PROTOCOL_VERSION = '1.1'   # 1.1 adds V19
 
 # Phase 1 case IDs (25 cases, full injection mode extraction, Feb 2026)
 PHASE1_CASE_IDS = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22,
@@ -294,7 +295,81 @@ def check_v9(case_id):
     return result
 
 
-ALL_CHECKS = [check_v0, check_v1, check_v4, check_v6, check_v7, check_v8, check_v9]
+def summarize_deterministic_report(report):
+    """Details and issue lines of V19 from a report of check_deterministic_steps.
+
+    A predicate the rerun both removes and adds is a derived literal that is out
+    of date (a count of the timeline, a generated participant definition); one it
+    only adds is missing from the file. The triples of derivation records follow
+    their edges and are not listed."""
+    added = {k: v for k, v in report['added_by_predicate'].items() if k != '(derivation record)'}
+    removed = {k: v for k, v in report['removed_by_predicate'].items() if k != '(derivation record)'}
+    stale = {k: min(v, added[k]) for k, v in removed.items() if k in added}
+    missing = {k: v - stale.get(k, 0) for k, v in added.items() if v - stale.get(k, 0) > 0}
+    surplus = {k: v - stale.get(k, 0) for k, v in removed.items() if v - stale.get(k, 0) > 0}
+    guard = report['guard']
+
+    def listed(counts):
+        return ', '.join(f"{name} ({n})" for name, n in counts.items())
+
+    issues = []
+    if missing:
+        issues.append(f"missing: {listed(missing)}")
+    if stale:
+        issues.append(f"out of date: {listed(stale)}")
+    if surplus:
+        issues.append(f"no longer derived: {listed(surplus)}")
+    for step, error in report['errors'].items():
+        issues.append(f"step {step} failed: {error}")
+    if not guard['clean']:
+        shown = '; '.join(guard['examples'])
+        issues.append(f"the guard of the commit would remove {guard['triples']} triples"
+                      + (f" ({shown})" if shown else ''))
+    return {
+        'in_step': report['in_step'],
+        'missing': missing,
+        'out_of_date': stale,
+        'no_longer_derived': surplus,
+        'guard_clean': guard['clean'],
+        'guard_would_remove': guard['triples'],
+        'examples': report['examples_added'] + report['examples_removed'],
+        'issues': issues,
+    }
+
+
+def check_v19(case_id):
+    """V19: Deterministic Steps -- the committed case file holds what the commit
+    steps that need no model would write today: the links of the analysis records,
+    the provision citations, the counts of the timeline, the participant
+    definitions and the other steps of edge_materialization._DETERMINISTIC_STEPS.
+
+    A file falls behind when it is edited outside a commit and the dependent step
+    is not run again; edge_materialization.rerun_deterministic_steps brings it in
+    step. Also fails when the guard of the commit would remove an edge of the file,
+    which needs a decision and is not applied by the rerun."""
+    result = {'check_id': 'V19', 'name': 'Deterministic Steps', 'severity': 'WARNING',
+              'status': 'PASS', 'details': {}}
+    try:
+        from app.services.entity.committed_case_graph import case_ttl_path
+        path = case_ttl_path(case_id)
+        if not path.exists():
+            result['status'] = 'NOT_APPLICABLE'
+            result['details'] = {'note': 'no committed case file'}
+            return result
+        from app.services.extraction.edge_materialization import check_deterministic_steps
+        report = check_deterministic_steps(case_id, path)
+    except Exception as e:
+        result['status'] = 'FAIL'
+        result['details'] = {'error': str(e)}
+        return result
+
+    result['details'] = summarize_deterministic_report(report)
+    if result['details']['issues']:
+        result['status'] = 'FAIL'
+    return result
+
+
+ALL_CHECKS = [check_v0, check_v1, check_v4, check_v6, check_v7, check_v8, check_v9, check_v19]
 
 
 # ---------------------------------------------------------------------------
@@ -302,7 +377,7 @@ ALL_CHECKS = [check_v0, check_v1, check_v4, check_v6, check_v7, check_v8, check_
 # ---------------------------------------------------------------------------
 
 def run_audit(case_id):
-    """Run all V0-V9 checks and return structured result."""
+    """Run all checks (V0-V9, V19) and return structured result."""
     checks = []
     counts = None
 
@@ -435,7 +510,7 @@ def write_report(audits, path):
     lines.append(f"**Date:** {datetime.now().strftime('%Y-%m-%d %H:%M')}")
     lines.append(f"**Protocol:** v{PROTOCOL_VERSION}")
     lines.append(f"**Cases:** {len(audits)}")
-    lines.append(f"**Checks:** V0-V9 (10 checks per case)")
+    lines.append(f"**Checks:** V0-V9 and V19 ({len(ALL_CHECKS)} checks per case)")
     lines.append("")
 
     # Summary
@@ -471,13 +546,14 @@ def write_report(audits, path):
         'V4': 'Decision Point Options',
         'V6': 'Completeness', 'V7': 'Count Sanity',
         'V8': 'Model Consistency', 'V9': 'Publish Status',
+        'V19': 'Deterministic Steps',
     }
 
     lines.append("## Results by Check")
     lines.append("")
     lines.append("| Check | Name | PASS | FAIL | INFO | N/A |")
     lines.append("|-------|------|:----:|:----:|:----:|:---:|")
-    for cid in ['V0', 'V1', 'V4', 'V6', 'V7', 'V8', 'V9']:
+    for cid in ['V0', 'V1', 'V4', 'V6', 'V7', 'V8', 'V9', 'V19']:
         s = check_agg[cid]
         lines.append(f"| {cid} | {check_names[cid]} | {s['pass']} | {s['fail']} | "
                      f"{s['info']} | {s['na']} |")

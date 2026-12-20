@@ -17,14 +17,82 @@ re-extraction does not strip the edges.
 Each applier is best-effort: a failure in one is logged and recorded in the
 result dict but never raised, so edge materialization can never fail a commit.
 The backfill scripts remain the corpus-level safety net.
+
+The steps that need no model have one home, _DETERMINISTIC_STEPS. The hook runs
+each at its place; rerun_deterministic_steps runs them alone on a case file that
+changed outside a commit (a correction of the file, a backfill), and
+check_deterministic_steps reports what that rerun would change.
 """
 from __future__ import annotations
 
+import importlib
 import logging
+import shutil
+import tempfile
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Tuple
 
 logger = logging.getLogger(__name__)
+
+# The steps of materialize_edges_on_ttl that need no model: each derives its
+# output from the committed graph and the stored rows alone, so running it again
+# on a committed file is repeatable. This table is their single home, in hook
+# order. A new deterministic step is added here and placed in the hook by its
+# key: a step coded into the hook alone would not reach a file that is edited
+# outside a commit.
+#   key -> (module, function, call style, name in the failure log)
+# Call styles: "case"  fn(case_id=, ttl_path=, write_back=True) -> result dict
+#              "path"  fn(ttl_path) -> number of edges added
+_DETERMINISTIC_STEPS: Dict[str, Tuple[str, str, str, str]] = {
+    "precedent_citation_edges": (
+        __name__, "apply_precedent_citation_edges", "case", "precedent-citation"),
+    "analysis_record_edges": (
+        "app.services.extraction.analysis_edges", "apply_analysis_record_edges",
+        "case", "analysis-record"),
+    "time_anchors": (
+        "app.services.extraction.time_anchor", "apply_time_anchors", "case", "time-anchor"),
+    "timeline_haspart": (
+        "app.services.extraction.timeline_edges", "apply_timeline_haspart",
+        "case", "timeline-haspart"),
+    "event_cause_edges": (
+        "app.services.extraction.causal_edges", "apply_event_cause_edges",
+        "case", "event-cause-edge"),
+    "causal_normative_link_edges": (
+        "app.services.extraction.causal_edges", "apply_causal_normative_link_edges",
+        "case", "causal-normative-link"),
+    "cites_provision": (
+        "app.services.extraction.provision_citation_resolver", "apply_cites_provision_on_ttl",
+        "path", "cites-provision"),
+    "resource_provisions": (
+        "app.services.extraction.provision_citation_resolver",
+        "apply_resource_provisions_on_ttl", "path", "resource-provision"),
+    "established_by": (
+        "app.services.extraction.provision_citation_resolver", "apply_established_by_on_ttl",
+        "path", "establishedBy"),
+    "agent_annotations": (
+        __name__, "annotate_participant_agents_on_ttl", "case", "agent-annotation"),
+}
+
+
+def _call_deterministic(key: str, case_id: int, ttl_path) -> Dict[str, Any]:
+    """Call one step of _DETERMINISTIC_STEPS on ``ttl_path`` (in place). The function
+    is looked up when called, so a test that replaces it on its module is honoured."""
+    module, func, style, _ = _DETERMINISTIC_STEPS[key]
+    fn = getattr(importlib.import_module(module), func)
+    if style == "path":
+        return {"edges_added": fn(ttl_path)}
+    return fn(case_id=case_id, ttl_path=ttl_path, write_back=True)
+
+
+def _run_deterministic(results: Dict[str, Any], key: str, case_id: int, ttl_path) -> None:
+    """Run one deterministic step at its place in the hook, recording its result under
+    ``key`` (best-effort, like _run_family: a failure is logged and stored, never raised)."""
+    try:
+        results[key] = _call_deterministic(key, case_id, ttl_path)
+    except Exception as e:
+        logger.exception("materialize: %s applier failed for case %s",
+                         _DETERMINISTIC_STEPS[key][3], case_id)
+        results[key] = {"error": str(e)}
 
 
 def _run_family(results: Dict[str, Any], key: str, case_id: int, ttl_path) -> None:
@@ -130,13 +198,7 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # the board agent resolves by the Agent_NSPE_Board localname or the
     # board-pattern label. Without this family precedent references would be
     # committed as edge-less islands.
-    try:
-        results["precedent_citation_edges"] = apply_precedent_citation_edges(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: precedent-citation applier failed for case %s", case_id)
-        results["precedent_citation_edges"] = {"error": str(e)}
+    _run_deterministic(results, "precedent_citation_edges", case_id, ttl_path)
 
     # 2c3. Analysis-record edges (deterministic, proethica-cases v3.6.0):
     # emergence rationales, resolution patterns, provision references, and
@@ -146,15 +208,7 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # synthesis store, text-verified where the store carries the target text,
     # endpoint existence- and type-checked always. Without this family the
     # analysis records would be committed as edge-less islands.
-    try:
-        from app.services.extraction.analysis_edges import apply_analysis_record_edges
-        results["analysis_record_edges"] = apply_analysis_record_edges(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: analysis-record applier failed for case %s", case_id)
-        results["analysis_record_edges"] = {"error": str(e)}
-
+    _run_deterministic(results, "analysis_record_edges", case_id, ttl_path)
 
     # 2d. Participant edges (DB-driven, embedding-resolved): the Pass-2 component
     # 'who' fields (obligation obligatedParty / constraint constrainedEntity /
@@ -206,14 +260,7 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # individual per happening (from its proeth:temporalExtent) and link via time:hasTime.
     # The OWL-Time "when" complement to the Event Calculus fluent layer; Allen-relation
     # individuals supply the ordering. Outside the nine disjoint categories, so guard-neutral.
-    try:
-        from app.services.extraction.time_anchor import apply_time_anchors
-        results["time_anchors"] = apply_time_anchors(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: time-anchor applier failed for case %s", case_id)
-        results["time_anchors"] = {"error": str(e)}
+    _run_deterministic(results, "time_anchors", case_id, ttl_path)
 
     # 2f-ter. Timeline membership edges (deterministic): the single Step-3 timeline
     # individual (rdf:type time:TemporalEntity) gains a dcterms:hasPart edge to every
@@ -223,14 +270,7 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # Unordered membership; ordering stays with proeth:temporalSequence, the Allen
     # relations, and the time:hasTime anchors. Guard-neutral (dcterms:hasPart is not
     # in ALL_EDGE_RANGE).
-    try:
-        from app.services.extraction.timeline_edges import apply_timeline_haspart
-        results["timeline_haspart"] = apply_timeline_haspart(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: timeline-haspart applier failed for case %s", case_id)
-        results["timeline_haspart"] = {"error": str(e)}
+    _run_deterministic(results, "timeline_haspart", case_id, ttl_path)
 
     # 2f-bis. Temporal (Allen) relation endpoints (DB-driven, embedding-resolved): each
     # reified TemporalRelation's fromEntity/toEntity free-text timeline phrasings are
@@ -276,25 +316,11 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # 2i. Event -> causing Action edges (deterministic): the converter's legacy
     # causedByAction IRI, skipped by the serializer, resolved to the committed Action
     # individual so the event->cause link is durable (not always covered by a CausalChain).
-    try:
-        from app.services.extraction.causal_edges import apply_event_cause_edges
-        results["event_cause_edges"] = apply_event_cause_edges(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: event-cause-edge applier failed for case %s", case_id)
-        results["event_cause_edges"] = {"error": str(e)}
+    _run_deterministic(results, "event_cause_edges", case_id, ttl_path)
 
     # 2j. Ground synthesis CausalNormativeLink reasoning nodes to the Action they analyze
     # (proeth:analyzesAction), so the reasoning -> action -> obligation-URI chain is reachable.
-    try:
-        from app.services.extraction.causal_edges import apply_causal_normative_link_edges
-        results["causal_normative_link_edges"] = apply_causal_normative_link_edges(
-            case_id=case_id, ttl_path=ttl_path, write_back=True,
-        )
-    except Exception as e:
-        logger.exception("materialize: causal-normative-link applier failed for case %s", case_id)
-        results["causal_normative_link_edges"] = {"error": str(e)}
+    _run_deterministic(results, "causal_normative_link_edges", case_id, ttl_path)
 
     # 3. R->P->O dependency edges (LLM) with the domain/range Pellet guard.
     try:
@@ -307,33 +333,18 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
         results["rpo"] = {"error": str(e)}
 
     # 3. cites-provision edges (deterministic, DB-driven).
-    try:
-        from app.services.extraction.provision_citation_resolver import apply_cites_provision_on_ttl
-        results["cites_provision"] = {"edges_added": apply_cites_provision_on_ttl(ttl_path)}
-    except Exception as e:
-        logger.exception("materialize: cites-provision applier failed for case %s", case_id)
-        results["cites_provision"] = {"error": str(e)}
+    _run_deterministic(results, "cites_provision", case_id, ttl_path)
 
     # 3b. resource provisionCodes -> containsProvision edges (a code resource -> the CodeProvisions
     # it cites; deterministic, DB-driven). Gap 3 of the Resources fix, mirroring cites-provision.
-    try:
-        from app.services.extraction.provision_citation_resolver import apply_resource_provisions_on_ttl
-        results["resource_provisions"] = {"edges_added": apply_resource_provisions_on_ttl(ttl_path)}
-    except Exception as e:
-        logger.exception("materialize: resource-provision applier failed for case %s", case_id)
-        results["resource_provisions"] = {"error": str(e)}
+    _run_deterministic(results, "resource_provisions", case_id, ttl_path)
 
     # 3c. constraint source -> establishedBy edges (deterministic, DB-validated):
     # dotted NSPE codes inside Constraint proeth:source literals resolve to nspe:
     # CodeProvision IRIs via the SAME provision resolver as citesProvision
     # (constraint -> the provision that establishes it). Non-code sources
     # ("State Seal Law", "Local regulations") yield no edge; the literal is kept.
-    try:
-        from app.services.extraction.provision_citation_resolver import apply_established_by_on_ttl
-        results["established_by"] = {"edges_added": apply_established_by_on_ttl(ttl_path)}
-    except Exception as e:
-        logger.exception("materialize: establishedBy applier failed for case %s", case_id)
-        results["established_by"] = {"error": str(e)}
+    _run_deterministic(results, "established_by", case_id, ttl_path)
 
     # 4. Unified Pellet-safety guard over ALL edge families on the final TTL.
     # apply_rpo_edges guards its own edges, but a defeasibility edge can still
@@ -343,41 +354,12 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # such cross-family violation so the persisted case stays OWL-DL consistent.
     try:
         from rdflib import Graph
-        from app.services.extraction.rpo_edges import (
-            drop_domain_range_violations, ALL_EDGE_RANGE,
-        )
-        from app.services.extraction.edge_coherence import (
-            detach_from_timeline,
-            drop_activation_defeasibility_conflicts,
-            drop_fluent_reinitiation,
-            drop_scope_postdating_activations,
-        )
         g = Graph()
         g.parse(str(ttl_path), format="turtle")
-        # A happening that is no event of the case story (prescribed, projected, cited,
-        # context) keeps no state change, timeline membership, time anchor, temporal
-        # relation or sequence position. First, so the guards below see the timeline only.
-        detached = detach_from_timeline(g, case_id)
-        incoherent = drop_fluent_incoherence(g, case_id)
-        # Cross-happening guards: a holding state is not re-initiated and a fluent
-        # not terminated twice (cross-happening, by temporalSequence); no activation
-        # coexists with a defeasibleUnder on the same (state, obligation); no
-        # activation targets a duty whose temporalScope begins after the state ended.
-        reinitiated = drop_fluent_reinitiation(g, case_id)
-        conflicts = drop_activation_defeasibility_conflicts(g, case_id)
-        postdated = drop_scope_postdating_activations(g, case_id)
-        dropped = drop_domain_range_violations(g, case_id, edge_range=ALL_EDGE_RANGE)
-        if (dropped or incoherent or reinitiated or conflicts or postdated
-                or detached["happenings"]):
+        guard = apply_unified_guard(g, case_id)
+        if _guard_changed(guard):
             g.serialize(destination=str(ttl_path), format="turtle")
-        results["unified_guard"] = {
-            "detached_from_timeline": detached,
-            "triples_dropped": dropped,
-            "fluent_incoherent": incoherent,
-            "fluent_reinitiation": reinitiated,
-            "activation_defeasibility_conflicts": conflicts,
-            "scope_postdating_activations": postdated,
-        }
+        results["unified_guard"] = guard
     except Exception as e:
         logger.exception("materialize: unified domain/range guard failed for case %s", case_id)
         results["unified_guard"] = {"error": str(e)}
@@ -385,19 +367,7 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
     # 5. Case-relative participant-agent definitions, derived from the edges
     # the appliers above just materialized (deterministic; marker-refreshed on
     # every run). Runs AFTER the guard so a dropped edge never feeds a clause.
-    try:
-        from rdflib import Graph as _AG
-        from app.services.extraction.edge_spec import annotate_participant_agents
-        _ag = _AG()
-        _ag.parse(str(ttl_path), format="turtle")
-        _stats = annotate_participant_agents(_ag, case_id)
-        if any(_stats[k] for k in ("defined", "refreshed", "attributed")):
-            _ag.serialize(destination=str(ttl_path), format="turtle")
-        results["agent_annotations"] = _stats
-    except Exception as e:
-        logger.warning("materialize: agent annotation failed for case %s: %s",
-                       case_id, e, exc_info=True)
-        results["agent_annotations"] = {"error": str(e)}
+    _run_deterministic(results, "agent_annotations", case_id, ttl_path)
 
     logger.info("Edge materialization for case %s: %s", case_id, results)
 
@@ -413,6 +383,164 @@ def materialize_edges_on_ttl(case_id: int, ttl_path) -> Dict[str, Any]:
         results["band_index"] = {"error": str(e)}
 
     return results
+
+
+def apply_unified_guard(g, case_id: int) -> Dict[str, Any]:
+    """The unified guard of the hook on graph ``g`` (in place): detach the happenings
+    that are no event of the case story, then drop the edges that are incoherent or
+    violate a domain or range. Returns the counters of what it removed."""
+    from app.services.extraction.rpo_edges import (
+        drop_domain_range_violations, ALL_EDGE_RANGE,
+    )
+    from app.services.extraction.edge_coherence import (
+        detach_from_timeline,
+        drop_activation_defeasibility_conflicts,
+        drop_fluent_reinitiation,
+        drop_scope_postdating_activations,
+    )
+    # A happening that is no event of the case story (prescribed, projected, cited,
+    # context) keeps no state change, timeline membership, time anchor, temporal
+    # relation or sequence position. First, so the guards below see the timeline only.
+    detached = detach_from_timeline(g, case_id)
+    incoherent = drop_fluent_incoherence(g, case_id)
+    # Cross-happening guards: a holding state is not re-initiated and a fluent
+    # not terminated twice (cross-happening, by temporalSequence); no activation
+    # coexists with a defeasibleUnder on the same (state, obligation); no
+    # activation targets a duty whose temporalScope begins after the state ended.
+    reinitiated = drop_fluent_reinitiation(g, case_id)
+    conflicts = drop_activation_defeasibility_conflicts(g, case_id)
+    postdated = drop_scope_postdating_activations(g, case_id)
+    dropped = drop_domain_range_violations(g, case_id, edge_range=ALL_EDGE_RANGE)
+    return {
+        "detached_from_timeline": detached,
+        "triples_dropped": dropped,
+        "fluent_incoherent": incoherent,
+        "fluent_reinitiation": reinitiated,
+        "activation_defeasibility_conflicts": conflicts,
+        "scope_postdating_activations": postdated,
+    }
+
+
+def _guard_changed(guard: Dict[str, Any]) -> bool:
+    """Whether apply_unified_guard removed anything from the graph."""
+    return bool(guard["triples_dropped"] or guard["fluent_incoherent"]
+                or guard["fluent_reinitiation"]
+                or guard["activation_defeasibility_conflicts"]
+                or guard["scope_postdating_activations"]
+                or guard["detached_from_timeline"]["happenings"])
+
+
+def annotate_participant_agents_on_ttl(case_id: int, ttl_path,
+                                       write_back: bool = True) -> Dict[str, Any]:
+    """The case-relative participant definitions on a case TTL (see
+    edge_spec.annotate_participant_agents); writes back when a definition or an
+    attribution was set. Returns the counters."""
+    from rdflib import Graph
+    from app.services.extraction.edge_spec import annotate_participant_agents
+    g = Graph()
+    g.parse(str(ttl_path), format="turtle")
+    stats = annotate_participant_agents(g, case_id)
+    if write_back and any(stats[k] for k in ("defined", "refreshed", "attributed")):
+        g.serialize(destination=str(ttl_path), format="turtle")
+    return stats
+
+
+def rerun_deterministic_steps(case_id: int, ttl_path, strict: bool = True) -> Dict[str, Any]:
+    """Rerun the steps of the commit hook that need no model on a case TTL, in place
+    and in hook order (_DETERMINISTIC_STEPS).
+
+    For a case file that changed outside a commit. An edit of a committed file
+    changes what these steps read (a duty is added, a decision point gains a
+    reference, an action leaves the timeline). The script that makes the edit calls
+    this function afterwards and before its consistency checks, so that the file
+    holds the derived links and literals a commit would write.
+
+    The function reads the graph and the stored rows and calls no model. It removes
+    no edge: where a step replaces something, it replaces a derived literal (the
+    counts of the timeline, a generated participant definition). It does not run the
+    unified guard, which removes edges: after an edit a violation should be reported
+    and decided, not dropped without notice (check_deterministic_steps reports what
+    the guard would remove). It does not refresh the band index either, which reads
+    the committed file; the caller does that once the file is in place, as the hook
+    does.
+
+    strict (default): a failing step raises, also when the step reports its own
+    failure instead of raising, so that no partly updated file is synced. With
+    strict=False a failure is recorded under its key, as in the hook.
+    Returns {step key: result}.
+    """
+    ttl_path = Path(ttl_path)
+    results: Dict[str, Any] = {}
+    for key in _DETERMINISTIC_STEPS:
+        if not strict:
+            _run_deterministic(results, key, case_id, ttl_path)
+            continue
+        result = _call_deterministic(key, case_id, ttl_path)
+        if isinstance(result, dict) and result.get("error"):
+            raise RuntimeError(f"{key} failed for case {case_id}: {result['error']}")
+        results[key] = result
+    return results
+
+
+def check_deterministic_steps(case_id: int, ttl_path, examples: int = 5) -> Dict[str, Any]:
+    """Report what rerun_deterministic_steps would change on a case TTL, and what
+    the unified guard would then remove, without touching the file: the steps run
+    on a temporary copy and the two graphs are compared.
+
+    Returns ``in_step`` (the rerun changes nothing), the added and removed triples
+    counted by predicate (the triples of derivation records under one key) with up to
+    ``examples`` of each, the result of every step, and ``guard`` with ``clean``
+    (the guard removes nothing) and its counters. A step that fails is listed under
+    ``errors`` and makes the file count as not in step.
+    """
+    from rdflib import Graph, URIRef
+
+    ttl_path = Path(ttl_path)
+
+    def _local(term) -> str:
+        return str(term).rsplit("#", 1)[-1].rsplit("/", 1)[-1]
+
+    def _count(triples) -> Dict[str, int]:
+        counts: Dict[str, int] = {}
+        for s, p, _ in triples:
+            key = "(derivation record)" if "_provenance_" in str(s) else _local(p)
+            counts[key] = counts.get(key, 0) + 1
+        return dict(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))
+
+    def _show(triples):
+        shown = sorted((_local(s), _local(p), _local(o) if isinstance(o, URIRef) else str(o))
+                       for s, p, o in triples if "_provenance_" not in str(s))
+        return [f"{s} {p} {o[:120]}" for s, p, o in shown[:examples]]
+
+    with tempfile.TemporaryDirectory(prefix="deterministic-check-") as tmp:
+        copy = Path(tmp) / ttl_path.name
+        shutil.copyfile(ttl_path, copy)
+        before = Graph()
+        before.parse(str(copy), format="turtle")
+        steps = rerun_deterministic_steps(case_id, copy, strict=False)
+        after = Graph()
+        after.parse(str(copy), format="turtle")
+
+    before_triples, after_triples = set(before), set(after)
+    added, removed = after_triples - before_triples, before_triples - after_triples
+    errors = {k: v["error"] for k, v in steps.items()
+              if isinstance(v, dict) and v.get("error")}
+    guard = apply_unified_guard(after, case_id)
+    guard_removed = after_triples - set(after)
+    return {
+        "case_id": case_id,
+        "in_step": not (added or removed or errors),
+        "added": len(added),
+        "removed": len(removed),
+        "added_by_predicate": _count(added),
+        "removed_by_predicate": _count(removed),
+        "examples_added": _show(added),
+        "examples_removed": _show(removed),
+        "steps": steps,
+        "errors": errors,
+        "guard": {"clean": not _guard_changed(guard), "triples": len(guard_removed),
+                  "examples": _show(guard_removed), **guard},
+    }
 
 
 def apply_precedent_citation_edges(case_id: int, ttl_path, write_back: bool = True) -> Dict[str, Any]:
