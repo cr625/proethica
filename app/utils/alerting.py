@@ -17,11 +17,14 @@ Configuration via environment variables:
 
 import os
 import time
+import socket
 import logging
 import hashlib
 from datetime import datetime
 from typing import Optional
 from functools import wraps
+
+from flask import current_app, has_app_context
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +33,10 @@ _rate_limit_cache = {}
 
 # Default rate limit: 5 minutes between same alerts
 DEFAULT_RATE_LIMIT = 300
+
+# Characters of an exception message kept in an error alert (a database error
+# can carry the whole statement and its parameters)
+ERROR_DETAIL_LIMIT = 300
 
 
 class AlertLevel:
@@ -109,6 +116,12 @@ def send_alert(
     Returns:
         True if alert was sent, False if rate limited or failed
     """
+    # A testing app never sends: ALERT_* come from os.environ, which the local
+    # .env can set even when the app runs with the testing configuration.
+    if has_app_context() and current_app.testing:
+        logger.debug(f"Alert suppressed under app.testing: [{level.upper()}] {title}")
+        return False
+
     config = get_alert_config()
 
     # Generate alert key for rate limiting
@@ -224,7 +237,8 @@ def _build_email_url(config: dict) -> Optional[str]:
 def _format_alert_body(title: str, message: str, level: str) -> str:
     """Format alert body with timestamp and metadata."""
     timestamp = datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')
-    hostname = os.environ.get('HOSTNAME', 'unknown')
+    # HOSTNAME is a shell variable, not exported under systemd or pytest.
+    hostname = socket.gethostname()
 
     body = f"""
 {message}
@@ -270,7 +284,10 @@ def send_error_alert(error: Exception, context: str = ""):
         context: Additional context (e.g., route, request info)
     """
     title = f"Application Error: {type(error).__name__}"
-    message = f"An error occurred in the application.\n\nError: {str(error)}"
+    detail = str(error)
+    if len(detail) > ERROR_DETAIL_LIMIT:
+        detail = detail[:ERROR_DETAIL_LIMIT] + "..."
+    message = f"An error occurred in the application.\n\nError: {detail}"
 
     if context:
         message += f"\n\nContext:\n{context}"

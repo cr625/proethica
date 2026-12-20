@@ -79,12 +79,15 @@ def register_request_hooks(app):
         # Log the error
         logger.error(f"500 error on {request.path}: {error}")
 
-        # Capture error for tracking and alerting
+        # Capture error for tracking and alerting. The exception the view raised
+        # names the alert and its rate-limit key; the generic InternalServerError
+        # stays the one the HTTP response is built from, so the exception message
+        # never reaches the client.
         try:
             from app.utils.error_tracker import capture_error
             user_id = current_user.id if current_user.is_authenticated else None
             capture_error(
-                error=error,
+                error=getattr(error, "original_exception", None) or error,
                 path=request.path,
                 method=request.method,
                 user_id=user_id,

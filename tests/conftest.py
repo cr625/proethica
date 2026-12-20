@@ -1,4 +1,14 @@
 import os
+
+# Keep tests from sending alert emails. config.load_environment() loads the
+# local .env even for create_app('testing'), and app/utils/alerting.py reads
+# ALERT_* from os.environ, not from app.config, so a .env with
+# ALERT_EMAIL_ENABLED=true made every 500 raised in a test send a real email.
+# load_dotenv() leaves variables that are already set unchanged, so this must
+# run before the first import of app. The conftest also loads for tests/e2e,
+# whose live_server calls create_app() without the testing configuration.
+os.environ["ALERT_EMAIL_ENABLED"] = "false"
+
 import sys
 import pytest
 from datetime import datetime
