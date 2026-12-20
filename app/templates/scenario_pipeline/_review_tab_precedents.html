@@ -1,5 +1,5 @@
 {# Step 4 Review -- Precedents tab.
-   Parent provides: case, precedents, precedent_features, cited_cases, similar_cases
+   Parent provides: case, precedents, cited_cases, standalone_precedents, precedent_count, similar_cases
    Two-layer cross-case architecture:
      1. Explicit layer: board-authored citations (precedent_citation entities + cited_case_ids)
      2. Implicit layer: similarity-based matches (from component embeddings)
@@ -27,27 +27,20 @@
         {# Merge cited_cases (from case_precedent_features) with extracted citation detail (precedent entities).
            Build a lookup: internalCaseId -> extracted precedent entity, so each cited case card
            can include citation type, principle, and excerpts without duplication. #}
-        {% set prec_by_case_id = namespace(data={}) %}
-        {% set unmatched_precs = [] %}
-        {% if precedents %}
+        {% set prec_by_case_id = {} %}
         {% for prec in precedents %}
             {% set internal_id = prec.rdf_json_ld.internalCaseId|default(None) if prec.rdf_json_ld else None %}
             {% if internal_id %}
-                {% set _ = prec_by_case_id.data.update({internal_id: prec}) %}
-            {% else %}
-                {% set _ = unmatched_precs.append(prec) %}
+                {% set _ = prec_by_case_id.update({internal_id: prec}) %}
             {% endif %}
         {% endfor %}
-        {% endif %}
 
-        {% set has_citations = (precedents and precedents|length > 0) or (cited_cases and cited_cases|length > 0) %}
-
-        {% if has_citations %}
+        {% if precedent_count %}
         <div class="mb-4">
             <h6 class="d-flex align-items-center mb-3">
                 <span class="badge bg-dark me-2">Explicit</span>
                 Board-Cited Precedents
-                <span class="badge bg-secondary ms-2">{{ cited_cases|length if cited_cases else (precedents|length if precedents else 0) }}</span>
+                <span class="badge bg-secondary ms-2">{{ precedent_count }}</span>
                 {% if cited_cases and cited_cases|length > 0 %}
                 <a href="{{ url_for('precedents.lineage_graph_view', case_id=case.id) }}"
                    class="btn btn-sm btn-outline-dark ms-auto" title="View citation lineage graph">
@@ -58,9 +51,8 @@
             <p class="text-muted small mb-3">Cases explicitly cited by the Board in this opinion. These represent direct expert judgment about intertextual relevance.</p>
 
             {# Cited cases enriched with extracted citation detail #}
-            {% if cited_cases and cited_cases|length > 0 %}
             {% for cited in cited_cases %}
-            {% set prec = prec_by_case_id.data.get(cited.id) %}
+            {% set prec = prec_by_case_id.get(cited.id) %}
             {% set prec_id = 'prec-cited-' ~ cited.id %}
             {% set ct = prec.rdf_json_ld.citationType if prec and prec.rdf_json_ld and prec.rdf_json_ld.citationType else '' %}
 
@@ -123,9 +115,7 @@
             </div>
             {% endfor %}
 
-            {# Any extracted citations that didn't match a cited_case_id (orphaned) #}
-            {% if unmatched_precs %}
-            {% for prec in unmatched_precs %}
+            {% for prec in standalone_precedents %}
             {% set prec_id = 'prec-' ~ prec.id %}
             {% set ct = prec.rdf_json_ld.citationType if prec.rdf_json_ld and prec.rdf_json_ld.citationType else '' %}
             <div class="precedent-item mb-2">
@@ -137,59 +127,7 @@
                         <div class="d-flex align-items-center flex-wrap gap-2">
                             <strong>{{ prec.entity_label }}</strong>
                             {{ treatment_badge(ct, citation_treatments) }}
-                        </div>
-                        {% if prec.rdf_json_ld and prec.rdf_json_ld.principleEstablished %}
-                        <small class="text-muted d-block mt-1">{{ prec.rdf_json_ld.principleEstablished[:120] }}{% if prec.rdf_json_ld.principleEstablished|length > 120 %}...{% endif %}</small>
-                        {% endif %}
-                    </div>
-                </div>
-                <div class="collapse" id="{{ prec_id }}">
-                    <div class="precedent-detail ps-4 pe-2 pb-3 pt-2">
-                        {% if prec.rdf_json_ld and prec.rdf_json_ld.principleEstablished %}
-                        <p class="mb-2"><strong>Principle Established:</strong></p>
-                        <p class="text-muted mb-3">{{ prec.rdf_json_ld.principleEstablished }}</p>
-                        {% endif %}
-                        {% if prec.entity_definition %}
-                        <p class="mb-2"><strong>Citation Context:</strong></p>
-                        <p class="text-muted mb-3">{{ prec.entity_definition }}</p>
-                        {% endif %}
-                        {% if prec.rdf_json_ld and prec.rdf_json_ld.relevantExcerpts %}
-                        <div class="mb-3">
-                            <small class="fw-semibold text-uppercase text-muted d-block mb-1">Relevant Excerpts</small>
-                            {% for excerpt in prec.rdf_json_ld.relevantExcerpts %}
-                            <div class="excerpt-card mb-2 p-2 border-start border-info border-3 bg-light rounded-end">
-                                <small class="text-muted fw-semibold">{{ excerpt.section }}:</small>
-                                <small class="fst-italic">"{{ excerpt.text }}"</small>
-                            </div>
-                            {% endfor %}
-                        </div>
-                        {% endif %}
-                        {% if prec.rdf_json_ld and prec.rdf_json_ld.internalCaseId %}
-                        <a href="{{ related_case_url(prec.rdf_json_ld.internalCaseId) }}" class="btn btn-sm btn-outline-primary">
-                            <i class="bi bi-box-arrow-up-right"></i> View Cited Case
-                        </a>
-                        {% endif %}
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-            {% endif %}
-
-            {% elif precedents and precedents|length > 0 %}
-            {# No cited_cases but have extracted citation entities #}
-            {% for prec in precedents %}
-            {% set prec_id = 'prec-' ~ prec.id %}
-            {% set ct = prec.rdf_json_ld.citationType if prec.rdf_json_ld and prec.rdf_json_ld.citationType else '' %}
-            <div class="precedent-item mb-2">
-                <div class="precedent-header d-flex align-items-start p-2 rounded"
-                     data-bs-toggle="collapse" data-bs-target="#{{ prec_id }}" role="button"
-                     aria-expanded="false" aria-controls="{{ prec_id }}">
-                    <i class="bi bi-chevron-right precedent-chevron me-2 mt-1"></i>
-                    <div class="flex-grow-1">
-                        <div class="d-flex align-items-center flex-wrap gap-2">
-                            <strong>{{ prec.entity_label }}</strong>
-                            {{ treatment_badge(ct, citation_treatments) }}
-                            {% if prec.rdf_json_ld and prec.rdf_json_ld.resolved %}
+                            {% if not cited_cases and prec.rdf_json_ld and prec.rdf_json_ld.resolved %}
                             <span class="badge bg-primary" title="Resolved to internal case">
                                 <i class="bi bi-link-45deg"></i> linked
                             </span>
@@ -230,7 +168,6 @@
                 </div>
             </div>
             {% endfor %}
-            {% endif %}
         </div>
         {% endif %}
 
@@ -319,7 +256,7 @@
         {% endif %}
 
         {# Empty state #}
-        {% if not has_citations and (not similar_cases or similar_cases|length == 0) %}
+        {% if not precedent_count and not similar_cases %}
         <p class="text-muted">No cross-case connections available.{% if show_pipeline_nav %} Run the extraction pipeline to generate precedent features.{% endif %}</p>
         {% endif %}
 

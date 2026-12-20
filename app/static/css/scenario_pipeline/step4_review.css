@@ -11,8 +11,7 @@
     .row { margin: 0 !important; }
     .mb-4 { margin-bottom: 0 !important; }
 
-    /* Hide summary cards row and transformation details */
-    .row.mb-4:has(.card.text-center) { display: none !important; }
+    /* Hide transformation details */
     .alert.alert-light.border.mb-4 { display: none !important; }
 
     /* Hide tab bar -- we show only the selected tab */

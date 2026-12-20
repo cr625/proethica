@@ -4,7 +4,7 @@
  * Requires:
  *   - Cytoscape.js library loaded
  *   - window.STEP4_FLOW_DATA = { provisions: [...], questions: [...], conclusions: [...] }
- *   - DOM elements: #cy, #reset-graph, #show-labels, #cy-details-panel,
+ *   - DOM elements: #cy, #flow-tab-badge, #flow-node-count, #reset-graph, #show-labels, #cy-details-panel,
  *     #cy-detail-label, #cy-detail-type, #cy-detail-text, #cy-detail-edges,
  *     #cy-close-details, #cy-zoom-in, #cy-zoom-out, #cy-zoom-fit,
  *     #cy-fullscreen-btn, #cy-exit-fullscreen-btn, #cy-graph-card
@@ -404,6 +404,26 @@ document.addEventListener('DOMContentLoaded', function() {
         return e.data('edgeType') === 'provision_to_entity';
     }).style('display', 'none');
 
+    function updateFlowCount() {
+        function label(count, singular, plural) {
+            return count + ' ' + (count === 1 ? singular : plural || singular + 's');
+        }
+
+        var visible = cy.nodes(':visible');
+        var parts = [
+            label(visible.filter('[type = "provision"]').length, 'provision'),
+            label(visible.filter('[type = "question"]').length, 'question'),
+            label(visible.filter('[type = "conclusion"]').length, 'conclusion')
+        ];
+        var entityCount = visible.filter('[nodeType = "Entity"]').length;
+        if (entityCount) parts.push(label(entityCount, 'entity', 'entities'));
+
+        document.getElementById('flow-tab-badge').textContent = visible.length;
+        document.getElementById('flow-node-count').textContent =
+            label(visible.length, 'node') + ' (' + parts.join(', ') + ')';
+    }
+    updateFlowCount();
+
     // Re-run layout after hiding to use the space better
     cy.layout({
         name: 'cose',
@@ -429,6 +449,7 @@ document.addEventListener('DOMContentLoaded', function() {
             cy.edges().filter(function(edge) {
                 return edge.data('edgeType') === 'provision_to_entity';
             }).style('display', displayVal);
+            updateFlowCount();
             // Re-layout
             cy.layout({
                 name: 'cose',

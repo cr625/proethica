@@ -25,6 +25,7 @@
 {% endmacro %}
 
 <!-- Navigation -->
+{% if show_pipeline_nav or validation_study_mode %}
 <div class="d-flex flex-wrap gap-2 mb-4">
     {% if show_pipeline_nav %}
     <a href="{{ url_for('step4.step4_entities', case_id=case.id) }}" class="btn btn-outline-secondary">
@@ -40,80 +41,16 @@
     </a>
     {% endif %}
 </div>
-
-<!-- Summary Cards -->
-<div class="row mb-4">
-    <div class="col">
-        <div class="card text-center" style="border-color: #0d6efd !important; border-width: 2px;">
-            <div class="card-body py-2">
-                <h4 class="mb-0" style="color: #0d6efd;">{{ entity_count }}</h4>
-                <small class="text-muted">Entities</small>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card text-center" style="border-color: #6c757d !important; border-width: 2px;">
-            <div class="card-body py-2">
-                <h4 class="mb-0" style="color: #6c757d;">{{ provision_count }}</h4>
-                <small class="text-muted">Provisions</small>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card text-center" style="border-color: #343a40 !important; border-width: 2px;">
-            <div class="card-body py-2">
-                <h4 class="mb-0" style="color: #343a40;">{{ precedent_count }}</h4>
-                <small class="text-muted">Precedents</small>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card text-center" style="border-color: #0dcaf0 !important; border-width: 2px;">
-            <div class="card-body py-2">
-                <h4 class="mb-0" style="color: #0dcaf0;">{{ question_count }}</h4>
-                <small class="text-muted">Questions</small>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card text-center" style="border-color: #198754 !important; border-width: 2px;">
-            <div class="card-body py-2">
-                <h4 class="mb-0" style="color: #198754;">{{ conclusion_count }}</h4>
-                <small class="text-muted">Conclusions</small>
-            </div>
-        </div>
-    </div>
-    <div class="col">
-        <div class="card text-center" style="border-color: #6f42c1 !important; border-width: 2px;">
-            <div class="card-body py-2">
-                {% if transformation_data and transformation_data.type %}
-                <h4 class="mb-0" style="color: #6f42c1;">
-                    {% if transformation_data.type == 'transfer' %}Transfer
-                    {% elif transformation_data.type == 'stalemate' %}Stalemate
-                    {% elif transformation_data.type == 'oscillation' %}Oscillation
-                    {% elif transformation_data.type == 'phase_lag' %}Phase Lag
-                    {% else %}{{ transformation_data.type|title }}{% endif %}
-                </h4>
-                {% else %}
-                <h4 class="text-muted mb-0">--</h4>
-                {% endif %}
-                <small class="text-muted">Transformation <a href="{{ url_for('docs.index', path='concepts/terminology/', _anchor='transformation-labels') }}" class="info-link text-muted ms-1" title="Transformation Labels"><i class="bi bi-info-circle"></i></a></small>
-            </div>
-        </div>
-    </div>
-</div>
+{% endif %}
 
 <!-- Transformation Details (if available) -->
-{% if transformation_data and transformation_data.type and transformation_data.type != 'unclear' %}
+{% if transformation_data and transformation_data.type %}
 <div class="alert alert-light border mb-4">
-    <div class="d-flex align-items-center">
-        <span class="badge me-2" style="background-color: #6f42c1;">
-            {% if transformation_data.type == 'transfer' %}Transfer
-            {% elif transformation_data.type == 'stalemate' %}Stalemate
-            {% elif transformation_data.type == 'oscillation' %}Oscillation
-            {% elif transformation_data.type == 'phase_lag' %}Phase Lag
-            {% else %}{{ transformation_data.type|title }}{% endif %}
+    <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="fw-semibold">Transformation
+            <a href="{{ url_for('docs.index', path='concepts/terminology/', _anchor='transformation-labels') }}" class="info-link text-muted" title="Transformation Labels" aria-label="Transformation Labels"><i class="bi bi-info-circle"></i></a>
         </span>
+        <span class="badge bg-purple">{{ transformation_data.type|replace('_', ' ')|title }}</span>
         <span>
             {% if transformation_data.type == 'transfer' %}
             Resolution transfers obligation/responsibility to another party
@@ -126,55 +63,62 @@
             {% endif %}
         </span>
     </div>
-    {% if transformation_data.pattern %}
+    {% if transformation_data.type != 'unclear' and transformation_data.pattern %}
     <small class="text-muted d-block mt-1">{{ transformation_data.pattern }}</small>
     {% endif %}
 </div>
 {% endif %}
 
 <!-- Tab Navigation -->
+{# The Board citations include any extracted references without an internal case link. #}
+{% set standalone_precedents = precedents|rejectattr('rdf_json_ld.internalCaseId')|list if cited_cases else precedents %}
+{% set precedent_count = cited_cases|length + standalone_precedents|length %}
+{% set board_question_count = synth_views.qc.board_questions|length %}
+{% set main_character_count = synth_views.narrative.grouped_main_character_count or 0 %}
+<div class="review-navigation">
 <ul class="nav nav-tabs nav-fill mb-3" id="reviewTabs" role="tablist">
     <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="fullgraph-tab" data-bs-toggle="tab" data-bs-target="#fullgraph" type="button">
-            <i class="bi bi-diagram-3"></i> Entities <span class="badge bg-secondary" id="entities-tab-badge">{{ entity_count }}</span>
+        <button class="nav-link active" id="fullgraph-tab" data-bs-toggle="tab" data-bs-target="#fullgraph" type="button" title="Visible entities">
+            <i class="bi bi-diagram-3"></i> Entities <span class="badge" id="entities-tab-badge"></span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="graph-tab" data-bs-toggle="tab" data-bs-target="#graph" type="button">
-            <i class="bi bi-arrow-right-circle"></i> Flow
+        <button class="nav-link" id="graph-tab" data-bs-toggle="tab" data-bs-target="#graph" type="button" title="Visible nodes in the reasoning flow">
+            <i class="bi bi-arrow-right-circle"></i> Flow <span class="badge" id="flow-tab-badge"></span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="provisions-tab" data-bs-toggle="tab" data-bs-target="#provisions" type="button">
-            <i class="bi bi-file-text"></i> Provisions
+            <i class="bi bi-file-text"></i> Provisions <span class="badge">{{ synth_views.provisions.count }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="precedents-tab" data-bs-toggle="tab" data-bs-target="#precedents" type="button">
-            <i class="bi bi-journal-bookmark"></i> Precedents
+        <button class="nav-link" id="precedents-tab" data-bs-toggle="tab" data-bs-target="#precedents" type="button" title="Precedents cited by the Board">
+            <i class="bi bi-journal-bookmark"></i> Precedents <span class="badge">{{ precedent_count }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="questions-tab" data-bs-toggle="tab" data-bs-target="#questions" type="button">
-            <i class="bi bi-question-circle"></i> Q&C
+        <button class="nav-link" id="questions-tab" data-bs-toggle="tab" data-bs-target="#questions" type="button" title="Board questions">
+            <i class="bi bi-question-circle"></i> Q&amp;C <span class="badge">{{ board_question_count }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="decision-points-tab" data-bs-toggle="tab" data-bs-target="#decisionpoints" type="button">
-            <i class="bi bi-signpost-split"></i> Decisions <span class="badge bg-primary">{{ decision_points|length if decision_points else 0 }}</span>
+            <i class="bi bi-signpost-split"></i> Decisions <span class="badge">{{ synth_views.decisions.count }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="timeline-tab" data-bs-toggle="tab" data-bs-target="#timeline" type="button">
-            <i class="bi bi-clock-history"></i> Timeline
+        <button class="nav-link" id="timeline-tab" data-bs-toggle="tab" data-bs-target="#timeline" type="button" title="Actions and events on the timeline">
+            <i class="bi bi-clock-history"></i> Timeline <span class="badge">{{ synth_views.timeline.count }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="narrative-tab" data-bs-toggle="tab" data-bs-target="#narrative" type="button">
-            <i class="bi bi-book"></i> Narrative
+        <button class="nav-link" id="narrative-tab" data-bs-toggle="tab" data-bs-target="#narrative" type="button" title="Main characters">
+            <i class="bi bi-book"></i> Narrative <span class="badge">{{ main_character_count }}</span>
         </button>
     </li>
 </ul>
+</div>
 
 <!-- Tab Content -->
 <div class="tab-content" id="reviewTabContent">

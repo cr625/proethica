@@ -3,6 +3,64 @@
 .bg-purple { background-color: #6F42C1 !important; }
 .applies-to-item { font-size: 0.9rem; }
 
+.review-navigation {
+    container-type: inline-size;
+}
+
+#reviewTabs {
+    display: grid;
+    grid-template-columns: repeat(8, auto);
+    --bs-nav-link-padding-x: 0.5rem;
+}
+
+#reviewTabs .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+
+#reviewTabs .badge {
+    background: #e9ecef;
+    color: #495057;
+    font-variant-numeric: tabular-nums;
+}
+
+#reviewTabs .active .badge {
+    background: var(--bs-primary);
+    color: white;
+}
+
+/* Reserve space until the graphs report their visible nodes. */
+#reviewTabs .badge:empty {
+    display: inline-block;
+    visibility: hidden;
+    min-width: 3em;
+}
+
+/* The pipeline sidebar reduces the space available to signed-in readers. */
+@container (max-width: 66rem) {
+    #reviewTabs {
+        grid-template-columns: repeat(4, 1fr);
+        border-bottom: 0;
+    }
+    #reviewTabs .nav-link {
+        border-radius: var(--bs-border-radius);
+        margin-bottom: 0;
+    }
+    #reviewTabs .nav-link.active {
+        background: #f0f4ff;
+        border-color: #c5d3f0;
+    }
+}
+@container (max-width: 38rem) {
+    #reviewTabs { grid-template-columns: repeat(2, 1fr); }
+}
+@container (max-width: 19rem) {
+    #reviewTabs .bi { display: none; }
+}
+
 /* ── Provisions tab: Progressive disclosure ── */
 
 .provision-section-header {

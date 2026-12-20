@@ -37,6 +37,43 @@ class TestStep4PhaseCards:
 class TestStep4FullViewTabs:
     """Tab navigation on the step4 full view page."""
 
+    def test_counts_match_review_content(self, page, base_url):
+        page.goto(f"{base_url}/scenario_pipeline/case/{CASE_ID}/step4/review")
+        page.locator("#entities-tab-badge:not(:empty)").wait_for()
+        assert page.locator("#reviewTabs .badge").count() == 8
+        for tab, rows in {
+            "provisions": "#provisions .provision-card",
+            "precedents": "#precedents .precedent-item",
+            "questions": "#questions .qc-board-question",
+            "decision-points": "#decisionpoints .dp-card",
+            "timeline": "#timeline .tl-compact-node",
+            "narrative": "#narrative .synthview .mb-4 > [id] strong .char-mention",
+        }.items():
+            badge = page.locator(f"#{tab}-tab .badge")
+            assert badge.text_content() == str(page.locator(rows).count()), tab
+
+        entities = page.locator("#entities-tab-badge")
+        assert page.locator("#d3-node-count").text_content().startswith(
+            f"Showing {entities.text_content()} of "
+        )
+        categories = page.locator("#fullgraph .card-header .badge")
+        assert sum(int(text.split()[-1]) for text in categories.all_text_contents() if text) == int(
+            entities.text_content()
+        )
+        page.locator("#d3-search").fill("no-such-entity-in-this-case")
+        assert entities.text_content() == "0"
+        assert all(text.endswith(" 0") for text in categories.all_text_contents() if text)
+
+        page.locator("#graph-tab").click()
+        flow = page.locator("#flow-tab-badge")
+        initial = page.evaluate("""() => {
+            const {provisions, questions, conclusions} = window.STEP4_FLOW_DATA;
+            return provisions.length + questions.length + conclusions.length;
+        }""")
+        assert flow.text_content() == str(initial)
+        page.locator('label[for="show-entities"]').click()
+        assert page.locator("#flow-node-count").text_content().startswith(f"{flow.text_content()} node")
+
     def test_tab_switching(self, page, base_url):
         page.goto(
             f"{base_url}/scenario_pipeline/case/{CASE_ID}/step4/review"

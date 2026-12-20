@@ -1,18 +1,19 @@
 {# Step 4 Review -- Entities tab (D3 force graph).
    Requires: step4-entity-graph.js, D3 v7, window.STEP4_CASE_ID
-   Parent provides: entity_count (for badge updates)
+   The graph updates #entities-tab-badge with the number of visible entities.
 #}
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
+    <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
         <div>
             <h5 class="mb-0"><i class="bi bi-diagram-3"></i> Full Entity Graph</h5>
             <small class="text-muted"><span id="d3-node-count">Loading...</span></small>
         </div>
-        <div>
-            <span class="badge me-1" id="d3-pass1" title="Roles, States, Resources" style="background-color: #3b82f6;">Context: 0</span>
-            <span class="badge me-1" id="d3-pass2" title="Principles, Obligations, Constraints, Capabilities" style="background-color: #8b5cf6;">Normative: 0</span>
-            <span class="badge me-1" id="d3-pass3" title="Actions, Events" style="background-color: #14b8a6;">Temporal: 0</span>
-            <span class="badge" id="d3-pass4" title="Provisions, Questions, Conclusions" style="background-color: #64748b;">Synthesis: 0</span>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge" id="d3-pass1" title="Agents, Roles, States, Resources" style="background-color: #3b82f6;"></span>
+            <span class="badge" id="d3-pass2" title="Principles, Obligations, Constraints, Capabilities" style="background-color: #8b5cf6;"></span>
+            <span class="badge" id="d3-pass3" title="Actions, Events" style="background-color: #14b8a6;"></span>
+            <span class="badge" id="d3-pass4" title="Provisions, Questions, Conclusions" style="background-color: #64748b;"></span>
+            <span class="badge bg-secondary" id="d3-other"></span>
         </div>
     </div>
     <div class="card-body">

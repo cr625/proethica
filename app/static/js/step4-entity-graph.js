@@ -14,7 +14,7 @@
  *     #d3-detail-pass, #d3-detail-definition, #d3-detail-metadata,
  *     #d3-detail-agent, #d3-detail-temporal, #d3-detail-connections,
  *     #d3-close-details, #d3-legend,
- *     #d3-pass1, #d3-pass2, #d3-pass3, #d3-pass4,
+ *     #d3-pass1, #d3-pass2, #d3-pass3, #d3-pass4, #d3-other,
  *     #entities-tab-badge
  */
 (function() {
@@ -66,7 +66,6 @@
                     if (data.success) {
                         graphData = data;
                         renderD3Graph(data);
-                        updateD3Stats(data.metadata);
                         buildD3Legend(data.metadata.type_colors);
                     } else {
                         console.error('Failed to load graph:', data.error);
@@ -208,16 +207,20 @@
                 .attr('y', function(d) { return (d.source.y + d.target.y) / 2; });
         }
 
-        var hubCount = nodesCopy.filter(function(n) { return n.is_hub; }).length;
-        var entityCount = nodesCopy.length - hubCount;
+        var visibleEntities = nodesCopy.filter(function(n) { return !n.is_hub; });
+        var entityCount = visibleEntities.length;
+        var hubCount = nodesCopy.length - entityCount;
         var totalEntities = data.nodes.filter(function(n) { return !n.is_hub; }).length;
         var hiddenCount = totalEntities - entityCount;
 
         var statsText = 'Showing ' + entityCount + ' of ' + totalEntities + ' entities';
         if (hubCount > 0) statsText += ' (+ ' + hubCount + ' type hubs)';
-        if (hiddenCount > 0) statsText += ' - ' + hiddenCount + ' unconnected hidden';
+        if (hiddenCount > 0 && currentFilter === 'all' && !searchTerm) {
+            statsText += ' - ' + hiddenCount + ' unconnected hidden';
+        }
         document.getElementById('d3-node-count').textContent = statsText;
 
+        updateD3Stats(visibleEntities);
         var tabBadge = document.getElementById('entities-tab-badge');
         if (tabBadge) tabBadge.textContent = entityCount;
     }
@@ -395,12 +398,27 @@
         d.fx = null; d.fy = null;
     }
 
-    function updateD3Stats(metadata) {
-        var pc = metadata.pass_counts;
-        document.getElementById('d3-pass1').textContent = 'Context: ' + (pc[1] || 0);
-        document.getElementById('d3-pass2').textContent = 'Normative: ' + (pc[2] || 0);
-        document.getElementById('d3-pass3').textContent = 'Temporal: ' + (pc[3] || 0);
-        document.getElementById('d3-pass4').textContent = 'Synthesis: ' + (pc[4] || 0);
+    function updateD3Stats(entities) {
+        // Pass 0 includes decisions, resolution patterns and other nodes outside the filters.
+        var counts = [0, 0, 0, 0, 0];
+        var otherTypes = new Map();
+        entities.forEach(function(n) {
+            var group = n.pass >= 1 && n.pass <= 4 ? n.pass : 0;
+            counts[group]++;
+            if (!group) {
+                var type = (n.type || 'unknown').replace(/_/g, ' ');
+                otherTypes.set(type, (otherTypes.get(type) || 0) + 1);
+            }
+        });
+        document.getElementById('d3-pass1').textContent = 'Context: ' + counts[1];
+        document.getElementById('d3-pass2').textContent = 'Normative: ' + counts[2];
+        document.getElementById('d3-pass3').textContent = 'Temporal: ' + counts[3];
+        document.getElementById('d3-pass4').textContent = 'Synthesis: ' + counts[4];
+        var other = document.getElementById('d3-other');
+        other.textContent = counts[0] ? 'Other: ' + counts[0] : '';
+        other.title = Array.from(otherTypes, function(entry) {
+            return entry[0] + ' (' + entry[1] + ')';
+        }).join('\n');
     }
 
     function buildD3Legend(colors) {

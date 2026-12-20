@@ -57,7 +57,8 @@ def register_view_routes(bp):
             phase4_data = None
             if phase4_prompt and phase4_prompt.raw_response:
                 try:
-                    phase4_data = json.loads(phase4_prompt.raw_response)
+                    from app.services.reviewed_choices import narrative_for_display
+                    phase4_data = narrative_for_display(phase4_prompt)
                 except (json.JSONDecodeError, TypeError):
                     pass
 
@@ -265,17 +266,6 @@ def register_view_routes(bp):
                 extraction_type='precedent_case_reference'
             ).all()
 
-            precedents_list = []
-            for pr in precedents_objs:
-                precedents_list.append({
-                    'id': pr.id,
-                    'entity_type': pr.entity_type,
-                    'entity_label': pr.entity_label,
-                    'entity_definition': pr.entity_definition,
-                    'entity_uri': pr.entity_uri,
-                    'rdf_json_ld': pr.rdf_json_ld or {}
-                })
-
             # Sort questions and conclusions by type priority (board_explicit first)
             question_type_order = ['board_explicit', 'implicit', 'principle_tension', 'theoretical', 'counterfactual']
             conclusion_type_order = ['board_explicit', 'analytical_extension', 'question_response', 'principle_synthesis']
@@ -350,7 +340,7 @@ def register_view_routes(bp):
             except Exception as e:
                 logger.debug(f"No precedent features found for case {case_id}: {e}")
 
-            # Transformation classification for the summary box reads the live
+            # Transformation classification for the review page reads the live
             # synthesis-pipeline record (extraction_prompts), not the
             # case_precedent_features.transformation_type summary column, which the
             # precedent feature extractor resets to NULL on re-run.
@@ -592,17 +582,11 @@ def register_view_routes(bp):
                 'conclusions': conclusions_objs,
                 'conclusions_json': conclusions,
                 'all_entities': all_entities,
-                'entity_count': TemporaryRDFStorage.query.filter_by(case_id=case_id).count(),
-                'provision_count': len(provisions),
                 'precedents': precedents_objs,
-                'precedents_json': precedents_list,
-                'precedent_count': len(precedents_list),
                 # Treatment-term definitions for the badge tooltips; the
                 # authoritative source is the CitationTreatmentScheme in
                 # proethica-cases (see CITATION_TREATMENTS in precedents.py).
                 'citation_treatments': CITATION_TREATMENTS,
-                'question_count': len(questions),
-                'conclusion_count': len(conclusions),
                 'has_synthesis_annotations': len(existing_annotations) > 0,
                 'annotation_count': len(existing_annotations),
                 'annotation_breakdown': annotation_counts,
