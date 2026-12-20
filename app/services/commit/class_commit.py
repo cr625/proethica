@@ -57,6 +57,7 @@ class ClassCommitMixin:
             g = Graph()
             if extracted_file.exists():
                 g.parse(extracted_file, format='turtle')
+            scope_notes_on_load = set(g.triples((None, SKOS.scopeNote, None)))
 
             # Bind namespaces
             g.bind("proeth", PROETHICA)
@@ -303,7 +304,10 @@ class ClassCommitMixin:
 
                 count += 1
 
-            # Save the graph
+            # Save the graph. A class carries its definition and no scope note, so
+            # a scope note that this commit added is withheld whichever step added
+            # it; the notes the file held when it was read stay.
+            self._withhold_added_scope_notes(g, scope_notes_on_load)
             naming.sanitize_graph_literals(g)
             g.serialize(destination=extracted_file, format='turtle')
             logger.info(f"Committed {count} classes to {extracted_file}")
@@ -403,6 +407,21 @@ class ClassCommitMixin:
             logger.info("Reference sheet unavailable (%s); minted classes keep the row definition.", e)
             return None
         return sheet.definition_for(local_name) or sheet.definition_for(label)
+
+    @staticmethod
+    def _withhold_added_scope_notes(g: Graph, scope_notes_on_load: set) -> int:
+        """Remove every skos:scopeNote the graph gained since it was read and
+        return their number. The class commit writes no scope note; this holds
+        the rule at the one place the extended ontology is saved."""
+        added = [t for t in g.triples((None, SKOS.scopeNote, None))
+                 if t not in scope_notes_on_load]
+        for triple in added:
+            g.remove(triple)
+        if added:
+            logger.warning(
+                "Class commit: withheld %d scope note(s) from the extended ontology: %s",
+                len(added), ", ".join(sorted({str(s).rsplit('#', 1)[-1] for s, _, _ in added})))
+        return len(added)
 
     def _cite_discovering_cases(self, g: Graph, class_uri: URIRef, props: Dict) -> None:
         """Emit one dcterms:source case citation per discoveredInCase value
