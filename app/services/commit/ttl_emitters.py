@@ -57,12 +57,17 @@ class EmitterMixin:
     definition + provenance + match-decision + synthesis-marker helpers, and
     the single per-individual property serializer used by both commit paths."""
 
-    def _emit_definitions(self, g: Graph, subject_uri: URIRef, entity, rdf_data: Dict) -> None:
-        """Emit rdfs:comment + skos:definition (primary) and skos:scopeNote
-        (alternates) for a class OR an individual.
+    def _emit_definitions(self, g: Graph, subject_uri: URIRef, entity, rdf_data: Dict,
+                          *, scope_notes: bool = True) -> None:
+        """Emit rdfs:comment + skos:definition (primary) for a class OR an
+        individual, and skos:scopeNote (alternates) when scope_notes is true.
 
         Single source of truth for definition serialization, shared by the class
-        path and the individual path so the two cannot drift.
+        path and the individual path so the two cannot drift in how the primary
+        is chosen. The individual path keeps the default and records each
+        alternate as a scope note tagged with its source; the class path passes
+        scope_notes=False, since a class carries its own definition and no
+        scope note.
         """
         definitions = (rdf_data or {}).get('definitions', [])
         if definitions:
@@ -70,6 +75,8 @@ class EmitterMixin:
             if primary.get('text'):
                 g.add((subject_uri, RDFS.comment, Literal(primary['text'])))
                 g.add((subject_uri, SKOS.definition, Literal(primary['text'])))
+            if not scope_notes:
+                return
             for defn in definitions:
                 if defn is primary:
                     continue

@@ -439,7 +439,8 @@ class PromptBuildingMixin:
         self-containment copies are excluded. self.existing_classes feeds THREE
         paths -- the prompt injection (format_existing_entities), the class matcher
         (_check_existing_matches), and the definition collection
-        (_collect_ontology_definitions, which feeds the case-tagged scopeNote) --
+        (_collect_ontology_definitions, which attaches the definition of a matched
+        class to a row as a contextual definition) --
         so filtering here is what keeps matches and definitions consolidating onto a
         curated class with its real definition, instead of a case copy's "Ontology
         class for Role" fallback. Mirrors the prompt-side filter."""

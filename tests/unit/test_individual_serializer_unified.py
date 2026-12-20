@@ -548,6 +548,35 @@ def test_scopenote_tag_falls_back_to_ontology_then_section():
     assert (uri, SKOS.scopeNote, Literal('[discussion] discussion def')) in g
 
 
+def test_individual_path_keeps_alternates_as_scope_notes():
+    """The individual serializer records an alternate definition as a [source]
+    scope note; the class path (scope_notes=False) emits the same primary and
+    no scope note."""
+    svc = _svc()
+    g = Graph()
+    uri = CASE['Risk_Disclosure_Duty']
+    entity = types.SimpleNamespace(extraction_type='obligations', entity_label='Risk Disclosure Duty',
+                                   entity_definition=None)
+    rdf_data = {'definitions': [
+        {'text': 'The duty to tell Client X about the runoff risk.',
+         'is_primary': True, 'source_section': 'facts'},
+        {'text': 'An obligation to disclose information.', 'is_primary': False,
+         'source_uri': 'http://proethica.org/ontology/intermediate#DisclosureObligation',
+         'source_type': 'ontology'},
+    ]}
+    svc._add_individual_properties(g, uri, entity, rdf_data, CASE)
+    primary = Literal('The duty to tell Client X about the runoff risk.')
+    assert (uri, SKOS.definition, primary) in g
+    assert set(g.objects(uri, SKOS.scopeNote)) == {
+        Literal('[DisclosureObligation] An obligation to disclose information.')}
+
+    cls = PROETHICA['RiskDisclosureObligation']
+    svc._emit_definitions(g, cls, entity, rdf_data, scope_notes=False)
+    assert set(g.objects(cls, SKOS.definition)) == {primary}
+    assert set(g.objects(cls, RDFS.comment)) == {primary}
+    assert not list(g.objects(cls, SKOS.scopeNote))
+
+
 def test_individual_definition_falls_back_to_entity_definition():
     svc = _svc()
     g = Graph()

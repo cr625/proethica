@@ -4,7 +4,9 @@ class_commit does not mint a shared class from a row linked at or above the
 match-link threshold (for example PublicSafetyObligation, matched to
 SafetyObligation at 0.95, or UnbuildableDesignState, matched to
 ProjectFailureRiskState at 0.85). A class committed under a reference-sheet
-IRI takes the sheet definition, not the case text. The accumulate path does
+IRI takes the sheet definition, not the case text. No commit writes a scope
+note on a class: the alternates of a row are not committed, and a
+re-discovery from another case adds its case record only. The accumulate path does
 not append case context onto a class the extraction declined to match (such
 as RegulatoryComplianceObligation), and a state class keeps one
 state-archetype parent (RegulatoryViolationState could otherwise accumulate
@@ -18,7 +20,7 @@ import textwrap
 
 import pytest
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
-from rdflib.namespace import SKOS
+from rdflib.namespace import DCTERMS, SKOS
 
 from app.services.commit.match_policy import (
     DEFAULT_MATCH_LINK_THRESHOLD, linked_existing_class, match_link_threshold,
@@ -342,8 +344,8 @@ def test_reference_sheet_iri_takes_the_sheet_definition(tmp_path):
                   'independent of which project exposed it.')
     assert str(g.value(cls, SKOS.definition)) == sheet_text
     assert str(g.value(cls, RDFS.comment)) == sheet_text
-    assert set(str(o) for o in g.objects(cls, SKOS.scopeNote)) == {
-        '[Case 8] The case-8 design could not be built after the rainfall.'}
+    # The case text of the row is not kept on the class as a scope note.
+    assert not list(g.objects(cls, SKOS.scopeNote))
 
 
 def test_class_outside_the_sheet_keeps_the_row_definition(tmp_path):
@@ -354,3 +356,85 @@ def test_class_outside_the_sheet_keeps_the_row_definition(tmp_path):
     assert svc._commit_classes_to_intermediate(rows)['count'] == 1
     g = _extended(tmp_path)
     assert str(g.value(INT.NovelSiteConditionState, SKOS.definition)) == 'A site condition first seen in case 8.'
+
+
+def test_sheet_minted_class_with_an_alternate_definition_has_no_scope_note(tmp_path):
+    svc = _svc(tmp_path, sheet=_sheet(tmp_path))
+    rows = [(_entity('Unbuildable Design State', extraction_type='states',
+                     definition='The case-8 design could not be built after the rainfall.'),
+             {'properties': {'state_category': ['risk'], 'discoveredInCase': [8]},
+              'definitions': [
+                  {'text': 'The case-8 design could not be built after the rainfall.',
+                   'is_primary': True, 'source_section': 'facts'},
+                  {'text': 'A state in which a project faces a risk of failure.',
+                   'is_primary': False, 'source_type': 'ontology',
+                   'source_uri': str(INT.ProjectFailureRiskState),
+                   'source_ontology': 'proethica-intermediate'},
+              ]})]
+    assert svc._commit_classes_to_intermediate(rows)['count'] == 1
+    g = _extended(tmp_path)
+    cls = INT.UnbuildableDesignState
+    sheet_text = ('A condition in which a design cannot be constructed as specified, '
+                  'independent of which project exposed it.')
+    assert [str(o) for o in g.objects(cls, SKOS.definition)] == [sheet_text]
+    assert [str(o) for o in g.objects(cls, RDFS.comment)] == [sheet_text]
+    assert not list(g.objects(cls, SKOS.scopeNote))
+
+
+def test_class_row_with_an_alternate_definition_has_no_scope_note(tmp_path):
+    svc = _svc(tmp_path)
+    primary = 'A site condition first seen in case 8.'
+    alternate = 'A state in which a project faces a risk of failure.'
+    rows = [(_entity('Novel Site Condition State', extraction_type='states', definition=primary),
+             {'properties': {'state_category': ['risk'], 'discoveredInCase': [8]},
+              'definitions': [
+                  {'text': primary, 'is_primary': True, 'source_section': 'facts'},
+                  {'text': alternate, 'is_primary': False, 'source_type': 'ontology',
+                   'source_uri': str(INT.ProjectFailureRiskState),
+                   'source_ontology': 'proethica-intermediate'},
+                  {'text': 'A site condition the Board discussed.', 'is_primary': False,
+                   'source_type': 'extraction', 'source_section': 'discussion'},
+              ]})]
+    assert svc._commit_classes_to_intermediate(rows)['count'] == 1
+    g = _extended(tmp_path)
+    cls = INT.NovelSiteConditionState
+    assert [str(o) for o in g.objects(cls, SKOS.definition)] == [primary]
+    assert [str(o) for o in g.objects(cls, RDFS.comment)] == [primary]
+    assert not list(g.objects(cls, SKOS.scopeNote))
+    assert not [o for o in g.objects(cls, None) if alternate in str(o)]
+
+
+def test_rediscovery_from_another_case_adds_the_case_record_only(tmp_path):
+    svc = _svc(tmp_path)
+    first = [(_entity('Client Notification Obligation',
+                      definition='The duty to notify the client of a quantified risk.'),
+              {'properties': {'obligation_type': ['disclosure'], 'discoveredInCase': [3]},
+               'definitions': [{'text': 'The duty to notify the client of a quantified risk.',
+                                'is_primary': True, 'source_section': 'facts'}]})]
+    assert svc._commit_classes_to_intermediate(first)['count'] == 1
+    cls = INT.ClientNotificationObligation
+    g1 = _extended(tmp_path)
+    definition_before = set(g1.objects(cls, SKOS.definition))
+    comment_before = set(g1.objects(cls, RDFS.comment))
+    assert definition_before and comment_before
+
+    second = [(_entity('Client Notification Obligation',
+                       definition='In case 8, the duty to tell Client X about runoff.'),
+               {'properties': {'obligation_type': ['disclosure'], 'discoveredInCase': [8]},
+                'definitions': [
+                    {'text': 'In case 8, the duty to tell Client X about runoff.',
+                     'is_primary': True, 'source_section': 'facts'},
+                    {'text': 'An obligation to disclose information.', 'is_primary': False,
+                     'source_type': 'ontology', 'source_uri': str(INT.DisclosureObligation)},
+                ]})]
+    result = svc._commit_classes_to_intermediate(second)
+    assert result.get('error') is None, result
+    assert result['count'] == 0
+    g2 = _extended(tmp_path)
+    assert (cls, PROV_NS.discoveredInCase, Literal(3, datatype=XSD.integer)) in g2
+    assert (cls, PROV_NS.discoveredInCase, Literal(8, datatype=XSD.integer)) in g2
+    assert (cls, DCTERMS.source, URIRef('http://proethica.org/ontology/case/3')) in g2
+    assert (cls, DCTERMS.source, URIRef('http://proethica.org/ontology/case/8')) in g2
+    assert not list(g2.objects(cls, SKOS.scopeNote))
+    assert set(g2.objects(cls, SKOS.definition)) == definition_before
+    assert set(g2.objects(cls, RDFS.comment)) == comment_before

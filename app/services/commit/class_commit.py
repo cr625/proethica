@@ -140,7 +140,7 @@ class ClassCommitMixin:
                             "class; not accumulating case context onto it.", safe_label)
                         declined_accumulations += 1
                         continue
-                    # Accumulate: add new case's discoveredInCase and context
+                    # Accumulate: add new case's discoveredInCase and case citation
                     self._accumulate_class_context(g, class_uri, entity, rdf_data, PROETHICA_PROV)
                     # Reconcile subClassOf parents a prior commit may be missing --
                     # notably the occupational archetype on role classes minted
@@ -211,26 +211,22 @@ class ClassCommitMixin:
                     disp = re.sub(r'(?<=[A-Z])(?=[A-Z][a-z])', ' ', disp)
                 g.add((class_uri, RDFS.label, Literal(disp, lang='en')))
 
-                # Definitions: rdfs:comment + skos:definition (primary) and
-                # skos:scopeNote (alternates), via the shared serializer that the
-                # individual path also calls (single source of truth). A class
-                # minted under a reference-sheet IRI takes the SHEET definition
-                # because the sheet text defines the reusable kind, while the
-                # row's text describes one case and becomes a case-tagged
-                # scope note.
+                # Definitions: rdfs:comment + skos:definition from the primary
+                # definition only, via the shared serializer that the individual
+                # path also calls (single source of truth for the choice of the
+                # primary). A class carries its own definition and no scope note,
+                # so the alternates of the row are not committed. A class minted
+                # under a reference-sheet IRI takes the SHEET definition because
+                # the sheet text defines the reusable kind, while the row's text
+                # describes one case.
                 sheet_definition = self._reference_sheet_definition(safe_label, label)
                 if sheet_definition:
                     g.add((class_uri, RDFS.comment, Literal(sheet_definition)))
                     g.add((class_uri, SKOS.definition, Literal(sheet_definition)))
-                    row_definition = self._row_primary_definition(entity, rdf_data)
-                    if row_definition and ' '.join(row_definition.split()) != sheet_definition:
-                        case_tag = self._first_case_tag(rdf_data)
-                        tagged = f"[Case {case_tag}] {row_definition}" if case_tag is not None else row_definition
-                        g.add((class_uri, SKOS.scopeNote, Literal(tagged)))
                     logger.info("Class %s minted under a reference-sheet IRI; sheet definition used.",
                                 safe_label)
                 else:
-                    self._emit_definitions(g, class_uri, entity, rdf_data)
+                    self._emit_definitions(g, class_uri, entity, rdf_data, scope_notes=False)
 
                 # XAI: persist the matcher's type/match decision as annotation
                 # provenance (which canonical class, confidence, rationale).
@@ -408,26 +404,6 @@ class ClassCommitMixin:
             return None
         return sheet.definition_for(local_name) or sheet.definition_for(label)
 
-    @staticmethod
-    def _row_primary_definition(entity, rdf_data: Dict) -> str:
-        """The row's own primary definition text ('' when none), mirroring the
-        precedence _emit_definitions applies."""
-        definitions = (rdf_data or {}).get('definitions') or []
-        if definitions:
-            primary = next((d for d in definitions if d.get('is_primary')), definitions[0])
-            text = (primary.get('text') or '').strip()
-            if text:
-                return text
-        return (getattr(entity, 'entity_definition', None) or '').strip()
-
-    @staticmethod
-    def _first_case_tag(rdf_data: Dict):
-        props = (rdf_data or {}).get('properties') or {}
-        case_ids = props.get('discoveredInCase') or props.get('firstDiscoveredInCase') or []
-        if not isinstance(case_ids, list):
-            case_ids = [case_ids]
-        return case_ids[0] if case_ids else None
-
     def _cite_discovering_cases(self, g: Graph, class_uri: URIRef, props: Dict) -> None:
         """Emit one dcterms:source case citation per discoveredInCase value
         (falling back to firstDiscoveredInCase), deduplicated against the graph."""
@@ -446,12 +422,15 @@ class ClassCommitMixin:
                                      entity, rdf_data: Dict,
                                      PROETHICA_PROV: Namespace) -> None:
         """
-        When a class already exists in the extended TTL, accumulate new case context
+        When a class already exists in the extended TTL, record the new case on it
         rather than skipping entirely.
 
         Adds:
         - proeth-prov:discoveredInCase (new case ID, if not already present)
-        - skos:scopeNote with case-tagged definition (if definition differs)
+        - dcterms:source citing each discovering case (if not already present)
+
+        The definition and comment of the class stay as they are; the row's
+        definition is not added to the class, as a scope note or otherwise.
         """
         props = (rdf_data or {}).get('properties', {})
 
@@ -467,31 +446,6 @@ class ClassCommitMixin:
                 logger.info(f"Class {entity.entity_label}: added discoveredInCase {case_id_val}")
         # Re-discovery extends the extensional grounding: cite the new case too.
         self._cite_discovering_cases(g, class_uri, props)
-
-        # Add case-specific definition as skos:scopeNote if it differs from existing
-        new_definition = ''
-        definitions = (rdf_data or {}).get('definitions', [])
-        if definitions:
-            primary = next((d for d in definitions if d.get('is_primary')), definitions[0])
-            new_definition = primary.get('text', '')
-        if not new_definition:
-            new_definition = entity.entity_definition or ''
-
-        if new_definition:
-            # Check if this exact text is already present as definition or scopeNote
-            existing_notes = set()
-            for _, _, obj in g.triples((class_uri, SKOS.definition, None)):
-                existing_notes.add(str(obj).strip())
-            for _, _, obj in g.triples((class_uri, SKOS.scopeNote, None)):
-                existing_notes.add(str(obj).strip())
-            for _, _, obj in g.triples((class_uri, RDFS.comment, None)):
-                existing_notes.add(str(obj).strip())
-
-            if new_definition.strip() not in existing_notes:
-                case_tag = case_ids_in_props[0] if case_ids_in_props else '?'
-                tagged = f"[Case {case_tag}] {new_definition}"
-                g.add((class_uri, SKOS.scopeNote, Literal(tagged)))
-                logger.info(f"Class {entity.entity_label}: added scopeNote from Case {case_tag}")
 
     # Provenance keys handled by _emit_provenance as typed prov:/proeth-prov:
     # triples. The generic property loops (class and individual) skip these so

@@ -129,7 +129,7 @@
                 <div class="text-uppercase text-muted fw-bold" style="font-size: 0.7em; letter-spacing: 0.05em;">Definition</div>
                 {% set definitions = (cls.rdf_json_ld or {}).get('definitions', []) %}
                 {% if definitions %}
-                    {{ render_definition_list(definitions) }}
+                    {{ render_definition_list(definitions, for_class=true) }}
                 {% elif cls.entity_definition %}
                     <div class="small">{{ cls.entity_definition }}</div>
                 {% else %}
