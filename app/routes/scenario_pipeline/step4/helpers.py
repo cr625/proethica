@@ -563,7 +563,8 @@ def _load_narrative_for_review(case_id: int) -> Optional[Dict]:
         ).order_by(ExtractionPrompt.created_at.desc()).first()
 
         if phase4_prompt and phase4_prompt.raw_response:
-            data = json.loads(phase4_prompt.raw_response)
+            from app.services.reviewed_choices import narrative_for_display
+            data = narrative_for_display(phase4_prompt)
 
             # Extract narrative_elements
             ne = data.get('narrative_elements', {})

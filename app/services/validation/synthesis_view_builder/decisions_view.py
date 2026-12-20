@@ -75,6 +75,10 @@ class DecisionsViewMixin:
                 dp.setdefault('decision_question', rdf_data.get('decision_question', ''))
                 decisions.append(dp)
 
+        elif decisions:
+            from app.services.reviewed_choices import with_reviewed_choices
+            decisions = with_reviewed_choices(decisions, decision_entities, phase3_prompt.id)
+
         decisions = self._dedupe_decision_points(decisions)
         decisions = self._reorder_evaluative_decisions(decisions)
 

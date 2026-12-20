@@ -44,7 +44,8 @@ class NarrativeViewMixin:
         raw: Dict[str, Any] = {}
         if phase4_prompt and phase4_prompt.raw_response:
             try:
-                raw = json.loads(phase4_prompt.raw_response)
+                from app.services.reviewed_choices import narrative_for_display
+                raw = narrative_for_display(phase4_prompt, include_moments=False)
             except json.JSONDecodeError:
                 pass
 
