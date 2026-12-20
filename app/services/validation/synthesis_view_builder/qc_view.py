@@ -7,9 +7,104 @@ stay on the core class) is preserved via MRO.
 """
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Optional
 
-from app.models import TemporaryRDFStorage
+from bs4 import BeautifulSoup
+
+from app.models import Document, TemporaryRDFStorage, db
+from app.services.step4_synthesis.qc_refs import is_board_explicit
+
+
+def _is_board_conclusion(label, data):
+    """Use the recorded origin first, then the legacy conclusion number."""
+    ref = dict(data)
+    if label.startswith('Conclusion_'):
+        ref.setdefault('conclusionNumber', label[len('Conclusion_'):])
+    return is_board_explicit(ref, 'C')
+
+
+def _order_board_answers(question):
+    """Keep multiple findings for one question in the opinion's numbered order."""
+    linked = question['linked_conclusions']
+    slots = [i for i, c in enumerate(linked) if c['conclusion_type'] == 'board']
+    if len(slots) < 2:
+        return
+    numbered = {}
+    for i in slots:
+        match = re.fullmatch(r'Conclusion_([1-9]\d*)', linked[i].get('label') or '')
+        if not match or int(match[1]) in numbered:
+            return  # Ambiguous numbering. Preserve every item in its original place.
+        numbered[int(match[1])] = linked[i]
+    for i, number in zip(slots, sorted(numbered)):
+        linked[i] = numbered[number]
+
+
+def _place_board_conclusions(board_questions, unlinked):
+    """Display an unpaired opinion in full without guessing between questions."""
+    if len(board_questions) == 1 and len(unlinked) == 1 and not unlinked[0].get('has_target'):
+        question = board_questions[0]
+        if not any(c['conclusion_type'] == 'board' for c in question['linked_conclusions']):
+            # The opinion stands on its own. Do not infer a link for a generated explanation.
+            question['linked_conclusions'].append(dict(unlinked[0], resolution=None))
+            return []
+    return unlinked
+
+
+_NUMBERED_HEADING = re.compile(
+    r'(?<!\w)(Situation|Example)\s+([1-9]\d*)(?:[.:]|[—–])\s*', re.IGNORECASE
+)
+
+
+def _numbered_parts(text):
+    """Split complete, consecutively numbered sections, including joined sentences."""
+    if not isinstance(text, str):
+        return []
+    text = text.strip()
+    headings = list(_NUMBERED_HEADING.finditer(text))
+    if len(headings) < 2 or headings[0].start():
+        return []
+    parts = []
+    for i, heading in enumerate(headings):
+        if heading[1].lower() != headings[0][1].lower() or heading[2] != str(i + 1):
+            return []
+        end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+        body = text[heading.end():end].strip()
+        if not body:
+            return []
+        parts.append({'heading': heading[0].strip(), 'body': body})
+    return parts
+
+
+def _add_numbered_facts(question, conclusion, facts):
+    """Keep the original answer intact even when its structure is ambiguous."""
+    parts = _numbered_parts(facts)
+    if not parts:
+        return
+    findings = _numbered_parts(conclusion['text'])
+    if findings and [p['heading'] for p in findings] == [p['heading'] for p in parts]:
+        conclusion['numbered_findings'] = [
+            dict(finding, facts=fact['body']) for fact, finding in zip(parts, findings)
+        ]
+    elif (parts[0]['heading'].lower().startswith('example')
+          and not _NUMBERED_HEADING.search(conclusion['text'] or '')):
+        # One answer covers all examples. Do not restate it as individual rulings.
+        question['numbered_examples'] = parts
+
+
+def _source_facts(metadata):
+    """Use only the opinion's Facts section. Text conversions can duplicate lists."""
+    section = metadata
+    for key in ('sections_dual', 'facts'):
+        if not isinstance(section, dict):
+            return ''
+        section = section.get(key)
+    if not isinstance(section, dict):
+        return ''
+    html = section.get('html')
+    if isinstance(html, str) and html.strip():
+        return BeautifulSoup(html, 'html.parser').get_text(' ', strip=True)
+    return section.get('text') or ''
 
 
 class QCViewMixin:
@@ -175,29 +270,32 @@ class QCViewMixin:
         # 201). Questions use entity_label strings like "Question_1",
         # "Question_101". Normalize keys to entity_label format so the
         # lookup matches.
+        board_labels = {
+            q.entity_label for q in questions
+            if (q.rdf_json_ld or {}).get('questionType', 'board_explicit') == 'board_explicit'
+        }
         conclusion_map: Dict[str, list] = {}
+        unlinked = []
         for conc in conclusions:
             rdf_data = conc.rdf_json_ld or {}
             answers = rdf_data.get('answersQuestions', []) or []
-            if not answers:
-                continue
             conc_label = conc.entity_label or ''
-            is_board = (
-                conc_label.startswith('Conclusion_')
-                and conc_label.replace('Conclusion_', '').isdigit()
-                and len(conc_label.replace('Conclusion_', '')) <= 2
-            )
-            primary_q = answers[0]
+            is_board = _is_board_conclusion(conc_label, rdf_data)
+            primary_q = answers[0] if answers else None
             key = f"Question_{primary_q}" if isinstance(primary_q, int) else str(primary_q)
-            conclusion_map.setdefault(key, []).append({
+            item = {
                 'id': conc.id,
                 'label': conc.entity_label,
-                'text': conc.entity_definition,
+                'text': conc.entity_definition or rdf_data.get('conclusionText', ''),
                 'conclusion_type': 'board' if is_board else 'analytical',
                 'cited_provisions': rdf_data.get('citedProvisions', []),
                 'also_answers': [a for a in answers[1:] if a != primary_q],
                 'resolution': resolution_by_canon.get(canon_by_conc_id.get(conc.id, '')),
-            })
+            }
+            if is_board and key not in board_labels:
+                unlinked.append(dict(item, has_target=bool(answers)))
+            elif answers:
+                conclusion_map.setdefault(key, []).append(item)
 
         # Secondary linkages: conclusions whose answersQuestions cites this
         # question after its primary target. The primary-only conclusion_map
@@ -212,7 +310,8 @@ class QCViewMixin:
                 key = f"Question_{a}" if isinstance(a, int) else str(a)
                 secondary_map.setdefault(key, []).append({
                     'label': conc.entity_label,
-                    'text': conc.entity_definition,
+                    'text': conc.entity_definition or rdf_data.get('conclusionText', ''),
+                    'is_board': _is_board_conclusion(conc.entity_label or '', rdf_data),
                 })
 
         formatted = []
@@ -248,6 +347,19 @@ class QCViewMixin:
         # type-grouped analytical section (cross_cutting key kept for the
         # template contract).
         board_questions = [q for q in formatted if q['question_type'] == 'board_explicit']
+        for board_question in board_questions:
+            _order_board_answers(board_question)
+        unlinked = _place_board_conclusions(board_questions, unlinked)
+        if len(board_questions) == 1 and not unlinked:
+            question = board_questions[0]
+            answers = [c for c in question['linked_conclusions'] if c['conclusion_type'] == 'board']
+            if len(answers) == 1 and (
+                _NUMBERED_HEADING.match((answers[0]['text'] or '').lstrip())
+                or re.search(r'\b(?:examples|types described)\b', question['question_text'] or '', re.I)
+            ):
+                document = db.session.get(Document, case_id)
+                if document:
+                    _add_numbered_facts(question, answers[0], _source_facts(document.doc_metadata))
         board_numbers = {q['number'] for q in board_questions}
         analytical_by_parent: Dict[str, list] = {}
         theory_by_parent: Dict[str, list] = {}
@@ -269,6 +381,7 @@ class QCViewMixin:
             'count': len(formatted),
             'questions': formatted,
             'board_questions': board_questions,
+            'unlinked_board_conclusions': unlinked,
             'analytical_by_parent': analytical_by_parent,
             'theory_by_parent': theory_by_parent,
             'cross_cutting': cross_cutting,

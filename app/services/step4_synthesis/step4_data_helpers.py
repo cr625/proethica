@@ -13,6 +13,7 @@ Transaction policy: does NOT commit. Callers own the transaction boundary.
 
 import json
 import logging
+import re
 import uuid
 from datetime import datetime
 from typing import Dict, List
@@ -77,15 +78,36 @@ def _classify_conclusion_type(text: str) -> str:
     """
     Classify conclusion type based on text content.
 
-    Returns: 'ethical', 'unethical', 'mixed', or 'recommendation'
+    Returns 'ethical', 'unethical', 'mixed', 'recommendation' or 'unclear'.
     """
-    text_lower = text.lower()
+    text_lower = text.strip().lower()
 
     # Check for mixed/partial conclusions
     if 'partly ethical' in text_lower or 'partly unethical' in text_lower:
         return 'mixed'
     if 'was not unethical' in text_lower and 'was unethical' in text_lower:
         return 'mixed'
+    if re.search(r'(?:^|,\s+)the answer is mixed\b', text_lower):
+        return 'mixed'
+
+    # Direct rulings can follow a clause giving the basis for the finding.
+    # Count negation in both the verb and the adjective.
+    if '?' not in text_lower:
+        rulings = re.findall(
+            r'(?:^|[.,]\s+)it ((?:is|was) (?:not )?|would (?:not )?be )(unethical|ethical) for\b',
+            text_lower,
+        )
+        outcomes = set()
+        for verb, finding in rulings:
+            if 'not ' in verb:
+                finding = 'ethical' if finding == 'unethical' else 'unethical'
+            outcomes.add(finding)
+        # Permission under stated conditions can accompany a finding that
+        # the actual conduct failed to satisfy those conditions.
+        if 'ethical' in outcomes and 'conduct was unethical' in text_lower:
+            return 'mixed'
+        if outcomes:
+            return 'mixed' if len(outcomes) > 1 else outcomes.pop()
 
     # Check for clear ethical determination
     if 'was not unethical' in text_lower or 'was ethical' in text_lower:
@@ -101,6 +123,47 @@ def _classify_conclusion_type(text: str) -> str:
         return 'recommendation'
 
     return 'unclear'
+
+
+def _classify_board_ruling(text: str) -> str:
+    """Read express findings across all parts of a Board answer in the flow."""
+    statement = ' '.join(text.lower().split())
+    if '?' in statement:
+        return 'unclear'
+    if re.search(r'\bviolated the spirit\b.*\bevidence does not prove\b', statement):
+        return 'mixed'
+
+    # A ruling can address several situations in a single answer. Keep both
+    # outcomes even when the first finding contains a double negative.
+    allowed = re.search(
+        r'\b(?:was|were|is|are|would be) (?:not unethical|consistent with the (?:nspe )?code'
+        r'|not in violation of the code)\b'
+        r'|\b(?:acted ethically|did not violate the code|imprudent but not unethical'
+        r'|fulfilled (?:his |her |their )?ethical obligations?|is free to pursue'
+        r'|there does not appear to be a conflict|should not present any clear or apparent conflict'
+        r'|does not believe there is any clear ethical prohibition'
+        r'|satisfies [^.;]+ obligation to protect)\b',
+        statement,
+    )
+    disallowed = re.search(
+        r'\b(?:was|were|is|are|became|would be|would have been) '
+        r'(?:(?:therefore |consequently )?unethical|not ethical|not consistent with the (?:nspe )?code'
+        r'|(?:a |in )violation of the code)\b'
+        r'|\b(?:acted unethically|did not act ethically|would not have been ethical'
+        r'|did not fulfill (?:his |her |their )?ethical obligations?|therefore not ethical'
+        r'|would unethical for)\b',
+        statement,
+    )
+    if allowed and disallowed:
+        return 'mixed'
+    result = _classify_conclusion_type(text)
+    if result == 'mixed':
+        return result
+    if allowed:
+        return 'ethical'
+    if disallowed:
+        return 'unethical'
+    return result
 
 
 def _count_conclusion_types(conclusions: list) -> dict:

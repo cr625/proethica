@@ -1123,8 +1123,7 @@
                                             <div class="d-flex align-items-start">
                                                 <span class="qc-conclusion-arrow"><i class="bi bi-arrow-return-right"></i></span>
                                                 <div>
-                                                    <span class="badge bg-success me-1" style="font-size: 0.65rem;">Board conclusion</span>
-                                                    <span class="small">{{ c.text }}</span>
+                                                    {% include 'shared/synthviews/_board_answer.html' %}
                                                     {% if c.cited_provisions %}
                                                     <div class="mt-1">
                                                         {% for prov in c.cited_provisions %}
@@ -1144,7 +1143,7 @@
                                         </div>
                                         {% endfor %}
                                         {% else %}
-                                        <p class="small text-muted fst-italic mb-2">The Board did not provide a conclusion specific to this question. The Discussion section in the Wrap-up step covers the Board&rsquo;s reasoning across all questions.</p>
+                                        <p class="small text-muted fst-italic mb-2">No Board conclusion is linked to this question.</p>
                                         {% endif %}
 
                                         {# Analytical sub-questions, each paired with its own
@@ -1229,6 +1228,9 @@
                             {% else %}
                             <p class="text-muted">No questions extracted for this case.</p>
                             {% endif %}
+                            {% with conclusions=views.qc.unlinked_board_conclusions %}
+                              {% include 'shared/synthviews/_unlinked_conclusions.html' %}
+                            {% endwith %}
                         </div>
                     </div>
                     {{ likert_block('Q&C', QC_ITEMS, existing_eval, 'Rate how well this kind of view helped you understand the case.') }}

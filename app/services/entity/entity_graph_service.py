@@ -498,8 +498,9 @@ def build_qc_flow(case_id: int) -> dict:
     Returns dict with questions, conclusions, links, metadata, and success flag.
     """
     from app.services.step4_synthesis.step4_data_helpers import (
-        _classify_conclusion_type, _count_conclusion_types,
+        _classify_board_ruling, _classify_conclusion_type, _count_conclusion_types,
     )
+    from app.services.step4_synthesis.qc_refs import is_board_explicit
 
     case = Document.query.get_or_404(case_id)
 
@@ -541,7 +542,8 @@ def build_qc_flow(case_id: int) -> dict:
     for c in conclusions_query:
         rdf = c.rdf_json_ld or {}
         conclusion_text = rdf.get('conclusionText', c.entity_definition or '')
-        conclusion_type = _classify_conclusion_type(conclusion_text)
+        classify = _classify_board_ruling if is_board_explicit(rdf) else _classify_conclusion_type
+        conclusion_type = classify(conclusion_text)
 
         conclusions.append({
             'id': f"C{rdf.get('conclusionNumber', c.id)}",

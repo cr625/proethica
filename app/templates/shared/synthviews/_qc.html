@@ -5,12 +5,13 @@
 {% macro secondary_chips(q) %}
 {% if q.secondary_conclusions %}
 <div class="mt-1">
-  <span class="small text-muted me-1">Also discussed in:</span>
+  <span class="small text-muted me-1">Related conclusions</span>
   {% for sc in q.secondary_conclusions %}
+  {% set origin = 'Board' if sc.is_board else 'Analytical' %}
   <span class="badge bg-light text-dark border qc-secondary-chip" style="font-size: 0.6rem;" tabindex="0"
         data-bs-toggle="popover" data-bs-trigger="focus hover"
-        data-bs-title="{{ sc.label|replace('_', ' ') }}"
-        data-bs-content="{{ sc.text|escape }}">{{ sc.label|replace('Conclusion_', 'C') }}</span>
+        data-bs-title="{{ origin }} {{ sc.label|replace('_', ' ') }}"
+        data-bs-content="{{ sc.text|escape }}">{{ origin }} {{ sc.label|replace('Conclusion_', 'C') }}</span>
   {% endfor %}
 </div>
 {% endif %}
@@ -19,7 +20,7 @@
 {% if c.resolution and (c.resolution.weighing_process or c.resolution.resolution_narrative) %}
 {% set res = c.resolution %}
 <div class="qc-resolution mt-2 small">
-  <span class="qc-resolution-label"><i class="bi bi-arrow-left-right me-1"></i>Resolved by:</span>
+  <span class="qc-resolution-label"><i class="bi bi-arrow-left-right me-1"></i>ProEthica analysis</span>
   {{ res.weighing_process or res.resolution_narrative }}
   {% if res.confidence %}<span class="text-muted">(confidence {{ '%.2f'|format(res.confidence) }})</span>{% endif %}
   <div class="mt-1">
@@ -80,8 +81,7 @@
           <div class="d-flex align-items-start">
             <span class="qc-conclusion-arrow"><i class="bi bi-arrow-return-right"></i></span>
             <div>
-              <span class="badge bg-success me-1" style="font-size: 0.65rem;">Board conclusion</span>
-              <span class="small">{{ c.text }}</span>
+              {% include 'shared/synthviews/_board_answer.html' %}
               {% if c.cited_provisions %}
               <div class="mt-1">
                 {% for prov in c.cited_provisions %}
@@ -100,7 +100,7 @@
         </div>
         {% endfor %}
         {% else %}
-        <p class="small text-muted fst-italic mb-2">The Board did not provide a conclusion specific to this question. The Discussion section covers the Board&rsquo;s reasoning across all questions.</p>
+        <p class="small text-muted fst-italic mb-2">No Board conclusion is linked to this question.</p>
         {% endif %}
         {{ secondary_chips(bq) }}
         {% if all_subs %}
@@ -177,4 +177,7 @@
 {% else %}
   <p class="text-muted mb-0">No questions extracted for this case.</p>
 {% endif %}
+{% with conclusions=view.unlinked_board_conclusions %}
+  {% include 'shared/synthviews/_unlinked_conclusions.html' %}
+{% endwith %}
 </div>

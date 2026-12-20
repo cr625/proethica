@@ -1,0 +1,11 @@
+{% if conclusions %}
+<section class="qc-unlinked mt-3">
+  <h6>Board conclusions without a question link</h6>
+  {% for c in conclusions %}
+  <div class="qc-conclusion">
+    <span class="badge bg-success me-1">Board conclusion</span>
+    <span class="small">{{ c.text }}</span>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
