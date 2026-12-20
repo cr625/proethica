@@ -4,6 +4,10 @@ ProEthica is a research prototype, and the case data are revised as the extracti
 
 ## 2026-12-20
 
+**Board questions and conclusions.** Each case pairs the Board’s questions with its conclusions and identifies ProEthica’s analysis separately. In Case 04-11, each of the four findings appears with the facts of that situation. In Case 75-5, two examples of personal misconduct share one conclusion.
+
+**Decisions.** The decision cards and narratives now reflect corrections to the options attributed to the Board in 50 cases. The flow graph distinguishes findings that reach different outcomes within a single answer.
+
 **Class definitions.** The definition of a class of the extended ontology states what the class covers and no longer describes the case in which the class was first identified. Of the 583 definitions, 471 were restated, most of them because they described that case or were narrower than the name of the class and the individuals of other cases that it types. A class shows its definition alone, without the wording that single cases gave it. [Ontology Integration](admin-guide/ontology-integration.md#ontology-layers)
 
 **Constraints and obligations.** The case data often record one requirement of an agent in two forms: as an obligation, and as a constraint that prohibits the contrary conduct. `prohibitionFormOf` links such a constraint to the obligation of the same agent. `boundsObligation` links a constraint to an obligation of the same agent whose scope, time, trigger or manner it states. The core ontology (`proethica-core` 2.11.0) defines both relations, and 97 cases record 241 such links. [Ontology Properties](concepts/ontology-properties.md#normative-relations)
