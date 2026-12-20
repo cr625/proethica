@@ -12,6 +12,12 @@ Grounds the Step-4 analysis records that would otherwise commit as islands:
                        alignsWithConclusion / involvesObligation /
                        involvesAction / involvesConstraint / decidedByAgent
 
+A decision point whose obligation, constraint or role slot carries a label
+and no reference (the rows of extractions before the Step-4 parser resolved
+labels, 2026-10-17) is linked by that label: the exact rdfs:label of ONE
+committed individual of the category. A duty named in the slot of the other
+form follows the parser's rule for stored references.
+
 The synthesis store keys questions and conclusions POSITIONALLY
 (case-<id>#Q<k> / #C<k> = the k-th row of the unordered enumeration in
 step4_synthesis_service._load-style queries). Resolution is therefore
@@ -62,6 +68,22 @@ _APPLIES_CATEGORIES = {
     "constraint": "Constraint", "action": "Action", "event": "Event",
     "agent": "Agent",
 }
+
+
+class LabelSource(str):
+    """Source description of an edge resolved by the label the store carries
+    for a slot without a stored reference: the label itself. A str, so
+    callers that read the source as text are unaffected; the applier words
+    the derivation record by it."""
+
+
+_STORE_COMMENT = ("property={pred}; deterministic resolution from the Step-4 "
+                  "synthesis store (positional key, text-verified where carried, "
+                  "endpoint existence- and type-checked; no embedding or LLM)")
+_LABEL_COMMENT = ("property={pred}; deterministic resolution of the label the "
+                  "Step-4 synthesis store carries for this slot, which holds no "
+                  "reference: the exact rdfs:label of one committed individual of "
+                  "the category (endpoint type-checked; no embedding or LLM)")
 
 _POS = re.compile(r"#([QC])(\d+)$")
 _DIRECT = re.compile(r"#(Question|Conclusion)_(\d+)$")
@@ -133,6 +155,32 @@ def build_expectations(case_id: int, g: Graph) -> Tuple[List[Tuple], List[str]]:
                     out.setdefault(_norm_text(str(o)), s)
             _cat_label_cache[cat] = out
         return _cat_label_cache[cat]
+
+    _label_bearers: Dict[str, Dict[str, List[URIRef]]] = {}
+
+    def by_exact_label(lbl: str, cats: Tuple[str, ...]):
+        """(target, category, error) for a label of the store: the one
+        committed individual of the first category of ``cats`` that carries it
+        as its rdfs:label (whitespace-normalized, case kept). (None, None,
+        None) when no category knows the label; an error, and no target, when
+        the category that knows it holds more than one bearer -- a guess
+        between two individuals is worse than a recorded miss."""
+        for cat in cats:
+            if cat not in _label_bearers:
+                index: Dict[str, List[URIRef]] = {}
+                for s in sorted(core_sets[cat], key=str):
+                    for o in g.objects(s, RDFS_NS.label):
+                        bearers = index.setdefault(_norm_text(str(o)), [])
+                        if s not in bearers:
+                            bearers.append(s)
+                _label_bearers[cat] = index
+            bearers = _label_bearers[cat].get(lbl) or []
+            if len(bearers) == 1:
+                return bearers[0], cat, None
+            if bearers:
+                return None, None, (f"label {lbl!r} is carried by {len(bearers)} "
+                                    f"committed {cat} individuals")
+        return None, None, None
 
     q_by_num = {int((r.rdf_json_ld or {}).get("questionNumber")): (r.rdf_json_ld or {})
                 for r in q_rows if (r.rdf_json_ld or {}).get("questionNumber")}
@@ -299,11 +347,46 @@ def build_expectations(case_id: int, g: Graph) -> Tuple[List[Tuple], List[str]]:
             else:
                 edges.append((subj, "alignsWithConclusion", tgt,
                               d["aligned_conclusion_uri"]))
-        for key, pred, cat in (("obligation_uri", "involvesObligation", "Obligation"),
-                               ("role_uri", "decidedByAgent", "Agent"),
-                               ("constraint_uri", "involvesConstraint", "Constraint")):
+        # Edges resolved by label wait until the stored references of the
+        # point are in: a reference is the stronger source, so an edge both
+        # paths yield keeps the derivation record of the reference.
+        by_label: List[Tuple[str, URIRef, LabelSource]] = []
+
+        def slot_label(lkey: str) -> str:
+            v = d.get(lkey)
+            return _norm_text(v) if isinstance(v, str) else ""
+
+        no_constraint_slot = not (d.get("constraint_uri") or slot_label("constraint_label"))
+        for key, lkey, pred, cat in (
+                ("obligation_uri", "obligation_label", "involvesObligation", "Obligation"),
+                ("role_uri", "role_label", "decidedByAgent", "Agent"),
+                ("constraint_uri", "constraint_label", "involvesConstraint", "Constraint")):
             raw = d.get(key) or ""
             if not raw:
+                # No reference stored: the label, when it is the exact label
+                # of one committed individual. A label that names nothing is
+                # free text of the synthesis and no miss.
+                lbl = slot_label(lkey)
+                if not lbl:
+                    continue
+                order = {"Obligation": ("Obligation", "Constraint"),
+                         "Constraint": ("Constraint", "Obligation"),
+                         "Agent": ("Agent",)}[cat]
+                tgt, found, err = by_exact_label(lbl, order)
+                if err:
+                    misses.append(f"DP {fid}: {pred}: {err}")
+                elif tgt is None:
+                    pass
+                elif found == cat:
+                    by_label.append((pred, tgt, LabelSource(lbl)))
+                elif found == "Obligation":
+                    # An Obligation named in the constraint slot is a second
+                    # obligation of the point (resolve_normative_slots).
+                    by_label.append(("involvesObligation", tgt, LabelSource(lbl)))
+                elif no_constraint_slot:
+                    # A Constraint named in the obligation slot takes the
+                    # constraint slot when that slot is empty (same rule).
+                    by_label.append(("involvesConstraint", tgt, LabelSource(lbl)))
                 continue
             if cat == "Agent":
                 tgt = _resolve_agent_ref(case_ns, raw, core_sets[cat])
@@ -338,6 +421,11 @@ def build_expectations(case_id: int, g: Graph) -> Tuple[List[Tuple], List[str]]:
                 misses.append(f"DP {fid}: involvesAction: {aref!r} not a committed Action")
                 continue
             edges.append((subj, "involvesAction", tgt, aref))
+        emitted = {(p, o) for s, p, o, _ in edges if s == subj}
+        for pred, tgt, src in by_label:
+            if (pred, tgt) not in emitted:
+                emitted.add((pred, tgt))
+                edges.append((subj, pred, tgt, src))
 
     return edges, misses
 
@@ -389,12 +477,10 @@ def apply_analysis_record_edges(case_id: int, ttl_path,
             present += 1
             continue
         g.add((subj, CASES[pred], obj))
+        comment = _LABEL_COMMENT if isinstance(src, LabelSource) else _STORE_COMMENT
         emit_edge_prov(
             g, case_id, "analysis_edge_provenance_", pred, subj, obj, src,
-            f"Analysis-record edge ({pred})",
-            f"property={pred}; deterministic resolution from the Step-4 "
-            "synthesis store (positional key, text-verified where carried, "
-            "endpoint existence- and type-checked; no embedding or LLM)")
+            f"Analysis-record edge ({pred})", comment.format(pred=pred))
         added += 1
         by_pred[pred] = by_pred.get(pred, 0) + 1
     if write_back and added:
