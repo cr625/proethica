@@ -349,14 +349,16 @@ class TestSearchEntitiesIntegration:
         # individuals the NSPE concept 'Faithful Agency' can rank above
         # FaithfulAgentObligation, which is equally on-point domain content.
         # The invariants: the top hit
-        # is domain and about faithful agency, and the obligation is still a
-        # top-3 LEXICAL hit despite the plural query.
+        # is domain and about faithful agency, and the obligation is among the
+        # first three LEXICAL hits despite the plural query. Semantic hits and
+        # other classes that name faithful agency (FaithfulAgentLimitConstraint)
+        # may rank beside it, so the position among all results is not fixed.
         results = self._results('Faithful Agents')
         assert results
         assert results[0]['is_domain']
         assert 'faithful' in results[0]['label'].lower()
-        top3 = results[:3]
-        assert any(r['label'] == 'Faithful Agent Obligation' and r['lexical'] for r in top3)
+        lexical = [r for r in results if r['lexical']]
+        assert any(r['label'] == 'Faithful Agent Obligation' for r in lexical[:3])
 
     def test_default_lane_is_domain_only(self):
         results = self._results('Faithful Agents')

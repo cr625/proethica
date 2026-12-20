@@ -397,7 +397,7 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
     ) -> List[DefeasibilityEdge]:
         """Drop a competesWith or prevailsOver edge between two obligations whose
         parties are both known and share none: the two relations link duties of
-        the same agent (proethica-core v2.10.25), and a conflict between the
+        the same agent (proethica-core), and a conflict between the
         duties of two parties is not one of them. The test is that of the SHACL
         rule CompetingObligationsSameAgentShape; a pair with an unknown party is
         kept and left to that rule. A defeasibleUnder edge that loses its
@@ -453,7 +453,7 @@ class DefeasibilityEdgeExtractor(StreamingEdgeExtractor):
         """Joint-emission invariant.
 
         defeasibleUnder links the DEFEATED obligation of a prevailsOver edge to
-        the State under which it yields (proethica-core v2.10.25), so a
+        the State under which it yields (proethica-core), so a
         defeasibleUnder edge is kept only when a prevailsOver edge of the same
         extraction has its subject as object: the test of the SHACL rule
         DefeasibleSubjectIsDefeatedShape. An obligation that only competes has

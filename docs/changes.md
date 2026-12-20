@@ -2,6 +2,12 @@
 
 ProEthica is a research prototype, and the case data are revised as the extraction improves. This page lists the revisions that change what the case pages show, newest first. Figures and examples in publications show the data at the time of writing; each **Obligation Conflicts** page gives the date of the case data it shows.
 
+## 2026-12-20
+
+**Class definitions.** The definition of a class of the extended ontology states what the class covers and no longer describes the case in which the class was first identified. Of the 583 definitions, 471 were restated, most of them because they described that case or were narrower than the name of the class and the individuals of other cases that it types. A class shows its definition alone, without the wording that single cases gave it. [Ontology Integration](admin-guide/ontology-integration.md#ontology-layers)
+
+**Constraints and obligations.** The case data often record one requirement of an agent in two forms: as an obligation, and as a constraint that prohibits the contrary conduct. `prohibitionFormOf` links such a constraint to the obligation of the same agent. `boundsObligation` links a constraint to an obligation of the same agent whose scope, time, trigger or manner it states. The core ontology (`proethica-core` 2.11.0) defines both relations, and 97 cases record 241 such links. [Ontology Properties](concepts/ontology-properties.md#normative-relations)
+
 ## 2026-12-19
 
 **Resolved without defeat.** This section of an **Obligation Conflicts** page shows a resolution in which the Board limits the scope of one obligation so that another obligation of the same agent applies. Each card names both obligations and quotes the sentence of the opinion on which the resolution rests. A case shows the page only when it records such a resolution or a conflict between obligations. [Defeasibility View](viewing/defeasibility.md)

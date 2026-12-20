@@ -12,8 +12,9 @@ The tables use the local names of properties. In OntServe, `proeth-core:` denote
 | Obligation | `derivedFromPrinciple`, `requiresCapability` | Principle, Capability respectively |
 | Action | `guidedByPrinciple` | Principle |
 | Action | `fulfillsObligation`, `violatesObligation` or `raisesObligation` | The duty fulfilled, breached or brought into play |
+| Constraint | `prohibitionFormOf`, `boundsObligation` | An Obligation of the same agent: the duty that states the same requirement, or the duty whose scope, time, trigger or manner the Constraint states |
 
-The last three properties are pairwise disjoint. For a particular Action and Obligation, at most one can hold. An Action can fulfill one duty and raise another.
+The three Action properties are pairwise disjoint. For a particular Action and Obligation, at most one can hold. An Action can fulfill one duty and raise another.
 
 ## Actor relations
 
