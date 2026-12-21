@@ -90,7 +90,7 @@ def test_reader_preserves_findings_and_analysis_and_filters_generated_references
     question = dict(
         number="Question_1", question_text="Original question",
         linked_conclusions=[dict(conclusion_type="board", text="Original answer",
-                                 resolution=dict(weighing_process="Reviewed analysis"))],
+                                 resolution=dict(weighing_process="Reviewed analysis", confidence=0.85))],
         secondary_conclusions=[dict(is_board=True, label="Conclusion_2", text="Board reference"),
                                dict(is_board=False, label="Conclusion_102", text="Generated reference")],
     )
@@ -100,7 +100,8 @@ def test_reader_preserves_findings_and_analysis_and_filters_generated_references
     reader = template.render(view=view, show_generated=False)
     research = template.render(view=view, show_generated=True)
     assert template.render(view=view) == reader
-    for text in ("Original question", "Original answer", "Reviewed analysis", "Board reference", "Unlinked finding"):
+    for text in ("Original question", "Original answer", "Reviewed analysis", "original extraction confidence 0.85",
+                 "Board reference", "Unlinked finding"):
         assert text in reader and text in research
     for text in ("Generated question", "Generated answer", "Generated reference", "Separate question", "qc-sub-toggle"):
         assert text not in reader and text in research

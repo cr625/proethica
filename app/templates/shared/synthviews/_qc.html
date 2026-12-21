@@ -24,7 +24,7 @@
 <div class="qc-resolution mt-2 small">
   <span class="qc-resolution-label"><i class="bi bi-arrow-left-right me-1"></i>ProEthica analysis</span>
   {{ res.weighing_process or res.resolution_narrative }}
-  {% if res.confidence %}<span class="text-muted">(confidence {{ '%.2f'|format(res.confidence) }})</span>{% endif %}
+  {% if res.confidence is number %}<span class="text-muted">(original extraction confidence {{ '%.2f'|format(res.confidence) }})</span>{% endif %}
   <div class="mt-1">
     {% for prov in res.cited_provisions %}
     {% set prov_text = view.provision_text_lookup.get(prov, '') %}
