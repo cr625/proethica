@@ -16,6 +16,7 @@ from datetime import datetime
 from typing import Dict, List, Tuple
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
+from app.services.entity.temporal_labels import temporal_labels
 from app.services.step4_synthesis.qc_entity_storage import make_question_storage, make_conclusion_storage
 from app.utils.llm_utils import get_llm_client
 
@@ -235,6 +236,7 @@ def build_entity_graph(case_id: int, show_type_hubs: bool = False, *, board_only
         TemporaryRDFStorage.case_id == case_id,
         TemporaryRDFStorage.storage_type == 'individual'
     ).all()
+    entities = [e for e in entities if not e.withdrawn_temporal_relation]
 
     nodes = []
     node_ids = set()
@@ -447,6 +449,17 @@ def build_entity_graph(case_id: int, show_type_hubs: bool = False, *, board_only
             and is_board_record(row.entity_label, row.rdf_json_ld, kinds[row.extraction_type])
         }
         nodes, edges = _board_graph(nodes, edges, board_ids)
+
+    # Resolve edges under the saved names before changing text for readers.
+    preferred = temporal_labels(entities)
+    if preferred:
+        for node in nodes:
+            if node['type'] == 'temporal_dynamics_enhanced':
+                original = node['label']
+                if original in preferred:
+                    node['label'] = preferred[original]
+                    if node.get('definition') == original:
+                        node['definition'] = preferred[original]
 
     # Optional type hub nodes
     if show_type_hubs:

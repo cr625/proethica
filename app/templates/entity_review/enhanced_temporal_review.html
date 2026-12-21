@@ -265,6 +265,7 @@
                             </div>
                             {% endif %}
 
+                            {% if action.within_competence is boolean %}
                             <div class="mt-2">
                                 <small class="text-muted">
                                     <strong>Within Competence:</strong>
@@ -276,6 +277,7 @@
                                 </small>
                             </div>
 
+                            {% endif %}
                             {{ field_classification(action.field_groups) }}
 
                             <details class="mt-3">

@@ -99,6 +99,23 @@ class TemporaryRDFStorage(db.Model):
     # Relationships
     case = db.relationship('Document', backref='temporary_rdf_entities', lazy=True)
 
+    @property
+    def withdrawn_temporal_relation(self):
+        """Only omit a reviewed relation when its saved endpoints still match."""
+        if self.is_selected or self.is_published or self.extraction_type != 'temporal_dynamics_enhanced':
+            return False
+        data = self.rdf_json_ld or {}
+        keys = {
+            'proeth:CausalChain': ('proeth:cause', 'proeth:effect'),
+            'proeth:TemporalRelation': ('proeth:fromEntity', 'proeth:toEntity'),
+        }.get(data.get('@type')) if isinstance(data.get('@type'), str) else None
+        if not keys:
+            return False
+        retired = (self.provenance_metadata or {}).get('withdrawn_relation')
+        return bool(isinstance(retired, dict) and retired.get('case_id') == self.case_id
+                    and retired.get('row') == self.id and retired.get('evidence')
+                    and retired.get('endpoints') == [data.get(k) for k in keys])
+
     @staticmethod
     def compute_content_hash(uri: str, label: str = None, definition: str = None) -> str:
         """Compute SHA-256 content hash for entity version comparison.

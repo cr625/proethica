@@ -4,6 +4,7 @@ from datetime import datetime
 
 from flask import render_template, request, jsonify, redirect, url_for, flash
 from app.models import Document, db, TemporaryRDFStorage
+from app.services.entity.temporal_labels import temporal_labels
 from app.services.entity.case_entity_storage_service import CaseEntityStorageService
 from app.services.extraction.field_classification import group_properties
 from app.utils.environment_auth import (
@@ -185,7 +186,10 @@ def register_ontserve_extraction_ops(bp):
             causal_chains = []
             timeline = None
 
+            preferred = temporal_labels(temporal_entities)
             for entity in temporal_entities:
+                if entity.withdrawn_temporal_relation:
+                    continue
                 entity_dict = entity.to_dict()
                 rdf_data = entity.rdf_json_ld or {}
                 entity_type = rdf_data.get('@type', '')
@@ -201,7 +205,7 @@ def register_ontserve_extraction_ops(bp):
                     actions.append({
                         'field_groups': group_properties(rdf_data),
                         'id': entity.id,
-                        'label': entity.entity_label,
+                        'label': preferred.get(entity.entity_label, entity.entity_label),
                         'uri': entity.entity_uri,
                         'description': rdf_data.get('proeth:description', ''),
                         'agent': rdf_data.get('proeth:hasAgent', ''),
@@ -215,7 +219,7 @@ def register_ontserve_extraction_ops(bp):
                         'violates_obligation': rdf_data.get('proeth:violatesObligation', []),
                         'raises_obligation': rdf_data.get('proeth:raisesObligation', []),
                         'guided_by_principle': rdf_data.get('proeth:guidedByPrinciple', []),
-                        'within_competence': rdf_data.get('proeth:withinCompetence', False),
+                        'within_competence': rdf_data.get('proeth:withinCompetence'),
                         'requires_capability': rdf_data.get('proeth:requiresCapability', []),
                         # Event Calculus fluent transitions: the States this action brings
                         # into / takes out of holding (committed as proeth-core:initiates /
@@ -243,7 +247,7 @@ def register_ontserve_extraction_ops(bp):
                     events.append({
                         'field_groups': group_properties(rdf_data),
                         'id': entity.id,
-                        'label': entity.entity_label,
+                        'label': preferred.get(entity.entity_label, entity.entity_label),
                         'uri': entity.entity_uri,
                         'description': rdf_data.get('proeth:description', ''),
                         'temporal_marker': rdf_data.get('proeth:temporalMarker', ''),
@@ -263,11 +267,15 @@ def register_ontserve_extraction_ops(bp):
                     })
 
                 elif 'CausalChain' in entity_type:
+                    shown = dict(rdf_data)
+                    for key in ('proeth:cause', 'proeth:effect'):
+                        if isinstance(shown.get(key), str):
+                            shown[key] = preferred.get(shown[key], shown[key])
                     causal_chains.append({
-                        'field_groups': group_properties(rdf_data),
+                        'field_groups': group_properties(shown),
                         'id': entity.id,
-                        'cause': rdf_data.get('proeth:cause', ''),
-                        'effect': rdf_data.get('proeth:effect', ''),
+                        'cause': shown.get('proeth:cause', ''),
+                        'effect': shown.get('proeth:effect', ''),
                         'causal_language': rdf_data.get('proeth:causalLanguage', ''),
                         'necessary_factors': rdf_data.get('proeth:necessaryFactors', []),
                         'sufficient_factors': rdf_data.get('proeth:sufficientFactors', []),

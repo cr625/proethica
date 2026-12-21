@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 from app.models import TemporaryRDFStorage
+from app.services.entity.temporal_labels import temporal_labels
 
 from .text_helpers import _CITATION_RE, _match_tokens
 
@@ -54,6 +55,7 @@ class TimelineViewMixin:
 
         temporal_entries = sorted(temporal_entries, key=_temporal_sort_key)
 
+        preferred = temporal_labels(temporal_entries)
         entries = []
         causal_flow = []
 
@@ -110,7 +112,7 @@ class TimelineViewMixin:
             entry = {
                 'sequence': seq,
                 'kind': kind,
-                'label': row.entity_label,
+                'label': preferred.get(row.entity_label, row.entity_label),
                 'entity_iri': entry_iri,
                 'fragment': _uri_fragment(entry_iri),
                 'temporal_marker': rdf.get('proeth:temporalMarker', ''),
@@ -262,8 +264,9 @@ class TimelineViewMixin:
                 for node, other, direction in ((fe, te, allen), (te, fe, f'{allen} (inverse)')):
                     entry = frag_to_entry.get(_uri_fragment(str(node)))
                     if entry is not None:
+                        other_label = _label(other)
                         entry['temporal_relations'].append({
-                            'relation': direction, 'other': _label(other),
+                            'relation': direction, 'other': preferred.get(other_label, other_label),
                             'evidence': evidence[:300]})
         except Exception:  # noqa: BLE001 - enrichment must not break the view
             import logging

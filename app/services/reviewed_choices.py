@@ -95,6 +95,7 @@ def narrative_for_display(prompt, *, include_moments=True):
         opening = edit.get('opening_context')
         if isinstance(opening, str) and opening.strip() and isinstance(data.get('scenario_seeds'), dict):
             data['scenario_seeds']['opening_context'] = opening
+        _reviewed_facts(data, elements, edit)
         if include_moments:
             _review_unresolved_moments(elements, edit.get('decision_moments'))
     moments = elements.get('decision_moments')
@@ -105,6 +106,45 @@ def narrative_for_display(prompt, *, include_moments=True):
         ).all()
         elements['decision_moments'] = with_reviewed_choices(moments, rows, prompt.id, moment=True)
     return data
+
+
+def _reviewed_facts(data, elements, edit):
+    """Apply only fields tied to this saved response, preserving the Board material."""
+    profiles = edit.get('character_facts')
+    characters = elements.get('characters')
+    if isinstance(profiles, dict) and isinstance(characters, list):
+        uris = Counter(c.get('uri') for c in characters if isinstance(c, dict)
+                       and isinstance(c.get('uri'), str))
+        for c in characters:
+            if not isinstance(c, dict) or not isinstance(c.get('uri'), str):
+                continue
+            profile = profiles.get(c['uri'])
+            if uris[c['uri']] != 1 or not isinstance(profile, dict):
+                continue
+            # A reviewed title must also identify the original character by name.
+            title = profile.get('reviewed_label')
+            if (isinstance(title, dict) and isinstance(c.get('label'), str)
+                    and c['label'].strip() and title.get('original') == c['label']
+                    and isinstance(title.get('text'), str) and title['text'].strip()):
+                c['label'] = title['text'].strip()
+            for key in ('professional_position', 'ethical_stance'):
+                if isinstance(profile.get(key), str):
+                    c[key] = profile[key]
+            if profile.get('motivations') == []:
+                c['motivations'] = []
+    takeaways = edit.get('key_takeaways')
+    if (isinstance(data.get('insights'), dict) and isinstance(takeaways, list)
+            and takeaways and all(isinstance(t, str) and t.strip() for t in takeaways)):
+        data['insights']['key_takeaways'] = list(takeaways)
+    # A state established by a later event cannot be an opening condition.
+    exclude = edit.get('exclude_opening_states')
+    if isinstance(exclude, list) and all(isinstance(uri, str) and uri for uri in exclude):
+        for container, key in ((elements.get('setting'), 'initial_states'),
+                               (data.get('timeline'), 'initial_fluents')):
+            items = container.get(key) if isinstance(container, dict) else None
+            if isinstance(items, list):
+                container[key] = [item for item in items if not isinstance(item, dict)
+                                  or item.get('uri') not in exclude]
 
 
 def _review_unresolved_moments(elements, edits):
