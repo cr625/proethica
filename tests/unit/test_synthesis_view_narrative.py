@@ -297,6 +297,35 @@ def test_short_name_preserves_single_letter_disambiguator():
     assert short_names == ['City Engineer J', 'City Engineer R'], (
         f'Single-letter disambiguators must be preserved, got {short_names}'
     )
+    for card in grouped:
+        assert f'href="#{card["anchor"]}"' in view['opening_context_html']
+
+
+def test_opening_links_distinguish_firms_and_name_the_other_participant():
+    labels = ['Engineering Firm X Provider', 'Engineering Firm Y Provider', 'Engineer A Designer']
+    tension = _make_tension('Design responsibility', 'Confidentiality',
+                            affected_roles=[labels[0], labels[2]])
+    view = _build_view(
+        [_make_character(label) for label in labels],
+        [tension],
+        opening_context='Engineer A works for Engineering Firm X.',
+    )
+    cards = {c['short_name']: c for c in view['grouped_main_characters']}
+    assert set(cards) == {'Engineer A', 'Engineering Firm X'}
+    assert 'href="#char-engineering-firm-x"' in view['opening_context_html']
+    assert cards['Engineer A']['tensions'][0]['linked_main_shorts'] == ['Engineering Firm X']
+    assert cards['Engineering Firm X']['role_suffixes'] == ['Provider']
+
+
+def test_quoted_title_links_to_one_identifiable_card_only():
+    manager = _make_character('Transportation Engineer B Manager')
+    text = 'B has the title “Transportation Engineer.” A Transportation Engineer may review plans.'
+    view = _build_view([manager], [], text)
+    assert view['opening_context_html'].count('href="#char-transportation-engineer-b"') == 1
+    assert view['grouped_main_characters'][0]['short_name'] == 'Transportation Engineer B'
+    other = _make_character('Transportation Engineer C Manager')
+    ambiguous = _build_view([manager, other], [], text)
+    assert 'href=' not in ambiguous['opening_context_html']
 
 
 def test_character_tension_count_matches_visible_list():

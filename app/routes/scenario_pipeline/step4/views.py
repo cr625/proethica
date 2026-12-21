@@ -542,6 +542,7 @@ def register_view_routes(bp):
             # unpublished until the next commit. The study routes keep the
             # default published-only gate.
             synth_views = SynthesisViewBuilder(published_only=False).get_all_views(case_id)
+            from app.services.entity.board_links import board_links
 
             # Limit the reader's Flow payload only after computing the full
             # extraction inventory. Never drop a Board answer for a missing link.
@@ -633,6 +634,7 @@ def register_view_routes(bp):
                 'rich_analysis': rich_analysis,
                 'decision_points': decision_points_data,
                 'synth_views': synth_views,
+                'board_link_groups': board_links(case_id, synth_views.get('qc')),
                 'narrative_data': _load_narrative_for_review(case_id),
                 'temporal_timeline': _load_temporal_timeline(case_id, decision_points_data),
                 'entity_lookup': entity_lookup,

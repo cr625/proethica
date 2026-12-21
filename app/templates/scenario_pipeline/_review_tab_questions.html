@@ -14,5 +14,22 @@
         {% endif %}
         {% set view = synth_views.qc if synth_views else none %}
         {% include 'shared/synthviews/_qc.html' with context %}
+        {% if ontserve_web_url %}
+        {% for group in board_link_groups %}
+        <template data-qc-title="{{ group.title }}" data-qc-content="{{ group.content }}">
+            <ul class="list-unstyled mb-0">
+                {% for link in group.links %}
+                <li{% if not loop.first %} class="border-top mt-2 pt-2"{% endif %}>
+                    {% if link.case_link %}{{ link.text }} <a href="{{ ontserve_web_url.rstrip('/') }}{{ link.path }}">View Case</a>
+                    {% else %}
+                    <a href="{{ ontserve_web_url.rstrip('/') }}{{ link.path }}">{{ link.text }}</a>
+                    {% if link.target %}<small class="d-block text-body-secondary">{{ link.target }}</small>{% endif %}
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </template>
+        {% endfor %}
+        {% endif %}
     </div>
 </div>

@@ -4,7 +4,9 @@ ProEthica is a research prototype, and the case data are revised as the extracti
 
 ## 2026-12-21
 
-**Case facts and timelines.** We reviewed the facts, participants and sequence of events in 17 cases. In [Case 24-1](/scenario_pipeline/case/8/step4/review#timeline), Engineer L notified the client after further study of the runoff risk. In [Case 23-2](/scenario_pipeline/case/11/step4/review#timeline), the independent review found higher runoff. The Board asked Engineer R and the firm to check the calculations and acknowledge any error they confirmed.
+**Case facts and timelines.** We reviewed the facts, participants and sequence of events in 60 cases. In [Case 16-3](/scenario_pipeline/case/99/step4/review#timeline), Firm B missed the city’s deadline. The Board advised Engineer A to return the envelope unopened. The opinion leaves A’s response open. In [Case 63-5](/scenario_pipeline/case/103/step4/review#narrative), the city engineer could receive a design commission from the same city he advised.
+
+**Links to OntServe.** In [Q&C](/scenario_pipeline/case/184/step4/review#questions), select **Determinative facts** or **Determinative principles** under ProEthica’s analysis to follow the links to the case ontology. The Board’s text appears above the analysis.
 
 **Decisions.** We checked all 558 decisions in 120 cases against the Board’s opinions. A decision card marks a Board choice only when the Board selected one of the alternatives. In [Case 25-1](/scenario_pipeline/case/184/step4/review#decision-points), the Board permitted Engineer Z to participate to protect personnel or to decline on grounds of conscience. Both alternatives appear on the first card.
 

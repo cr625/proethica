@@ -91,3 +91,35 @@ def test_temporal_label_requires_matching_record_and_identifiers():
                        ('evidence', []), ('text', ' ')]:
         row.provenance_metadata = {'temporal_label': dict(edit, **{key: other})}
         assert temporal_labels([row]) == {}
+
+
+def test_evidence_caption_qualifies_event_without_retargeting_passage(monkeypatch):
+    from rdflib import Graph, Literal, Namespace, RDF, RDFS, SKOS
+    from rdflib.namespace import OWL
+    from app.services.entity import board_links
+
+    graph = Graph()
+    case = Namespace("http://proethica.org/ontology/case/12#")
+    graph.add((case.Pattern, board_links.RESOLVES, case.Conclusion_1))
+    graph.add((case.Discovery, RDF.type, OWL.NamedIndividual))
+    graph.add((case.Discovery, RDFS.label, Literal("Violation")))
+    graph.add((case.Discovery, SKOS.prefLabel, Literal("Possible Violation")))
+    item = dict(fragment="Discovery", label="Violation", anchor="fact-" + "c" * 16)
+    record = dict(basis=sha256(b"Answer\nAnalysis").hexdigest(), resolution="Pattern",
+                  facts={"A identified a risk.": item})
+    monkeypatch.setattr(board_links, "load_case_graph", lambda _: graph)
+    monkeypatch.setattr(board_links, "_review", lambda _: {"Conclusion_1": record})
+    res = dict(resolution_narrative="Analysis", determinative_facts=list(record["facts"]),
+               determinative_principles=[])
+    conclusion = dict(conclusion_type="board", label="Conclusion_1", text="Answer", resolution=res)
+    view = dict(board_questions=[dict(linked_conclusions=[conclusion])])
+
+    def link():
+        return board_links.board_links(12, view)[0]["links"][0]
+
+    assert link() == dict(text="A identified a risk.", target="Possible Violation", case_link=False,
+                          path="/entity/proethica-case-12/Discovery?view=case#" + item["anchor"])
+    graph.add((case.Discovery, SKOS.prefLabel, Literal("Other")))
+    assert link()["target"] == "Violation"
+    item["label"] = "Possible Violation"
+    assert link()["case_link"] and not link()["target"]

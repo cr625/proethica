@@ -63,8 +63,8 @@
 
     <div class="d-flex flex-wrap gap-3 mb-3 small">
         <span class="badge bg-light text-dark border">{{ summary.total_entities }} entities</span>
-        <span class="badge bg-light text-dark border"><i class="bi bi-play-circle me-1" style="color: #0d6efd;"></i>{{ summary.actions }} actions</span>
-        <span class="badge bg-light text-dark border"><i class="bi bi-lightning me-1" style="color: #dc3545;"></i>{{ summary.events }} events</span>
+        <span class="badge bg-light text-dark border"><i class="bi bi-play-circle me-1" style="color: #0d6efd;"></i>{{ summary.actions }} action{{ 's' if summary.actions != 1 }}</span>
+        <span class="badge bg-light text-dark border"><i class="bi bi-lightning me-1" style="color: #dc3545;"></i>{{ summary.events }} event{{ 's' if summary.events != 1 }}</span>
         <span class="badge bg-light text-dark border"><i class="bi bi-link-45deg me-1"></i>{{ summary.causal_chains }} causal chains</span>
         <span class="badge bg-light text-dark border"><i class="bi bi-arrow-left-right me-1"></i>{{ summary.allen_relations }} temporal relations</span>
     </div>

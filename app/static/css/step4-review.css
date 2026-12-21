@@ -703,3 +703,7 @@
 .d3-filter[data-pass="2"].active { background-color: #8b5cf6 !important; color: white !important; }
 .d3-filter[data-pass="3"].active { background-color: #14b8a6 !important; color: white !important; }
 .d3-filter[data-pass="4"].active { background-color: #64748b !important; color: white !important; }
+/* Keep long lists of supporting facts usable on a small screen. */
+#questions .qc-resolution-chip[role="button"] { cursor: pointer; }
+#questions .qc-link-popover { --bs-popover-max-width: min(24rem, calc(100vw - 1.5rem)); }
+#questions .qc-link-popover .popover-body { max-height: 48vh; overflow-y: auto; }

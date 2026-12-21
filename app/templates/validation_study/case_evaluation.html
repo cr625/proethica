@@ -967,8 +967,8 @@
                             {% if views.timeline.entries %}
                             <div class="d-flex flex-wrap gap-2 mb-2 small">
                                 <span class="badge bg-light text-dark border"><i class="bi bi-list-ol me-1"></i>{{ views.timeline.count }} sequenced</span>
-                                <span class="badge bg-light text-dark border"><i class="bi bi-person-walking me-1" style="color: #0d6efd;"></i>{{ views.timeline.action_count }} actions</span>
-                                <span class="badge bg-light text-dark border"><i class="bi bi-lightning me-1" style="color: #6f42c1;"></i>{{ views.timeline.event_count }} events</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-person-walking me-1" style="color: #0d6efd;"></i>{{ views.timeline.action_count }} action{{ 's' if views.timeline.action_count != 1 }}</span>
+                                <span class="badge bg-light text-dark border"><i class="bi bi-lightning me-1" style="color: #6f42c1;"></i>{{ views.timeline.event_count }} event{{ 's' if views.timeline.event_count != 1 }}</span>
                             </div>
 
                             <h5 class="mt-4 mb-3 pb-2 border-bottom d-flex align-items-center" style="color: #334155; font-weight: 600;">

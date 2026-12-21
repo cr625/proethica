@@ -17,6 +17,14 @@ from app.services.extraction.moral_intensity import JONES_DIMS, is_rated
 from .text_helpers import _CITATION_RE, _MATCH_STOPWORDS, _match_tokens
 
 
+def _split_character_label(label: str) -> tuple[str, str]:
+    """Split the card name from its role, retaining identifiers such as City Engineer J."""
+    parts = label.split()
+    has_initial = len(parts) >= 3 and len(parts[2]) == 1 and parts[2].isupper()
+    end = 3 if has_initial else 2
+    return ' '.join(parts[:end]), ' '.join(parts[end:])
+
+
 def _character_anchor(name: str) -> str:
     """Keep character links and Bootstrap collapse selectors in sync.
 
@@ -192,9 +200,9 @@ class NarrativeViewMixin:
         #   1. Exact match of role-label against character.label or character.role.
         #   2. Case-insensitive substring match between role-label and character labels.
         #   3. Fallback: scan the tension's entity1_label/entity2_label for the
-        #      character's short-name (first two words of label, e.g.,
+        #      character's short name on the card, such as
         #      "Engineer A" extracted from "Engineer A Environmental Engineering
-        #      Consultant"). The case-7 extraction often leaves
+        #      Consultant". The case-7 extraction often leaves
         #      affected_role_labels empty even when the tension's entity labels
         #      clearly name a character; the fallback rescues those.
         # If after all three passes nothing matches, the tension goes to
@@ -206,8 +214,7 @@ class NarrativeViewMixin:
                 if key:
                     char_lookup.setdefault(key.strip().lower(), ch.get('label') or key)
 
-        # Map each character's short-name (first 2 words of label) to the
-        # full label, for the entity-label scan fallback. Characters whose
+        # Map each card name to the full label for the entity-label scan. Characters whose
         # short-name is shared (e.g., four characters all starting "Engineer A")
         # all collect tensions that mention "Engineer A" in entity labels;
         # we accept that co-attribution because the extractor did not
@@ -217,9 +224,8 @@ class NarrativeViewMixin:
             label = (ch.get('label') or '').strip()
             if not label:
                 continue
-            words = label.split()
-            short = ' '.join(words[:2]).lower() if len(words) >= 2 else label.lower()
-            short_name_lookup.setdefault(short, []).append(label)
+            short, _ = _split_character_label(label)
+            short_name_lookup.setdefault(short.lower(), []).append(label)
 
         tensions_by_character: Dict[str, List[Dict[str, Any]]] = {
             ch['label']: [] for ch in characters if ch.get('label')
@@ -290,6 +296,23 @@ class NarrativeViewMixin:
         # agent's role-context rather than the raw label string so descriptive
         # role-derived labels (case 103) resolve to their clean Step-3 agents.
         timeline_main_labels = self._timeline_main_character_labels(case_id, characters)
+        # A title may appear in quotes with the person's initial elsewhere in the
+        # sentence. Link it only when a single card has that title.
+        title_cards: Dict[str, set[str]] = {}
+        for ch in characters:
+            name, _ = _split_character_label(ch.get('label') or '')
+            title = ' '.join(name.split()[:2])
+            title_cards.setdefault(title, set()).add(name)
+
+        def quoted_title_pattern(title: str) -> str:
+            return r'(?<=["“])' + re.escape(title) + r'(?=[.,]?["”])'
+
+        quoted_titles = {}
+        for title, names in title_cards.items():
+            if len(names) == 1 and title not in names:
+                if re.search(quoted_title_pattern(title), opening_context or ''):
+                    quoted_titles[next(iter(names))] = title
+
         main_short_names: set = set()
         main_short_name_order: Dict[str, int] = {}  # short-name -> first-occurrence index
         for idx, ch in enumerate(characters):
@@ -297,8 +320,10 @@ class NarrativeViewMixin:
             if not label:
                 ch['is_main'] = False
                 continue
-            short_name = ' '.join(label.split()[:2])
-            in_opening = bool(short_name and opening_context and short_name in opening_context)
+            short_name, _ = _split_character_label(label)
+            in_opening = short_name in quoted_titles or (
+                short_name and short_name in (opening_context or '')
+            )
             acts_twice = label in timeline_main_labels
             if in_opening or acts_twice:
                 ch['is_main'] = True
@@ -370,7 +395,7 @@ class NarrativeViewMixin:
             label = char.get('label') or ''
             if label not in tensions_by_character:
                 continue
-            own_short = ' '.join(label.split()[:2])
+            own_short, _ = _split_character_label(label)
 
             def _key(t: Dict[str, Any], _own=own_short) -> tuple:
                 pos = _cross_main_pos(t, _own)
@@ -402,17 +427,18 @@ class NarrativeViewMixin:
                 if not ch.get('is_main'):
                     continue
                 label = (ch.get('label') or '').strip()
-                short = ' '.join(label.split()[:2])
+                short, _ = _split_character_label(label)
                 short_to_char.setdefault(short, ch)
 
-            sorted_shorts = sorted(short_to_char.keys(), key=len, reverse=True)
-            pattern = re.compile(
-                r'\b(' + '|'.join(re.escape(n) for n in sorted_shorts) + r')\b'
-            )
+            aliases = {title: name for name, title in quoted_titles.items()}
+            patterns = [re.escape(n) for n in sorted(short_to_char, key=len, reverse=True)]
+            patterns.extend(quoted_title_pattern(title) for title in aliases)
+            pattern = re.compile(r'\b(' + '|'.join(patterns) + r')\b')
 
             def _wrap(match: 're.Match') -> str:
                 name = match.group(1)
-                ch = short_to_char[name]
+                card_name = aliases.get(name, name)
+                ch = short_to_char[card_name]
                 pos_raw = (ch.get('professional_position') or '').strip()
                 if len(pos_raw) > 200:
                     cut = pos_raw.rfind(' ', 0, 200)
@@ -420,7 +446,7 @@ class NarrativeViewMixin:
                         cut = 200
                     pos_raw = pos_raw[:cut].rstrip(' ,;:.') + '…'
                 pos = pos_raw.replace('"', '&quot;')
-                anchor = _character_anchor(name)
+                anchor = _character_anchor(card_name)
                 return (
                     f'<a class="char-mention" href="#{anchor}" '
                     f'data-bs-toggle="popover" data-bs-trigger="focus hover" '
@@ -444,24 +470,7 @@ class NarrativeViewMixin:
             label = (ch.get('label') or '').strip()
             if not label:
                 continue
-            parts = label.split()
-            # Preserve single-letter disambiguators (NSPE naming convention:
-            # "Engineer A", "Principal Engineer R", "City Engineer J"). When
-            # parts[2] is a single uppercase letter, it identifies the
-            # individual rather than a role suffix; include it in short_name.
-            if (
-                len(parts) >= 3
-                and len(parts[2]) == 1
-                and parts[2].isupper()
-            ):
-                short_name = ' '.join(parts[:3])
-                role_suffix = ' '.join(parts[3:])
-            elif len(parts) >= 2:
-                short_name = ' '.join(parts[:2])
-                role_suffix = ' '.join(parts[2:])
-            else:
-                short_name = label
-                role_suffix = ''
+            short_name, role_suffix = _split_character_label(label)
             if short_name not in grouped_chars:
                 grouped_chars[short_name] = {
                     'short_name': short_name,
