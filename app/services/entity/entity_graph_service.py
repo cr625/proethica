@@ -107,6 +107,21 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         label_to_node[key] = node_id
         label_to_node[key.replace(' ', '_')] = node_id
 
+    # A state and a decision can share a display title. Keep distinct IRIs
+    # separate even if their labels differ only in capitalization. Legacy
+    # references without an IRI still use the existing label lookup.
+    by_label = {}
+    for node in nodes:
+        if node.get('entity_uri'):
+            by_label.setdefault(node['label'].lower(), {})[node['entity_uri']] = node['id']
+
+    def endpoint(term, label):
+        key = str(label).lower()
+        candidates = by_label.get(key, {})
+        if len(candidates) > 1:
+            return candidates.get(str(term))
+        return label_to_node.get(key)
+
     existing = {(e['source'], e['target'], e['type']) for e in edges}
     added = 0
     for s, p, o in g:
@@ -117,8 +132,8 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         o_l = g.value(o, RDFS.label)
         if s_l is None or o_l is None:
             continue
-        sid = label_to_node.get(str(s_l).lower())
-        tid = label_to_node.get(str(o_l).lower())
+        sid = endpoint(s, s_l)
+        tid = endpoint(o, o_l)
         if not sid or not tid or sid == tid:
             continue
         etype = ps.rsplit('#', 1)[-1].rsplit('/', 1)[-1]
