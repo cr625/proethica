@@ -14,11 +14,11 @@ renormalized over the features the query actually populated
 import logging
 import re
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
 from app.concept_meta import COMPONENT_COLORS, COMPONENT_LABELS
 from app.services.embedding.similarity_utils import cosine_similarity_list
-from app.services.ontserve.ontserve_config import get_ontserve_db_url
+from app.services.ontserve.ontserve_config import get_ontserve_engine
 from app.services.precedent.case_feature_extractor import COMPONENT_WEIGHTS
 from app.services.precedent.similarity_service import PrecedentSimilarityService
 from app.services.search.unified_search_service import query_tokens
@@ -100,9 +100,7 @@ class DeepSearchService:
 
     @property
     def engine(self):
-        if self._engine is None:
-            self._engine = create_engine(get_ontserve_db_url())
-        return self._engine
+        return self._engine if self._engine is not None else get_ontserve_engine()
 
     @property
     def app_session(self):

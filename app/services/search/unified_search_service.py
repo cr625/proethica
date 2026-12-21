@@ -21,11 +21,11 @@ case-minted entities, the owning case id.
 import logging
 import re
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
 from app.concept_meta import CONCEPT_COLORS
 from app.services.ontserve.ontserve_config import (
-    get_ontserve_db_url,
+    get_ontserve_engine,
     get_ontserve_web_url,
 )
 
@@ -246,9 +246,7 @@ class UnifiedSearchService:
 
     @property
     def engine(self):
-        if self._engine is None:
-            self._engine = create_engine(get_ontserve_db_url())
-        return self._engine
+        return self._engine if self._engine is not None else get_ontserve_engine()
 
     def _query_vector(self, query):
         """Return the 384-dim query embedding as a pgvector literal, or None

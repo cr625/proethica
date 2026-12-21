@@ -7,7 +7,24 @@ in constructors.
 
 import os
 from pathlib import Path
+from threading import Lock
 from urllib.parse import urlsplit
+
+import sqlalchemy
+
+_engine: sqlalchemy.Engine | None = None
+_engine_pid: int | None = None
+_engine_lock = Lock()
+
+
+def _reset_engine_lock() -> None:
+    # A thread holding the parent's lock may not exist in a prefork worker.
+    global _engine_lock
+    _engine_lock = Lock()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_reset_engine_lock)
 
 
 def get_ontserve_db_config() -> dict[str, str]:
@@ -47,6 +64,27 @@ def get_ontserve_db_url() -> str:
     return URL.create(
         "postgresql", database=database, username=username, password=password, query=options
     ).render_as_string(hide_password=False)
+
+
+def get_ontserve_engine() -> sqlalchemy.Engine:
+    """Share one bounded OntServe pool across requests in each worker."""
+    global _engine, _engine_pid
+    with _engine_lock:
+        pid = os.getpid()
+        if _engine is not None and _engine_pid != pid:
+            # Detach inherited connections without closing the parent's sockets.
+            _engine.dispose(close=False)
+            _engine = None
+        if _engine is None:
+            _engine = sqlalchemy.create_engine(
+                get_ontserve_db_url(),
+                pool_pre_ping=True,
+                pool_recycle=300,
+                pool_size=2,
+                max_overflow=3,
+            )
+            _engine_pid = pid
+        return _engine
 
 
 def get_ontserve_base_path() -> Path:

@@ -37,10 +37,10 @@ def _resolve_class_core_category(class_uri):
     if curated:
         return curated
 
-    from sqlalchemy import create_engine, text
-    from app.services.ontserve.ontserve_config import get_ontserve_db_url
+    from sqlalchemy import text
+    from app.services.ontserve.ontserve_config import get_ontserve_engine
 
-    engine = create_engine(get_ontserve_db_url())
+    engine = get_ontserve_engine()
     seen = set()
     current = class_uri
     with engine.connect() as conn:

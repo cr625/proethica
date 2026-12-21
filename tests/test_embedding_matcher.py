@@ -2,7 +2,7 @@
 
 The matcher embeds ``label: definition`` via all-MiniLM-L6-v2 and runs a
 single pgvector cosine query against ``ontology_entities``. These tests
-mock both ``EmbeddingService`` (candidate vector) and ``create_engine``
+mock both ``EmbeddingService`` (candidate vector) and ``get_ontserve_engine``
 (SQL row), so they run with no model, no DB, and no Flask app context.
 """
 
@@ -40,7 +40,7 @@ def _make_row(uri: str, label: str, cosine: float):
 
 
 def _patch_pgvector(query_vec: List[float], sql_row, captured: Dict[str, Any]):
-    """Context-manager helper: patches EmbeddingService and create_engine.
+    """Context-manager helper: patches EmbeddingService and get_ontserve_engine.
 
     sql_row may be a row mock, None (no match), or an Exception (raised by
     fetchone). captured["params"] is filled with the SQL bind params after
@@ -53,7 +53,7 @@ def _patch_pgvector(query_vec: List[float], sql_row, captured: Dict[str, Any]):
         patch("app.services.embedding.embedding_service.EmbeddingService")
     )
     engine_patch = stack.enter_context(
-        patch("app.services.commit.duplicate_matching.create_engine")
+        patch("app.services.commit.duplicate_matching.get_ontserve_engine")
     )
 
     # candidate-side embedding
@@ -264,7 +264,7 @@ class TestCheckEmbeddingDuplicate:
                 patch("app.services.embedding.embedding_service.EmbeddingService")
             )
             engine_patch = stack.enter_context(
-                patch("app.services.commit.duplicate_matching.create_engine")
+                patch("app.services.commit.duplicate_matching.get_ontserve_engine")
             )
             mock_es = MagicMock()
             mock_es._get_local_embedding.return_value = [0.1] * 384
@@ -321,7 +321,7 @@ class TestCheckDuplicate:
                 patch("app.services.embedding.embedding_service.EmbeddingService")
             )
             engine_patch = stack.enter_context(
-                patch("app.services.commit.duplicate_matching.create_engine")
+                patch("app.services.commit.duplicate_matching.get_ontserve_engine")
             )
             es_patch.get_instance.return_value._get_local_embedding.return_value = [0.1] * 384
             mock_conn = MagicMock()
@@ -339,7 +339,7 @@ class TestCheckDuplicate:
                 patch("app.services.embedding.embedding_service.EmbeddingService")
             )
             engine_patch = stack.enter_context(
-                patch("app.services.commit.duplicate_matching.create_engine")
+                patch("app.services.commit.duplicate_matching.get_ontserve_engine")
             )
             es_patch.get_instance.return_value._get_local_embedding.return_value = [0.1] * 384
             mock_conn = MagicMock()
@@ -364,7 +364,7 @@ class TestCheckDuplicate:
                 patch("app.services.embedding.embedding_service.EmbeddingService")
             )
             engine_patch = stack.enter_context(
-                patch("app.services.commit.duplicate_matching.create_engine")
+                patch("app.services.commit.duplicate_matching.get_ontserve_engine")
             )
             es_patch.get_instance.return_value._get_local_embedding.return_value = [0.1] * 384
             mock_conn = MagicMock()
@@ -386,7 +386,7 @@ class TestCheckDuplicate:
                 patch("app.services.embedding.embedding_service.EmbeddingService")
             )
             engine_patch = stack.enter_context(
-                patch("app.services.commit.duplicate_matching.create_engine")
+                patch("app.services.commit.duplicate_matching.get_ontserve_engine")
             )
             es_patch.get_instance.return_value._get_local_embedding.return_value = [0.1] * 384
             mock_conn = MagicMock()
@@ -404,7 +404,7 @@ class TestCheckDuplicate:
                 patch("app.services.embedding.embedding_service.EmbeddingService")
             )
             engine_patch = stack.enter_context(
-                patch("app.services.commit.duplicate_matching.create_engine")
+                patch("app.services.commit.duplicate_matching.get_ontserve_engine")
             )
             mock_es = MagicMock()
             mock_es._get_local_embedding.return_value = [0.1] * 384

@@ -137,8 +137,8 @@ def register_ontserve_commit_search_ops(bp):
         Used by the match details modal for manual linking.
         """
         try:
-            from sqlalchemy import create_engine, text
-            from app.services.ontserve.ontserve_config import get_ontserve_db_url
+            from sqlalchemy import text
+            from app.services.ontserve.ontserve_config import get_ontserve_engine
 
             query_param = request.args.get('q', '').strip()
             if not query_param:
@@ -148,7 +148,7 @@ def register_ontserve_commit_search_ops(bp):
                 }), 400
 
             # Search OntServe database for matching classes
-            ontserve_engine = create_engine(get_ontserve_db_url())
+            ontserve_engine = get_ontserve_engine()
 
             with ontserve_engine.connect() as conn:
                 # Search by label (case-insensitive)

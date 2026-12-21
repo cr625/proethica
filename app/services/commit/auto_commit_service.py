@@ -17,11 +17,11 @@ from dataclasses import dataclass
 
 from rdflib import Graph, Namespace, URIRef, Literal, RDF, RDFS, OWL, XSD
 from rdflib.namespace import SKOS, DCTERMS
-from sqlalchemy import text, create_engine
+from sqlalchemy import text
 
 from app import db
 from app.models.temporary_rdf_storage import TemporaryRDFStorage
-from app.services.ontserve.ontserve_config import get_ontserve_base_path, get_ontserve_db_url
+from app.services.ontserve.ontserve_config import get_ontserve_base_path, get_ontserve_engine
 
 logger = logging.getLogger(__name__)
 
@@ -618,7 +618,7 @@ class AutoCommitService(DuplicateMatchingMixin, CaseTtlBuilderMixin, TemporalEnt
 
             # 2. Clear from OntServe database (delete entities for this ontology)
             try:
-                engine = create_engine(get_ontserve_db_url())
+                engine = get_ontserve_engine()
                 with engine.connect() as conn:
                     ontology_name = f"proethica-case-{case_id}"
 

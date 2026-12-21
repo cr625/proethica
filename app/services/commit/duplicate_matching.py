@@ -9,13 +9,13 @@ so its methods are called as self._method(...).
 import logging
 from typing import Any, Dict, List, Optional, Tuple
 
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
 
 from app.services.extraction.entity_matcher import (
     EntityMatcher,
     semantic_type_markers as _semantic_type_markers,
 )
-from app.services.ontserve.ontserve_config import get_ontserve_db_url
+from app.services.ontserve.ontserve_config import get_ontserve_engine
 
 logger = logging.getLogger(__name__)
 
@@ -181,7 +181,7 @@ class DuplicateMatchingMixin:
                 LIMIT 1
             """)
 
-            engine = create_engine(get_ontserve_db_url())
+            engine = get_ontserve_engine()
             with engine.connect() as conn:
                 # Probe every list so the IVFFlat lookup is exact, not approximate.
                 conn.execute(text("SET LOCAL ivfflat.probes = 100"))
@@ -228,7 +228,7 @@ class DuplicateMatchingMixin:
             """)
 
             # Use a separate connection to ontserve database
-            ontserve_engine = create_engine(get_ontserve_db_url())
+            ontserve_engine = get_ontserve_engine()
 
             with ontserve_engine.connect() as conn:
                 result = conn.execute(query)
