@@ -2,6 +2,12 @@
 
 ProEthica is a research prototype, and the case data are revised as the extraction improves. This page lists the revisions that change what the case pages show, newest first. Figures and examples in publications show the data at the time of writing; each **Obligation Conflicts** page gives the date of the case data it shows.
 
+## 2026-12-21
+
+**Decisions.** We checked all 558 decisions in 120 cases against the Board’s opinions. A decision card marks a Board choice only when the Board selected one of the alternatives. In [Case 25-1](/scenario_pipeline/case/184/step4/review#decision-points), the Board permitted Engineer Z to participate to protect personnel or to decline on grounds of conscience. Both alternatives appear on the first card.
+
+**Questions and conclusions.** We checked ProEthica’s analysis of each of the 184 Board conclusions. [Q&C](/scenario_pipeline/case/8/step4/review#questions) shows the Board’s questions and conclusions with ProEthica’s analysis beneath each conclusion. Signed-in readers can select **Show Generated Q&A** to include the additional questions and answers in **Q&C**, **Flow** and **Entities**.
+
 ## 2026-12-20
 
 **Board questions and conclusions.** Each case pairs the Board’s questions with its conclusions and identifies ProEthica’s analysis separately. In Case 04-11, each of the four findings appears with the facts of that situation. In Case 75-5, two examples of personal misconduct share one conclusion.

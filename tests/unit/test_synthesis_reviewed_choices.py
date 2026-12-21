@@ -10,6 +10,31 @@ def resolve(points, rows, prompt_id=11):
     return with_reviewed_choices(points, rows, prompt_id)
 
 
+@pytest.mark.parametrize("invalid", ["duplicate", "marked", "stale", "blank", None])
+def test_narrative_only_decisions(invalid):
+    from app.services.reviewed_choices import _review_unresolved_moments
+    moment = dict(decision_id="DP3", description="Withdrew", question="After withdrawal?",
+                  options=[dict(label="Report", is_board_choice=invalid == "marked")])
+    items = [moment, deepcopy(moment)] if invalid == "duplicate" else [moment]
+    before = deepcopy(items)
+    edit = dict(sha256="old" if invalid == "stale" else response_digest(moment),
+                question="If L withdrew?", description=" " if invalid == "blank" else "Hypothetical",
+                board_choice="Report")
+    _review_unresolved_moments(dict(decision_moments=items), {"DP3": edit})
+    if invalid:
+        assert items == before
+    else:
+        assert items == [dict(before[0], question="If L withdrew?", description="Hypothetical")]
+
+
+def test_reviewed_event_must_be_linked_and_present():
+    from app.services.reviewed_choices import timeline_position
+    uris = ["case#first", "case#second"]
+    indices = {"first": 2, "second": 4, "other": 1}
+    for event, expected in [(None, 2), ("case#other", 2), ("case#second", 4), ("wrong#second", 2)]:
+        assert timeline_position({"display_event_uri": event}, uris, indices, {2, 4}) == expected
+
+
 def pair():
     point = dict(focus_id="DP1", decision_question="How should the plan be assessed?",
                  options=[dict(description=t, is_board_choice=i == 0)
@@ -173,6 +198,42 @@ def edited_pair():
     return point, row, moment
 
 
+@pytest.mark.parametrize('damage', [None, 'unreviewed', 'stale', 'record', 'case', 'ruling', 'choice'])
+def test_unresolved_excerpt_changes_only_reviewed_prompt_text(damage):
+    from app.services.reviewed_choices import unresolved_excerpt
+    point, row, moment = edited_pair()
+    row.id, row.case_id = 91, 98
+    row.is_selected = row.is_published = False
+    data = row.rdf_json_ld
+    data['options'][0].update(is_board_choice=False, action_uri='private-action')
+    data['toulmin'].update(claim='No finding on this issue.', notes='private-notes')
+    binding = row.provenance_metadata['board_text_review']
+    if damage == 'choice':
+        data['options'][0]['is_board_choice'] = True
+    if damage == 'ruling':
+        data['board_resolution'] = 'Unreviewed'
+    if damage != 'unreviewed':
+        binding['unresolved_excerpt'] = dict(
+            case_id=row.case_id, record_id=row.id, sha256=response_digest(unresolved_excerpt(data)))
+    if damage == 'stale':
+        data['description'] = 'Later revision'
+    if damage == 'record':
+        row.id += 1
+    if damage == 'case':
+        row.case_id += 1
+    card, = resolve([point], [row])
+    story, = with_reviewed_choices([moment], [row], 16, moment=True)
+    if damage:
+        assert card == point and story == moment
+    else:
+        assert card == unresolved_excerpt(data)
+        assert story['question'] == card['decision_question']
+        assert not story['board_choice'] and not card['board_resolution']
+        assert not any(o['is_board_choice'] for o in card['options'])
+        assert 'private-' not in json.dumps([card, story])
+        assert 'role_uri' not in card and not story['decision_maker_uri']
+
+
 def test_corrected_question_and_changed_number_of_options_reach_both_views():
     point, row, moment = edited_pair()
     originals = deepcopy([point, row, moment])
@@ -237,3 +298,39 @@ def test_narrative_edits_are_bound_to_the_original_response(as_string):
     assert narrative_for_display(prompt) == json.loads(raw)
     prompt.results_summary = 'invalid'
     assert narrative_for_display(prompt) == json.loads(raw)
+
+
+@pytest.mark.parametrize('damage', [None, 'changed', 'duplicate', 'present', 'prompt', 'metadata',
+                                    'collision', 'ambiguous', 'unpublished', 'missing'])
+def test_explicit_source_focus(damage):
+    point, row, moment = edited_pair()
+    point['focus_id'] = 'DP_A'
+    binding = row.provenance_metadata['board_text_review']['decisions']
+    binding.update(source_focus='DP_A', sha256=response_digest(point))
+    rows, points, prompt = [row], [point], 11
+    if damage == 'changed':
+        point['options'].reverse()
+    if damage == 'duplicate':
+        rows.append(row)
+    if damage == 'present':
+        points.append(dict(point, focus_id='DP1'))
+    if damage == 'prompt':
+        prompt = 12
+    if damage == 'metadata':
+        binding['source_focus'] = {}
+    if damage == 'collision':
+        other = deepcopy(row)
+        other.rdf_json_ld['focus_id'] = 'DP_A'
+        other.provenance_metadata = {}
+        rows.append(other)
+    if damage == 'ambiguous':
+        points.append(deepcopy(point))
+    if damage == 'unpublished':
+        row.is_published = False
+    if damage == 'missing':
+        del binding['source_focus']
+    original = deepcopy(points)
+    assert resolve(points, rows, prompt) == (points if damage else [row.rdf_json_ld])
+    assert original == points
+    if not damage:
+        assert with_reviewed_choices([moment], rows, 16, moment=True)[0]['board_choice'] == 'Review'

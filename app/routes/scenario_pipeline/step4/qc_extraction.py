@@ -15,6 +15,7 @@ from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 
 from flask import jsonify, request, Response, stream_with_context
+from flask_login import current_user
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
@@ -46,7 +47,10 @@ def register_qc_routes(bp):
         """API endpoint returning entity graph data for D3.js visualization."""
         try:
             show_type_hubs = request.args.get('type_hubs', 'false').lower() == 'true'
-            result = build_entity_graph(case_id, show_type_hubs=show_type_hubs)
+            result = build_entity_graph(
+                case_id, show_type_hubs=show_type_hubs,
+                board_only=not current_user.is_authenticated or request.args.get('board_only') == '1',
+            )
             return jsonify(result)
         except Exception as e:
             logger.error(f"Error getting entity graph for case {case_id}: {e}")
@@ -61,7 +65,7 @@ def register_qc_routes(bp):
     def get_qc_flow_api(case_id):
         """API endpoint returning Question-Conclusion flow data for Sankey visualization."""
         try:
-            result = build_qc_flow(case_id)
+            result = build_qc_flow(case_id, board_only=not current_user.is_authenticated)
             return jsonify(result)
         except Exception as e:
             logger.error(f"Error building Q-C flow for case {case_id}: {e}")

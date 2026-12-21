@@ -166,8 +166,8 @@ class TimelineViewMixin:
             if not matched_indices:
                 continue
 
-            # Primary host = earliest matching temporal entry.
-            primary = min(matched_indices)
+            from app.services.reviewed_choices import timeline_position
+            primary = timeline_position(data, action_uris, fragment_to_idx, matched_indices)
             entries[primary]['decision_points'].append({
                 'focus_id': data.get('focus_id', ''),
                 'focus_number': data.get('focus_number', 0),

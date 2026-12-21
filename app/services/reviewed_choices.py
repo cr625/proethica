@@ -10,14 +10,27 @@ def response_digest(item):
     return hashlib.sha256(data.encode()).hexdigest()
 
 
-def _published_point(row, point, prompt_id, moment):
+def unresolved_excerpt(data):
+    """Only the reviewed text of an existing, unresolved synthesis question."""
+    text = {k: data.get(k) for k in ('focus_id', 'description', 'decision_question', 'role_label')}
+    text['options'] = [
+        {k: o.get(k) for k in ('option_id', 'label', 'description', 'is_board_choice')}
+        for o in data['options']
+    ]
+    text['toulmin'] = {k: data['toulmin'].get(k) for k in (
+        'claim', 'data_summary', 'warrants_summary', 'backing_provisions',
+        'qualifier', 'rebuttals_summary')}
+    text['board_resolution'] = ''
+    return text
+
+
+def _reviewed_point(row, point, prompt_id, moment):
     data = row.rdf_json_ld
     binding = row.provenance_metadata.get('board_text_review')
     field = 'narrative' if moment else 'decisions'
     source = binding.get(field) if isinstance(binding, dict) else None
     if (not isinstance(source, dict) or type(source.get('id')) is not int
             or source['id'] != prompt_id or source.get('sha256') != response_digest(point)
-            or not row.is_selected or not row.is_published
             or not _key(data, moment=False, canonical=True)
             or not _key(data, moment=True, canonical=True)):
         return point
@@ -27,6 +40,18 @@ def _published_point(row, point, prompt_id, moment):
             or not isinstance(reasoning, dict) or not reasoning.get('claim')
             or not reasoning.get('data_summary') or not data.get('description')):
         return point
+    # The prompt can already display a choice with no published ontology node.
+    # Allow an explicitly reviewed correction to that text alone, never a ruling.
+    if not row.is_selected or not row.is_published:
+        edit = binding.get('unresolved_excerpt')
+        if (row.is_selected is not False or row.is_published is not False
+                or any(flags) or data.get('board_resolution') or not isinstance(edit, dict)
+                or edit.get('case_id') != row.case_id or edit.get('record_id') != row.id
+                or data['focus_id'] != point.get('decision_id' if moment else 'focus_id')):
+            return point
+        data = unresolved_excerpt(data)
+        if edit.get('sha256') != response_digest(data):
+            return point
     if not moment:
         return deepcopy(data)
     options = [
@@ -70,6 +95,8 @@ def narrative_for_display(prompt, *, include_moments=True):
         opening = edit.get('opening_context')
         if isinstance(opening, str) and opening.strip() and isinstance(data.get('scenario_seeds'), dict):
             data['scenario_seeds']['opening_context'] = opening
+        if include_moments:
+            _review_unresolved_moments(elements, edit.get('decision_moments'))
     moments = elements.get('decision_moments')
     if include_moments and isinstance(moments, list) and moments:
         from app.models import TemporaryRDFStorage
@@ -78,6 +105,35 @@ def narrative_for_display(prompt, *, include_moments=True):
         ).all()
         elements['decision_moments'] = with_reviewed_choices(moments, rows, prompt.id, moment=True)
     return data
+
+
+def _review_unresolved_moments(elements, edits):
+    """Correct assumptions in narrative-only questions without assigning a choice."""
+    moments = elements.get('decision_moments')
+    if not isinstance(edits, dict) or not isinstance(moments, list):
+        return
+    for key, edit in edits.items():
+        matches = [m for m in moments if isinstance(m, dict) and m.get('decision_id') == key]
+        if len(matches) != 1 or not isinstance(key, str) or not isinstance(edit, dict):
+            continue
+        moment = matches[0]
+        if (moment.get('board_choice') or edit.get('sha256') != response_digest(moment)
+                or not _key(moment, moment=True)
+                or any(o.get('is_board_choice') is not False for o in moment['options'])):
+            continue
+        fields = ('description', 'question')
+        if all(isinstance(edit.get(k), str) and edit[k].strip() for k in fields):
+            moment.update({k: edit[k] for k in fields})
+
+
+def timeline_position(point, uris, indices, matches):
+    """Use the reviewed event if it still occurs among the linked events."""
+    anchor = point.get('display_event_uri')
+    if isinstance(anchor, str) and anchor in uris:
+        index = indices.get(anchor.split('#')[-1])
+        if index in matches:
+            return index
+    return min(matches)
 
 
 def _key(point, *, moment, canonical=False):
@@ -99,7 +155,7 @@ def _key(point, *, moment, canonical=False):
 
 
 def with_reviewed_choices(points, entities, prompt_id, *, moment=False):
-    """Match a single published decision to the exact response and ordered alternatives."""
+    """Match a unique decision to the exact response and ordered alternatives."""
     if type(prompt_id) is not int:
         return points
     field = 'narrative' if moment else 'decisions'
@@ -119,12 +175,27 @@ def with_reviewed_choices(points, entities, prompt_id, *, moment=False):
     focuses = Counter(p[id_field] for p in points
                       if isinstance(p, dict) and isinstance(p.get(id_field), str))
     result = list(points)
+    # A synthesis can identify the same decision differently from the narrative.
+    # Only an explicit, unique source reference may bridge those identifiers.
+    if not moment:
+        aliases = {}
+        for focus, rows in by_focus.items():
+            for row in rows:
+                meta = row.provenance_metadata
+                review = meta.get('board_text_review') if isinstance(meta, dict) else None
+                source = review.get(field) if isinstance(review, dict) else None
+                original = source.get('source_focus') if isinstance(source, dict) else None
+                if (isinstance(original, str) and original and original != focus
+                        and source.get('id') == prompt_id and not focuses[focus]):
+                    aliases.setdefault(original, []).extend(rows)
+        for original, rows in aliases.items():
+            by_focus.setdefault(original, []).extend(rows)
     for i, key in enumerate(keys):
         candidates = by_focus.get(key[0], []) if key else []
         if any(isinstance(r.provenance_metadata, dict) and 'board_text_review' in r.provenance_metadata
                for r in candidates):
             if len(candidates) == 1 and focuses[key[0]] == 1:
-                result[i] = _published_point(candidates[0], points[i], prompt_id, moment)
+                result[i] = _reviewed_point(candidates[0], points[i], prompt_id, moment)
             continue
         row = matches.get(key)
         if row is None or counts[key] != 1 or not row.is_selected or not row.is_published:

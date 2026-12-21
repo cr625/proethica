@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         var qNum = (q.rdf_json_ld && q.rdf_json_ld.questionNumber) || '';
         var qType = (q.rdf_json_ld && q.rdf_json_ld.questionType) || '';
-        var abbrev = qTypeAbbrev[qType] || '';
+        var abbrev = q.is_board ? 'Board' : qTypeAbbrev[qType] || 'Gen';
         var compactLabel = 'Q' + qNum + (abbrev ? '\n' + abbrev : '');
 
         elements.push({
@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 label: compactLabel,
                 type: 'question',
                 fullText: q.entity_definition,
-                nodeType: 'Question (' + (abbrev || qType) + ')',
+                nodeType: q.is_board ? 'Board question' : 'Generated question (' + abbrev + ')',
                 questionType: qType
             }
         });
@@ -164,12 +164,10 @@ document.addEventListener('DOMContentLoaded', function() {
         nodeIds.add(nodeId);
 
         var cType = (c.rdf_json_ld && c.rdf_json_ld.conclusionType) || '';
-        var abbrev = cTypeAbbrev[cType] || '';
+        var abbrev = c.is_board ? 'Board' : cTypeAbbrev[cType] || 'Gen';
         var answersQs = (c.rdf_json_ld && c.rdf_json_ld.answersQuestions) || [];
-        var compactLabel = abbrev || 'C';
-        if (answersQs.length > 0) {
-            compactLabel = 'Q' + answersQs[0] + '\n' + abbrev;
-        }
+        var number = c.rdf_json_ld && c.rdf_json_ld.conclusionNumber;
+        var compactLabel = (number ? 'C' + number + '\n' : '') + abbrev;
 
         elements.push({
             group: 'nodes',
@@ -178,14 +176,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 label: compactLabel,
                 type: 'conclusion',
                 fullText: c.entity_definition,
-                nodeType: 'Conclusion (' + (abbrev || cType) + ')',
+                nodeType: c.is_board ? 'Board conclusion' : 'Generated conclusion (' + abbrev + ')',
                 conclusionType: cType
             }
         });
 
         // Link conclusions to questions they answer
-        if (c.rdf_json_ld && c.rdf_json_ld.answersQuestions) {
-            c.rdf_json_ld.answersQuestions.forEach(function(qNum) {
+        if (answersQs.length) {
+            answersQs.forEach(function(qNum) {
                 // Exact join on questionNumber. Substring matching on the label
                 // was ambiguous: Q1 matched Question_1, Question_10 AND
                 // Question_101, first array hit winning.
@@ -204,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function() {
                                 id: edgeId,
                                 source: qId,
                                 target: nodeId,
-                                label: 'answered by',
+                                label: qNode.is_board === c.is_board ? 'answered by' : 'related to',
                                 edgeType: 'question_to_conclusion'
                             }
                         });

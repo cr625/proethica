@@ -131,6 +131,15 @@ def is_board_explicit(ref: Dict, kind: str = 'C') -> bool:
     return n is not None and n < GENERATED_NUMBER_BASE
 
 
+def is_board_record(label: str, data: Dict, kind: str) -> bool:
+    """Apply the same origin check to stored records and legacy numbered labels."""
+    ref = dict(data) if isinstance(data, dict) else {}
+    prefix = 'Question_' if kind == 'Q' else 'Conclusion_'
+    if label and label.startswith(prefix):
+        ref.setdefault('questionNumber' if kind == 'Q' else 'conclusionNumber', label[len(prefix):])
+    return is_board_explicit(ref, kind)
+
+
 def board_explicit_only(refs: List[Dict], kind: str = 'C') -> List[Dict]:
     return [r for r in (refs or []) if is_board_explicit(r, kind)]
 

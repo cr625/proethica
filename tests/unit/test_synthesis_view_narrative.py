@@ -98,6 +98,20 @@ def _build_view(characters, tensions, opening_context=''):
         return builder.get_narrative_view(case_id=1)
 
 
+def test_character_links_are_safe_collapse_selectors():
+    import re
+
+    names = ["Owner's Attorney", "Owners Attorney", "A/B Company", "Engineer A"]
+    view = _build_view([_make_character(n) for n in names], [], ' and '.join(names))
+    anchors = {c['short_name']: c['anchor'] for c in view['grouped_main_characters']}
+    assert anchors['Engineer A'] == 'char-engineer-a'
+    assert len(set(anchors.values())) == len(names)
+    for name in names:
+        anchor = anchors[name]
+        assert re.fullmatch(r'char-[a-z0-9_-]+', anchor)
+        assert f'href="#{anchor}"' in view['opening_context_html']
+
+
 def test_tension_order_includes_social_consensus_and_accepts_older_records():
     legacy = _make_tension('Keep confidence', 'Disclose risk')
     high = {**legacy, 'social_consensus': 'high'}

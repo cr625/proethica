@@ -25,6 +25,28 @@
     if (svg.empty()) return;
 
     var graphData = null;
+    // Use the same row IDs and origins as Flow. A research link does not
+    // establish that the Board addressed a generated question.
+    var origins = new Map();
+    var flow = window.STEP4_FLOW_DATA;
+    if (flow) {
+        flow.questions.forEach(function(q) { origins.set('ethical_question_' + q.id, q.is_board); });
+        flow.conclusions.forEach(function(c) { origins.set('ethical_conclusion_' + c.id, c.is_board); });
+    }
+
+    function originLabel(id) {
+        if (!origins.has(id)) return '';
+        return origins.get(id) ? 'Board ' : 'Generated ';
+    }
+
+    function edgeLabel(edge) {
+        var source = edge.source.id || edge.source;
+        var target = edge.target.id || edge.target;
+        if (origins.has(source) && origins.has(target) && origins.get(source) !== origins.get(target)) {
+            return 'related to';
+        }
+        return edge.type.replace(/_/g, ' ');
+    }
     var simulation = null;
     var currentFilter = 'all';
     var searchTerm = '';
@@ -58,7 +80,10 @@
 
     function loadGraph() {
         showLoading('Loading entity data...');
-        var url = '/scenario_pipeline/case/' + caseId + '/entity_graph' + (showTypeHubs ? '?type_hubs=true' : '');
+        var params = new URLSearchParams();
+        if (showTypeHubs) params.set('type_hubs', 'true');
+        if (flow && flow.boardOnly) params.set('board_only', '1');
+        var url = '/scenario_pipeline/case/' + caseId + '/entity_graph?' + params;
         fetch(url)
             .then(function(response) { return response.json(); })
             .then(function(data) {
@@ -153,7 +178,7 @@
             .attr('font-size', '8px')
             .attr('fill', '#666')
             .attr('text-anchor', 'middle')
-            .text(function(d) { return d.type.replace(/_/g, ' '); });
+            .text(edgeLabel);
 
         var node = g.append('g')
             .attr('class', 'nodes')
@@ -331,7 +356,7 @@
         document.getElementById('d3-detail-label').style.borderColor = d.color;
 
         var typeBadge = document.getElementById('d3-detail-type');
-        typeBadge.textContent = d.type.replace(/_/g, ' ');
+        typeBadge.textContent = originLabel(d.id) + d.type.replace(/_/g, ' ');
         typeBadge.style.backgroundColor = d.color;
 
         var passNames = {1: 'Pass 1', 2: 'Pass 2', 3: 'Pass 3', 4: 'Step 4'};
@@ -374,7 +399,10 @@
             var otherNode = graphData.nodes.find(function(n) { return n.id === otherId; });
             if (otherNode) {
                 var li = document.createElement('li');
-                li.innerHTML = '<span style="color:' + otherNode.color + '">' + (isSource ? '&#8594;' : '&#8592;') + '</span> ' + otherNode.label;
+                var arrow = document.createElement('span');
+                arrow.style.color = otherNode.color;
+                arrow.textContent = isSource ? '→' : '←';
+                li.append(arrow, ' ' + originLabel(otherNode.id) + otherNode.label);
                 connEl.appendChild(li);
             }
         });

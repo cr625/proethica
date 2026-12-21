@@ -1,17 +1,17 @@
-{# Step 4 Review -- Questions & Conclusions tab.
-   Renders the shared Q&C view body (templates/shared/synthviews/_qc.html) fed by
-   synth_views.qc (SynthesisViewBuilder), so this tab and the validation-study
-   interface present identical processed data: board questions paired with their
-   board conclusions (strict board-type filter), cited-provision popovers, and
-   analytical sub-questions grouped by type. Shared CSS/JS loaded by
-   step4_review.html. Parent provides: case, synth_views. #}
+{# The reader opts into generated questions. The study keeps its own presentation. #}
 <div class="card">
-    <div class="card-header d-flex justify-content-between align-items-center">
+    <div class="card-header d-flex flex-wrap gap-2 justify-content-between align-items-center">
         <h5 class="mb-0"><i class="bi bi-question-circle"></i> Questions &amp; Conclusions
             <span class="text-nowrap">({{ board_question_count }} Board question{{ 's' if board_question_count != 1 }})</span></h5>
-        {{ view_extraction_link('questionsSection') }}
+        <div class="d-flex flex-wrap gap-2">
+            {{ generated_link('questions') }}
+            {{ view_extraction_link('questionsSection') }}
+        </div>
     </div>
     <div class="card-body">
+        {% if show_generated and has_generated %}
+        <p class="small text-muted">ProEthica generated the analytical questions and answers for research. They still await review. The Board addressed the questions marked <strong>Board</strong>.</p>
+        {% endif %}
         {% set view = synth_views.qc if synth_views else none %}
         {% include 'shared/synthviews/_qc.html' with context %}
     </div>

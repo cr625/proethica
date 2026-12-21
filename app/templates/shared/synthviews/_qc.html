@@ -2,11 +2,13 @@
    Parent provides `view` = the qc view object. Styling: synthesis_views.css;
    behaviors: synthesis_views.js (provision-badge popovers, qc-sub chevrons). #}
 <div class="synthview">
+{% set include_generated = show_generated|default(false) %}
 {% macro secondary_chips(q) %}
-{% if q.secondary_conclusions %}
+{% set related = q.secondary_conclusions if include_generated else q.secondary_conclusions|selectattr('is_board')|list %}
+{% if related %}
 <div class="mt-1">
   <span class="small text-muted me-1">Related conclusions</span>
-  {% for sc in q.secondary_conclusions %}
+  {% for sc in related %}
   {% set origin = 'Board' if sc.is_board else 'Analytical' %}
   <span class="badge bg-light text-dark border qc-secondary-chip" style="font-size: 0.6rem;" tabindex="0"
         data-bs-toggle="popover" data-bs-trigger="focus hover"
@@ -103,7 +105,7 @@
         <p class="small text-muted fst-italic mb-2">No Board conclusion is linked to this question.</p>
         {% endif %}
         {{ secondary_chips(bq) }}
-        {% if all_subs %}
+        {% if include_generated and all_subs %}
         <div class="mt-3">
           <a class="qc-sub-toggle text-decoration-none" data-bs-toggle="collapse" href="#synth-qc-sub-{{ bq_num }}" role="button" aria-expanded="false">
             <i class="bi bi-chevron-right me-1 qc-sub-chevron"></i>
@@ -140,7 +142,7 @@
   </div>
   {% endfor %}
 
-  {% if view.cross_cutting %}
+  {% if include_generated and view.cross_cutting %}
   <div class="qc-cross-cutting mt-4">
     <h6><i class="bi bi-collection me-1"></i>Analytical questions ({{ view.cross_cutting|length }})</h6>
     <p class="section-helper">Questions the analysis generates beyond the board&rsquo;s explicit questions: implicit issues, principle tensions, theoretical framings, and counterfactuals. A question with an identified source board question appears nested under that question above.</p>

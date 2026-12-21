@@ -20,6 +20,7 @@ from app.services.step4_synthesis.qc_entity_storage import make_question_storage
 from app.utils.llm_utils import get_llm_client
 
 from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer
+from app.services.step4_synthesis.qc_refs import is_board_record
 from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
 from app.services.step4_synthesis.question_conclusion_linker import QuestionConclusionLinker
 
@@ -202,7 +203,27 @@ def _add_analysis_product_edges(case_id: int, entities: list, edges: list, label
                 add(sid, o, 'violates')
     return added
 
-def build_entity_graph(case_id: int, show_type_hubs: bool = False) -> dict:
+def _board_graph(nodes, edges, board_ids):
+    """Keep all ordinary entities and only the analysis attached to Board Q&C.
+
+    Resolve references against the full graph first. Filtering the input rows
+    would change the meaning of positional references in older extractions.
+    """
+    attached = {
+        e['source'] for e in edges
+        if e['type'] in ('emergence_of', 'resolves') and e['target'] in board_ids
+    }
+    scoped_types = {'ethical_question', 'ethical_conclusion', 'question_emergence', 'resolution_pattern'}
+    visible = [
+        n for n in nodes if n['type'] not in scoped_types
+        or n['id'] in board_ids
+        or (n['type'] in ('question_emergence', 'resolution_pattern') and n['id'] in attached)
+    ]
+    ids = {n['id'] for n in visible}
+    return visible, [e for e in edges if e['source'] in ids and e['target'] in ids]
+
+
+def build_entity_graph(case_id: int, show_type_hubs: bool = False, *, board_only: bool = False) -> dict:
     """
     Build entity graph data for D3.js visualization.
 
@@ -418,6 +439,15 @@ def build_entity_graph(case_id: int, show_type_hubs: bool = False) -> dict:
     except Exception as exc:  # noqa: BLE001 - graph edges are additive, never fatal
         logger.warning(f"Entity graph case {case_id}: committed-graph edge derivation failed: {exc}")
 
+    if board_only:
+        kinds = {'ethical_question': 'Q', 'ethical_conclusion': 'C'}
+        board_ids = {
+            f"{row.extraction_type}_{row.id}" for row in entities
+            if row.extraction_type in kinds
+            and is_board_record(row.entity_label, row.rdf_json_ld, kinds[row.extraction_type])
+        }
+        nodes, edges = _board_graph(nodes, edges, board_ids)
+
     # Optional type hub nodes
     if show_type_hubs:
         type_hub_colors = {
@@ -491,7 +521,7 @@ def build_entity_graph(case_id: int, show_type_hubs: bool = False) -> dict:
     }
 
 
-def build_qc_flow(case_id: int) -> dict:
+def build_qc_flow(case_id: int, *, board_only: bool = False) -> dict:
     """
     Build Question-Conclusion flow data for Sankey visualization.
 
@@ -527,6 +557,8 @@ def build_qc_flow(case_id: int) -> dict:
     questions = []
     for q in questions_query:
         rdf = q.rdf_json_ld or {}
+        if board_only and not is_board_record(q.entity_label, rdf, 'Q'):
+            continue
         questions.append({
             'id': f"Q{rdf.get('questionNumber', q.id)}",
             'db_id': q.id,
@@ -538,9 +570,15 @@ def build_qc_flow(case_id: int) -> dict:
         })
 
     # Build conclusions array with type classification
+    visible_numbers = {str(q['number']) for q in questions}
     conclusions = []
     for c in conclusions_query:
         rdf = c.rdf_json_ld or {}
+        if board_only and not is_board_record(c.entity_label, rdf, 'C'):
+            continue
+        targets = rdf.get('answersQuestions') or []
+        if board_only:
+            targets = [n for n in targets if str(n) in visible_numbers]
         conclusion_text = rdf.get('conclusionText', c.entity_definition or '')
         classify = _classify_board_ruling if is_board_explicit(rdf) else _classify_conclusion_type
         conclusion_type = classify(conclusion_text)
@@ -553,7 +591,7 @@ def build_qc_flow(case_id: int) -> dict:
             'label': c.entity_label,
             'type': conclusion_type,
             'provisions': rdf.get('citedProvisions', []),
-            'answers_questions': rdf.get('answersQuestions', []),
+            'answers_questions': targets,
             'mentioned_entities': rdf.get('mentionedEntities', {})
         })
 

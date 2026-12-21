@@ -13,15 +13,12 @@ from typing import Any, Dict, List, Optional
 from bs4 import BeautifulSoup
 
 from app.models import Document, TemporaryRDFStorage, db
-from app.services.step4_synthesis.qc_refs import is_board_explicit
+from app.services.step4_synthesis.qc_refs import is_board_record
 
 
 def _is_board_conclusion(label, data):
     """Use the recorded origin first, then the legacy conclusion number."""
-    ref = dict(data)
-    if label.startswith('Conclusion_'):
-        ref.setdefault('conclusionNumber', label[len('Conclusion_'):])
-    return is_board_explicit(ref, 'C')
+    return is_board_record(label, data, 'C')
 
 
 def _order_board_answers(question):

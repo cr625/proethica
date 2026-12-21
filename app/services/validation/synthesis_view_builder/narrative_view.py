@@ -17,6 +17,17 @@ from app.services.extraction.moral_intensity import JONES_DIMS, is_rated
 from .text_helpers import _CITATION_RE, _MATCH_STOPWORDS, _match_tokens
 
 
+def _character_anchor(name: str) -> str:
+    """Keep character links and Bootstrap collapse selectors in sync.
+
+    Bootstrap evaluates every collapse selector when opening any card on
+    the page. Encode punctuation so names such as Owner's Attorney are safe
+    in selectors, while preserving the existing links for Engineer A, etc.
+    """
+    slug = name.lower().replace(' ', '-')
+    return 'char-' + re.sub(r'[^a-z0-9-]', lambda m: f'_{ord(m[0]):x}_', slug)
+
+
 class NarrativeViewMixin:
     """Phase-4 narrative view. Mixed into SynthesisViewBuilder."""
 
@@ -409,7 +420,7 @@ class NarrativeViewMixin:
                         cut = 200
                     pos_raw = pos_raw[:cut].rstrip(' ,;:.') + '…'
                 pos = pos_raw.replace('"', '&quot;')
-                anchor = 'char-' + name.replace(' ', '-').lower()
+                anchor = _character_anchor(name)
                 return (
                     f'<a class="char-mention" href="#{anchor}" '
                     f'data-bs-toggle="popover" data-bs-trigger="focus hover" '
@@ -454,7 +465,7 @@ class NarrativeViewMixin:
             if short_name not in grouped_chars:
                 grouped_chars[short_name] = {
                     'short_name': short_name,
-                    'anchor': 'char-' + short_name.replace(' ', '-').lower(),
+                    'anchor': _character_anchor(short_name),
                     'role_suffixes': [],
                     'role_suffix_details': {},
                     '_positions': [],

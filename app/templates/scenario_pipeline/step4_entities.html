@@ -239,7 +239,11 @@
                                     </div>
                                     {% endif %}
                                     {% if entity.rdf_json_ld %}
-                                    {% for key, val in entity.rdf_json_ld.items() if key not in ['@type', '@context', '@id', 'entity_label', 'entity_uri', 'entity_definition'] and val %}
+                                    {% set hidden = ['@type', '@context', '@id', 'entity_label', 'entity_uri', 'entity_definition'] %}
+                                    {% if not current_user.is_authenticated %}
+                                    {% set hidden = hidden + ['aligned_question_text', 'aligned_question_uri', 'aligned_conclusion_text', 'aligned_conclusion_uri'] %}
+                                    {% endif %}
+                                    {% for key, val in entity.rdf_json_ld.items() if key not in hidden and val %}
                                     <div class="prop-row">
                                         <span class="prop-name">{{ key | replace('proeth:', '') | replace('proeth-scenario:', '') | replace('rdfs:', '') | replace('_', ' ') }}</span>
                                         <span class="prop-value">

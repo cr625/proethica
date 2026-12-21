@@ -18,6 +18,7 @@ from app.services.pipeline_status_service import PipelineStatusService
 from app.services.entity.unified_entity_resolver import get_unified_entity_lookup
 
 from app.services.step4_synthesis.config import STEP4_SECTION_TYPE
+from app.services.step4_synthesis.qc_refs import is_board_record, question_refs, conclusion_refs
 
 # Re-export functions that live in the service layer
 # (app/services/step4_synthesis/step4_data_helpers.py, so services do not import from
@@ -107,7 +108,29 @@ def get_synthesis_status(case_id: int) -> Dict:
     }
 
 
-def _load_phase2_entity_summaries(case_id: int) -> Dict[str, List[Dict]]:
+_QC_TYPES = ('ethical_question', 'ethical_conclusion', 'question_emergence', 'resolution_pattern')
+
+
+def _board_rows(case_id, entities):
+    """Select Board records and their own analysis without renumbering legacy references."""
+    keep = set()
+    for kind, entity_type, product, key, refs in (
+        ('Q', 'ethical_question', 'question_emergence', 'question_uri', question_refs),
+        ('C', 'ethical_conclusion', 'resolution_pattern', 'conclusion_uri', conclusion_refs),
+    ):
+        rows = sorted((e for e in entities if e.extraction_type == entity_type), key=lambda e: e.id)
+        targets = set()
+        for index, (row, ref) in enumerate(zip(rows, refs(case_id, rows)), 1):
+            if is_board_record(row.entity_label, row.rdf_json_ld, kind):
+                keep.add(row.id)
+                targets.update((ref['uri'], f'case-{case_id}#{kind}{index}'))
+        for e in entities:
+            if e.extraction_type == product and (e.rdf_json_ld or {}).get(key) in targets:
+                keep.add(e.id)
+    return [e for e in entities if e.extraction_type not in _QC_TYPES or e.id in keep]
+
+
+def _load_phase2_entity_summaries(case_id: int, *, board_only=False) -> Dict[str, List[Dict]]:
     """Load Phase 2 entities for summary display on the extraction page.
 
     Returns dict keyed by extraction_type with list of {label, definition, rdf}
@@ -128,6 +151,8 @@ def _load_phase2_entity_summaries(case_id: int) -> Dict[str, List[Dict]]:
         TemporaryRDFStorage.extraction_type.in_(PHASE2_TYPES)
     ).order_by(TemporaryRDFStorage.created_at).all()
 
+    if board_only:
+        entities = _board_rows(case_id, entities)
     for e in entities:
         result.setdefault(e.extraction_type, []).append({
             'id': e.id,
@@ -369,7 +394,7 @@ def load_causal_links_for_phase4(case_id: int) -> List[Dict]:
 # ENTITY GROUPING / CLASSIFICATION HELPERS
 # ============================================================================
 
-def _build_step4_entity_groups(case_id: int) -> List[Dict]:
+def _build_step4_entity_groups(case_id: int, *, board_only=False) -> List[Dict]:
     """Build phase-grouped entity data for the Step 4 entities page.
 
     Returns list of dicts, one per phase group. Each contains the phase label,
@@ -404,6 +429,13 @@ def _build_step4_entity_groups(case_id: int) -> List[Dict]:
     ]
 
     groups = []
+    hidden_ids = set()
+    if board_only:
+        scoped = TemporaryRDFStorage.query.filter(
+            TemporaryRDFStorage.case_id == case_id,
+            TemporaryRDFStorage.extraction_type.in_(_QC_TYPES),
+        ).all()
+        hidden_ids = {e.id for e in scoped} - {e.id for e in _board_rows(case_id, scoped)}
     for defn in PHASE_DEFS:
         entities = TemporaryRDFStorage.query.filter(
             TemporaryRDFStorage.case_id == case_id,
@@ -413,6 +445,8 @@ def _build_step4_entity_groups(case_id: int) -> List[Dict]:
             TemporaryRDFStorage.created_at
         ).all()
 
+        if hidden_ids:
+            entities = [e for e in entities if e.id not in hidden_ids]
         by_type = defaultdict(list)
         for e in entities:
             by_type[e.extraction_type].append(e)
@@ -504,6 +538,7 @@ def _load_decision_points_for_review(case_id: int) -> List[Dict]:
                 'arguments': args_by_dp.get(focus_id, []),
                 'toulmin': data.get('toulmin', {}),
                 'board_resolution': data.get('board_resolution', ''),
+                'display_event_uri': data.get('display_event_uri'),
                 'involved_action_uris': data.get('involved_action_uris', [])
             })
 
@@ -721,9 +756,9 @@ def _load_temporal_timeline(case_id: int, decision_points: List[Dict]) -> Dict:
             if frag in fragment_to_idx:
                 matched_indices.add(fragment_to_idx[frag])
 
-        # Assign DP to the first matched timeline entry (primary temporal position)
         if matched_indices:
-            primary_idx = min(matched_indices)
+            from app.services.reviewed_choices import timeline_position
+            primary_idx = timeline_position(dp, action_uris, fragment_to_idx, matched_indices)
             entries[primary_idx]['decision_points'].append(dp)
 
     return {
