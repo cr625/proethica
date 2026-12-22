@@ -2,6 +2,14 @@
 
 ProEthica is a research prototype, and the case data are revised as the extraction improves. This page lists the revisions that change what the case pages show, newest first. Figures and examples in publications show the data at the time of writing; each **Obligation Conflicts** page gives the date of the case data it shows.
 
+## 2026-12-22
+
+**Case facts and timelines.** We checked the facts, participants and sequence of events in all 120 cases against the original opinions. In [Case 97-2](/scenario_pipeline/case/178/step4/review#timeline), Engineer A waited a year before seeking work from clients of the former employer. The Board considered that choice in finding A's conduct ethical. It set no minimum waiting period.
+
+In [Case 25-1](/scenario_pipeline/case/184/step4/review#timeline), Engineer Z promised to finish the current assignment and requested a transfer after delivering the documents. The timeline ends with the request. The Board discussed how Firm A might respond.
+
+**Explanations and graphs.** Select an action on the timeline to read the explanation and see the duties associated with it. The graph uses the same action title for the explanation.
+
 ## 2026-12-21
 
 **Case facts and timelines.** We reviewed 30 more cases, bringing the total to 90 of 120. In [Case 00-5](/scenario_pipeline/case/137/step4/review#timeline), the County Commission declined to reopen the bridge. The timeline now distinguishes that decision from the later decision to reopen the bridge with a five-ton limit. The opinion does not say who made the later decision.
