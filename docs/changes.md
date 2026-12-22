@@ -4,6 +4,8 @@ ProEthica is a research prototype, and the case data are revised as the extracti
 
 ## 2026-12-21
 
+**Case facts and timelines.** We reviewed 30 more cases, bringing the total to 90 of 120. In [Case 00-5](/scenario_pipeline/case/137/step4/review#timeline), the County Commission declined to reopen the bridge. The timeline now distinguishes that decision from the later decision to reopen the bridge with a five-ton limit. The opinion does not say who made the later decision.
+
 **Case facts and timelines.** We reviewed the facts, participants and sequence of events in 60 cases. In [Case 16-3](/scenario_pipeline/case/99/step4/review#timeline), Firm B missed the city’s deadline. The Board advised Engineer A to return the envelope unopened. The opinion leaves A’s response open. In [Case 63-5](/scenario_pipeline/case/103/step4/review#narrative), the city engineer could receive a design commission from the same city he advised.
 
 **Links to OntServe.** In [Q&C](/scenario_pipeline/case/184/step4/review#questions), select **Determinative facts** or **Determinative principles** under ProEthica’s analysis to follow the links to the case ontology. The Board’s text appears above the analysis.

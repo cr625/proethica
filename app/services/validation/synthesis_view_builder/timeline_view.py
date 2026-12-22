@@ -224,28 +224,36 @@ class TimelineViewMixin:
                 e['state_changes'] = []
                 e['temporal_relations'] = []
 
-            # Agent-model reconciliation: hasAgent is free text from the
-            # temporal extraction and no extraction step resolves it against
-            # the case's committed core:Agent individuals (unlike the
-            # participant edges). The view
-            # verifies it at render time: agent_in_model marks whether the
-            # attributed actor is among the case's modeled Agents (leading
-            # article stripped, case-insensitive, containment either way).
-            # Non-matches include shorthand drift, gaps in the Agent model and
-            # precedent-narrative actors.
+            # A collective attribution needs evidence for both performers
+            # on this action. A label match elsewhere in the case is insufficient.
+            def _both_engineers_in_model(fragment):
+                if not fragment:
+                    return False
+                action = rdflib.URIRef(f'http://proethica.org/ontology/case/{case_id}#{fragment}')
+                performers = set(g.objects(action, _CORE.isPerformedBy))
+                return len(performers) == 2 and all(
+                    (actor, RDF.type, _CORE.Agent) in g
+                    and any((role, RDF.type, _PROETH.EngineerRole) in g
+                            for role in g.objects(actor, _CORE.hasRole))
+                    for actor in performers
+                )
+
+            # Match individual free-text attributions against case Agent labels.
             import re as _re
             def _norm_agent(s):
                 s = _re.sub(r'^(the|an|a)\s+', '', (s or '').strip().lower())
                 return _re.sub(r'[^a-z0-9 ]', '', s).strip()
             agent_labels = {_norm_agent(str(l)): str(l)
-                            for a in g.subjects(RDF.type, rdflib.Namespace(
-                                'http://proethica.org/ontology/core#').Agent)
+                            for a in g.subjects(RDF.type, _CORE.Agent)
                             for l in g.objects(a, RDFS.label)}
             for e in entries:
                 if e['kind'] != 'action' or not e['agent']:
                     e['agent_in_model'] = None  # not applicable
                     continue
                 n = _norm_agent(e['agent'].split('(', 1)[0])
+                if n == 'both engineers':
+                    e['agent_in_model'] = _both_engineers_in_model(e['fragment'])
+                    continue
                 e['agent_in_model'] = bool(n) and (
                     n in agent_labels
                     or any((n in k or k in n) for k in agent_labels if len(k) > 3))
