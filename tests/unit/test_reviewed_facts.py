@@ -156,3 +156,49 @@ def test_reasoning_title_requires_a_unique_reviewed_action_in_the_same_case():
     link.entity_label = 'CausalLink_' + name
     action.rdf_json_ld = {'@id': iri, '@type': 'proeth:Event'}
     assert reviewed_display_labels([action, link]) == {101: title}
+
+
+def test_timeline_uses_only_a_unique_visible_reviewed_action_for_a_punctuated_reference(monkeypatch):
+    from unittest.mock import MagicMock
+    from rdflib import Graph
+    from app.services.entity import committed_case_graph
+    from app.services.validation.synthesis_view_builder import timeline_view
+
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: Graph())
+    storage = MagicMock()
+    monkeypatch.setattr(timeline_view, 'TemporaryRDFStorage', storage)
+    name = "Sealing Registered Engineers' Plans"
+    iri = 'http://proethica.org/ontology/case/163#Action_Sealing_Registered_Engineers__Plans'
+    action = TemporaryRDFStorage(
+        id=10, case_id=163, extraction_type='temporal_dynamics_enhanced', entity_label=name,
+        rdf_json_ld={'@id': iri, '@type': 'proeth:Action'},
+        provenance_metadata={'temporal_label': dict(row=10, case_id=163, original=name, iri=iri,
+                                                   text='A Seals Plans', evidence=['affixes his seal'])},
+    )
+    source = dict(action_id="case-163#Sealing_Registered_Engineers'_Plans",
+                  action_label=name, reasoning='The Board explained who should seal each segment.')
+    link = TemporaryRDFStorage(id=11, case_id=163, extraction_type='causal_normative_link',
+                               entity_label='CausalLink_' + name, rdf_json_ld=source.copy())
+
+    def explanations(*rows):
+        storage.query.filter_by.return_value.order_by.return_value.all.side_effect = [rows, [], [link]]
+        result = timeline_view.TimelineViewMixin().get_timeline_view(163)
+        return [e['causal_reasoning'] for e in result['entries']]
+
+    assert explanations(action) == [source['reasoning']]
+    assert explanations(action, action) == ['', '']
+    link.rdf_json_ld = dict(source, action_id='case-163#Different')
+    assert explanations(action) == ['']
+    link.case_id = 164
+    link.rdf_json_ld = dict(source, action_id=source['action_id'].replace('163', '164'))
+    assert explanations(action) == ['']
+    link.case_id, link.rdf_json_ld = 163, source
+    action.rdf_json_ld['proeth:modality'] = 'context'
+    assert explanations(action) == []
+    action.rdf_json_ld = {'@id': iri, '@type': 'proeth:Event'}
+    assert explanations(action) == ['']
+    action.rdf_json_ld['@type'] = 'proeth:Action'
+    action.provenance_metadata = None
+    assert explanations(action) == ['']
+    link.rdf_json_ld = dict(source, action_id='case-163#Sealing_Registered_Engineers__Plans')
+    assert explanations(action) == [source['reasoning']]

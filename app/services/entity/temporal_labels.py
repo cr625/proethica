@@ -25,6 +25,19 @@ def temporal_labels(rows):
     return names
 
 
+def reasoning_action_name(row):
+    """Return the original action name when both saved references agree."""
+    data = row.rdf_json_ld
+    if row.extraction_type != 'causal_normative_link' or not isinstance(data, dict):
+        return None
+    name = data.get('action_label')
+    if not isinstance(name, str) or not name or row.entity_label != f'CausalLink_{name}':
+        return None
+    if data.get('action_id') == f"case-{row.case_id}#{name.replace(' ', '_')}":
+        return name
+    return None
+
+
 def reviewed_display_labels(rows):
     """Return titles by row ID for reviewed events, actions and their reasoning."""
     preferred = temporal_labels(rows)
@@ -41,12 +54,10 @@ def reviewed_display_labels(rows):
     # A generated link name embeds the original action label. Keep that name
     # for lookups and check the reference independently before displaying it.
     for row in rows:
-        if row.extraction_type != 'causal_normative_link' or not isinstance(row.rdf_json_ld, dict):
-            continue
-        name = row.rdf_json_ld.get('action_label')
-        if not isinstance(name, str) or row.entity_label != f'CausalLink_{name}':
+        name = reasoning_action_name(row)
+        if not name:
             continue
         title = actions.get((row.case_id, name))
-        if title and row.rdf_json_ld.get('action_id') == f"case-{row.case_id}#{name.replace(' ', '_')}":
+        if title:
             labels[row.id] = f'{title} (Reasoning)'
     return labels

@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 from app.models import TemporaryRDFStorage
-from app.services.entity.temporal_labels import temporal_labels
+from app.services.entity.temporal_labels import reasoning_action_name, temporal_labels
 
 from .text_helpers import _CITATION_RE, _match_tokens
 
@@ -56,6 +56,7 @@ class TimelineViewMixin:
         temporal_entries = sorted(temporal_entries, key=_temporal_sort_key)
 
         preferred = temporal_labels(temporal_entries)
+        reviewed_actions = {}
         entries = []
         causal_flow = []
 
@@ -132,6 +133,8 @@ class TimelineViewMixin:
                 'causal_reasoning': '',  # filled below by fragment match
                 'causal_confidence': None,
             }
+            if at_type == 'proeth:Action' and row.entity_label in preferred:
+                reviewed_actions[row.case_id, row.entity_label] = len(entries)
             entries.append(entry)
 
             foreseen = rdf.get('proeth:foreseenUnintendedEffects', [])
@@ -179,13 +182,13 @@ class TimelineViewMixin:
 
         # Causal-normative reasoning (Step 4 Phase 2B causal_normative_link
         # rows): why this happening matters normatively, joined by the URI
-        # fragment of rdf_json_ld['action_id'] ('case-<id>#<Fragment>'), the
-        # index key. entity_label is NOT
-        # a join key (the column truncates long labels). Queried without
+        # fragment of rdf_json_ld['action_id'] ('case-<id>#<Fragment>').
+        # The temporal converter replaces punctuation with underscores,
+        # whereas some saved references retain it. For those links also
+        # require a unique reviewed action on this timeline and agreement
+        # between its original name and both stored references. Queried without
         # _published_filter, like the temporal rows above: a fresh Step-4
-        # re-run stores rows unpublished until the next commit. A link keyed
-        # to a fragment absent from the timeline (precedent-context exclusion,
-        # non-timeline happening) is skipped.
+        # re-run stores rows unpublished until the next commit.
         cnl_rows = TemporaryRDFStorage.query.filter_by(
             case_id=case_id,
             extraction_type='causal_normative_link'
@@ -193,6 +196,10 @@ class TimelineViewMixin:
         for row in cnl_rows:
             data = row.rdf_json_ld or {}
             idx = fragment_to_idx.get(_uri_fragment(data.get('action_id') or ''))
+            if idx is None and reviewed_actions:
+                name = reasoning_action_name(row)
+                if name:
+                    idx = reviewed_actions.get((row.case_id, name))
             if idx is None:
                 continue
             reasoning = (data.get('reasoning') or '').strip()
