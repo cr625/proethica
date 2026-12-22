@@ -38,3 +38,44 @@ def test_graph_uses_both_identifiers_when_titles_collide(monkeypatch, reverse):
         ('state', 'activatesConstraint', 'limit'),
         ('decision', 'involvesConstraint', 'limit'),
     }
+
+
+@pytest.mark.parametrize('reverse', [False, True])
+@pytest.mark.parametrize('both', [False, True])
+def test_state_and_capability_share_iri(monkeypatch, reverse, both):
+    from types import SimpleNamespace
+
+    graph = Graph()
+    case = Namespace('http://proethica.org/ontology/case/129#')
+    core = Namespace('http://proethica.org/ontology/core#')
+    shared = case.Judgment
+    nodes = []
+    for key, kind, term, label in [
+        (1, 'states', shared, 'Judgment'),
+        (2, 'capabilities', shared, 'Judgment'),
+        (3, 'code_provision_reference', case.Code, 'Code'),
+        (4, 'obligations', case.Duty, 'Duty'),
+    ]:
+        nodes.append(dict(id=f'{kind}_{key}', db_id=key, type=kind, label=label, entity_uri=str(term)))
+        graph.add((term, RDFS.label, Literal(label)))
+    graph.add((shared, core.activatesObligation, case.Duty))
+    graph.add((case.Duty, core.requiresCapability, shared))
+    graph.add((case.Code, core.appliesTo, shared))
+    if reverse:
+        nodes.reverse()
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    refs = [{'entity_label': 'Judgment', 'entity_type': 'state'}]
+    if both:
+        refs.append({'entity_label': 'Judgment', 'entity_type': 'capability'})
+    code = SimpleNamespace(id=3, extraction_type='code_provision_reference', rdf_json_ld={'appliesTo': refs})
+    edges = []
+    lookup = {n['label'].lower(): n['id'] for n in nodes}
+    _add_committed_graph_edges(129, nodes, edges, lookup, [code])
+    expected = {
+        ('states_1', 'activatesObligation', 'obligations_4'),
+        ('obligations_4', 'requiresCapability', 'capabilities_2'),
+        ('code_provision_reference_3', 'appliesTo', 'states_1'),
+    }
+    if both:
+        expected.add(('code_provision_reference_3', 'appliesTo', 'capabilities_2'))
+    assert {(e['source'], e['type'], e['target']) for e in edges} == expected

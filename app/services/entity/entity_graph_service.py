@@ -60,7 +60,7 @@ _GRAPH_EDGE_NS = (
 )
 
 
-def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_node: dict) -> int:
+def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_node: dict, entities=()) -> int:
     """Edges (and Agent nodes) from the committed case graph.
 
     The temp-JSON 'relationships' arrays are a legacy format the
@@ -107,20 +107,64 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         label_to_node[key] = node_id
         label_to_node[key.replace(' ', '_')] = node_id
 
-    # A state and a decision can share a display title. Keep distinct IRIs
-    # separate even if their labels differ only in capitalization. Legacy
-    # references without an IRI still use the existing label lookup.
+    # Distinct individuals may have the same title. A single individual
+    # can also appear in two categories, e.g. a state and a capability.
+    # Preserve both views and use the relationship to choose its endpoint.
     by_label = {}
     for node in nodes:
         if node.get('entity_uri'):
-            by_label.setdefault(node['label'].lower(), {})[node['entity_uri']] = node['id']
+            by_uri = by_label.setdefault(node['label'].lower(), {})
+            by_uri.setdefault(node['entity_uri'], []).append(node)
 
-    def endpoint(term, label):
+    # The committed graph has one appliesTo triple per individual. The
+    # original provision can cite one or both of its categories.
+    references = {}
+    for entity in entities:
+        if entity.extraction_type != 'code_provision_reference':
+            continue
+        data = entity.rdf_json_ld
+        if not isinstance(data, dict) or not isinstance(data.get('appliesTo'), list):
+            continue
+        for ref in data['appliesTo']:
+            if (isinstance(ref, dict) and isinstance(ref.get('entity_type'), str)
+                    and isinstance(ref.get('entity_label'), str)):
+                key = (f'code_provision_reference_{entity.id}', ref['entity_label'].lower())
+                references.setdefault(key, set()).add(ref['entity_type'].lower())
+
+    source_types = {
+        'possessedBy': 'capabilities', 'availableTo': 'resources',
+        'affects': 'states', 'activatesObligation': 'states', 'activatedByEvent': 'states',
+        'employedBy': 'roles', 'heldBy': 'case_documents',
+    }
+    target_types = {
+        'requiresCapability': 'capabilities', 'hasRole': 'roles',
+        'initiates': 'states', 'usesDocument': 'case_documents',
+    }
+
+    def endpoints(term, label, kind, provision=None):
         key = str(label).lower()
-        candidates = by_label.get(key, {})
-        if len(candidates) > 1:
-            return candidates.get(str(term))
-        return label_to_node.get(key)
+        by_uri = by_label.get(key, {})
+        candidates = by_uri.get(str(term), [])
+        if len(by_uri) > 1 and not candidates:
+            return []
+        if len(by_uri) == 1:
+            # Older document rows can share the state IRI even when the
+            # committed document has its own IRI and the same title.
+            candidates = next(iter(by_uri.values()))
+        if len(candidates) < 2:
+            if len(by_uri) > 1:
+                return [candidates[0]['id']]
+            return [label_to_node.get(key)]
+        typed = {n['type']: n['id'] for n in sorted(candidates, key=lambda n: n['db_id'])}
+        if kind in typed:
+            return [typed[kind]]
+        if provision:
+            selected = references.get((provision, key), set())
+            matches = [i for t, i in typed.items()
+                       if t in selected or ('capability' if t == 'capabilities' else t.removesuffix('s')) in selected]
+            if matches:
+                return matches
+        return [max(candidates, key=lambda n: n['db_id'])['id']]
 
     existing = {(e['source'], e['target'], e['type']) for e in edges}
     added = 0
@@ -132,23 +176,22 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         o_l = g.value(o, RDFS.label)
         if s_l is None or o_l is None:
             continue
-        sid = endpoint(s, s_l)
-        tid = endpoint(o, o_l)
-        if not sid or not tid or sid == tid:
-            continue
         etype = ps.rsplit('#', 1)[-1].rsplit('/', 1)[-1]
-        key = (sid, tid, etype)
-        if key in existing:
-            continue
-        existing.add(key)
-        edges.append({
-            'id': f"gedge_{added}",
-            'source': sid,
-            'target': tid,
-            'type': etype,
-            'weight': 1.0,
-        })
-        added += 1
+        for sid in endpoints(s, s_l, source_types.get(etype)):
+            provision = sid if etype == 'appliesTo' else None
+            for tid in endpoints(o, o_l, target_types.get(etype), provision):
+                key = (sid, tid, etype)
+                if not sid or not tid or sid == tid or key in existing:
+                    continue
+                existing.add(key)
+                edges.append({
+                    'id': f'gedge_{added}',
+                    'source': sid,
+                    'target': tid,
+                    'type': etype,
+                    'weight': 1.0,
+                })
+                added += 1
     return added
 
 
@@ -449,7 +492,7 @@ def build_entity_graph(case_id: int, show_type_hubs: bool = False, *, board_only
 
     # Committed-graph edges + Agent nodes (primary edge source; see helper).
     try:
-        graph_edges = _add_committed_graph_edges(case_id, nodes, edges, label_to_node)
+        graph_edges = _add_committed_graph_edges(case_id, nodes, edges, label_to_node, entities)
         logger.info(f"Entity graph case {case_id}: {graph_edges} committed-graph edges added")
     except FileNotFoundError:
         logger.info(f"Entity graph case {case_id}: no committed TTL, JSON-derived edges only")
