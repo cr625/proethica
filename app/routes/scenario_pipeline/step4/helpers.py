@@ -15,6 +15,7 @@ from typing import Dict, List, Optional, Tuple
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.services.pipeline_status_service import PipelineStatusService
+from app.services.entity.temporal_labels import reviewed_display_labels
 from app.services.entity.unified_entity_resolver import get_unified_entity_lookup
 
 from app.services.step4_synthesis.config import STEP4_SECTION_TYPE
@@ -148,15 +149,17 @@ def _load_phase2_entity_summaries(case_id: int, *, board_only=False) -> Dict[str
     result = {}
     entities = TemporaryRDFStorage.query.filter(
         TemporaryRDFStorage.case_id == case_id,
-        TemporaryRDFStorage.extraction_type.in_(PHASE2_TYPES)
+        TemporaryRDFStorage.extraction_type.in_([*PHASE2_TYPES, 'temporal_dynamics_enhanced'])
     ).order_by(TemporaryRDFStorage.created_at).all()
 
+    preferred = reviewed_display_labels(entities)
+    entities = [e for e in entities if e.extraction_type in PHASE2_TYPES]
     if board_only:
         entities = _board_rows(case_id, entities)
     for e in entities:
         result.setdefault(e.extraction_type, []).append({
             'id': e.id,
-            'label': e.entity_label,
+            'label': preferred.get(e.id, e.entity_label),
             'definition': e.entity_definition,
             'rdf': e.rdf_json_ld or {},
         })

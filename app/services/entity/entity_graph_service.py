@@ -16,7 +16,7 @@ from datetime import datetime
 from typing import Dict, List, Tuple
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
-from app.services.entity.temporal_labels import temporal_labels
+from app.services.entity.temporal_labels import reviewed_display_labels
 from app.services.step4_synthesis.qc_entity_storage import make_question_storage, make_conclusion_storage
 from app.utils.llm_utils import get_llm_client
 
@@ -509,15 +509,13 @@ def build_entity_graph(case_id: int, show_type_hubs: bool = False, *, board_only
         nodes, edges = _board_graph(nodes, edges, board_ids)
 
     # Resolve edges under the saved names before changing text for readers.
-    preferred = temporal_labels(entities)
-    if preferred:
-        for node in nodes:
-            if node['type'] == 'temporal_dynamics_enhanced':
-                original = node['label']
-                if original in preferred:
-                    node['label'] = preferred[original]
-                    if node.get('definition') == original:
-                        node['definition'] = preferred[original]
+    preferred = reviewed_display_labels(entities)
+    for node in nodes:
+        title = preferred.get(node.get('db_id'))
+        if title:
+            if node.get('definition') == node['label']:
+                node['definition'] = title
+            node['label'] = title
 
     # Optional type hub nodes
     if show_type_hubs:

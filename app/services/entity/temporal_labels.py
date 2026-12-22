@@ -23,3 +23,30 @@ def temporal_labels(rows):
                 and review.get('iri') and isinstance(text, str) and text.strip()):
             names[name] = text.strip()
     return names
+
+
+def reviewed_display_labels(rows):
+    """Return titles by row ID for reviewed events, actions and their reasoning."""
+    preferred = temporal_labels(rows)
+    labels, actions = {}, {}
+    for row in rows:
+        if row.extraction_type != 'temporal_dynamics_enhanced':
+            continue
+        title = preferred.get(row.entity_label)
+        if title:
+            labels[row.id] = title
+            if row.rdf_json_ld.get('@type') == 'proeth:Action':
+                actions[row.case_id, row.entity_label] = title
+
+    # A generated link name embeds the original action label. Keep that name
+    # for lookups and check the reference independently before displaying it.
+    for row in rows:
+        if row.extraction_type != 'causal_normative_link' or not isinstance(row.rdf_json_ld, dict):
+            continue
+        name = row.rdf_json_ld.get('action_label')
+        if not isinstance(name, str) or row.entity_label != f'CausalLink_{name}':
+            continue
+        title = actions.get((row.case_id, name))
+        if title and row.rdf_json_ld.get('action_id') == f"case-{row.case_id}#{name.replace(' ', '_')}":
+            labels[row.id] = f'{title} (Reasoning)'
+    return labels

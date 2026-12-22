@@ -123,3 +123,36 @@ def test_evidence_caption_qualifies_event_without_retargeting_passage(monkeypatc
     assert link()["target"] == "Violation"
     item["label"] = "Possible Violation"
     assert link()["case_link"] and not link()["target"]
+
+
+def test_reasoning_title_requires_a_unique_reviewed_action_in_the_same_case():
+    from app.services.entity.temporal_labels import reviewed_display_labels
+
+    name = 'Unanalyzed Material Removal'
+    title = 'The Client Contacts Another Firm'
+    iri = 'http://proethica.org/ontology/case/149#Action_Unanalyzed_Material_Removal'
+    action = TemporaryRDFStorage(
+        id=101, case_id=149, extraction_type='temporal_dynamics_enhanced', entity_label=name,
+        rdf_json_ld={'@id': iri, '@type': 'proeth:Action'},
+        provenance_metadata={'temporal_label': dict(row=101, case_id=149, original=name, iri=iri,
+                                                   text=title, evidence=['contacts another firm'])},
+    )
+    source = dict(action_id='case-149#Unanalyzed_Material_Removal', action_label=name)
+    link = TemporaryRDFStorage(
+        id=201, case_id=149, extraction_type='causal_normative_link',
+        entity_label='CausalLink_' + name, rdf_json_ld=source.copy(),
+    )
+    assert reviewed_display_labels([link, action]) == {101: title, 201: title + ' (Reasoning)'}
+    assert link.entity_label == 'CausalLink_' + name and link.rdf_json_ld == source
+    assert reviewed_display_labels([link, action, action]) == {}
+    assert reviewed_display_labels([link]) == {}
+    for bad in [None, {}, {'action_label': []}, dict(source, action_id='case-149#Other'),
+                dict(source, action_label='Other'), dict(source, action_id='case-7#Unanalyzed_Material_Removal')]:
+        link.rdf_json_ld = bad
+        assert reviewed_display_labels([action, link]) == {101: title}
+    link.rdf_json_ld = source
+    link.entity_label = 'Independent title'
+    assert reviewed_display_labels([action, link]) == {101: title}
+    link.entity_label = 'CausalLink_' + name
+    action.rdf_json_ld = {'@id': iri, '@type': 'proeth:Event'}
+    assert reviewed_display_labels([action, link]) == {101: title}
