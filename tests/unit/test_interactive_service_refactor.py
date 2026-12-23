@@ -63,6 +63,26 @@ def sample_phase4_data():
     }
 
 
+@pytest.mark.parametrize('stored', [False, True])
+def test_reading_branch_selection_preserves_reviewed_response(service, sample_phase4_data, stored):
+    from types import SimpleNamespace
+    from app.services import interactive_scenario_service as scenarios
+
+    seeds = sample_phase4_data['scenario_seeds']
+    seeds['branches'].append({'question': 'Second decision', 'options': []})
+    if stored:
+        seeds['interactive_selection'] = {'branch_indices': [1]}
+    original = json.dumps(sample_phase4_data, indent=2)
+    prompt = SimpleNamespace(raw_response=original)
+    with patch.object(scenarios, 'get_phase4_prompt', return_value=prompt), \
+            patch.object(scenarios, 'db') as database:
+        for _ in range(2):
+            points = service._load_decision_points(111)
+            assert [p['original_branch_index'] for p in points] == ([1] if stored else [0, 1])
+        database.session.commit.assert_not_called()
+    assert prompt.raw_response == original
+
+
 def test_get_analysis_data_builds_comparison(service, sample_phase4_data):
     """get_analysis_data builds a comparison of user choices vs board choices."""
     mock_session = MagicMock()

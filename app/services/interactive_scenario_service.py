@@ -740,18 +740,10 @@ class InteractiveScenarioService:
                     if selection and selection.get('branch_indices'):
                         selected_indices = set(selection['branch_indices'])
                     else:
-                        # No stored selection -- compute and persist so the
-                        # selection is stable even if scoring heuristics change
+                        # Reading a scenario must not mutate its source. A write
+                        # here invalidates the reviewed narrative's content hash.
                         from app.services.scenario_consolidation_service import consolidate_branches
-                        result = consolidate_branches(branches)
-                        selected_indices = set(result['branch_indices'])
-                        seeds['interactive_selection'] = result
-                        prompt.raw_response = json.dumps(data)
-                        db.session.commit()
-                        logger.info(
-                            f"Persisted interactive_selection for case {case_id}: "
-                            f"{len(selected_indices)} of {len(branches)} branches"
-                        )
+                        selected_indices = set(consolidate_branches(branches)['branch_indices'])
 
                     decision_points = []
                     for i, branch in enumerate(branches):
