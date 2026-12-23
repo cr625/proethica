@@ -12,6 +12,11 @@
       "Engineer_A_Consulting_Engineer"
     ],
     [
+      "Manager B",
+      "State agency manager who reviews the design and directs changes without an engineering license",
+      "State_Agency_Manager_B"
+    ],
+    [
       "State agency",
       "Employer that gives B the title “Transportation Engineer”",
       "State_Agency_Employer"

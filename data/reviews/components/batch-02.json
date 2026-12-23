@@ -1,0 +1,434 @@
+{
+ "14": {
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "source_lines": [
+   3,
+   7,
+   9,
+   11,
+   43,
+   45,
+   47,
+   49,
+   53,
+   55,
+   57
+  ],
+  "ontology_sha256": "56f23024f0cdc84826f3b9647095827358e2a8c26a34db8ad1d8c5032ebc6872",
+  "published_components": 43,
+  "published_class_rows": 27,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "City B could choose from four approved methods. The two A described differed from the two A could provide. The Board permitted the marketing materials and rejected the partial evaluation and unsupported recommendation.",
+  "review": "The funding agency sets a condition on the choice of construction management at risk. The opinion describes no separate act by an agency official. Keep the funding rules with the constraints.",
+  "follow_up": {
+   "117007": "The memo documents this recommendation. Check the boundary between a case document and a reference resource.",
+   "117054": "The duty to compare four methods does not establish A’s capacity to perform that analysis. Check the asserted capabilities at 117053–117056 separately from the explicit qualification at 117057.",
+   "117012": "Check whether the municipal official class should inherit an employer relationship. The Administrator spoke for City B."
+  },
+  "notes": [],
+  "applied": "Corrected the state to No Contract With City B. The opinion says nothing about an expectation of work. Aligned the four other class references for intent, funding restrictions and solicitation with their published classes.",
+  "changed_rows": [
+   117022,
+   117034,
+   117046,
+   117047,
+   117061
+  ],
+  "verified": {
+   "version": 14,
+   "board_conclusions": 3,
+   "reader_arguments": 4,
+   "original_arguments": 4,
+   "role_warnings": 2
+  }
+ },
+ "15": {
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "source_lines": [
+   3,
+   69,
+   77,
+   79,
+   81,
+   83,
+   85,
+   89,
+   91
+  ],
+  "ontology_sha256": "41a9586e1f5c5830db1e0e6452405180b8749601a0a533e528c49bf019ec5af4",
+  "published_components": 39,
+  "published_class_rows": 24,
+  "unselected_graph_rows": [
+   116856,
+   116893
+  ],
+  "linked_beyond_type": [],
+  "finding": "The owner retained B after the first tower’s defects came to light. B needed assurance of notice or termination. A’s consent was unnecessary. A had to cooperate. The opinion gives no second-tower findings.",
+  "review": "The owner’s instruction put B’s duties in tension. The opinion identifies no financial interest. A refused consent and still had a duty to cooperate.",
+  "follow_up": {
+   "116855": "Compare the representation of Case 93-3 at 118276. One records a resource and the other its citation. Present the same precedent once wherever both would appear.",
+   "116856": "The unselected Board role describes adjudication. Keep the ruling available through the Board record. The graph node has only a type link.",
+   "116893": "The Board used three precedents. Its unselected reasoning capability has only a type link.",
+   "116892": "The Board’s expectation of cooperation does not show that A exercised the accountability capability. Keep this distinct from A’s acts."
+  },
+  "notes": [],
+  "verified": {
+   "version": 17,
+   "board_conclusions": 2,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 0
+  }
+ },
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "source_lines": [
+   3,
+   75,
+   77,
+   79,
+   83,
+   85,
+   87,
+   91,
+   93,
+   95,
+   97,
+   99
+  ],
+  "ontology_sha256": "96da914e787935c8a2e0c6f2b9ce71b515c5ff5337f774e40d10987a3fcffa2c",
+  "published_components": 70,
+  "published_class_rows": 39,
+  "unselected_graph_rows": [
+   95377,
+   95429,
+   95430
+  ],
+  "linked_beyond_type": [],
+  "finding": "R first reviewed B’s design. A later hired R for redesign. A and R each owed a reporting duty. A did not report and the opinion gives no report by R. The Board inferred R’s knowledge of B’s condition.",
+  "review": "B’s wife managed the business. Her occupation supplies no evidence of engineering credentials.",
+  "follow_up": {
+   "95348": "B bore responsibility for direction and control. B failed to exercise it. Check the Responsible Charge Engineer definition against the authority of the signatory and the Board’s distinction.",
+   "95342": "R’s report documents the defects. Review the Case Document boundary with 117007 and 117595.",
+   "95449": "The opinion says permits were issued. It provides no evidence that issuance was automatic.",
+   "95377": "The Board and its reasoning capabilities at 95429 and 95430 describe adjudication. Each connects to the graph through its type only."
+  },
+  "notes": [],
+  "applied": "Linked R’s independent review to B’s design in both directions. Removed an assertion that B reviewed C’s work. The opinion reports little or no review. Aligned R’s design capability with the current engineering design class.",
+  "changed_rows": [
+   95347,
+   95349,
+   95351,
+   95413
+  ],
+  "verified": {
+   "version": 36,
+   "board_conclusions": 5,
+   "reader_arguments": 5,
+   "original_arguments": 5,
+   "role_warnings": 1
+  }
+ },
+ "17": {
+  "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+  "source_lines": [
+   3,
+   7,
+   9,
+   11,
+   13,
+   67,
+   69,
+   71,
+   73,
+   75,
+   77,
+   79,
+   83,
+   85,
+   87,
+   89
+  ],
+  "ontology_sha256": "d411513961c1c87011129e8a3eb4cc758fca40ac5f791c37ce6bf270d7002a36",
+  "published_components": 71,
+  "published_class_rows": 36,
+  "unselected_graph_rows": [
+   116633
+  ],
+  "linked_beyond_type": [],
+  "finding": "The owner’s representative and the client are distinct. R could pursue the environmental concern further and had to report H’s unlicensed practice. H’s response to a surface spill left underground leaks unanswered.",
+  "review": "The county board voted on the project. The ethics board evaluated the conduct. The county surveyor corroborated R’s account of the fill.",
+  "follow_up": {
+   "116633": "The unselected ethics board is a separate adjudicator with a type link only. The county board voted to approve the plan.",
+   "116671": "The analysis concerns the preceding five years of installations. R cited it. The opinion does not identify the analyst. Check the capability assignment.",
+   "116672": "H presented the design. The opinion assigns site services to Firm C and gives no individual design credit to H."
+  },
+  "notes": [],
+  "applied": "Linked Firm C to its client ZZZ. Classified B as a participant representing ZZZ and the vice president as a county official. Removed unsupported employment claims. Linked R to the reporting duty at 118633 and preserved DP4.",
+  "changed_rows": [
+   116605,
+   116607,
+   116609,
+   116611,
+   118633
+  ],
+  "verified": {
+   "version": 20,
+   "board_conclusions": 4,
+   "reader_arguments": 4,
+   "original_arguments": 5,
+   "role_warnings": 3
+  }
+ },
+ "18": {
+  "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+  "source_lines": [
+   3,
+   39,
+   41,
+   43,
+   45,
+   47,
+   49,
+   51,
+   55,
+   57
+  ],
+  "ontology_sha256": "d451ce5a5e765ddb7d56b498f8785c91236541100c9ffd7a30b3c68a1bbdfe41",
+  "published_components": 58,
+  "published_class_rows": 37,
+  "unselected_graph_rows": [
+   116426,
+   116432,
+   116441
+  ],
+  "linked_beyond_type": [],
+  "finding": "B notified the commission and regulator. Once the engagement ended, clear notice satisfied the professional duty. Later steps as a citizen were optional. Continued employment with ABC remained uncertain.",
+  "review": "ABC provided services as a firm. B’s loss of the commission assignment leaves employment with ABC unresolved.",
+  "follow_up": {
+   "116386": "B’s report and XYZ’s at 116387 document this project. Check Case Document for both. XYZ could not predict severity and gave no assurance of safety.",
+   "116426": "The Board adjudicated the case. Its graph role and the conditional finding at 116432 have type links only.",
+   "116481": "A projected risk does not establish exposure. The reviewed title preserves that distinction. Revisit the classification as an event."
+  },
+  "notes": [],
+  "applied": "Made the public safety duty at 116441 conditional on clear notice in both saved descriptions. Removed 116444, which treated further action as obligatory.",
+  "changed_rows": [
+   116441,
+   116444
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 2,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 2
+  }
+ },
+ "19": {
+  "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+  "source_lines": [
+   3,
+   7,
+   9,
+   67,
+   69,
+   71,
+   73,
+   75,
+   77,
+   81,
+   83,
+   85
+  ],
+  "ontology_sha256": "2651001b0a06687daa53ba595d6771d685e4ff28b83a958938a38bf779a9f3df",
+  "published_components": 59,
+  "published_class_rows": 31,
+  "unselected_graph_rows": [
+   116220,
+   116261,
+   116271
+  ],
+  "linked_beyond_type": [
+   116271
+  ],
+  "finding": "The Board found no Code violation and no reporting duty in State Q. State Z required attribution beside each listing. A had to report the misconduct there in writing. The facts switch from A to Q. Both questions and conclusions identify A.",
+  "review": "Keep the two licensing boards separate from the ethics board. Retain 116271 because another graph node depends on it.",
+  "follow_up": {
+   "116231": "This and 116255 express B’s attribution duty under State Z. Preserve the focus of DP1 and the separate duty of XYZ at 116256 before any consolidation.",
+   "116271": "Check the dependency on this unselected determination before any consolidation.",
+   "116272": "The URI denotes discovery of a difference. The review can reveal the difference. It did not cause the states to adopt different rules. Check the event label with the original switch of actor.",
+   "116273": "The Board applied State Z’s rule. Review Automatic Event for this determination and the resulting duty at 116274. The opinion records no automatic procedure or submitted report."
+  },
+  "notes": [],
+  "verified": {
+   "version": 16,
+   "board_conclusions": 3,
+   "reader_arguments": 4,
+   "original_arguments": 5,
+   "role_warnings": 1
+  }
+ },
+ "20": {
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "source_lines": [
+   3,
+   7,
+   31,
+   41,
+   43,
+   45,
+   47,
+   49,
+   51,
+   55
+  ],
+  "ontology_sha256": "8c32398ebd2398f7af372a954542a3e230e491f0e6905aaa6ac37aa1fb6d9106",
+  "published_components": 32,
+  "published_class_rows": 16,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "B remained under contract with the City. C had no contract. The Board permitted a general reply and found the specific criticism unethical. A sincerely held view might still have been inaccurate.",
+  "review": "C’s competitor and reviewer roles describe one conversation with different ethical implications.",
+  "follow_up": {
+   "94326": "Review the municipal official hierarchy with 117012 in case 14. Each administrator acted for the City.",
+   "94353": "The Board distinguished general from specific replies. The case establishes C’s recognition of a potential advantage, not whether C understood that boundary."
+  },
+  "notes": [],
+  "applied": "Linked B’s consulting role to the City as client. C had no such engagement.",
+  "changed_rows": [
+   94323
+  ],
+  "verified": {
+   "version": 35,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "original_arguments": 4,
+   "role_warnings": 1
+  }
+ },
+ "22": {
+  "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "source_lines": [
+   3,
+   7,
+   9,
+   57,
+   59,
+   61,
+   63,
+   65,
+   67,
+   71,
+   73
+  ],
+  "ontology_sha256": "b4e7d3ed3ba244289366b854aa7c821e5458584fb9bb9b560ba223343afb9df1",
+  "published_components": 41,
+  "published_class_rows": 20,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "D supplied drawings after award. Previous recipients later asked before bidding. The opinion records no reply to the later requests. The Board favored permission, the standard process and equal access.",
+  "review": "Keep D’s employment separate from D’s fire protection engineering role. The prescribed change to the bidding process remains prospective.",
+  "follow_up": {
+   "116030": "These as-built drawings and the bid documents at 116031 describe a particular project. Review Case Document with the other project reports.",
+   "116088": "The agency opened bids and awarded contracts. Check the Automatic Event subtype for evidence of an automatic process."
+  },
+  "notes": [],
+  "verified": {
+   "version": 17,
+   "board_conclusions": 2,
+   "reader_arguments": 4,
+   "original_arguments": 4,
+   "role_warnings": 2
+  }
+ },
+ "56": {
+  "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "source_lines": [
+   3,
+   7,
+   9,
+   55,
+   57,
+   59,
+   61,
+   65,
+   67
+  ],
+  "ontology_sha256": "92da8b9de1842dfe20989d6b59fdeb3d04f451d6e7643e3af8fb3e9682104395",
+  "published_components": 32,
+  "published_class_rows": 25,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "B personally reviewed A’s documents and directed changes. The state treated that work as engineering practice. B held a job title without the degree or license. A had to report the practice.",
+  "review": "Keep “Transportation Engineer” as the job title. The opinion establishes neither a degree nor a license.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Linked the existing actor B to the agency and to A’s work through the new government official role at 118634. Added the participant link in Narrative. Removed the unsupported agency duty at 94918 and its dependent warrant pair.",
+  "changed_rows": [
+   94901,
+   94918,
+   99076,
+   118634
+  ],
+  "verified": {
+   "version": 33,
+   "board_conclusions": 2,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 1
+  }
+ },
+ "57": {
+  "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+  "source_lines": [
+   3,
+   7,
+   33,
+   43,
+   55,
+   57,
+   59,
+   61,
+   63,
+   65,
+   67,
+   71
+  ],
+  "ontology_sha256": "f8b0306a3049454df5c756845f332a27f191a9195789840e3f2c2275d688e891",
+  "published_components": 42,
+  "published_class_rows": 18,
+  "unselected_graph_rows": [
+   95202,
+   95230
+  ],
+  "linked_beyond_type": [],
+  "finding": "Intern A reported the defect and omitted at least five years of missed inspections. A was unqualified to assess the effect on urgency. The Board ruled on that omission and made no finding about current bridge safety.",
+  "review": "The inspector and the intern held different roles. The opinion gives no engineering credentials for the inspector.",
+  "follow_up": {
+   "95186": "The inspection records document the bridge. Review the distinction between Case Document and Reference Material with case 16.",
+   "95202": "The ethics board and its capability at 95230 describe analysis of four precedents. Each connects through a type only."
+  },
+  "notes": [],
+  "applied": "Identified the cited case in each of ten event titles. Events 95242–95245 concern 19-10, 95246–95247 concern 07-10, 95248–95249 concern 17-3 and 95250–95251 concern 98-5.",
+  "changed_rows": [
+   95242,
+   95243,
+   95244,
+   95245,
+   95246,
+   95247,
+   95248,
+   95249,
+   95250,
+   95251
+  ],
+  "verified": {
+   "version": 32,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "original_arguments": 5,
+   "role_warnings": 1
+  }
+ }
+}
