@@ -1,0 +1,694 @@
+{
+ "85": {
+  "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+  "prompt_id": 10100,
+  "response_sha256": "19b14d222471e23d28d6843377b91d437a86cac46e1710c2df7a37c9694171c1",
+  "reviewed_narrative": {
+   "before": "4a393cf5f056203b9e8e6316d8f0f2feddb3ff36a49ea8b7e4e0f91ef168326e",
+   "after": "f9deb619b7599e3d841e0da3bbba8b4d1588b6ec3a1206ce5f1638498abe21fe",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. The local agency relies on your firm for the complete design of a dam. You submit drawings and specifications without disclosing that details are missing. Engineer B approves them for the federal agency. Hi-Lo Construction wins with the low bid. At the pre-construction conference its owner, Engineer C, says parts of the project cannot be built without major changes. What responsibilities did each engineer have?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/85#Federal_Agency_Project_Funder",
+      "professional_position"
+     ],
+     "The agency employed B and provided part of the funding. A expected federal funds to cover any extra costs. The opinion records no commitment of additional funds."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/85#FederalFundingAgency_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Federal Funding Agency",
+      "text": "Federal Agency Project Funder"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/85#FederalFundingAgency_1",
+      "professional_position"
+     ],
+     "The agency employed B and provided part of the funding. A expected federal funds to cover any extra costs. The opinion records no commitment of additional funds."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "487289c819e8b2001560436381adfad021ac6db4f53c60ff045adc07cb7e7a56",
+   "after": "ad26fa3576ef8f36c4a8d28da1c7e067f8512aa83e8f6856094d0de0b708d89d"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "395fea5247ec1bb2dbf385d6dec72236ef71f0064ea12073ba215e9a2861c87e",
+    "after": "91630faf4ca69991bb69cbb81edc3fa0a53f9cd1b2a39e89c621bb745b81c1f9",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "B approved A’s incomplete drawings and specifications for bidding on behalf of the federal funding agency. The local agency lacked the technical resources to review them. The facts give no details of B’s review."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A federal reviewer needed the competence to assess the submission. If B could not perform the review, B should have alerted a supervisor so a qualified engineer could take it on. The Board left B’s competence open."
+     ]
+    ]
+   }
+  }
+ },
+ "86": {
+  "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+  "prompt_id": 10294,
+  "response_sha256": "70de701fbabfa7c5876680c38ca8ae06aa71a4859b1edc24fd935a5c5d0d1167",
+  "reviewed_narrative": {
+   "before": "b4acf27cd88dcf8658020874024da98d45849fcf4988a8d6bb9f143497c8a5af",
+   "after": "ebfe65c86c0124a68b022e0c75c14dbea5016db839dca1aff4ffb49ad2f97f50",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "A observed the fill directly. The Board advised A to ask the client what had happened, explain the violation and call for immediate steps to remedy it or obtain a variance."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "A observed the fill directly. The Board advised A to ask the client what had happened, explain the violation and call for immediate steps to remedy it or obtain a variance."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "526dfc782751affd7bac1c8fecd84879e93687f2b6410c4d5f5a5924a250ccc3",
+   "after": "269106ae56caf4f8c4b7b4464391417523a75d8c0b6b6cddb7acfc2107fad90c"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "974f7f64cd800094fcc8a14b2082c6bf89a04fd57406c2068a3022d418579ba1",
+    "after": "8bbf5543c8bda85f2b42213445b37f3f0186ed516c083541a0fea71503e42b26",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board treated the unpermitted fill as a substantial violation within A’s field. That gave A a basis to raise it directly with the client and urge prompt action. Any remedy had to meet environmental requirements and might need review by a licensed engineer."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "9fbd393eb40ea6a3865aa7a69f3f8270fe2e7bbfba2e796e142566a016d28c7d",
+    "after": "47546a3db88177043c0ff3122af0f28399b7e7df971ca3556b81b6dfbc0ac0a0",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If the client said corrective steps would follow, A should monitor the situation until reasonably satisfied that the client had remedied the violation."
+     ]
+    ]
+   }
+  }
+ },
+ "87": {
+  "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+  "prompt_id": 10908,
+  "response_sha256": "29c4454039c31c0d0ca325c4de18230d1796a86df71dfee8a5402757a2e2086b",
+  "reviewed_narrative": {
+   "before": "08c4450f84807a6e81f4b9ca1ee09a006dc91043b642d650283d127cf601d78f",
+   "after": "eaf3de19f8df24e448509f0acad868baf380c2cd30383da2bb622711ccbec920",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Client A, a developer, asks you to assess coastal risk for a residential development in an area with no building code. Based on new information and historical weather data, you recommend building to the projected 100-year storm surge elevation. The owner rejects that recommendation because of the cost. What should you do next?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/87#ClientAOwner_1",
+      "professional_position"
+     ],
+     "The owner refused the proposed elevation because of the added cost. The Board advised A to continue discussions with Client A."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ]
+ },
+ "88": {
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "prompt_id": 11077,
+  "response_sha256": "f6b20b38432b254e8673fdad5b336d32e4a87a53936532fa68f61498c2c60e26",
+  "reviewed_narrative": {
+   "before": "e5f47f58dcc75a0b8b87511665e4ae981ded5f9bdd12e26fabaf9001172eeb4c",
+   "after": "416821d155141b459fba6de6e3d079a021d9f0b8b215358bafeeaa530faba164",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Client B proposes a health care facility. Replacing the access road culvert with a bridge would increase the capacity of the tidal crossing. You believe the change could make some upstream homes uninhabitable a decade or more earlier than otherwise expected. You propose a specialist flood study. B directs you to proceed without it unless regulators request it. What should you do next?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/88#Applicable_Regulatory_Authorities",
+      "professional_position"
+     ],
+     "B made a request from regulatory authorities a condition for commissioning the study. The facts record no such request."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "e745eae4a424b05dfc4c5689bb93f9380090a35af1c2de3833032d93540aecd8",
+   "after": "99a4e82c420d20c0af2aecaea4fae8c94bcdfbb5c94956810caa489e808188b7"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "b89611bf511a6c5a7784a7befc3aea573be5c624a474c8d5c34c76984a154e98",
+    "after": "3ed5f991820f9e4fd59a01ed780581045dfa3ff33fab31f61607ffc3f8bcabc1",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "A understood enough about the potential flooding to explain why further evaluation mattered. B needed to understand the possible harm, the alternatives and the risks of proceeding while the extent of flooding remained uncertain."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "3906afd48ca2f60c774f87b4f12d40c8633ca1f9d67850414c5a6724b2e48ddf",
+    "after": "2139ac7de0176944162328e4e77c2cb8dbcfd208bea85494a4149f37fe8015ab",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If A is reasonably certain the project will harm public health, safety or welfare and B denies the needed evaluation, A should include the concern in an engineering report for regulators and the public."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A technically supported concern about flooding would matter to those reviewing the project. The discussion advises proposing a report to B. The conclusion specifies when A should include the concern even though the detailed evaluation has yet to take place."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "c821e9e453ff6428ba98b59eb2a380cd0c6367a20d264fcbe05ad5bc6d37445e",
+    "after": "f5453924eabf033836ffa6972f04032dbe18a3d97875be642c0dc62fa659341f",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A proposed a detailed study because the project could expose upstream homes to flooding sooner. B directed A to proceed without it unless regulators requested it. The facts give no response from B to a proposed report."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board identified two ways to address the risk while continuing the project. A could pursue a detailed evaluation or bring the concern to regulators and the public in a report. If B rejected both, the Board advised withdrawal to protect the public."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "If A could reasonably judge significant harm unlikely, the Board suggested that A might proceed while explaining in writing and in public statements that confirming that judgment would require further analysis."
+     ]
+    ]
+   }
+  }
+ },
+ "89": {
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "prompt_id": 9393,
+  "response_sha256": "8ce340c2541eab7988409c072b8791cde43bc6d49a691118c05723ba6bbdb349",
+  "reviewed_narrative": {
+   "before": "f7e88800b4718f8111e419437edcfd65867a2aff4a31cfb78f9339677ad3a515",
+   "after": "9b3d7e55b991c83f3406306a72f08f65c7c85c5c0e7196ad6b454165e20fe7ce",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/89#State_Engineering_Registration_Board",
+      "professional_position"
+     ],
+     "The NSPE Board of Ethical Review left open whether state registration rules required A to decide if the project needed a full-time representative."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "90": {
+  "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+  "prompt_id": 8886,
+  "response_sha256": "17c7d13840c995ad5d249aedac4431a798b1f2746174427fe319c00268abbd84",
+  "reviewed_narrative": {
+   "before": "e708afe0ae85f67702e7be244ec7d2e12433da9b71dec5c95683b1b3cf5cdb13",
+   "after": "2743b726ee34450ac3bb1804845481b89c8d6b26ceb6d80477bbf336858c5db3",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/90#Clients_of_Engineering_Firm",
+      "professional_position"
+     ],
+     "Clients could look to the contract or correspondence for the distinction between professional engineering and sub-professional services."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/90#The_Public",
+      "professional_position"
+     ],
+     "The Board explained that the bidding restriction for professional services sought to protect the public from a loss of quality in pursuit of the lowest price."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "4f6d08f7f52bc25a0d3ba61e7dd2ee7216eb69ec842f52cb11965706f611a7b8",
+   "after": "23a840d413abfb48cf6ede2338ade70fc8694f270268f0046cee3e53aa11b721"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "439b6fb0d54e9baa573efaa0ec7867049d6525343f579a422296283bfaaf265c",
+    "after": "5522bca830fc7963a7058045c40e549f21100638787b3cae2035045568caf885",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "Under the rules then in effect, the firm could bid competitively for sub-professional services that could be specified clearly and accurately."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "The invitation called for a written bid exclusively for sub-professional services. The opinion records no bid or award."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board explained that the restriction on bidding for professional services aimed to prevent a loss of quality in pursuit of the lowest price. It found that rationale inapplicable to sub-professional services that could be specified precisely."
+     ]
+    ]
+   }
+  }
+ },
+ "91": {
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "prompt_id": 10003,
+  "response_sha256": "1be5f47d93b2a7e0cab0efe1ea1adc890d9c331d2a54144d5ff1d8d0f2493d45",
+  "reviewed_narrative": {
+   "before": "cd42cd8da9d45c4954388ae1a2b574db8464478f60582c264ddb75db99d5adbc",
+   "after": "de01b8d07a2b6a18648df321bede9c883a5f8466863d70625ec76b2172ec7360",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/91#Foreign_Governments_Client",
+      "professional_position"
+     ],
+     "Foreign national and local governments were A’s clients. The question concerns giving money or property to their officials to secure work."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "A’s home country permitted payments to secure work. Section II.5.b barred A as an NSPE member from giving officials cash or property for that purpose. The opinion describes no payment by A."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "A’s home country permitted payments to secure work. Section II.5.b barred A as an NSPE member from giving officials cash or property for that purpose. The opinion describes no payment by A."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "e2d7c388f17f1f8df27ea4c108988523585e6eff4fe65a9598383063e7c46b70",
+   "after": "88b2e68a52e89ad43ffc3611b01a75e0adde45529ec3db09a85d46a6130d3c06"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "d5ec97087fa5c98b443466661720098055639ef784997ced40337664a898908f",
+    "after": "5bb5a21a8b293e39b9f009027bd7f9f3ec6a4a352229ff5620b59c4418dbe95c",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A’s home country permitted payments to foreign public officials to obtain or retain work. The question asks whether A could make such payments as an NSPE member."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board reasoned that letting local practice alone determine engineers’ obligations could weaken protections for people in the host country. That risk supported a common standard for members. The opinion describes no actual payment or influence on a particular official."
+     ]
+    ]
+   }
+  }
+ },
+ "92": {
+  "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+  "prompt_id": 9535,
+  "response_sha256": "9184594be7aade87df16aa95bed93022cc422c4df36b41f1482bbb6d7becfb62",
+  "reviewed_narrative": {
+   "before": "c3e7731abbd398cdbbd766e96387df60576dfe3ad5a22042aebf048c294d0252",
+   "after": "935524faa92eda60f130f8009cbe58450041cbc1b528cba78913be310651d656",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, the city engineer and director of public works. During canning season, food processing plants send large amounts of vegetable waste into the city’s sanitary system. You warn City Administrator C about the risk of overflow during the rainy season and propose solutions. You also raise the issue privately with members of the city council. C eventually puts Technician B in charge and threatens you with dismissal if you discuss the matter again. Have you fulfilled your obligations?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/92#Technician_B_Technician",
+      "professional_position"
+     ],
+     "B initially reported to A. After C put B in charge of the sanitary system, B asked for clarification. C confirmed the assignment and instructed B to report interference directly to him."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/92#City_Employer",
+      "professional_position"
+     ],
+     "A was the only licensed professional engineer in a position of responsibility in the city government."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/92#State_Water_Pollution_Control_Authority",
+      "professional_position"
+     ],
+     "The state water pollution control authority oversaw water quality in streams and rivers. State law required notice of the threat of overflow. The Board identified this agency as the likely recipient of A’s report."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "conflict_type"
+     ],
+     "obligation_vs_obligation"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "description"
+     ],
+     "C put B in charge. A kept advising B without C’s knowledge. The Board held that reassignment fell short of withdrawal from the project. A also had to report that a non-engineer overruled her on a matter of public safety."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "resolution_rationale"
+     ],
+     "C put B in charge. A kept advising B without C’s knowledge. The Board held that reassignment fell short of withdrawal from the project. A also had to report that a non-engineer overruled her on a matter of public safety."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "8cb76b65ff176837af66d38c0a0facecb23fd1069ab7dd3ca6db164cdc3711e3",
+   "after": "9d44a259f37e899e9dff675a021d709d363f751ff233af681b226212d70cb1a8"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "22da0594a0a3e43627908af56e0ccb76319d8ddeb6635e2a01dbb02fd31d71a8",
+    "after": "fcd0695555d795e9cb5eed39ded268dc36fbef69e00cf6e135b75988f5b23243",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A alerted C and members of the city council to the capacity problem. C deferred action, reassigned responsibility and threatened A with dismissal. Heavy storms later put the ponds at risk of overflowing into the river."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The city officials who received A’s warning had shown a pattern of inaction. The Board suggested going beyond them once A was reasonably certain they would take no action and judged that public health and safety were probably in danger. It gave no exact date."
+     ]
+    ]
+   }
+  }
+ },
+ "93": {
+  "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+  "prompt_id": 10517,
+  "response_sha256": "dc86fc47caf3566d171ad3d5b0a7ad9fb7a8009d1417c0d2cbf22f68a591db19",
+  "reviewed_narrative": {
+   "before": "4c8e8b5e100861851a6337398f64383fa3091051b625b6e70ae5c03fbebffedc",
+   "after": "61a95d9ee7c2df772893bb92d4f7885c8a0cae3c0751d777f040fed33cace0ae",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/93#Engineer_A_Firm_Owner_Engineer",
+      "professional_position"
+     ],
+     "A owned ABC Engineering in State P and learned that XYZ lacked a current certificate there."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/93#Engineer_X_Counseled_Peer_Engineer",
+      "professional_position"
+     ],
+     "X owned XYZ Engineering in State Q. The Board expected a prudent engineer to seek the certificate after speaking with A. The opinion records no response from X."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/93#AbcEngineering_1",
+      "professional_position"
+     ],
+     "ABC Engineering was A’s firm in State P. The firm had previously served Client L."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "7f1d885c7b654e0d06cae1f65d7903e5f2dd2454cd54afa076cfa224b67e7342",
+   "after": "218d568cc1b77c6d47d4aa5496092c743b07c87f392c45fe8c4df6493c411ee6"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "5010466bf5e5ac0bf462219fe3815df01e621e9b6f0f5ca0c33243df14521987",
+    "after": "1404a95857585e00265859a820e399ad0f69eb019ed4cd272de1b99f366ee04a",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If X’s explanation leaves A insufficiently satisfied, A may have to report the matter to the state engineering licensure board."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "XYZ lacked a current certificate for State P. The facts describe no imminent public danger and give no account of X’s response."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board allowed time to clarify a possible oversight. A’s assessment of X’s explanation would determine whether a reporting obligation might remain."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "3cf0fc1229aba96d40f769e11635ef3b2c8da0b10d3252aae7107f56538bbd24",
+    "after": "00f4cfa565c3c81a0c3d7d9b12b278515000984e6a2e797e774a6b90ebacdaba",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "L was a former client of A’s firm and retained X for a project in State P. The missing certificate concerned X’s firm, XYZ."
+     ]
+    ]
+   }
+  }
+ },
+ "94": {
+  "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+  "prompt_id": 10344,
+  "response_sha256": "1731927a80e8d562ce633a7ddd790fe250b70ad31b985668dcf050a665c59054",
+  "reviewed_narrative": {
+   "before": "4c7b6e5fd5228908b2415820f622a1059c4f8c67e86f7ef24d1be99df03822dc",
+   "after": "ec21980e7e8a20c6f946067a91b750a10117c50775e3dfbd0f98c1aaad2b85f0",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/94#City_Planning_Board",
+      "professional_position"
+     ],
+     "Members asked A questions about the design. They did not ask about traffic, air pollution or noise. A would have addressed those effects if asked."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/94#Other_Engineer_Witnesses",
+      "professional_position"
+     ],
+     "Other witnesses, including engineers, later testified at the same hearing about the possible increases in traffic, noise and air pollution."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "description"
+     ],
+     "Developer F retained A for the waterfront project. The Board based A’s disclosure duty on professional judgment about relevance. The facts describe no request from F to withhold information."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "resolution_rationale"
+     ],
+     "Developer F retained A for the waterfront project. The Board based A’s disclosure duty on professional judgment about relevance. The facts describe no request from F to withhold information."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "eee0f837a5b2493fe7a45abc3419c96e0cf44a79b6675b8a15724e576a108bcd",
+   "after": "7693d76aa00ccfc4022bd44068a9fb1428242bc469cd4df523629f11caae77cb"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "3a9153b4c573e08067a964b0235af8f8eb2603f5a9008ec227b03cc0a0bbf080",
+    "after": "b72c01843c221ddde341702323b575f70df74057baa5f100aba4aa4e075aa59e",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board assigned the judgment about relevance to A. It gave no separate ruling on a developer’s request to withhold information."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "Developer F retained A for the waterfront project. A described the environmental benefits at the hearing. The facts describe no direction from F about what to omit."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "An engineer’s duty to give objective testimony calls for an assessment of which facts matter to the presentation. A’s relationship with F alone gives no basis to conclude that F influenced that assessment."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "815212f658cf10813c0b384c14ada64bf02372940d53e5ee1d1a5e63ce836011",
+    "after": "1f46d875af7846d103e423bcb33da186dd38a42bd345dc3e44ee40f9d88e496a",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board made no separate ruling on how A should have answered a direct question about the potential impacts."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "No member of the City Planning Board asked about the potential increases in traffic, air pollution or noise. The facts say A would have testified about them if asked."
+     ]
+    ]
+   }
+  }
+ }
+}
