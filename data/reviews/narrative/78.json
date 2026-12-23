@@ -1,0 +1,104 @@
+{
+  "case_id": "78",
+  "ber": "17-3",
+  "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+  "questions_sha256": "444a8136fc43b54d8822b0178b255d65d535dc221719c0744357f7e5deb1c1fe",
+  "conclusion_sha256": "a0b924b2d5df0f64df3f5e48dbe436fe6ae02368d0b41b2d1903188280c782d8",
+  "opening": "An insurer asks Engineer A, a professional engineer and registered architect, to examine a beam after an arson fire in a house under construction. The contractor has decided the beam can be reused.",
+  "participants": [
+    [
+      "Engineer A",
+      "Forensic engineer investigating the fire for the insurer",
+      "Engineer_A_Forensic_Engineer"
+    ],
+    [
+      "Insurance company",
+      "Client that receives the written report",
+      "Insurance_Company_Client"
+    ],
+    [
+      "State Board of Professional Engineers",
+      "Licensing body consulted by Engineer A",
+      "State_Board_of_Professional_Engineers"
+    ],
+    [
+      "Homeowners",
+      "Owners whose houses may share the design defect",
+      "Subdivision_Homeowners"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A concern beyond fire damage",
+      "context": "The 15-foot beam shows little charring but looks too light for the bedroom, wall and roof loads it supports.",
+      "decision": "Engineer A must decide how far to investigate the design and what findings to report to the insurer.",
+      "outcome": "Measurements and calculations show that the beam is seriously undersized. Engineer A reports the defect and alerts the insurer to the possibility that other houses of identical design share it.",
+      "arguments": [
+        "evidence"
+      ]
+    },
+    {
+      "title": "Advice from the licensing board",
+      "context": "Concerned about the other homes, Engineer A calls the State Board of Professional Engineers. It advises that the written report to the insurer fulfilled the professional obligation.",
+      "decision": "Engineer A must decide whether to rely on that advice or also alert people who could act on the wider risk.",
+      "outcome": "The account ends with the advice from the state board. It records no further contacts.",
+      "arguments": [
+        "advice",
+        "notice"
+      ]
+    }
+  ],
+  "arguments": {
+    "evidence": {
+      "title": "Distinguishing a finding from a risk",
+      "attribution": "ProEthica’s interpretation",
+      "claim": "The calculations support a finding about one beam and a warning about the possibility of a wider defect.",
+      "grounds": "Engineer A calculated the loads on the beam in the house under investigation and recognized the same house design elsewhere in the subdivision.",
+      "warrant": "A repeated design gives reason to investigate a common defect. Evidence about the member installed in one house cannot establish the condition of each other house.",
+      "backing": "Canon I.1 calls for attention to public safety. The Board bases its assessment of the wider risk on the possibility that other households are affected.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare in the beam investigation",
+        "Public_Welfare_in_Beam_Defect_Case"
+      ],
+      "analyses": []
+    },
+    "advice": {
+      "title": "The limits of licensing advice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The NSPE Board of Ethical Review concluded that the report to the insurer alone fell short of the ethical duty.",
+      "grounds": "The state licensing board considered the written notice sufficient. The potential risk extended to several households outside the insurance assignment.",
+      "warrant": "The standard for professional discipline can leave a further ethical responsibility to protect people at risk.",
+      "backing": "The NSPE Board distinguishes the minimum standard for licensure from the public protection duty in Canon I.1.",
+      "reference": "provisions",
+      "duty": [
+        "Ethical obligations beyond the legal minimum",
+        "Higher_Ethical_Threshold_Over_Legal_Minimum"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "notice": {
+      "title": "Who else needed to know",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should also have advised local building officials, individual homeowners and the local homeowners or community civic association.",
+      "grounds": "The confirmed defect involved a house design used elsewhere in the subdivision. The Board saw no imminent threat.",
+      "warrant": "The number of potentially affected households can justify notice even without imminent danger. Those who live in the homes and those who can address the risk need the findings.",
+      "backing": "The Board places the case between the widespread danger in Case 00-5 and the more limited danger in Case 07-10.",
+      "reference": "precedents",
+      "duty": [
+        "Further notice of a safety problem",
+        "Engineer_A_Corrective_Action_Escalation_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether to share any part of the report itself when communicating the findings.",
+    "DP4": "Whether Engineer A should recommend inspections of other houses."
+  },
+  "status": "reviewed"
+}

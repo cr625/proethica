@@ -1,0 +1,100 @@
+{
+  "case_id": "79",
+  "ber": "98-5",
+  "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+  "questions_sha256": "e64d001b0941093c5c3ac534bb692330f469cf3a497e21291d36197c75a290b5",
+  "conclusion_sha256": "5b01cfc454f6612d3c7f9beabe38262f9a60962f1238e677ef456d34e2070c36",
+  "opening": "Engineer A directs a city building department. Budget cuts and stricter code requirements have left the department short of qualified inspectors. The city wants to control costs and collect inspection fees while the new requirements offer greater protection to the public.",
+  "participants": [
+    [
+      "Engineer A",
+      "Director responsible for final inspection reports",
+      "Engineer_A_Building_Department_Director"
+    ],
+    [
+      "Code officials",
+      "Staff responsible for inspecting buildings",
+      "Code_Officials_Inspection_Staff"
+    ],
+    [
+      "Council chairman",
+      "City official seeking support for an exception to the new requirements",
+      "Chairman_City_Council_Official"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Responsibility for final reports",
+      "context": "Code officials often face as many as 60 inspections a day. Engineer A believes even a conscientious inspector cannot do that many adequately under the new requirements.",
+      "decision": "Engineer A must decide which final reports can be approved under these conditions.",
+      "outcome": "Engineer A raises the staffing problem with the city council chairman. The facts identify no specific inadequate report that Engineer A signed.",
+      "arguments": [
+        "approval"
+      ]
+    },
+    {
+      "title": "An exception for selected buildings",
+      "context": "The chairman offers to authorize more inspectors. To attract businesses, he asks Engineer A to support an ordinance allowing certain buildings under construction to follow the older requirements.",
+      "decision": "Engineer A must decide whether to support the exception and how to explain the safety consequences to the chairman.",
+      "outcome": "Engineer A agrees to support the proposal. The chairman authorizes hiring. The case gives no outcome for the ordinance.",
+      "arguments": [
+        "exception",
+        "warning"
+      ]
+    }
+  ],
+  "arguments": {
+    "approval": {
+      "title": "Signing final reports",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical to sign inadequate inspection reports.",
+      "grounds": "Engineer A has to approve final reports and believes the workload precludes adequate inspections.",
+      "warrant": "Responsibility for signing reports requires judging their adequacy. Staffing pressures cannot make an inadequate report acceptable.",
+      "backing": "Section II.1.b limits approval to engineering documents that conform to applicable standards.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to protect the public",
+        "Engineer_A_Public_Safety_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "exception": {
+      "title": "Supporting the proposed ordinance",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s agreement to the chairman’s proposal unethical.",
+      "grounds": "The new requirements better protected the public. The chairman sought exceptions for selected buildings while offering to authorize more staff.",
+      "warrant": "More inspectors could improve enforcement, yet an exception could expose people in those buildings to preventable harm. The arrangement also risks the appearance of sacrificing safety for political gain.",
+      "backing": "Canon I.1 gives public health and safety priority in both decisions.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare in code enforcement",
+        "Public_Welfare_in_Code_Enforcement_Dilemma"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "warning": {
+      "title": "Advice about the two risks",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should have warned the chairman about both risks and pressed for corrective action.",
+      "grounds": "The staffing shortage threatened inspection quality. The proposed exception would weaken protection for selected buildings.",
+      "warrant": "An official considering short-term economic benefits needs to understand how inconsistent enforcement could harm residents, businesses and the city over time.",
+      "backing": "The Board applies the duty to warn of likely failure under III.1.b alongside Canon I.1.",
+      "reference": "provisions",
+      "duty": [
+        "Advice to the chairman",
+        "Engineer_A_Chairman_Advisory_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether the chairman should have considered the hiring authorization separately from the proposed ordinance."
+  },
+  "status": "reviewed"
+}

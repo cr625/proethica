@@ -1,0 +1,120 @@
+{
+  "case_id": "88",
+  "ber": "21-2",
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "questions_sha256": "9d044062ab87184e6a8588a2ce5df093e1a8e689a0735f54dace3ee114792c8d",
+  "conclusion_sha256": "812fa95ec2d154135703504707ddf404b79327fcb4dd5576c7e009ed986480d8",
+  "opening": "Client B proposes a health care facility reached by a road across a tidal salt marsh. Engineer A will design the road improvements and handle local permitting. Replacing a small culvert with a bridge would let more water pass through the crossing.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consultant responsible for the access road and local permits",
+      "Engineer_A_Consulting_Engineer"
+    ],
+    [
+      "Client B",
+      "Developer of the proposed health care facility",
+      "Client_B_Developer_Client"
+    ],
+    [
+      "Upstream homeowners",
+      "People whose homes could face earlier flooding",
+      "Upstream_Homeowners_Affected_Public"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Flooding beyond the design storm",
+      "context": "Local rules use a 25-year freshwater storm and assume past weather patterns will continue. Drawing on hydraulic methods presented at a conference, Engineer A believes the project could make some upstream homes uninhabitable a decade or more earlier than otherwise expected.",
+      "decision": "Engineer A must decide whether to seek a specialist assessment of the combined effects of sea level rise and the larger crossing.",
+      "outcome": "Engineer A proposes a detailed study of possible flood damage to a neighborhood of 20 homes during future high tides and storm surges.",
+      "arguments": [
+        "future"
+      ]
+    },
+    {
+      "title": "The instruction to proceed",
+      "context": "Client B directs Engineer A to proceed without the costly analysis unless regulators request it.",
+      "decision": "Engineer A must decide how to discuss the risk with Client B, when to include it in a public report and under what conditions to withdraw.",
+      "outcome": "The case ends with the client’s instruction. It records no decision on a report or any withdrawal.",
+      "arguments": [
+        "client",
+        "report",
+        "withdrawal"
+      ]
+    }
+  ],
+  "arguments": {
+    "future": {
+      "title": "Assessing future conditions",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must consider potential effects of changing weather and climate on public welfare even when the applicable rules omit them.",
+      "grounds": "The existing requirements rely on historical conditions. Engineer A sees a risk that the change in tidal flow could accelerate damage to upstream homes.",
+      "warrant": "A design based on past conditions can miss significant future hazards. Recognizing when specialist evaluation is warranted requires an understanding of the problem even if another engineer performs the modeling.",
+      "backing": "Canon I.1 gives public welfare priority. Section II.2.a addresses technical qualifications.",
+      "reference": "provisions",
+      "duty": [
+        "Considering future conditions",
+        "Engineer_A_Future_Conditions_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The discussion focuses on reasonably likely and significant effects. The Board considers Engineer A qualified to recognize the need for further analysis."
+    },
+    "client": {
+      "title": "Discussion with the developer",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should discuss evaluation, disclosure, ways to reduce the impacts and the risk to Client B of going ahead without the study.",
+      "grounds": "Client B would wait for a regulatory request. Engineer A anticipates questions at public hearings about the extent of flooding.",
+      "warrant": "A decision about the expense of the study depends on understanding the potential harm, possible alternatives and the consequences of leaving the uncertainty unresolved.",
+      "backing": "Canon I.4 requires faithful service. Section III.1.b calls for advice about potential project failure.",
+      "reference": "provisions",
+      "duty": [
+        "Discussion with the client",
+        "Engineer_A_Client_Engagement_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "report": {
+      "title": "A report for regulators and the public",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "If Engineer A is reasonably certain of adverse impacts on public welfare and Client B denies the necessary evaluation, Engineer A should include the concern in an engineering report for regulators and the public.",
+      "grounds": "Engineer A identified a risk to upstream homes. Client B directed the engineer to defer the study unless regulators requested it.",
+      "warrant": "A technically supported concern can inform the public review even when the precise extent of damage remains uncertain.",
+      "backing": "Section II.3.a requires relevant information in professional reports. Canon I.1 gives public welfare priority.",
+      "reference": "provisions",
+      "duty": [
+        "Proposing disclosure in the report",
+        "Engineer_A_Regulatory_Report_Proposal_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The discussion advises proposing the report to Client B if further discussion fails to secure agreement on evaluation."
+    },
+    "withdrawal": {
+      "title": "If the client rejects both courses",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should withdraw if Client B rejects both detailed evaluation and inclusion of the concern in the report.",
+      "grounds": "The client has resisted the detailed study. The facts give no response to the alternative of disclosure.",
+      "warrant": "Refusal of both courses would leave the engineer proceeding without either assessing the potential harm in detail or bringing it to public attention.",
+      "backing": "The Board applies Canon I.1 and discusses withdrawal in Case 18-9 when a client resisted a proposed safety measure.",
+      "reference": "provisions",
+      "duty": [
+        "Conditional withdrawal",
+        "Engineer_A_Conditional_Withdrawal_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "rebuttal": "If Engineer A could reasonably judge significant harm unlikely, the Board allows that work might proceed with written and public statements explaining the need for further study to confirm that judgment."
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether Engineer A should also contact upstream homeowners individually."
+  },
+  "status": "reviewed"
+}

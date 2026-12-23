@@ -1,0 +1,132 @@
+{
+  "case_id": "85",
+  "ber": "99-8",
+  "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+  "questions_sha256": "d172b06600f7ff6d441025506e9c003ded65ae644c555166601937f90066ca03",
+  "conclusion_sha256": "4e7ac7373b55b5cca00ff9164e52a34551104e052911c68f109ca66eee353d01",
+  "opening": "A small public agency hires Engineer A to design a dam financed in part by a federal grant. The local agency lacks the technical staff to review the drawings and specifications. Engineer B works for the federal agency funding the project.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer responsible for the complete dam design",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Federal engineer reviewing the documents for bidding",
+      "Engineer_B_Federal_Reviewing_Engineer"
+    ],
+    [
+      "Engineer C",
+      "Owner of Hi-Lo Construction",
+      "Engineer_C_Contractor_Owner"
+    ],
+    [
+      "Local agency",
+      "Public owner of the project",
+      "Local_Public_Agency_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An approaching deadline",
+      "context": "Engineer A knows that substantial design details are missing, feels pressure to deliver on time and expects federal funds to cover additional costs.",
+      "decision": "Engineer A must decide whether to submit the documents as final.",
+      "outcome": "Engineer A submits signed and sealed drawings and specifications without telling anyone that they are incomplete.",
+      "arguments": [
+        "design",
+        "funding"
+      ]
+    },
+    {
+      "title": "Approval for bidding",
+      "context": "The documents go to Engineer B for review on behalf of the federal agency.",
+      "decision": "Engineer B must decide whether the documents are ready for competitive bidding.",
+      "outcome": "Engineer B approves the documents and the project goes out to bid. The case gives no details of the review.",
+      "arguments": [
+        "approval"
+      ]
+    },
+    {
+      "title": "Pricing the work",
+      "context": "Engineer C considers the project as both an engineer and the owner of a construction firm.",
+      "decision": "Engineer C must decide whether to bid, what services to include and whether to seek clarification.",
+      "outcome": "Hi-Lo wins with the low bid. At the preconstruction conference Engineer C says parts of the dam cannot be built without major changes. Engineer A generally agrees and cites the deadline pressure.",
+      "arguments": [
+        "bid"
+      ]
+    }
+  ],
+  "arguments": {
+    "design": {
+      "title": "Submitting the incomplete design",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s knowing submission of incomplete documents unethical.",
+      "grounds": "The agency contracted for a complete design. Engineer A left out substantial detail without disclosing the omissions.",
+      "warrant": "The agency needed a complete basis for soliciting bids. A deadline cannot transfer unfinished design duties to a contractor.",
+      "backing": "Section III.2.b addresses conformity of signed plans with applicable standards. Section II.5 prohibits deceptive acts.",
+      "reference": "provisions",
+      "duty": [
+        "Delivering a complete design",
+        "Engineer_A_Complete_Design_Delivery_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board distinguishes contracts that expressly delegate part of the design."
+    },
+    "funding": {
+      "title": "Reliance on federal funds",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board rejected Engineer A’s reliance on federal money and found the comment about funding a Code violation.",
+      "grounds": "Engineer A expected federal funds to cover increased costs. The facts identify no commitment to pay for the missing work.",
+      "warrant": "Expecting another public body to absorb added costs provides no basis for presenting incomplete work as ready for bidding.",
+      "backing": "The Board applies the prohibition on deceptive acts in II.5 to the funding assertion.",
+      "reference": "provisions",
+      "duty": [
+        "Honesty about federal funds",
+        "Honesty_in_Federal_Funds_Assertion"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board describes the comment as bordering on fraud and misrepresentation. It makes no finding of fraud."
+    },
+    "approval": {
+      "title": "Federal approval",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer B’s approval of the incomplete drawings unethical.",
+      "grounds": "The federal reviewer approved documents that lacked substantial design details. The local agency could not evaluate them itself.",
+      "warrant": "Approval for bidding requires competent review of whether the design is ready. A reviewer unable to perform that assessment should alert a supervisor so a qualified engineer can take over.",
+      "backing": "The Board invokes the duty to work within one’s competence and to act on any limits to that competence.",
+      "reference": "provisions",
+      "duty": [
+        "Competence in federal review",
+        "Engineer_B_Competence_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board leaves Engineer B’s actual level of competence open."
+    },
+    "bid": {
+      "title": "Responsibility for the low bid",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer C’s bid unethical and said it should have accounted for the additional services required.",
+      "grounds": "Engineer C submitted the low bid and later identified major changes needed to make construction possible.",
+      "warrant": "A bidder with engineering expertise can evaluate what completion requires and seek clarification. An informed bid should reflect the additional work so the owner can assess the cost.",
+      "backing": "Section II.5 prohibits deceptive acts. The Board explains how an engineer preparing a bid should account for missing detail.",
+      "reference": "provisions",
+      "duty": [
+        "An informed bid",
+        "Engineer_C_Informed_Bid_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "qualifier": "The Board presumes that Engineer C had an opportunity to review the documents and knew of their deficiencies."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

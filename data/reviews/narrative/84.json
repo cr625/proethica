@@ -1,0 +1,78 @@
+{
+  "case_id": "84",
+  "ber": "89-7",
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "questions_sha256": "e7043a145c79eb57c9f608edcfc08b1219cc44f185e9ebb1fb8f54f13141458e",
+  "conclusion_sha256": "9faa470d8bca0fa0b7bfa51ff8011342691dc2b0de68c7b3d9f0bf935ca6bcf9",
+  "opening": "A client planning to sell an occupied, 60-year-old apartment building hires Engineer A to investigate its structural integrity. The agreement requires a confidential structural report. The client plans to sell the building as is, without repairs.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer testing the structure for the seller",
+      "Engineer_A_Structural_Inspection_Engineer"
+    ],
+    [
+      "Client",
+      "Seller who discloses the electrical and mechanical deficiencies",
+      "Client_Apartment_Building_Seller"
+    ],
+    [
+      "Building occupants",
+      "People exposed to possible injury",
+      "Building_Occupants"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A danger outside the structural assignment",
+      "context": "Tests show the structure is sound. The client privately tells Engineer A of electrical and mechanical code violations. Although neither system is Engineer A’s specialty, Engineer A recognizes the risk of injury and warns the client.",
+      "decision": "Engineer A must decide whether the danger also calls for notice to public authorities despite the confidentiality agreement.",
+      "outcome": "Engineer A briefly mentions the conversation in the structural report and tells no third party about the violations.",
+      "arguments": [
+        "report",
+        "confidence"
+      ]
+    }
+  ],
+  "arguments": {
+    "report": {
+      "title": "Notice to public authorities",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer A to leave the appropriate public authorities uninformed.",
+      "grounds": "The building was occupied. The client disclosed the violations and planned no repairs before sale. Engineer A recognized the danger.",
+      "warrant": "A sound structure says little about the safety of the electrical and mechanical systems. Warning a seller who plans no repairs leaves occupants exposed to a risk that public authorities could address.",
+      "backing": "Canon I.1 gives public safety priority. Section II.1.a requires notice to appropriate authorities when an engineer’s judgment is overruled under dangerous conditions.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting safety violations",
+        "Engineer_A_Safety_Violation_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ]
+    },
+    "confidence": {
+      "title": "The confidential disclosure",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The duty to protect occupants took priority over confidentiality for the purpose of reporting the violations.",
+      "grounds": "The client disclosed the deficiencies in confidence. The agreement also protected the structural report.",
+      "warrant": "A confidentiality obligation cannot prevent the specific disclosure the Code requires for public protection.",
+      "backing": "The Board reads III.4 together with II.1.c, which permits disclosures authorized or required by the Code, and II.1.a, which supplies the reporting duty.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare and confidentiality",
+        "Public_Welfare_Paramount_over_Confidentiality"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The ruling concerns notice of the violations. It does not require releasing the structural report."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer A should also have recommended electrical and mechanical specialists.",
+    "DP3": "Whether the parties should have negotiated an express exception for safety reporting."
+  },
+  "status": "reviewed"
+}

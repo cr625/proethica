@@ -1,0 +1,107 @@
+{
+  "case_id": "86",
+  "ber": "04-8",
+  "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+  "questions_sha256": "a3a9322176b1d13c1d901e3b786e4a244b026559713761ffab40ff8fea025e6d",
+  "conclusion_sha256": "3dd2f30e0501b6b32d31afd1262bf014f1ee87f67998c763a1cdefb6e4ff6325",
+  "opening": "Engineer A, an environmental engineer, has finished delineating the wetlands on a client’s property. A few months later, Engineer A drives past the site and sees that the client has placed fill over more than half an acre of wetlands.",
+  "participants": [
+    [
+      "Engineer A",
+      "Environmental engineer who delineated the wetlands",
+      "Engineer_A_Environmental_Engineer"
+    ],
+    [
+      "Client",
+      "Owner who placed fill on the site",
+      "Client_Wetland_Site_Owner"
+    ],
+    [
+      "Public authorities",
+      "Officials responsible for addressing the violation",
+      "Appropriate_Authorities"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Discovery after the assignment",
+      "context": "The client has no permit, variance or other permission for the fill. The case describes a substantial violation of federal and state requirements.",
+      "decision": "Engineer A must decide how to raise the violation with the client and when the matter would warrant a report to public authorities.",
+      "outcome": "The facts end with the discovery. The Board considers different responses the client might make.",
+      "arguments": [
+        "contact",
+        "compliance",
+        "monitor",
+        "report"
+      ]
+    }
+  ],
+  "arguments": {
+    "contact": {
+      "title": "The first conversation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should ask what the client has done, explain the violation and urge prompt correction or a variance from the proper authorities.",
+      "grounds": "Engineer A observed unpermitted fill on wetlands already familiar from professional work at the site.",
+      "warrant": "A violation directly observed within the engineer’s expertise gives a basis for action even after the assignment ends. Contacting the client gives the owner an opportunity to address it promptly.",
+      "backing": "Canon I.1 and section II.4 support protecting public welfare while advising the client. The Board distinguishes the speculative explanation of a bridge failure in Case 97-13.",
+      "reference": "provisions",
+      "duty": [
+        "Notice to the client",
+        "Engineer_A_Client_Notification_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    },
+    "compliance": {
+      "title": "Requirements for a remedy",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should advise the client to comply fully with applicable environmental requirements in undertaking any remedy.",
+      "grounds": "The fill violated federal and state requirements and lacked authorization.",
+      "warrant": "A proposed correction can address the violation only if it meets the requirements governing work in the wetlands.",
+      "backing": "The Board connects its advice on compliance to the duty to protect public welfare under Canon I.1.",
+      "reference": "provisions",
+      "duty": [
+        "Advice about compliance",
+        "Engineer_A_Compliance_Advisory_Duty"
+      ],
+      "analyses": [],
+      "qualifier": "The remedy may require review by a licensed engineer."
+    },
+    "monitor": {
+      "title": "If the client promises corrective action",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should monitor the situation until satisfied that the client has remedied the violation.",
+      "grounds": "The fill is already in place. The Board considers what should follow an assurance from the client.",
+      "warrant": "A promise gives the engineer a reason to check the result because the existing condition can persist after the client agrees to act.",
+      "backing": "The Board applies the public welfare duty in Canon I.1 and draws on the follow-up described in Case 97-13.",
+      "reference": "provisions",
+      "duty": [
+        "Monitoring the remedy",
+        "Engineer_A_Remediation_Monitoring_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "report": {
+      "title": "When notice to authorities becomes obligatory",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must alert the appropriate authorities if the client fails to take appropriate steps.",
+      "grounds": "Engineer A saw the fill directly. The account describes no confidential disclosure by the client about the fill.",
+      "warrant": "If the client fails to act, leaving the matter with the client would allow a substantial violation to persist. Direct observation also removes the concern about revealing a client confidence that arose in Case 89-7.",
+      "backing": "Canon I.1 gives public welfare priority. Section II.1.c permits disclosures required by the Code.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare and the wetland violation",
+        "Public_Welfare_in_Wetland_Violation"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

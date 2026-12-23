@@ -1,0 +1,80 @@
+{
+  "case_id": "89",
+  "ber": "84-5",
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "questions_sha256": "786a0e843f3074a067e4ca23f2f875dcb610348b5c86fa0d7e9876ae60009c68",
+  "conclusion_sha256": "091e256175a0a0f2b61d783a3800abe91a3ac220ece2ea1f9a94f8400ee38ab0",
+  "opening": "A client hires Engineer A to provide complete engineering services for a project. Engineer A sees a potential danger in carrying out the design during construction.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consulting engineer responsible for engineering services",
+      "Engineer_A_Consulting_Engineer"
+    ],
+    [
+      "Client",
+      "Person commissioning the engineering work",
+      "Client_Project_Commissioner"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A safeguard during construction",
+      "context": "Engineer A judges that the danger calls for continuous representation at the site.",
+      "decision": "Engineer A must decide what protection to recommend to the client.",
+      "outcome": "Engineer A recommends hiring a full-time, on-site project representative.",
+      "arguments": [
+        "warning"
+      ]
+    },
+    {
+      "title": "The client objects to the cost",
+      "context": "After reviewing the plans and costs, the client says hiring the representative would make the project too expensive.",
+      "decision": "Engineer A must decide whether to insist on the safeguard as a condition of continuing the work.",
+      "outcome": "Engineer A proceeds without insisting that the client hire the representative.",
+      "arguments": [
+        "continue"
+      ]
+    }
+  ],
+  "arguments": {
+    "warning": {
+      "title": "The initial recommendation",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board found that Engineer A fulfilled the duty to advise the client about the safety concern.",
+      "grounds": "Engineer A identified a potential construction danger and recommended a specific safeguard.",
+      "warrant": "Project success includes safe construction. Recommending the protection judged necessary gave the client notice of what safe performance required.",
+      "backing": "Section III.1.b requires engineers to advise clients when they believe a project will fail.",
+      "reference": "provisions",
+      "duty": [
+        "Notice of the safety concern",
+        "Engineer_A_Client_Notification_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "continue": {
+      "title": "Continuing without the safeguard",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical to proceed. Engineer A should have insisted on the representative or refused to continue.",
+      "grounds": "Engineer A considered the representative necessary for safety and went ahead when the client objected to the cost.",
+      "warrant": "A financial objection leaves the engineer’s assessment of danger unresolved. Proceeding under those conditions gives the client’s economic interest priority over public protection.",
+      "backing": "The Board applies the public safety obligation in II.1.a when a client overrules professional judgment in circumstances that endanger life or property.",
+      "reference": "provisions",
+      "duty": [
+        "Insisting on protection or refusing to continue",
+        "Engineer_A_Insistence_or_Refusal_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ],
+      "note": "The Board considers the possibility that state rules impose no specific requirement here. It makes no determination about those rules."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer A should also notify a public authority of the client’s refusal."
+  },
+  "status": "reviewed"
+}

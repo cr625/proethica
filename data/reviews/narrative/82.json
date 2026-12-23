@@ -1,0 +1,100 @@
+{
+  "case_id": "82",
+  "ber": "67-10",
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "questions_sha256": "73face29ccd33aa49fb00217ec85b389cf15709e142d294c4fb0b527cb7f1506",
+  "conclusion_sha256": "2358ccf09b3d81f57cb208158d3b9973af8b8a1baedc9d8f51758a87d09ec045",
+  "opening": "Engineer A works for XYZ Manufacturing Company, which makes products for home use. Engineer A believes that inadequate engineering contributes to declining quality and that greater engineering effort could improve durability and efficiency.",
+  "participants": [
+    [
+      "Engineer A",
+      "Spokesperson for the Citizens Committee for Quality Products",
+      "Engineer_A_Citizens_Committee_Spokesman"
+    ],
+    [
+      "Engineer B",
+      "Supervisor of Engineer A at XYZ",
+      "Engineer_B_Supervisor"
+    ],
+    [
+      "XYZ Manufacturing Company",
+      "Employer of both engineers",
+      "XYZ_Manufacturing_Company_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Public advocacy for product standards",
+      "context": "Engineers from several employers share Engineer A’s concern about product quality.",
+      "decision": "Engineer A must decide whether to join them and speak publicly in favor of minimum standards.",
+      "outcome": "The engineers form a citizens committee. Engineer A makes public statements, writes to newspapers and appears before legislative bodies without identifying any company’s products.",
+      "arguments": [
+        "advocacy"
+      ]
+    },
+    {
+      "title": "A supervisor’s response",
+      "context": "Engineer B believes the campaign embarrasses XYZ.",
+      "decision": "Engineer B must decide how to respond to Engineer A’s public role.",
+      "outcome": "Engineer B threatens dismissal if the activity continues. The opinion records no dismissal or other company action.",
+      "arguments": [
+        "threat",
+        "limits"
+      ]
+    }
+  ],
+  "arguments": {
+    "advocacy": {
+      "title": "Participation in the campaign",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A’s committee work and public advocacy complied with the Code.",
+      "grounds": "The engineers sought minimum standards for products generally. Engineer A made no criticism of a specific product or manufacturer.",
+      "warrant": "A general campaign to improve product quality can serve the community even when an employer sees its interests differently.",
+      "backing": "Former sections 2 and 2(a) gave public welfare priority. Former section 2(b) encouraged constructive civic service.",
+      "reference": "provisions",
+      "duty": [
+        "Civic service",
+        "Engineer_A_Civic_Service_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "qualifier": "The Board assumes good faith and leaves the engineers’ assessment of product quality open."
+    },
+    "threat": {
+      "title": "The threat of dismissal",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B violated the Code by threatening Engineer A’s job.",
+      "grounds": "Engineer B used the prospect of dismissal to discourage committee work that might embarrass XYZ.",
+      "warrant": "A supervisor who tries to prevent legitimate civic service to spare an employer embarrassment gives the employer’s interest priority over public welfare.",
+      "backing": "The Board applies former sections 2, 2(a) and 2(b) to the supervising engineer as well as the employee.",
+      "reference": "provisions",
+      "duty": [
+        "Public duty of the supervisor",
+        "Engineer_B_Public_Welfare_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "limits": {
+      "title": "Limits of the Code’s protection",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board cautioned that the Code could not protect Engineer A against punitive action by XYZ.",
+      "grounds": "An individual engineer made the threat in a supervisory capacity.",
+      "warrant": "An ethical finding about the supervisor’s conduct cannot determine how the company will respond.",
+      "backing": "The Board explains that the Code in this opinion applied to individual engineers and had no authority over companies.",
+      "reference": "provisions",
+      "duty": [
+        "Employer loyalty and the warning",
+        "Employer_Loyalty_in_Advocacy_Warning"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

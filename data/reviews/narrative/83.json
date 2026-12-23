@@ -1,0 +1,99 @@
+{
+  "case_id": "83",
+  "ber": "07-6",
+  "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+  "questions_sha256": "e7def999755b30dedfe261a491e230d70b3dfd2b84f23e5c2dcb35ac29b52cef",
+  "conclusion_sha256": "0d7c08814de9c1765fdcdb77e2344f79c82d34c793e6d28f2e5dbd47f8808046",
+  "opening": "A developer asks Engineer A, a principal in an environmental engineering firm, to assess land for a residential condominium next to protected wetlands. A biologist at the firm believes the project could threaten a bird species living there. Federal and state regulators classify the species as threatened.",
+  "participants": [
+    [
+      "Engineer A",
+      "Environmental engineer responsible for the property analysis",
+      "Engineer_A_Environmental_Engineer"
+    ],
+    [
+      "Biologist",
+      "Member of the firm who identifies the potential threat",
+      "Firm_Biologist"
+    ],
+    [
+      "Developer",
+      "Client proposing the condominium",
+      "Developer_Client"
+    ],
+    [
+      "Public authority",
+      "Body reviewing the development proposal",
+      "Public_Authority_Reviewing_Proposal"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The report for the public authority",
+      "context": "Engineer A mentions the biologist’s concern to the developer in conversation. The firm is preparing a written report for review of the proposal.",
+      "decision": "Engineer A must decide what to include about the birds and what to tell the developer about the contents of the report.",
+      "outcome": "Engineer A omits the concern from the written report intended for the authority. The case describes no request from the developer to withhold it.",
+      "arguments": [
+        "risk",
+        "confidentiality",
+        "client"
+      ]
+    }
+  ],
+  "arguments": {
+    "risk": {
+      "title": "Relevance of the possible threat",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical to omit the biologist’s assessment from the written report.",
+      "grounds": "An environmental engineer had the assessment of an apparently qualified biologist concerning a species classified as threatened in adjacent wetlands.",
+      "warrant": "A credible risk to the species could affect the authority’s decision. The possibility that further study might help does not remove the relevance of the existing assessment.",
+      "backing": "Section II.3.a requires all pertinent information in a professional report. Section III.2.d encourages sustainable development.",
+      "reference": "provisions",
+      "duty": [
+        "Inclusion in the report",
+        "Engineer_A_Report_Inclusion_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ],
+      "note": "The Board distinguishes the biologist’s assessment from speculation about a bridge failure in Case 97-13."
+    },
+    "confidentiality": {
+      "title": "Confidentiality in this case",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board found no basis for withholding the assessment on grounds of client confidentiality.",
+      "grounds": "The information came from the firm’s analysis. The developer apparently learned of the concern from Engineer A and made no effort to treat it as confidential.",
+      "warrant": "The facts gave the engineer no reason to treat the finding as protected information about the client’s business or technical processes.",
+      "backing": "The Board weighs the confidentiality provision in III.4 against the reporting duty in II.3.a.",
+      "reference": "provisions",
+      "duty": [
+        "Client confidentiality",
+        "Confidentiality_of_Client_Information"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    },
+    "client": {
+      "title": "Notice to the developer",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should have told the developer that the report would include the concern.",
+      "grounds": "The developer heard about the risk orally. The written report was intended for a separate audience.",
+      "warrant": "Knowing about a possible threat leaves open whether the public authority will receive the same information. Notice of inclusion makes the scope of disclosure clear to the client.",
+      "backing": "The Board couples its application of II.3.a to the report with an explicit direction to advise the client.",
+      "reference": "provisions",
+      "duty": [
+        "Notice of inclusion",
+        "Engineer_A_Client_Advisement_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How Engineer A should respond if the developer were to ask for omission of the finding."
+  },
+  "status": "reviewed"
+}

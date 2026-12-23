@@ -1,0 +1,90 @@
+{
+  "case_id": "87",
+  "ber": "18-9",
+  "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+  "questions_sha256": "c02726a17e4aebd7b6f90f528c86c38abcfae86b363ef2e3d70fa20702d9c43d",
+  "conclusion_sha256": "7351df3687bd53cd4dedfe07ddca2ec288b9522a179dac76d0f0a8cd16342881",
+  "opening": "A developer identified as Client A hires Engineer A to model coastal conditions and assess the risks of climate change and rising seas for a housing project. The area has no building code.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consulting engineer assessing the coastal site",
+      "Engineer_A_Consultant_Engineer"
+    ],
+    [
+      "Future residents and the public",
+      "People potentially exposed to storm surge",
+      "Future_Residents_and_General_Public"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The cost of building higher",
+      "context": "Engineer A uses new information and an algorithm incorporating historical weather data to recommend building to the projected 100-year storm surge elevation. The owner refuses because of the added cost.",
+      "decision": "Engineer A must decide how to explain the risks, whether to continue on the project and whether to raise the wider issue of regional building codes.",
+      "outcome": "The case records the initial refusal. It gives no outcome for further discussions or the engineer’s participation.",
+      "arguments": [
+        "discuss",
+        "withdraw",
+        "codes"
+      ]
+    }
+  ],
+  "arguments": {
+    "discuss": {
+      "title": "Continuing discussions with the client",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should continue explaining the danger to future residents and the public and the potential for substantial property and environmental damage.",
+      "grounds": "The modeling led Engineer A to see a risk even at lower projections of future surge. The owner objected to the expense.",
+      "warrant": "Cost matters to the client, but the apparent risk to life and property warrants further efforts to make the consequences clear.",
+      "backing": "Section II.1 gives public safety priority. Section III.1.b requires advice to the client when the engineer believes a project will fail.",
+      "reference": "provisions",
+      "duty": [
+        "Advice on coastal risk",
+        "Engineer_A_Client_Persuasion_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board assumes a reasonable professional assessment made in good faith."
+    },
+    "withdraw": {
+      "title": "If the client continues to refuse",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should withdraw if Client A still refuses the recommended standard after further discussion.",
+      "grounds": "Engineer A considers the proposed elevation necessary for safety. The initial objection concerns cost.",
+      "warrant": "Continuing under a standard the engineer reasonably considers unsafe would place the client’s cost preference above public protection even in the absence of a local code.",
+      "backing": "Section II.1 makes the welfare of the public paramount in the engineer’s professional work.",
+      "reference": "provisions",
+      "duty": [
+        "Withdrawal if refusal persists",
+        "Engineer_A_Conditional_Withdrawal_Duty"
+      ],
+      "analyses": []
+    },
+    "codes": {
+      "title": "Regional building codes",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board suggests considering contact with local officials to advocate for appropriate, updated codes across the region.",
+      "grounds": "The project area has no building code, and the engineer’s analysis identifies a coastal hazard.",
+      "warrant": "A regional approach could give neighboring jurisdictions a consistent way to address similar risks in future construction.",
+      "backing": "Section II.1 addresses public protection. Section III.2.d encourages sustainable development.",
+      "reference": "provisions",
+      "duty": [
+        "Coastal public welfare",
+        "Public_Welfare_in_Coastal_Design"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board prescribes no regional elevation and leaves contact with officials to the engineer’s judgment."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether to warn local officials or a successor engineer about this project after withdrawal.",
+    "DP4": "Whether the model would require independent validation.",
+    "DP5": "How a lower local code minimum would affect the decision if one existed.",
+    "DP6": "Whether to notify environmental regulators about the proposed development."
+  },
+  "status": "reviewed"
+}
