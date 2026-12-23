@@ -1,0 +1,92 @@
+{
+ "60": {
+  "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "ontology_sha256": "9b7544677565fe3e322b92c82cd5c646b60dd8fc6e3ae7cb6cb87968a25fe527",
+  "finding": "A could qualify independently for a nonengineering assignment. Invoking the forensic engineering credential changed the Board’s assessment. Keep the distinction on the case page.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/60#Engineer_A_State_M_Testimony_Bar": "8014906eaaa5eedc392a1502a6a5cac53f2819e40b3e6f75862f37517fb69f66"
+  },
+  "recommendation": "omit"
+ },
+ "75": {
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "ontology_sha256": "c40be9639a314a646d9bbf05bcd22b6919003784b8926a86b1ee40ae9ba6896c",
+  "finding": "Remaining silent did not make A a representative of the former client. Participation for the State required consent from the former employer and the client.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/75#Accountability_for_Stamped_Water_Rights_Report": "ae1f76983678f1fc770bf8f9108996cde27db94b018d314862e82605fc89bc74"
+  },
+  "recommendation": "omit"
+ },
+ "82": {
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "ontology_sha256": "e057db7d7ddd38993a22b406bed5a658ea7da9800961bb5988d16916e8ba7cf8",
+  "finding": "B’s threat concerned continued advocacy. The Board found A free to participate and warned that the Code could offer no protection against retaliation by the employer.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/82#Engineer_A_Advocacy_Cessation_Demand": "6f4115aa6cdc5d9bad795853232d80e2ee61634f17405e48c4c953614011a5c1"
+  },
+  "recommendation": "omit"
+ },
+ "84": {
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "ontology_sha256": "5236c8dbe8dce1a24949889e08b60cd532129a91529fc1898ec736fc6ec221bb",
+  "finding": "The agreement covered the report. The Board still required A to report the safety violations to public authorities.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/84#Engineer_A_Report_Confidentiality": "aab8d9263f57f47dba7f595b19044f5a325432c1734e80ea55d70d9525f4e051"
+  },
+  "recommendation": "omit"
+ },
+ "88": {
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "ontology_sha256": "99a4e82c420d20c0af2aecaea4fae8c94bcdfbb5c94956810caa489e808188b7",
+  "finding": "B conditioned the study on a regulatory request. Preserve the Board’s conditions for reporting and withdrawal with the decisions.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/88#Engineer_A_Flood_Analysis_Suppression": "dda4d4964b7350c7332b93eca5d42e6450d4a1df361a9cd8a595ab59303c872a"
+  },
+  "recommendation": "omit"
+ },
+ "99": {
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "ontology_sha256": "3428c9068cf7cd0e8718730592409862aae6653f8e8d094a347d0f232fd85dd8",
+  "finding": "Receipt at the wrong office after the deadline required return of the unopened submission. Prior performance did not excuse late delivery.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/99#Firm_B_SOQ_Receipt_Boundary": "95823b9adf4b322cb215a4268d98c84592e604aefe294fbf4b8913d04682829d"
+  },
+  "recommendation": "omit"
+ },
+ "100": {
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "ontology_sha256": "cad064e2951f0bab7cfd8c9afa78f9c83a2587bf58ad2987e8ff2f17ec79a13c",
+  "finding": "The Board allowed A to preserve the observation in engineering notes. A could omit the speculative explanation from the final report. The Board allowed A to refrain from notifying another authority if the public agency took prompt corrective action.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/100#Engineer_A_Wall_Defect_Report_Suppression": "578cdc6f5dabc28d5b4945ca2f225575ef3ee8fbc9c5ef8e3c12fe194868cf0e"
+  },
+  "recommendation": "omit"
+ },
+ "126": {
+  "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+  "ontology_sha256": "b905580cdee42ae1244a186f37227b2bcdc58b7f38f34bfa4ad0b7e91dc50af3",
+  "finding": "The Board found disclosure inconsistent with the Code. The split concerned the timing of the review alone.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/126#Engineer_B_Relationship_Nondisclosure_Directive": "a3d75a0a6a55617410fad6d1ae0dbae4fd0a582307abb25a83b3c363a23a1d1a"
+  },
+  "recommendation": "omit"
+ },
+ "142": {
+  "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+  "ontology_sha256": "89258c99e6d5da827846edb8a04633d3439ad99c1778c0d5c5d5f226fc4547da",
+  "finding": "The company declined additional tests. Preserve the conditions for later testimony at the hearing separately from the company’s decision.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/142#Engineer_A_Additional_Testing_Refusal_Bound": "a6dd028116ff19084a1ae1e87361290b1dd053ce41d97ad90ee1e90d1194ca98"
+  },
+  "recommendation": "omit"
+ },
+ "143": {
+  "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+  "ontology_sha256": "f464d4dd4e3019598d499a852dc334f2583cd4ea277955100466c2d7ffc46acb",
+  "finding": "Doe’s recommendation alone violated Section 8(b). His later vote was a separate act.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/143#Independent_Review_in_Subdivision_Approvals": "297f6c39096a0becff53426b6f5f0948594f159ac9d548dc0ae93d2c85b724c4"
+  },
+  "recommendation": "omit"
+ }
+}
