@@ -1,0 +1,110 @@
+{
+  "case_id": "85",
+  "ber": "99-8",
+  "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+  "actor": "Engineer A",
+  "introduction": "A local agency relies on your dam design. It lacks technical staff to check the plans. A federal grant covers part of the cost.",
+  "decisions": [
+    {
+      "title": "The delivery date",
+      "context": "Details are missing. You expect federal funds to cover additional costs.",
+      "role": "http://proethica.org/ontology/case/85#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Incomplete Design Delivery",
+          "uri": "http://proethica.org/ontology/case/85#Incomplete_Design_Delivery"
+        },
+        {
+          "sequence": 5,
+          "label": "Nondisclosure of Incompleteness",
+          "uri": "http://proethica.org/ontology/case/85#Nondisclosure_of_Incompleteness"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "felt pressured"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2"
+      ],
+      "question": "How will you handle the deadline?",
+      "options": [
+        "Submit the sealed documents for approval now.",
+        "Disclose the omissions and complete the design before seeking approval."
+      ],
+      "outcome": "A submitted without flagging the omissions.",
+      "assessment": "The Board rejected knowingly submitting incomplete documents despite the schedule and expected funding."
+    },
+    {
+      "title": "Federal review",
+      "context": "Take B’s position reviewing the package for competitive bidding.",
+      "role": "http://proethica.org/ontology/case/85#Engineer_B_Federal_Reviewing_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Plan Approval",
+          "uri": "http://proethica.org/ontology/case/85#Plan_Approval"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "ultimately approved"
+        }
+      ],
+      "links": [
+        "DP3"
+      ],
+      "question": "Will you approve it with design details missing?",
+      "options": [
+        "Return it for completion.",
+        "Approve it for bidding."
+      ],
+      "outcome": "B approved the documents.",
+      "assessment": "The Board found the approval unethical."
+    },
+    {
+      "title": "Preparing the bid",
+      "context": "As C, owner of Hi-Lo, you have the advertised documents to price the work.",
+      "role": "http://proethica.org/ontology/case/85#Engineer_C_Bidding_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Low Bid Submission",
+          "uri": "http://proethica.org/ontology/case/85#Low_Bid_Submission"
+        },
+        {
+          "sequence": 10,
+          "label": "Pre-Construction Conference",
+          "uri": "http://proethica.org/ontology/case/85#Pre-Construction_Conference"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "low bidder"
+        }
+      ],
+      "links": [
+        "DP4"
+      ],
+      "question": "How will you handle gaps in the specifications?",
+      "options": [
+        "Seek clarification before bidding.",
+        "Submit a bid on the documents as issued."
+      ],
+      "outcome": "Hi-Lo won. At the conference C called parts unbuildable without major changes.",
+      "assessment": "The Board faulted C for bidding on work later described this way. The facts leave open precisely when C recognized the problems."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "d172b06600f7ff6d441025506e9c003ded65ae644c555166601937f90066ca03"
+}

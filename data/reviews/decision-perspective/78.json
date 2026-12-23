@@ -1,0 +1,44 @@
+{
+  "case_id": "78",
+  "ber": "17-3",
+  "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+  "actor": "Engineer A",
+  "introduction": "An insurer asked you to examine a fire-damaged beam. Your calculations show serious underdesign. Other homes share the design, though you have not established that their beams are defective.",
+  "decisions": [
+    {
+      "title": "After the state board responds",
+      "context": "You reported the problem to the insurer in writing. The state engineering board tells you that is sufficient.",
+      "role": "http://proethica.org/ontology/case/78#Engineer_A_Public_Responsibility",
+      "timeline": [
+        {
+          "sequence": 11,
+          "label": "Board Response Received",
+          "uri": "http://proethica.org/ontology/case/78#Board_Response_Received"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "identical designs"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "Whom else will you warn?",
+      "options": [
+        "Rely on the state board’s advice.",
+        "Advise local building officials, homeowners and the community association of your findings."
+      ],
+      "outcome": "A consulted the state board after reporting to the insurer. The record ends with its reply.",
+      "assessment": "The NSPE Board disagreed with the state board. It required further notice about the findings without prescribing a complete report release or an inspection program."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "444a8136fc43b54d8822b0178b255d65d535dc221719c0744357f7e5deb1c1fe"
+}

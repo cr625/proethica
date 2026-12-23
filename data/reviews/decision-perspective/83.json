@@ -1,0 +1,70 @@
+{
+  "case_id": "83",
+  "ber": "07-6",
+  "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+  "actor": "Engineer A",
+  "introduction": "Your firm is evaluating a condominium site beside protected wetlands. A biologist reports a possible threat to birds that regulators classify as threatened.",
+  "decisions": [
+    {
+      "title": "The public submission",
+      "context": "You have mentioned the concern privately to the developer. A public authority will consider the written report.",
+      "role": "http://proethica.org/ontology/case/83#Engineer_A_Environmental_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Verbal Concern Disclosure",
+          "uri": "http://proethica.org/ontology/case/83#Verbal_Concern_Disclosure"
+        },
+        {
+          "sequence": 5,
+          "label": "Written Report Omission",
+          "uri": "http://proethica.org/ontology/case/83#Written_Report_Omission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "verbally mentions"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP5"
+      ],
+      "question": "How will you handle the biologist’s assessment?",
+      "options": [
+        "Leave the concern in the private conversation.",
+        "Include the possible impact in the report and tell the developer you have included it."
+      ],
+      "outcome": "A omitted the information from the report.",
+      "assessment": "The Board found the omission unethical and required both inclusion and notice to the developer."
+    }
+  ],
+  "other_perspective": {
+    "title": "A hypothetical request",
+    "context": "The case records no request by the developer to suppress the finding. A response to such a request remains hypothetical.",
+    "role": "http://proethica.org/ontology/case/83#Developer_Client",
+    "timeline": [
+      {
+        "sequence": 4,
+        "label": "Verbal Concern Disclosure",
+        "uri": "http://proethica.org/ontology/case/83#Verbal_Concern_Disclosure"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "developer client"
+      }
+    ],
+    "links": [
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "e7def999755b30dedfe261a491e230d70b3dfd2b84f23e5c2dcb35ac29b52cef"
+}

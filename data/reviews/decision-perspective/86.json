@@ -1,0 +1,44 @@
+{
+  "case_id": "86",
+  "ber": "04-8",
+  "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+  "actor": "Engineer A",
+  "introduction": "You completed a wetland delineation several months ago.",
+  "decisions": [
+    {
+      "title": "Returning past the site",
+      "context": "You see extensive fill across more than half an acre of wetland. The client has no permits or variance.",
+      "role": "http://proethica.org/ontology/case/86#Engineer_A_Environmental_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Fill Violation Discovery",
+          "uri": "http://proethica.org/ontology/case/86#Fill_Violation_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "drives by"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "What will you do now that your work has ended?",
+      "options": [
+        "Contact the client about the fill, the violation and corrective steps.",
+        "Take no action because the assignment is complete."
+      ],
+      "outcome": "A noticed the fill. The case records no further exchange.",
+      "assessment": "The Board advised inquiry and compliant remediation or a variance. If the client fails to take appropriate steps, A must notify the authorities. The opinion records no promise or refusal."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "a3a9322176b1d13c1d901e3b786e4a244b026559713761ffab40ff8fea025e6d"
+}

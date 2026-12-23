@@ -1,0 +1,75 @@
+{
+  "case_id": "84",
+  "ber": "89-7",
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "actor": "Engineer A",
+  "introduction": "Your confidential assignment concerns the structure of an occupied apartment building. The client plans to sell it as is. Your structural tests are satisfactory.",
+  "decisions": [
+    {
+      "title": "An unexpected disclosure",
+      "context": "The client describes electrical and mechanical violations. You recognize a danger to occupants and have warned the client.",
+      "role": "http://proethica.org/ontology/case/84#Engineer_A_Structural_Inspection_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Safety Risk Recognition",
+          "uri": "http://proethica.org/ontology/case/84#Safety_Risk_Recognition"
+        },
+        {
+          "sequence": 6,
+          "label": "Client Safety Warning",
+          "uri": "http://proethica.org/ontology/case/84#Client_Safety_Warning"
+        },
+        {
+          "sequence": 9,
+          "label": "Nondisclosure to Authorities",
+          "uri": "http://proethica.org/ontology/case/84#Nondisclosure_to_Authorities"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "could cause injury"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4",
+        "DP5"
+      ],
+      "question": "How far will you take the warning?",
+      "options": [
+        "Keep it between you and the client and mention it in the report.",
+        "Notify the appropriate public authorities as well."
+      ],
+      "outcome": "A mentioned the conversation in the report but told no third party.",
+      "assessment": "The Board found the failure to report unethical despite the confidentiality agreement and limited assignment."
+    }
+  ],
+  "other_perspective": {
+    "title": "Other precautions",
+    "context": "The conclusion does not require a particular contract clause or decide whether A also had to recommend specialists.",
+    "role": "http://proethica.org/ontology/case/84#Engineer_A_Structural_Inspection_Engineer",
+    "timeline": [
+      {
+        "sequence": 1,
+        "label": "Confidential Engagement Acceptance",
+        "uri": "http://proethica.org/ontology/case/84#Confidential_Engagement_Acceptance"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "terms of the agreement"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "e7043a145c79eb57c9f608edcfc08b1219cc44f185e9ebb1fb8f54f13141458e"
+}

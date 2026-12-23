@@ -1,0 +1,74 @@
+{
+  "case_id": "87",
+  "ber": "18-9",
+  "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+  "actor": "Engineer A",
+  "introduction": "You assess coastal risk for a housing development where no building code applies. New evidence leads you to recommend the projected 100-year storm surge elevation.",
+  "decisions": [
+    {
+      "title": "The owner refuses",
+      "context": "The owner objects to the cost. You believe a lower elevation puts residents at risk.",
+      "role": "http://proethica.org/ontology/case/87#Engineer_A_Consultant_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Client Standard Refusal",
+          "uri": "http://proethica.org/ontology/case/87#Client_Standard_Refusal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "increased cost"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4",
+        "DP5"
+      ],
+      "question": "How will you respond?",
+      "options": [
+        "Proceed at a lower elevation.",
+        "Explain the dangers again and withdraw if the refusal persists."
+      ],
+      "outcome": "The owner refused the recommendation. The facts report no withdrawal.",
+      "assessment": "The Board favored continued discussion and conditional withdrawal. The opinion did not present a less restrictive local code or require a particular independent validation."
+    },
+    {
+      "title": "The absence of a code",
+      "context": "You see a gap in regional protection.",
+      "role": "http://proethica.org/ontology/case/87#Engineer_A_Public_Responsibility_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Professional Safety Determination",
+          "uri": "http://proethica.org/ontology/case/87#Professional_Safety_Determination"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "no building code"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP2",
+        "DP6"
+      ],
+      "question": "Will you raise the wider issue?",
+      "options": [
+        "Consider approaching local officials about regional codes.",
+        "Confine your efforts to this project."
+      ],
+      "outcome": "The case records no approach to officials.",
+      "assessment": "The discussion suggested considering advocacy. It did not impose a separate project warning to a successor or regulators."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "c02726a17e4aebd7b6f90f528c86c38abcfae86b363ef2e3d70fa20702d9c43d"
+}

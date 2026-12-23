@@ -1,0 +1,49 @@
+{
+  "case_id": "89",
+  "ber": "84-5",
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "actor": "Engineer A",
+  "introduction": "You provide complete engineering services. Because construction poses dangers, you recommend a full-time representative on site.",
+  "decisions": [
+    {
+      "title": "The cost objection",
+      "context": "The client considers the representative too expensive after reviewing the plans and costs.",
+      "role": "http://proethica.org/ontology/case/89#Engineer_A_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Recommendation Rejection",
+          "uri": "http://proethica.org/ontology/case/89#Recommendation_Rejection"
+        },
+        {
+          "sequence": 7,
+          "label": "Proceeding with Work",
+          "uri": "http://proethica.org/ontology/case/89#Proceeding_with_Work"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "too costly"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "Will you continue on the client’s terms?",
+      "options": [
+        "Proceed because you have already made the recommendation.",
+        "Insist on the representative and refuse to continue if the client declines."
+      ],
+      "outcome": "A went ahead despite the refusal.",
+      "assessment": "The Board credited the warning but found proceeding unethical. It did not direct a report to a particular authority."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "786a0e843f3074a067e4ca23f2f875dcb610348b5c86fa0d7e9876ae60009c68"
+}

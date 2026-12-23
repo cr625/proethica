@@ -1,0 +1,69 @@
+{
+  "case_id": "82",
+  "ber": "67-10",
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "actor": "Engineer A",
+  "introduction": "You work for XYZ Manufacturing and believe better engineering could improve the durability and efficiency of household products.",
+  "decisions": [
+    {
+      "title": "Public advocacy",
+      "context": "Other engineers share your concerns about product quality.",
+      "role": "http://proethica.org/ontology/case/82#Engineer_A_Citizens_Committee_Spokesman",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Advocacy Group Joining",
+          "uri": "http://proethica.org/ontology/case/82#Advocacy_Group_Joining"
+        },
+        {
+          "sequence": 3,
+          "label": "Public Advocacy Campaign",
+          "uri": "http://proethica.org/ontology/case/82#Public_Advocacy_Campaign"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "minimum standards"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2"
+      ],
+      "question": "How will you take part?",
+      "options": [
+        "Help form a committee and advocate publicly for minimum standards.",
+        "Stay out of public advocacy because of your employer’s interests."
+      ],
+      "outcome": "A spoke publicly and appeared before legislators without naming individual companies or products.",
+      "assessment": "The Board found no violation by A."
+    }
+  ],
+  "other_perspective": {
+    "title": "The supervisor’s response",
+    "context": "B threatened dismissal over embarrassment to XYZ. The Board found B in violation. The case reports no discharge or later company action.",
+    "role": "http://proethica.org/ontology/case/82#Engineer_B_Supervisor",
+    "timeline": [
+      {
+        "sequence": 5,
+        "label": "Discharge Threat",
+        "uri": "http://proethica.org/ontology/case/82#Discharge_Threat"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "embarrassing position"
+      }
+    ],
+    "links": [
+      "DP3",
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "73face29ccd33aa49fb00217ec85b389cf15709e142d294c4fb0b527cb7f1506"
+}

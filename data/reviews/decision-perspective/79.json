@@ -1,0 +1,72 @@
+{
+  "case_id": "79",
+  "ber": "98-5",
+  "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+  "actor": "Engineer A",
+  "introduction": "You direct building inspections. Budget cuts and stricter requirements leave staff facing as many as 60 inspections a day.",
+  "decisions": [
+    {
+      "title": "Final approval",
+      "context": "You must sign final reports and doubt anyone could adequately inspect that many sites.",
+      "role": "http://proethica.org/ontology/case/79#Engineer_A_Building_Department_Director",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Inspection Overload Onset",
+          "uri": "http://proethica.org/ontology/case/79#Inspection_Overload_Onset"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "final inspection reports"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "What will you do if a report reflects an inadequate inspection?",
+      "options": [
+        "Withhold approval until the inspection is adequate.",
+        "Sign to keep pace with the workload."
+      ],
+      "outcome": "A recognized the workload problem. The facts identify no specific signed report.",
+      "assessment": "The Board found signing an inadequate report unethical."
+    },
+    {
+      "title": "A proposal from the chairman",
+      "context": "The chairman is willing to authorize hiring. He also seeks your support for letting certain projects follow older requirements.",
+      "role": "http://proethica.org/ontology/case/79#Engineer_A_Building_Department_Director",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Proposed Exception to the New Requirements",
+          "uri": "http://proethica.org/ontology/case/79#Conditional_Quid_Pro_Quo_Offer"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "chairman’s proposal"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP4"
+      ],
+      "question": "Will you support the exception?",
+      "options": [
+        "Concur to help secure more staff.",
+        "Press for more inspectors without endorsing the exception."
+      ],
+      "outcome": "A concurred and the chairman authorized hiring.",
+      "assessment": "The Board rejected A’s concurrence. The safety benefits of adequate staffing and of the stronger standards both mattered."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "e64d001b0941093c5c3ac534bb692330f469cf3a497e21291d36197c75a290b5"
+}

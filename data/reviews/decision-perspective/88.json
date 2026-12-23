@@ -1,0 +1,78 @@
+{
+  "case_id": "88",
+  "ber": "21-2",
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "actor": "Engineer A",
+  "introduction": "You design an access road for a health care facility. A bridge will replace a culvert across a tidal marsh. The local storm standard assumes future conditions resemble the past.",
+  "decisions": [
+    {
+      "title": "Assessing upstream effects",
+      "context": "You suspect the change could accelerate flooding of upstream homes.",
+      "role": "http://proethica.org/ontology/case/88#Engineer_A_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Flood Risk Judgment",
+          "uri": "http://proethica.org/ontology/case/88#Flood_Risk_Judgment"
+        },
+        {
+          "sequence": 7,
+          "label": "Specialized Analysis Proposal",
+          "uri": "http://proethica.org/ontology/case/88#Specialized_Analysis_Proposal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "twenty upstream homes"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "How will you evaluate the risk?",
+      "options": [
+        "Apply the existing standard alone.",
+        "Consider future conditions and propose a specialist evaluation."
+      ],
+      "outcome": "A proposed a costly hydraulic and hydrologic study.",
+      "assessment": "The Board required consideration of changing conditions even beyond existing regulations."
+    },
+    {
+      "title": "The client defers the study",
+      "context": "B wants to proceed unless regulators request the analysis.",
+      "role": "http://proethica.org/ontology/case/88#Engineer_A_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Client Directive Issuance",
+          "uri": "http://proethica.org/ontology/case/88#Client_Directive_Issuance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "unless and until"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP4",
+        "DP5"
+      ],
+      "question": "What will you do about the unresolved risk?",
+      "options": [
+        "Wait for a regulatory request.",
+        "Discuss evaluation, potential harm, alternatives and disclosure with B."
+      ],
+      "outcome": "B directed A to proceed without the study. The case records no refusal to disclose.",
+      "assessment": "If A is reasonably certain of harm and B denies the necessary evaluation, the Board calls for disclosure in a report for regulators and the public. The discussion addresses withdrawal if B rejects both paths."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "9d044062ab87184e6a8588a2ce5df093e1a8e689a0735f54dace3ee114792c8d"
+}
