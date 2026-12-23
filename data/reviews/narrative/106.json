@@ -1,0 +1,82 @@
+{
+  "case_id": "106",
+  "ber": "15-8",
+  "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+  "questions_sha256": "477d6944ee623bd8a77beb3bf7dd1b9ba9741702284b2fe45af192a9e884cd1f",
+  "conclusion_sha256": "3ab169c36b429b4bef4fed5929b2de084619385f046de24d408e0660d964b49f",
+  "opening": "Engineer A works for a government agency that handles facility design and construction. Companies seeking approval submit confidential and proprietary design information. Engineer A has access to these submissions, including those of Company X.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer with access to confidential submissions through her government work",
+      "Engineer_A_Government_Agency_Engineer"
+    ],
+    [
+      "Government agency",
+      "Employer entrusted with the design information",
+      "Government_Agency_Employer"
+    ],
+    [
+      "Company X",
+      "Applicant submitting confidential designs",
+      "Company_X_Approval_Applicant"
+    ],
+    [
+      "Company Y",
+      "Competitor of Company X and prospective employer",
+      "Company_Y_Competitor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Moving to a competitor of an applicant",
+      "context": "Engineer A is considering an engineering position with Company Y, a direct competitor of Company X.",
+      "decision": "Engineer A must decide whether she can accept the job and what to tell Company Y before doing so.",
+      "outcome": "She leaves the agency and accepts the position. The facts do not say whether she explained her confidentiality obligation or disclosed any information.",
+      "arguments": [
+        "employment",
+        "confidence"
+      ]
+    }
+  ],
+  "arguments": {
+    "employment": {
+      "title": "Accepting the new position",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A may pursue the position if she protects Company X’s confidential designs and makes that obligation clear to Company Y before accepting.",
+      "grounds": "Company Y competes directly with Company X. The proposed change concerns employment generally and identifies no assignment involving Company X.",
+      "warrant": "Explaining the restriction before acceptance lets the prospective employer understand the limits on what Engineer A can share. The duty can continue through a change of employer.",
+      "backing": "The Board applies faithful service under II.4 and confidentiality under III.4 without imposing a general restriction on professional mobility.",
+      "reference": "provisions",
+      "duty": [
+        "Freedom to change employment",
+        "Employment_Mobility_of_Engineer_A"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "confidence": {
+      "title": "Information entrusted to the agency",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must withhold confidential and proprietary design information about Company X acquired through the agency.",
+      "grounds": "Company X gave the information to the government for approval of its designs. Engineer A gained access through her official duties.",
+      "warrant": "The agency received the designs for a limited purpose. Leaving public employment does not release the engineer from the trust attached to that access.",
+      "backing": "Section III.4 protects confidential business and technical information arising from present and former professional relationships.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality of Company X’s designs",
+        "Confidentiality_of_Company_X_Design_Information"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board sees no relevant basis for consent under these circumstances."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A should step aside from a future assignment involving a similar design.",
+    "DP4": "Whether she should also notify the agency or Company X about her change of employment."
+  },
+  "status": "reviewed"
+}

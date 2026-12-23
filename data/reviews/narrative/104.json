@@ -1,0 +1,73 @@
+{
+  "case_id": "104",
+  "ber": "74-2",
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "questions_sha256": "27e837944c5dc6f58c4e2cdf605d8706594039a5faf9f1983bdd3fb92a2b072a",
+  "conclusion_sha256": "eacce7b524aaea7607e582074906c47a6b657a34f21a89c080949029cd1817b2",
+  "opening": "Every municipality in the state must have a municipal engineer. Some small communities cannot afford a full-time engineer and staff. They retain a consulting firm and appoint one of its principals as municipal engineer for a fee or monthly retainer.",
+  "participants": [
+    [
+      "Municipal engineer",
+      "Principal of a private consulting firm",
+      "Firm_Principal_Municipal_Engineer"
+    ],
+    [
+      "Municipality",
+      "Community retaining engineering services",
+      "Smaller_Community_Municipality"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The municipal title and the firm’s work",
+      "context": "Typical duties include reviewing plans, estimating costs and advising on the selection of consultants. The municipality decides whether to accept recommendations.",
+      "decision": "The principal must decide whether to serve as municipal engineer and also provide project services through the firm.",
+      "outcome": "The opinion describes a common arrangement in which the firm usually receives capital improvement work. It reports no individual selection decision.",
+      "arguments": [
+        "appointment",
+        "projects"
+      ]
+    }
+  ],
+  "arguments": {
+    "appointment": {
+      "title": "The nature of the appointment",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board saw no ethical bar to appointing a competent consultant on the terms described.",
+      "grounds": "The engineer receives fees or a retainer. The municipality reviews the recommendations through its own procedures.",
+      "warrant": "A municipal title alone says little about who directs the work. These arrangements support treating the municipality as a client and allow a small community to obtain professional services.",
+      "backing": "In interpreting former section 8(b), the Board contrasts consulting with salaried staff employment under municipal direction.",
+      "reference": "provisions",
+      "duty": [
+        "Client relationship",
+        "Firm_Principal_Client_Relationship_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ],
+      "note": "The Board leaves open whether state law intended to require formal employment."
+    },
+    "projects": {
+      "title": "Eligibility for project work",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "A qualified consultant serving the municipality as a client may also provide engineering services to it through the firm.",
+      "grounds": "The principal already advises the municipality, and the firm usually performs capital improvement work.",
+      "warrant": "Continuity can benefit the municipality when the engineer is qualified. The appointment alone gives no reason to exclude the firm from later work under these conditions.",
+      "backing": "The Board bases its reading of former section 8(b) on the distinction between a client and an employer. The opinion notes that the provision no longer exists.",
+      "reference": "provisions",
+      "duty": [
+        "Qualifications for municipal services",
+        "Competence_Qualification_for_Municipal_Services"
+      ],
+      "analyses": [
+        "DP2",
+        "DP5"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "How the principal should handle disclosure or participation when the municipality considers hiring the principal’s own firm."
+  },
+  "status": "reviewed"
+}

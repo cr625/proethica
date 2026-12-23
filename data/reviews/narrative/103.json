@@ -1,0 +1,89 @@
+{
+  "case_id": "103",
+  "ber": "63-5",
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "questions_sha256": "124efd01079c8a92cc4b11342249af414cc51ce552b08df652ae78a62c4e5fdf",
+  "conclusion_sha256": "0b694d944f30075548f12e6f96504a5b6cff06d9e09fca5f946282c083eb80b6",
+  "opening": "A small community retains a professional engineer in private practice as its part-time city engineer. The monthly retainer covers advice to the council, project recommendations and approval of plans. The council can also commission plans and specifications from the engineer for a separate fee.",
+  "participants": [
+    [
+      "City engineer",
+      "Private consultant who advises the council",
+      "City_Engineer_Municipal_Engineer"
+    ],
+    [
+      "City",
+      "Client for advisory services and any subsequent design work",
+      "City_Municipal_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Advice that could lead to a design commission",
+      "context": "The council relies on the engineer’s recommendation when deciding whether to approve a project. Approval could lead to additional paid work for the engineer.",
+      "decision": "The city engineer must decide how to advise the council and whether to accept the design assignment if the council offers it.",
+      "outcome": "The case describes the arrangement without identifying a particular recommendation or award.",
+      "arguments": [
+        "advice",
+        "design",
+        "review"
+      ]
+    }
+  ],
+  "arguments": {
+    "advice": {
+      "title": "Protecting the independence of the advice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The engineer must take particular care to keep the prospect of a design fee from influencing the recommendation.",
+      "grounds": "The council depends on the engineer’s assessment. The engineer could benefit financially from approval.",
+      "warrant": "An incentive to recommend approval can arise even when the engineer serves a single client. The council needs a candid assessment of the project’s prospects.",
+      "backing": "Rule 13 in the opinion required the engineer to advise a client of likely project failure.",
+      "reference": "provisions",
+      "duty": [
+        "Objective advice",
+        "City_Engineer_Advice_Objectivity_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board found no evidence that the possibility of a fee actually influenced the advice."
+    },
+    "design": {
+      "title": "Two assignments for one client",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board permitted the consultant to prepare the design for the same city subject to the duty to give impartial advice.",
+      "grounds": "The city retains the engineer as a consultant, consents to the arrangement and pays for both services.",
+      "warrant": "Both assignments serve the same client. A second fee from that client creates no competing obligation to a different party.",
+      "backing": "The Board reads Canon 15 and Rule 17 as addressing multiple parties. Canon 27 addressed unfair use of a salaried position. This arrangement involved a retainer for consulting.",
+      "reference": "provisions",
+      "duty": [
+        "Undivided loyalty",
+        "Undivided_Loyalty_in_Dual_Capacity"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ]
+    },
+    "review": {
+      "title": "Review of the engineer’s own plans",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board found no requirement in the Canons or Rules for a separate engineer to review the plans in this arrangement.",
+      "grounds": "Approving plans was among the usual city duties. The Board understood the city to have waived review by its own engineer.",
+      "warrant": "A client’s right to seek a separate review leaves the decision with the client when no professional rule makes the review mandatory.",
+      "backing": "The Board distinguishes the city’s right of review from its consent to the two roles under Canon 15.",
+      "reference": "provisions",
+      "duty": [
+        "Review of the engineer’s own plans",
+        "Self-Review_of_Own_Plans"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "How the city and the engineer should document consent to the two roles."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,92 @@
+{
+  "case_id": "102",
+  "ber": "58-1",
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "questions_sha256": "f774dde2b9be05a55d29249ed3225cd0442b59945d8e7606ac79d2a840acce61",
+  "conclusion_sha256": "d912978700ca2a1e851de5e01a3ba4e0976c1c254e7cfee28d0cb521ce0495e6",
+  "opening": "A U.S. government agency prepares the basic plans for a hydroelectric project abroad. An agency of the foreign government invites firms to complete the design and supervise construction. Several U.S. agency engineers who worked on the preliminary design want to take part privately.",
+  "participants": [
+    [
+      "Agency engineers",
+      "Government employees who worked on the preliminary plans",
+      "U.S._Agency_Engineers_Group"
+    ],
+    [
+      "Consulting firm",
+      "Private firm negotiating a joint venture with the engineers",
+      "Consulting_Engineering_Firm_Joint_Venturer"
+    ],
+    [
+      "Foreign government agency",
+      "Public body seeking consultants for the next phase",
+      "Foreign_Government_Agency_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Negotiating for the same project",
+      "context": "The engineers know the project in detail and have met representatives of the owner through their government work.",
+      "decision": "The engineers must decide whether to organize a company and negotiate for the remaining work while still employed by the U.S. agency.",
+      "outcome": "They negotiate with at least two firms and form a corporation for a joint venture with one of them. They resign around the time negotiations with the foreign government conclude and sign the contract shortly afterward.",
+      "arguments": [
+        "majority",
+        "proof",
+        "dissent"
+      ]
+    }
+  ],
+  "arguments": {
+    "majority": {
+      "title": "The majority’s objection",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The majority found a violation of the spirit of the Canons and Rules then in force.",
+      "grounds": "The engineers pursued private work on the same project while in public employment. They signed the contract after resigning.",
+      "warrant": "Promoting future work on the strength of inside knowledge while still in office can undermine trust in the profession. The date of signature leaves that earlier conduct at issue.",
+      "backing": "Former Canon 19 addressed misunderstanding of the profession. Professional Policy 52 recognized freedom to change employment subject to professional obligations.",
+      "reference": "provisions",
+      "duty": [
+        "Protecting the profession",
+        "Agency_Engineers_Profession_Protection_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ]
+    },
+    "proof": {
+      "title": "Limits of the evidence",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The majority found no proven violation of a specific provision and proposed a new rule under Canon 27.",
+      "grounds": "The engineers held a competitive advantage. The evidence did not establish withholding information, misrepresenting its importance or quoting an improper price.",
+      "warrant": "An advantage from an earlier assignment does not by itself show unfair use. A more specific rule would address negotiations directly.",
+      "backing": "Former Canon 27 prohibited using the advantages of a salaried position to compete unfairly.",
+      "reference": "provisions",
+      "duty": [
+        "Fair competition",
+        "Fair_Competition_in_Hydroelectric_Engagement"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The record includes a motion to refer drafting to the Ethical Practices Committee. It records no adoption of the proposed rule."
+    },
+    "dissent": {
+      "title": "Nicholson’s dissent",
+      "attribution": "ProEthica’s analysis of the dissent",
+      "claim": "Ezra K. Nicholson would have found no violation of the existing Canons or Rules.",
+      "grounds": "The majority could identify no specific provision the evidence proved the engineers had violated.",
+      "warrant": "A finding based on an unstated intent depends on the interpreter. A gap in an existing rule calls for consideration of a new rule for future cases.",
+      "backing": "Nicholson cites the introduction to Ethics for Engineers on interpreting rules according to their express terms.",
+      "reference": "provisions",
+      "duty": [
+        "Freedom to change employment",
+        "Employment_Mobility_of_Agency_Engineers"
+      ],
+      "analyses": []
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether the engineers needed to wait until a particular time to form their corporation."
+  },
+  "status": "reviewed"
+}

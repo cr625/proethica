@@ -1,0 +1,73 @@
+{
+  "case_id": "108",
+  "ber": "93-8",
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "questions_sha256": "e91c6e64f510ded71a172175dde4ca078605460d07f930cf658ffa6ee3a80dc6",
+  "conclusion_sha256": "ab3996839ed2cb5e27f331b746dd5b400031e6c8df586b7714df001ec5c33ab1",
+  "opening": "When pollution coverage was unavailable in the early 1980s, Engineer A began requiring a broad indemnification clause in every agreement for pollution-related services. It makes the client responsible for damages and legal costs arising from Engineer A’s negligence.",
+  "participants": [
+    [
+      "Engineer A",
+      "Civil engineer providing pollution-related services",
+      "Engineer_A_Civil_Engineer"
+    ],
+    [
+      "Client",
+      "Party assuming liability under the clause",
+      "Client_of_Engineer_A"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The return of limited coverage",
+      "context": "By the time of the opinion, insurers again offer limited pollution coverage for an additional premium.",
+      "decision": "Engineer A must decide what liability to accept on each project and whether to keep requiring the same protection from every client.",
+      "outcome": "The case describes the existing clause and the change in the market. It gives no subsequent agreement or insurance purchase.",
+      "arguments": [
+        "terms",
+        "protection"
+      ]
+    }
+  ],
+  "arguments": {
+    "terms": {
+      "title": "An agreement suited to the project",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found continued use of the blanket requirement unethical. Engineer A should accept reasonable liability and tailor the agreement to the project in light of available insurance.",
+      "grounds": "The same clause applied to every project even after limited coverage returned to the market.",
+      "warrant": "A justification based on the absence of other protection depends on actual availability. A standard clause applied without reassessment cannot account for changes in coverage or the needs of a particular project.",
+      "backing": "The historical section III.9 quoted in the discussion allowed indemnification where the engineer could obtain no other protection and excluded gross negligence.",
+      "reference": "provisions",
+      "duty": [
+        "Responsibility for professional services",
+        "Engineer_A_Responsibility_Acceptance_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ],
+      "note": "The reference list labels a provision on credit for engineering work as III.9. The Board quotes and applies the historical indemnification provision in its discussion."
+    },
+    "protection": {
+      "title": "Protection against ordinary negligence",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "When protection is reasonably available and affordable, the Board says Engineer A should obtain it and avoid asking the client to cover ordinary negligence, absent special circumstances.",
+      "grounds": "Insurers offered limited coverage at an extra premium. The case gives no price or policy terms for a specific assignment.",
+      "warrant": "Availability in the market alone cannot establish whether a policy offers meaningful protection at a cost the engineer can bear.",
+      "backing": "The Board interprets the exception in the historical indemnification provision against the insurance conditions prevailing at the time of the opinion.",
+      "reference": "provisions",
+      "duty": [
+        "Obtaining liability protection",
+        "Engineer_A_Liability_Protection_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board expressly declines to treat lack of insurance alone as an ethical breach."
+    }
+  },
+  "open_issues": {
+    "DP2": "How Engineer A should explain the financial consequences of the clause to a client."
+  },
+  "status": "reviewed"
+}

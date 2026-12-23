@@ -1,0 +1,70 @@
+{
+  "case_id": "109",
+  "ber": "98-8",
+  "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+  "questions_sha256": "88a51a6fb9ed4e27f46907280b801fd101e7531ac8334a4f64942bb0858471ee",
+  "conclusion_sha256": "8f6b15a9b7345b148ef7fb0f7a2f0ff990ebdc92275e281dbeb843e5ea4dd974",
+  "opening": "Engineer A is a civil engineer and civilian division chief for buildings and grounds at a U.S. Army installation. An Army official asks Engineer A to certify that certain arms storage rooms and racks comply with detailed, interrelated military regulations.",
+  "participants": [
+    [
+      "Engineer A",
+      "Civil engineer asked to certify compliance",
+      "Engineer_A_Civil_Engineer"
+    ],
+    [
+      "Army official",
+      "Official who requests the certification",
+      "Army_Official_Government_Official"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The scope of the assurance",
+      "context": "Engineer A has little knowledge or training in this specialty. Comprehensive training exists, but funds to attend are unavailable.",
+      "decision": "Engineer A must decide whether professional qualifications and the facts that can be verified support the requested certification.",
+      "outcome": "The account ends with the request. It gives no response from Engineer A.",
+      "arguments": [
+        "competence",
+        "evidence"
+      ]
+    }
+  ],
+  "arguments": {
+    "competence": {
+      "title": "Qualifications for the work",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it would be unethical for Engineer A to certify compliance as requested.",
+      "grounds": "Engineer A’s expertise is in civil engineering. The task requires specialized knowledge of regulations that Engineer A lacks.",
+      "warrant": "A professional license and an official request cannot supply the technical judgment needed for a safety assessment outside the engineer’s expertise.",
+      "backing": "Section II.2.a limits assignments to fields in which education or experience qualifies the engineer. Section II.1 gives public safety priority.",
+      "reference": "provisions",
+      "duty": [
+        "Competence in practice",
+        "Engineer_A_Competence_Practice_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ]
+    },
+    "evidence": {
+      "title": "What certification would promise",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Even if Engineer A had the specialized knowledge, the Board considered this certification misleading.",
+      "grounds": "The Board understood certification as a guarantee and considered the exhaustive inspection needed to support it impossible for Engineer A in these circumstances.",
+      "warrant": "Knowing how to assess a requirement and having enough evidence to guarantee compliance are separate conditions. A claim of certainty would exceed what the engineer could verify.",
+      "backing": "The Board discusses certification under II.2.b, which restricts signing professional documents, and explains the assurance implicit in the request.",
+      "reference": "provisions",
+      "duty": [
+        "Honesty in certification",
+        "Honesty_in_Compliance_Certification"
+      ],
+      "analyses": []
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer A should recommend a specialist.",
+    "DP4": "How the Army official should address the lack of training funds or arrange another assessment."
+  },
+  "status": "reviewed"
+}

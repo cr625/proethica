@@ -1,0 +1,118 @@
+{
+  "case_id": "110",
+  "ber": "94-8",
+  "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+  "questions_sha256": "666c5e659e886535f909ea180e3a2a4dd62c66b73be687fa588c825a3a052925",
+  "conclusion_sha256": "54cc725e9e23954a0173bdd6a66eca3abc7de29543c3ee2d80775d486e91d8ad",
+  "opening": "Engineer A works with a construction contractor on a design-build project for an industrial facility. During construction, the contractor separately retains Engineer B to design the structural footings. Both are professional engineers.",
+  "participants": [
+    [
+      "Engineer A",
+      "Project engineer working with the contractor",
+      "Engineer_A_Project_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Consultant retained to design the footings",
+      "Engineer_B_Footing_Design_Engineer"
+    ],
+    [
+      "Contractor",
+      "Firm that separately hires Engineer B",
+      "Construction_Contractor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The footing assignment",
+      "context": "Engineer B’s education and professional background are in chemical engineering. The assignment calls for structural design.",
+      "decision": "Engineer B must decide whether the qualifications needed to design these footings fall within that experience or any subsequent training.",
+      "outcome": "The contractor retains Engineer B. The facts do not say whether Engineer B completes the design.",
+      "arguments": [
+        "design"
+      ]
+    },
+    {
+      "title": "A colleague’s reservations",
+      "context": "Engineer A cannot establish that Engineer B has had any later training in foundation design.",
+      "decision": "Engineer A must decide whether to raise the concern, whom to approach and what further action would depend on Engineer B’s response.",
+      "outcome": "Engineer A reports the concern to the contractor. The case describes no response from the contractor or Engineer B.",
+      "arguments": [
+        "concern",
+        "direct",
+        "next"
+      ]
+    }
+  ],
+  "arguments": {
+    "design": {
+      "title": "Competence for this assignment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that performing the footing design would be unethical for Engineer B on these facts.",
+      "grounds": "The record identifies a chemical engineering background and no apparent expertise in foundation design.",
+      "warrant": "The engineer responsible for the design needs the technical judgment specific to foundations. A professional license alone cannot establish that competence.",
+      "backing": "Sections II.2 and II.2.a restrict practice to work for which education or experience qualifies the engineer.",
+      "reference": "provisions",
+      "duty": [
+        "Competence to design footings",
+        "Engineer_B_Footing_Competence_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board considered subcontracting impractical because designing the footings appeared to be the entire assignment."
+    },
+    "concern": {
+      "title": "Alerting the contractor",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A had a duty to question Engineer B’s qualifications and report the concern to the contractor.",
+      "grounds": "Engineer A could establish no further training relevant to the difference between Engineer B’s known experience and the design assignment.",
+      "warrant": "An objective reason to doubt qualifications warrants inquiry and notice to the party relying on the design, even before a definitive finding about competence.",
+      "backing": "The Board applies the field-specific qualification requirement in II.2.a to the designer’s responsibilities.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting a competence concern",
+        "Engineer_A_Competence_Concern_Report"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "direct": {
+      "title": "Addressing Engineer B directly",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "If Engineer A determines that Engineer B lacks the required qualifications, Engineer A must raise the issue with Engineer B and recommend withdrawal.",
+      "grounds": "The available information supports concern, while the facts give no account of a direct exchange between the engineers.",
+      "warrant": "Once a lack of competence is established, the engineer preparing to do the work needs the opportunity to step aside before the problem continues.",
+      "backing": "The Board builds on the duty in II.2.a to practice within one’s competence.",
+      "reference": "provisions",
+      "duty": [
+        "Raising the concern with a colleague",
+        "Engineer_A_Peer_Confrontation_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    },
+    "next": {
+      "title": "If Engineer B refuses to withdraw",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "If Engineer B refuses, Engineer A must alert the client and the authorities as appropriate. Engineer A must also withdraw if necessary while the issue remains unresolved.",
+      "grounds": "The Board considers a possible refusal by a designer retained for the footing work alone.",
+      "warrant": "A refusal would leave the risk of work outside the designer’s competence unresolved by direct discussion and call for intervention by others.",
+      "backing": "The Board discusses notification and withdrawal in the context of II.2.a and the safeguards in III.2.b for work that fails to meet applicable standards.",
+      "reference": "provisions",
+      "duty": [
+        "Notice to the client and authorities",
+        "Engineer_A_Client_and_Authority_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How the contractor should verify a designer’s qualifications before making an appointment."
+  },
+  "status": "reviewed"
+}

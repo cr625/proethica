@@ -1,0 +1,61 @@
+{
+  "case_id": "107",
+  "ber": "16-7",
+  "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+  "questions_sha256": "ed34ce1646295633bf95acc13b7c8886880128b87620ec6bbacab47a59eb2334",
+  "conclusion_sha256": "7d8451c6c39369d46ce44fd3624db7d7190da191326c84b5f996852641047a63",
+  "opening": "A mechanical product failure seriously injures a client of Attorney X. The attorney retains Engineer A to investigate. Engineer A submits a written report explaining the cause of the accident.",
+  "participants": [
+    [
+      "Engineer A",
+      "Forensic engineer who prepares the report",
+      "Engineer_A_Forensic_Engineer"
+    ],
+    [
+      "Attorney X",
+      "Attorney who commissioned the investigation",
+      "Attorney_X_Retaining_Client"
+    ],
+    [
+      "Injured client",
+      "Person represented by Attorney X",
+      "Attorney_X_Client_Injured_Party"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "New data during settlement talks",
+      "context": "While Attorney X is negotiating with the defendant’s attorney, Engineer A discovers that the data underlying the report were inaccurate. More accurate data would change the conclusions.",
+      "decision": "Engineer A must decide when to alert Attorney X to the error and its effect on the report.",
+      "outcome": "The facts end with the discovery. The opinion gives no account of a correction or the outcome of negotiations.",
+      "arguments": [
+        "notice"
+      ]
+    }
+  ],
+  "arguments": {
+    "notice": {
+      "title": "Immediate notice to Attorney X",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must immediately tell Attorney X about the inaccuracy and the change it would make to the conclusions.",
+      "grounds": "The report was already in the attorney’s hands. Negotiations were still open when Engineer A discovered the error.",
+      "warrant": "An error that changes the expert’s account of causation can affect how the attorney evaluates a settlement. Waiting until negotiations end could deprive the attorney of the chance to act on the correction.",
+      "backing": "Section III.1.a requires engineers to acknowledge errors. Section II.3.a requires truthful reports. The Board cites Case 95-5 on the integrity of expert evidence.",
+      "reference": "provisions",
+      "duty": [
+        "Immediate notice to the attorney",
+        "Engineer_A_Immediate_Advisement_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer A should also contact the defendant’s attorney directly.",
+    "DP3": "What Engineer A should do if Attorney X continues to rely on the report after notice.",
+    "DP4": "Whether the initial investigation called for an independent check of the data.",
+    "DP5": "Whether Engineer A should routinely recheck data after submitting a report."
+  },
+  "status": "reviewed"
+}

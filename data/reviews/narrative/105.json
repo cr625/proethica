@@ -1,0 +1,85 @@
+{
+  "case_id": "105",
+  "ber": "11-12",
+  "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+  "questions_sha256": "3b5bc7a9beeef47243f3abd73e328296b89fe55635a2e2746394c6d2f15be32a",
+  "conclusion_sha256": "189efcedb9a5328ec66ae90986d8885d63abd15d99ea55611cc45c78cf888b18",
+  "opening": "Engineer A serves as part-time town engineer for Smithtown and also runs a consulting practice. With Engineer A’s advice and agreement, the town selects Engineer B to design a local road.",
+  "participants": [
+    [
+      "Engineer A",
+      "Town engineer reviewing the preliminary design",
+      "Engineer_A_Town_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Engineer selected to design the road",
+      "Engineer_B_Design_Engineer"
+    ],
+    [
+      "Smithtown",
+      "Municipal client for the road project",
+      "Smithtown_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Reviewing the preliminary work",
+      "context": "Engineer A reviews the work for the town and concludes that Engineer B’s performance falls short of the contract standards.",
+      "decision": "Engineer A must decide whether to convey that assessment to Smithtown.",
+      "outcome": "Engineer A advises Smithtown of the concern. Engineer B’s contract ends under its termination provisions.",
+      "arguments": [
+        "review"
+      ]
+    },
+    {
+      "title": "Offering to take over",
+      "context": "The town now needs someone to perform the design work. Engineer A remains the town engineer.",
+      "decision": "Engineer A must decide whether to offer the services of the private practice for the same road project.",
+      "outcome": "Engineer A offers to have the firm perform the design and Smithtown agrees.",
+      "arguments": [
+        "offer"
+      ]
+    }
+  ],
+  "arguments": {
+    "review": {
+      "title": "Reporting the assessment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A acted ethically in advising Smithtown. The Board considered that advice an affirmative duty.",
+      "grounds": "Engineer A formed the assessment while reviewing preliminary work in an official capacity. The record gives no indication of malicious or false criticism.",
+      "warrant": "A town relying on its engineer’s professional judgment needs to know of a perceived failure to meet contract requirements. A candid assessment can serve the client without unfairly injuring the designer.",
+      "backing": "Section III.7.b recognizes review as part of official duties. III.1.b requires advice on likely failure and III.7 bars malicious or false injury.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting deficiencies in the work",
+        "Engineer_A_Peer_Deficiency_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "offer": {
+      "title": "Offering the firm’s services",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer A to offer and agree to take over the design.",
+      "grounds": "Engineer A reviewed the original designer’s work for the town and then offered the services of a firm in which the Board inferred an officer or principal role.",
+      "warrant": "Taking over the same assignment could place the reviewer in a position to judge the firm’s own work. The Board considered the conflict and its appearance too serious for disclosure to resolve.",
+      "backing": "The Board applies II.4.e to bar solicitation or acceptance of the contract independently of compliance with town procurement rules.",
+      "reference": "provisions",
+      "duty": [
+        "Ineligibility for this design work",
+        "Engineer_A_Road_Design_Ineligibility"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board distinguishes Case 01-11, where the permitted arrangement excluded review of the firm’s own work."
+    }
+  },
+  "open_issues": {
+    "DP3": "What Engineer A should have disclosed about possible future work when Smithtown first selected Engineer B.",
+    "DP4": "Whether Smithtown should have assigned the preliminary review to another engineer."
+  },
+  "status": "reviewed"
+}
