@@ -5,7 +5,7 @@ Unified synthesis pipeline that:
 1. Gathers ALL extracted entities from Passes 1-3 (Entity Foundation)
 2. Loads analytical extraction from Parts A-D (Provisions, Q&C, Transformation)
 3. Synthesizes decision points using E1-E3 + LLM refinement
-4. Constructs narrative elements for case explanation and scenario generation
+4. Constructs narrative elements for case explanation
 
 This provides a coherent case model showing how entities flow into
 decision points and narrative elements.
@@ -25,7 +25,7 @@ from model_config import ModelConfig
 
 # Data models (extracted to separate module for modularity)
 from app.services.step4_synthesis.case_synthesis_models import (  # noqa: F401 -- re-exported for backward compatibility
-    EntitySummary, EntityFoundation, TimelineEvent, ScenarioSeeds,
+    EntitySummary, EntityFoundation, TimelineEvent,
     CaseNarrative, LLMTrace, CausalNormativeLink, QuestionEmergenceAnalysis,
     ResolutionPatternAnalysis, TransformationAnalysis, CaseSynthesisModel,
     SynthesisResult
@@ -85,7 +85,7 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
     1. Entity Foundation - gather all entities from Passes 1-3
     2. Analytical Extraction - load provisions, Q&C, transformation type
     3. Decision Point Synthesis - E1-E3 composition + LLM refinement
-    4. Narrative Construction - build timeline and scenario seeds
+    4. Narrative Construction - build timeline and narrative opening
     """
 
     def __init__(
@@ -250,15 +250,8 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
             ))
 
         narrative = CaseNarrative(
-            case_summary=phase4_result.scenario_seeds.opening_context[:500] if phase4_result.scenario_seeds.opening_context else "",
+            case_summary=phase4_result.narrative_opening.opening_context[:500],
             timeline=legacy_timeline,
-            scenario_seeds=ScenarioSeeds(
-                protagonist=phase4_result.scenario_seeds.protagonist_label,
-                opening_situation=phase4_result.scenario_seeds.opening_context,
-                central_tension="",
-                available_actions=[],
-                ethical_considerations=[]
-            )
         )
 
         logger.info(f"Narrative: {len(phase4_result.timeline.events)} timeline events, {len(phase4_result.narrative_elements.characters)} characters")

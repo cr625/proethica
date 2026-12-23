@@ -17,7 +17,7 @@
                 <h1 class="mb-2">
                     <i class="bi bi-gear"></i> {% block step_header %}Scenario Pipeline{% endblock %}
                 </h1>
-                <p class="mb-0 lead">{% block step_subtitle %}Interactive scenario creation from case content{% endblock %}</p>
+                <p class="mb-0 lead">{% block step_subtitle %}Case Analysis{% endblock %}</p>
             </div>
             <div class="col-md-4 text-md-end">
                 <a href="{{ url_for('cases.view_case', id=case.id) }}" class="btn btn-light">
@@ -97,7 +97,6 @@
                             </span>
                             {% endif %}
                         {% elif current_step >= 4 %}
-                        {# Step 5 is hidden, so Step 4 completion = analysis complete #}
                         <a href="{{ url_for('cases.view_case', id=case.id) }}" class="btn btn-success btn-lg">
                             <i class="bi bi-check-circle"></i> View Case
                         </a>

@@ -96,8 +96,6 @@ class TestDataModifyingRoutesRequireAuth:
         ('POST', '/cases/1/delete'),
         ('POST', '/cases/new/manual'),
         ('POST', '/cases/1/edit'),
-        ('POST', '/cases/1/generate_scenario'),
-        ('POST', '/cases/1/clear_scenario'),
 
         # World management
         ('POST', '/worlds/'),
@@ -412,7 +410,6 @@ class TestProductionModeAuthEnforcement:
 
         # Case management
         ('POST', '/cases/1/delete'),
-        ('POST', '/cases/1/clear_scenario'),
     ]
 
     @pytest.mark.parametrize('method,url', CRITICAL_WRITE_ROUTES)

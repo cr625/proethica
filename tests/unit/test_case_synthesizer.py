@@ -19,7 +19,6 @@ from app.services.case_synthesizer import (
     EntitySummary,
     EntityFoundation,
     TimelineEvent,
-    ScenarioSeeds,
     CaseNarrative,
     LLMTrace,
     CausalNormativeLink,
@@ -88,19 +87,6 @@ def timeline_event():
         entity_uris=["case-7#Adopt_AI"],
         entity_labels=["Adopt AI"],
         event_type="action"
-    )
-
-
-@pytest.fixture
-def scenario_seeds():
-    """Sample scenario seeds."""
-    return ScenarioSeeds(
-        protagonist="Engineer A",
-        protagonist_uri="case-7#Engineer_A",
-        setting="Environmental engineering consulting firm",
-        inciting_incident="Engineer B retires, leaving Engineer A without mentorship",
-        key_tensions=["Disclosure vs Efficiency", "Competence vs Time Pressure"],
-        resolution_path="Board determined disclosure was required"
     )
 
 
@@ -286,75 +272,30 @@ class TestTimelineEvent:
 
 
 # =============================================================================
-# SCENARIO SEEDS TESTS
-# =============================================================================
-
-class TestScenarioSeeds:
-    """Tests for ScenarioSeeds dataclass."""
-
-    def test_scenario_seeds_fields(self, scenario_seeds):
-        """Test ScenarioSeeds has all fields."""
-        assert scenario_seeds.protagonist == "Engineer A"
-        assert "Environmental" in scenario_seeds.setting
-        assert len(scenario_seeds.key_tensions) == 2
-
-    def test_scenario_seeds_to_dict(self, scenario_seeds):
-        """Test ScenarioSeeds serialization."""
-        d = scenario_seeds.to_dict()
-        assert 'protagonist' in d
-        assert 'setting' in d
-        assert 'inciting_incident' in d
-        assert 'key_tensions' in d
-
-    def test_scenario_seeds_defaults(self):
-        """Test ScenarioSeeds defaults."""
-        seeds = ScenarioSeeds(
-            protagonist="Test",
-            protagonist_uri="uri",
-            setting="Setting",
-            inciting_incident="Incident"
-        )
-        assert seeds.key_tensions == []
-        assert seeds.resolution_path == ""
-
-
-# =============================================================================
 # CASE NARRATIVE TESTS
 # =============================================================================
 
 class TestCaseNarrative:
     """Tests for CaseNarrative dataclass."""
 
-    def test_case_narrative_fields(self, timeline_event, scenario_seeds):
+    def test_case_narrative_fields(self, timeline_event):
         """Test CaseNarrative structure."""
         narrative = CaseNarrative(
             case_summary="A case about AI ethics in engineering.",
             timeline=[timeline_event],
-            scenario_seeds=scenario_seeds
         )
         assert len(narrative.timeline) == 1
-        assert narrative.scenario_seeds is not None
 
-    def test_case_narrative_to_dict(self, timeline_event, scenario_seeds):
+    def test_case_narrative_to_dict(self, timeline_event):
         """Test CaseNarrative serialization."""
         narrative = CaseNarrative(
             case_summary="Summary",
             timeline=[timeline_event],
-            scenario_seeds=scenario_seeds
         )
         d = narrative.to_dict()
         assert 'case_summary' in d
         assert 'timeline' in d
-        assert 'scenario_seeds' in d
-
-    def test_case_narrative_without_seeds(self, timeline_event):
-        """Test CaseNarrative without scenario seeds."""
-        narrative = CaseNarrative(
-            case_summary="Summary",
-            timeline=[timeline_event]
-        )
-        d = narrative.to_dict()
-        assert d['scenario_seeds'] is None
+        assert 'scenario_seeds' not in d
 
 
 # =============================================================================

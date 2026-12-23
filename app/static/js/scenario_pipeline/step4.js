@@ -1278,7 +1278,7 @@ function handlePhase4StreamingData(data) {
         if (data.stage.includes('4_3_DONE') && data.stage_4_3_result) {
             document.getElementById('step-4-3').className = 'badge bg-success mb-1';
             const r = data.stage_4_3_result;
-            document.getElementById('stage43Result').textContent = `${r.branches_count || 0} branches`;
+            document.getElementById('stage43Result').textContent = r.has_opening ? 'Ready' : 'Unavailable';
         }
         if (data.stage.includes('4_4')) {
             document.getElementById('step-4-4').className = 'badge bg-dark mb-1';
@@ -1301,23 +1301,7 @@ function handlePhase4StreamingData(data) {
             document.getElementById('phase4Characters').textContent = ne.characters || 0;
             document.getElementById('phase4Events').textContent = ne.events || 0;
             document.getElementById('phase4Conflicts').textContent = ne.conflicts || 0;
-            document.getElementById('phase4Decisions').textContent = ne.decision_moments || 0;
-        }
-
-        // Update timeline preview
-        if (data.result.timeline_preview) {
-            document.getElementById('phase4TimelinePreview').textContent = data.result.timeline_preview;
-        }
-
-        // Update scenario opening
-        if (data.result.opening_context) {
-            document.getElementById('phase4OpeningContext').textContent = data.result.opening_context;
-        }
-
-        // Update key takeaways
-        if (data.result.key_takeaways && data.result.key_takeaways.length > 0) {
-            const takeawaysUl = document.getElementById('phase4Takeaways');
-            takeawaysUl.innerHTML = data.result.key_takeaways.map(t => `<li>${escapeHtml(t)}</li>`).join('');
+            document.getElementById('phase4Fluents').textContent = data.result.summary.timeline?.initial_fluents_count || 0;
         }
 
         // Update phase indicator
@@ -1622,8 +1606,8 @@ function displayPhase4Data(data) {
     // Update stage result placeholders
     document.getElementById('stage41Result').textContent = `${charCount} chars`;
     document.getElementById('stage42Result').textContent = `${eventCount} events`;
-    document.getElementById('stage43Result').textContent = `${conflictCount} conflicts`;
-    document.getElementById('stage44Result').textContent = `${fluentCount} fluents`;
+    document.getElementById('stage43Result').textContent = data.narrative_opening?.opening_context ? 'Ready' : 'Unavailable';
+    document.getElementById('stage44Result').textContent = `${data.insights?.key_takeaways?.length || 0} takeaways`;
 
     // Mark Phase 4 stage badges as complete
     ['step-4-1', 'step-4-2', 'step-4-3', 'step-4-4'].forEach(id => {

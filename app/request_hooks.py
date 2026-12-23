@@ -36,7 +36,7 @@ def register_request_hooks(app):
         result = {'pipeline_status': None}
 
         # Only compute for scenario_pipeline routes
-        if request.blueprint in {'scenario_pipeline', 'step4', 'step5'}:
+        if request.blueprint in {'scenario_pipeline', 'step4'}:
             # Try to get case_id from URL parameters
             case_id = request.view_args.get('case_id') if request.view_args else None
             if case_id:
@@ -176,11 +176,11 @@ def activity_for_request(response):
         return "Viewed cases list", "page_view"
     if blueprint == "precedents" and read:
         return "Viewed precedents", "page_view"
-    pipeline = blueprint in {"scenario_pipeline", "entity_review", "step4", "step5"}
+    pipeline = blueprint in {"scenario_pipeline", "entity_review", "step4"}
     if case_id is not None and (pipeline or (blueprint == "cases" and view.startswith("case_pipeline"))):
         if write:
             return f"Pipeline action on case {case_id}", "pipeline"
-        step = {"step4": "step 4", "step5": "step 5", "entity_review": "entity review"}.get(blueprint, "")
+        step = {"step4": "step 4", "entity_review": "entity review"}.get(blueprint, "")
         if endpoint == "scenario_pipeline.overview":
             step = "overview"
         detail = f" {step}" if step else ""

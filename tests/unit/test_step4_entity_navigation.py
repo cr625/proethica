@@ -16,6 +16,7 @@ def test_replacing_entity_notice_before_fade_completes(tmp_path):
     const assert = require('node:assert/strict');
     let select, current = null;
     const container = {
+        dataset: {},
         appendChild(el) { assert.equal(current, null); current = el; },
         querySelector() { return current; }
     };

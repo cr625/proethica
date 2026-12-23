@@ -7,7 +7,7 @@ from extracted entities and decision points.
 Services:
     NarrativeElementExtractor (4.1): Extracts characters, settings, events, conflicts
     TimelineConstructor (4.2): Builds Event Calculus-based timelines
-    ScenarioSeedGenerator (4.3): Generates seeds for interactive scenarios
+    generate_narrative_opening (4.3): Introduces the protagonist and case facts
     InsightDeriver (4.4): Derives patterns and generalizable insights
 
 Based on: Berreby, Bourgne & Ganascia (2017) - Declarative Modular Framework
@@ -17,7 +17,7 @@ Usage:
         construct_phase4_narrative,
         extract_narrative_elements,
         construct_timeline,
-        generate_scenario_seeds,
+        generate_narrative_opening,
         derive_insights
     )
 
@@ -27,16 +27,14 @@ Usage:
     # Or run individual stages
     elements = extract_narrative_elements(case_id, foundation, canonical_points, conclusions)
     timeline = construct_timeline(case_id, elements)
-    seeds = generate_scenario_seeds(case_id, elements, timeline)
-    insights = derive_insights(case_id, elements, timeline, seeds)
+    opening = generate_narrative_opening(case_id, elements)
+    insights = derive_insights(case_id, elements, timeline)
 """
 
-import logging
-from typing import Dict, List, Optional, Any, Tuple
-from dataclasses import dataclass, field, asdict
+from typing import Dict, List
+from dataclasses import dataclass, field
 from datetime import datetime
 
-logger = logging.getLogger(__name__)
 
 # Stage 4.1: Narrative Element Extraction
 from app.services.narrative.narrative_element_extractor import (
@@ -63,15 +61,8 @@ from app.services.narrative.timeline_constructor import (
     construct_timeline
 )
 
-# Stage 4.3: Scenario Seed Generation
-from app.services.narrative.scenario_seed_generator import (
-    ScenarioSeedGenerator,
-    ScenarioSeeds,
-    ScenarioBranch,
-    ScenarioOption,
-    AlternativePath,
-    generate_scenario_seeds
-)
+# Stage 4.3: Narrative opening
+from app.services.narrative.opening import NarrativeOpening, generate_narrative_opening
 
 # Stage 4.4: Insight Derivation
 from app.services.narrative.insight_deriver import (
@@ -97,7 +88,7 @@ class Phase4NarrativeResult:
     # Stage outputs
     narrative_elements: NarrativeElements
     timeline: EntityGroundedTimeline
-    scenario_seeds: ScenarioSeeds
+    narrative_opening: NarrativeOpening
     insights: CaseInsights
 
     # Metadata
@@ -113,7 +104,7 @@ class Phase4NarrativeResult:
             'case_id': self.case_id,
             'narrative_elements': self.narrative_elements.to_dict(),
             'timeline': self.timeline.to_dict(),
-            'scenario_seeds': self.scenario_seeds.to_dict(),
+            'narrative_opening': self.narrative_opening.to_dict(),
             'insights': self.insights.to_dict(),
             'construction_timestamp': self.construction_timestamp.isoformat(),
             'stages_completed': self.stages_completed,
@@ -125,7 +116,7 @@ class Phase4NarrativeResult:
         return {
             'narrative_elements': self.narrative_elements.summary(),
             'timeline': self.timeline.summary(),
-            'scenario_seeds': self.scenario_seeds.summary(),
+            'narrative_opening': self.narrative_opening.summary(),
             'insights': self.insights.summary(),
             'stages_completed': len(self.stages_completed)
         }
@@ -150,7 +141,7 @@ def construct_phase4_narrative(
     This function runs all four stages in sequence:
     1. Stage 4.1: Extract narrative elements (characters, settings, events, conflicts)
     2. Stage 4.2: Construct entity-grounded timeline with Event Calculus
-    3. Stage 4.3: Generate scenario seeds for Step 5
+    3. Stage 4.3: Introduce the case from the facts
     4. Stage 4.4: Derive insights and patterns for precedent discovery
 
     Args:
@@ -199,60 +190,16 @@ def construct_phase4_narrative(
     if hasattr(timeline, 'llm_traces') and timeline.llm_traces:
         all_llm_traces.extend(timeline.llm_traces)
 
-    # Stage 4.3: Scenario Seed Generation
-    scenario_seeds = generate_scenario_seeds(
-        case_id=case_id,
-        narrative_elements=narrative_elements,
-        timeline=timeline,
-        transformation_type=transformation_type,
-        use_llm=use_llm
-    )
-    stages_completed.append('4.3_scenario_seeds')
-    # Collect LLM traces from Stage 4.3
-    if hasattr(scenario_seeds, 'llm_traces') and scenario_seeds.llm_traces:
-        all_llm_traces.extend(scenario_seeds.llm_traces)
-
-    # Stage 4.3b: Generate consequences for scenario options
-    if use_llm and scenario_seeds and scenario_seeds.branches:
-        try:
-            from app.services.scenario_generation.consequence_generator import (
-                generate_consequences_for_seeds
-            )
-            # Build entity lookup for URI-to-label resolution
-            entity_lookup = {}
-            if foundation:
-                for entity_type in ['obligations', 'principles', 'constraints', 'capabilities']:
-                    for entity in getattr(foundation, entity_type, []):
-                        uri = getattr(entity, 'uri', '') or getattr(entity, 'entity_uri', '')
-                        label = getattr(entity, 'label', '') or getattr(entity, 'entity_label', '')
-                        if uri:
-                            entity_lookup[uri] = {'label': label}
-
-            # NarrativeResolution is a dataclass -- convert to dict for the generator
-            resolution = {}
-            if narrative_elements and hasattr(narrative_elements, 'resolution') and narrative_elements.resolution:
-                resolution = narrative_elements.resolution.to_dict() if hasattr(
-                    narrative_elements.resolution, 'to_dict'
-                ) else {}
-
-            generate_consequences_for_seeds(
-                seeds=scenario_seeds,
-                causal_links=causal_normative_links,
-                resolution=resolution,
-                entity_lookup=entity_lookup,
-            )
-            stages_completed.append('4.3b_consequences')
-            logger.info(f"[Phase4] Stage 4.3b: Generated consequences for {len(scenario_seeds.branches)} branches")
-        except Exception as e:
-            logger.error(f"[Phase4] Stage 4.3b consequence generation failed: {e}")
-            # Non-fatal: interactive exploration works without consequences (empty fields)
+    # Stage 4.3: Narrative opening
+    opening = generate_narrative_opening(case_id, narrative_elements, use_llm=use_llm)
+    stages_completed.append('4.3_narrative_opening')
+    all_llm_traces.extend(opening.llm_traces)
 
     # Stage 4.4: Insight Derivation
     insights = derive_insights(
         case_id=case_id,
         narrative_elements=narrative_elements,
         timeline=timeline,
-        scenario_seeds=scenario_seeds,
         transformation_type=transformation_type,
         use_llm=use_llm
     )
@@ -265,7 +212,7 @@ def construct_phase4_narrative(
         case_id=case_id,
         narrative_elements=narrative_elements,
         timeline=timeline,
-        scenario_seeds=scenario_seeds,
+        narrative_opening=opening,
         insights=insights,
         stages_completed=stages_completed,
         llm_enhanced=use_llm,
@@ -299,13 +246,9 @@ __all__ = [
     'CausalLink',
     'construct_timeline',
 
-    # Stage 4.3: Scenario Seeds
-    'ScenarioSeedGenerator',
-    'ScenarioSeeds',
-    'ScenarioBranch',
-    'ScenarioOption',
-    'AlternativePath',
-    'generate_scenario_seeds',
+    # Stage 4.3: Narrative opening
+    'NarrativeOpening',
+    'generate_narrative_opening',
 
     # Stage 4.4: Insights
     'InsightDeriver',

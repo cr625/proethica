@@ -81,7 +81,7 @@ def test_signed_in_extraction_links_open_the_corresponding_sections(auth_client,
     assert empty.select_one(f'#narrative a[href="/scenario_pipeline/case/{cited}/step4#phase4-card"]')
 
 
-def test_overview_and_scenario_are_outside_the_four_numbered_steps(client, case_ids):
+def test_overview_lists_only_the_four_numbered_steps(client, case_ids):
     case, _ = case_ids
     pipeline = f"/scenario_pipeline/case/{case}"
     overview = page(client, f"{pipeline}/overview")
@@ -90,4 +90,15 @@ def test_overview_and_scenario_are_outside_the_four_numbered_steps(client, case_
         "Step 1", "Step 2", "Step 3", "Step 4",
     ]
     assert overview.select_one(".step-info") is None
-    assert page(client, f"{pipeline}/step5").select_one(".step-info") is None
+
+
+def test_teaching_exercise_routes_are_retired(client, case_ids):
+    case, _ = case_ids
+    pipeline = f"/scenario_pipeline/case/{case}"
+    for suffix in ('step5', 'step5/data', 'step5/narrative', 'step5/decisions',
+                   'step5/timeline', 'generate_scenario', 'timeline'):
+        assert client.get(f"{pipeline}/{suffix}").status_code == 404
+    assert client.get(f"/cases/{case}/scenario").status_code == 404
+    rules = list(client.application.url_map.iter_rules())
+    assert not any(rule.endpoint.startswith("step5.") or "generate_scenario" in rule.rule
+                   or "clear_scenario" in rule.rule for rule in rules)

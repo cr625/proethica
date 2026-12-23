@@ -82,11 +82,6 @@ def _reader_narrative(data, conclusions):
     resolution = elements.get('resolution')
     if isinstance(resolution, dict):
         resolution.update(conclusions=refs, key_findings=[r['label'] for r in refs], summary=summary)
-    # The scenario branches are extraction inputs. Their questions and
-    # options predate the reviewed decision moments above.
-    seeds = data.get('scenario_seeds')
-    if isinstance(seeds, dict):
-        seeds.pop('branches', None)
     decisions = {m.get('decision_id'): m['question']
                  for m in elements.get('decision_moments') or []
                  if m.get('decision_id') and m.get('question')}
@@ -106,6 +101,14 @@ def narrative_for_display(prompt, *, include_moments=True):
     data = json.loads(prompt.raw_response)
     if not isinstance(data, dict):
         return data
+    # Older stored responses mixed the opening with a teaching exercise.
+    # Keep the original bytes for the review digest and read only narrative fields.
+    legacy = data.pop('scenario_seeds', None)
+    if isinstance(legacy, dict) and 'narrative_opening' not in data:
+        data['narrative_opening'] = {
+            key: legacy[key] for key in ('opening_context', 'protagonist_uri', 'protagonist_label')
+            if key in legacy
+        }
     elements = data.get('narrative_elements')
     if not isinstance(elements, dict):
         return data
@@ -129,8 +132,8 @@ def narrative_for_display(prompt, *, include_moments=True):
                 elements['conflicts'] = [deepcopy(conflicts.get(k, c)) if isinstance(k, str) else c
                                          for k, c in zip(ids, existing)]
         opening = edit.get('opening_context')
-        if isinstance(opening, str) and opening.strip() and isinstance(data.get('scenario_seeds'), dict):
-            data['scenario_seeds']['opening_context'] = opening
+        if isinstance(opening, str) and opening.strip() and isinstance(data.get('narrative_opening'), dict):
+            data['narrative_opening']['opening_context'] = opening
         _reviewed_facts(data, elements, edit)
         if include_moments:
             _review_unresolved_moments(elements, edit.get('decision_moments'))

@@ -12,6 +12,7 @@ step4_timeline_phases (case_synthesizer/narrative.py) previously lacked
 STYLE_FORMATTING_LINE; the migration adds it, so those two goldens carry the
 STYLE line the pre-migration builders did not emit. Both tension fixtures
 include the subsequent addition of social consensus to the rating prompt.
+The opening fixture now covers the third-person narrative introduction.
 
 The batch's templates contain no Jinja conditionals (all list blocks are
 code-built and passed as strings), so most prompts need one golden;
@@ -34,8 +35,6 @@ BATCH_CONCEPT_TYPES = [
     'step4_narrative_characters',
     'step4_narrative_tensions',
     'step4_narrative_timeline',
-    'step4_narrative_option_label',
-    'step4_narrative_option_set',
     'step4_narrative_opening',
     'step4_narrative_insights',
     'step4_case_summary',
@@ -142,52 +141,18 @@ def test_timeline_prompt_parity(monkeypatch):
     assert captured['prompt'] == golden('step4_narrative_timeline')
 
 
-def test_option_label_prompt_parity(monkeypatch):
-    from app.services.narrative import scenario_seed_generator as mod
-
-    monkeypatch.setattr(mod, 'get_step4_template', _fake_loader)
-    gen = mod.ScenarioSeedGenerator.__new__(mod.ScenarioSeedGenerator)
-    gen.use_llm = True
-    gen.llm_client = fx.FakeAnthropicClient(
-        ['LABEL: Report to the building authority\nDESCRIPTION: Notify the authority of the hazard.'])
-
-    label, _ = gen._generate_option_label_llm(fx.QUESTION, 0, True, fx.COMPETING_OBLIGATIONS)
-
-    assert label == 'Report to the building authority'
-    assert gen.llm_client.messages.prompts[0] == golden('step4_narrative_option_label')
-
-
-def test_option_set_prompt_parity(monkeypatch):
-    from app.services.narrative import scenario_seed_generator as mod
-
-    monkeypatch.setattr(mod, 'get_step4_template', _fake_loader)
-    gen = mod.ScenarioSeedGenerator.__new__(mod.ScenarioSeedGenerator)
-    gen.use_llm = True
-    gen.llm_client = fx.FakeAnthropicClient(
-        ['OPTION1_LABEL: Report the hazard\nOPTION1_DESC: a\n'
-         'OPTION2_LABEL: Maintain confidentiality\nOPTION2_DESC: b'])
-
-    opts = gen._generate_options_llm(fx.QUESTION, fx.COMPETING_OBLIGATIONS, 0, 'branch_2')
-
-    assert opts and len(opts) == 2
-    assert gen.llm_client.messages.prompts[0] == golden('step4_narrative_option_set')
-
-
 def test_opening_prompt_parity(monkeypatch):
-    from app.services.narrative import scenario_seed_generator as mod
+    from app.services.narrative import opening as mod
 
+    client = fx.FakeAnthropicClient(['Engineer A inspects a garage.'])
     monkeypatch.setattr(mod, 'get_step4_template', _fake_loader)
-    gen = mod.ScenarioSeedGenerator.__new__(mod.ScenarioSeedGenerator)
-    gen.use_llm = True
-    gen.llm_client = fx.FakeAnthropicClient(['You are Engineer A.'])
-    gen._load_case_facts = lambda cid: fx.FACTS
-
-    _, trace = gen._enhance_opening_with_llm(
-        '', fx.narrative_elements_for_opening(), fx.CASE_ID, fx.branches())
-
-    assert trace is not None
-    assert gen.llm_client.messages.prompts[0] == golden('step4_narrative_opening')
-    assert trace['prompt'] == gen.llm_client.messages.prompts[0]
+    monkeypatch.setattr(mod, 'get_llm_client', lambda: client)
+    monkeypatch.setattr(mod, '_load_case_facts', lambda cid: fx.FACTS)
+    opening = mod.generate_narrative_opening(fx.CASE_ID, fx.narrative_elements_for_opening())
+    assert opening.protagonist_label == 'Engineer A'
+    assert opening.opening_context == 'Engineer A inspects a garage.'
+    assert client.messages.prompts == [golden('step4_narrative_opening')]
+    assert opening.llm_traces[0]['prompt'] == client.messages.prompts[0]
 
 
 def test_insights_prompt_parity(monkeypatch):

@@ -53,7 +53,7 @@
                 <div id="phase4-indicator" class="phase-indicator{% if p4_done %} phase-complete{% endif %}">
                     <span class="phase-number">4</span>
                     <div class="phase-label">Narrative</div>
-                    <small class="text-muted">Timeline + Scenario</small>
+                    <small class="text-muted">Timeline and Narrative</small>
                 </div>
             </div>
         </div>
@@ -511,7 +511,7 @@
                 <div class="step-header bg-dark bg-opacity-10">
                     <div class="d-flex justify-content-between align-items-center">
                         <h6 class="mb-0">
-                            <i class="bi bi-book text-dark"></i> Narrative Elements (Event Calculus + Scenario Seeds)
+                            <i class="bi bi-book text-dark"></i> Narrative Elements and Timeline
                         </h6>
                         {% if current_user.is_authenticated %}
                         <button class="btn btn-outline-secondary btn-sm" onclick="runPhase4Narrative()" id="extractNarrativeBtn" disabled title="Complete Phase 3 first">
@@ -542,12 +542,12 @@
                         </div>
                         <div class="col border-end">
                             <span id="step-4-3" class="badge bg-secondary mb-1">4.3</span><br>
-                            <small>Conflicts</small><br>
+                            <small>Opening</small><br>
                             <span id="stage43Result" class="text-muted">-</span>
                         </div>
                         <div class="col">
                             <span id="step-4-4" class="badge bg-secondary mb-1">4.4</span><br>
-                            <small>Decisions</small><br>
+                            <small>Insights</small><br>
                             <span id="stage44Result" class="text-muted">-</span>
                         </div>
                     </div>

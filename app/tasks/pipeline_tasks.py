@@ -9,18 +9,12 @@ Pipeline Steps:
 - Step 2: Pass 2 extraction (principles, obligations, constraints, capabilities)
 - Step 3: Pass 3 extraction (actions, events)
 - Step 4: Synthesis (provisions, questions, conclusions, transformation)
-- Step 5: Scenario generation (participants, decisions)
 
 Usage:
     # Queue a single case
     from app.tasks.pipeline_tasks import run_full_pipeline_task
     result = run_full_pipeline_task.delay(case_id=7)
 
-    # Queue with specific configuration
-    result = run_full_pipeline_task.delay(
-        case_id=7,
-        config={'skip_step5': True}
-    )
 """
 
 from typing import Optional

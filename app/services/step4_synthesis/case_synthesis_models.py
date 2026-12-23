@@ -140,31 +140,15 @@ class TimelineEvent:
 
 
 @dataclass
-class ScenarioSeeds:
-    """Elements prepared for scenario generation (Step 5)."""
-    protagonist: str  # Primary decision-maker role
-    protagonist_uri: str
-    setting: str  # Context description
-    inciting_incident: str  # What triggers the ethical dilemma
-    key_tensions: List[str] = field(default_factory=list)  # Obligation conflicts
-    resolution_path: str = ""  # How Board resolved it
-
-    def to_dict(self) -> Dict:
-        return asdict(self)
-
-
-@dataclass
 class CaseNarrative:
     """Narrative elements constructed from synthesis."""
     case_summary: str  # 2-3 sentence overview
     timeline: List[TimelineEvent] = field(default_factory=list)
-    scenario_seeds: Optional[ScenarioSeeds] = None
 
     def to_dict(self) -> Dict:
         return {
             'case_summary': self.case_summary,
             'timeline': [t.to_dict() for t in self.timeline],
-            'scenario_seeds': self.scenario_seeds.to_dict() if self.scenario_seeds else None
         }
 
 
@@ -354,7 +338,6 @@ class CaseSynthesisModel:
             'narrative': {
                 'has_summary': bool(self.narrative and self.narrative.case_summary),
                 'timeline_events': len(self.narrative.timeline) if self.narrative else 0,
-                'has_scenario_seeds': bool(self.narrative and self.narrative.scenario_seeds)
             },
             'phase4': self.phase4_result.summary() if self.phase4_result else None,
             'llm_traces': {

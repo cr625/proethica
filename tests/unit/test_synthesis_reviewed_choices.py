@@ -280,7 +280,7 @@ def test_display_requires_exact_source_and_one_valid_published_record(damage):
 def test_narrative_edits_are_bound_to_the_original_response(as_string):
     conflicts = [dict(conflict_id=k, description=k) for k in ['first', 'second']]
     raw = json.dumps(dict(narrative_elements=dict(conflicts=conflicts),
-                          scenario_seeds=dict(opening_context='Prior opening')))
+                          narrative_opening=dict(opening_context='Prior opening')))
     edit = dict(id=16, case_id=1, sha256=sha256(raw.encode()).hexdigest(),
                 opening_context='Four situations', conflicts={
                     'first': dict(conflict_id='first', description='Prior employment')})
@@ -289,7 +289,7 @@ def test_narrative_edits_are_bound_to_the_original_response(as_string):
                              results_summary=json.dumps(summary) if as_string else summary)
     result = narrative_for_display(prompt)
     assert result['narrative_elements']['conflicts'] == [edit['conflicts']['first'], conflicts[1]]
-    assert result['scenario_seeds']['opening_context'] == 'Four situations'
+    assert result['narrative_opening']['opening_context'] == 'Four situations'
     assert prompt.raw_response == raw
     prompt.case_id = 2
     assert narrative_for_display(prompt) == json.loads(raw)

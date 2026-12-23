@@ -23,7 +23,6 @@ PIPELINE_STATUS = {
     'STEP3': 'step3',
     'RECONCILE': 'reconcile',
     'STEP4': 'step4',
-    'STEP5': 'step5',
     'EXTRACTED': 'extracted',  # Steps 1-3 complete, no commit/synthesis
     'COMPLETED': 'completed',  # Full pipeline including commit and/or step4
     'FAILED': 'failed',
@@ -35,7 +34,7 @@ TERMINAL_RUN_STATUSES = ('completed', 'extracted', 'partial', 'failed', 'cancell
 UNCLAIMED_DISPATCH_STATUSES = (PIPELINE_STATUS['DISPATCH_PENDING'], PIPELINE_STATUS['QUEUED'])
 EXECUTING_RUN_STATUSES = (
     'running', 'step1_facts', 'step1_discussion', 'step2_facts', 'step2_discussion',
-    'step3', 'reconcile', 'step4', 'step5',
+    'step3', 'reconcile', 'step4',
 )
 
 
@@ -48,7 +47,6 @@ class PipelineRun(db.Model):
     - Step 2: Pass 2 extraction (principles, obligations, constraints, capabilities)
     - Step 3: Pass 3 extraction (actions, events)
     - Step 4: Synthesis (provisions, questions, conclusions, transformation)
-    - Step 5: Scenario generation (participants, decisions)
     """
     __tablename__ = 'pipeline_runs'
 

@@ -128,7 +128,6 @@ class InsightDeriver:
         case_id: int,
         narrative_elements,  # NarrativeElements from Stage 4.1
         timeline=None,  # EntityGroundedTimeline from Stage 4.2
-        scenario_seeds=None,  # ScenarioSeeds from Stage 4.3
         transformation_type: str = None
     ) -> CaseInsights:
         """
@@ -138,7 +137,6 @@ class InsightDeriver:
             case_id: Case ID
             narrative_elements: NarrativeElements from Stage 4.1
             timeline: EntityGroundedTimeline from Stage 4.2
-            scenario_seeds: ScenarioSeeds from Stage 4.3
             transformation_type: Case transformation classification
 
         Returns:
@@ -420,7 +418,6 @@ def derive_insights(
     case_id: int,
     narrative_elements,
     timeline=None,
-    scenario_seeds=None,
     transformation_type: str = None,
     use_llm: bool = True
 ) -> CaseInsights:
@@ -431,7 +428,6 @@ def derive_insights(
         case_id: Case ID
         narrative_elements: NarrativeElements from Stage 4.1
         timeline: EntityGroundedTimeline from Stage 4.2
-        scenario_seeds: ScenarioSeeds from Stage 4.3
         transformation_type: Case transformation classification
         use_llm: Whether to use LLM for enhancement
 
@@ -443,6 +439,5 @@ def derive_insights(
         case_id=case_id,
         narrative_elements=narrative_elements,
         timeline=timeline,
-        scenario_seeds=scenario_seeds,
         transformation_type=transformation_type
     )

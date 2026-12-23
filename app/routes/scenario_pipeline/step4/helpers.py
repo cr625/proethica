@@ -622,10 +622,10 @@ def _load_narrative_for_review(case_id: int) -> Optional[Dict]:
             causal_links = tl.get('causal_links', []) if isinstance(tl, dict) else []
             event_trace = tl.get('event_trace', '') if isinstance(tl, dict) else ''
 
-            # Extract scenario_seeds
-            seeds = data.get('scenario_seeds', {})
-            opening_context = seeds.get('opening_context', '') if isinstance(seeds, dict) else ''
-            protagonist = seeds.get('protagonist_label', '') if isinstance(seeds, dict) else ''
+            # Extract narrative_opening
+            opening = data.get('narrative_opening', {})
+            opening_context = opening.get('opening_context', '') if isinstance(opening, dict) else ''
+            protagonist = opening.get('protagonist_label', '') if isinstance(opening, dict) else ''
 
             # Extract insights
             insights = data.get('insights', {})
@@ -644,7 +644,7 @@ def _load_narrative_for_review(case_id: int) -> Optional[Dict]:
                 'initial_fluents': initial_fluents,
                 'causal_links': causal_links,
                 'event_trace': event_trace,
-                # Scenario seeds
+                # Narrative opening
                 'opening_context': opening_context,
                 'protagonist': protagonist,
                 # Insights

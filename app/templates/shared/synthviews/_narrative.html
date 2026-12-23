@@ -13,7 +13,7 @@
 
   {% if view.opening_context %}
   <h6>Opening Context</h6>
-  <p class="section-helper">Written in second person from the engineer's point of view, so you read the case as the professional experienced it. Underlined names link to the character's profile below.</p>
+  <p class="section-helper">{% if view.opening_context.lower().startswith('you ') %}Written in second person from the engineer's point of view, so you read the case as the professional experienced it. {% endif %}Underlined names link to the character's profile below.</p>
   <div class="mb-4 p-3 bg-light rounded border-start border-4 border-success">
     <p class="mb-0" style="white-space: pre-wrap;">{{ view.opening_context_html|safe }}</p>
   </div>

@@ -22,7 +22,7 @@ from model_config import ModelConfig
 
 # Data models (extracted to separate module for modularity)
 from app.services.step4_synthesis.case_synthesis_models import (  # noqa: F401 -- re-exported for backward compatibility
-    EntitySummary, EntityFoundation, TimelineEvent, ScenarioSeeds,
+    EntitySummary, EntityFoundation, TimelineEvent,
     CaseNarrative, LLMTrace, CausalNormativeLink, QuestionEmergenceAnalysis,
     ResolutionPatternAnalysis, TransformationAnalysis, CaseSynthesisModel,
     SynthesisResult
@@ -83,7 +83,7 @@ class NarrativeConstructionMixin:
         conclusions: List[Dict]
     ) -> CaseNarrative:
         """
-        Construct narrative elements for case explanation and scenario.
+        Construct narrative elements for case explanation.
         """
         # Build timeline from entities
         timeline = []
@@ -148,33 +148,12 @@ class NarrativeConstructionMixin:
                 event_type='outcome'
             ))
 
-        # Build scenario seeds
-        protagonist = foundation.roles[0] if foundation.roles else None
-        scenario_seeds = None
-        if protagonist and canonical_points:
-            key_tensions = []
-            for dp in canonical_points:
-                if dp.obligation_label and dp.constraint_label:
-                    key_tensions.append(f"{dp.obligation_label} vs {dp.constraint_label}")
-                elif dp.obligation_label:
-                    key_tensions.append(dp.obligation_label)
-
-            scenario_seeds = ScenarioSeeds(
-                protagonist=protagonist.label,
-                protagonist_uri=protagonist.uri,
-                setting=f"Professional engineering context with {len(foundation.roles)} key participants",
-                inciting_incident=canonical_points[0].decision_question if canonical_points else "Ethical dilemma emerges",
-                key_tensions=key_tensions[:3],
-                resolution_path=conclusions[0].get('text', '')[:200] if conclusions else ""
-            )
-
         # Generate case summary
         case_summary = self._generate_case_summary(foundation, canonical_points, conclusions)
 
         return CaseNarrative(
             case_summary=case_summary,
             timeline=timeline,
-            scenario_seeds=scenario_seeds
         )
 
     def _generate_case_summary(
@@ -210,7 +189,6 @@ class NarrativeConstructionMixin:
         Uses LLM to:
         1. Generate a compelling 2-3 sentence case summary
         2. Create timeline event descriptions that tell a coherent story
-        3. Build scenario seeds with meaningful tensions
 
         Returns:
             Tuple of (CaseNarrative, list of LLMTraces)
@@ -312,28 +290,7 @@ class NarrativeConstructionMixin:
             logger.warning(f"LLM timeline generation failed: {e}")
             enhanced_timeline = base_narrative.timeline
 
-        # =================================================================
-        # Enhanced Scenario Seeds
-        # =================================================================
-        scenario_seeds = base_narrative.scenario_seeds
-
-        if foundation.roles and canonical_points:
-            # Use first canonical point's question as inciting incident
-            scenario_seeds = ScenarioSeeds(
-                protagonist=foundation.roles[0].label,
-                protagonist_uri=foundation.roles[0].uri,
-                setting=f"Professional engineering context involving {case_title}",
-                inciting_incident=canonical_points[0].decision_question if canonical_points else "An ethical dilemma emerges",
-                key_tensions=[
-                    f"{dp.obligation_label} vs {dp.constraint_label}"
-                    for dp in canonical_points
-                    if dp.obligation_label and dp.constraint_label
-                ][:3],
-                resolution_path=conclusions[0].get('text', '')[:200] if conclusions else ""
-            )
-
         return CaseNarrative(
             case_summary=enhanced_summary,
             timeline=enhanced_timeline,
-            scenario_seeds=scenario_seeds
         ), llm_traces

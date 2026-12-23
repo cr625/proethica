@@ -48,7 +48,6 @@ def register_entity_mgmt_routes(bp):
                 'case_summary',
                 'timeline_event',
                 'narrative_element',
-                'scenario_seed',
             ]
 
             deleted_counts = {}

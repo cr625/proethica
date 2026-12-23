@@ -107,10 +107,12 @@ def test_reader_preserves_findings_and_analysis_and_filters_generated_references
 
 
 def test_saved_narrative_uses_current_board_and_decision_records():
-    from app.services.reviewed_choices import _reader_narrative
+    import json
+    from types import SimpleNamespace
+    from app.services.reviewed_choices import _reader_narrative, narrative_for_display
 
     conclusions = [{'label': 'Conclusion_1', 'text': 'Board', 'uri': 'case-8#Conclusion_1'}]
-    data = _reader_narrative({
+    raw = json.dumps({
         'narrative_elements': {
             'resolution': {'summary': 'Generated', 'conclusions': [{'text': 'Generated'}]},
             'decision_moments': [{'decision_id': 'DP1', 'question': 'Reviewed decision'}]},
@@ -118,12 +120,16 @@ def test_saved_narrative_uses_current_board_and_decision_records():
             {'event_uri': 'board_resolution', 'entity_labels': ['Conclusion_101']},
             {'event_type': 'decision', 'event_label': 'DP1', 'description': 'Generated'}]},
         'scenario_seeds': {'opening_context': 'Original', 'branches': [{'question': 'Generated'}]},
-        'llm_traces': [{'response': 'Generated'}]}, conclusions)
+        'llm_traces': [{'response': 'Generated'}]})
+    prompt = SimpleNamespace(raw_response=raw)
+    data = _reader_narrative(narrative_for_display(prompt, include_moments=False), conclusions)
+    assert 'scenario_seeds' not in data
+    assert prompt.raw_response == raw
     assert 'Generated' not in str(data)
     assert data['narrative_elements']['resolution']['summary'] == 'Board'
     assert data['timeline']['events'][0]['entity_labels'] == ['Conclusion_1']
     assert data['timeline']['events'][1]['description'] == 'Reviewed decision'
-    assert data['scenario_seeds']['opening_context'] == 'Original'
+    assert data['narrative_opening']['opening_context'] == 'Original'
 
 
 def test_imported_board_records_do_not_trigger_generation(monkeypatch):

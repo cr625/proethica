@@ -580,26 +580,17 @@ class TestUnifiedExtractorRouting:
 
 
 class TestNarrativeFamilyOnOpenAI:
-    def test_scenario_seed_llm_text_via_openai(self, monkeypatch):
-        import app.services.narrative.scenario_seed_generator as mod
+    def test_narrative_opening_via_openai(self, monkeypatch):
+        import app.services.narrative.opening as mod
 
         stub_template = SimpleNamespace(render=lambda **kw: "PROMPT")
         monkeypatch.setattr(mod, "get_step4_template", lambda name: stub_template)
-        client = _FakeOpenAIClient("LABEL: Report the hazard\nDESCRIPTION: Notify.")
-        gen = mod.ScenarioSeedGenerator.__new__(mod.ScenarioSeedGenerator)
-        gen.use_llm = True
-        gen.llm_client = OpenAIProvider(model="gpt-4o", client=client)
-        label, _desc = gen._generate_option_label_llm("Q?", 0, True, ["Duty"])
-        assert label == "Report the hazard"
-        assert client.create_calls[0]["max_tokens"] == 100
-
-    def test_scenario_seed_raw_anthropic_client_still_wrapped(self):
-        import app.services.narrative.scenario_seed_generator as mod
-
-        gen = mod.ScenarioSeedGenerator.__new__(mod.ScenarioSeedGenerator)
-        gen.use_llm = True
-        gen.llm_client = _FakeAnthropicClient("plain text")
-        assert gen._llm_text("p", max_tokens=10) == "plain text"
+        monkeypatch.setattr(mod, "_load_case_facts", lambda case_id: "Engineer A reviews a plan.")
+        client = _FakeOpenAIClient("Engineer A reviews a plan.")
+        monkeypatch.setattr(mod, "get_llm_client", lambda: OpenAIProvider(model="gpt-4o", client=client))
+        opening = mod.generate_narrative_opening(1, SimpleNamespace(characters=[], setting=None))
+        assert opening.opening_context == "Engineer A reviews a plan."
+        assert client.create_calls[0]["max_tokens"] == 400
 
 
 class TestStep4AnalyzersOnOpenAI:

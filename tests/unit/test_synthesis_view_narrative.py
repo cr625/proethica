@@ -72,7 +72,7 @@ def _phase4_payload(characters, tensions, opening_context=''):
             'characters': characters,
             'conflicts': tensions,
         },
-        'scenario_seeds': {
+        'narrative_opening': {
             'opening_context': opening_context,
             'protagonist_label': characters[0]['label'] if characters else '',
         },

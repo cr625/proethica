@@ -17,7 +17,6 @@
     .phase-card.pass2 { border-left-color: #fd7e14; }
     .phase-card.pass3 { border-left-color: #dc3545; }
     .phase-card.step4 { border-left-color: #6f42c1; }
-    .phase-card.step5 { border-left-color: #17a2b8; }
 
     .prompt-row {
         border-bottom: 1px solid #eee;
@@ -100,7 +99,7 @@
                             <h4>{{ stats.total_prompts }}</h4>
                             <small class="text-muted">Total Prompts</small>
                         </div>
-                        {% for phase, count in stats.by_phase.items() if phase != 'step5' or count %}
+                        {% for phase, count in stats.by_phase.items() %}
                         <div class="stat-item">
                             <h4>{{ count }}</h4>
                             <small class="text-muted">{{ phases[phase].name.split(':', 1)[0] }}</small>

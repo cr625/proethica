@@ -202,8 +202,7 @@ class DecisionMoment:
     # What's at stake
     competing_obligations: List[str] = field(default_factory=list)
     board_choice: Optional[str] = None
-    # Whether a Board conclusion resolves this point: the scenario generator
-    # authors a board_rationale only then.
+    # Whether an explicit Board conclusion resolves this point.
     has_board_conclusion: bool = False
     board_conclusion_uri: Optional[str] = None
 
@@ -860,7 +859,7 @@ class NarrativeElementExtractor:
 
             # A Board conclusion resolves the point only when the aligned
             # conclusion is board_explicit and the point is not an analytical
-            # extension: board_rationale is authored only then.
+            # extension.
             aligned_c = getattr(dp, 'aligned_conclusion_uri', None)
             has_board_conclusion = bool(
                 aligned_c

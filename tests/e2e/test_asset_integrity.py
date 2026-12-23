@@ -20,7 +20,7 @@ CASE_ID = 7  # primary demo case
 
 # Anonymous-accessible pages spanning the externalized templates/assets:
 # base.html (global), case_detail/case_structure CSS, scenario_step.css (every
-# base_step child: overview/step4/step5/step4_entities), step4/step5 page CSS,
+# base_step child: overview/step4/step4_entities), step4 page CSS,
 # and the entity_review view.
 PAGES = [
     ("home", "/"),
@@ -31,7 +31,6 @@ PAGES = [
     ("entity_review", f"/scenario_pipeline/case/{CASE_ID}/entities/review/pass1"),
     ("step4", f"/scenario_pipeline/case/{CASE_ID}/step4"),
     ("step4_entities", f"/scenario_pipeline/case/{CASE_ID}/step4/entities"),
-    ("step5", f"/scenario_pipeline/case/{CASE_ID}/step5"),
     # Tier C: additional externalized pages (precedents/graph/provenance/reconcile/world).
     ("precedents", "/cases/precedents/"),
     ("similarity_network", "/cases/precedents/network"),

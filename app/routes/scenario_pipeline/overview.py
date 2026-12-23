@@ -1,7 +1,7 @@
 """
 Step 1: Content Review Route
 
-Handles the first step of the interactive scenario pipeline - content review and analysis.
+Handles the first step of the case pipeline - content review and analysis.
 Uses the segmentation infrastructure from scenario_pipeline for consistent section processing.
 Formats sections optimally for LLM consumption with enumerated questions and conclusions.
 """

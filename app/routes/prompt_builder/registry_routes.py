@@ -19,7 +19,7 @@ def register_registry_routes(bp):
         """
     Prompt Registry - inventory of all LLM prompts used in extraction pipeline.
 
-    Groups extraction, synthesis and interactive scenario prompts with their source files.
+    Groups extraction and synthesis prompts with their source files.
     Designed for future NeMo/DSPy integration.
     """
         try:
@@ -41,7 +41,6 @@ def register_registry_routes(bp):
                 'pass2': {'name': 'Pass 2: Normative Requirements', 'description': 'Abstract to Concrete: Principles, Obligations, Constraints, Capabilities', 'prompts': []},
                 'pass3': {'name': 'Pass 3: Temporal Dynamics', 'description': 'Actions and Events with Event Calculus', 'prompts': []},
                 'step4': {'name': 'Step 4: Case Analysis', 'description': 'Provisions, Questions, Conclusions, Transformation, Arguments', 'prompts': []},
-                'step5': {'name': 'Interactive Scenarios', 'description': 'Consequence generation and analysis', 'prompts': []},
             }
 
             for prompt in prompts:

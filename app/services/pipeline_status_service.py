@@ -56,7 +56,6 @@ class PipelineStatusService:
                 'step2': {'complete': bool, 'facts_complete': bool, 'discussion_complete': bool},
                 'step3': {'complete': bool},
                 'step4': {'complete': bool, 'has_provisions': bool, 'has_qa': bool},
-                'step5': {'complete': bool, 'has_scenario': bool}
             }
         """
         try:
@@ -66,7 +65,6 @@ class PipelineStatusService:
                 'step3': cls._check_step3(case_id),
                 'reconcile': cls._check_reconcile(case_id),
                 'step4': cls._check_step4(case_id),
-                'step5': cls._check_step5(case_id),
             }
             return status
         except Exception as e:
@@ -77,7 +75,6 @@ class PipelineStatusService:
                 'step3': {'complete': False},
                 'reconcile': {'complete': False, 'committed': False, 'committed_count': 0},
                 'step4': {'complete': False, 'phase2_complete': False, 'phase2_tasks_done': 0, 'phase3_complete': False, 'phase4_complete': False},
-                'step5': {'complete': False, 'has_scenario': False},
             }
 
     @classmethod
@@ -264,7 +261,7 @@ class PipelineStatusService:
             db.session.rollback()
 
         return {
-            # Step 4 complete when Phase 4 done (narrative construction ready for Step 5)
+            # Step 4 complete when Phase 4 done
             # OR when Phase 2+3 both done (legacy completeness check)
             'complete': phase4_complete or (phase2_complete and phase3_complete),
             'phase2_complete': phase2_complete,
@@ -274,48 +271,26 @@ class PipelineStatusService:
         }
 
     @classmethod
-    def _check_step5(cls, case_id: int) -> Dict[str, Any]:
-        """Check if Step 5 (Scenario Generation) has been run."""
-        # Check for generated scenario
-        scenario_query = text("""
-            SELECT COUNT(*) as count
-            FROM scenario_participants
-            WHERE case_id = :case_id
-        """)
-        try:
-            scenario_result = db.session.execute(
-                scenario_query,
-                {'case_id': case_id}
-            ).fetchone()
-            has_scenario = (scenario_result.count if scenario_result else 0) > 0
-        except Exception:
-            # Table might not exist yet
-            has_scenario = False
-
-        return {
-            'complete': has_scenario,
-            'has_scenario': has_scenario
-        }
-
-    @classmethod
     def is_step_available(cls, case_id: int, step_number: int) -> bool:
         """
         Check if a step is available (previous step complete or first step).
 
         Args:
             case_id: The case ID
-            step_number: Step number (1-5)
+            step_number: Step number (1-4)
 
         Returns:
             True if the step is available to run
         """
-        if step_number <= 1:
+        if step_number not in range(1, 5):
+            return False
+        if step_number == 1:
             return True
 
         status = cls.get_step_status(case_id)
 
-        # Step 4+ requires reconcile to be done (not just Step 3)
-        if step_number >= 4:
+        # Step 4 requires reconcile to be done (not just Step 3)
+        if step_number == 4:
             return status.get('reconcile', {}).get('complete', False)
 
         prev_step_key = f'step{step_number - 1}'

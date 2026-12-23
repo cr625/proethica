@@ -13,7 +13,7 @@ Internals:
 """
 
 from app.services.step4_synthesis.case_synthesis_models import (  # noqa: F401 -- re-exported for backward compatibility
-    EntitySummary, EntityFoundation, TimelineEvent, ScenarioSeeds,
+    EntitySummary, EntityFoundation, TimelineEvent,
     CaseNarrative, LLMTrace, CausalNormativeLink, QuestionEmergenceAnalysis,
     ResolutionPatternAnalysis, TransformationAnalysis, CaseSynthesisModel,
     SynthesisResult,
@@ -26,7 +26,6 @@ __all__ = [
     "EntitySummary",
     "EntityFoundation",
     "TimelineEvent",
-    "ScenarioSeeds",
     "CaseNarrative",
     "LLMTrace",
     "CausalNormativeLink",

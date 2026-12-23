@@ -28,7 +28,7 @@ from app.services.narrative import (
     construct_phase4_narrative,
     extract_narrative_elements,
     construct_timeline,
-    generate_scenario_seeds,
+    generate_narrative_opening,
     derive_insights,
     Phase4NarrativeResult
 )
@@ -56,7 +56,7 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
     def construct_phase4_individual(case_id):
         """
         Run Phase 4 narrative construction (non-streaming).
-        Returns complete narrative elements, timeline, scenario seeds, and insights.
+        Returns complete narrative elements, timeline, narrative opening, and insights.
         """
         try:
             case = Document.query.get_or_404(case_id)
@@ -86,7 +86,7 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
             )
 
             # Save extraction prompt for provenance
-            # raw_response gets full data for Step 5, results_summary gets counts for display
+            # Keep the full narrative and its display summary together.
             session_id = str(uuid.uuid4())
 
             # Real rendered prompts from llm_traces via the shared joiner
@@ -130,7 +130,7 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     'events_count': len(result.timeline.events),
                     'event_trace_preview': result.timeline.to_event_trace()[:500]
                 },
-                'scenario_seeds': result.scenario_seeds.summary(),
+                'narrative_opening': result.narrative_opening.summary(),
                 'insights': result.insights.summary(),
                 'stages_completed': result.stages_completed
             })
@@ -272,36 +272,24 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     'llm_traces': timeline.llm_traces if hasattr(timeline, 'llm_traces') else []
                 })
 
-                # Stage 4.3: Scenario Seed Generation
+                # Stage 4.3: Narrative opening
                 yield sse_msg({
                     'stage': 'STAGE_4_3',
                     'progress': 65,
-                    'messages': ['Stage 4.3: Generating scenario seeds...']
+                    'messages': ['Stage 4.3: Generating narrative opening...']
                 })
 
-                scenario_seeds = generate_scenario_seeds(
-                    case_id=case_id,
-                    narrative_elements=narrative_elements,
-                    timeline=timeline,
-                    transformation_type=transformation_type,
-                    use_llm=True
-                )
-
-                # Collect LLM traces from scenario seed generation
-                if hasattr(scenario_seeds, 'llm_traces') and scenario_seeds.llm_traces:
-                    for trace in scenario_seeds.llm_traces:
-                        llm_traces.append(trace)
+                opening = generate_narrative_opening(case_id, narrative_elements, use_llm=True)
+                llm_traces.extend(opening.llm_traces)
 
                 yield sse_msg({
                     'stage': 'STAGE_4_3_DONE',
                     'progress': 80,
                     'messages': [
-                        f'Generated {len(scenario_seeds.branches)} scenario branches',
-                        f'{sum(len(b.options) for b in scenario_seeds.branches)} total options',
-                        f'Protagonist: {scenario_seeds.protagonist_label}'
+                        'Narrative opening prepared' if opening.opening_context else 'No opening available'
                     ],
-                    'stage_4_3_result': scenario_seeds.summary(),
-                    'llm_traces': scenario_seeds.llm_traces if hasattr(scenario_seeds, 'llm_traces') else []
+                    'stage_4_3_result': opening.summary(),
+                    'llm_traces': opening.llm_traces
                 })
 
                 # Stage 4.4: Insight Derivation
@@ -315,7 +303,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     case_id=case_id,
                     narrative_elements=narrative_elements,
                     timeline=timeline,
-                    scenario_seeds=scenario_seeds,
                     transformation_type=transformation_type,
                     use_llm=True
                 )
@@ -342,15 +329,15 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     case_id=case_id,
                     narrative_elements=narrative_elements,
                     timeline=timeline,
-                    scenario_seeds=scenario_seeds,
+                    narrative_opening=opening,
                     insights=insights,
-                    stages_completed=['4.1_narrative_elements', '4.2_timeline', '4.3_scenario_seeds', '4.4_insights'],
+                    stages_completed=['4.1_narrative_elements', '4.2_timeline', '4.3_narrative_opening', '4.4_insights'],
                     llm_enhanced=True,
                     llm_traces=llm_traces  # Include all accumulated traces for persistence
                 )
 
                 # Save provenance
-                # raw_response gets full data for Step 5, results_summary gets counts for display
+                # Keep the full narrative and its display summary together.
                 try:
                     # Real rendered prompts via the shared joiner (no truncation).
                     from app.services.narrative.trace_capture import join_llm_traces
@@ -392,7 +379,7 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     'result': {
                         'summary': result.summary(),
                         'timeline_preview': timeline.to_event_trace()[:1000],
-                        'opening_context': scenario_seeds.opening_context,
+                        'opening_context': opening.opening_context,
                         'key_takeaways': insights.key_takeaways[:3]
                     },
                     'llm_traces': llm_traces,

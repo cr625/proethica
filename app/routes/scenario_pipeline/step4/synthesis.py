@@ -1,11 +1,11 @@
 """
 Step 4 Synthesis Routes
 
-Unified synthesis pipeline, narrative construction, scenario generation,
+Unified synthesis pipeline, narrative construction,
 and related endpoints.
 Routes: synthesize_streaming, synthesize_case, synthesize_complete,
 get_synthesis_model, get_canonical_decision_points, get_entity_foundation,
-generate_scenario_route, extract_decision_synthesis_individual,
+extract_decision_synthesis_individual,
 extract_narrative_individual.
 """
 
@@ -18,7 +18,6 @@ from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.environment_auth import auth_required_for_llm
 
 from app.routes.scenario_pipeline.step4.streaming import synthesize_case_streaming
-from app.routes.scenario_pipeline.generate_scenario import generate_scenario_from_case
 
 logger = logging.getLogger(__name__)
 
@@ -104,7 +103,7 @@ def register_synthesis_routes(bp):
         1. Entity Foundation - gather all entities from Passes 1-3
         2. Analytical Extraction - load provisions, Q&C, transformation type
         3. Decision Point Synthesis - E1-E3 composition + LLM refinement
-        4. Narrative Construction - build timeline and scenario seeds
+        4. Narrative Construction - build timeline and narrative opening
 
         Returns complete CaseSynthesisModel.
         """
@@ -151,7 +150,7 @@ def register_synthesis_routes(bp):
         try:
             from app.services.case_synthesizer import (
                 CaseSynthesizer, CaseSynthesisModel, EntityFoundation,
-                CaseNarrative, TimelineEvent, ScenarioSeeds, TransformationAnalysis
+                CaseNarrative, TimelineEvent, TransformationAnalysis
             )
 
             # Get case
@@ -290,16 +289,6 @@ def register_synthesis_routes(bp):
                 'error': str(e)
             }), 500
 
-    # Scenario Generation Route
-    @bp.route("/case/<int:case_id>/generate_scenario")
-    def generate_scenario_route(case_id):
-        """
-        SSE endpoint for scenario generation.
-
-        Streams progress through all 9 stages of scenario generation.
-        """
-        return generate_scenario_from_case(case_id)
-
     @bp.route('/case/<int:case_id>/extract_decision_synthesis', methods=['POST'])
     @auth_required_for_llm
     def extract_decision_synthesis_individual(case_id):
@@ -365,7 +354,7 @@ def register_synthesis_routes(bp):
     @auth_required_for_llm
     def extract_narrative_individual(case_id):
         """
-        Run narrative construction (timeline, summary, scenario seeds).
+        Run narrative construction (timeline and summary).
         Returns LLM prompt/response.
         """
         try:
@@ -393,7 +382,6 @@ def register_synthesis_routes(bp):
                 'result': {
                     'has_summary': bool(narrative.case_summary),
                     'timeline_events': len(narrative.timeline),
-                    'has_scenario_seeds': bool(narrative.scenario_seeds)
                 },
                 'narrative': {
                     'case_summary': narrative.case_summary,
@@ -406,7 +394,6 @@ def register_synthesis_routes(bp):
                         }
                         for e in narrative.timeline
                     ],
-                    'scenario_seeds': narrative.scenario_seeds.to_dict() if narrative.scenario_seeds else None
                 },
                 'llm_trace': {
                     'stage': llm_trace.stage if llm_trace else 'narrative',

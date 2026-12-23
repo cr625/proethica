@@ -1,60 +1,40 @@
 ---
 {
-  "name": "Scenario Opening Context",
-  "description": "Phase 4.3: the second-person opening paragraph of the interactive scenario, governed by 8 strict rules (no board conclusions, no editorializing, 3-6 sentences). Plain-text output; a post-hoc em-dash replacement is applied in code.",
+  "name": "Narrative Opening",
+  "description": "Introduce the protagonist and the circumstances leading to the decision in the case.",
   "phase": "4",
-  "extractor_file": "app/services/narrative/scenario_seed_generator.py",
-  "prompt_method": "_enhance_opening_with_llm",
+  "extractor_file": "app/services/narrative/opening.py",
+  "prompt_method": "generate_narrative_opening",
   "output_schema": {
     "type": "text",
-    "description": "3-6 sentence second-person opening context, approximately 500-800 characters, no commentary"
+    "description": "One paragraph in the third person"
   },
   "variable_builders": {
     "case_facts": {
-      "description": "Facts section text truncated to 1500 chars",
-      "source": "document_sections query via ScenarioSeedGenerator._load_case_facts"
-    },
-    "setting_description": {
-      "description": "Narrative setting description, or 'Professional context' when no setting",
-      "source": "NarrativeElements.setting.description"
+      "description": "The facts section of the case",
+      "source": "document_sections"
     },
     "primary_maker": {
-      "description": "Primary decision-maker label (most frequent branch decision_maker_label, protagonist fallback); used in the header and inside rule 1",
-      "source": "ScenarioBranch decision-maker counts / _identify_protagonist"
-    },
-    "branch_summary": {
-      "description": "Indented 'n. [decision-maker] question[:150]' lines for the first 8 branches",
-      "source": "ScenarioBranch list"
+      "description": "The protagonist identified in the case, if known",
+      "source": "NarrativeElements.characters"
     },
     "style_formatting_line": {
-      "description": "Shared ProEthica no-em-dash output-style clause (rule 4)",
+      "description": "Shared formatting guidance",
       "source": "app/services/prompt_style.py STYLE_FORMATTING_LINE"
     }
   }
 }
 ---
-Write the opening context paragraph for an interactive professional ethics scenario.
+Write the opening paragraph of a professional ethics case.
 
 ## Case Facts
 {{ case_facts }}
 
-## Setting
-{{ setting_description }}
-
-## Primary Decision-Maker
+## Protagonist
 {{ primary_maker }}
 
-## Decision Questions the User Will Face
-{{ branch_summary }}
-
-## Rules (strict)
-1. Begin with "You are {{ primary_maker }}" and write in second person.
-2. Set up the factual situation BEFORE the decisions. Do not narrate what the protagonist chose or what happened as a result.
-3. Include specific parties, projects, and technical details from the case facts. Do not be abstract or vague.
-4. {{ style_formatting_line }}
-5. Do not editorialize, flatter ("seasoned professional"), or use dramatic framing ("now sits at the center of").
-6. Do not reveal the board's conclusions or how the case was resolved.
-7. End with a forward-looking sentence about the decisions ahead, without naming specific choices.
-8. Write 3-6 sentences, approximately 500-800 characters.
-
-Output ONLY the opening context text, no commentary.
+## Instructions
+Use only the facts above. Write in the third person and use the names or designations in the case. Introduce the protagonist, the relevant parties and the circumstances that led to the decision. If the case describes separate situations, keep them distinct.
+Stop before the choice or outcome. Omit questions, advice, imagined motives, hypothetical consequences and Board conclusions.
+{{ style_formatting_line }}
+Return only the paragraph.

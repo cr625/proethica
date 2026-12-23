@@ -45,12 +45,11 @@ class NarrativeViewMixin:
         Returns the character-driven retelling: characters drawn from
         extracted Roles, ethical tensions drawn from Obligations and
         Constraints (stored as `conflicts` in Phase 4 output), and an
-        opening-context paragraph drawn from States (in second-person
-        address).
+        opening paragraph drawn from the case facts.
 
         The Phase 4 JSON is nested
         (`narrative_elements.characters`, `narrative_elements.conflicts`,
-        `scenario_seeds.opening_context`); this builder flattens those
+        `narrative_opening.opening_context`); this builder flattens those
         shapes so the template can render each section uniformly.
         """
         phase4_prompt = ExtractionPrompt.query.filter_by(
@@ -69,11 +68,11 @@ class NarrativeViewMixin:
                 pass
 
         narrative_elements = raw.get('narrative_elements') or {}
-        scenario_seeds = raw.get('scenario_seeds') or {}
+        narrative_opening = raw.get('narrative_opening') or {}
 
         characters = narrative_elements.get('characters') or []
         raw_tensions = narrative_elements.get('conflicts') or []
-        opening_context = scenario_seeds.get('opening_context') or ''
+        opening_context = narrative_opening.get('opening_context') or ''
 
         # Filter spurious characters surfaced by the second-pass content
         # review (cases 11, 19, 60). The extractor sometimes promotes
@@ -160,7 +159,7 @@ class NarrativeViewMixin:
         except Exception:  # noqa: BLE001
             pass
 
-        protagonist_label = scenario_seeds.get('protagonist_label') or ''
+        protagonist_label = narrative_opening.get('protagonist_label') or ''
 
         # ProEthica orders tensions by the sum of the available ratings.
         # Keep older labels readable and give missing dimensions no points.
@@ -276,12 +275,7 @@ class NarrativeViewMixin:
                 key=lambda t: t['intensity_score'], reverse=True
             )
 
-        # Identify "main" characters: those whose short-name appears in
-        # the opening_context text. The opening context is a 2nd-person
-        # narration of the case from the protagonist's point of view; the
-        # characters it names are central to the case's ethical structure.
-        # Characters not named there are "additional" — present in the
-        # case but secondary to the opening narrative.
+        # Characters named in the opening are central to the narrative.
         # Study-corrections A9: a character is also "main" if it is the agent
         # of >=2 timeline actions, even when the opening_context narration does
         # not name it (e.g. case 15's "Owner", who acts three times but is

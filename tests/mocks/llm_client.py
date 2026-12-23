@@ -103,7 +103,7 @@ class MockLLMClient:
         if fixture_key in self._fixtures:
             return self._fixtures[fixture_key]
 
-        # Try extraction type only (for step4/step5 fixtures)
+        # Try extraction type only (for step4 fixtures)
         if extraction_type in self._fixtures:
             return self._fixtures[extraction_type]
 

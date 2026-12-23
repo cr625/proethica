@@ -12,9 +12,7 @@
    proethica-intermediate and by the extended store would take its
    ontology_target and definition from the row order of a SELECT DISTINCT.
 
-3. The step 5 traversal page serializes its lookup with aliasActors, so the
-   shared scanner runs there with the alias actor gate on, as on the case
-   page.
+3. The case page serializes the actor aliases used by the shared scanner.
 
 4. Most scanner tests exercise the Python mirror of the scanner, which only
    source-contract tests tie to the JavaScript. The last test runs the real
@@ -37,7 +35,6 @@ from tests.unit import test_annotation_layer_scan as mirror
 REPO = Path(__file__).resolve().parents[2]
 POPOVERS_JS = REPO / 'app' / 'static' / 'js' / 'ontology-popovers.js'
 CASE_TEMPLATE = REPO / 'app' / 'templates' / 'case_detail.html'
-STEP5_TEMPLATE = REPO / 'app' / 'templates' / 'scenario_pipeline' / 'step5_traversal.html'
 
 INVENTORY_METHODS = (
     'get_all_role_entities', 'get_all_state_entities', 'get_all_resource_entities',
@@ -158,9 +155,8 @@ class TestLookupSerialization:
 
     ACTORS_LINE = 'aliasActors: {{ (entity.alias_actors or [])|tojson }},'
 
-    def test_both_scanner_pages_serialize_alias_actors(self):
+    def test_case_page_serializes_alias_actors(self):
         assert self.ACTORS_LINE in CASE_TEMPLATE.read_text()
-        assert self.ACTORS_LINE in STEP5_TEMPLATE.read_text()
 
     def test_scanner_reads_the_actors_from_the_lookup_entry(self):
         source = POPOVERS_JS.read_text()

@@ -1,7 +1,7 @@
 """The phase-4 narrative orders the
 timeline by the committed temporalSequence with agents from performedBy,
-derives 'enables' links only from the Step-3 causal chains, and authors a
-board_rationale only for a decision point a Board conclusion resolves.
+derives 'enables' links only from the Step-3 causal chains, and links Board choices
+only to decisions resolved by a Board conclusion.
 
 Hermetic: no DB, no LLM. The committed order is injected on the extractor.
 """
@@ -10,7 +10,6 @@ from unittest.mock import patch
 
 from app.services.narrative.narrative_element_extractor import NarrativeElementExtractor
 from app.services.narrative.timeline_constructor import TimelineConstructor, load_step3_causal_chains
-from app.services.narrative.scenario_seed_generator import ScenarioBranch, ScenarioOption, ScenarioSeeds
 from app.services.step4_synthesis.case_synthesis_models import EntityFoundation, EntitySummary
 
 
@@ -142,65 +141,32 @@ def test_conflicts_use_the_competing_obligation_pair():
     assert conflicts[0].entity2_type == "obligation" and conflicts[0].entity2_label == "Faithful Agent Duty"
 
 
-def _seeds(has_board_conclusion):
-    return ScenarioSeeds(
-        case_id=8, opening_context="ctx", initial_state_description="init",
-        protagonist_uri="case-8#Engineer_L", protagonist_label="Engineer L",
-        branches=[ScenarioBranch(
-            branch_id="branch_0", context="c", question="q", decision_point_uri="dp",
-            decision_maker_uri="case-8#Engineer_L", decision_maker_label="Engineer L",
-            involved_obligation_uris=["case-8#Public_Safety_Duty"],
-            options=[ScenarioOption(option_id="opt_0_0", label="Monitor", description="", action_uris=[],
-                                    is_board_choice=True)],
-            has_board_conclusion=has_board_conclusion)])
+def test_narrative_pipeline_retains_the_opening_and_decisions_without_exercises(monkeypatch):
+    from app.services import narrative
 
+    def stage(data, **fields):
+        return SimpleNamespace(to_dict=lambda: data, summary=lambda: {}, **fields)
 
-def _fake_provider(payload):
-    """A provider double for the consequence generator: every completion returns ``payload``."""
-    return SimpleNamespace(model="test-model", complete=lambda **kw: SimpleNamespace(text=payload))
-
-
-def test_board_rationale_authored_only_with_a_board_conclusion():
-    import app.services.scenario_generation.consequence_generator as cg
-    payload = ('{"options": [{"option_id": "opt_0_0", "consequence_narrative": "n", '
-               '"consequence_obligations": [], "consequence_fluent_changes": {}}], '
-               '"board_rationale": "The Board chose monitoring."}')
-    prompts = []
-
-    def _build(branch, causal_links, resolution, request_board_rationale=True):
-        prompts.append(request_board_rationale)
-        return "prompt"
-
-    with patch.object(cg, "get_tier_provider", lambda *a, **kw: _fake_provider(payload)), \
-         patch.object(cg, "_build_consequence_prompt", _build):
-        seeds = _seeds(False)
-        cg.generate_consequences_for_seeds(seeds, [], {}, {})
-        assert seeds.branches[0].board_rationale == ""
-        assert seeds.branches[0].options[0].consequence_narrative == "n"
-        seeds = _seeds(True)
-        cg.generate_consequences_for_seeds(seeds, [], {}, {})
-        assert seeds.branches[0].board_rationale == "The Board chose monitoring."
-    assert prompts == [False, True]
-
-
-def test_consequence_prompt_omits_the_rationale_request_for_analytical_points():
-    from app.services.scenario_generation.consequence_generator import _build_consequence_prompt
-    branch = _seeds(False).branches[0]
-    prompt = _build_consequence_prompt(branch, [], {}, request_board_rationale=False)
-    assert '"board_rationale": "..."' not in prompt           # not requested in the JSON contract
-    assert "Do NOT generate a board_rationale" in prompt
-    assert "did not rule on this decision point" in prompt
-    assert "[BOARD'S CHOICE]" not in prompt
-    with_rationale = _build_consequence_prompt(branch, [], {}, request_board_rationale=True)
-    assert '"board_rationale": "..."' in with_rationale and "[BOARD'S CHOICE]" in with_rationale
-
-
-def test_scenario_branch_carries_the_flag_from_the_decision_moment():
-    from app.services.narrative.scenario_seed_generator import ScenarioSeedGenerator
-    gen = ScenarioSeedGenerator(use_llm=False)
-    moment = SimpleNamespace(description="d", question="q", competing_obligations=["a", "b"],
-                             options=[{"label": "Monitor", "description": "", "action_uris": [], "is_board_choice": False}],
-                             uri="dp", decision_maker_uri="u", decision_maker_label="L",
-                             has_board_conclusion=False)
-    branches = gen._build_branches([moment], [])
-    assert branches[0].has_board_conclusion is False
+    decisions = [{"decision_id": "DP1", "board_choice": "Suspend"}]
+    characters = [
+        SimpleNamespace(role_type="stakeholder", label="Owner", uri="case#Owner"),
+        SimpleNamespace(role_type="protagonist", label="Engineer L", uri="case#L"),
+    ]
+    elements = stage({"decision_moments": decisions}, characters=characters,
+                     setting=SimpleNamespace(description="Engineer L reviews drainage plans."))
+    monkeypatch.setattr(narrative, "extract_narrative_elements", lambda **kwargs: elements)
+    monkeypatch.setattr(narrative, "construct_timeline", lambda **kwargs: stage({"events": []}))
+    monkeypatch.setattr(narrative, "derive_insights", lambda **kwargs: stage({"patterns": []}))
+    result = narrative.construct_phase4_narrative(8, _foundation(), use_llm=False)
+    saved = result.to_dict()
+    assert saved["narrative_opening"] == {
+        "opening_context": "Engineer L reviews drainage plans.",
+        "protagonist_label": "Engineer L",
+        "protagonist_uri": "case#L",
+    }
+    assert saved["narrative_elements"]["decision_moments"] == decisions
+    assert "scenario_seeds" not in saved and "scenario_seeds" not in result.summary()
+    assert saved["stages_completed"] == [
+        "4.1_narrative_elements", "4.2_timeline", "4.3_narrative_opening", "4.4_insights",
+    ]
+    assert not saved["llm_traces"]

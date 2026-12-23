@@ -413,7 +413,7 @@ class LLMStrategiesMixin:
             # conclusions whose answersQuestions cover the DP's addressed Board
             # questions supply aligned_conclusion_* and the resolution text
             # verbatim (board_explicit only, untruncated, empty when none).
-            # Without aligned_conclusion_uri the Step-5 resolution-pattern
+            # Without aligned_conclusion_uri the resolution-pattern
             # join matches nothing for fallback DPs.
             addresses_uris = [q_uri_map.get(q, q) for q in (addresses if isinstance(addresses, list) else [addresses])]
             aligned_c, derived_resolution = board_resolution_for(

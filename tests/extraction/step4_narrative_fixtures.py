@@ -7,7 +7,6 @@ Editing an input here invalidates its golden files.
 
 Covers step4_narrative_characters, step4_narrative_tensions (full and
 empty-tensions variants), step4_narrative_timeline,
-step4_narrative_option_label, step4_narrative_option_set,
 step4_narrative_opening, step4_narrative_insights, step4_case_summary,
 and step4_timeline_phases (the goldens of the last two carry the documented
 STYLE_FORMATTING_LINE addition).
@@ -133,20 +132,11 @@ def timeline_events():
     ]
 
 
-def branches():
-    return [
-        _ns(decision_maker_label='Engineer A', question=QUESTION),
-        _ns(decision_maker_label='Engineer A',
-            question=('Should Engineer A continue the engagement while repairs '
-                      'are negotiated?')),
-    ]
-
-
 def narrative_elements_for_opening():
     return _ns(
         setting=_ns(description=('Commercial parking garage assessment for a '
                                  'private client')),
-        characters=[],
+        characters=[_ns(role_type='protagonist', label='Engineer A', uri='case#A')],
     )
 
 

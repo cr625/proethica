@@ -1165,7 +1165,7 @@ def _run_phase4(case_id: int, llm_client) -> dict:
             llm_model=ModelConfig.get_claude_model("default"),
             extraction_session_id=session_id,
             # raw_response is a DATA CONTRACT, not a capture surface:
-            # moral_intensity_apply (and Step 5) parse it as the result JSON.
+            # moral_intensity_apply parses it as the result JSON.
             # Storing joined trace text here breaks the intensity pass. The
             # real rendered prompts live
             # in prompt_text; per-stage raw responses stay in llm_traces.
@@ -1180,7 +1180,6 @@ def _run_phase4(case_id: int, llm_client) -> dict:
         synthesis_summary = {
             'characters_count': len(result.narrative_elements.characters),
             'timeline_events_count': len(result.timeline.events),
-            'scenario_branches_count': len(result.scenario_seeds.branches)
         }
         whole_case_prompt = ExtractionPrompt(
             case_id=case_id,
@@ -1211,7 +1210,6 @@ def _run_phase4(case_id: int, llm_client) -> dict:
         return {
             'characters_count': len(result.narrative_elements.characters),
             'timeline_events_count': len(result.timeline.events),
-            'branches_count': len(result.scenario_seeds.branches)
         }
 
     except Exception as e:

@@ -3,7 +3,7 @@
 Each provider returns the full Jinja variables dict for one seeded
 step4_* template, with realistic no-case values shaped exactly like the
 production builders' output (bulleted entity lists, conflict_id-keyed tension
-lines, indented branch summaries). Used by the /tools/prompts Preview/Test
+lines). Used by the /tools/prompts Preview/Test
 tabs, which have no case context for Step-4 prompts.
 """
 from __future__ import annotations
@@ -67,36 +67,10 @@ def _timeline_sample() -> Dict[str, object]:
     }
 
 
-def _option_label_sample() -> Dict[str, object]:
-    return {
-        'question': _SAMPLE_QUESTION,
-        'obligations_text': ('Hold paramount the safety of the public, '
-                             'Maintain client confidentiality'),
-        'option_number': 1,
-        'is_board_choice': True,
-        'style_formatting_line': STYLE_FORMATTING_LINE,
-    }
-
-
-def _option_set_sample() -> Dict[str, object]:
-    return {
-        'question': _SAMPLE_QUESTION,
-        'obligations_text': ('Hold paramount the safety of the public, '
-                             'Maintain client confidentiality'),
-        'style_formatting_line': STYLE_FORMATTING_LINE,
-    }
-
-
 def _opening_sample() -> Dict[str, object]:
     return {
         'case_facts': _SAMPLE_FACTS,
-        'setting_description': ('Commercial parking garage assessment for a '
-                                'private client'),
         'primary_maker': 'Engineer A',
-        'branch_summary': (
-            f'  1. [Engineer A] {_SAMPLE_QUESTION}\n'
-            '  2. [Engineer A] Should Engineer A continue the engagement while '
-            'repairs are negotiated?'),
         'style_formatting_line': STYLE_FORMATTING_LINE,
     }
 
@@ -158,8 +132,6 @@ PROVIDERS: Dict[str, Callable[[], Dict[str, object]]] = {
     'step4_narrative_characters': _characters_sample,
     'step4_narrative_tensions': _tensions_sample,
     'step4_narrative_timeline': _timeline_sample,
-    'step4_narrative_option_label': _option_label_sample,
-    'step4_narrative_option_set': _option_set_sample,
     'step4_narrative_opening': _opening_sample,
     'step4_narrative_insights': _insights_sample,
     'step4_case_summary': _case_summary_sample,

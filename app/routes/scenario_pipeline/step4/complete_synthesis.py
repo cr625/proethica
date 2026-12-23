@@ -4,7 +4,7 @@ Step 4 Complete Synthesis - Streaming Endpoint
 Runs all 4 phases of case synthesis with SSE streaming:
 - Phase 2: Analytical Extraction (provisions, Q&C, transformation, rich analysis)
 - Phase 3: Decision Point Synthesis (E1-E3 + LLM refinement)
-- Phase 4: Narrative Construction (timeline, scenario seeds, insights)
+- Phase 4: Narrative Construction (timeline, the narrative opening, insights)
 
 Returns progress updates via Server-Sent Events.
 Uses the unified synthesis module for extraction.
@@ -55,7 +55,7 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
         1. Entity Foundation - verify entities from Passes 1-3
         2. Analytical Extraction - provisions, Q&C, transformation, rich analysis
         3. Decision Point Synthesis - E1-E3 composition + LLM refinement
-        4. Narrative Construction - timeline and scenario seeds
+        4. Narrative Construction - timeline and the narrative opening
         """
 
         def generate():
@@ -279,9 +279,9 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                 })
 
                 yield sse_msg({
-                    'stage': 'NARRATIVE_SEEDS',
+                    'stage': 'NARRATIVE_OPENING',
                     'progress': 90,
-                    'messages': ['Stage 4.3: Generating scenario seeds...']
+                    'messages': ['Stage 4.3: Generating the narrative opening...']
                 })
 
                 yield sse_msg({
@@ -332,7 +332,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                     'decision_points_count': len(canonical_points),
                     'characters_count': len(phase4_result.narrative_elements.characters),
                     'timeline_events_count': len(phase4_result.timeline.events),
-                    'scenario_branches_count': len(phase4_result.scenario_seeds.branches)
                 }
                 whole_case_prompt = ExtractionPrompt(
                     case_id=case_id,
@@ -375,13 +374,11 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                         f'Phase 4 complete:',
                         f'  - {len(phase4_result.narrative_elements.characters)} characters',
                         f'  - {len(phase4_result.timeline.events)} timeline events',
-                        f'  - {len(phase4_result.scenario_seeds.branches)} scenario branches',
                         f'  - {len(phase4_result.llm_traces)} LLM traces'
                     ],
                     'result': {
                         'characters_count': len(phase4_result.narrative_elements.characters),
                         'events_count': len(phase4_result.timeline.events),
-                        'branches_count': len(phase4_result.scenario_seeds.branches),
                         'llm_traces_count': len(phase4_result.llm_traces)
                     }
                 })

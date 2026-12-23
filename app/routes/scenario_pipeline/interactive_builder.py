@@ -1,5 +1,5 @@
 """
-Interactive Scenario Builder Routes
+Case Pipeline Routes
 
 Blueprint hub for the scenario_pipeline URL namespace. Step 1-3 extraction
 pages have been replaced by the unified pipeline dashboard at /cases/<id>/pipeline.

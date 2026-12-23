@@ -28,7 +28,6 @@ def register_blueprints(app):
     from app.routes.scenario_pipeline import interactive_scenario_bp
     from app.routes.scenario_pipeline.entity_review import bp as entity_review_bp
     from app.routes.scenario_pipeline.step4 import bp as step4_bp
-    from app.routes.scenario_pipeline.step5 import bp as step5_bp
     from app.routes.study import study_bp
     from app.routes.tools import tools_bp
     from app.routes.type_management import type_management_bp
@@ -42,7 +41,6 @@ def register_blueprints(app):
     app.register_blueprint(interactive_scenario_bp)
     app.register_blueprint(entity_review_bp, url_prefix="/scenario_pipeline")
     app.register_blueprint(step4_bp)
-    app.register_blueprint(step5_bp)
     app.register_blueprint(ontology_bp, url_prefix="/ontology")
     if app.config["ENVIRONMENT"] == "development":
         from app.routes.debug import debug_bp
