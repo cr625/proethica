@@ -7,6 +7,7 @@ from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
+from flask_login import current_user
 from app.models import db
 from app.models.provenance import (
     ProvenanceAgent, ProvenanceActivity, ProvenanceEntity,
@@ -91,7 +92,7 @@ def register_pipeline_routes(bp):
         }
 
         for phase_def in PIPELINE_STRUCTURE['step4_phases']:
-            phase_data = _get_step4_phase_data(case_id, phase_def)
+            phase_data = _get_step4_phase_data(case_id, phase_def, include_history=current_user.is_authenticated)
             step4_data['phases'].append(phase_data)
 
         pipeline.append(step4_data)

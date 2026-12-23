@@ -253,7 +253,6 @@
                 <div class="step-content">
                     <div class="pipeline-lineage mb-2">
                         <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> Board text parsed</span>
-                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM analytical Q&C</span>
                         <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM Q-C linking</span>
                         <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
                         <small class="text-muted">Case text + 2A provisions</small>
@@ -490,7 +489,7 @@
                     <div id="phase3ProvenanceLink" class="mt-2" style="display: none;">
                         <a href="{{ url_for('provenance.case_provenance', case_id=case.id, step=4) }}"
                            class="btn btn-sm btn-outline-secondary">
-                            <i class="bi bi-diagram-3 me-1"></i> View Prompt & Provenance
+                            <i class="bi bi-diagram-3 me-1"></i> View Provenance
                         </a>
                     </div>
                 </div>
@@ -606,7 +605,7 @@
 
 {% block step_scripts %}
 <script>
-    window.STEP4 = { caseId: {{ case.id }}, hasPhase4Data: {% if phase4_data %}true{% else %}false{% endif %}, phase4Data: {% if phase4_data %}{{ phase4_data | tojson | safe }}{% else %}null{% endif %} };
+    window.STEP4 = { canReadPrompts: {{ current_user.is_authenticated | tojson }}, caseId: {{ case.id }}, hasPhase4Data: {% if phase4_data %}true{% else %}false{% endif %}, phase4Data: {% if phase4_data %}{{ phase4_data | tojson | safe }}{% else %}null{% endif %} };
 </script>
 <script src="{{ url_for('static', filename='js/scenario_pipeline/step4.js') }}"></script>
 {% endblock %}

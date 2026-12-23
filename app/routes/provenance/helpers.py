@@ -1,7 +1,7 @@
 """Shared module-level constants and non-route helper functions for the provenance pipeline view. The three mapping constants (CONCEPT_ACTIVITY_MAP, PIPELINE_STRUCTURE, ENTITY_COLORS) plus the _-prefixed extraction/provenance helpers used by get_case_pipeline, and the pure functions behind the card surfaces (truncation_limit, group_consolidation_by_run). The helpers call each other (e.g. _get_extraction_data->_entity_field_groups + _get_provenance_for_prompt; _get_provenance_for_prompt->_determine_origin; _build_algorithmic_trace->_parse_results_summary) and read CONCEPT_ACTIVITY_MAP/PIPELINE_STRUCTURE/ENTITY_COLORS, so they stay together at module level. Imported by pipeline_routes.py."""
 import logging
 from flask import Blueprint, render_template, jsonify, request, redirect, url_for
-from sqlalchemy import desc, func, text
+from sqlalchemy import desc, func
 import json
 from datetime import datetime, timedelta
 from typing import Optional
@@ -293,9 +293,11 @@ def _get_temporal_extraction_data(case_id: int, concept_type: str) -> dict:
     }
 
 
-def _get_step4_phase_data(case_id: int, phase_def: dict) -> dict:
+def _get_step4_phase_data(case_id: int, phase_def: dict, *, include_history=False) -> dict:
     """Get Step 4 phase data from extraction prompts."""
     concept_type = phase_def['concept_type']
+    # Historical prompts and traces may reproduce the retired research questions.
+    raw = include_history or concept_type in ('code_provision_reference', 'precedent_case_reference')
 
     # Get the most recent extraction prompt for this phase
     prompt = ExtractionPrompt.query.filter_by(
@@ -341,7 +343,7 @@ def _get_step4_phase_data(case_id: int, phase_def: dict) -> dict:
     # entity resolution, timing -- stored on provenance_metadata of the
     # first canonical_decision_point entity.
     synthesis_trace = None
-    if concept_type == 'phase3_decision_synthesis':
+    if raw and concept_type == 'phase3_decision_synthesis':
         first_dp = TemporaryRDFStorage.query.filter_by(
             case_id=case_id,
             extraction_type='canonical_decision_point'
@@ -401,7 +403,7 @@ def _get_step4_phase_data(case_id: int, phase_def: dict) -> dict:
                 }
 
     # Algorithmic trace for non-Phase-3 phases
-    algorithmic_trace = _build_algorithmic_trace(case_id, concept_type, prompt)
+    algorithmic_trace = _build_algorithmic_trace(case_id, concept_type, prompt) if raw else None
 
     result = {
         'phase': phase_def['phase'],
@@ -418,7 +420,7 @@ def _get_step4_phase_data(case_id: int, phase_def: dict) -> dict:
             'results_summary': prompt.results_summary if isinstance(prompt.results_summary, dict) else None,
             'session_id': prompt.extraction_session_id,
             'truncation': _stored_text_truncation(prompt),
-        } if prompt else None,
+        } if raw and prompt else None,
         'entities': entities,
         'entity_count': len(entities),
         'provenance': provenance

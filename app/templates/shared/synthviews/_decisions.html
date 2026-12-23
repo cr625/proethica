@@ -76,7 +76,13 @@
         {% endif %}
       </div>
       {% endif %}
-      {% if dec.obligation_label or dec.constraint_label %}
+      {% if dec.focus_references %}
+      <div class="mt-2">
+        {% for ref in dec.focus_references %}
+        <span class="entity-badge badge onto-type-{{ ref.type }} text-wrap text-start" title="{{ ref.label }} ({{ ref.type }})">{{ ref.label }}</span>
+        {% endfor %}
+      </div>
+      {% elif dec.obligation_label or dec.constraint_label %}
       <div class="mt-2">
         {% if dec.obligation_label %}<span class="entity-badge badge onto-type-obligation">{{ dec.obligation_label }}</span>{% endif %}
         {% if dec.constraint_label %}<span class="entity-badge badge onto-type-constraint">{{ dec.constraint_label }}</span>{% endif %}

@@ -169,6 +169,10 @@ def register_synthesis_routes(bp):
             # Load rich analysis from database
             causal_links, question_emergence, resolution_patterns = synthesizer._load_rich_analysis(case_id)
 
+            # Unlinked analyses remain in the archive pending attribution.
+            question_emergence = [e for e in question_emergence if e.question_uri]
+            resolution_patterns = [r for r in resolution_patterns if r.conclusion_uri]
+
             # Reconstruct narrative if we have canonical points
             narrative = None
             if canonical_points:

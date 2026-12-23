@@ -1,35 +1,15 @@
+"""Extract Board questions from imported text, with an LLM fallback for parsing.
+
+Legacy categories and response parsers support historical extraction records.
 """
-Question Analyzer - Flexible Two-Stage Design with Entity URIs
-
-Stage 1: Board Questions (Ground Truth)
-- First attempts to parse from imported text (no LLM needed)
-- Falls back to LLM extraction if parsing fails
-- Marks source as 'imported' vs 'llm_extracted'
-
-Stage 2: Analytical Questions (LLM-Generated)
-- Generates questions that add scholarly/pedagogical value
-- Uses entity URIs for grounding
-- Types: implicit, principle_tension, theoretical, counterfactual
-
-Question Types:
-- board_explicit: The Board's actual questions (ground truth)
-- implicit: Questions the case raises but weren't explicitly asked
-- principle_tension: Where ethical principles come into conflict
-- theoretical: Questions framed in ethical theory terms
-- counterfactual: What-if scenarios for deeper understanding
-"""
-
 import json
 import re
-import time
 import logging
 from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass, field
 from enum import Enum
-from model_config import ModelConfig
 from app.utils.entity_prompt_utils import format_entities_compact, resolve_entity_labels_to_uris
 from app.utils.llm_json_utils import parse_json_response, parse_json_object
-import anthropic
 
 logger = logging.getLogger(__name__)
 
@@ -110,13 +90,7 @@ def quote_appears_in(quote: str, source: str) -> bool:
 
 
 class QuestionAnalyzer:
-    """
-    Analyzes Questions section with complete entity context.
-
-    Flexible two-stage analysis:
-    1. Load/Parse Board's explicit questions (try import first, then LLM)
-    2. Generate analytical questions that add value (always LLM)
-    """
+    """Extract only the Board’s questions and identify their source."""
 
     def __init__(self, llm_client=None):
         """Initialize analyzer."""
@@ -124,7 +98,6 @@ class QuestionAnalyzer:
         self.last_prompt = None
         self.last_response = None
         self.stage1_source = None  # Track how Stage 1 was performed
-        self.analytical_failed = False  # Set True if analytical generation fails after retries
 
     def _llm_text(self, prompt: str, max_tokens: int, temperature: float = 0.1) -> str:
         """One completion through the provider protocol (default tier)."""
@@ -154,20 +127,9 @@ class QuestionAnalyzer:
         case_conclusion: str = "",
         questions_list: List[str] = None
     ) -> Dict[str, Any]:
-        """
-        Full analytical extraction: Board questions + generated analytical questions.
+        """Return Board records in the existing response format.
 
-        Returns:
-            Dict with question types as keys plus metadata:
-            {
-                'board_explicit': [...],
-                'implicit': [...],
-                'principle_tension': [...],
-                'theoretical': [...],
-                'counterfactual': [...],
-                'stage1_source': 'imported' or 'llm_extracted',
-                'stage1_used_llm': bool
-            }
+        Keep empty legacy categories for callers that read archived responses.
         """
         result = {
             QuestionType.BOARD_EXPLICIT.value: [],
@@ -187,32 +149,6 @@ class QuestionAnalyzer:
         result[QuestionType.BOARD_EXPLICIT.value] = board_questions
         result['stage1_source'] = source.value
         result['stage1_used_llm'] = (source == QuestionSource.LLM_EXTRACTED)
-
-        if not board_questions:
-            logger.warning("No board questions found, proceeding with analytical generation anyway")
-
-        # Stage 2: Generate analytical questions (always LLM)
-        if self.llm_client:
-            logger.info(f"Stage 2: Generating analytical questions (LLM client present)")
-            analytical = self._generate_analytical_questions(
-                board_questions,
-                all_entities,
-                code_provisions,
-                case_facts,
-                case_conclusion
-            )
-
-            result[QuestionType.IMPLICIT.value] = analytical.get('implicit', [])
-            result[QuestionType.PRINCIPLE_TENSION.value] = analytical.get('principle_tension', [])
-            result[QuestionType.THEORETICAL.value] = analytical.get('theoretical', [])
-            result[QuestionType.COUNTERFACTUAL.value] = analytical.get('counterfactual', [])
-
-            logger.info(f"Stage 2 complete: implicit={len(result[QuestionType.IMPLICIT.value])}, "
-                       f"principle_tension={len(result[QuestionType.PRINCIPLE_TENSION.value])}, "
-                       f"theoretical={len(result[QuestionType.THEORETICAL.value])}, "
-                       f"counterfactual={len(result[QuestionType.COUNTERFACTUAL.value])}")
-        else:
-            logger.warning("Stage 2 skipped: No LLM client available for analytical generation")
 
         return result
 
@@ -415,105 +351,6 @@ class QuestionAnalyzer:
         except Exception as e:
             logger.error(f"Error extracting board questions via LLM: {e}")
             return []
-
-    def _generate_analytical_questions(
-        self,
-        board_questions: List[EthicalQuestion],
-        all_entities: Dict[str, List],
-        code_provisions: List[Dict],
-        case_facts: str,
-        case_conclusion: str
-    ) -> Dict[str, List[EthicalQuestion]]:
-        """Generate analytical questions in two focused LLM calls.
-
-        Split into two batches to keep output size manageable:
-          Batch 1: implicit + principle_tension
-          Batch 2: theoretical + counterfactual
-        """
-        if not self.llm_client:
-            return {}
-
-        logger.info("Generating analytical questions via LLM (2 batches)")
-
-        result = {
-            'implicit': [],
-            'principle_tension': [],
-            'theoretical': [],
-            'counterfactual': []
-        }
-
-        batch_specs = [
-            (['implicit', 'principle_tension'], "implicit questions and principle tensions"),
-            (['theoretical', 'counterfactual'], "theoretical framings and counterfactual questions"),
-        ]
-
-        for categories, desc in batch_specs:
-            prompt = self._create_analytical_prompt(
-                board_questions, all_entities, code_provisions,
-                case_facts, case_conclusion, categories=categories
-            )
-
-            # Track prompts
-            label = f"ANALYTICAL ({'+'.join(categories)})"
-            if self.last_prompt:
-                self.last_prompt += f"\n\n--- {label} PROMPT ---\n" + prompt
-            else:
-                self.last_prompt = prompt
-
-            batch_result = self._call_analytical_batch(prompt, all_entities, desc,
-                                                       case_facts=case_facts)
-            for cat in categories:
-                result[cat] = batch_result.get(cat, [])
-
-        total = sum(len(v) for v in result.values())
-        logger.info(f"Generated {total} analytical questions across 2 batches")
-        return result
-
-    def _call_analytical_batch(
-        self,
-        prompt: str,
-        all_entities: Dict[str, List],
-        desc: str,
-        case_facts: Optional[str] = None,
-    ) -> Dict[str, List[EthicalQuestion]]:
-        """Execute a single analytical question batch with retries."""
-        max_retries = 3
-        last_error = None
-        for attempt in range(max_retries):
-            try:
-                from app.utils.llm_utils import streaming_completion
-                response_text = streaming_completion(
-                    self.llm_client,
-                    model=ModelConfig.get_claude_model("default"),
-                    max_tokens=6000,
-                    prompt=prompt,
-                    temperature=0.3,
-                )
-                if self.last_response:
-                    self.last_response += f"\n\n--- ANALYTICAL RESPONSE ({desc}) ---\n" + response_text
-                else:
-                    self.last_response = response_text
-
-                analytical = self._parse_analytical_questions_response(
-                    response_text, all_entities, case_facts=case_facts)
-
-                total = sum(len(v) for v in analytical.values())
-                logger.info(f"Batch '{desc}': {total} questions")
-                return analytical
-
-            except (anthropic.APIConnectionError, anthropic.APITimeoutError, ConnectionError, ValueError) as e:  # ValueError = strict-parse failure on a malformed response: retryable nondeterminism
-                last_error = e
-                wait = 2 ** (attempt + 1)
-                logger.warning(f"Analytical batch '{desc}' attempt {attempt + 1}/{max_retries} failed: {e}. Retrying in {wait}s...")
-                time.sleep(wait)
-            except Exception as e:
-                logger.error(f"Analytical batch '{desc}' failed (non-retryable): {e}")
-                self.analytical_failed = True
-                return {}
-
-        logger.error(f"Analytical batch '{desc}' failed after {max_retries} retries: {last_error}")
-        self.analytical_failed = True
-        return {}
 
     def _create_board_extraction_prompt(
         self,

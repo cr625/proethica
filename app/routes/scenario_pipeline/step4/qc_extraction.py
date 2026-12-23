@@ -15,7 +15,6 @@ from app.utils.client_errors import stream_event as sse_msg, stream_failure
 import uuid
 
 from flask import jsonify, request, Response, stream_with_context
-from flask_login import current_user
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.llm_utils import get_llm_client
@@ -49,7 +48,7 @@ def register_qc_routes(bp):
             show_type_hubs = request.args.get('type_hubs', 'false').lower() == 'true'
             result = build_entity_graph(
                 case_id, show_type_hubs=show_type_hubs,
-                board_only=not current_user.is_authenticated or request.args.get('board_only') == '1',
+                board_only=True,
             )
             return jsonify(result)
         except Exception as e:
@@ -65,7 +64,7 @@ def register_qc_routes(bp):
     def get_qc_flow_api(case_id):
         """API endpoint returning Question-Conclusion flow data for Sankey visualization."""
         try:
-            result = build_qc_flow(case_id, board_only=not current_user.is_authenticated)
+            result = build_qc_flow(case_id, board_only=True)
             return jsonify(result)
         except Exception as e:
             logger.error(f"Error building Q-C flow for case {case_id}: {e}")
@@ -115,8 +114,8 @@ def register_qc_routes(bp):
                 'prompt': f"Questions extraction:\n{q_prompt.prompt_text[:500] if q_prompt else 'N/A'}...\n\nConclusions extraction:\n{c_prompt.prompt_text[:500] if c_prompt else 'N/A'}...",
                 'raw_llm_response': f"Questions: {len(questions)} extracted\nConclusions: {len(conclusions)} extracted\nLinks: {len(linked_conclusions)} conclusions linked to questions",
                 'status_messages': [
-                    f"Extracted {len(questions)} questions (board_explicit + analytical)",
-                    f"Extracted {len(conclusions)} conclusions (board_explicit + analytical)",
+                    f"Extracted {len(questions)} questions",
+                    f"Extracted {len(conclusions)} conclusions",
                     f"Linked {len(linked_conclusions)} conclusions to questions"
                 ],
                 'result': {
@@ -203,7 +202,7 @@ def register_qc_routes(bp):
                         f_data = sections['facts']
                         facts_text = f_data.get('text', '') if isinstance(f_data, dict) else str(f_data)
 
-                # Extract questions (with analytical generation)
+                # Extract questions
                 yield sse_msg({'stage': 'EXTRACTING_QUESTIONS', 'progress': 25, 'messages': ['Stage 1: Extracting Board questions...']})
                 question_analyzer = QuestionAnalyzer(llm_client)
 
@@ -218,62 +217,30 @@ def register_qc_routes(bp):
                     questions_list=(case.doc_metadata or {}).get('questions_list')
                 )
 
-                for q_type in ['board_explicit', 'implicit', 'principle_tension', 'theoretical', 'counterfactual']:
-                    count = len(questions_result.get(q_type, []))
-                    logger.info(f"  {q_type}: {count} questions")
-
-                yield sse_msg({'stage': 'QUESTIONS_STAGE1', 'progress': 35, 'messages': [f'Stage 1 complete: {len(questions_result.get("board_explicit", []))} Board questions']})
-                yield sse_msg({'stage': 'QUESTIONS_STAGE2', 'progress': 40, 'messages': [f'Stage 2: Generated {len(questions_result.get("implicit", []))} implicit, {len(questions_result.get("principle_tension", []))} principle_tension, {len(questions_result.get("theoretical", []))} theoretical, {len(questions_result.get("counterfactual", []))} counterfactual']})
-
-                # Flatten all question types into single list
-                questions = []
-                for q_type in ['board_explicit', 'implicit', 'principle_tension', 'theoretical', 'counterfactual']:
-                    for q in questions_result.get(q_type, []):
-                        q_dict = question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
-                        questions.append(q_dict)
-
-                board_count = len(questions_result.get('board_explicit', []))
-                analytical_count = len(questions) - board_count
-                q_messages = [f'Total: {board_count} Board + {analytical_count} analytical = {len(questions)} questions']
-                if getattr(question_analyzer, 'analytical_failed', False):
-                    q_messages.append('WARNING: Analytical question generation failed after retries')
-                elif analytical_count == 0 and board_count > 0:
-                    q_messages.append('WARNING: No analytical questions were generated')
-                yield sse_msg({'stage': 'QUESTIONS_DONE', 'progress': 45, 'messages': q_messages})
-
-                # Get board questions for conclusion context
-                board_questions = [question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
-                                  for q in questions_result.get('board_explicit', [])]
-                analytical_questions = [q for q in questions if q.get('question_type') != 'board_explicit']
-
-                # Extract conclusions (with analytical generation)
-                yield sse_msg({'stage': 'EXTRACTING_CONCLUSIONS', 'progress': 50, 'messages': ['Extracting Board conclusions + generating analytical conclusions...']})
+                questions = [
+                    question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
+                    for q in questions_result.get('board_explicit', [])
+                ]
+                yield sse_msg({'stage': 'QUESTIONS_DONE', 'progress': 45,
+                               'messages': [f'Extracted {len(questions)} Board questions']})
+                yield sse_msg({'stage': 'EXTRACTING_CONCLUSIONS', 'progress': 50,
+                               'messages': ['Extracting Board conclusions...']})
                 conclusion_analyzer = ConclusionAnalyzer(llm_client)
                 conclusions_result = conclusion_analyzer.extract_conclusions_with_analysis(
                     conclusions_text=conclusions_text,
                     all_entities=all_entities,
                     code_provisions=provisions,
-                    board_questions=board_questions,
-                    analytical_questions=analytical_questions,
+                    board_questions=questions,
                     case_facts=facts_text,
                     conclusion_items=(case.doc_metadata or {}).get('conclusion_items')
                 )
 
-                # Flatten all conclusion types into single list
-                conclusions = []
-                for c_type in ['board_explicit', 'analytical_extension', 'question_response', 'principle_synthesis']:
-                    for c in conclusions_result.get(c_type, []):
-                        c_dict = conclusion_analyzer._conclusion_to_dict(c) if hasattr(c, 'conclusion_number') else c
-                        conclusions.append(c_dict)
-
-                board_c_count = len(conclusions_result.get('board_explicit', []))
-                analytical_c_count = len(conclusions) - board_c_count
-                c_messages = [f'Extracted {board_c_count} Board + {analytical_c_count} analytical = {len(conclusions)} total conclusions']
-                if getattr(conclusion_analyzer, 'analytical_failed', False):
-                    c_messages.append('WARNING: Analytical conclusion generation failed after retries')
-                elif analytical_c_count == 0 and board_c_count > 0:
-                    c_messages.append('WARNING: No analytical conclusions were generated')
-                yield sse_msg({'stage': 'CONCLUSIONS_DONE', 'progress': 70, 'messages': c_messages})
+                conclusions = [
+                    conclusion_analyzer._conclusion_to_dict(c) if hasattr(c, 'conclusion_number') else c
+                    for c in conclusions_result.get('board_explicit', [])
+                ]
+                yield sse_msg({'stage': 'CONCLUSIONS_DONE', 'progress': 70,
+                               'messages': [f'Extracted {len(conclusions)} Board conclusions']})
 
                 # Link Q to C
                 yield sse_msg({'stage': 'LINKING', 'progress': 75, 'messages': ['Linking questions to conclusions...']})
@@ -354,8 +321,8 @@ def register_qc_routes(bp):
                     results_text += f"  C{c_num} [{c_type}]{answers_str}: {c_text}...\n" if len(c.get('conclusion_text', '')) > 80 else f"  C{c_num} [{c_type}]{answers_str}: {c_text}\n"
 
                 status_messages = [
-                    f"Extracted {len(questions)} questions (board_explicit + analytical)",
-                    f"Extracted {len(conclusions)} conclusions (board_explicit + analytical)",
+                    f"Extracted {len(questions)} questions",
+                    f"Extracted {len(conclusions)} conclusions",
                     f"Linked {len(qc_links)} Q-C pairs"
                 ]
 

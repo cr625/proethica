@@ -6,7 +6,7 @@ Choose **Synthesis** on a case to open its completed analysis. In Case 24-1, you
 
 Choose **Q&C** to read each Board question with its **Board conclusion**. The **ProEthica analysis** beneath the conclusion explains how the facts and principles bear on the finding. Return to **Discussion** and **Conclusions** on the case page to check the Board's reasoning.
 
-Signed-in readers can select **Show Generated Q&A** in **Q&C**, **Flow** or **Entities** for research. The setting applies to all three tabs for that case. In **Q&C**, expand the analytical questions to read the answers ProEthica generated. In **Flow**, a link from a generated question to a Board conclusion identifies a related finding. The Board addressed the question marked **Board**. Select **Hide Generated Q&A** to return to the default view.
+**Flow** and **Entities** show how those same questions and conclusions connect to the rest of the case.
 
 ![The eight synthesis tabs with Q&C selected](../assets/images/screenshots/step4-review-content.png)
 

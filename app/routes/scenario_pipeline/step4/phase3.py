@@ -658,29 +658,14 @@ def register_phase3_routes(bp, get_all_case_entities, load_phase2_data):
                     except json.JSONDecodeError:
                         pass
 
-            # Build LLM trace if available
-            llm_trace = None
-            if last_prompt and (last_prompt.prompt_text or last_prompt.raw_response):
-                llm_trace = {
-                    'prompt': last_prompt.prompt_text,
-                    'response': last_prompt.raw_response
-                }
-
-            # Get synthesis trace from provenance_metadata of first decision point
-            synthesis_trace = None
-            first_dp = canonical_points[0] if canonical_points else None
-            if first_dp and first_dp.provenance_metadata:
-                synthesis_trace = first_dp.provenance_metadata
-
             return jsonify({
                 'success': True,
                 'canonical_count': len(results),
                 'canonical_decision_points': results,
                 'candidates_count': summary.get('candidates_count', 0),
-                'high_alignment_count': summary.get('high_alignment_count', 0),
+                'high_alignment_count': sum((r.get('qc_alignment_score') or 0) > 0.5 for r in results),
                 'last_synthesis': last_prompt.created_at.isoformat() if last_prompt else None,
-                'llm_trace': llm_trace,
-                'synthesis_trace': synthesis_trace,
+                # Raw prompts and synthesis traces belong in the researcher provenance view.
                 # E1-E3 intermediate results for UI badges
                 'e1_obligations': summary.get('e1_obligations', 0),
                 'e1_decision_relevant': summary.get('e1_decision_relevant', 0),

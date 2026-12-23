@@ -434,8 +434,8 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                 })
 
             # Parse full result from raw_response
-            from app.services.reviewed_choices import narrative_for_display
-            result = narrative_for_display(prompt) if prompt.raw_response else {}
+            from app.services.reviewed_choices import reader_narrative
+            result = reader_narrative(prompt) if prompt.raw_response else {}
 
             return jsonify({
                 'has_phase4': True,

@@ -396,11 +396,10 @@ class Phase2Extractor(BaseSynthesizer):
         ]
 
         # Extract questions with full analysis (uses LLM)
-        yield self._emit('PART_B_QUESTIONS', 35, ['Extracting ethical questions with LLM analysis...'])
+        yield self._emit('PART_B_QUESTIONS', 35, ['Extracting Board questions...'])
 
         question_analyzer = QuestionAnalyzer(self.llm_client)
 
-        # Use the enhanced analysis method that does full LLM extraction
         questions_result = question_analyzer.extract_questions_with_analysis(
             questions_text=questions_text,
             all_entities=all_entities_formatted,
@@ -422,39 +421,29 @@ class Phase2Extractor(BaseSynthesizer):
                 'timestamp': datetime.utcnow().isoformat()
             })
 
-        # Flatten ALL question types into single list (matching working SSE endpoint)
         questions = []
-        for q_type in ['board_explicit', 'implicit', 'principle_tension', 'theoretical', 'counterfactual']:
-            for q in questions_result.get(q_type, []):
-                # Use the analyzer's conversion method if available
-                q_dict = question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
-                # Add URI for RDF storage
-                q_dict['uri'] = f"case-{self.case_id}#Q{q_dict.get('question_number', 0)}"
-                q_dict['label'] = f"Question_{q_dict.get('question_number', 0)}"
-                questions.append(q_dict)
+        for q in questions_result.get('board_explicit', []):
+            # Use the analyzer's conversion method if available
+            q_dict = question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
+            # Add URI for RDF storage
+            q_dict['uri'] = f"case-{self.case_id}#Q{q_dict.get('question_number', 0)}"
+            q_dict['label'] = f"Question_{q_dict.get('question_number', 0)}"
+            questions.append(q_dict)
 
-        board_count = len(questions_result.get('board_explicit', []))
-        analytical_count = len(questions) - board_count
         source_note = "(from import)" if stage1_source == 'imported' else "(LLM extracted)"
         yield self._emit('PART_B_QUESTIONS_DONE', 45, [
-            f'Extracted {board_count} Board + {analytical_count} analytical = {len(questions)} questions {source_note}'
+            f'Extracted {len(questions)} Board questions {source_note}'
         ])
 
-        # Prepare board and analytical questions for conclusion extraction
-        board_questions = [question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
-                          for q in questions_result.get('board_explicit', [])]
-        analytical_questions = [q for q in questions if q.get('question_type') != 'board_explicit']
-
-        # Extract conclusions with full analysis (matching working SSE endpoint)
-        yield self._emit('PART_B_CONCLUSIONS', 48, ['Extracting Board conclusions + generating analytical conclusions...'])
+        yield self._emit('PART_B_CONCLUSIONS', 48, ['Extracting Board conclusions...'])
 
         conclusion_analyzer = ConclusionAnalyzer(self.llm_client)
         conclusions_result = conclusion_analyzer.extract_conclusions_with_analysis(
             conclusions_text=conclusions_text,
             all_entities=all_entities_formatted,
             code_provisions=provisions_for_linking,
-            board_questions=board_questions,
-            analytical_questions=analytical_questions,
+            board_questions=questions,
+            conclusion_items=(self._case.doc_metadata or {}).get('conclusion_items'),
             case_facts=facts_text
         )
 
@@ -468,21 +457,17 @@ class Phase2Extractor(BaseSynthesizer):
                 'timestamp': datetime.utcnow().isoformat()
             })
 
-        # Flatten ALL conclusion types into single list (matching working SSE endpoint)
         conclusions = []
-        for c_type in ['board_explicit', 'analytical_extension', 'question_response', 'principle_synthesis']:
-            for c in conclusions_result.get(c_type, []):
-                # Use the analyzer's conversion method if available
-                c_dict = conclusion_analyzer._conclusion_to_dict(c) if hasattr(c, 'conclusion_number') else c
-                # Add URI for RDF storage
-                c_dict['uri'] = f"case-{self.case_id}#C{c_dict.get('conclusion_number', 0)}"
-                c_dict['label'] = f"Conclusion_{c_dict.get('conclusion_number', 0)}"
-                conclusions.append(c_dict)
+        for c in conclusions_result.get('board_explicit', []):
+            # Use the analyzer's conversion method if available
+            c_dict = conclusion_analyzer._conclusion_to_dict(c) if hasattr(c, 'conclusion_number') else c
+            # Add URI for RDF storage
+            c_dict['uri'] = f"case-{self.case_id}#C{c_dict.get('conclusion_number', 0)}"
+            c_dict['label'] = f"Conclusion_{c_dict.get('conclusion_number', 0)}"
+            conclusions.append(c_dict)
 
-        board_c_count = len(conclusions_result.get('board_explicit', []))
-        analytical_c_count = len(conclusions) - board_c_count
         yield self._emit('PART_B_CONCLUSIONS_DONE', 55, [
-            f'Extracted {board_c_count} Board + {analytical_c_count} analytical = {len(conclusions)} conclusions'
+            f'Extracted {len(conclusions)} Board conclusions'
         ])
 
         # Link questions to conclusions

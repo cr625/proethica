@@ -65,6 +65,42 @@ def _reviewed_point(row, point, prompt_id, moment):
                 board_choice=next((o['label'] for o in options if o['is_board_choice']), None))
 
 
+def reader_narrative(prompt):
+    """Prefer the reviewed decisions and Board record over archived copies."""
+    from app.services.step4_synthesis.qc_refs import conclusion_refs
+    return _reader_narrative(narrative_for_display(prompt), conclusion_refs(prompt.case_id))
+
+
+def _reader_narrative(data, conclusions):
+    if not isinstance(data, dict):
+        return data
+    elements = data.get('narrative_elements') or {}
+    for block in (data, elements):
+        block.pop('llm_traces', None)
+    refs = [{k: item[k] for k in ('label', 'uri', 'text')} for item in conclusions]
+    summary = ' '.join(item['text'] for item in refs)
+    resolution = elements.get('resolution')
+    if isinstance(resolution, dict):
+        resolution.update(conclusions=refs, key_findings=[r['label'] for r in refs], summary=summary)
+    # The scenario branches are extraction inputs. Their questions and
+    # options predate the reviewed decision moments above.
+    seeds = data.get('scenario_seeds')
+    if isinstance(seeds, dict):
+        seeds.pop('branches', None)
+    decisions = {m.get('decision_id'): m['question']
+                 for m in elements.get('decision_moments') or []
+                 if m.get('decision_id') and m.get('question')}
+    timeline = data.get('timeline') or {}
+    events = timeline if isinstance(timeline, list) else timeline.get('events') or []
+    for event in events:
+        if event.get('event_type') == 'decision' and event.get('event_label') in decisions:
+            event['description'] = decisions[event['event_label']]
+        if event.get('event_uri') == 'board_resolution':
+            event.update(description=summary, entity_uris=[r['uri'] for r in refs],
+                         entity_labels=[r['label'] for r in refs])
+    return data
+
+
 def narrative_for_display(prompt, *, include_moments=True):
     """Read the narrative for this response, leaving the extraction history intact."""
     data = json.loads(prompt.raw_response)

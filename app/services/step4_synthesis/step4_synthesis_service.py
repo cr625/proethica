@@ -710,7 +710,6 @@ def _run_qc_unified(case_id: int, llm_client, get_all_case_entities) -> dict:
         questions_text = ""
         conclusions_text = ""
         facts_text = ""
-        discussion_text = ""
         if case.doc_metadata and 'sections_dual' in case.doc_metadata:
             sections = case.doc_metadata['sections_dual']
             if 'question' in sections:
@@ -722,9 +721,6 @@ def _run_qc_unified(case_id: int, llm_client, get_all_case_entities) -> dict:
             if 'facts' in sections:
                 f_data = sections['facts']
                 facts_text = f_data.get('text', '') if isinstance(f_data, dict) else str(f_data)
-            if 'discussion' in sections:
-                d_data = sections['discussion']
-                discussion_text = d_data.get('text', '') if isinstance(d_data, dict) else str(d_data)
 
         # Clear old Q&C
         TemporaryRDFStorage.query.filter_by(
@@ -748,20 +744,11 @@ def _run_qc_unified(case_id: int, llm_client, get_all_case_entities) -> dict:
             questions_list=(case.doc_metadata or {}).get('questions_list')
         )
 
-        # Flatten all question types
-        questions = []
-        for q_type in ['board_explicit', 'implicit', 'principle_tension', 'theoretical', 'counterfactual']:
-            for q in questions_result.get(q_type, []):
-                q_dict = question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
-                questions.append(q_dict)
-
-        board_q_count = len(questions_result.get('board_explicit', []))
-        logger.info(f"[Step4Synthesis] Extracted {board_q_count} Board + {len(questions) - board_q_count} analytical = {len(questions)} questions")
-
-        # Get questions for conclusion context
-        board_questions = [question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
-                          for q in questions_result.get('board_explicit', [])]
-        analytical_questions = [q for q in questions if q.get('question_type') != 'board_explicit']
+        questions = [
+            question_analyzer._question_to_dict(q) if hasattr(q, 'question_number') else q
+            for q in questions_result.get('board_explicit', [])
+        ]
+        board_q_count = len(questions)
 
         # Extract conclusions
         conclusion_analyzer = ConclusionAnalyzer(llm_client)
@@ -769,24 +756,15 @@ def _run_qc_unified(case_id: int, llm_client, get_all_case_entities) -> dict:
             conclusions_text=conclusions_text,
             all_entities=all_entities,
             code_provisions=provisions,
-            board_questions=board_questions,
-            analytical_questions=analytical_questions,
+            board_questions=questions,
             case_facts=facts_text,
             conclusion_items=(case.doc_metadata or {}).get('conclusion_items'),
-            # The Discussion is the source a Board-attributed analytical
-            # extension must quote.
-            case_discussion=discussion_text,
         )
-
-        # Flatten all conclusion types
-        conclusions = []
-        for c_type in ['board_explicit', 'analytical_extension', 'question_response', 'principle_synthesis']:
-            for c in conclusions_result.get(c_type, []):
-                c_dict = conclusion_analyzer._conclusion_to_dict(c) if hasattr(c, 'conclusion_number') else c
-                conclusions.append(c_dict)
-
-        board_c_count = len(conclusions_result.get('board_explicit', []))
-        logger.info(f"[Step4Synthesis] Extracted {board_c_count} Board + {len(conclusions) - board_c_count} analytical = {len(conclusions)} conclusions")
+        conclusions = [
+            conclusion_analyzer._conclusion_to_dict(c) if hasattr(c, 'conclusion_number') else c
+            for c in conclusions_result.get('board_explicit', [])
+        ]
+        board_c_count = len(conclusions)
 
         # Link Q to C
         linker = QuestionConclusionLinker(llm_client)

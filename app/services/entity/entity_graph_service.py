@@ -81,11 +81,13 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     g = load_case_graph(case_id)
 
     core_agent = URIRef("http://proethica.org/ontology/core#Agent")
+    existing_uris = {n.get('entity_uri') for n in nodes}
     for s in g.subjects(RDF.type, core_agent):
         lbl = g.value(s, RDFS.label)
         label = str(lbl) if lbl else str(s).rsplit('#', 1)[-1].replace('_', ' ')
         key = label.lower()
-        if key in label_to_node:
+        # A party and the role it holds may have identical display names.
+        if str(s) in existing_uris:
             continue
         node_id = f"agent_{str(s).rsplit('#', 1)[-1]}"
         nodes.append({
@@ -104,17 +106,21 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
             'temporal_marker': None,
             'entity_uri': str(s),
         })
-        label_to_node[key] = node_id
-        label_to_node[key.replace(' ', '_')] = node_id
+        label_to_node.setdefault(key, node_id)
+        label_to_node.setdefault(key.replace(' ', '_'), node_id)
 
     # Distinct individuals may have the same title. A single individual
     # can also appear in two categories, e.g. a state and a capability.
     # Preserve both views and use the relationship to choose its endpoint.
     by_label = {}
+    constraint_endpoints = {}
     for node in nodes:
         if node.get('entity_uri'):
             by_uri = by_label.setdefault(node['label'].lower(), {})
             by_uri.setdefault(node['entity_uri'], []).append(node)
+            if node.get('type') in ('canonical_decision_point', 'constraints'):
+                key = (node['type'], node['entity_uri'])
+                constraint_endpoints.setdefault(key, []).append(node['id'])
 
     # The committed graph has one appliesTo triple per individual. The
     # original provision can cite one or both of its categories.
@@ -147,13 +153,15 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         candidates = by_uri.get(str(term), [])
         if len(by_uri) > 1 and not candidates:
             return []
+        if len(candidates) == 1:
+            # A citation without a URI can share its label with the resource.
+            # Keep a committed edge on the resource regardless of query order.
+            return [candidates[0]['id']]
         if len(by_uri) == 1:
             # Older document rows can share the state IRI even when the
             # committed document has its own IRI and the same title.
             candidates = next(iter(by_uri.values()))
         if len(candidates) < 2:
-            if len(by_uri) > 1:
-                return [candidates[0]['id']]
             return [label_to_node.get(key)]
         typed = {n['type']: n['id'] for n in sorted(candidates, key=lambda n: n['db_id'])}
         if kind in typed:
@@ -168,9 +176,36 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
 
     existing = {(e['source'], e['target'], e['type']) for e in edges}
     added = 0
+
+    def add_edge(sid, tid, etype):
+        nonlocal added
+        key = (sid, tid, etype)
+        if not sid or not tid or sid == tid or key in existing:
+            return
+        existing.add(key)
+        edges.append({
+            'id': f'gedge_{added}',
+            'source': sid,
+            'target': tid,
+            'type': etype,
+            'weight': 1.0,
+        })
+        added += 1
+
     for s, p, o in g:
         ps = str(p)
         if not ps.startswith(_GRAPH_EDGE_NS) or not isinstance(o, URIRef):
+            continue
+        if ps == 'http://proethica.org/ontology/cases#involvesConstraint':
+            # The ontology labels a decision "DP3" while the reader uses its
+            # reviewed title. Match the two case URIs and preserve any focus
+            # edge that already displays the same constraint.
+            sources = constraint_endpoints.get(('canonical_decision_point', str(s)), ())
+            targets = constraint_endpoints.get(('constraints', str(o)), ())
+            if len(sources) == len(targets) == 1:
+                sid, tid = sources[0], targets[0]
+                if (sid, tid, 'focuses_on') not in existing and (sid, tid, 'involvesConstraint') not in existing:
+                    add_edge(sid, tid, 'involves_constraint')
             continue
         s_l = g.value(s, RDFS.label)
         o_l = g.value(o, RDFS.label)
@@ -180,18 +215,7 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         for sid in endpoints(s, s_l, source_types.get(etype)):
             provision = sid if etype == 'appliesTo' else None
             for tid in endpoints(o, o_l, target_types.get(etype), provision):
-                key = (sid, tid, etype)
-                if not sid or not tid or sid == tid or key in existing:
-                    continue
-                existing.add(key)
-                edges.append({
-                    'id': f'gedge_{added}',
-                    'source': sid,
-                    'target': tid,
-                    'type': etype,
-                    'weight': 1.0,
-                })
-                added += 1
+                add_edge(sid, tid, etype)
     return added
 
 
@@ -221,17 +245,53 @@ def _add_analysis_product_edges(case_id: int, entities: list, edges: list, label
         return (label_to_node.get(frag.replace('_', ' ').lower())
                 or label_to_node.get(frag.lower()))
 
+    # A decision may concern several entities, including a constraint or
+    # a state. Only resolve references within this case and category.
+    focus_types = {'obligations', 'constraints', 'principles', 'states'}
+    by_uri, by_label = {}, {}
+    for row in entities:
+        kind = row.extraction_type
+        if kind not in focus_types:
+            continue
+        target = f"{kind}_{row.id}"
+        if row.entity_uri:
+            by_uri.setdefault(row.entity_uri, []).append((kind, target))
+        if row.entity_label:
+            by_label.setdefault(row.entity_label.casefold(), []).append((kind, target))
+
+    def focus_targets(data):
+        refs = data.get('focus_references')
+        if not isinstance(refs, list) or not refs:
+            refs = [{'uri': data.get('obligation_uri'), 'label': data.get('obligation_label')}]
+        for ref in refs:
+            if not isinstance(ref, dict):
+                continue
+            uri, label = ref.get('uri'), ref.get('label')
+            if uri:
+                candidates = by_uri.get(uri, []) if isinstance(uri, str) else []
+            elif isinstance(label, str):
+                candidates = by_label.get(label.casefold(), [])
+            else:
+                continue
+            kind = ref.get('type')
+            matches = [node for category, node in candidates
+                       if kind is None or category.removesuffix('s') == kind]
+            if len(matches) == 1:
+                yield matches[0]
+
     existing = {(e['source'], e['target'], e['type']) for e in edges}
     added = 0
 
-    def add(src, ref, etype):
+    def add_target(src, tid, etype):
         nonlocal added
-        tid = node_for(ref)
         if tid and tid != src and (src, tid, etype) not in existing:
             existing.add((src, tid, etype))
             edges.append({'id': f"aedge_{added}", 'source': src, 'target': tid,
                           'type': etype, 'weight': 1.0})
             added += 1
+
+    def add(src, ref, etype):
+        add_target(src, node_for(ref), etype)
 
     for e in entities:
         rdf = e.rdf_json_ld if isinstance(e.rdf_json_ld, dict) else None
@@ -250,7 +310,8 @@ def _add_analysis_product_edges(case_id: int, entities: list, edges: list, label
             for q in rdf.get('addresses_questions') or []:
                 add(sid, q, 'addresses')
             add(sid, rdf.get('aligned_conclusion_uri'), 'aligned_with')
-            add(sid, rdf.get('obligation_label'), 'focuses_on')
+            for target in focus_targets(rdf):
+                add_target(sid, target, 'focuses_on')
             add(sid, rdf.get('role_label'), 'decided_by')
             for a in rdf.get('involved_action_uris') or []:
                 add(sid, a, 'involves')

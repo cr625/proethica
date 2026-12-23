@@ -1,34 +1,15 @@
+"""Extract Board conclusions from imported text, with an LLM fallback for parsing.
+
+Legacy categories and response parsers support historical extraction records.
 """
-Conclusion Analyzer - Flexible Two-Stage Design with Entity URIs
-
-Stage 1: Board Conclusions (Ground Truth)
-- First attempts to parse from imported text (no LLM needed)
-- Falls back to LLM extraction if parsing fails
-- Marks source as 'imported' vs 'llm_extracted'
-
-Stage 2: Analytical Conclusions (LLM-Generated)
-- Generates conclusions that add scholarly/pedagogical value
-- Based on ALL questions (Board + analytical)
-- Uses entity URIs for grounding
-
-Conclusion Types:
-- board_explicit: The Board's actual conclusions (ground truth)
-- analytical_extension: Extends Board's reasoning with additional analysis
-- question_response: Responds to analytical questions not addressed by Board
-- principle_synthesis: Synthesizes principle tensions into conclusions
-"""
-
 import json
 import re
-import time
 import logging
 from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass, field
 from enum import Enum
-from model_config import ModelConfig
 from app.utils.entity_prompt_utils import format_entities_compact, resolve_entity_labels_to_uris
 from app.utils.llm_json_utils import parse_json_response, parse_json_object
-import anthropic
 
 logger = logging.getLogger(__name__)
 
@@ -89,13 +70,7 @@ def attributes_to_board(text: str) -> bool:
 
 
 class ConclusionAnalyzer:
-    """
-    Analyzes Conclusions section with complete entity context.
-
-    Flexible two-stage analysis:
-    1. Load/Parse Board's explicit conclusions (try import first, then LLM)
-    2. Generate analytical conclusions that add value (always LLM)
-    """
+    """Extract only the Board’s conclusions and identify their source."""
 
     def __init__(self, llm_client=None):
         """Initialize analyzer."""
@@ -103,7 +78,6 @@ class ConclusionAnalyzer:
         self.last_prompt = None
         self.last_response = None
         self.stage1_source = None  # Track how Stage 1 was performed
-        self.analytical_failed = False  # Set True if analytical generation fails after retries
 
     def _llm_text(self, prompt: str, max_tokens: int, temperature: float = 0.1) -> str:
         """One completion through the provider protocol (default tier)."""
@@ -135,29 +109,9 @@ class ConclusionAnalyzer:
         conclusion_items: List[str] = None,
         case_discussion: str = "",
     ) -> Dict[str, Any]:
-        """
-        Full analytical extraction: Board conclusions + generated analytical conclusions.
+        """Return Board records in the existing response format.
 
-        Args:
-            conclusions_text: Raw conclusions section text
-            all_entities: Dict with all 9 entity types (with URIs)
-            code_provisions: Extracted code provisions
-            board_questions: Board's explicit questions
-            analytical_questions: Generated analytical questions (implicit, theoretical, etc.)
-            case_facts: Case facts for context
-            case_discussion: Discussion section text; with the conclusions text it is
-                the source a Board-attributed analytical extension must quote
-
-        Returns:
-            Dict with conclusion types as keys plus metadata:
-            {
-                'board_explicit': [...],
-                'analytical_extension': [...],
-                'question_response': [...],
-                'principle_synthesis': [...],
-                'stage1_source': 'imported' or 'llm_extracted',
-                'stage1_used_llm': bool
-            }
+        Keep empty legacy categories for callers that read archived responses.
         """
         result = {
             ConclusionType.BOARD_EXPLICIT.value: [],
@@ -176,26 +130,6 @@ class ConclusionAnalyzer:
         result[ConclusionType.BOARD_EXPLICIT.value] = board_conclusions
         result['stage1_source'] = source.value
         result['stage1_used_llm'] = (source == ConclusionSource.LLM_EXTRACTED)
-
-        if not board_conclusions:
-            logger.warning("No board conclusions found, proceeding with analytical generation anyway")
-
-        # Stage 2: Generate analytical conclusions (always LLM)
-        if self.llm_client:
-            board_source = "\n".join(t for t in (case_discussion or "", conclusions_text or "") if t)
-            analytical = self._generate_analytical_conclusions(
-                board_conclusions,
-                all_entities,
-                code_provisions,
-                board_questions or [],
-                analytical_questions or [],
-                case_facts,
-                board_source=board_source,
-            )
-
-            result[ConclusionType.ANALYTICAL_EXTENSION.value] = analytical.get('analytical_extension', [])
-            result[ConclusionType.QUESTION_RESPONSE.value] = analytical.get('question_response', [])
-            result[ConclusionType.PRINCIPLE_SYNTHESIS.value] = analytical.get('principle_synthesis', [])
 
         return result
 
@@ -586,103 +520,6 @@ class ConclusionAnalyzer:
         except Exception as e:
             logger.error(f"Error extracting board conclusions via LLM: {e}")
             return []
-
-    def _generate_analytical_conclusions(
-        self,
-        board_conclusions: List[EthicalConclusion],
-        all_entities: Dict[str, List],
-        code_provisions: List[Dict],
-        board_questions: List[Dict],
-        analytical_questions: List[Dict],
-        case_facts: str,
-        board_source: Optional[str] = None,
-    ) -> Dict[str, List[EthicalConclusion]]:
-        """Generate analytical conclusions in three focused LLM calls (one per category)."""
-        if not self.llm_client:
-            return {}
-
-        logger.info("Generating analytical conclusions via LLM (3 batches)")
-
-        result = {
-            'analytical_extension': [],
-            'question_response': [],
-            'principle_synthesis': []
-        }
-
-        batch_specs = [
-            (['analytical_extension'], "analytical extensions"),
-            (['question_response'], "question responses"),
-            (['principle_synthesis'], "principle synthesis"),
-        ]
-
-        for categories, desc in batch_specs:
-            prompt = self._create_analytical_prompt(
-                board_conclusions, all_entities, code_provisions,
-                board_questions, analytical_questions, case_facts,
-                categories=categories
-            )
-
-            label = f"ANALYTICAL ({'+'.join(categories)})"
-            if self.last_prompt:
-                self.last_prompt += f"\n\n--- {label} PROMPT ---\n" + prompt
-            else:
-                self.last_prompt = prompt
-
-            batch_result = self._call_analytical_batch(prompt, all_entities, desc,
-                                                       board_source=board_source)
-            for cat in categories:
-                result[cat] = batch_result.get(cat, [])
-
-        total = sum(len(v) for v in result.values())
-        logger.info(f"Generated {total} analytical conclusions across 3 batches")
-        return result
-
-    def _call_analytical_batch(
-        self,
-        prompt: str,
-        all_entities: Dict[str, List],
-        desc: str,
-        board_source: Optional[str] = None,
-    ) -> Dict[str, List[EthicalConclusion]]:
-        """Execute a single analytical conclusion batch with retries."""
-        max_retries = 3
-        last_error = None
-        for attempt in range(max_retries):
-            try:
-                from app.utils.llm_utils import streaming_completion
-                response_text = streaming_completion(
-                    self.llm_client,
-                    model=ModelConfig.get_claude_model("default"),
-                    max_tokens=10000,
-                    prompt=prompt,
-                    temperature=0.3,
-                )
-                logger.info(f"Batch '{desc}' response length: {len(response_text)} chars")
-                if self.last_response:
-                    self.last_response += f"\n\n--- ANALYTICAL RESPONSE ({desc}) ---\n" + response_text
-                else:
-                    self.last_response = response_text
-
-                analytical = self._parse_analytical_conclusions_response(
-                    response_text, all_entities, board_source=board_source)
-
-                total = sum(len(v) for v in analytical.values())
-                logger.info(f"Batch '{desc}': {total} conclusions")
-                return analytical
-
-            except (anthropic.APIConnectionError, anthropic.APITimeoutError, ConnectionError, ValueError) as e:  # ValueError = strict-parse failure on a malformed response: retryable nondeterminism
-                last_error = e
-                wait = 2 ** (attempt + 1)
-                logger.warning(f"Analytical batch '{desc}' attempt {attempt + 1}/{max_retries} failed: {e}. Retrying in {wait}s...")
-                time.sleep(wait)
-            except Exception as e:
-                logger.error(f"Analytical batch '{desc}' failed (non-retryable): {e}")
-                self.analytical_failed = True
-                return {}
-
-        logger.error(f"Analytical batch '{desc}' failed after {max_retries} retries: {last_error}")
-        self.analytical_failed = True
-        return {}
 
     def _create_board_extraction_prompt(
         self,

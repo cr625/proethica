@@ -79,3 +79,143 @@ def test_state_and_capability_share_iri(monkeypatch, reverse, both):
     if both:
         expected.add(('code_provision_reference_3', 'appliesTo', 'capabilities_2'))
     assert {(e['source'], e['type'], e['target']) for e in edges} == expected
+
+
+def test_party_and_role_can_have_the_same_title(monkeypatch):
+    from rdflib import RDF
+
+    case = Namespace('http://proethica.org/ontology/case/12#')
+    core = Namespace('http://proethica.org/ontology/core#')
+    graph = Graph()
+    title = 'County Commission'
+    agent, role = case.Agent_County_Commission, case.County_Commission_Decision_Maker
+    graph.add((agent, RDF.type, core.Agent))
+    graph.add((agent, core.hasRole, role))
+    for uri in (agent, role):
+        graph.add((uri, RDFS.label, Literal(title)))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [dict(id='role', label=title, entity_uri=str(role))]
+    edges = []
+    lookup = {title.lower(): 'role'}
+    assert _add_committed_graph_edges(12, nodes, edges, lookup) == 1
+    assert len(nodes) == 2
+    assert lookup[title.lower()] == 'role'
+    assert nodes[1]['entity_uri'] == str(agent)
+    assert (edges[0]['source'], edges[0]['type'], edges[0]['target']) == (
+        nodes[1]['id'], 'hasRole', 'role')
+    assert _add_committed_graph_edges(12, nodes, edges, lookup) == 0
+    assert len(nodes) == 2
+
+
+@pytest.mark.parametrize('reverse', [False, True])
+def test_resource_uri_takes_priority_over_same_title_citation(monkeypatch, reverse):
+    case = Namespace('http://proethica.org/ontology/case/8#')
+    core = Namespace('http://proethica.org/ontology/core#')
+    graph = Graph()
+    resource, board = case['BER_Case_22-5'], case.Agent_Board
+    title = 'BER Case 22-5'
+    graph.add((resource, RDFS.label, Literal(title)))
+    graph.add((board, RDFS.label, Literal('Board')))
+    graph.add((resource, core.citedByAgent, board))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [
+        dict(id='resource', label=title, entity_uri=str(resource)),
+        dict(id='citation', label=title, entity_uri=''),
+        dict(id='board', label='Board', entity_uri=str(board)),
+    ]
+    if reverse:
+        nodes.reverse()
+    lookup = {n['label'].lower(): n['id'] for n in nodes}
+    edges = []
+    assert _add_committed_graph_edges(8, nodes, edges, lookup) == 1
+    assert (edges[0]['source'], edges[0]['target']) == ('resource', 'board')
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_decision_focus_uses_identifiers_and_distinguishes_categories(reverse):
+    from types import SimpleNamespace
+    from app.services.entity.entity_graph_service import _add_analysis_product_edges
+
+    base = 'http://proethica.org/ontology/case/9#'
+
+    def row(i, kind, label, uri, **data):
+        return SimpleNamespace(id=i, extraction_type=kind, entity_label=label,
+                               entity_uri=base + uri, rdf_json_ld=data)
+
+    def decision(i, **data):
+        return row(i, 'canonical_decision_point', str(i), f'DP{i}', **data)
+
+    rows = [
+        row(1, 'obligations', 'Safety', 'Duty'),
+        row(2, 'principles', 'Safety', 'Principle'),
+        row(3, 'constraints', 'Disclosure limit', 'Limit'),
+        row(4, 'states', 'No waiting period', 'State'),
+        row(5, 'obligations', 'Competence', 'Competence'),
+        decision(6, obligation_label='Safety and competence', obligation_uri=base + 'Duty'),
+        decision(7, obligation_label='Competence'),
+        decision(8, obligation_label='Safety'),
+        decision(9, obligation_label='Competence', obligation_uri=base + 'Missing'),
+        decision(10, focus_references=[
+            dict(type='principle', uri=base + 'Principle'),
+            dict(type='constraint', uri=base + 'Limit'),
+            dict(type='constraint', uri=base + 'Limit'),
+            dict(type='obligation', uri=base + 'State'),
+        ]),
+        decision(11, focus_references=[dict(type='state', uri=base + 'State')]),
+    ]
+    if reverse:
+        rows.reverse()
+    edges = []
+    assert _add_analysis_product_edges(9, rows, edges, {}) == 5
+    assert {(e['source'], e['target']) for e in edges if e['type'] == 'focuses_on'} == {
+        ('canonical_decision_point_6', 'obligations_1'),
+        ('canonical_decision_point_7', 'obligations_5'),
+        ('canonical_decision_point_10', 'principles_2'),
+        ('canonical_decision_point_10', 'constraints_3'),
+        ('canonical_decision_point_11', 'states_4'),
+    }
+
+
+@pytest.mark.parametrize('existing_type', [None, 'focuses_on', 'involves_constraint', 'involvesConstraint'])
+def test_committed_constraint_uses_case_uris_once(monkeypatch, existing_type):
+    case = Namespace('http://proethica.org/ontology/case/20#')
+    predicates = Namespace('http://proethica.org/ontology/cases#')
+    graph = Graph()
+    graph.add((case.DP3, RDFS.label, Literal('DP3')))
+    graph.add((case.Limit, RDFS.label, Literal('Limit')))
+    graph.add((case.DP3, predicates.involvesConstraint, case.Limit))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [
+        dict(id='decision', type='canonical_decision_point', label='Competition', entity_uri=str(case.DP3)),
+        dict(id='other', type='canonical_decision_point', label='DP3', entity_uri=str(case.DP4)),
+        dict(id='constraint', type='constraints', label='Limit', entity_uri=str(case.Limit)),
+        dict(id='duty', type='obligations', label='Limit', entity_uri=str(case.Other)),
+    ]
+    lookup = {n['label'].lower(): n['id'] for n in nodes}
+    edges = []
+    if existing_type:
+        edges.append(dict(source='decision', target='constraint', type=existing_type))
+    assert _add_committed_graph_edges(20, nodes, edges, lookup) == int(existing_type is None)
+    assert [(e['source'], e['target'], e['type']) for e in edges] == [
+        ('decision', 'constraint', existing_type or 'involves_constraint')
+    ]
+
+
+def test_constraint_skips_missing_ambiguous_and_mistyped_targets(monkeypatch):
+    case = Namespace('http://proethica.org/ontology/case/9#')
+    predicates = Namespace('http://proethica.org/ontology/cases#')
+    graph = Graph()
+    graph.add((case.DP4, RDFS.label, Literal('DP4')))
+    for target in [case.Absent, case.Duplicate, case.Standard]:
+        graph.add((target, RDFS.label, Literal('Limit')))
+        graph.add((case.DP4, predicates.involvesConstraint, target))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [
+        dict(id='dp', type='canonical_decision_point', label='DP4', entity_uri=str(case.DP4)),
+        dict(id='state', type='states', label='Limit', entity_uri=str(case.Standard)),
+        dict(id='c1', type='constraints', label='Limit', entity_uri=str(case.Duplicate)),
+        dict(id='c2', type='constraints', label='Limit', entity_uri=str(case.Duplicate)),
+    ]
+    edges = []
+    assert _add_committed_graph_edges(9, nodes, edges, {'dp4': 'dp', 'limit': 'c1'}) == 0
+    assert not edges

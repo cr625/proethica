@@ -8,6 +8,7 @@ import logging
 from datetime import datetime
 
 from flask import request, jsonify
+from flask_login import login_required
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.utils.environment_auth import auth_required_for_llm, auth_required_for_write
@@ -230,6 +231,7 @@ def register_entity_mgmt_routes(bp):
         })
 
     @bp.route('/case/<int:case_id>/step4_prompts')
+    @login_required
     def get_step4_prompts(case_id):
         """API endpoint returning Step 4 extraction prompts for provenance display."""
         try:
@@ -304,6 +306,7 @@ def register_entity_mgmt_routes(bp):
             }), 500
 
     @bp.route('/case/<int:case_id>/get_saved_step4_prompt')
+    @login_required
     def get_saved_step4_prompt(case_id):
         """Get saved prompt/response for a specific step4 task."""
         try:

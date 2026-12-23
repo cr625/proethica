@@ -7,12 +7,8 @@
             <h5 class="mb-0"><i class="bi bi-arrow-right-circle"></i> Synthesis Reasoning Flow</h5>
             <small class="text-muted" id="flow-node-count"></small>
         </div>
-        {{ generated_link('graph') }}
     </div>
     <div class="card-body">
-        {% if show_generated and has_generated %}
-        <p class="small text-muted">ProEthica generated the additional questions and answers for research. A link to a Board conclusion indicates a related finding.</p>
-        {% endif %}
         <!-- Graph Controls -->
         <div class="mb-3 d-flex flex-wrap gap-2 align-items-center">
             <button id="reset-graph" class="btn btn-sm btn-outline-secondary">
@@ -64,8 +60,8 @@
                     <strong>Nodes:</strong>
                     <div class="d-flex flex-wrap gap-2 mt-1">
                         <span><span class="badge" style="background-color: #495057;">&#9632;</span> Provision (e.g., I.1.)</span>
-                        <span><span class="badge" style="background-color: #0dcaf0; color: #212529;">&#9670;</span> Board question{% if show_generated %} · Generated questions (Impl = implicit, Tens = principle tension, Theo = theoretical, CF = counterfactual){% endif %}</span>
-                        <span><span class="badge" style="background-color: #198754;">&#9644;</span> Board conclusion{% if show_generated %} · Generated conclusions (Resp = question response, Ext = analytical extension, Synth = principle synthesis){% endif %}</span>
+                        <span><span class="badge" style="background-color: #0dcaf0; color: #212529;">&#9670;</span> Board question</span>
+                        <span><span class="badge" style="background-color: #198754;">&#9644;</span> Board conclusion</span>
                         <span><span class="badge" style="background-color: #1d4ed8;">&#9644;</span> Entity (hidden by default)</span>
                     </div>
                 </div>
@@ -73,7 +69,7 @@
                     <strong>Edges:</strong>
                     <div class="d-flex flex-wrap gap-2 mt-1">
                         <span><span class="badge" style="background-color: #495057;">&rarr;</span> informs</span>
-                        <span><span class="badge" style="background-color: #0dcaf0; color: #212529;">&rarr;</span> answered by{% if show_generated %} or related to{% endif %}</span>
+                        <span><span class="badge" style="background-color: #0dcaf0; color: #212529;">&rarr;</span> answered by</span>
                         <span><span class="badge" style="background-color: #1d4ed8;">&rarr;</span> applies to</span>
                     </div>
                 </div>

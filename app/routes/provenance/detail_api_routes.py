@@ -7,6 +7,7 @@ from datetime import datetime
 
 logger = logging.getLogger(__name__)
 
+from flask_login import current_user
 from app.models import db
 from app.models.provenance import (
     ProvenanceAgent, ProvenanceActivity, ProvenanceEntity,
@@ -18,6 +19,15 @@ from app.models.extraction_prompt import ExtractionPrompt
 from app.models.temporary_rdf_storage import TemporaryRDFStorage
 from app.services.provenance_service import get_provenance_service
 from app.utils.environment_auth import auth_optional
+
+
+def _research_record(entity):
+    return (entity.entity_type in {'extracted_questions', 'extracted_conclusions',
+                                   'decision_synthesis_results', 'rich_analysis_results',
+                                   'narrative_construction_results', 'transformation_classification'}
+            or (entity.entity_name or '').startswith((
+                'questions_extraction_', 'conclusions_extraction_', 'rich_analysis_',
+                'transformation_', 'phase3_', 'phase4_')))
 
 
 def register_detail_api_routes(bp):
@@ -77,6 +87,9 @@ def register_detail_api_routes(bp):
             }
         
             # Add preview of content based on type
+            if not current_user.is_authenticated and _research_record(entity):
+                entity_list.append(entity_data)
+                continue
             if entity.entity_type == 'prompt':
                 entity_data['preview'] = entity.content[:200] + '...' if len(entity.content) > 200 else entity.content
             elif entity.entity_type == 'response':
@@ -117,6 +130,8 @@ def register_detail_api_routes(bp):
     def get_entity_details(entity_id):
         """Get detailed information about a specific entity."""
         entity = ProvenanceEntity.query.get_or_404(entity_id)
+        if not current_user.is_authenticated and _research_record(entity):
+            return jsonify(error='Sign in to inspect the extraction record.'), 403
     
         # Get derivations
         derived_from = ProvenanceDerivation.query.filter_by(

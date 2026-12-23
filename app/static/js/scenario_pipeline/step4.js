@@ -1560,7 +1560,7 @@ function updatePhaseIndicator(currentTask) {
 
 // Load saved prompts on page load
 document.addEventListener('DOMContentLoaded', function() {
-    loadSavedPrompts();
+    if (window.STEP4.canReadPrompts) loadSavedPrompts();
     loadPhase3Results();
     loadPhase4Results();
 });
@@ -1669,7 +1669,7 @@ function loadPhase3Results() {
                                     <strong>${dp.focus_id || 'DP' + (i+1)}: ${escapeHtml(dp.description || '')}</strong>
                                     <br><small class="text-muted">${escapeHtml(dp.decision_question || '')}</small>
                                 </div>
-                                <span class="badge ${alignBadge}">${alignScore}% aligned</span>
+                                ${dp.aligned_question_uri ? `<span class="badge ${alignBadge}">${alignScore}% aligned</span>` : ''}
                             </div>
                             ${dp.toulmin ? `
                                 <div class="mt-2 small">

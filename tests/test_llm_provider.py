@@ -620,7 +620,8 @@ class TestStep4AnalyzersOnOpenAI:
         analyzer = QuestionAnalyzer(
             llm_client=OpenAIProvider(model="gpt-4o", client=client))
         assert analyzer._llm_text("p", max_tokens=4000) == "questions text"
-        assert analyzer.analytical_failed is False
+        assert len(client.create_calls) == 1
+        assert client.create_calls[0]["messages"][-1] == {"role": "user", "content": "p"}
 
 
 class TestWaveHStreamingSitesOnOpenAI:

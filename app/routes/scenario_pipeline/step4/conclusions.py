@@ -39,7 +39,6 @@ def register_conclusion_routes(bp, get_all_case_entities):
     def extract_conclusions_individual(case_id):
         """
         Extract board conclusions individually (Part B - conclusions only).
-        Now includes analytical conclusion generation.
         Returns prompt and response for UI display.
         """
         try:
@@ -240,14 +239,10 @@ def register_conclusion_routes(bp, get_all_case_entities):
             source_note = "(from import)" if stage1_source == 'imported' else "(LLM extracted)"
             status_messages = [
                 # Input context from 2B
-                f"Input: {len(board_questions)} Board questions, {len(analytical_questions)} analytical questions",
+                f"Input: {len(board_questions)} Board questions",
                 f"Input: {len(provisions)} code provisions, {sum(len(e) for e in all_entities.values())} entities",
                 # Stage 1 results
                 f"Stage 1 - Board Conclusions: {len(board_conclusions)} {source_note}",
-                # Stage 2 results
-                f"Stage 2 - Analytical Extensions: {len(analytical_extension)}",
-                f"Stage 2 - Question Responses: {len(question_response)}",
-                f"Stage 2 - Principle Syntheses: {len(principle_synthesis)}",
                 # Grounding summary
                 f"Entity Grounding: {total_grounded} mentions ({grounding_totals['exact']} exact, {grounding_totals['partial']} partial)"
             ]
@@ -255,7 +250,7 @@ def register_conclusion_routes(bp, get_all_case_entities):
             # Add warning if no questions from 2B
             warnings = []
             if not board_questions and not analytical_questions:
-                warnings.append("No questions found from Step 2B - run question extraction first for better analytical conclusions")
+                warnings.append("Extract the Board questions before linking them to conclusions.")
 
             return jsonify({
                 'success': True,
@@ -307,7 +302,6 @@ def register_conclusion_routes(bp, get_all_case_entities):
     def extract_conclusions_streaming(case_id):
         """
         Extract board conclusions with SSE streaming for real-time progress.
-        Now includes analytical conclusion generation (extensions, question responses, etc.)
         """
         import json
 
@@ -371,7 +365,7 @@ def register_conclusion_routes(bp, get_all_case_entities):
                 yield sse_msg({
                     'stage': 'QUESTIONS_LOADED',
                     'progress': 25,
-                    'messages': [f'Loaded {len(board_questions)} board questions, {len(analytical_questions)} analytical questions']
+                    'messages': [f'Loaded {len(board_questions)} board questions']
                 })
 
                 # Load provisions
@@ -419,14 +413,6 @@ def register_conclusion_routes(bp, get_all_case_entities):
                 else:
                     stage1_msg = f"Parsed {len(board_conclusions)} Board conclusions from imported text (no LLM needed)"
                 yield sse_msg({'stage': 'BOARD_EXTRACTED', 'progress': 50, 'messages': [stage1_msg]})
-
-                # STAGE 2: Report analytical conclusions
-                yield sse_msg({'stage': 'ANALYTICAL_GENERATED', 'progress': 55, 'messages': [
-                    f'Stage 2: Generated analytical conclusions:',
-                    f'  - {len(analytical_extension)} analytical extensions',
-                    f'  - {len(question_response)} question responses',
-                    f'  - {len(principle_synthesis)} principle syntheses'
-                ]})
 
                 # Ground entity references in all conclusions
                 yield sse_msg({'stage': 'GROUNDING', 'progress': 60, 'messages': ['Grounding entity references in conclusions...']})
@@ -566,18 +552,14 @@ def register_conclusion_routes(bp, get_all_case_entities):
                 source_note = "(from import)" if stage1_source == 'imported' else "(LLM extracted)"
                 warnings = []
                 if not board_questions and not analytical_questions:
-                    warnings.append("No questions found from Step 2B - run question extraction first for better analytical conclusions")
+                    warnings.append("Extract the Board questions before linking them to conclusions.")
 
                 status_messages = [
                     # Input context from 2B
-                    f"Input: {len(board_questions)} Board questions, {len(analytical_questions)} analytical questions",
+                    f"Input: {len(board_questions)} Board questions",
                     f"Input: {len(provisions)} code provisions, {entity_count} entities",
                     # Stage 1 results
                     f"Stage 1 - Board Conclusions: {len(board_conclusions)} {source_note}",
-                    # Stage 2 results
-                    f"Stage 2 - Analytical Extensions: {len(analytical_extension)}",
-                    f"Stage 2 - Question Responses: {len(question_response)}",
-                    f"Stage 2 - Principle Syntheses: {len(principle_synthesis)}",
                     # Grounding summary
                     f"Entity Grounding: {total_mentions} mentions ({grounding_stats_total['exact']} exact, {grounding_stats_total['partial']} partial)"
                 ]

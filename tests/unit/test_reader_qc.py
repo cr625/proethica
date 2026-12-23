@@ -20,10 +20,9 @@ def test_explicit_origin_precedes_legacy_number():
     assert not is_board_record(None, None, "Q")
 
 
-def test_signed_out_endpoints_ignore_requests_for_generated_records(monkeypatch):
+def test_graph_endpoints_ignore_legacy_research_parameters(monkeypatch):
     app = Flask(__name__)
     qc_extraction.register_qc_routes(app)
-    monkeypatch.setattr(qc_extraction, "current_user", SimpleNamespace(is_authenticated=False))
     def record(case_id, *, board_only, **kwargs):
         return {"board_only": board_only}
     monkeypatch.setattr(qc_extraction, "build_entity_graph", record)
@@ -105,3 +104,44 @@ def test_reader_preserves_findings_and_analysis_and_filters_generated_references
         assert text in reader and text in research
     for text in ("Generated question", "Generated answer", "Generated reference", "Separate question", "qc-sub-toggle"):
         assert text not in reader and text in research
+
+
+def test_saved_narrative_uses_current_board_and_decision_records():
+    from app.services.reviewed_choices import _reader_narrative
+
+    conclusions = [{'label': 'Conclusion_1', 'text': 'Board', 'uri': 'case-8#Conclusion_1'}]
+    data = _reader_narrative({
+        'narrative_elements': {
+            'resolution': {'summary': 'Generated', 'conclusions': [{'text': 'Generated'}]},
+            'decision_moments': [{'decision_id': 'DP1', 'question': 'Reviewed decision'}]},
+        'timeline': {'events': [
+            {'event_uri': 'board_resolution', 'entity_labels': ['Conclusion_101']},
+            {'event_type': 'decision', 'event_label': 'DP1', 'description': 'Generated'}]},
+        'scenario_seeds': {'opening_context': 'Original', 'branches': [{'question': 'Generated'}]},
+        'llm_traces': [{'response': 'Generated'}]}, conclusions)
+    assert 'Generated' not in str(data)
+    assert data['narrative_elements']['resolution']['summary'] == 'Board'
+    assert data['timeline']['events'][0]['entity_labels'] == ['Conclusion_1']
+    assert data['timeline']['events'][1]['description'] == 'Reviewed decision'
+    assert data['scenario_seeds']['opening_context'] == 'Original'
+
+
+def test_imported_board_records_do_not_trigger_generation(monkeypatch):
+    from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer
+    from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
+
+    def unexpected_call(*args, **kwargs):
+        raise AssertionError('No request is needed for imported Board text')
+
+    qa, ca = QuestionAnalyzer(object()), ConclusionAnalyzer(object())
+    for analyzer in (qa, ca):
+        monkeypatch.setattr(analyzer, '_llm_text', unexpected_call)
+    questions = ['Was it ethical for A to sign the report?']
+    conclusions = ['It was not ethical for A to sign the report.']
+    q = qa.extract_questions_with_analysis('', {}, questions_list=questions)
+    c = ca.extract_conclusions_with_analysis('', {}, conclusion_items=conclusions)
+    assert [item.question_text for item in q['board_explicit']] == questions
+    assert [item.conclusion_text for item in c['board_explicit']] == conclusions
+    for result in (q, c):
+        assert [key for key, items in result.items() if isinstance(items, list) and items] == ['board_explicit']
+        assert result['stage1_used_llm'] is False

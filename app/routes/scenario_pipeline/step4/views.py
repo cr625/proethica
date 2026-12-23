@@ -11,7 +11,6 @@ import re
 from typing import Dict, List
 
 from flask import render_template, request, jsonify, redirect, url_for, session as flask_session, current_app
-from flask_login import current_user
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.services.step4_synthesis.precedents import CITATION_TREATMENTS
@@ -59,13 +58,13 @@ def register_view_routes(bp):
             phase4_data = None
             if phase4_prompt and phase4_prompt.raw_response:
                 try:
-                    from app.services.reviewed_choices import narrative_for_display
-                    phase4_data = narrative_for_display(phase4_prompt)
+                    from app.services.reviewed_choices import reader_narrative
+                    phase4_data = reader_narrative(phase4_prompt)
                 except (json.JSONDecodeError, TypeError):
                     pass
 
             pipeline_status = PipelineStatusService.get_step_status(case_id)
-            phase2_entities = _load_phase2_entity_summaries(case_id, board_only=not current_user.is_authenticated)
+            phase2_entities = _load_phase2_entity_summaries(case_id, board_only=True)
 
             return render_template(
                 'scenario_pipeline/step4.html',
@@ -89,7 +88,7 @@ def register_view_routes(bp):
     @auth_optional
     def step4_phase2_entities_json(case_id):
         """Return Phase 2 entity summaries as JSON for live card refresh during SSE synthesis."""
-        return jsonify(_load_phase2_entity_summaries(case_id, board_only=not current_user.is_authenticated))
+        return jsonify(_load_phase2_entity_summaries(case_id, board_only=True))
 
     @bp.route('/case/<int:case_id>/step4/entities')
     @auth_optional
@@ -98,7 +97,7 @@ def register_view_routes(bp):
         try:
             case = Document.query.get_or_404(case_id)
 
-            phase_groups = _build_step4_entity_groups(case_id, board_only=not current_user.is_authenticated)
+            phase_groups = _build_step4_entity_groups(case_id, board_only=True)
             synthesis_status = get_synthesis_status(case_id)
             pipeline_status = PipelineStatusService.get_step_status(case_id)
             narrative_data = _load_narrative_for_review(case_id)
@@ -167,24 +166,8 @@ def register_view_routes(bp):
 
     @bp.route('/case/<int:case_id>/step4/decision_points')
     def step4_decision_points(case_id):
-        """Display Step 4E: Decision Point Composition page."""
-        try:
-            case = Document.query.get_or_404(case_id)
-            pipeline_status = PipelineStatusService.get_step_status(case_id)
-
-            return render_template(
-                'scenario_pipeline/step4_decision_points.html',
-                case=case,
-                current_step=4,
-                step_title='Step 4E: Decision Points',
-                prev_step_url=f"/scenario_pipeline/case/{case_id}/step4",
-                next_step_url=f"/scenario_pipeline/case/{case_id}/step4/arguments",
-                next_step_name='Part F: Arguments',
-                pipeline_status=pipeline_status
-            )
-        except Exception as e:
-            logger.error(f"Error displaying Step 4E for case {case_id}: {e}")
-            raise
+        """Use the decision tab that replaced the standalone template."""
+        return redirect(url_for('step4.step4_review', case_id=case_id, _anchor='decisionpoints'))
 
     @bp.route('/case/<int:case_id>/step4/arguments')
     def step4_arguments(case_id):
@@ -546,25 +529,22 @@ def register_view_routes(bp):
 
             # Limit the reader's Flow payload only after computing the full
             # extraction inventory. Never drop a Board answer for a missing link.
-            research = current_user.is_authenticated and request.args.get('research') == '1'
-            has_generated = current_user.is_authenticated and any(not r['is_board'] for r in questions + conclusions)
-            if not research:
-                questions = [q for q in questions if q['is_board']]
-                conclusions = [c for c in conclusions if c['is_board']]
-                visible = {str(q['rdf_json_ld'].get('questionNumber')) for q in questions}
-                for item in conclusions:
-                    rdf = item['rdf_json_ld']
-                    item['rdf_json_ld'] = dict(rdf, answersQuestions=[
-                        n for n in rdf.get('answersQuestions') or [] if str(n) in visible
-                    ])
-                # The popover index is serialized separately from the Flow data.
-                board_uris = {r['entity_uri'] for r in questions + conclusions if r['entity_uri']}
-                entity_lookup = {
-                    uri: entry for uri, entry in entity_lookup.items()
-                    if entry.get('extraction_type') not in {
-                        'ethical_question', 'ethical_conclusion', 'question_emergence', 'resolution_pattern'
-                    } or entry.get('uri') in board_uris
-                }
+            questions = [q for q in questions if q['is_board']]
+            conclusions = [c for c in conclusions if c['is_board']]
+            visible = {str(q['rdf_json_ld'].get('questionNumber')) for q in questions}
+            for item in conclusions:
+                rdf = item['rdf_json_ld']
+                item['rdf_json_ld'] = dict(rdf, answersQuestions=[
+                    n for n in rdf.get('answersQuestions') or [] if str(n) in visible
+                ])
+            # The popover index is serialized separately from the Flow data.
+            board_uris = {r['entity_uri'] for r in questions + conclusions if r['entity_uri']}
+            entity_lookup = {
+                uri: entry for uri, entry in entity_lookup.items()
+                if entry.get('extraction_type') not in {
+                    'ethical_question', 'ethical_conclusion', 'question_emergence', 'resolution_pattern'
+                } or entry.get('uri') in board_uris
+            }
 
             # Provisions empty-state note: distinguish a historical-code case (whose
             # citations cannot map to the current NSPE Code) from a modern case that simply
@@ -606,8 +586,6 @@ def register_view_routes(bp):
                 'provisions_json': provisions,
                 'questions': questions_objs,
                 'questions_json': questions,
-                'show_generated': research,
-                'has_generated': has_generated,
                 'conclusions': conclusions_objs,
                 'conclusions_json': conclusions,
                 'all_entities': all_entities,

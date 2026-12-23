@@ -16,15 +16,6 @@
 
 {% block step_content %}
 
-{% macro generated_link(tab) %}
-    {% if show_pipeline_nav and has_generated and not print_mode %}
-    <a class="btn btn-sm btn-outline-secondary" data-generated-link
-       href="{{ url_for('step4.step4_review', case_id=case.id, research=none if show_generated else '1', _anchor=tab) }}">
-        {{ 'Hide Generated Q&A' if show_generated else 'Show Generated Q&A' }}
-    </a>
-    {% endif %}
-{% endmacro %}
-
 {% macro view_extraction_link(section) %}
     {% if show_pipeline_nav %}
     <a href="{{ url_for('step4.step4_synthesis', case_id=case.id, _anchor=section) }}" class="btn btn-sm btn-outline-secondary">
@@ -176,7 +167,7 @@
 window.STEP4_CASE_ID = {{ case.id }};
 
 window.STEP4_FLOW_DATA = {
-    boardOnly: {{ (not show_generated) | tojson }},
+    boardOnly: true,
     provisions: {{ provisions_json | tojson | safe }},
     questions: {{ questions_json | tojson | safe }},
     conclusions: {{ conclusions_json | tojson | safe }}

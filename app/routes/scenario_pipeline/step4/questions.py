@@ -4,7 +4,6 @@ Step 4 Question Extraction Routes
 Handles ethical question extraction with entity grounding:
 - Individual question extraction (non-streaming)
 - Streaming question extraction with real-time progress
-- Analytical question generation (implicit, principle tensions, etc.)
 """
 
 import logging
@@ -177,7 +176,6 @@ def register_question_routes(bp, get_all_case_entities):
     def extract_questions_streaming(case_id):
         """
         Extract ethical questions with SSE streaming for real-time progress.
-        Now includes analytical question generation (implicit, principle tensions, etc.)
         """
         import json
 
@@ -265,8 +263,6 @@ def register_question_routes(bp, get_all_case_entities):
                     stage1_msg = f"Parsed {len(board_questions)} Board questions from imported text (no LLM needed)"
                 yield sse_msg({'stage': 'BOARD_EXTRACTED', 'progress': 50, 'messages': [stage1_msg]})
 
-                # STAGE 2: Generate analytical questions
-                yield sse_msg({'stage': 'GENERATING_ANALYTICAL', 'progress': 55, 'messages': ['Stage 2: Generating analytical questions...']})
 
                 implicit = all_questions.get('implicit', [])
                 principle_tension = all_questions.get('principle_tension', [])
@@ -274,14 +270,6 @@ def register_question_routes(bp, get_all_case_entities):
                 counterfactual = all_questions.get('counterfactual', [])
 
                 analytical_count = len(implicit) + len(principle_tension) + len(theoretical) + len(counterfactual)
-                yield sse_msg({'stage': 'ANALYTICAL_GENERATED', 'progress': 70, 'messages': [
-                    f'Generated {analytical_count} analytical questions:',
-                    f'  - {len(implicit)} implicit questions',
-                    f'  - {len(principle_tension)} principle tensions',
-                    f'  - {len(theoretical)} theoretical framings',
-                    f'  - {len(counterfactual)} counterfactual questions'
-                ]})
-
                 # Ground entity references in all questions
                 yield sse_msg({'stage': 'GROUNDING', 'progress': 72, 'messages': ['Grounding entity references in questions...']})
 
@@ -423,11 +411,6 @@ def register_question_routes(bp, get_all_case_entities):
                     f"Input: {len(provisions)} code provisions, {entity_count} entities",
                     # Stage 1 results
                     f"Stage 1 - Board Questions: {len(board_questions)} {source_note}",
-                    # Stage 2 results
-                    f"Stage 2 - Implicit Questions: {len(implicit)}",
-                    f"Stage 2 - Principle Tensions: {len(principle_tension)}",
-                    f"Stage 2 - Theoretical Framings: {len(theoretical)}",
-                    f"Stage 2 - Counterfactual Questions: {len(counterfactual)}",
                     # Grounding summary
                     f"Entity Grounding: {total_mentions} mentions ({grounding_stats_total['exact']} exact, {grounding_stats_total['partial']} partial)"
                 ]
