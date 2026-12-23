@@ -1,0 +1,103 @@
+{
+  "case_id": "6",
+  "ber": "24-3",
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "actor": "Engineer A",
+  "introduction": "You recently joined City D as Assistant City Engineer. Engineer B, who owns a local firm, suspects the City has excluded competitors by giving work to Firms X and Z without soliciting qualifications.",
+  "decisions": [
+    {
+      "title": "A complaint about awards",
+      "context": "B has described a pattern of awards. You have yet to see the contract records.",
+      "role": "http://proethica.org/ontology/case/6#Engineer_A_Assistant_City_Engineer",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Violation Reporting",
+          "uri": "http://proethica.org/ontology/case/6#Violation_Reporting"
+        },
+        {
+          "sequence": 8,
+          "label": "Compliance Investigation",
+          "uri": "http://proethica.org/ontology/case/6#Compliance_Investigation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "commits to investigating"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "How will you assess B’s concern?",
+      "options": [
+        "Review the original solicitations, extensions and individual awards.",
+        "Leave the matter with B without investigating the awards."
+      ],
+      "outcome": "A investigated. X worked under a valid contract and the first three Z awards followed a competitive process.",
+      "assessment": "The Board approved the investigation both as a response to B and as a way to learn the City’s procedures."
+    },
+    {
+      "title": "A refusal to correct the practice",
+      "context": "The last two Z awards exceeded the threshold for council authorization and a request for qualifications. The City Engineer acknowledges the problem but cites convenience.",
+      "role": "http://proethica.org/ontology/case/6#Engineer_A_Assistant_City_Engineer",
+      "timeline": [
+        {
+          "sequence": 11,
+          "label": "Findings Reporting",
+          "uri": "http://proethica.org/ontology/case/6#Findings_Reporting"
+        },
+        {
+          "sequence": 12,
+          "label": "Corrective Action Refusal",
+          "uri": "http://proethica.org/ontology/case/6#Corrective_Action_Refusal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "dismisses the need"
+        }
+      ],
+      "links": [
+        "DP3"
+      ],
+      "question": "Do you let the matter rest with your supervisor?",
+      "options": [
+        "Accept the City Engineer’s response.",
+        "Pursue correction through City channels and check any reporting obligations."
+      ],
+      "outcome": "A recommended improvements. The City Engineer declined. The opinion gives no further action by A.",
+      "assessment": "The Board required appropriate action. Its discussion favors checking the facts and using approved channels."
+    }
+  ],
+  "other_perspective": {
+    "title": "Who controlled the awards?",
+    "context": "B had a duty to report the suspected violations. The City Engineer lacked authority to make the two awards alone. The Board did not prescribe a particular response for Z’s engineers.",
+    "role": "http://proethica.org/ontology/case/6#Engineer_B_Civil_Engineering_Firm_Owner",
+    "timeline": [
+      {
+        "sequence": 7,
+        "label": "Violation Reporting",
+        "uri": "http://proethica.org/ontology/case/6#Violation_Reporting"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "Engineer B alleges"
+      }
+    ],
+    "links": [
+      "DP1",
+      "DP4",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "1bc514f594801d4cd0cac33a7ac19651c972ef2ee75b167db50ccca5988e4971"
+}

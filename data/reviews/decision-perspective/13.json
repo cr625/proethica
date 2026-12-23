@@ -1,0 +1,110 @@
+{
+  "case_id": "13",
+  "ber": "22-10",
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "actor": "Engineer Jaylani",
+  "introduction": "You are a principal at Cutting Edge Engineering. A resort in a semi-arid region needs a golf course irrigation system.",
+  "decisions": [
+    {
+      "title": "The specification",
+      "context": "The landscape architect specifies conventional lawn irrigation.",
+      "role": "http://proethica.org/ontology/case/13#Jaylani_Firm_Principal_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Irrigation System Specification",
+          "uri": "http://proethica.org/ontology/case/13#Irrigation_System_Specification"
+        },
+        {
+          "sequence": 2,
+          "label": "Contract Acceptance",
+          "uri": "http://proethica.org/ontology/case/13#Contract_Acceptance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "traditional lawn irrigation system"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "Will you undertake this design?",
+      "options": [
+        "Accept the specified design work.",
+        "Decline because of the water demands of conventional irrigation."
+      ],
+      "outcome": "Jaylani accepted and assigned the details to Wasser.",
+      "assessment": "The Board found acceptance ethical. The Code encourages sustainable development."
+    },
+    {
+      "title": "Wasser’s assignment",
+      "context": "Take Wasser’s perspective as a new engineering intern. You believe the design will waste fresh water and cite a study predicting a lower water table.",
+      "role": "http://proethica.org/ontology/case/13#Wasser_Engineer_Intern",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Task Assignment",
+          "uri": "http://proethica.org/ontology/case/13#Task_Assignment"
+        },
+        {
+          "sequence": 5,
+          "label": "Study Cited by Wasser",
+          "uri": "http://proethica.org/ontology/case/13#Hydrogeological_Study_Release"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "hydrogeological study"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "How will you respond to the assignment?",
+      "options": [
+        "Refuse on grounds of conviction and explain your objections.",
+        "Work on the design and propose water-saving alternatives."
+      ],
+      "outcome": "Wasser refused and wrote to Jaylani.",
+      "assessment": "The Board regarded refusal as permissible but extreme. It favored offering alternatives. It speculated about the effect on Wasser’s job. The facts report no dismissal."
+    },
+    {
+      "title": "Responding as principal",
+      "context": "Back in Jaylani’s position, you have Wasser’s memorandum about sustainability and water use.",
+      "role": "http://proethica.org/ontology/case/13#Jaylani_Firm_Principal_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Formal Dissent Memorandum",
+          "uri": "http://proethica.org/ontology/case/13#Formal_Dissent_Memorandum"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "formal memorandum"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP4"
+      ],
+      "question": "What will you offer the client?",
+      "options": [
+        "Proceed with the specified system alone.",
+        "Also offer alternatives that conserve water."
+      ],
+      "outcome": "The facts end with Wasser’s objections.",
+      "assessment": "The Board encouraged offering greener options. It prescribed no internal review procedure."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "0a39dcacbe5e2b4c22eb5742f59a8970bbcf181c0cb71ee36e443f5432f5436e"
+}

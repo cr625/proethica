@@ -7,7 +7,7 @@
 
 {% block step_styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ontology-labels.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/step4-review.css', v='case-links') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/step4-review.css', v='reader-decisions') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/synthesis_views.css') }}">
 {% if print_mode %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/step4_review.css') }}">
@@ -104,7 +104,7 @@
     </li>
     <li class="nav-item" role="presentation">
         <button class="nav-link" id="decision-points-tab" data-bs-toggle="tab" data-bs-target="#decisionpoints" type="button">
-            <i class="bi bi-signpost-split"></i> Decisions <span class="badge">{{ synth_views.decisions.count }}</span>
+            <i class="bi bi-signpost-split"></i> Decisions <span class="badge">{{ perspective.decisions|length if perspective else synth_views.decisions.count }}</span>
         </button>
     </li>
     <li class="nav-item" role="presentation">
@@ -204,7 +204,7 @@ window.ENTITY_LOOKUP = {
 document.addEventListener('DOMContentLoaded', function() {
     var hash = window.location.hash;
     if (hash) {
-        var tabId = hash.substring(1) + '-tab';
+        var tabId = hash === '#decisionpoints' ? 'decision-points-tab' : hash.substring(1) + '-tab';
         var tabElement = document.getElementById(tabId);
         if (tabElement) {
             var tab = new bootstrap.Tab(tabElement);

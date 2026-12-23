@@ -1,0 +1,78 @@
+{% from 'shared/synthviews/_decision_card.html' import decision_card %}
+
+{% macro sources(moment) %}
+<details class="choice-sources">
+  <summary>Check the Sources</summary>
+  <div class="p-3 small">
+    <a href="/cases/{{ case.id }}" target="_blank" rel="noopener">Original Case · {{ perspective.ber }}</a>
+    <ul class="mt-2">
+      {% for ref in moment.evidence %}
+      <li>{{ ref.section }} · <q>{{ ref.anchor }}</q></li>
+      {% endfor %}
+    </ul>
+    {% for label, uri in [('Role', moment.role), ('Obligation', moment.obligation)] if uri %}
+    {% set fragment = uri.split('#')[-1] %}
+    <div>{{ label }} · <a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ fragment|urlencode }}" target="_blank" rel="noopener">{{ fragment|replace('_', ' ') }}</a></div>
+    {% endfor %}
+    {% for step in moment.timeline %}
+    <div>Timeline {{ step.sequence }} ·
+      {% if step.uri %}<a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ step.uri.split('#')[-1]|urlencode }}" target="_blank" rel="noopener">{{ step.label }}</a>
+      {% else %}{{ step.label }}{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</details>
+{% endmacro %}
+
+{% macro analyses(moment) %}
+<details class="choice-analysis">
+  <summary>Options and Toulmin Arguments <span class="small text-muted ms-1">{{ moment.links|join(' · ') }}</span></summary>
+  <div class="p-2">
+    {% for analysis in moment.analyses %}
+      {{ decision_card(analysis, 'review-' ~ analysis.focus_id, loop.index) }}
+    {% endfor %}
+  </div>
+</details>
+{% endmacro %}
+
+<div class="synthview perspective">
+  <p class="mb-1"><strong>You are {{ perspective.actor }}.</strong> {{ perspective.introduction }}</p>
+  <p class="small text-muted">Choose a response, then compare it with the opinion. Each question returns to the facts of the case. Your selections stay on this page.</p>
+  {% for moment in perspective.decisions %}
+  {% set number = loop.index %}
+  <article class="choice-point" id="decision-{{ number }}">
+    <div class="p-3">
+      <h6><span class="badge rounded-pill me-1">{{ number }}</span> {{ moment.title }}</h6>
+      <p class="mb-2">{{ moment.context }}</p>
+      <fieldset>
+        <legend class="float-none fs-6 fw-semibold mb-2">{{ moment.question }}</legend>
+        {% for option in moment.options %}
+        <label><input type="radio" autocomplete="off" name="case-{{ case.id }}-choice-{{ number }}" value="{{ loop.index }}"><span>{{ option }}</span></label>
+        {% endfor %}
+      </fieldset>
+    </div>
+    <details class="choice-opinion">
+      <summary>Compare With the Opinion</summary>
+      <div class="px-3 pt-2">
+        <strong>What happened</strong>
+        <p>{{ moment.outcome }}</p>
+        <strong>The Board’s assessment</strong>
+        <p>{{ moment.assessment }}</p>
+        {{ sources(moment) }}
+      </div>
+    </details>
+    {{ analyses(moment) }}
+  </article>
+  {% endfor %}
+  {% set other = perspective.other_perspective %}
+  {% if other %}
+  <details class="choice-other">
+    <summary>Another Perspective · {{ other.title }}</summary>
+    <div class="px-3">
+      <p>{{ other.context }}</p>
+      {{ sources(other) }}
+      {{ analyses(other) }}
+    </div>
+  </details>
+  {% endif %}
+</div>

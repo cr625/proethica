@@ -1,18 +1,16 @@
-{# Step 4 Review -- Decisions tab.
-   Renders the shared Decisions view body (templates/shared/synthviews/_decisions.html)
-   fed by synth_views.decisions (SynthesisViewBuilder), so this tab and the
-   validation-study interface present identical processed data: collapsible
-   decision cards with options (board choice marked) and the Toulmin argument
-   structure (warrants / rebuttals / grounds), top-5 with show-all. Shared
-   CSS/JS loaded by step4_review.html. Parent provides: case, synth_views. #}
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <h5 class="mb-0"><i class="bi bi-signpost-split"></i> Decisions &amp; Arguments
-            ({{ synth_views.decisions.count if synth_views and synth_views.decisions else 0 }})</h5>
+            {% if perspective %}({{ perspective.decisions|length }} decisions · {{ synth_views.decisions.count }} analyses)
+            {% else %}({{ synth_views.decisions.count if synth_views and synth_views.decisions else 0 }}){% endif %}</h5>
         {{ view_extraction_link('decisionSynthesisSection') }}
     </div>
     <div class="card-body">
         {% set view = synth_views.decisions if synth_views else none %}
-        {% include 'shared/synthviews/_decisions.html' with context %}
+        {% if perspective %}
+          {% include 'scenario_pipeline/_decision_perspective.html' %}
+        {% else %}
+          {% include 'shared/synthviews/_decisions.html' with context %}
+        {% endif %}
     </div>
 </div>

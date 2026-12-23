@@ -15,6 +15,7 @@ from flask import render_template, request, jsonify, redirect, url_for, session 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.services.step4_synthesis.precedents import CITATION_TREATMENTS
 from app.services.step4_synthesis.qc_refs import is_board_record
+from app.services.decision_perspective import reviewed_perspective
 from app.services.pipeline_status_service import PipelineStatusService
 from app.utils.environment_auth import auth_optional
 
@@ -612,6 +613,9 @@ def register_view_routes(bp):
                 'rich_analysis': rich_analysis,
                 'decision_points': decision_points_data,
                 'synth_views': synth_views,
+                'perspective': None if validation_study_mode else reviewed_perspective(
+                    case_id, synth_views.get('decisions', {}).get('decisions', [])
+                ),
                 'board_link_groups': board_links(case_id, synth_views.get('qc')),
                 'narrative_data': _load_narrative_for_review(case_id),
                 'temporal_timeline': _load_temporal_timeline(case_id, decision_points_data),

@@ -1,0 +1,99 @@
+{
+  "case_id": "5",
+  "ber": "24-4",
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "actor": "Engineer M",
+  "introduction": "You lead a highway project through Community P. Firm DBA conducts outreach in Community Q, an alternative route. Few P residents attend the distant meetings during work hours. They have no written or virtual option.",
+  "decisions": [
+    {
+      "title": "Raising concerns",
+      "context": "DBA says it followed past practice and City instructions. Its report claims P supports the project without describing the barriers to participation.",
+      "role": "http://proethica.org/ontology/case/5#Engineer_M_Lead_Engineer",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Concern Expression",
+          "uri": "http://proethica.org/ontology/case/5#Concern_Expression"
+        },
+        {
+          "sequence": 8,
+          "label": "Firm DBA’s Response to M",
+          "uri": "http://proethica.org/ontology/case/5#Concern_Dismissal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "consistent with prior projects"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP6"
+      ],
+      "question": "Will you accept that account of community support?",
+      "options": [
+        "Accept DBA’s interpretation of the comments.",
+        "Challenge the report and identify the missing information."
+      ],
+      "outcome": "M raised concerns about outreach before submission. DBA submitted its report anyway.",
+      "assessment": "The Board said M should challenge the report. It did not require separate documentation of the instructions DBA attributed to the City."
+    },
+    {
+      "title": "After submission",
+      "context": "You have already discussed the meetings with DBA. The report still omits when and where they took place.",
+      "role": "http://proethica.org/ontology/case/5#Engineer_M_Lead_Engineer",
+      "timeline": [
+        {
+          "sequence": 9,
+          "label": "Misleading Report Submission",
+          "uri": "http://proethica.org/ontology/case/5#Misleading_Report_Submission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "submits a report"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP4"
+      ],
+      "question": "Whom will you approach about correcting the report?",
+      "options": [
+        "Ask DBA to correct it first, then approach the City if necessary.",
+        "Go directly to the City about the report."
+      ],
+      "outcome": "The facts end at submission. They give no further response from M.",
+      "assessment": "The Board directed M to confer with DBA first, then the City if necessary, and consider any duty to report to the licensing board. It did not require withdrawal."
+    }
+  ],
+  "other_perspective": {
+    "title": "Firm DBA’s responsibility",
+    "context": "DBA controlled the report. The Board rejected its account of public support and applied the Code to the communications work because licensed engineers supervised and owned the firm.",
+    "role": "http://proethica.org/ontology/case/5#Firm_DBA_Consultant_Engineer",
+    "timeline": [
+      {
+        "sequence": 9,
+        "label": "Misleading Report Submission",
+        "uri": "http://proethica.org/ontology/case/5#Misleading_Report_Submission"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "claiming Community P’s support"
+      }
+    ],
+    "links": [
+      "DP1",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "2bb5e90c48c7de9ab9c17d8ae0486227a3672ee86afea8b144105606fb4aaad6"
+}

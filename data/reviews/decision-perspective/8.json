@@ -1,0 +1,81 @@
+{
+  "case_id": "8",
+  "ber": "24-1",
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "actor": "Engineer L",
+  "introduction": "You design stormwater controls for Client X near a community’s drinking water source. Protecting that source is part of your assignment.",
+  "decisions": [
+    {
+      "title": "The suspension request",
+      "context": "X asks you to suspend work for financial reasons. You suspect runoff risk may increase but have yet to quantify it.",
+      "role": "http://proethica.org/ontology/case/8#Engineer_L_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Work Suspension Request",
+          "uri": "http://proethica.org/ontology/case/8#Work_Suspension_Request"
+        },
+        {
+          "sequence": 5,
+          "label": "Nondisclosure at Suspension",
+          "uri": "http://proethica.org/ontology/case/8#Nondisclosure_at_Suspension"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "quantify the increased"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP5"
+      ],
+      "question": "What will you tell X when you stop work?",
+      "options": [
+        "Flag the preliminary concern now.",
+        "Suspend work without raising the concern yet."
+      ],
+      "outcome": "L suspended work without discussing the possible increase.",
+      "assessment": "The Board allowed L to wait at that stage. It did not decide whether L had to monitor conditions during the pause."
+    },
+    {
+      "title": "After the risk assessment",
+      "context": "Work resumes. You assess the runoff risk after heavy rain and advise X about protective measures. X refuses to fund them.",
+      "role": "http://proethica.org/ontology/case/8#Engineer_L_Public_Responsibility",
+      "timeline": [
+        {
+          "sequence": 12,
+          "label": "Risk Notification",
+          "uri": "http://proethica.org/ontology/case/8#Risk_Notification"
+        },
+        {
+          "sequence": 13,
+          "label": "Safeguard Refusal",
+          "uri": "http://proethica.org/ontology/case/8#Safeguard_Refusal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "insists on proceeding"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "Will you continue under those conditions?",
+      "options": [
+        "Proceed on X’s assurance that compliance issues can be addressed later.",
+        "Decline to continue while X refuses the safeguards."
+      ],
+      "outcome": "L notified X. The facts end with X’s refusal.",
+      "assessment": "The Board credited the notice and found that continuing under those conditions would put financial interests ahead of public safety."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "04e7b01ca64eb4e3f658879ae4f1074fe41c5cc9259a4058b7bb4c40424abc1a"
+}

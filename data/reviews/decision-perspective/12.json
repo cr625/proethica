@@ -1,0 +1,111 @@
+{
+  "case_id": "12",
+  "ber": "23-1",
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "actor": "Engineer B",
+  "introduction": "You own a local water and wastewater engineering firm. A downturn threatens jobs. County A needs consultants for rural roadway designs and advertises locally.",
+  "decisions": [
+    {
+      "title": "Speaking to the County",
+      "context": "You have no experience designing rural roads. The County Commission is considering local firms.",
+      "role": "http://proethica.org/ontology/case/12#Engineer_B_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Pursuit of Unfamiliar Work",
+          "uri": "http://proethica.org/ontology/case/12#Pursuit_of_Unfamiliar_Work"
+        },
+        {
+          "sequence": 7,
+          "label": "Capability Assurance and Lobbying",
+          "uri": "http://proethica.org/ontology/case/12#Capability_Assurance_and_Lobbying"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "gave assurances"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP5"
+      ],
+      "question": "How will you describe your ability to do this work?",
+      "options": [
+        "Assure the County you can perform it adequately.",
+        "Explain the limits of your roadway experience before seeking the assignment."
+      ],
+      "outcome": "B gave assurances and lobbied for the work.",
+      "assessment": "The Board did not prescribe a disclosure procedure or require B to propose wider advertising. Qualification for the work remained the central issue."
+    },
+    {
+      "title": "The offer",
+      "context": "The County awards you a roadway project. Your existing experience and the pressure to retain staff weigh on your decision.",
+      "role": "http://proethica.org/ontology/case/12#Engineer_B_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Contract Award",
+          "uri": "http://proethica.org/ontology/case/12#Contract_Award"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "received an award"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "Will you accept this assignment under the circumstances?",
+      "options": [
+        "Accept on the strength of your existing engineering experience.",
+        "Decline the assignment given the gap in your experience."
+      ],
+      "outcome": "B accepted. Construction required numerous revisions. County staff kept the project within budget.",
+      "assessment": "The majority found acceptance unethical. The dissent questioned whether the facts established inadequate competence. The eventual cost was unknown at acceptance."
+    },
+    {
+      "title": "Explaining the revisions",
+      "context": "You meet with the County during construction. Field revisions have exposed issues beyond your firm’s understanding of the design.",
+      "role": "http://proethica.org/ontology/case/12#Engineer_B_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 11,
+          "label": "Construction Problems Emergence",
+          "uri": "http://proethica.org/ontology/case/12#Construction_Problems_Emergence"
+        },
+        {
+          "sequence": 14,
+          "label": "B Explains the Design Problems to the County",
+          "uri": "http://proethica.org/ontology/case/12#Competence_Deficit_Admission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "field revisions"
+        }
+      ],
+      "links": [
+        "DP3"
+      ],
+      "question": "What will you tell the County?",
+      "options": [
+        "Explain the design issues your firm failed to anticipate.",
+        "Discuss field changes without addressing your firm’s limitations."
+      ],
+      "outcome": "B acknowledged the limits of the firm’s understanding.",
+      "assessment": "The admission bears on competence. The Board’s formal conclusion addressed acceptance of the contract."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "c475969eab51dc34e171665b496ff3725769b4bf859b67d30ae39ed56636bbfb"
+}

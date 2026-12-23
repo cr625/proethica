@@ -1,5 +1,5 @@
 {
-  "status": "trial",
+  "status": "reviewed",
   "case_id": "7",
   "ber": "24-2",
   "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
@@ -220,5 +220,6 @@
     }
   ],
   "other_perspective": null,
-  "review": "Five choices cover six existing cards. Disclosure applies at each delivery. Later review of the report explains why verification could not cure the earlier disclosure of private information."
+  "review": "Five choices cover six existing cards. Disclosure applies at each delivery. Later review of the report explains why verification could not cure the earlier disclosure of private information.",
+  "questions_sha256": "3cc8cfd54d4c386a731cc3c74e7bc47529f31337be732c9f41d8c930e6c3dd14"
 }

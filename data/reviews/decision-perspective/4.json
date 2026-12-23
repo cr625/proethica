@@ -1,0 +1,111 @@
+{
+  "case_id": "4",
+  "ber": "24-5",
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "actor": "Engineer K",
+  "introduction": "You are designing flood protection for the City. A concrete wall offers faster protection for less money. Restored wetlands take longer to mature but can expand as conditions change.",
+  "decisions": [
+    {
+      "title": "A risk to the neighborhood",
+      "context": "In very high flows the wall could divert water toward an underserved neighborhood.",
+      "role": "http://proethica.org/ontology/case/4#Engineer_K_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Discovery of a Potential Disproportionate Flood Risk",
+          "uri": "http://proethica.org/ontology/case/4#Disparate_Impact_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "nearby underserved community"
+        }
+      ],
+      "links": [
+        "DP5"
+      ],
+      "question": "How will you address this possibility in the design work?",
+      "options": [
+        "Report the risk with the two designs as proposed.",
+        "Also explore ways to reduce the risk beyond those designs."
+      ],
+      "outcome": "K reported the risk. The facts do not say whether the team developed another solution.",
+      "assessment": "The discussion encourages creative ways to protect the neighborhood. It prescribes no particular redesign."
+    },
+    {
+      "title": "The council presentation",
+      "context": "You favor the wetlands. You consider both designs viable and residents disagree about their merits.",
+      "role": "http://proethica.org/ontology/case/4#Engineer_K_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Stakeholder Opinion Split",
+          "uri": "http://proethica.org/ontology/case/4#Stakeholder_Opinion_Split"
+        },
+        {
+          "sequence": 7,
+          "label": "Full Information Disclosure",
+          "uri": "http://proethica.org/ontology/case/4#Full_Information_Disclosure"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Opinion",
+          "line": 111,
+          "anchor": "both approaches"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "What will you present to the council?",
+      "options": [
+        "Present the wetland proposal alone.",
+        "Compare the advantages and disadvantages of both designs."
+      ],
+      "outcome": "K presented both designs and disclosed their risks and benefits.",
+      "assessment": "The Board expected K to present both viable approaches completely."
+    },
+    {
+      "title": "After the vote",
+      "context": "The City approves the wall without mitigation because it considers the risk low and delay costly.",
+      "role": "http://proethica.org/ontology/case/4#Engineer_K_Faithful_Agent",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Municipal Approval Decision",
+          "uri": "http://proethica.org/ontology/case/4#Municipal_Approval_Decision"
+        },
+        {
+          "sequence": 10,
+          "label": "Implementation Continuation",
+          "uri": "http://proethica.org/ontology/case/4#Implementation_Continuation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "approves the Traditional"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you proceed under your contract?",
+      "options": [
+        "Continue designing the approved wall.",
+        "Hold design work until the City agrees to mitigation."
+      ],
+      "outcome": "K proceeded with the wall.",
+      "assessment": "The Board directed K to honor the contract and the City’s choice. It did not decide whether K also had to keep pressing for mitigation."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "cce7f8ea9a3379a5b9e36dc843a6722dd4d6a568386db92c5684b8021c5efee3"
+}

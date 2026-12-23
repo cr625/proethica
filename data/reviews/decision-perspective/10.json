@@ -1,0 +1,97 @@
+{
+  "case_id": "10",
+  "ber": "23-3",
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "actor": "Engineer D",
+  "introduction": "As City Engineer you handle contract negotiations and major project issues. AE&R has completed many City projects during your tenure.",
+  "decisions": [
+    {
+      "title": "Changing employers",
+      "context": "You are considering a job at AE&R. Your City contract contains no restriction on moving to private employment.",
+      "role": "http://proethica.org/ontology/case/10#Engineer_D_Transitioning_Public_Official",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "City Contracts Without a Revolving Door Clause",
+          "uri": "http://proethica.org/ontology/case/10#Contract_Provision_Omission"
+        },
+        {
+          "sequence": 4,
+          "label": "Private Firm Position Acceptance",
+          "uri": "http://proethica.org/ontology/case/10#Private_Firm_Position_Acceptance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "revolving door"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "Will you accept the position?",
+      "options": [
+        "Accept the job.",
+        "Decline because of your previous dealings with the firm."
+      ],
+      "outcome": "D accepted and announced the move without naming the firm. AE&R announced the appointment soon afterward.",
+      "assessment": "The Board found acceptance ethical in the absence of a contractual prohibition."
+    },
+    {
+      "title": "Your new assignments",
+      "context": "AE&R intends to seek and perform more City work.",
+      "role": "http://proethica.org/ontology/case/10#Engineer_D_AER_Associate",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "AE&R Announces D’s Appointment",
+          "uri": "http://proethica.org/ontology/case/10#Associate_Hiring_Decision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "continue submitting proposals"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "How will you handle potential involvement in City projects?",
+      "options": [
+        "Consider participation project by project, disclosing conflicts and seeking consent where appropriate.",
+        "Step back from particular City matters for a defined period."
+      ],
+      "outcome": "The case describes the firm’s plans without identifying any assignment D took on.",
+      "assessment": "The Board gave a mixed answer. Consent may address some conflicts. Perceived influence may warrant a pause. Confidential information remains protected."
+    }
+  ],
+  "other_perspective": {
+    "title": "The City and AE&R",
+    "context": "A contractual waiting period is a policy question for the City. The opinion gives no requirement that AE&R delay its announcement. The dates alone do not show when employment negotiations began.",
+    "role": "http://proethica.org/ontology/case/10#Firm_AER_Consulting_Firm",
+    "timeline": [
+      {
+        "sequence": 6,
+        "label": "AE&R Announces D’s Appointment",
+        "uri": "http://proethica.org/ontology/case/10#Associate_Hiring_Decision"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "newly hired associate"
+      }
+    ],
+    "links": [
+      "DP3",
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "32c2c4ee75d79fb21efb26d048aa8853cc1f743ebd276583d3941d84dcd5d7fd"
+}

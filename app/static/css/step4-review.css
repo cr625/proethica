@@ -707,3 +707,33 @@
 #questions .qc-resolution-chip[role="button"] { cursor: pointer; }
 #questions .qc-link-popover { --bs-popover-max-width: min(24rem, calc(100vw - 1.5rem)); }
 #questions .qc-link-popover .popover-body { max-height: 48vh; overflow-y: auto; }
+
+/* The choices and the Board's analysis have independent disclosure controls. */
+#decisionpoints .perspective .choice-point,
+#decisionpoints .perspective .choice-other {
+    margin-bottom: 1rem;
+    border: 1px solid var(--bs-border-color, #d3dfe4);
+    border-radius: .65rem;
+}
+.perspective .choice-point h6 .badge { color: #00685e; background-color: #e7f5ef; }
+.perspective .choice-point label {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    padding: .7rem .9rem;
+    border: 1px solid #b7c9d2;
+    border-radius: .5rem;
+    cursor: pointer;
+}
+.perspective .choice-point label + label { margin-top: .5rem; }
+.perspective .choice-point input { flex: none; margin-top: .3em; accent-color: #00685e; }
+.perspective .choice-point label:hover { border-color: #00685e; }
+.perspective .choice-point label:has(input:checked) {
+    background: #e7f5ef;
+    color: #143b39;
+    border-color: #00685e;
+}
+.perspective details:not(.choice-other) { border-top: 1px solid var(--bs-border-color, #d3dfe4); }
+.perspective summary { color: #00685e; cursor: pointer; padding: .75rem 1rem; font-weight: 600; }
+.perspective .choice-analysis summary, .perspective .choice-sources summary { color: var(--bs-secondary-color, #526578); }
+.perspective .choice-point, .perspective .choice-other { overflow-wrap: anywhere; }

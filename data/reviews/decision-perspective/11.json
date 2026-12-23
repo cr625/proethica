@@ -1,0 +1,78 @@
+{
+  "case_id": "11",
+  "ber": "23-2",
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "actor": "City Engineer J",
+  "introduction": "You worked as a principal at BWJ before joining City C. Your former firm has submitted plans for a new subdivision under Principal Engineer R.",
+  "decisions": [
+    {
+      "title": "Reviewing a former firm’s plans",
+      "context": "You are responsible for reviewing plans for conformance with City policy.",
+      "role": "http://proethica.org/ontology/case/11#City_Engineer_J_Municipal_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Plan Review Approval",
+          "uri": "http://proethica.org/ontology/case/11#Plan_Review_Approval"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "formerly a principal"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP5"
+      ],
+      "question": "Will you review the plans yourself given your previous position?",
+      "options": [
+        "Conduct the City’s administrative review.",
+        "Step aside because of the former relationship."
+      ],
+      "outcome": "J reviewed and approved the plans.",
+      "assessment": "Assuming the move was not recent, the Board found no apparent conflict. It did not decide whether J had to repeat the runoff calculations."
+    },
+    {
+      "title": "Principal Engineer R’s decision",
+      "context": "Now take R’s role at BWJ. After flooding, IBM finds increased peak runoff for the 25-year storm. An undersized culvert and changes to private property also contributed to the risk.",
+      "role": "http://proethica.org/ontology/case/11#Principal_Engineer_R_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 11,
+          "label": "Excess Runoff Finding",
+          "uri": "http://proethica.org/ontology/case/11#Excess_Runoff_Finding"
+        },
+        {
+          "sequence": 12,
+          "label": "Culvert Insufficiency Finding",
+          "uri": "http://proethica.org/ontology/case/11#Culvert_Insufficiency_Finding"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "independent modeling"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you respond to IBM’s findings?",
+      "options": [
+        "Check IBM’s analysis against the design and acknowledge any confirmed error.",
+        "Wait for the parties to allocate fault before taking up the problem."
+      ],
+      "outcome": "IBM reported larger flows. The facts give no response from R.",
+      "assessment": "The Board called for verification and acknowledgment of any confirmed mistake. Other contributing factors do not remove that responsibility or prevent work on a solution."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "0881169756bbbecb11920ed4244b4052c960c7e4654d87ca92ad360bbd4b4530"
+}

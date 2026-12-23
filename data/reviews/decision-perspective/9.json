@@ -1,0 +1,121 @@
+{
+  "case_id": "9",
+  "ber": "23-4",
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "actor": "Engineer T",
+  "introduction": "You have responsible charge of structural changes to an existing building for XYZ Consulting Engineers.",
+  "decisions": [
+    {
+      "title": "Planning the connections",
+      "context": "A straightforward design requires workers to reach beneath the floor in a tight space.",
+      "role": "http://proethica.org/ontology/case/9#Engineer_T_Structural_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Design Approach Selection",
+          "uri": "http://proethica.org/ontology/case/9#Design_Approach_Selection"
+        },
+        {
+          "sequence": 2,
+          "label": "Construction Documents Issuance",
+          "uri": "http://proethica.org/ontology/case/9#Construction_Documents_Issuance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "constrained access"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "How will you approach the access problem before issuing drawings?",
+      "options": [
+        "Use this design and identify the constraint on the drawings.",
+        "Explore other ways to make the connections first."
+      ],
+      "outcome": "T documented the access limits without exploring alternatives.",
+      "assessment": "The Board found that the design met the standard of care. In hindsight it saw a missed opportunity to protect workers."
+    },
+    {
+      "title": "Reconsidering the design",
+      "context": "A worker has suffered permanent injury. Revisiting the site, you see a more expensive approach that would allow workers to stand upright.",
+      "role": "http://proethica.org/ontology/case/9#Engineer_T_Responsible_Charge_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Alternative Design Realization",
+          "uri": "http://proethica.org/ontology/case/9#Alternative_Design_Realization"
+        },
+        {
+          "sequence": 5,
+          "label": "Error Concern Raising",
+          "uri": "http://proethica.org/ontology/case/9#Error_Concern_Raising"
+        },
+        {
+          "sequence": 6,
+          "label": "Error Acknowledgement Decision",
+          "uri": "http://proethica.org/ontology/case/9#Error_Acknowledgement_Decision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "felt some personal responsibility"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you characterize your original decision in discussions with B?",
+      "options": [
+        "Treat the failure to explore alternatives as a design error.",
+        "Distinguish a missed safety opportunity from an error in the design."
+      ],
+      "outcome": "T raised the possible error with B. After review they concluded there was no design error.",
+      "assessment": "The Board agreed and encouraged T to share the lesson professionally."
+    },
+    {
+      "title": "At the deposition",
+      "context": "You face questions about your design process. Nobody asks whether you made an error.",
+      "role": "http://proethica.org/ontology/case/9#Engineer_T_Responsible_Charge_Engineer",
+      "timeline": [
+        {
+          "sequence": 9,
+          "label": "Factual Deposition Testimony",
+          "uri": "http://proethica.org/ontology/case/9#Factual_Deposition_Testimony"
+        },
+        {
+          "sequence": 11,
+          "label": "No Voluntary Characterization of Error",
+          "uri": "http://proethica.org/ontology/case/9#Error_Acknowledgement_Withholding"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "responded factually"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP5"
+      ],
+      "question": "How will you testify?",
+      "options": [
+        "Give complete factual answers, including your views about alternatives if asked.",
+        "Also volunteer that the design was in error."
+      ],
+      "outcome": "T answered the questions factually without volunteering an admission.",
+      "assessment": "The Board expected candor about safety and alternatives. It found no design error to acknowledge."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "dfc6ed6dc0b3243e940c7425e84f07dc9048bdb6910fc60646da4b72e356a473"
+}
