@@ -1,0 +1,77 @@
+{
+  "case_id": "22",
+  "ber": "22-2",
+  "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "actor": "Engineer D",
+  "introduction": "You handle fire protection for a state agency. The renovation bid documents say nothing about existing sprinkler drawings.",
+  "decisions": [
+    {
+      "title": "A request after award",
+      "context": "The successful contractor asks for the as-built drawings.",
+      "role": "http://proethica.org/ontology/case/22#Engineer_D_Fire_Protection_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Post-Award Drawing Request",
+          "uri": "http://proethica.org/ontology/case/22#Post-Award_Drawing_Request"
+        },
+        {
+          "sequence": 4,
+          "label": "As-Built Drawing Provision",
+          "uri": "http://proethica.org/ontology/case/22#As-Built_Drawing_Provision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "successful sprinkler contractor"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "How will you provide access?",
+      "options": [
+        "Hand over the drawings yourself.",
+        "Explain their availability and direct the contractor through the agency’s formal process."
+      ],
+      "outcome": "D supplied the drawings. The case gives no details of authorization.",
+      "assessment": "The Board allowed announcing availability and favored standard access. It advised against release without permission."
+    },
+    {
+      "title": "Requests during bidding",
+      "context": "Contractors who received drawings before now ask when new projects are advertised.",
+      "role": "http://proethica.org/ontology/case/22#Engineer_D_Faithful_Agent_Employee",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Pre-Bid Request Pattern",
+          "uri": "http://proethica.org/ontology/case/22#Pre-Bid_Request_Pattern"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "before bids"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you handle these requests before bids close?",
+      "options": [
+        "Work to include available drawings in the documents for all bidders.",
+        "Supply them only to bidders who ask."
+      ],
+      "outcome": "The contractors began making earlier requests. The facts give no reply from D.",
+      "assessment": "The Board rejected selective access before bidding and recommended including available drawings in contract documents."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "330cf939aa623d573ecad6acdfe1fe2c594682ad152ba0ea2be690226c80736e"
+}

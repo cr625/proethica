@@ -1,0 +1,70 @@
+{
+  "case_id": "56",
+  "ber": "22-1",
+  "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "actor": "Engineer A",
+  "introduction": "You submit signed and sealed design documents to a state agency. Its manager, B, reviews them for approval and directs changes.",
+  "decisions": [
+    {
+      "title": "Learning B’s qualifications",
+      "context": "B holds the title Transportation Engineer but lacks a license. The state classifies this review as engineering practice.",
+      "role": "http://proethica.org/ontology/case/56#Engineer_A_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "B Directs A to Revise the Documents",
+          "uri": "http://proethica.org/ontology/case/56#Professional_Association_Formation"
+        },
+        {
+          "sequence": 5,
+          "label": "Licensure Status Discovery",
+          "uri": "http://proethica.org/ontology/case/56#Licensure_Status_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "neither a licensed engineer"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "What will you do about B’s review?",
+      "options": [
+        "Report the unlicensed practice.",
+        "Leave the qualification issue to B’s employer."
+      ],
+      "outcome": "A discovered the lack of licensure. The facts describe no subsequent report.",
+      "assessment": "The Board found B’s practice unethical and required A to report it. The title conferred no authority to practice."
+    }
+  ],
+  "other_perspective": {
+    "title": "Limits of the ruling",
+    "context": "The Board did not prescribe a process for future submissions, a technical check on B’s changes or an audit of every management title.",
+    "role": "http://proethica.org/ontology/case/56#State_Agency_Employer",
+    "timeline": [
+      {
+        "sequence": 1,
+        "label": "Agency Title Held by B",
+        "uri": "http://proethica.org/ontology/case/56#Engineer_Title_Assignment"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "management positions"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP4",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "2ac7f0b2e4f5433567a7863dc97ef7894b4862c527f517d0f46a2e72e00868ef"
+}

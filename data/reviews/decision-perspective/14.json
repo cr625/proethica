@@ -1,5 +1,5 @@
 {
-  "status": "trial",
+  "status": "reviewed",
   "case_id": "14",
   "ber": "22-9",
   "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
@@ -136,5 +136,6 @@
     }
   ],
   "other_perspective": null,
-  "review": "Three choices cover four cards. The first brings two permissible informal responses together. The next two distinguish reasons for a recommendation from evidence of the firm’s qualifications."
+  "review": "Three choices cover four cards. The first brings two permissible informal responses together. The next two distinguish reasons for a recommendation from evidence of the firm’s qualifications.",
+  "questions_sha256": "f4a1728de10f2654faf143625de9bdc1e4638a0f0ef9c6c5b0cb5c35c9fe9635"
 }

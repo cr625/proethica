@@ -1,0 +1,49 @@
+{
+  "case_id": "20",
+  "ber": "22-3",
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "actor": "Engineer C",
+  "introduction": "The City Administrator asks about decisions B made under a consulting contract that still has a year to run. The Administrator will help choose the next consultant.",
+  "decisions": [
+    {
+      "title": "An informal call",
+      "context": "You recognize that criticism could favor your firm in the competition. B is unaware of this conversation.",
+      "role": "http://proethica.org/ontology/case/20#Engineer_C_Competing_Consultant_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Competitor Consultation",
+          "uri": "http://proethica.org/ontology/case/20#Competitor_Consultation"
+        },
+        {
+          "sequence": 5,
+          "label": "C Recognizes a Competitive Risk",
+          "uri": "http://proethica.org/ontology/case/20#Difficult_Position_Placement"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "answers the City Administrator"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you respond to questions about B’s work?",
+      "options": [
+        "Answer in general terms without assessing B’s specific decisions.",
+        "Give your assessment of the decisions you question."
+      ],
+      "outcome": "C answered specific questions and criticized B.",
+      "assessment": "The Board found the criticism unethical. C lacked the full circumstances and B remained engaged without knowledge of the review. The discussion allowed a general answer without prescribing a script."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "476b22c6f98315d74a87928fb1b796992c60d0e32cb531a3340e5f304b1eca8e"
+}

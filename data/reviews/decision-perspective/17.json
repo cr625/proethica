@@ -1,0 +1,98 @@
+{
+  "case_id": "17",
+  "ber": "22-6",
+  "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+  "actor": "Engineer R",
+  "introduction": "You are licensed in State I. A truck stop proposes underground fuel tanks near a creek. The filled site meets current floodplain requirements.",
+  "decisions": [
+    {
+      "title": "After public testimony",
+      "context": "You raised leakage concerns at the drainage hearing. Construction starts with the tanks in the same location.",
+      "role": "http://proethica.org/ontology/case/17#Engineer_R_Testifying_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Public Hearing Testimony",
+          "uri": "http://proethica.org/ontology/case/17#Public_Hearing_Testimony"
+        },
+        {
+          "sequence": 11,
+          "label": "Unchanged Tank Discovery",
+          "uri": "http://proethica.org/ontology/case/17#Unchanged_Tank_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "locations were not changed"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "Will you take your concerns further?",
+      "options": [
+        "Let the testimony stand.",
+        "Approach a higher regulator if you believe danger remains."
+      ],
+      "outcome": "R testified and observed the unchanged locations.",
+      "assessment": "The Board found the testimony sufficient and allowed escalation if R perceived a danger."
+    },
+    {
+      "title": "A licensing discovery",
+      "context": "You learn that H, who presented the engineering design, holds a license in O but lacks one in I.",
+      "role": "http://proethica.org/ontology/case/17#Engineer_R_Testifying_Engineer",
+      "timeline": [
+        {
+          "sequence": 12,
+          "label": "Licensure Status Discovery",
+          "uri": "http://proethica.org/ontology/case/17#Licensure_Status_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "licensed in State O"
+        }
+      ],
+      "links": [
+        "DP4"
+      ],
+      "question": "What will you do with this information?",
+      "options": [
+        "Report H’s practice to State I.",
+        "Leave the matter with the drainage hearing."
+      ],
+      "outcome": "R learned of the licensing issue after work began. The facts give no subsequent report.",
+      "assessment": "The Board treated this testimony as engineering practice and required R to report it. It cautioned that governing definitions vary."
+    }
+  ],
+  "other_perspective": {
+    "title": "H’s testimony",
+    "context": "The Board found H’s testimony unethical. H discussed surface spills but left underground leaks unanswered. H could have explained the precautions or agreed to reconsider the design. Firm C’s choice of presenter was a separate issue.",
+    "role": "http://proethica.org/ontology/case/17#Engineer_H_Design_Presenter",
+    "timeline": [
+      {
+        "sequence": 6,
+        "label": "Responsive Hearing Testimony",
+        "uri": "http://proethica.org/ontology/case/17#Responsive_Hearing_Testimony"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "surface spill"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP3",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "8ea260844eb26645326667ce853d69a04e5ca2612b0f7f4a578590eee9e126cf"
+}

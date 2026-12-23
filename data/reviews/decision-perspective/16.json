@@ -1,0 +1,108 @@
+{
+  "case_id": "16",
+  "ber": "22-7",
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "actor": "Engineer A",
+  "introduction": "A basement fails during construction of your office. R finds serious design errors. You commission a redesign and meet privately with B, your friend and structural consultant.",
+  "decisions": [
+    {
+      "title": "After B confides in you",
+      "context": "Following a stroke, B has been signing an intern’s drawings with little review. You want to help your friend.",
+      "role": "http://proethica.org/ontology/case/16#Engineer_A_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 12,
+          "label": "Private Confrontation",
+          "uri": "http://proethica.org/ontology/case/16#Private_Confrontation"
+        },
+        {
+          "sequence": 13,
+          "label": "Impairment Disclosure",
+          "uri": "http://proethica.org/ontology/case/16#Impairment_Disclosure"
+        },
+        {
+          "sequence": 14,
+          "label": "Reporting Omission",
+          "uri": "http://proethica.org/ontology/case/16#Reporting_Omission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "long friendship"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "How will you respond to what B tells you?",
+      "options": [
+        "Keep the matter between friends and rely on the redesign.",
+        "Report to the State Board and offer help afterward if B agrees."
+      ],
+      "outcome": "A did not report B.",
+      "assessment": "The Board required reporting. After reporting, A could help arrange temporary management with B’s approval."
+    },
+    {
+      "title": "Signing the drawings",
+      "context": "Consider B’s earlier position. You are the only licensee in the firm and cannot adequately direct or review C’s designs. Closing the office threatens your livelihood.",
+      "role": "http://proethica.org/ontology/case/16#Engineer_B_Sealing_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Continued Practice While Impaired",
+          "uri": "http://proethica.org/ontology/case/16#Continued_Practice_While_Impaired"
+        },
+        {
+          "sequence": 6,
+          "label": "B Signs and Seals C’s Drawings",
+          "uri": "http://proethica.org/ontology/case/16#Delegation_and_Unreviewed_Sealing"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "sign and seal the drawings"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3"
+      ],
+      "question": "Will you continue signing the drawings?",
+      "options": [
+        "Suspend that work until competent supervision is available.",
+        "Let C design and sign the drawings yourself."
+      ],
+      "outcome": "B signed with little or no review. C knew of B’s impairment.",
+      "assessment": "The Board found both B’s conduct and C’s knowing participation unethical."
+    }
+  ],
+  "other_perspective": {
+    "title": "R’s own duty",
+    "context": "R had direct knowledge and an independent duty to report. The Board allowed a report by A to state R’s concurrence.",
+    "role": "http://proethica.org/ontology/case/16#Engineer_R_Reviewing_Structural_Engineer",
+    "timeline": [
+      {
+        "sequence": 10,
+        "label": "Design Error Discovery",
+        "uri": "http://proethica.org/ontology/case/16#Design_Error_Discovery"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "independent review"
+      }
+    ],
+    "links": [
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "800ee72fe87b9abf8e3d5d7d6b456f5d093aef6b9f1757d1c2730c8502675fdd"
+}

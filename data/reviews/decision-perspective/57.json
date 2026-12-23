@@ -1,0 +1,75 @@
+{
+  "case_id": "57",
+  "ber": "21-12",
+  "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+  "actor": "Engineer Intern A",
+  "introduction": "You supervise a bridge inspector under the direction of Engineer B at the state DOT.",
+  "decisions": [
+    {
+      "title": "Reporting the defect",
+      "context": "You find a visible concrete defect missing from a report. Photographs and reports show the same omission for at least five years.",
+      "role": "http://proethica.org/ontology/case/57#Engineer_Intern_A_Engineer_Intern",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Retrospective Records Review",
+          "uri": "http://proethica.org/ontology/case/57#Retrospective_Records_Review"
+        },
+        {
+          "sequence": 5,
+          "label": "Defect Reporting",
+          "uri": "http://proethica.org/ontology/case/57#Defect_Reporting"
+        },
+        {
+          "sequence": 6,
+          "label": "Inspection History Omitted From A’s Report",
+          "uri": "http://proethica.org/ontology/case/57#Material_Information_Withholding"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "visibly obvious"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP4"
+      ],
+      "question": "What will you tell B?",
+      "options": [
+        "Report the defect alone.",
+        "Report the defect and how long the inspector missed it."
+      ],
+      "outcome": "A reported the defect without its history.",
+      "assessment": "The Board found the omission unethical. The history could affect B’s decisions about the investigation, whatever A’s view of its urgency."
+    }
+  ],
+  "other_perspective": {
+    "title": "Questions for follow-up",
+    "context": "The Board identified material information B needed. It did not separately require A to allege incompetence or recommend a particular inquiry into the omissions.",
+    "role": "http://proethica.org/ontology/case/57#Engineer_B_Supervising_Engineer",
+    "timeline": [
+      {
+        "sequence": 4,
+        "label": "Reporting Pattern Discovery",
+        "uri": "http://proethica.org/ontology/case/57#Reporting_Pattern_Discovery"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "same inspector"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "9b223ea1df9ea136b3d048f95666c03e663a92113c7b70627c412cb4371dd976"
+}

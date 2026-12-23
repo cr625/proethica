@@ -1,0 +1,103 @@
+{
+  "case_id": "15",
+  "ber": "22-8",
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "actor": "Engineer A",
+  "introduction": "You designed two mirror-image towers. Construction of the first reveals significant design errors. The owner hires B to review the plans for the second.",
+  "decisions": [
+    {
+      "title": "Notice of the review",
+      "context": "You learn of B’s assignment before the second tower goes up.",
+      "role": "http://proethica.org/ontology/case/15#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "A Learns of the Planned Review",
+          "uri": "http://proethica.org/ontology/case/15#Engineer_A_Notification"
+        },
+        {
+          "sequence": 7,
+          "label": "Refusal to Consent",
+          "uri": "http://proethica.org/ontology/case/15#Refusal_to_Consent"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "refused to consent"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3"
+      ],
+      "question": "How will you respond to the review?",
+      "options": [
+        "Cooperate with the review.",
+        "Object and withhold consent."
+      ],
+      "outcome": "A objected and refused consent.",
+      "assessment": "The Board rejected A’s objection given the known defects. It did not specify a separate check A must complete before B finishes."
+    },
+    {
+      "title": "The reviewer’s position",
+      "context": "Put yourself in B’s position when the owner asks for secrecy.",
+      "role": "http://proethica.org/ontology/case/15#Engineer_B_Peer_Reviewer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Secret Review Instruction",
+          "uri": "http://proethica.org/ontology/case/15#Secret_Review_Instruction"
+        },
+        {
+          "sequence": 4,
+          "label": "Objection to Secret Review",
+          "uri": "http://proethica.org/ontology/case/15#Objection_to_Secret_Review"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "without letting"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "Will you start without A’s knowledge?",
+      "options": [
+        "Follow the owner’s instruction.",
+        "Insist on confirming notice before reviewing."
+      ],
+      "outcome": "B objected. The owner agreed to notification.",
+      "assessment": "B needed to know that A had received notice or had left the project through termination. B could rely on notice given by someone else. A’s consent was unnecessary."
+    }
+  ],
+  "other_perspective": {
+    "title": "Later findings",
+    "context": "The facts stop before B issues findings. The opinion does not settle what the owner must share afterward.",
+    "role": "http://proethica.org/ontology/case/15#Owner_Developer",
+    "timeline": [
+      {
+        "sequence": 2,
+        "label": "Peer Review Procurement",
+        "uri": "http://proethica.org/ontology/case/15#Peer_Review_Procurement"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "retains Engineer B"
+      }
+    ],
+    "links": [
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "0f5330104e92a5f3ea53a70b8daa81197e9062b1267fff7c057fb1740cf52b72"
+}

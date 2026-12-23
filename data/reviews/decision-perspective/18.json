@@ -1,0 +1,88 @@
+{
+  "case_id": "18",
+  "ber": "22-5",
+  "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+  "actor": "Engineer B",
+  "introduction": "You advise the water commission in the city where you live. Changing to river water could save money. Without timely corrosion control, old service pipes could release lead.",
+  "decisions": [
+    {
+      "title": "Treatment deferred",
+      "context": "The commission, a major client, plans to switch water sources before improving treatment.",
+      "role": "http://proethica.org/ontology/case/18#Engineer_B_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Risk Deferral Decision",
+          "uri": "http://proethica.org/ontology/case/18#Risk_Deferral_Decision"
+        },
+        {
+          "sequence": 4,
+          "label": "Public Meeting Disclosure",
+          "uri": "http://proethica.org/ontology/case/18#Public_Meeting_Disclosure"
+        },
+        {
+          "sequence": 6,
+          "label": "Regulatory Escalation",
+          "uri": "http://proethica.org/ontology/case/18#Regulatory_Escalation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "at a later date"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "Will you rely on your report alone?",
+      "options": [
+        "Restate the health risk directly to the commission and alert the state regulator.",
+        "Leave the recommendation in the original report without further notice."
+      ],
+      "outcome": "B spoke publicly, wrote to the commissioners and sent the report to the state.",
+      "assessment": "The Board regarded clear notice of unresolved risks to appropriate authorities as satisfying B’s professional duty."
+    },
+    {
+      "title": "After state approval",
+      "context": "The commission discharged your firm. XYZ questioned whether the severity could be predicted. You learn the state approved a five-year treatment plan and remain concerned.",
+      "role": "http://proethica.org/ontology/case/18#Engineer_B_Citizen_of_City_M",
+      "timeline": [
+        {
+          "sequence": 11,
+          "label": "Approval Discovery",
+          "uri": "http://proethica.org/ontology/case/18#Approval_Discovery"
+        },
+        {
+          "sequence": 12,
+          "label": "Further Action Deliberation",
+          "uri": "http://proethica.org/ontology/case/18#Further_Action_Deliberation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "five-year implementation plan"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4",
+        "DP5"
+      ],
+      "question": "As a resident, will you pursue the matter further?",
+      "options": [
+        "Take no further action after the reports.",
+        "Consider renewed contact with officials or the public after weighing the interests involved."
+      ],
+      "outcome": "B considered further steps. The opinion gives no final choice.",
+      "assessment": "The Board treated further action as a personal choice subject to B’s other ethical duties. Uncertainty about severity did not establish that the risk had disappeared."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "80cb6d36c4a677725c665de8c229a7bb58ed646f1830a8e481d33d1f611155ff"
+}

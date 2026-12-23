@@ -1,0 +1,104 @@
+{
+  "case_id": "19",
+  "ber": "22-4",
+  "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+  "actor": "Engineer A",
+  "introduction": "You design bridges in States Q and Z. A competitor’s proposal identifies B’s earlier employer and clients at the start of a section without repeating the attribution throughout.",
+  "decisions": [
+    {
+      "title": "Assessing the proposal",
+      "context": "You wonder whether a client could mistake B’s previous projects for XYZ’s work.",
+      "role": "http://proethica.org/ontology/case/19#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Ethics Questioning",
+          "uri": "http://proethica.org/ontology/case/19#Ethics_Questioning"
+        },
+        {
+          "sequence": 7,
+          "label": "Code and Rules Review",
+          "uri": "http://proethica.org/ontology/case/19#Code_and_Rules_Review"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "review the NSPE Code"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "Which standards will you consult?",
+      "options": [
+        "Consider the national Code alone.",
+        "Compare the Code with each licensing jurisdiction’s requirements."
+      ],
+      "outcome": "A undertook a review of the Code and state rules.",
+      "assessment": "The Board found no national Code violation. The two states applied different standards."
+    },
+    {
+      "title": "A written report",
+      "context": "Q bars misrepresentation. Z requires the prior firm and B’s contribution beside each listing. Both states require written reports of suspected violations.",
+      "role": "http://proethica.org/ontology/case/19#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Differences Between the State Rules",
+          "uri": "http://proethica.org/ontology/case/19#Rule_Divergence_Discovery"
+        },
+        {
+          "sequence": 10,
+          "label": "Reporting Deliberation",
+          "uri": "http://proethica.org/ontology/case/19#Reporting_Deliberation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "next to the specific project"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP5"
+      ],
+      "question": "Where will you report the practice?",
+      "options": [
+        "Report to Z alone.",
+        "Report to both states.",
+        "Make no report."
+      ],
+      "outcome": "The opinion describes deliberation without recording a filing.",
+      "assessment": "The Board required reporting in Z alone. It gave no separate direction on disclosing the competitive relationship."
+    }
+  ],
+  "other_perspective": {
+    "title": "XYZ’s internal review",
+    "context": "The opinion evaluates attribution without assigning a particular member of XYZ’s staff to check proposals.",
+    "role": "http://proethica.org/ontology/case/19#XYZ_Engineers_Employer",
+    "timeline": [
+      {
+        "sequence": 3,
+        "label": "Qualification Statement Presentation",
+        "uri": "http://proethica.org/ontology/case/19#Qualification_Statement_Presentation"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "qualifications statements"
+      }
+    ],
+    "links": [
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "5f5077c04df223aa2c1120828aef682c8a1e241a5644b8ba22d35b6b9f782b5f"
+}
