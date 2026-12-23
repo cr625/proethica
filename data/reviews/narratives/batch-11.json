@@ -1,0 +1,652 @@
+{
+ "141": {
+  "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+  "prompt_id": 10566,
+  "response_sha256": "94811a674a3485013c25aa405f1c0343c598cff65af2d7305caef4fd13c0d37a",
+  "reviewed_narrative": {
+   "before": "3ab4a3a130e0ba2a9ce63e594d985fce30e52ba0d225a33ef3fd9441fe25f50d",
+   "after": "0707a953bbfab2f3c4b542a2956747523a35e9e065c2cd550c2ad7668af016f4",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/141#Engineer_B_Engineer",
+      "professional_position"
+     ],
+     "After receiving A’s submission from the state, B submitted the qualifications of B’s own firm for the same project."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/141#State_Agency_Procurement_Agency",
+      "professional_position"
+     ],
+     "The state agency received A’s qualifications and supplied a copy to B before B submitted his firm’s qualifications."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "B could request A’s qualifications. To avoid an appearance of impropriety, the Board advised B to wait until B’s own firm had submitted its qualifications."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "B could request A’s qualifications. To avoid an appearance of impropriety, the Board advised B to wait until B’s own firm had submitted its qualifications."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "The Board reasoned that public scrutiny can expose misleading claims about qualifications. It questioned the timing of B’s request and declined to judge the state’s procurement rules."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "The Board reasoned that public scrutiny can expose misleading claims about qualifications. It questioned the timing of B’s request and declined to judge the state’s procurement rules."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "8bc3cc691b73a3d726ded55a14376f842368273da9eda10fd0e18c63b96645bc",
+   "after": "006df62d11041b27412a2241ab469d98e4ae413501bcfe8b61ee924faf18540e"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "4d3ddd8a4a122fb079c61b9be9c9c8be43a782ca00fcdfb297d19bfaeeca1321",
+    "after": "bb32e7904dcc0bf363cacf0f92c80560c32c8110d8051c1885a6588b87a2d483",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "A public agency may have to disclose a submission under the applicable rules. An engineer who includes proprietary material could therefore make it available to a competitor."
+     ]
+    ]
+   }
+  }
+ },
+ "142": {
+  "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+  "prompt_id": 10836,
+  "response_sha256": "c1d8feb39a280a5e4a209f388f28cf2a48ccafdcb9a33b6bfabe2859cbaa0855",
+  "reviewed_narrative": {
+   "before": "6e18603c48ef665dafbb84c9ee3717b0e94138d66b49a9b13e768a9b1a10b95d",
+   "after": "7d1cb22485fd89cdbd4978c79a11abcc95a9a12d615d3e4fc9251233002f8ca4",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/142#Engineer_A_Prospective_Hearing_Witness",
+      "professional_position"
+     ],
+     "A considers testifying after leaving Company X. The Board saw no clear ethical bar if A has the necessary technical competence, testifies objectively and truthfully and respects any confidentiality agreement with X."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "6005efcfc77d5641ae501c26e25f0ac7cd9f1f8af40ae5ebdbceec5bb6e1e76c",
+   "after": "89258c99e6d5da827846edb8a04633d3439ad99c1778c0d5c5d5f226fc4547da"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "62389d30bda84f9457f75b74a036918dce998ba199f9f8c7e00210178c4b2aa7",
+    "after": "d0186bf96aef6bdd45d9f9f490548fb838dc3776a27c11cee927b2ced454138c",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board considered the substance of A’s concern and the firm’s response. Its discussion of further testing prescribes no written notice to B."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "e1e79827f055dcc66639b5391304ab0225009c3da964295c6c512388d65356eb",
+    "after": "13959a4813b68e8c8faa69dfffca409bee5141b4cf916026c0c5b78c34d44b58",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If A believes in good faith that X’s product or other industry products raise consumer safety concerns, A should alert the appropriate government authorities for further review."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board recommended investigation of a good faith concern even when standard tests had yielded acceptable results. That recommendation applies independently of A’s decision about testifying."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "102f476cb3e264cdcbdf282fd957f74a130ad820dd1310b92f8afee219cba827",
+    "after": "c84559c14527363d94e0d48d0f896e8abad82136390324d55d0c35a0d34971ea",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The duty to protect a former employer’s confidential information continues after employment ends. The opinion neither identifies protected data nor establishes that A signed an agreement."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "81a23f40d7c46b570b7ffa1be287424832bb08479d1c2034c178a1f95e429106",
+    "after": "8d541e4fb8b1280044ef47a0ba86578131f920cf4ecc69b5e17240d71bba05e8",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Objective testimony would distinguish the inconsistent performance A observed from a demonstrated danger to consumers. The Board saw grounds for concern without proof of a defect."
+     ]
+    ]
+   }
+  }
+ },
+ "143": {
+  "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+  "prompt_id": 8983,
+  "response_sha256": "732ff0c0f1e9eddee72c3f334a53bb3ff7966e5c9fbcbae51d51eee5633f343e",
+  "reviewed_narrative": {
+   "before": "42911ffbe7c156839344da40f8ba16a39950b28a3f2cc341223b1f033b473dfd",
+   "after": "d868d30091dfb9c0b7388250c7d5978bcd393af3cfeb7de108177e34ddfd2d6c",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are John Doe, the county engineer and a member of the county planning board. As a private consultant, you prepare plans for a subdivision. As county engineer, you recommend that the board approve them. You later vote for approval. How does your private work affect what you may do for the county?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found Doe’s conduct unethical because he acted for the county on plans he had prepared privately.",
+      "The county engineer had to submit the plans to the planning board with a recommendation.",
+      "As county engineer, Doe recommends that the planning board approve his own plans.",
+      "As a planning board member, Doe later votes to approve the plans.",
+      "The opinion gives neither the outcome of the vote nor the identity of the private client.",
+      "The Board said the recommendation alone violated Section 8(b), even if Doe had held no seat on the planning board.",
+      "Disclosure under the general conflict provisions could not excuse participation under Section 8(b).",
+      "The earlier cases applied the Canons and Rules. The Board applied the more specific Code provision to Doe. A note to the opinion says that Sections 8, 8(a) and 8(b) no longer exist."
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "144": {
+  "source_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+  "prompt_id": 10220,
+  "response_sha256": "d8d8378ab63c7c46298ad458f0047d5fd365e0c02e276e39599fe7486531595c",
+  "reviewed_narrative": {
+   "before": "a93770447e3493e9d924ad9afb200ffa454b3edf73838066a5671750a641efb4",
+   "after": "b7e56839c6ba95606f1ac11a35c0abc6f757d32e49ca71cb6e9131bd0bd16d6c",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. At the State DOT you review traffic signal submissions from developers and municipalities. You once designed airports for a consulting firm. Your former firm asks you to help it seek municipal airport contracts part time. Could you accept while keeping your state job?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_7",
+      "description"
+     ],
+     "In case 97-1 both employers knew about the outside work and raised no objection. The Board found no violation there. In this case, even assuming both employers had no objection, A’s dealings with the same municipalities would create a potential conflict."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_7",
+      "resolution_rationale"
+     ],
+     "In case 97-1 both employers knew about the outside work and raised no objection. The Board found no violation there. In this case, even assuming both employers had no objection, A’s dealings with the same municipalities would create a potential conflict."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "593bce15179fe2bae98e6de377f3b1c407270a8daa18609cb7129fd83dd435c4",
+   "after": "efcabe4e568ad87517a2eab14be6e13e56f9eb243204f6388eadfb17bbfc078e"
+  },
+  "toulmin": {
+   "DP5": {
+    "before": "de4d23e632dea9ec1c6e7d2259c951ff67176d2e2ce43423dabec70b4ea63093",
+    "after": "2a4d18c6b210d61fcc676a6449e8551a8d79c52f1e7925cd2d145e64096efc40",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Outside work can affect a government employer’s interests and expose it to liability. Following the agency’s procedures and keeping its resources separate would still leave the conflict over municipal work unresolved."
+     ]
+    ]
+   }
+  }
+ },
+ "145": {
+  "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+  "prompt_id": 10443,
+  "response_sha256": "c750fc775e8620ba86f69d35e9bf7f0e05891eac339388d4891996152889b161",
+  "reviewed_narrative": {
+   "before": "86dad676613e6e2f5140724b679ee379a392046d8a12b962e064a67a38acc3b7",
+   "after": "5f19a219104bfc9fec23f6136bcd246d8b91913c7d925e47ced710d152697610",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. You serve on the State X Environmental Quality Council, work on coal bed methane for the U.S. Department of Energy (DOE) and consult for companies in that industry. A company retains you to testify before State Y’s Environmental Quality Council about proposed discharge permit rules. Should you accept the engagement? What interests would the council need to know about?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/145#State_Y_Environmental_Quality_Council",
+      "professional_position"
+     ],
+     "State Y’s Environmental Quality Council holds the hearing on discharge permits. A serves on State X’s council."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "97e3a66351641d71c8673461e2e1dbb97394337fac9cf413c32080f8ed2a71b9",
+   "after": "14111605e2c1422a6c7c91d9c2737186a5d75e2ace9dba9ad75c1082174f3242"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "ca46a355970a34bab426fa5f3b24887b8716bd44234beb67bbe96f7ca9bf0ccb",
+    "after": "5bed0bcfed41bb643509b7431a8b1d9e4241441ffd29723da4ab21dfe5e05a41",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A displayed his DOE title and omitted his consulting work for coal bed methane companies. He said he spoke for himself. A company in that industry paid for his attendance through his consulting business."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Listeners needed to understand the interests behind the testimony. The DOE title could suggest an official appearance, and A’s reply left the private company’s involvement unexplained."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "7d7571195f4c0ea60bd899fe6241f3b806154c70e0d0442da33b46869f567816",
+    "after": "d624fff4bbe091404bce5178b759917b3b13c8686dfab5df34b33bc85a7fb44b",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A worked on coal bed methane for DOE and consulted mainly for companies in that industry. A coal bed methane company retained him to testify at a hearing on discharge permits."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A owed loyalty to DOE. The private assignment concerned the same field as A’s government work, so identifying the client would still leave the competing obligations in place."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "b80f916fe085a694a0340459f9fd68320549870f3d540db815374659c3075d30",
+    "after": "0a5e2f7113643a92a705b3b558985f25dd09881f8d802b616c33c3d92050ee84",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board could not determine whom A represented. It gave no specific answer for A to use when asked if he spoke for DOE."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "A said that he spoke for himself. He did not mention his consulting work for coal bed methane companies. One such company had retained him to testify and paid for his attendance."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "An objective account of A’s role would have to address the private engagement as well as A’s government employment."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "Payment establishes who covered A’s attendance. The Board stopped short of concluding that A spoke on the company’s behalf."
+     ]
+    ]
+   }
+  }
+ },
+ "146": {
+  "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+  "prompt_id": 10955,
+  "response_sha256": "56ce666e06a7c81e6301a3d11790421dfc0ecacb2c4021647018e63e97b6b449",
+  "reviewed_narrative": {
+   "before": "e145e4029c7bb018eddc63787824dd3b65054804bb147db6e21ad879c34f6fc0",
+   "after": "48ec0a198c3d67e518800deb3d35ef983b70fb04b6f5310c6aa8ff91bd727bf1",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/146#ConferenceSpeakerOn_2",
+      "professional_position"
+     ],
+     "At an autism support conference, the speaker encourages autistic people, when able, to tell others who they are and what they can do. The speaker emphasizes respect."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "A has kept his autism private with his current and previous employers. The Board found that the duty to avoid deception did not override his privacy in these circumstances."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "A has kept his autism private with his current and previous employers. The Board found that the duty to avoid deception did not override his privacy in these circumstances."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "147": {
+  "source_sha256": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+  "prompt_id": 9953,
+  "response_sha256": "e4553c1f36a435cfe5317400847dce53a39ee7d4bd02c14ac549a2fab1db20c8",
+  "reviewed_narrative": {
+   "before": "e7f9750c2111c6ab5a36d6ada2ce63c5726cbc18f89a453d3dd2ea71a91c7e92",
+   "after": "6e887dad07554891f8d187b551a9479f36b66c6628b941c743139e215c6aba2a",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Client B hires you to design a manufacturing facility and prepare a critical path method (CPM) schedule. The state board of professional engineers contacts you during the project. Client C has filed an ethics complaint questioning your competence on a similar project for C. What, if anything, should you tell B?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/147#Client_C_Complainant_Client",
+      "professional_position"
+     ],
+     "C files a complaint questioning A’s competence on C’s project. The opinion gives no outcome for that complaint."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ],
+  "ontology_sha256": {
+   "before": "625543e2e3e8a482e45fd273aa2896aa6cb97db3c6949f16acc66119c5c3663c",
+   "after": "dbae0dab32a9a1ca595b858cb3fa52c32076d8db45abcb2d7c3516516d1ed9a8"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "65c336bf0a42e69baae3257121ac4724ac50cd322c768f146a7b36c8b02ea13d",
+    "after": "53b19678fdd184ff900fc0e5543fd858f2a51534c69036e160668bde0e2e1cd8",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The state board contacted A during work for B about a complaint questioning A’s competence on similar work for C. A saw no need to tell B."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "7961c554deb9065231a69345af1a9e65d988e3094f5e3053ee6db3335906800e",
+    "after": "41ebb5cb715864bb9cbe79d63a3dc60d4e5db324fa6f7ffd127f07f7d21b7e42",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board did not decide what A should disclose about a complaint concerning B’s own project."
+     ]
+    ]
+   }
+  }
+ },
+ "148": {
+  "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+  "prompt_id": 10270,
+  "response_sha256": "f0cbcc5f5b832778cdfd2bdb1886cc8c167ff3e098b874d29b7f55c326c12929",
+  "reviewed_narrative": {
+   "before": "0c4a209ff95bf712b9a219cd45514cb0de0ada2037947fc170bce476136028f5",
+   "after": "26347a5ee04477f208c80038711f52b1c81a34fbca2fb1fd1a1bbdb83458aa45",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer F. You once owned a fire sprinkler contracting firm. You lost your contractor’s license after allowing an unlicensed person outside the firm to use its number. Your engineering license has never been suspended or revoked. You now apply for an engineering position. The application asks about discipline in engineering practice and license suspensions or revocations. Must you report what happened to your contractor’s license?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "3053a2b093556d6173ddbf9a8b4f202f563bf35121891aeea0db1ed08a753f25",
+   "after": "4868319b12126f9edffbde3b4973ef2f05ae3cbeb2e3325d7de014a222b2f99b"
+  },
+  "toulmin": {
+   "DP5": {
+    "before": "17322492ab96d85f6e456bc284b739cb536f3cde8f02bc4176220c39d6b5fd2a",
+    "after": "bc40330c3ff4595a6f95837f0cb704671bf4416f009bfdc4ccd1abe68f2e55c2",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "F’s contractor’s license was revoked for allowing an unlicensed person to use its number. Case 97-11 involved a complaint with no finding against the engineer."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The revocation established misconduct that the employer could weigh in assessing F’s integrity. The Board had declined to require automatic disclosure of an unproven allegation."
+     ]
+    ]
+   }
+  }
+ },
+ "149": {
+  "source_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+  "prompt_id": 9710,
+  "response_sha256": "e925236bb8d1700b31538fab967dd6025197c54d5dcd04efdebbdc05d57c9ef9",
+  "reviewed_narrative": {
+   "before": "c9d75b2ca23e4fe7b58ec94d8ba4eab9a1cb3fb7fcf6fdffa67be98204f5bd36",
+   "after": "f2ba3aa410db1e1ea7e7b037277f8218b3f30c85d8f885ca6951f2532bed68e9",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer B. You direct Technician A to sample the contents of drums on a client’s property. A suspects the contents may be hazardous and asks what to do with the samples. The client does other business with your firm. What should you tell the client, and what should you recommend?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/149#Another_Firm_Removal_Contractor",
+      "professional_position"
+     ],
+     "The client has another firm remove the material. The opinion gives no details of its disposal."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "3ffa63427ae153fc6ee4a61a9d25fd7097a108f9e95b9a904c8b62e6fd1fdb31",
+   "after": "ae519c5375710cda057c9b46a75bf87758027c829dbd807e09706319ef8cf0c0"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "2fa76327a1f90d28c3f8159264a1ff91d1f384a05c63945ecaa2d91e69a81a0f",
+    "after": "fdc052acd458c41812636a6a3373a656f0b4bb1af6ec68db3c10a4aec67d71ff",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found it unethical for B to suggest removal without disclosing the suspected hazard and advising on proper removal and disposal."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Calling the material questionable left the client to infer the hazard. The risk to workers and the public required a direct explanation and a recommendation to have the contents analyzed."
+     ]
+    ]
+   }
+  }
+ },
+ "150": {
+  "source_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+  "prompt_id": 10492,
+  "response_sha256": "27dbe37ceee9a796445a657a2cfd356b4a78b6dcf36f2e7b9d9e24b0c624e7fa",
+  "reviewed_narrative": {
+   "before": "b21cc8fe1ff9cfc4ec17264f9081a76f00000385bfa9bf700debf989c9833249",
+   "after": "6350d3090ddef010127892cb7bf50bff76ae155b501afe7bd0ced1e5a85d4f56",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A at MedTech. Engineer B asks you to review an infant respirator. You suspect that the position of a relief valve could expose infants to dangerously high pressure. You bring the concern and a proposed solution to the manager. A month later B reports that no one has corrected the problem. The manager says a design team is investigating. What should you find out before considering a report to a federal agency?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/150#Engineer_A_Employee_Engineer",
+      "professional_position"
+     ],
+     "A is an experienced engineer without particular expertise in respirators. After learning that the problem remains uncorrected, A again urges the manager to act and warns of a possible federal report."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "A tells the manager that without prompt corrective measures A will have to report the issue to a federal agency. The Board found the threat unethical. A should first ask what MedTech is doing. If no meaningful action is underway, A should pursue further internal remedies. Only if those efforts prove unsatisfactory should A consider outside action."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "A tells the manager that without prompt corrective measures A will have to report the issue to a federal agency. The Board found the threat unethical. A should first ask what MedTech is doing. If no meaningful action is underway, A should pursue further internal remedies. Only if those efforts prove unsatisfactory should A consider outside action."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "12269084a4c9e3e4131b25df0cb384b03835aa96728ffe9f18a1badcc1a5554c",
+   "after": "cfdd117abe361ddd0a1597ad3a2aee81e535790a0e031e3ab2aee304a5150c84"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "6f17c627b92232ac4a685f748d5fc9a0388663b6480293e7b87464e05eeb6f2e",
+    "after": "ed15861c6f04d9356d92a4b40d1a6a673cf2928b20e73a78fbf2b1972ff3bb37",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "Hundreds of new respirators were on the market. A suspected a risk, although no incidents had been reported. B reported no correction. The manager said a design team was investigating."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A feared that the growing number of devices increased the risk of harm. An investigation could still be underway even though no correction had been made. A needed to learn what the team was doing to judge whether further steps were warranted."
+     ]
+    ]
+   }
+  }
+ }
+}
