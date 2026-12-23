@@ -1,0 +1,625 @@
+{
+ "118": {
+  "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+  "prompt_id": 9265,
+  "response_sha256": "985d4ea70cc965f57d3c3dc34bb70596c3a81a093ed227a6ab31f4f722880067",
+  "reviewed_narrative": {
+   "before": "4fd4bc3da80c590899186a10ea542899278275db776f617f07d6a2fd37cdb724",
+   "after": "4fd4bc3da80c590899186a10ea542899278275db776f617f07d6a2fd37cdb724",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "88bd51a3b7fb96ba2f55eb4c2bc66a392d2d289b50630701e3b0ae6caed8d930",
+   "after": "ae93e7f711e3af1471c8481a722cc08e13fe1f98a15a1a30996562306032cec1"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "251e30aa641817db8334b8483c56896373023ff17e506dfb25adbb774e4570bc",
+    "after": "161b41a0d391ed44e648bd41662cb7c35e9dd4cb420e5c865a4d5a5275cbb94d",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Under Section 12 as it then stood, competitors who believed a proposal endangered the public could have a duty to alert the agency. The Board accepted the protest and hearing request as a way to raise that concern."
+     ]
+    ]
+   }
+  }
+ },
+ "120": {
+  "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+  "prompt_id": 9633,
+  "response_sha256": "704191c232d435956b708cd8a4831947354997da4bfbc9756b5dc0026e65774d",
+  "reviewed_narrative": {
+   "before": "2adf54879c822e68e0750819862198c8f67919bac7c69b18db8ca5e85be0eb1b",
+   "after": "0f73ca1c7ca3094285701b9ea54410a06ceea5cc62ad49878a034b74153056a9",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/120#Engineer_A_Signing_Engineer",
+      "professional_position"
+     ],
+     "A is a registered professional engineer. He used CADD to prepare the documents he signed and sealed."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "f78cdc867621df208af850d2ddce46e56c88b790ab9d838861e33969b7876d31",
+   "after": "341eca4f912052f23eb6bc7063747f42d8ec58a1aa7323383f86de2fe830576f"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "9258567bce6058c22a64f75c7365e287a84a3abd77a827265e7176b9451d2da2",
+    "after": "f6293c6d3baf9a2156e44c1dd9c8c9594fbc0b84edac19582ee0e811cc1ba399",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Requiring engineers to perform every task would conflict with prevailing practice. The engineer in responsible charge must still check and review the plans in some detail and take full responsibility."
+     ]
+    ]
+   }
+  }
+ },
+ "121": {
+  "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+  "prompt_id": 8693,
+  "response_sha256": "2935d0ce619f6875385a30346c3531cc9d8356c5acd49ca1959c2359546a90cb",
+  "reviewed_narrative": {
+   "before": "f8df018f6f666d7c78a6c46684c52510109279b35cfc71e462f3e2fa0ec81e3a",
+   "after": "e05b6b12016d3bfc5359705d397b9f954cb8decddde48be4e4f21e1981d8c8b4",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/121#Engineer_A_Facilities_Design_Provider",
+      "professional_position"
+     ],
+     "After ordering the CD-ROM, A begins offering facilities design and construction services."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "e98b6bdbd0e5cd031f6777f8b9944962659efbdf987ada0d4f448491fa1f768a",
+   "after": "bb627b3b54aa159965201a0dcd504487e815a1038663021c904bfb18b614a231"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "0b02993803da7be3d338b90cd36f3c9d89821ee05cf00f53f7e6eceed939e75c",
+    "after": "dc939c1c16877a90a823d1fd6f8968426de198a777bd5a3141febe11c30c8a6d",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Engineers need relevant training and experience to judge whether a design protects the public. The Board compared relying on the CD-ROM alone to certifying one’s own competence."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "dbf9873620d46e621fd7ebee54db26ff42a8682cd9715da0be0b69e9858aa58f",
+    "after": "7e40a468baf9c2ddd735ce0cf60531dd400a5fe72459f7fd62a34b3da84958b2",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A lacked facilities design and construction experience and ordered a library advertised as easy to use even for unfamiliar projects."
+     ]
+    ]
+   }
+  }
+ },
+ "123": {
+  "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+  "prompt_id": 10737,
+  "response_sha256": "8fb33c313e2083a3722f79f3fb76038347a7c3e71b8b73693f9de1018fc91801",
+  "reviewed_narrative": {
+   "before": "3207fa4073d723b041f4a0c1bfa4e99036b349679b15bb9abe66dcb7368db216",
+   "after": "d9c534c32a020f24970aa2ac6a30407d1a1a9e09d190308ba3a8d89ebeb23b0b",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A at JKL Engineering. The State Government hired your firm to specify a road route between two towns. The shortest workable route would save about 30 minutes on a two-hour trip, but it requires land occupied by a historic farmhouse. The Farmhouse Owner tells you the family has no interest in selling. The state could use eminent domain. What options should you present?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "124": {
+  "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+  "prompt_id": 8890,
+  "response_sha256": "88d546f6d4b61a79f175e5d37c2fa3d7749ce484f437b6813cec2d3534edbd8e",
+  "reviewed_narrative": {
+   "before": "63932383bfdd17bb21e8801a4654fe67fac0c6196c5afad3c58a9e2743dd29a6",
+   "after": "51cb5ce74b41adef3efd23d3bd5d43ee7f078f27606731c19c8b9c2c1e3bc0f5",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "The Board inferred that the consultant knew the facts because the firm had helped design the section of interstate highway to which the bypass would connect."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "The Board inferred that the consultant knew the facts because the firm had helped design the section of interstate highway to which the bypass would connect."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "description"
+     ],
+     "The consultant challenged the department engineers’ estimates in a temperate, constructive letter. The Board found no grounds for inferring malice or unfairness."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "resolution_rationale"
+     ],
+     "The consultant challenged the department engineers’ estimates in a temperate, constructive letter. The Board found no grounds for inferring malice or unfairness."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/124#Consulting_Engineer_Public_Letter_Principal",
+      "http://proethica.org/ontology/case/124#Highway_Department_Engineers_Route_Estimators"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "affected_role_labels"
+     ],
+     [
+      "Consulting Engineer Public Letter Principal",
+      "Department Engineers Route Estimators"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "8b37b3515ec7ae219ccf18a5f43c6267fc2563bde7ce286b9291786d7bd12bd7",
+   "after": "97b60014fbd803d17fc059fa0b5d9d10820fa90377db9991c076b21450bf5aef"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "e843f94c23a1d46d541dab419f144efaf192a29f11ebf9b2b66c7ee1d721bdf8",
+    "after": "c73133a29a0a5dacacf7c81c3e1657b7aee07e0c9b6561c8583dae14b71583ab",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The firm had worked on the connecting highway. The consultant disputed the cost estimates and proposed route D in a constructive letter. The Board found no indication of a private interest."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Engineers may contribute to public debate when their comments rest on facts and sound engineering judgment and treat other engineers fairly. The Board inferred that the consultant knew the facts from the firm’s earlier work."
+     ]
+    ]
+   }
+  }
+ },
+ "125": {
+  "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+  "prompt_id": 9076,
+  "response_sha256": "8dc1346e4ac24e0c904db0e641f5c32ed0b532acf5806f6cef901afff16ee26a",
+  "reviewed_narrative": {
+   "before": "ad62559f67e29f6bb8e6dc60b0b4fd26ca07b9755f6f9b6179b80b6e2b157635",
+   "after": "493cef581d0c6145d53fcabcd5efb4e7539cc5e22bc7ada4dffe66b0c4410ca7",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/125#Engineer_B_Advocate_Engineer",
+      "professional_position"
+     ],
+     "B, A’s partner and a member of the local chapter, explained the project, answered questions and asked the chapter to endorse route Y publicly."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/125#State_Society_Local_Chapter",
+      "reviewed_label"
+     ],
+     {
+      "original": "State Society Local Chapter",
+      "text": "Local Chapter of the State Society"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/125#State_Society_Local_Chapter",
+      "professional_position"
+     ],
+     "The chapter knew the engineers represented the citizens group. The opinion does not report how the chapter responded to B’s request."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "3249c13e8a46bc6d1937d925f87b77e14b2aac30c73db8f525d5f744d8f17e37",
+   "after": "077f6b9540c0f85a7c86bea9dc8388d78b41b9d7ebd02a347722a77e50645ea1"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "1efee76deaf17d7e8fd633d25540ef6104ef43a3d7c615b7d355701e24ba07b4",
+    "after": "2ee83c4155e8644399c4dd1e76fc968e15744ab9e0b7a19937373b1ecf84de2c",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board saw no apparent financial gain from endorsement because it assumed the citizens would pay the firm regardless of the outcome. It still considered the possible benefit to the partners’ professional standing. It did not decide the ethics of a contingent fee."
+     ]
+    ]
+   }
+  }
+ },
+ "126": {
+  "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+  "prompt_id": 9734,
+  "response_sha256": "33c2afdf534f31ef4517954e573f5f2489a491a27d4174d9f81413f67800e840",
+  "reviewed_narrative": {
+   "before": "65a0c516a776afcc588959b8d9dfd4ca169decb5f5d3671677d6d7b2c5cd6e86",
+   "after": "ff1bc3e89c3b933dc67c4a88044c17980cbf67709f7caa23f45de6ce61276334",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/126#Engineer_B_Design_Engineer",
+      "professional_position"
+     ],
+     "Several weeks after the review, A’s agreement expires and the franchiser retains B as its design engineer."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "conflict_type"
+     ],
+     "obligation_vs_obligation"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "016ecfb4e6773bb5dd8840a71474f90501a755dd7abc27fc5e4a529ee511b9b5",
+   "after": "b905580cdee42ae1244a186f37227b2bcdc58b7f38f34bfa4ad0b7e91dc50af3"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "99670f137a00877fad9cec9e69fd8f58a0ec66db63be88a9a13c65e404a0c7c1",
+    "after": "c3ea84d77267f9385e8a74169ac9969fdc7a2380f1c33695dd417bd120d697ba",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "In its discussion of Section III.8.a, the Board allowed a reasonable time for notice after the engagement and review. It found no evidence that waiting a week prejudiced A’s rights."
+     ]
+    ]
+   }
+  }
+ },
+ "127": {
+  "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+  "prompt_id": 10148,
+  "response_sha256": "4d3a674658d94863316e00c1eaa88ab8e4dc1874e7a93ac215a5e2a3f259300e",
+  "reviewed_narrative": {
+   "before": "42637c6d4d70a54dc37553fdcf30bb6e10e324b54c3be8da28b77c21215a9a6a",
+   "after": "4be714887d00736725c598177c4dbaa339cd81ddfc5f26f17da3aedb6560acd4",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. You leave Firm X after saying you intend to start Firm Y as a one-person practice and will be in no position to compete with Firm X. You offer Engineer C a job. Engineer B, a principal at Firm X, learns of the offer and then of your approach to X’s Clients. May you urge those clients to hire Firm Y on the grounds that C is leaving and Firm X will struggle to complete its projects?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/127#Engineer_C_Employee_Engineer",
+      "professional_position"
+     ],
+     "C works for Firm X. A offers her a job at Firm Y. The facts give no account of her response."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/127#Firm_X_Clients",
+      "professional_position"
+     ],
+     "A tells Firm X’s clients that C is leaving to join Firm Y, suggests that X will struggle to perform its work and urges them to hire Y. The facts give no account of a client changing firms."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "128": {
+  "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+  "prompt_id": 10319,
+  "response_sha256": "9054be37caccb26ff68d8f52337c3537a69890d8217a557da9424683c3180bc4",
+  "reviewed_narrative": {
+   "before": "d9ab098f6cd866c24fbdc4e92793a15c118976282444778566c806743f6e12f4",
+   "after": "bfa095598f858e1feb12ee5a09c2a14eba78e40bfb71ada34cd32da1a1d24e3d",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "In Situation 1, the Board rejected the card because it lacked a physical address. A recipient could infer that A held a license in State E.",
+      "In Situation 2, the Board accepted the card. It listed A’s licenses in States B, C and D alongside the State E address.",
+      "In Situation 3, the Board accepted the card because it distinguished the State B office from A’s license in State C alone.",
+      "In Situation 4, the Board found the social exchange proper. A made no claim to hold a license in State C.",
+      "Handing someone a business card does not by itself amount to an offer of engineering services.",
+      "The Board questioned D’s judgment in passing. Its four conclusions address A’s conduct.",
+      "In a separate example, the Board allowed a representative to distribute cards if locally licensed engineers would handle the firm’s engineering work there. It opposed prospecting for work without that coverage.",
+      "The Board urged engineers to keep marketing materials accurate and current."
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "affected_role_uris"
+     ],
+     []
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/128#Engineer_A_Licensed_Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/128#Engineer_D_Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "affected_role_labels"
+     ],
+     []
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "2321c09ea739036ed4dee28f92dcaa512dcc8fc4a7971cbb28587801f80c04ca",
+   "after": "83d29c66fbda85f83767a5a1c32a6b6c2101a4114cca0425fc29468bad755599"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "4d29c224efe015aab6e46b1aa3447e8c0232b2a5aa6e1bfd5fe79f30e808268a",
+    "after": "d8e937e99438f9aaed71a94e8358bad3e7119e9bb0ab2c4f45a51dced2e54227",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A held licenses in States B, C and D and attended a meeting in State E. Both cards used the P.E. designation. The first omitted the physical address and states of licensure. The second gave a State E address and listed all three licenses."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board expects a physical address because readers generally associate the P.E. designation with the state shown there. An engineer who lacks a license in that state should say where the license applies."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "fe7eb3816847a05fa2981983811afc03df7fff33cba53984e7e5c07dc6bcd43b",
+    "after": "f26bf486f2e7475b0245905ea26d8c0bdf0f2cdf250c1ebf60751103356eab88",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A lived and provided nonengineering consulting services in State B. A distributed the card in State C. It listed the State B office and identified State C as the only state of licensure."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "A State B office address alone could suggest a State B license. The express limitation to State C removes that ambiguity."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "6cad06f57311c9d1515ed36276e5a297b52177d42cd38beec1190ce520757932",
+    "after": "9d060d977410058fb4c6b0e643a7e951d408a5c6ecef58d7e5240fe8ff846aba",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The first card omitted a physical address. In Situations 2 and 3, the cards identified where A held a license despite an address in a different state."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "The Board called for updates as needed to avoid misleading the public. It prescribed no fixed reprinting schedule."
+     ]
+    ]
+   }
+  }
+ },
+ "129": {
+  "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+  "prompt_id": 10980,
+  "response_sha256": "4ac553e0687407f6fb3f4e8c2b1f74202a308ec8de94e47544d024ed46a882d3",
+  "reviewed_narrative": {
+   "before": "65c487d2b9aa109ce87e0644546a9140485b7acb3920a9eb0b5bed5586586dec",
+   "after": "23f51699405f5914f2a101b41b37b5a7cee23691916eeccc6728491b62c2b3ce",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/129#Engineer_A_Forensic_Expert",
+      "professional_position"
+     ],
+     "A is a mechanical engineer and forensic expert. The opinion leaves open whether A accepts the assignment or testifies."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/129#Boiler_Manufacturer_Client",
+      "professional_position"
+     ],
+     "Attorney X seeks A’s help in defending the manufacturer in a personal injury case involving a pressure vessel explosion."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/129#Plaintiff_Injured_Party",
+      "professional_position"
+     ],
+     "The plaintiff’s forensic expert in the personal injury case is Engineer B."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "5762975a8f4d06d311e8c638efc7ac5cc8643568303085390d6b35bcb8e7bf35",
+   "after": "7affebab5b4f56e95a52d18e2abcc3f6a763d428cf6aebd3965db179feb30e29"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "560b1a65e62bdde474542548e4eef1e4248b616c20ef522422317d7d4226d751",
+    "after": "4b070506ed5b4aa78aebafa45857d5d35d716c0d2edbbbcfba169db1a95049a1",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The connection between the proposed defense expert and the plaintiff’s expert could bear on how others view A’s independence. Disclosure of both roles lets X assess that connection even though the Board saw no apparent conflict."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "cc6aa0aa0e488b7a4cfadf24f8306e72a7b79f1948f6bc2bb7dd085e9c464151",
+    "after": "70358e9133b2e4614616536f3fef908c92d6776b240ea64d49663018805574c9",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "X is considering A for the defense and needs to know about A’s committee relationship with the opposing expert to assess the proposed engagement. The Board addresses disclosure to X alone."
+     ]
+    ]
+   }
+  }
+ }
+}
