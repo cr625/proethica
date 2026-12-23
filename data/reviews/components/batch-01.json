@@ -1,0 +1,185 @@
+{
+ "4": {
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "ontology_sha256": "466774e0b7d9844824b5fd76d254d24c30fc1fa88f9504a6495b9a1b9787f8a8",
+  "published_components": 60,
+  "published_class_rows": 37,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "K reported both viable designs. The City approved the floodwall. Its decision left a risk of diversion under unusually high flows.",
+  "follow_up": {
+   "92698": "Check Competing Public Goods State. The opinion describes cost, speed and environmental priorities and finds no personal conflict.",
+   "92763": "Check Dignity and Respect Obligation under III.1.f. The current class describes unbiased advice.",
+   "92732": "The duty reflects K’s belief. Keep the Board’s distinction between that belief and the encouragement in III.2.d.",
+   "92733": "This class is selected and unpublished. Check the published policy boundary separately."
+  },
+  "notes": []
+ },
+ "5": {
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "ontology_sha256": "216a29a8cedefb5fea6ea4ad59fd0c940736fe736b2332dd7339ba95c71f435a",
+  "published_components": 61,
+  "published_class_rows": 30,
+  "unselected_graph_rows": [
+   95956
+  ],
+  "linked_beyond_type": [],
+  "finding": "DBA reported support despite the limits on participation. M should seek corrections with DBA before escalating to the City.",
+  "follow_up": {
+   "95924": "The public engagement report records this project. Check Case Document and the disjointness with Resource.",
+   "95972": "Compare the second II.1.d entry at 95992. Preserve the conditional test for dishonest association."
+  },
+  "notes": []
+ },
+ "6": {
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "ontology_sha256": "0aa7f9ab890668fa61890d11f77195baa02ab39e6cbbae51566db2a70e3fa161",
+  "published_components": 61,
+  "published_class_rows": 20,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The investigation cleared X and three Z awards. Two later Z awards bypassed the required process. A must act and consider whether reporting is required.",
+  "follow_up": {},
+  "notes": []
+ },
+ "7": {
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "ontology_sha256": "d3b0374e989cd703ca411aefba1ac1f33f6cfad166c1e15c104e39cb68156641",
+  "published_components": 72,
+  "published_class_rows": 47,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The Board distinguished consent for sharing W’s information, credit for technical sources and contractual disclosure of AI use. Review of the report differed from review of the plans.",
+  "follow_up": {
+   "93324": "The label AI Citation Duty could imply a universal requirement. The description makes disclosure conditional on the contract. Keep 93361 separate."
+  },
+  "notes": []
+ },
+ "8": {
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "ontology_sha256": "cee2f1478c4ac3b5fce0b469af6bfa635266e4f96ce05dc2b8c31c15a51c2fe4",
+  "published_components": 56,
+  "published_class_rows": 31,
+  "unselected_graph_rows": [
+   95598,
+   95599,
+   95618,
+   95619,
+   95637,
+   95652,
+   95653
+  ],
+  "linked_beyond_type": [],
+  "finding": "L disclosed the risk after a qualitative assessment. The Board’s direction to decline further work on X’s terms leaves the actual response open.",
+  "follow_up": {
+   "95599": "Compare the working provider role with the published role and client relation before changing coverage.",
+   "95618": "Check the overlap with 95640. Keep the stage of risk assessment clear.",
+   "95619": "Compare the transparency entries at 95619 and 95642.",
+   "95637": "Compare the publication of 95648 before treating this record as missing."
+  },
+  "notes": []
+ },
+ "9": {
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "ontology_sha256": "29a6622cde8b922549300b033444a335ed72468b1285ae6d2256f49a4e1c6982",
+  "published_components": 57,
+  "published_class_rows": 42,
+  "unselected_graph_rows": [
+   96151,
+   96206
+  ],
+  "linked_beyond_type": [],
+  "finding": "The Board found no design error. It distinguished candid testimony and the missed opportunity to consider a safer alternative.",
+  "follow_up": {
+   "96160": "An opportunity to exceed the standard of care creates no competing duty. Check the Conflict of Interest type.",
+   "96174": "Counsel advised factual answers. Check whether the competence restriction describes this advice or the Board’s reasoning at 96201."
+  },
+  "notes": []
+ },
+ "10": {
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "ontology_sha256": "cbf738aa47dcb27b235be2e3a231d325cba97c9c2dfa5e2838d5a2ab6b8fb373",
+  "published_components": 55,
+  "published_class_rows": 31,
+  "unselected_graph_rows": [
+   93926,
+   93970
+  ],
+  "linked_beyond_type": [],
+  "finding": "D could accept the job. Immediate work on City projects depended on the assignment, disclosure, consent and any applicable prohibition.",
+  "follow_up": {
+   "93982": "A contract without a revolving door clause describes a condition. Compare state 93907 before treating the absence as a performed action."
+  },
+  "notes": []
+ },
+ "11": {
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "ontology_sha256": "96e34157df5c1fd174e60dd3dace88deb9f6320bcb01acc74d8c806c692e79c8",
+  "published_components": 59,
+  "published_class_rows": 26,
+  "unselected_graph_rows": [
+   117588,
+   117600,
+   117610
+  ],
+  "linked_beyond_type": [],
+  "finding": "The 25-year peak-flow limit differs from the modeling evidence. R and BWJ must check the analysis before attributing a design error. The timing of J’s move is an assumption.",
+  "follow_up": {
+   "117595": "IBM’s analysis documents the situation at the subdivision. Check the Case Document boundary.",
+   "117610": "J’s specific disclosure duty remains conditional. Keep the Board’s assumption visible.",
+   "117827": "The alternate drops the recurrence interval. Preserve the limit, the finding and the conditional duty at 117625 separately."
+  },
+  "notes": [
+   {
+    "subject": "http://proethica.org/ontology/case/11#Engineer_R_Stormwater_Runoff_Limit",
+    "predicate": "scopeNote",
+    "sha256": "1c07a2936d4e4a3202772a2592fc7193ed773f038a00d3af189120ecd9d8e88a",
+    "recommendation": "omit"
+   }
+  ]
+ },
+ "12": {
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "ontology_sha256": "da1bac0f0abb7d195136fba8a0f146baf2af2a306ee12abf94c4abf14c3aa2cc",
+  "published_components": 42,
+  "published_class_rows": 24,
+  "unselected_graph_rows": [
+   117407,
+   117409,
+   117420,
+   117441,
+   117442
+  ],
+  "linked_beyond_type": [
+   117420
+  ],
+  "finding": "The majority found acceptance unethical. The dissent considered the facts insufficient. The County kept the project within budget.",
+  "follow_up": {
+   "117420": "The graph links this unpublished duty to the decision on disclosure of roadway experience. Preserve that link until its basis and destination have been checked."
+  },
+  "notes": []
+ },
+ "13": {
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "ontology_sha256": "a0437fa810e96b2b58bd25a8cfa908158a6f146b76aa0143334afeebfa28204e",
+  "published_components": 54,
+  "published_class_rows": 31,
+  "unselected_graph_rows": [
+   117203,
+   117220
+  ],
+  "linked_beyond_type": [],
+  "finding": "The Board found acceptance ethical and Wasser’s dissent permissible but extreme. It encouraged sustainable alternatives. The client’s insistence on the traditional system was hypothetical.",
+  "follow_up": {
+   "117222": "The alternate combines the Board outcome and a list of options. Preserve the encouragement in 117219 and 117846 and the conditional duty in 117243."
+  },
+  "notes": [
+   {
+    "subject": "http://proethica.org/ontology/case/13#Sustainable_Development_in_Irrigation_Design",
+    "predicate": "scopeNote",
+    "sha256": "54037ca3dcdee247d6ce7cb0cc65d8ea0493db9091c8680e4c9081f1e2557a7f",
+    "recommendation": "omit"
+   }
+  ]
+ }
+}
