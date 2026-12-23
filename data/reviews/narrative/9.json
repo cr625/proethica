@@ -1,0 +1,114 @@
+{
+  "case_id": "9",
+  "ber": "23-4",
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "questions_sha256": "dfc6ed6dc0b3243e940c7425e84f07dc9048bdb6910fc60646da4b72e356a473",
+  "conclusion_sha256": "c6260418a7ac9dcc0d894528062eac23d8ae774e833af20d2acaba54df9b50cb",
+  "opening": "Engineer T, a senior structural engineer at XYZ Consulting Engineers, has responsible charge of major modifications to an existing building. The work involves new structural connections on an upper floor.",
+  "participants": [
+    [
+      "Engineer T",
+      "Structural engineer who designed the modifications",
+      "Engineer_T_Structural_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Chief structural engineer at XYZ",
+      "Engineer_B_Chief_Structural_Engineer"
+    ],
+    [
+      "Contractor",
+      "Party responsible for construction methods and worker safety under the arrangement the Board describes",
+      "Contractor_Construction_Contractor"
+    ],
+    [
+      "Construction worker",
+      "Worker seriously and permanently injured during construction",
+      "Construction_Worker_Affected_Party"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Limited access beneath the floor",
+      "context": "A straightforward approach would place the connections immediately below floor level. The limited space would force workers into awkward positions.",
+      "decision": "Engineer T must decide whether to explore other layouts before issuing the drawings.",
+      "outcome": "Engineer T proceeds with the original design and marks the limited access on the drawings. The contractor raises no safety questions. During construction a worker suffers a serious, permanent injury.",
+      "arguments": [
+        "practice"
+      ]
+    },
+    {
+      "title": "A safer approach becomes apparent",
+      "context": "On returning to the site, Engineer T recognizes that a more complex design would have allowed workers to stand on the floor to make the connections. It would have cost more and taken longer, but injury would have been much less likely.",
+      "decision": "Engineer T must decide whether failing to explore that alternative was an error to acknowledge.",
+      "outcome": "Engineer T raises the concern with Engineer B. After considering the scope, the drawings and the contractor’s role, both conclude that the circumstances do not warrant acknowledging an error.",
+      "arguments": [
+        "acknowledgment"
+      ]
+    },
+    {
+      "title": "Testimony about the design",
+      "context": "Months later, a claim and lawsuit lead to a deposition. Counsel advises Engineer T to explain the facts fully and avoid volunteering a characterization of the work as erroneous.",
+      "decision": "Engineer T must decide how to describe the design process and the alternative identified after the accident.",
+      "outcome": "Engineer T answers the questions factually. No one asks whether the design was erroneous, and Engineer T volunteers no such assessment.",
+      "arguments": [
+        "testimony"
+      ]
+    }
+  ],
+  "arguments": {
+    "practice": {
+      "title": "Evaluating the design in light of the accident",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineers T and B could ethically conclude that the design met the standard of care and contained no design error.",
+      "grounds": "Engineer T identified the access constraint in the drawings. The contractor raised no concerns. Engineer T recognized the safer option after the injury.",
+      "warrant": "A safer alternative identified in hindsight does not by itself show a departure from accepted practice. The Board accepted reliance on the contractor for construction safety under these circumstances.",
+      "backing": "In case 02-5 the Board assessed the design against accepted practice at the time, even though another method could have prevented damage.",
+      "reference": "precedents",
+      "duty": [
+        "Public safety in design",
+        "Engineer_T_Public_Safety_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ],
+      "note": "The Board also endorses seeking construction safety expertise and comparing alternatives early in design."
+    },
+    "acknowledgment": {
+      "title": "Acknowledging an error and sharing a lesson",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer T had no error to acknowledge after the accident. The Board encouraged sharing what the alternative design might have prevented.",
+      "grounds": "The alternative would have given workers a more stable position. The Board found the original design consistent with professional practice.",
+      "warrant": "The duty to acknowledge an error depends on a finding of error. An engineer can still take responsibility for learning from a missed opportunity to improve safety.",
+      "backing": "NSPE Code III.1.a addresses errors and distortion of facts. III.8 addresses personal responsibility for professional work.",
+      "reference": "provisions",
+      "duty": [
+        "Acknowledgment of errors",
+        "Engineer_T_Error_Acknowledgment_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "testimony": {
+      "title": "Giving a truthful account in the deposition",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer T should answer questions about alternatives and safety candidly and should refrain from calling the original design an error.",
+      "grounds": "Engineer T knew of a potentially safer design and answered the questions factually. The Board found no error in the original design.",
+      "warrant": "Truthful testimony distinguishes what the engineer learned after the injury from what the earlier professional standard required. The absence of a direct question does not determine whether an error occurred.",
+      "backing": "Sections II.3.a and III.3.a require relevant information and prohibit material omissions or misrepresentations.",
+      "reference": "provisions",
+      "duty": [
+        "Truthful testimony",
+        "Engineer_T_Truthful_Deposition_Duty"
+      ],
+      "analyses": [
+        "DP3",
+        "DP5"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

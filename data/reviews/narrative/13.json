@@ -1,0 +1,115 @@
+{
+  "case_id": "13",
+  "ber": "22-10",
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "questions_sha256": "0a39dcacbe5e2b4c22eb5742f59a8970bbcf181c0cb71ee36e443f5432f5436e",
+  "conclusion_sha256": "119eadc1b59bb015de5881f2a030fd59a4fa4c553fc5b6d39e81f8b241ffafbe",
+  "opening": "Engineer Jaylani is a principal at Cutting Edge Engineering. The firm has a contract for mechanical, electrical and plumbing work at a new resort in the semi-arid southwestern United States. The golf course will need irrigation.",
+  "participants": [
+    [
+      "Engineer Jaylani",
+      "Principal responsible for assigning the irrigation work",
+      "Jaylani_Firm_Principal_Engineer"
+    ],
+    [
+      "Engineer Intern Wasser",
+      "New employee assigned to sketch irrigation details",
+      "Wasser_Engineer_Intern"
+    ],
+    [
+      "Landscape architect",
+      "Designer who specified a traditional system",
+      "Project_Landscape_Architect"
+    ],
+    [
+      "Cutting Edge Engineering",
+      "Firm responsible for the design work",
+      "Cutting_Edge_Engineering_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The irrigation specification",
+      "context": "The landscape architect specifies a traditional lawn irrigation system for the golf course.",
+      "decision": "Engineer Jaylani must decide whether to accept the design task for the firm.",
+      "outcome": "Cutting Edge accepts the work. Engineer Jaylani assigns Engineer Intern Wasser to sketch the details.",
+      "arguments": [
+        "acceptance"
+      ]
+    },
+    {
+      "title": "Wasser’s objection",
+      "context": "Wasser believes the system would waste fresh water and cites a study indicating that the proposed use would lower the water table.",
+      "decision": "Wasser must decide whether to perform the assignment or refuse on grounds of personal conviction.",
+      "outcome": "Wasser refuses and sends Jaylani a memorandum citing United Nations sustainability goals and the NSPE Code.",
+      "arguments": [
+        "refusal"
+      ]
+    },
+    {
+      "title": "Completing the design",
+      "context": "Jaylani now has both the irrigation specification from the landscape architect and Wasser’s objection to the proposed water use.",
+      "decision": "Jaylani must decide how the firm can fulfill the assignment while addressing the water concern.",
+      "outcome": "The case gives no subsequent decision by the firm or client.",
+      "arguments": [
+        "alternatives"
+      ]
+    }
+  ],
+  "arguments": {
+    "acceptance": {
+      "title": "Accepting the irrigation work",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer Jaylani could ethically accept the design task.",
+      "grounds": "The landscape architect specified the system. The Board inferred that no local rule prevented its installation.",
+      "warrant": "Encouraging engineers to promote sustainability leaves the client room to choose among permissible designs. The choice of a traditional system alone establishes no ethical violation.",
+      "backing": "Section III.2.d encourages engineers to follow sustainable development principles to protect the environment for future generations.",
+      "reference": "provisions",
+      "duty": [
+        "Client choice in irrigation design",
+        "Client_Choice_in_Irrigation_Decision"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "refusal": {
+      "title": "Wasser’s grounds for dissent",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board regarded Wasser’s refusal as ethically permissible on grounds of personal conviction, though extreme.",
+      "grounds": "Wasser cited a study about groundwater depletion and explained the objection to Jaylani in writing.",
+      "warrant": "An engineer may dissent on principle even when the assignment is ethically permissible. The evidence gave Wasser a reason to object without establishing a duty to refuse.",
+      "backing": "The Board considers the obligation of faithful service under I.4 alongside the encouragement of sustainable development in III.2.d.",
+      "reference": "provisions",
+      "duty": [
+        "Wasser’s ethical dissent",
+        "Wasser_Ethical_Dissent"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board thought the refusal likely cost Wasser the job. The facts record no dismissal."
+    },
+    "alternatives": {
+      "title": "Serving the client through alternatives",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board recommends offering the client sustainable alternatives to traditional irrigation.",
+      "grounds": "The water study gives the firm a specific concern to address. The Board suggests exploring rainwater harvesting and reuse.",
+      "warrant": "Comparing feasible alternatives gives the client a way to consider water conservation while the firm carries out its assignment.",
+      "backing": "The Board reads Canon I.4 and section III.2.d together. Advising the client about alternatives can serve the client while promoting sustainability.",
+      "reference": "provisions",
+      "duty": [
+        "Sustainable irrigation design",
+        "Sustainable_Development_in_Irrigation_Design"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "qualifier": "If the client insists on a lawful traditional system, the discussion says the firm and Wasser should complete the assigned work."
+    }
+  },
+  "open_issues": {
+    "DP3": "How the firm should review Wasser’s memorandum internally."
+  },
+  "status": "reviewed"
+}

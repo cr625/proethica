@@ -1,0 +1,115 @@
+{
+  "case_id": "5",
+  "ber": "24-4",
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "questions_sha256": "2bb5e90c48c7de9ab9c17d8ae0486227a3672ee86afea8b144105606fb4aaad6",
+  "conclusion_sha256": "9274d6997f14a582d2706cce344f8292344468a8e083dda98fda018f47f4cc54",
+  "opening": "The City hires Engineer M to lead a highway upgrade through Community P, a historically underserved neighborhood. The City requires public input. Engineer M’s firm partners with Firm DBA, whose communications department organizes the meetings in Community Q, along an alternate route.",
+  "participants": [
+    [
+      "Engineer M",
+      "Lead engineer for the City’s highway project",
+      "Engineer_M_Lead_Engineer"
+    ],
+    [
+      "Firm DBA",
+      "Engineering consultant responsible for public outreach",
+      "Firm_DBA_Consultant_Engineer"
+    ],
+    [
+      "Community P",
+      "Neighborhood along the proposed route",
+      "Community_P_Affected_Public"
+    ],
+    [
+      "Community Q",
+      "Neighborhood along the alternate route and site of the meetings",
+      "Community_Q_Alternate_Route_Public"
+    ],
+    [
+      "The City",
+      "Client that required public engagement",
+      "City_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Limited participation from Community P",
+      "context": "The meeting times and locations make attendance difficult for residents of Community P. Firm DBA provides no way to submit written comments and holds no virtual meetings. Few residents attend. Those who do raise concerns about displacement and disruption to local businesses.",
+      "decision": "Engineer M must decide whether to question the arrangements with Firm DBA.",
+      "outcome": "Engineer M raises concerns. Firm DBA cites past practice and says City leaders instructed the firm to conduct the meetings this way.",
+      "arguments": [
+        "responsibility"
+      ]
+    },
+    {
+      "title": "A claim of community support",
+      "context": "Many comments favor routing the highway through Community P instead of Community Q. Firm DBA reports that Community P supports the project, citing favorable comments and little opposition. The report omits where and when the meetings took place and that residents could not submit written comments.",
+      "decision": "Engineer M must decide whether to challenge the report and whom to approach if Firm DBA resists correction.",
+      "outcome": "The facts end with the report. The Board describes how Engineer M should proceed.",
+      "arguments": [
+        "challenge",
+        "correction"
+      ]
+    }
+  ],
+  "arguments": {
+    "responsibility": {
+      "title": "Responsibility for public outreach",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The NSPE Code applies to the public outreach work of Firm DBA.",
+      "grounds": "Licensed professional engineers hold ownership positions and supervise every department, including the one conducting outreach.",
+      "warrant": "The engineers responsible for the firm’s conduct retain their obligations to the public when supervising communications work.",
+      "backing": "The Board applies the public welfare duty in Canon I.1 and the professional conduct requirements of the Code’s preamble.",
+      "reference": "provisions",
+      "duty": [
+        "Firm DBA’s duty under the Code",
+        "Firm_DBA_Code_Adherence_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "note": "The Board leaves any obligations under a public relations code to others."
+    },
+    "challenge": {
+      "title": "What the comments establish",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Firm DBA acted unethically in claiming Community P’s support. Engineer M should challenge the report.",
+      "grounds": "Few residents of Community P participated. The report omitted the barriers to participation, and the favorable comments concerned the choice of route.",
+      "warrant": "When the process limits who can respond, little opposition provides weak evidence of consent. Readers need to know whose views the comments represent.",
+      "backing": "NSPE Code II.3.a requires relevant information in reports. III.3.a prohibits material misrepresentations and omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Complete reporting",
+        "Firm_DBA_Complete_Report_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    },
+    "correction": {
+      "title": "When to involve the City and the licensure board",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer M should immediately seek corrections with Firm DBA and its responsible engineers. If they cannot agree, Engineer M should discuss the ethical obligations with the City.",
+      "grounds": "Engineer M’s earlier objections concerned the meetings. The misleading claim appeared in the subsequent report.",
+      "warrant": "The responsible engineers can correct the report directly. If that effort fails, the client needs to know why the report cannot support its claim.",
+      "backing": "The Board draws on case 09-10, where an engineer should first seek clarification and might then need to report the matter.",
+      "reference": "precedents",
+      "duty": [
+        "Conditional reporting duty",
+        "Engineer_M_Conditional_Licensure_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "qualifier": "If the City takes no action, Engineer M must consider whether to report Firm DBA to the state engineering licensure board.",
+      "note": "The Board also calls for Engineer M to consider continued involvement under II.1.d."
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether Engineer M should ultimately withdraw from the project.",
+    "DP6": "Whether Engineer M should separately document the instructions Firm DBA attributed to the City."
+  },
+  "status": "reviewed"
+}

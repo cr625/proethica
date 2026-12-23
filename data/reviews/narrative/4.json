@@ -1,0 +1,108 @@
+{
+  "case_id": "4",
+  "ber": "24-5",
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "questions_sha256": "cce7f8ea9a3379a5b9e36dc843a6722dd4d6a568386db92c5684b8021c5efee3",
+  "conclusion_sha256": "b78192c84d3bb5ad893e32fa4d59811baf8eca1653d3237d13d2358c820e2979",
+  "opening": "The City hires Engineer K to design flood protection for a growing urban area. A concrete floodwall would protect the area quickly at a lower initial cost. If the City later needed more capacity, it would have to replace the wall. Restored wetlands and other natural controls would cost more initially and take years to mature, but the City could expand them.",
+  "participants": [
+    [
+      "Engineer K",
+      "Professional engineer responsible for the design",
+      "Engineer_K_Design_Engineer"
+    ],
+    [
+      "The City",
+      "Client that commissioned the flood control system",
+      "City_Client"
+    ],
+    [
+      "City officials",
+      "Officials responsible for choosing a design",
+      "City_Officials_Public_Decision_Makers"
+    ],
+    [
+      "Nearby residents",
+      "Members of the underserved community at risk of diverted floodwaters",
+      "Underserved_Community_Affected_Public"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A risk to a nearby neighborhood",
+      "context": "At public meetings, some participants favor the speed and lower initial cost of the floodwall. Others favor the environmental and social benefits of green infrastructure. Engineer K prefers the latter. While preparing the report, Engineer K discovers that unusually high flows could divert floodwater toward an underserved neighborhood, especially if the flow exceeds the capacity of the wall.",
+      "decision": "Engineer K must decide how to address that risk in the design and which alternatives to present.",
+      "outcome": "At a City Council meeting, Engineer K presents the risks and benefits of both approaches, including the danger to the neighborhood.",
+      "arguments": [
+        "mitigation",
+        "disclosure"
+      ]
+    },
+    {
+      "title": "The City selects the floodwall",
+      "context": "City officials consider the high flows unlikely and believe protective measures for the neighborhood would delay the project. They approve the floodwall without addressing that risk.",
+      "decision": "Engineer K must decide whether to continue with the approved design despite preferring the alternative.",
+      "outcome": "Engineer K proceeds with the work.",
+      "arguments": [
+        "contract"
+      ]
+    }
+  ],
+  "arguments": {
+    "mitigation": {
+      "title": "Reducing the risk to the neighborhood",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer K and the design team should explore ways to reduce the risk to residents.",
+      "grounds": "The floodwall could divert water toward one neighborhood during a rare flood.",
+      "warrant": "When a design transfers a foreseeable risk to one community, protecting the public calls for considering ways to reduce that risk within the design.",
+      "backing": "The Board draws on case 15-12, where moving a farmhouse offered an alternative to demolishing it or changing a highway route.",
+      "reference": "precedents",
+      "duty": [
+        "Duty to explore mitigation",
+        "Engineer_K_Creative_Mitigation_Analysis_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "note": "The Board suggests combining the wall with natural controls. It leaves the choice of measures open."
+    },
+    "disclosure": {
+      "title": "Presenting both designs",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer K should present both approaches if Engineer K considers both viable.",
+      "grounds": "Both designs could work. Their cost, timing, capacity and effects on residents differ.",
+      "warrant": "The City needs the advantages and disadvantages of each viable approach to make an informed choice. An engineer’s preference cannot substitute for that comparison.",
+      "backing": "NSPE Code II.3.a requires engineers to include all relevant information in professional reports and statements.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure of alternatives",
+        "Engineer_K_Alternatives_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "Engineer K may recommend the approach that best serves the City’s needs."
+    },
+    "contract": {
+      "title": "Responsibility after approval",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer K must continue designing the floodwall under the contract.",
+      "grounds": "City officials heard both proposals and the warning about diverted water before choosing the floodwall.",
+      "warrant": "The City entrusted Engineer K with developing alternatives. Once accountable officials selected a viable approach, the contract called for Engineer K to carry out that choice.",
+      "backing": "The Board applies the faithful agent or trustee duty in NSPE Code I.4 to the different responsibilities before and after approval.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to the City",
+        "Engineer_K_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP3",
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer K should press officials to reconsider mitigation after approval."
+  },
+  "status": "reviewed"
+}

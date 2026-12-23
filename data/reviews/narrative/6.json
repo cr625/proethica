@@ -1,0 +1,137 @@
+{
+  "case_id": "6",
+  "ber": "24-3",
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "questions_sha256": "1bc514f594801d4cd0cac33a7ac19651c972ef2ee75b167db50ccca5988e4971",
+  "conclusion_sha256": "2a6911df4f890d4320ec1db3f03f75731b4405d6ad2880b4a339f4e378439cd1",
+  "opening": "Engineer A has just joined City D as Assistant City Engineer. Engineer B, who owns a local civil engineering firm, suspects that the City awards all its traffic and civil engineering work to two firms without requesting qualifications. The two engineers have no prior relationship.",
+  "participants": [
+    [
+      "Engineer A",
+      "New Assistant City Engineer responsible for staff and capital programs",
+      "Engineer_A_Assistant_City_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Local firm owner who raises the concern",
+      "Engineer_B_Civil_Engineering_Firm_Owner"
+    ],
+    [
+      "City Engineer",
+      "Official who approved the two most recent civil engineering contracts",
+      "City_D_Engineer_City_Engineer"
+    ],
+    [
+      "Firm X",
+      "Traffic engineering consultant",
+      "Firm_X_Traffic_Consultant"
+    ],
+    [
+      "Firm Z",
+      "Civil engineering consultant",
+      "Firm_Z_Civil_Consultant"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A complaint about the awards",
+      "context": "Engineer B believes the City’s contracting practices exclude other qualified firms. State and local rules require selection based on qualifications.",
+      "decision": "Engineer B must decide whether to report the suspected violations and whom to approach.",
+      "outcome": "Engineer B brings the concern to Engineer A.",
+      "arguments": [
+        "report"
+      ]
+    },
+    {
+      "title": "Checking the contract records",
+      "context": "Engineer A hears that the City may have bypassed the required process for both firms.",
+      "decision": "Engineer A must decide how to assess the complaint.",
+      "outcome": "The records show that the City selected Firm X through a request for qualifications and kept its work within the original scope and extension terms. Firm Z competed for its first three contracts. The City Engineer alone approved the last two, although their amounts required both a request for qualifications and Council authorization.",
+      "arguments": [
+        "investigation",
+        "awards"
+      ]
+    },
+    {
+      "title": "The City Engineer declines to act",
+      "context": "Engineer A recommends improvements. The City Engineer acknowledges the two departures from the rules but cites convenience and the longstanding relationship with Firm Z.",
+      "decision": "Engineer A must decide how to pursue compliance after the City Engineer refuses to correct the arrangement.",
+      "outcome": "The case ends before Engineer A takes a further step.",
+      "arguments": [
+        "response"
+      ]
+    }
+  ],
+  "arguments": {
+    "report": {
+      "title": "Reporting a suspected violation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B had an ethical obligation to report the suspected violations and acted ethically in approaching Engineer A.",
+      "grounds": "Engineer B believed the City had bypassed statutory requirements. Engineer A was in a position to check the records.",
+      "warrant": "An engineer can have a duty to report suspected misconduct before the allegations have been verified. An official who can investigate offers a way to resolve concerns locally.",
+      "backing": "NSPE Code II.1.f addresses knowledge of alleged Code violations. The procurement rules here form part of the licensure laws.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to report suspected violations",
+        "Engineer_B_Code_Violation_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board accepts this choice of recipient without making it the only proper one."
+    },
+    "investigation": {
+      "title": "Checking the complaint against the records",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A acted ethically in investigating the awards.",
+      "grounds": "The investigation distinguished the two irregular awards from the other contracts and helped Engineer A learn the City’s procedures.",
+      "warrant": "Checking the records protects the City from both unfounded accusations and continued reliance on an improper practice.",
+      "backing": "Canon I.4 requires loyalty to the client or employer. II.1.e bars assisting unlawful engineering practice.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to City D",
+        "Engineer_A_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "awards": {
+      "title": "Responsibility for the two awards",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board found that the City Engineer and the engineers employed by Firm Z violated the procurement requirements.",
+      "grounds": "The awards exceeded the threshold for competition and Council authorization. Neither step occurred.",
+      "warrant": "Procurement rules incorporated into registration law bind licensed engineers on both sides of the transaction. Past satisfactory work supplies no exemption.",
+      "backing": "NSPE Code III.8.a requires compliance with state registration laws.",
+      "reference": "provisions",
+      "duty": [
+        "Registration law duty of Firm Z’s engineers",
+        "Firm_Z_Engineers_Registration_Law_Duty"
+      ],
+      "analyses": [
+        "DP4",
+        "DP5"
+      ],
+      "note": "The Board does not say what Firm Z’s engineers knew or specify whether they should have declined the work."
+    },
+    "response": {
+      "title": "Further action after the refusal",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must take further action to address the two awards.",
+      "grounds": "The City Engineer acknowledges the irregularities and plans to leave the arrangement in place.",
+      "warrant": "Once the initial notification fails, serving the City’s interest in lawful procurement requires pursuing a remedy beyond that conversation.",
+      "backing": "The Board applies II.1.e, II.1.f and III.8.a together with the duty to the City under I.4.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to take appropriate action",
+        "Engineer_A_Appropriate_Action_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board favors verifying the facts and using City channels. It suggests consulting the City Manager or City Attorney. Engineers A and B and the City Engineer must each consider whether to report to the state licensure board."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

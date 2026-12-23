@@ -1,0 +1,101 @@
+{
+  "case_id": "10",
+  "ber": "23-3",
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "questions_sha256": "32c2c4ee75d79fb21efb26d048aa8853cc1f743ebd276583d3941d84dcd5d7fd",
+  "conclusion_sha256": "32227c6682ea76433cce53f9881a18250ec2e25bd00428df05224b58a24c34b1",
+  "opening": "As City Engineer in a growing municipality, Engineer D works with engineering firms and contractors on contract negotiations, awards and major project issues. Firm AE&R has completed many City projects during Engineer D’s tenure.",
+  "participants": [
+    [
+      "Engineer D",
+      "City Engineer who accepts a position in private practice",
+      "Engineer_D_City_Engineer"
+    ],
+    [
+      "The City",
+      "Engineer D’s public employer and a client of AE&R",
+      "City_Employer"
+    ],
+    [
+      "Firm AE&R",
+      "Consulting firm that hires Engineer D as an associate",
+      "Firm_AER_Consulting_Firm"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Moving to private practice",
+      "context": "City employment contracts for senior staff contain no restriction on moving to a firm that does business with the City.",
+      "decision": "Engineer D must decide whether to accept a position with AE&R given the firm’s history with the City.",
+      "outcome": "Engineer D announces plans to step down and says a position has been accepted without naming the firm. Shortly afterward, AE&R announces the appointment.",
+      "arguments": [
+        "employment"
+      ]
+    },
+    {
+      "title": "Working on City business",
+      "context": "AE&R intends to continue pursuing and performing City work. Engineer D has knowledge and contacts from public service that could affect particular assignments.",
+      "decision": "Engineer D must decide which City matters to join immediately, what to disclose and when to step aside.",
+      "outcome": "The case identifies no specific assignment Engineer D has taken on for the City at AE&R.",
+      "arguments": [
+        "participation",
+        "confidentiality"
+      ]
+    }
+  ],
+  "arguments": {
+    "employment": {
+      "title": "Accepting the position",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer D could ethically accept employment with AE&R on the facts given.",
+      "grounds": "The City imposes no contractual waiting period. The Board assumes no improper inducement because the facts give no indication of one.",
+      "warrant": "The freedom to change employers extends to a former employer’s consultants when the transition itself violates no applicable restriction. A specific assignment may still create a conflict.",
+      "backing": "Case 58-1 recognizes freedom to change jobs. Case 15-8 involved an express waiting period that the official tried to evade.",
+      "reference": "precedents",
+      "duty": [
+        "Professional conduct in the transition",
+        "Engineer_D_Honorable_Conduct_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "participation": {
+      "title": "When disclosure and consent may suffice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer D’s immediate involvement depends on the assignment. Disclosure and consent may permit work on an ongoing project or negotiation of a change order.",
+      "grounds": "Engineer D previously participated in City awards and project reviews. The new firm plans to pursue City contracts.",
+      "warrant": "The City needs enough information to assess divided loyalties, fairness and procurement requirements. Its considered consent can resolve some conflicts, but acceptance is never automatic.",
+      "backing": "NSPE Code II.4.a covers actual and apparent conflicts. III.4.a addresses consent where an engineer acquired specialized project knowledge.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure of conflicts",
+        "Engineer_D_Conflict_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "rebuttal": "If a solicitation raises concerns about undue influence that disclosure cannot resolve, the Board suggests voluntarily stepping aside for an agreed period. One year is an example."
+    },
+    "confidentiality": {
+      "title": "Protecting information after leaving public service",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer D must continue to protect the City’s confidential information.",
+      "grounds": "The change of employers brings Engineer D’s knowledge of City business into a new professional setting.",
+      "warrant": "An engineer entrusted with confidential information remains accountable for its use after leaving a public position. The passage of a waiting period alone supplies no consent to disclose it.",
+      "backing": "NSPE Code III.4 expressly includes former employers and public bodies.",
+      "reference": "provisions",
+      "duty": [
+        "Continuing confidentiality",
+        "Engineer_D_Post-Employment_Confidentiality"
+      ],
+      "analyses": [],
+      "note": "The case describes no actual disclosure of confidential information."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether the City should add a waiting period to its employment contracts.",
+    "DP4": "Whether AE&R should have delayed announcing the appointment."
+  },
+  "status": "reviewed"
+}

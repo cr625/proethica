@@ -1,0 +1,108 @@
+{
+  "case_id": "8",
+  "ber": "24-1",
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "questions_sha256": "04e7b01ca64eb4e3f658879ae4f1074fe41c5cc9259a4058b7bb4c40424abc1a",
+  "conclusion_sha256": "dc6b9e8c47c90f2027bdada84ae469507f3cfc83127e18d2e36b713193e3b26a",
+  "opening": "Client X hires Engineer L to design a stormwater management system for a large residential and commercial development. A nearby community relies on the watershed for drinking water. Engineer L’s assignment includes protecting that water source from runoff.",
+  "participants": [
+    [
+      "Engineer L",
+      "Professional engineer experienced in stormwater design",
+      "Engineer_L_Design_Engineer"
+    ],
+    [
+      "Client X",
+      "Private developer financing the project",
+      "Client_X_Development_Client"
+    ],
+    [
+      "Nearby community",
+      "Residents who rely on the watershed for drinking water",
+      "Community_Affected_Public"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A request to suspend design work",
+      "context": "During preliminary design, Engineer L suspects that heavier flows over time could threaten the water supply. Before Engineer L can assess the risk, financial setbacks lead Client X to request a suspension.",
+      "decision": "Engineer L must decide whether to raise the preliminary concern when stopping work.",
+      "outcome": "Engineer L stops work without mentioning it.",
+      "arguments": [
+        "suspension"
+      ]
+    },
+    {
+      "title": "New evidence when work resumes",
+      "context": "Several months later, Client X asks Engineer L to resume work. Around the same time, exceptionally heavy rain causes water to accumulate on the site. Further studies allow Engineer L to assess qualitatively the risk of runoff reaching the watershed.",
+      "decision": "Engineer L must decide what to tell Client X about the risk and the need for safeguards.",
+      "outcome": "Engineer L warns Client X and advises considering additional protective measures. Local environmental standards require protection of public water sources.",
+      "arguments": [
+        "warning"
+      ]
+    },
+    {
+      "title": "The client refuses safeguards",
+      "context": "Client X cites budget limits, insists that the work proceed and proposes dealing with compliance issues later.",
+      "decision": "Engineer L must decide whether to continue on those terms.",
+      "outcome": "The case leaves Engineer L’s response unstated.",
+      "arguments": [
+        "continuation"
+      ]
+    }
+  ],
+  "arguments": {
+    "suspension": {
+      "title": "What Engineer L knew at suspension",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer L could ethically stop work without first raising the preliminary concern.",
+      "grounds": "The client requested a suspension in good faith before Engineer L had enough information to assess the risk.",
+      "warrant": "An engineer can honor a client’s request to stop when the engineer has no evidence of a risk that requires action. Here, the preliminary concern lacked a factual basis sufficient to require disclosure.",
+      "backing": "The Board reads the duty to the client in Canon I.4 alongside the factual basis for technical opinions in II.3.b.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to the client",
+        "Engineer_L_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board says disclosure at that point might still have been prudent."
+    },
+    "warning": {
+      "title": "Why the later warning mattered",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer L fulfilled the duty to advise Client X of the risk after the additional studies.",
+      "grounds": "The studies identified a risk to the community’s water supply. Engineer L communicated that risk and recommended protective measures.",
+      "warrant": "Protection of the water supply was part of the project’s purpose. Evidence that the design could fail in that respect mattered to the client’s decision even before a formal report.",
+      "backing": "Section III.1.b requires advice about likely project failure. In case 84-5, the Board included safety in its account of project success.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to advise of possible failure",
+        "Engineer_L_Unsuccessful_Project_Advisory_Duty"
+      ],
+      "analyses": [],
+      "note": "The facts describe a qualitative estimate. The conclusion uses the term “quantified.” The opinion gives no numerical estimate."
+    },
+    "continuation": {
+      "title": "Why warning the client was insufficient",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer L could not ethically continue while Client X refused the protective measures.",
+      "grounds": "Client X knew of the identified risk to drinking water and wanted to defer safeguards for financial reasons.",
+      "warrant": "Continuing on those terms would give the client’s budget priority over the public’s water supply. Giving notice fulfills the advisory duty but leaves the public welfare obligation in force.",
+      "backing": "Canon I.1 gives public health, safety and welfare priority. The Board draws a direct parallel to the decision to continue work in case 84-5.",
+      "reference": "provisions",
+      "duty": [
+        "Watershed safety",
+        "Engineer_L_Watershed_Safety_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "Whether Engineer L had a duty to monitor the watershed during the suspension."
+  },
+  "status": "reviewed"
+}

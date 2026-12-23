@@ -1,0 +1,79 @@
+{
+  "case_id": "12",
+  "ber": "23-1",
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "questions_sha256": "c475969eab51dc34e171665b496ff3725769b4bf859b67d30ae39ed56636bbfb",
+  "conclusion_sha256": "aff2a8fd375475038176a9ff597b7ee9f610ae8190eb39f4b24d9a1448aba5fb",
+  "opening": "County A lacks enough engineering staff for the coming season’s rural road projects. It advertises locally, and every local engineering firm responds. Engineer B owns a firm facing a shortage of work and possible layoffs.",
+  "participants": [
+    [
+      "Engineer B",
+      "Firm owner experienced in water and wastewater engineering",
+      "Engineer_B_Design_Engineer"
+    ],
+    [
+      "County A",
+      "Client seeking rural roadway designs",
+      "County_A_Client"
+    ],
+    [
+      "County staff",
+      "Engineers providing services during construction",
+      "County_Staff_Construction_Services"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Taking on an unfamiliar design assignment",
+      "context": "Engineer B has no experience in rural roadway design. The County has enough work to award at least one project to every local firm.",
+      "decision": "Engineer B must decide whether the firm has the skills to undertake a rural roadway design.",
+      "outcome": "Engineer B assures the County that the firm can do the work, lobbies the County Commission and accepts one project. During construction, County staff handle numerous field revisions and incorrect quantity estimates. Their efforts keep the project within budget. Engineer B admits that the problems exceeded the firm’s understanding of proper design.",
+      "arguments": [
+        "majority",
+        "dissent"
+      ]
+    }
+  ],
+  "arguments": {
+    "majority": {
+      "title": "Why the majority found acceptance unethical",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The majority concluded that Engineer B lacked the competence to accept this roadway contract.",
+      "grounds": "The majority found no evidence of significant roadway design skills. The work required extensive corrections, and Engineer B acknowledged gaps in the firm’s knowledge.",
+      "warrant": "Competence depends on the demands of the particular assignment. The admission and avoidable problems led the majority to infer that the firm lacked necessary skills when it accepted the work.",
+      "backing": "Canon I.2 and section II.2 limit engineers to areas of competence. The Board uses case 98-8 to explain why qualifications in one field may be insufficient for another.",
+      "reference": "provisions",
+      "duty": [
+        "Competence to accept the assignment",
+        "Engineer_B_Competence_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "County staff kept costs within budget by devoting substantial time and effort to the corrections."
+    },
+    "dissent": {
+      "title": "Why the dissent questions the evidence",
+      "attribution": "ProEthica’s analysis of the dissent",
+      "claim": "The dissent found the facts insufficient to establish that accepting the contract was unethical.",
+      "grounds": "The opinion gives little detail about Engineer B’s education or related design experience. The County resolved the problems in the field within budget.",
+      "warrant": "An engineer’s specialty alone tells the Board little about the limits of that engineer’s skills. The dissent gives weight to possible overlap in the work and to the outcome of the corrections.",
+      "backing": "The dissent applies the same competence principle, observing that water and wastewater engineers often design urban roadway reconstruction on utility projects.",
+      "reference": "provisions",
+      "duty": [
+        "Competence in roadway design",
+        "Competence_in_Roadway_Design"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "rebuttal": "Evidence of a narrower background or avoidable cost increases attributable to inexperience could have supported a different judgment. The dissent does not assert that Engineer B had urban roadway experience."
+    }
+  },
+  "open_issues": {
+    "DP2": "How and when Engineer B should have described the firm’s prior experience to the County.",
+    "DP3": "What else Engineer B should have said at the meeting about construction problems.",
+    "DP5": "Whether Engineer B should have suggested advertising outside the area. The dissent questions the County’s search strategy."
+  },
+  "status": "reviewed"
+}

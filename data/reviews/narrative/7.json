@@ -1,0 +1,157 @@
+{
+  "case_id": "7",
+  "ber": "24-2",
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "questions_sha256": "3cc8cfd54d4c386a731cc3c74e7bc47529f31337be732c9f41d8c930e6c3dd14",
+  "conclusion_sha256": "ac2928200d4f64b55a514ab01330121a1143dde288e9a537302dbc68e5ca085c",
+  "opening": "Client W retains Engineer A, an experienced environmental engineer, to prepare a report on an emerging contaminant and design modifications to groundwater infrastructure at the same site. Engineer A has monitored the site for over a year. Engineer B, the supervisor who helped refine earlier reports, has retired.",
+  "participants": [
+    [
+      "Engineer A",
+      "Environmental engineer preparing the report",
+      "Engineer_A_Environmental_Engineer"
+    ],
+    [
+      "Engineer A as designer",
+      "Engineer responsible for the plans and specifications",
+      "Engineer_A_Responsible_Charge_Engineer"
+    ],
+    [
+      "Client W",
+      "Client who supplied information and reviewed both drafts",
+      "Client_W_Client"
+    ],
+    [
+      "Engineer B",
+      "Retired supervisor and mentor",
+      "Engineer_B_Mentor_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Using the client’s information",
+      "context": "Engineer A has strong technical skills but lacks confidence in technical writing. With Engineer B no longer available, Engineer A turns to open source AI software for a first draft.",
+      "decision": "Engineer A must decide what information from Client W to enter into the software and whether permission is needed.",
+      "outcome": "Engineer A enters information supplied by Client W and refines the draft through several prompts.",
+      "arguments": [
+        "permission"
+      ]
+    },
+    {
+      "title": "Checking the report and its sources",
+      "context": "Engineer A is unsure of the accuracy and originality of the generated text.",
+      "decision": "Engineer A must decide how to verify the draft and document its technical sources.",
+      "outcome": "Engineer A checks key facts against journal articles, searches for matching language, makes minor edits and seals the report, clearly identifying it as a draft for Client W’s review.",
+      "arguments": [
+        "verification",
+        "citations"
+      ]
+    },
+    {
+      "title": "Directing the design work",
+      "context": "For the plans and specifications, Engineer A uses a new AI drafting tool for the first time. It produces layouts and technical specifications from information supplied by Client W.",
+      "decision": "Engineer A must decide how closely to direct the design work and verify the resulting plans.",
+      "outcome": "Engineer A reviews the plans briefly and adjusts some elements for the site.",
+      "arguments": [
+        "design"
+      ]
+    },
+    {
+      "title": "Explaining the role of AI",
+      "context": "AI contributed to both the report and the preliminary design.",
+      "decision": "Engineer A must decide what to tell Client W about that contribution.",
+      "outcome": "Engineer A does not disclose the use of either tool. Client W notices a difference in writing style but finds the report otherwise satisfactory. In the plans, Client W finds misaligned dimensions and missing safety features required by local regulations and requests revisions.",
+      "arguments": [
+        "disclosure"
+      ]
+    }
+  ],
+  "arguments": {
+    "permission": {
+      "title": "Permission to share private information",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A needed Client W’s prior consent to share private information through this interface.",
+      "grounds": "The Board treats the upload in this case as making private information from Client W public. It concludes that Engineer A lacked permission.",
+      "warrant": "The client’s authority over disclosure applies when the engineer transmits the information. A later accuracy check cannot supply that consent.",
+      "backing": "NSPE Code II.1.c requires prior consent unless the law or the Code authorizes or requires disclosure.",
+      "reference": "provisions",
+      "duty": [
+        "Client confidentiality",
+        "Engineer_A_Client_Consent_Confidentiality_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board’s assessment concerns the interface described in this case. It does not establish how every AI system handles data."
+    },
+    "verification": {
+      "title": "Why the Board credited the report review",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A exercised adequate technical control over the report text. The Board’s overall finding on the report was mixed.",
+      "grounds": "Engineer A had relevant expertise, checked the facts against professional sources, investigated possible copying and revised the text.",
+      "warrant": "A competent engineer can take responsibility for a draft by checking its substance and exercising independent judgment over the final text. Confidentiality and credit require separate steps.",
+      "backing": "The Board applies Canon I.2 and sections II.2.a and II.2.b to competence, direction and control.",
+      "reference": "provisions",
+      "duty": [
+        "Report review",
+        "Engineer_A_Report_Review_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "citations": {
+      "title": "Giving credit for technical sources",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A failed to document the required technical citations.",
+      "grounds": "Engineer A consulted professional literature to check facts. The Board found that the report lacked the necessary citations.",
+      "warrant": "Checking accuracy establishes whether a statement is reliable. A citation identifies the technical work on which the statement relies.",
+      "backing": "NSPE Code III.9 requires credit for engineering work and recognition of others’ proprietary interests.",
+      "reference": "provisions",
+      "duty": [
+        "Credit for technical work",
+        "Engineer_A_Citation_Credit_Duty"
+      ],
+      "analyses": [
+        "DP6"
+      ]
+    },
+    "design": {
+      "title": "Responsible charge of the design",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s use of the drafting tool unethical because Engineer A failed to maintain responsible charge over the design.",
+      "grounds": "Engineer A made site adjustments after a cursory review. Dimensional errors and omissions affecting safety reached Client W.",
+      "warrant": "Responsible charge requires directing the work, setting constraints and challenging proposed solutions throughout design. Reviewing finished drawings alone cannot establish that involvement.",
+      "backing": "The Board applies II.2.b and III.8.a and cites NSPE Position Statement 10-1778 on responsible charge.",
+      "reference": "provisions",
+      "duty": [
+        "Responsibility for design quality",
+        "Engineer_A_Responsible_Charge_QA_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ],
+      "note": "The Board accepts Engineer A’s technical competence and the use of drafting tools in principle."
+    },
+    "disclosure": {
+      "title": "Telling Client W about AI use",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no general obligation to disclose AI use to Client W unless the contract required disclosure.",
+      "grounds": "The software contributed substantially to both drafts. Client W noticed uneven prose and errors in the design.",
+      "warrant": "Explaining a substantial contribution can help the client understand how the work was prepared. That reason for transparency does not itself create a contractual requirement.",
+      "backing": "The discussion invokes the credit principle in III.9. The conclusion favors disclosure of substantial AI involvement while distinguishing that recommendation from a duty.",
+      "reference": "provisions",
+      "duty": [
+        "Transparency about AI contributions",
+        "Transparency_of_AI_Contribution"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The case gives no disclosure term from the contract. The obligation to obtain permission before sharing private information remains separate."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

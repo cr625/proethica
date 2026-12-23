@@ -1,0 +1,112 @@
+{
+  "case_id": "11",
+  "ber": "23-2",
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "questions_sha256": "0881169756bbbecb11920ed4244b4052c960c7e4654d87ca92ad360bbd4b4530",
+  "conclusion_sha256": "5389ab8f1da670cd05524e381f3d22c2c357224b446905eaa46d7529912091f3",
+  "opening": "Developer G retains Firm BWJ to prepare subdivision plans in City C. Principal Engineer R directs the work. City regulations require peak stormwater flows for a 25-year storm to remain at or below the level before development.",
+  "participants": [
+    [
+      "City Engineer J",
+      "Municipal reviewer and former principal of BWJ",
+      "City_Engineer_J_Municipal_Engineer"
+    ],
+    [
+      "Principal Engineer R",
+      "Engineer directing BWJ’s subdivision design",
+      "Principal_Engineer_R_Design_Engineer"
+    ],
+    [
+      "Developer G",
+      "Client that retained BWJ",
+      "Developer_G_Client"
+    ],
+    [
+      "Nearby property owners",
+      "Residents who report flooding and question the plan approval",
+      "Property_Owners_Affected_Public"
+    ],
+    [
+      "Firm IBM",
+      "Independent engineering firm retained by City C",
+      "Firm_IBM_Reviewing_Consultant_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Reviewing a former firm’s plans",
+      "context": "City Engineer J previously served as a principal of BWJ. The case gives no date for the move to City C.",
+      "decision": "City Engineer J must decide whether the former relationship allows an impartial review of BWJ’s work.",
+      "outcome": "City Engineer J reviews the plans for conformance with City policy and approves them. After construction, nearby owners report flooding and question City Engineer J’s impartiality.",
+      "arguments": [
+        "conflict"
+      ]
+    },
+    {
+      "title": "Higher flows after construction",
+      "context": "City C asks Firm IBM to review the design. IBM finds substantially greater runoff after development for a 25-year, two-hour storm. The reviewers also identify an undersized driveway culvert and report that paving and a large outbuilding increased the potential for flooding.",
+      "decision": "Principal Engineer R must decide how to check IBM’s findings and when to acknowledge a design error.",
+      "outcome": "The opinion provides no result of a further review by BWJ.",
+      "arguments": [
+        "verification",
+        "remedy"
+      ]
+    }
+  ],
+  "arguments": {
+    "conflict": {
+      "title": "The significance of the move to City C",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board saw no apparent conflict arising from City Engineer J’s former position at BWJ.",
+      "grounds": "City Engineer J had worked for the firm. The record gives no departure date or indication that the move occurred during this project.",
+      "warrant": "Prior employment alone supplies little evidence of divided loyalties if the engineer left before the current engagement and had no overlapping role on the project.",
+      "backing": "In case 14-8 an engineer changed employers during a proceeding involving the engineer’s own work. The Board distinguishes that overlap here.",
+      "reference": "precedents",
+      "duty": [
+        "Conflict of interest in plan approval",
+        "Conflict_of_Interest_in_Plan_Approval"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board assumes City Engineer J left BWJ at least a year before the subdivision work went under contract.",
+      "rebuttal": "A more recent move could raise questions. The Board sets no mandatory waiting period."
+    },
+    "verification": {
+      "title": "Verifying the cause of the increased runoff",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Principal Engineer R and BWJ should check IBM’s analysis against their own work. Principal Engineer R must acknowledge any error BWJ confirms.",
+      "grounds": "The flooding and modeled increase suggest a problem with compliance. Conditions on private property could also contribute to flooding.",
+      "warrant": "Several factors can contribute to flood damage. Their presence leaves the design team responsible for checking its own work and makes it important to distinguish evidence of a problem from proof of a particular error.",
+      "backing": "NSPE Code III.8 assigns personal responsibility for professional activities. III.1.a requires acknowledgment of errors.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to acknowledge errors",
+        "Engineer_R_Error_Acknowledgment_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP3"
+      ]
+    },
+    "remedy": {
+      "title": "Addressing the runoff problem",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Principal Engineer R should bring BWJ’s risk management team together to address the runoff problem after checking the analysis.",
+      "grounds": "Residents report damage and the independent model indicates increased runoff.",
+      "warrant": "Uncertainty about each party’s share of fault does not resolve the risk to residents. A workable design still has to protect the community.",
+      "backing": "Canon I.1 gives priority to public safety, health and welfare. The Board calls for a solution that serves City C’s residents.",
+      "reference": "provisions",
+      "duty": [
+        "Corrective design",
+        "Firm_BWJ_Corrective_Design_Duty"
+      ],
+      "analyses": []
+    }
+  },
+  "open_issues": {
+    "DP4": "How the timing of corrective work should relate to any allocation of fault.",
+    "DP5": "Whether the City’s administrative review required an independent check of the runoff calculations."
+  },
+  "status": "reviewed"
+}

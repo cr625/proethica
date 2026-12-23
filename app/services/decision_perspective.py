@@ -8,13 +8,15 @@ _DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "reviews" / "decisio
 log = logging.getLogger(__name__)
 
 
-def narrative_preview(perspective, conclusions):
-    """Load an opt-in reader trial only for its reviewed case and Board text."""
+def narrative_preview(perspective, conclusions, *, include_draft=False):
+    """Use the combined reader only for a matching review and Board record."""
     if not perspective or not conclusions:
         return None
     try:
         path = _DIRECTORY.parent / "narrative" / f"{int(perspective['case_id'])}.json"
         trial = json.loads(path.read_text(encoding="utf-8"))
+        if trial.get('status') != 'reviewed' and not include_draft:
+            return None
         for key in ("case_id", "ber", "source_sha256", "questions_sha256"):
             if trial[key] != perspective[key]:
                 return None

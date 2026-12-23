@@ -102,3 +102,32 @@ def test_teaching_exercise_routes_are_retired(client, case_ids):
     rules = list(client.application.url_map.iter_rules())
     assert not any(rule.endpoint.startswith("step5.") or "generate_scenario" in rule.rule
                    or "clear_scenario" in rule.rule for rule in rules)
+
+
+def test_combined_reader_requires_a_local_review_and_preserves_other_views(client, case_ids, monkeypatch):
+    from app.routes.scenario_pipeline.step4 import views
+
+    case, _ = case_ids
+    path = f"/scenario_pipeline/case/{case}/step4/review"
+    calls = []
+
+    def narrative(perspective, conclusions, *, include_draft):
+        calls.append(include_draft)
+        return dict(ber="24-1", opening="Engineer L reviews the plans.", moments=[],
+                    participants=[], arguments={}, open_issues={})
+
+    monkeypatch.setattr(views, "narrative_preview", narrative)
+    monkeypatch.delenv("PROETHICA_NARRATIVE_PREVIEW", raising=False)
+    monkeypatch.setitem(client.application.config, "ENVIRONMENT", "production")
+    assert not page(client, path + "?reader=combined").select(".case-reading")
+    assert not calls
+    monkeypatch.setitem(client.application.config, "ENVIRONMENT", "development")
+    combined = page(client, path)
+    assert combined.select_one("#narrative .case-reading")
+    assert combined.select_one('a[href$="?reader=original#decision-points"]')
+    assert calls == [False]
+    assert page(client, path + "?reader=combined").select_one("#decisionpoints .case-reading")
+    assert calls == [False, True]
+    for args in ("reader=original", "print=1&reader=combined", "validation_mode=1&reader=combined"):
+        assert not page(client, path + "?" + args).select(".case-reading")
+    assert calls == [False, True]

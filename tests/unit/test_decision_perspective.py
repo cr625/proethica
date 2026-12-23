@@ -21,6 +21,11 @@ def test_narrative_preview_requires_matching_review_and_board_text(tmp_path, mon
     path = root / '111.json'
     assert service.narrative_preview(review, board) is None
     path.write_text(json.dumps(trial))
+    assert service.narrative_preview(review, board) is None
+    assert service.narrative_preview(review, board, include_draft=True) == trial
+    assert service.narrative_preview(review, board[::-1], include_draft=True) is None
+    trial['status'] = 'reviewed'
+    path.write_text(json.dumps(trial))
     assert service.narrative_preview(review, board) == trial
     assert service.narrative_preview(None, board) is None
     assert service.narrative_preview(review, board[::-1]) is None

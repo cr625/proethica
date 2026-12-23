@@ -629,13 +629,15 @@ def register_view_routes(bp):
             context['print_mode'] = request.args.get('print', '') == '1'
             context['print_tab'] = request.args.get('tab', '')
             context['print_preset'] = request.args.get('preset', 'column')
-            # Keep the study, paper screenshots and ordinary links on their existing views.
-            if (request.args.get('reader') == 'combined'
+            # Apply checked cases locally. Drafts still need an explicit preview link.
+            reader = request.args.get('reader')
+            if (reader in (None, 'combined')
                     and not validation_study_mode and not context['print_mode']
                     and (current_app.config.get('ENVIRONMENT') == 'development'
                          or os.environ.get('PROETHICA_NARRATIVE_PREVIEW') == '1')):
                 context['trial'] = narrative_preview(
-                    context['perspective'], synth_views['narrative'].get('board_deliberation')
+                    context['perspective'], (synth_views.get('narrative') or {}).get('board_deliberation'),
+                    include_draft=reader == 'combined',
                 )
 
             return render_template('scenario_pipeline/step4_review.html', **context)
