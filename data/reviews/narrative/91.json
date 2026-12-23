@@ -1,0 +1,76 @@
+{
+  "case_id": "91",
+  "ber": "98-2",
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "questions_sha256": "4c97548f030eccaef0a1bcfa805f0e95b9dab422360920b9221069b22d099174",
+  "conclusion_sha256": "4558406c0a3f0f2c635f8eac363456eb1b6badbd01e9331371218107480051fc",
+  "opening": "Engineer A is an international member of NSPE and a legally recognized engineer in the home country. Engineer A provides consulting, engineering and construction services to national and local governments abroad.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consultant and international member of NSPE",
+      "Engineer_A_NSPE_Member_Consultant"
+    ],
+    [
+      "Foreign officials",
+      "Public officials in countries where Engineer A seeks business",
+      "Foreign_Public_Officials"
+    ],
+    [
+      "NSPE",
+      "Professional society whose Code governs its members",
+      "NSPE_Professional_Society"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A practice permitted at home",
+      "context": "In the opinion, the engineer’s home country permits payments of cash or property to foreign public officials to gain or retain business. Companies can even deduct the payments as a business expense.",
+      "decision": "Engineer A must decide whether to use this practice when seeking or retaining government work abroad.",
+      "outcome": "The case reports no payment or award.",
+      "arguments": [
+        "payment",
+        "membership"
+      ]
+    }
+  ],
+  "arguments": {
+    "payment": {
+      "title": "Cash or property offered for work",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that providing cash or property to foreign public officials to obtain or retain business would be unethical.",
+      "grounds": "The stated purpose of the payment is to secure the officials’ business.",
+      "warrant": "A payment intended to secure work falls within the prohibition on using something of value to influence an award regardless of the form of payment or its tax treatment.",
+      "backing": "Section II.5.b prohibits contributions to influence public awards and gifts or other valuable consideration to secure work.",
+      "reference": "provisions",
+      "duty": [
+        "Adherence to the Code",
+        "Engineer_A_NSPE_Code_Adherence_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "membership": {
+      "title": "The same standard for international members",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board applied the same ethical standard to Engineer A as to other NSPE members.",
+      "grounds": "Engineer A voluntarily joined NSPE while practicing under a different legal system. The Board acknowledges a possible competitive disadvantage.",
+      "warrant": "Allowing local practice to determine the duties of each member could weaken the protections the Code provides for people in the country where the work takes place.",
+      "backing": "In Cases 76-6 and 96-5 the Board rejected reliance on local custom to justify practices inconsistent with the Code. It extends that reasoning to international members here.",
+      "reference": "precedents",
+      "duty": [
+        "Common standards for NSPE members",
+        "Ethical_Standards_Universality_for_NSPE_Members"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A should reconsider membership in light of the possible competitive disadvantage."
+  },
+  "status": "reviewed"
+}

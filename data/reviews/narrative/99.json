@@ -1,0 +1,62 @@
+{
+  "case_id": "99",
+  "ber": "16-3",
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "questions_sha256": "9f9fe184a2ec6691cc11af593e7597f24538d9cc3d76551433a7a442eccb3f92",
+  "conclusion_sha256": "f0ded502ed0a2fb5e06c9230a6276ac8011bfeda0214b2ff4b6fdee9d8aa495e",
+  "opening": "City X is selecting a firm to design a public building through qualifications-based selection. Engineer A is the review team’s point of contact. The city specifies that statements of qualifications must reach the city clerk’s office by 10 a.m. on January 30.",
+  "participants": [
+    [
+      "Engineer A",
+      "Contact for the city’s review team",
+      "Engineer_A_QBS_Review_Engineer"
+    ],
+    [
+      "Firm B",
+      "Interested firm that attended the mandatory meeting",
+      "Firm_B_Competing_Firm"
+    ],
+    [
+      "Administrative assistant",
+      "Staff member in the city manager’s office with the envelope",
+      "City_Manager_Administrative_Assistant"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An envelope at the wrong office",
+      "context": "On the afternoon of January 30, the city manager’s assistant approaches Engineer A with an envelope from Firm B. The stamp shows receipt in the city manager’s office at 2:05 p.m. Firm B has performed well on past city projects.",
+      "decision": "Engineer A must decide whether to let the review team consider the submission and how to respond to Firm B.",
+      "outcome": "The facts end when the assistant approaches Engineer A with the envelope.",
+      "arguments": [
+        "return"
+      ]
+    }
+  ],
+  "arguments": {
+    "return": {
+      "title": "The late statement of qualifications",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should return the envelope to Firm B unopened and explain that it arrived late.",
+      "grounds": "The city published the time and place for delivery online and on the meeting agenda. The stamp records receipt after the deadline in a different office.",
+      "warrant": "Making an exception for a firm with a good record could invite a challenge and signal that the published terms are optional. Returning the envelope unopened keeps its contents out of the selection.",
+      "backing": "Section III.1 requires honesty and integrity. In Case 10-8 the Board also emphasized public confidence in procurement procedures.",
+      "reference": "provisions",
+      "duty": [
+        "Following the procurement rules",
+        "Engineer_A_Procurement_Rules_Adherence_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "note": "The Board sees no indication of improper intent. The record does not explain the delay."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A should make a separate record of receipt.",
+    "DP4": "Whether the other interested firms should receive notice.",
+    "DP5": "Whether the city should review how it handles deliveries."
+  },
+  "status": "reviewed"
+}

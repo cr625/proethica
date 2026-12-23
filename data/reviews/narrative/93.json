@@ -1,0 +1,82 @@
+{
+  "case_id": "93",
+  "ber": "09-10",
+  "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+  "questions_sha256": "45a760dab7023506ad23c19a0ed5140fb014ac0345cc049b4cb52a01b0b47fe1",
+  "conclusion_sha256": "5efc9a540d15cdd7115513535b21895d04bb7ea36783b407e8ca3e39f47833b4",
+  "opening": "Engineer A owns ABC Engineering in State P. A former client of that firm, Client L, hires Engineer X for a project in State P. Engineer X owns XYZ Engineering in State Q.",
+  "participants": [
+    [
+      "Engineer A",
+      "Owner of the firm that previously served Client L",
+      "Engineer_A_Firm_Owner_Engineer"
+    ],
+    [
+      "Engineer X",
+      "Engineer retained for the new project",
+      "Engineer_X_Retained_Engineer"
+    ],
+    [
+      "XYZ Engineering",
+      "Firm whose authority to practice in State P is in question",
+      "XYZ_Engineering_Provider_Firm"
+    ],
+    [
+      "Client L",
+      "Client who retained Engineer X",
+      "Client_L_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A competitor’s missing certificate",
+      "context": "Engineer A learns that XYZ Engineering lacks a current certificate of authority to practice in State P.",
+      "decision": "Engineer A must decide whom to contact first and what would warrant referring the matter to the state licensing board.",
+      "outcome": "The case ends before Engineer A takes action. It gives no explanation for the missing certificate.",
+      "arguments": [
+        "clarify",
+        "report"
+      ]
+    }
+  ],
+  "arguments": {
+    "clarify": {
+      "title": "Seeking an explanation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should first contact Engineer X for clarification despite the competition between the firms.",
+      "grounds": "Engineer A knows that the firm lacks a current certificate. The circumstances give no indication of imminent public danger.",
+      "warrant": "The missing certificate could reflect an oversight. Speaking directly to a colleague offers an opportunity to resolve it before drawing conclusions about misconduct.",
+      "backing": "The Board draws on Case 96-8 and the duty in III.7 to avoid malicious or false injury to another engineer’s practice.",
+      "reference": "provisions",
+      "duty": [
+        "Collegial consultation",
+        "Engineer_A_Collegial_Consultation_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ],
+      "rebuttal": "The Board identifies imminent public danger as a reason for immediate reporting."
+    },
+    "report": {
+      "title": "Possible referral to the licensing board",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A may have to report the matter to the state engineering licensure board if Engineer X’s explanation is unsatisfactory.",
+      "grounds": "The firm has no current certificate in the state where the work will take place.",
+      "warrant": "Allowing time to clarify an apparent violation leaves a possible reporting duty if the concern remains unresolved.",
+      "backing": "Section III.8.a requires compliance with state registration laws. Sections II.1.f and III.7 address reporting possible violations.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting a licensing concern",
+        "Engineer_A_Licensure_Violation_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether Engineer A should also tell former client L about the missing certificate."
+  },
+  "status": "reviewed"
+}

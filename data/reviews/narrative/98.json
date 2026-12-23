@@ -1,0 +1,78 @@
+{
+  "case_id": "98",
+  "ber": "15-7",
+  "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+  "questions_sha256": "30ff4123a94bcd10f54ed4268daaadb279a138923a8c017b66eb3f86fdd87d1d",
+  "conclusion_sha256": "f38f1061b39dafb489dda2238b647c070cd832ba06c65e2a289cd50b68d0b1ac",
+  "opening": "A municipality hires Engineering Firm X to design a water treatment facility. Engineer A works on the design and would like advice from Contractor B, a local contractor with whom Engineer A has worked before.",
+  "participants": [
+    [
+      "Engineer A",
+      "Member of the design team at Firm X",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Municipality",
+      "Client seeking a design for the water treatment facility",
+      "Municipality_Client"
+    ],
+    [
+      "Contractor B",
+      "Local contractor who may bid on construction",
+      "Contractor_B_Contractor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Advice from a possible bidder",
+      "context": "Engineer A believes a discussion about how to build the facility could improve the design. Contractor B may compete for the work after the design phase.",
+      "decision": "Engineer A must decide how to obtain practical advice without giving Contractor B an advantage in public bidding.",
+      "outcome": "Engineer A recognizes the potential for an unfair advantage. The case describes no meeting or bid.",
+      "arguments": [
+        "private",
+        "alternatives"
+      ]
+    }
+  ],
+  "arguments": {
+    "private": {
+      "title": "A private discussion",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that discussing constructability privately with Contractor B or any potential bidder would be unethical.",
+      "grounds": "The proposed conversation would give a possible bidder access to the engineer working on the design before the competition.",
+      "warrant": "Exclusive access could suggest favoritism and undermine confidence in the municipality’s selection process even if the advice improves the design.",
+      "backing": "The Board applies the duty of faithful service in II.4 to the municipality’s interest in fair public bidding.",
+      "reference": "provisions",
+      "duty": [
+        "Fairness in contractor consultation",
+        "Bidding_Fairness_in_Contractor_Consultation"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board raises the possibility of illegality without deciding the legal question."
+    },
+    "alternatives": {
+      "title": "Obtaining advice fairly",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A could hold a publicly advertised meeting open to all interested contractors. The Board also suggests considering a consultant.",
+      "grounds": "The engineer wants practical construction advice while protecting the integrity of bidding.",
+      "warrant": "An open invitation gives contractors the same opportunity to contribute and gives the design team a wider range of experience to draw on.",
+      "backing": "Section II.4 requires service to the client. Case 93-4 illustrates how impartial conduct can serve that interest.",
+      "reference": "provisions",
+      "duty": [
+        "Public bidding and contractor input",
+        "Public_Bidding_Integrity_in_Contractor_Input"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether to disclose the earlier work with Contractor B separately to the firm and municipality.",
+    "DP3": "Whether Firm X should adopt a common procedure for other municipal projects.",
+    "DP4": "Whether to give the municipality a separate warning about the risk to fair bidding."
+  },
+  "status": "reviewed"
+}

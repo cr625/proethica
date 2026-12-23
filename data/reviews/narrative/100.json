@@ -1,0 +1,118 @@
+{
+  "case_id": "100",
+  "ber": "97-13",
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "questions_sha256": "c22055a3c57e1a7d09e351d355a710a78f2900e6cbda82c9aa52a5df3f38d011",
+  "conclusion_sha256": "623bf6dc55ccdcb495f1244454d6e0831195380ca66d1288450ffb510534a1ab",
+  "opening": "A public agency hires VWX Architects and Engineers to overhaul a bridge. VWX retains Engineer A, a civil engineer, to inspect the pavement for damage. Three months before the scheduled overhaul, Police Officer B loses control of a patrol car. The wall fails to restrain the car and the officer dies when it falls into the river.",
+  "participants": [
+    [
+      "Engineer A",
+      "Subconsultant responsible for the pavement inspection",
+      "Engineer_A_Inspector_Engineer"
+    ],
+    [
+      "VWX Architects and Engineers",
+      "Prime consultant responsible for the bridge overhaul",
+      "VWX_Prime_Consultant_Firm"
+    ],
+    [
+      "Police Officer B",
+      "Driver killed in the crash",
+      "Police_Officer_B_Affected_Public"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A possible defect near the crash site",
+      "context": "Engineer A sees what appears to be an earlier defect in the wall and suspects it may have contributed to the failure.",
+      "decision": "Engineer A must decide how to report an uncertain finding outside the pavement assignment.",
+      "outcome": "Engineer A records the observation and tells VWX orally. VWX passes the concern to the public agency.",
+      "arguments": [
+        "observation"
+      ]
+    },
+    {
+      "title": "A request to omit the observation",
+      "context": "After hearing from the public agency, VWX asks Engineer A to leave the wall issue out of the final report because it falls outside the assignment.",
+      "decision": "Engineer A must decide what to retain in the notes, what belongs in the report and whether to alert another authority.",
+      "outcome": "Engineer A agrees to keep the notes and omit the observation from the report. Engineer A contacts no other authority. The facts give no account of corrective action by the agency.",
+      "arguments": [
+        "notes",
+        "follow",
+        "notice"
+      ]
+    }
+  ],
+  "arguments": {
+    "observation": {
+      "title": "Alerting the prime consultant",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board approved documenting the observation and telling VWX about it.",
+      "grounds": "Engineer A saw a possible problem during a pavement inspection. VWX had overall responsibility for the project.",
+      "warrant": "The prime consultant could evaluate the observation in light of earlier work and the history of the bridge. A preliminary warning can call attention to a concern while leaving its cause open.",
+      "backing": "The Board applies the principle of objective reporting in II.3.a to the limited evidence available to the subconsultant.",
+      "reference": "provisions",
+      "duty": [
+        "Telling the client about the observation",
+        "Engineer_A_Client_Defect_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "notes": {
+      "title": "Field notes and the final report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A acted ethically in preserving the notes and omitting the observation from the final pavement report.",
+      "grounds": "The possible link to the crash rested on a visual impression. The record establishes neither structural testing nor structural expertise on the part of Engineer A.",
+      "warrant": "An untested explanation of the wall failure would exceed the evidence available for a professional finding. Keeping the original notes preserves the observation for later evaluation.",
+      "backing": "Section II.3.a requires objective reporting. Section III.1.a prohibits distorting or altering facts.",
+      "reference": "provisions",
+      "duty": [
+        "Matching conclusions to expertise",
+        "Expertise-Calibrated_Reporting_of_Defect"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board expressly rules out altering the field notes."
+    },
+    "follow": {
+      "title": "Checking the agency’s response",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A must follow up to see that the agency takes appropriate corrective action.",
+      "grounds": "VWX conveyed the concern to the agency. The record says nothing about the agency’s response beyond the request concerning the report.",
+      "warrant": "Knowing that an agency received a warning gives no assurance that it addressed a possible danger. Its response determines whether the engineer should consider other steps.",
+      "backing": "The Board grounds follow-up in the duty to protect public safety and distinguishes the known violations in Case 89-7.",
+      "reference": "precedents",
+      "duty": [
+        "Following up on corrective action",
+        "Engineer_A_Corrective_Action_Follow-Through_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "notice": {
+      "title": "Notice to another authority",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A could refrain from notifying another authority if the public agency took corrective action within a relatively short time.",
+      "grounds": "A fatal crash had occurred. The agency knew about the observation, and the suspected connection to the wall failure remained unverified.",
+      "warrant": "The death makes the concern serious without establishing its cause. Immediate outside reporting before checking the response could harm reputations on the strength of speculation.",
+      "backing": "The Board balances public protection with the duties reflected in II.1.c and II.3.a concerning disclosure and objective statements.",
+      "reference": "provisions",
+      "duty": [
+        "Public safety in the bridge inspection",
+        "Public_Welfare_in_Bridge_Inspection"
+      ],
+      "analyses": [
+        "DP2",
+        "DP5"
+      ],
+      "note": "If the agency fails to act, the Board calls for considering alternatives and gives no specific deadline."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "94",
+  "ber": "05-4",
+  "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+  "questions_sha256": "f49c39eccf3a1e1055128a32654ffa329d6f55865988dfe8979a28f360d4cb3e",
+  "conclusion_sha256": "9c5d7159272b4590e81568c1300fcede8a3ac6b544b06c351efe804f58389f11",
+  "opening": "Developer F hires Engineer A for a waterfront project in City X. The approval process requires Engineer A to present the proposal to the City Planning Board at a public hearing.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consultant presenting the waterfront design",
+      "Engineer_A_Consultant_Engineer"
+    ],
+    [
+      "Developer F",
+      "Client proposing the waterfront development",
+      "Developer_F_Client"
+    ],
+    [
+      "City Planning Board",
+      "Public body hearing testimony on the proposal",
+      "City_Planning_Board"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Which effects to volunteer",
+      "context": "Converting industrial land to parkland offers an environmental benefit. Engineer A also knows that commercial development could increase traffic, noise and air pollution.",
+      "decision": "Engineer A must judge which effects belong in the presentation even if no one asks about them.",
+      "outcome": "Engineer A highlights the benefit. No one asks about the potential increases, and Engineer A does not mention them. The facts say Engineer A would have answered if asked. Later witnesses, including other engineers, discuss those effects.",
+      "arguments": [
+        "relevance",
+        "witnesses"
+      ]
+    }
+  ],
+  "arguments": {
+    "relevance": {
+      "title": "The test for disclosure",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board of Ethical Review found no violation in the omission. It required disclosure of any effects Engineer A judged relevant and pertinent.",
+      "grounds": "Engineer A knew of possible adverse effects and described the benefit of parkland. The record describes no instruction from Developer F to suppress information.",
+      "warrant": "Engineers can differ in their professional assessment of which effects matter to a proposal. The duty to disclose turns on that assessment, independently of which questions the planning board asks.",
+      "backing": "Section II.3.a requires relevant and pertinent information in professional testimony. The Board cites Cases 65-9 and 79-2 on differences in professional judgment.",
+      "reference": "provisions",
+      "duty": [
+        "Professional judgment about relevance",
+        "Professional_Judgment_on_Relevance"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "qualifier": "The opinion gives no account of how Engineer A assessed relevance in this instance.",
+      "note": "The published conclusion calls the presenter Engineer X. The facts, question and discussion identify the presenter as Engineer A."
+    },
+    "witnesses": {
+      "title": "The effect of later testimony",
+      "attribution": "ProEthica’s interpretation",
+      "claim": "The later testimony cannot establish that Engineer A met the duty to include relevant information.",
+      "grounds": "Other witnesses discussed the possible increases after Engineer A spoke. The facts give no indication that Engineer A anticipated their testimony.",
+      "warrant": "The completeness of an engineer’s presentation depends on the information that engineer judged pertinent at the time. A later speaker’s contribution answers a different question about what the public body eventually heard.",
+      "backing": "Section II.3.a places responsibility for the testimony on the engineer giving it.",
+      "reference": "provisions",
+      "duty": [
+        "Responsibility for the presentation",
+        "Engineer_A_Relevant_Information_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "What detail an answer to a direct question about the adverse effects would have required.",
+    "DP5": "Whether the City Planning Board should require a separate presentation on adverse effects."
+  },
+  "status": "reviewed"
+}

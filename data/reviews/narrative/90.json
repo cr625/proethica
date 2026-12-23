@@ -1,0 +1,88 @@
+{
+  "case_id": "90",
+  "ber": "60-3",
+  "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+  "questions_sha256": "f1976c71575183da20fb4f580ff628b9b68ee3198893f7187c8b6c84af36c1c3",
+  "conclusion_sha256": "f1aa2c46af23870cdf0569a24a2bd7b44b8bde809a02c7b81db2c93a81247ff4",
+  "opening": "An engineering firm occasionally performs related work that this historical opinion calls “sub-professional services.” All of the principals are professional engineers. The firm receives an invitation to submit a written bid exclusively for those services.",
+  "participants": [
+    [
+      "Engineering firm",
+      "Firm invited to bid on a separate contract",
+      "Engineering_Firm_Engineer"
+    ],
+    [
+      "Clients",
+      "People who need to know which services the firm offers",
+      "Clients_of_Engineering_Firm"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A contract for one category of work",
+      "context": "The invitation covers no professional engineering services. The same firm also undertakes professional assignments.",
+      "decision": "The principals must decide whether they can bid competitively and how to distinguish this work from their engineering practice.",
+      "outcome": "The case records the invitation and leaves the firm’s response open.",
+      "arguments": [
+        "scope",
+        "bid",
+        "clarity"
+      ]
+    }
+  ],
+  "arguments": {
+    "scope": {
+      "title": "Scope of the historical rules",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board held that the Canons and Rules then in effect did not apply to this contract.",
+      "grounds": "The invitation concerned only services the opinion classifies as sub-professional. All principals held professional qualifications.",
+      "warrant": "The nature of the contracted result determines whether the engagement is professional engineering work. The qualifications of the people performing it do not settle that question.",
+      "backing": "The Board reads former Canons 2 and 19 in the context of professional engineering practice. The opinion notes that those provisions no longer exist.",
+      "reference": "provisions",
+      "duty": [
+        "Scope of the historical rules",
+        "Code_Scope_in_Sub-Professional_Services"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board distinguishes a professional engineering contract that also includes supporting tasks."
+    },
+    "bid": {
+      "title": "Competitive bidding under the rules of the time",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board allowed competitive bidding for work of this kind when the services could be specified clearly and accurately.",
+      "grounds": "The firm received a request for a written bid covering only the separate services.",
+      "warrant": "A precise specification lets bidders price the same defined work. The Board considered the risk of sacrificing professional quality for price inapplicable to that situation.",
+      "backing": "The opinion explains the public protection rationale for the historical restriction on competitive bidding for professional services.",
+      "reference": "provisions",
+      "duty": [
+        "Purpose of the former bidding restriction",
+        "Public_Protection_in_Bidding_Prohibition"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "clarity": {
+      "title": "Distinguishing the services",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The engineers should make the distinction clear to clients and the public. They could do so in contracts or correspondence.",
+      "grounds": "One firm offered both kinds of work and performed the separate services only occasionally.",
+      "warrant": "Clients could otherwise assume that the professional nature of one service extends to every assignment the firm accepts.",
+      "backing": "Former Canon 19 asked engineers to protect the profession against misrepresentation and misunderstanding.",
+      "reference": "provisions",
+      "duty": [
+        "Distinguishing the work",
+        "Engineer_Work_Distinction_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ],
+      "note": "The Board favored a separate organization with a distinct name when these services formed a large share of a firm’s work."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

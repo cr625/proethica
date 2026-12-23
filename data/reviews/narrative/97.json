@@ -1,0 +1,78 @@
+{
+  "case_id": "97",
+  "ber": "82-2",
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "questions_sha256": "d7e841b4710898a2e98ae2347acff6b66d6a6e7222fcec058b995241d60995d9",
+  "conclusion_sha256": "8b7e77d231a4c473655e1b1902f91e0e094c992f1f78ee21b43b91c700c7edbe",
+  "opening": "A couple considering buying a house pays Engineer A to inspect it. The one-page report describes the house as generally sound, lists several minor items needing attention and identifies no major repairs.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer who inspects the home for the prospective buyers",
+      "Engineer_A_Inspection_Engineer"
+    ],
+    [
+      "Prospective buyers",
+      "Clients who commission the inspection",
+      "Client_Husband_and_Wife"
+    ],
+    [
+      "Real estate firm",
+      "Firm representing the sellers",
+      "Real_Estate_Firm_Sale_Handler"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Who receives the findings",
+      "context": "The firm handling the sale represents the owners. The prospective buyers commissioned the report.",
+      "decision": "Engineer A must decide whether to give the sellers’ representative the same information as the clients.",
+      "outcome": "The report sent to the buyers shows that the real estate firm received a copy. The buyers object that sharing it weakened their bargaining position.",
+      "arguments": [
+        "release",
+        "openness"
+      ]
+    }
+  ],
+  "arguments": {
+    "release": {
+      "title": "Control of the inspection report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer A to send the report to the real estate firm.",
+      "grounds": "The buyers paid for the findings. The firm receiving the copy represented the other side of the transaction.",
+      "warrant": "Information an engineer obtains for a client can matter to negotiations with a party whose interests differ. The client’s right to control disclosure holds even without proof of financial loss.",
+      "backing": "Section II.1.c protects information obtained for a client. Section II.4 requires faithful service.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality of the report",
+        "Engineer_A_Report_Confidentiality_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board distinguishes III.4 because the buyers gave Engineer A no confidential information about their business affairs."
+    },
+    "openness": {
+      "title": "The limits of openness",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "A desire to give both sides the same facts could not take the place of the buyers’ consent.",
+      "grounds": "The Board assumes that Engineer A wanted both parties to negotiate with equal information and had no ulterior motive.",
+      "warrant": "An engineer can present findings honestly while leaving the client in control of distribution. Good intentions give no authority to choose additional recipients.",
+      "backing": "The Board weighs the principle of openness in II.3 and II.3.a against the prior consent requirement in II.1.c.",
+      "reference": "provisions",
+      "duty": [
+        "Openness in negotiations",
+        "Openness_in_Property_Negotiation_Facts"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether any continuing business relationship with the real estate firm existed or required a change.",
+    "DP5": "How Engineer A should obtain and record the buyers’ consent."
+  },
+  "status": "reviewed"
+}

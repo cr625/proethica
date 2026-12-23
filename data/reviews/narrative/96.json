@@ -1,0 +1,68 @@
+{
+  "case_id": "96",
+  "ber": "18-10",
+  "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+  "questions_sha256": "1e8e8f037811a02a5c803265be200083dc57230f9c585d15cc49f93f3a5f65e8",
+  "conclusion_sha256": "9c452e95ada6e481132299125728312ecb398c45d47e26c3c6f86b8b71c3553a",
+  "opening": "A state agency retains ABC Engineering for an independent review of a road project. Engineer A, the firm’s owner, leads the review. The work consists of clarifications and refinements to existing construction plans and specifications. The project has no confidentiality agreement.",
+  "participants": [
+    [
+      "Engineer A",
+      "Lead engineer on the external review",
+      "Engineer_A_Lead_Peer_Review_Engineer"
+    ],
+    [
+      "ABC Engineering",
+      "Firm that completed the review",
+      "ABC_Engineering_Provider_Firm"
+    ],
+    [
+      "State agency",
+      "Agency soliciting design-build proposals",
+      "State_Agency_Procurement_Authority"
+    ],
+    [
+      "XYZ Construction",
+      "Contractor proposing a joint venture",
+      "XYZ_Construction_Contractor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An invitation to join a proposal team",
+      "context": "About a year after the review, the agency issues a request for design-build proposals incorporating the refinements. XYZ Construction invites ABC to join a venture and submit a proposal.",
+      "decision": "Engineer A must decide whether the earlier review allows the firm to join XYZ in competing for the project.",
+      "outcome": "The facts end with the invitation. They give no indication that the agency approved the team or that the firms submitted a proposal.",
+      "arguments": [
+        "venture"
+      ]
+    }
+  ],
+  "arguments": {
+    "venture": {
+      "title": "Conditions for participation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A and ABC could join the venture and submit a proposal with agency approval and compliance with state laws and regulations.",
+      "grounds": "The firm completed a limited review before the solicitation. The facts assign Engineer A no part in selecting the successful bidder.",
+      "warrant": "The earlier review and the proposed work occur at different stages. The record gives no indication that Engineer A would be reviewing a competing proposal or judging the firm’s own work for the agency.",
+      "backing": "Sections II.4.a and II.4.d address potential conflicts and participation in public decisions affecting one’s own firm. Section III.4.a addresses consent when specialized knowledge leads to further work.",
+      "reference": "provisions",
+      "duty": [
+        "Conflict of interest in the venture",
+        "Conflict_of_Interest_in_Design-Build_Venture"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board cautions that state rules on conflicts may differ.",
+      "rebuttal": "The Board recognizes a possible advantage from access to nonpublic information. It still finds no conflict under the stated conditions."
+    }
+  },
+  "open_issues": {
+    "DP2": "What procedure the firm should use to obtain the agency’s approval.",
+    "DP3": "Which information from the review Engineer A could use in a proposal.",
+    "DP4": "Whether the earlier review qualifies as public service under II.4.d and whose consent III.4.a would require.",
+    "DP5": "Whether an invitation before the solicitation would have changed the result."
+  },
+  "status": "reviewed"
+}
