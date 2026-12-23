@@ -1,0 +1,127 @@
+{
+  "case_id": "19",
+  "ber": "22-4",
+  "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+  "questions_sha256": "5f5077c04df223aa2c1120828aef682c8a1e241a5644b8ba22d35b6b9f782b5f",
+  "conclusion_sha256": "39b8cf78d4f895bc3f8dbcb5410593db40084600fa22d5bf6de2e5948104b1d3",
+  "opening": "Engineer A designs bridges and culverts for ABC Consultants in State Q and State Z. A competitor, XYZ Engineers, hires Engineer B as a project manager and begins marketing the same services in both states. Engineer B previously directed projects for another firm.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer at ABC Consultants reviewing a competitor’s proposal practices",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Project manager whose previous work appears in the proposals",
+      "Engineer_B_Project_Manager"
+    ],
+    [
+      "XYZ Engineers",
+      "Firm marketing services in both states",
+      "XYZ_Engineers_Provider_Firm"
+    ],
+    [
+      "State Q Licensing Board",
+      "Licensing body applying a general prohibition on misrepresentation",
+      "State_Q_Licensing_Board"
+    ],
+    [
+      "State Z Licensing Board",
+      "Licensing body requiring attribution beside each project listing",
+      "State_Z_Licensing_Board"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Credit for previous projects",
+      "context": "Engineer B’s earlier projects involved no proprietary design concepts. XYZ identifies its own projects in the body of the proposals.",
+      "decision": "Engineer B and XYZ must decide how to distinguish Engineer B’s prior experience from projects undertaken by XYZ.",
+      "outcome": "The individual qualifications section opens with a notice identifying the previous employer and the client for each earlier project. The detailed descriptions do not consistently repeat that information.",
+      "arguments": [
+        "credit"
+      ]
+    },
+    {
+      "title": "The same practice in two states",
+      "context": "Engineer A questions whether the presentation could mislead clients and consults the NSPE Code and the rules in both states. Both require a written report when a licensee knows or has reason to believe a violation occurred.",
+      "decision": "Engineer A must decide whether the same presentation triggers a duty to report in either state.",
+      "outcome": "The case ends before Engineer A makes a report.",
+      "arguments": [
+        "rules",
+        "state-q",
+        "state-z"
+      ]
+    }
+  ],
+  "arguments": {
+    "credit": {
+      "title": "Attribution under the NSPE Code",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the proposal practices of Engineer B and XYZ ethically acceptable under the NSPE Code.",
+      "grounds": "The proposal distinguished the prior work at the beginning of the section, credited the previous employer and clients and described projects Engineer B had directed.",
+      "warrant": "The ethical question is whether readers can distinguish individual experience from the record of the present firm. Here the Board accepted the credit given at the start of the section.",
+      "backing": "Section II.5.a prohibits misrepresenting qualifications. III.9 and III.9.a address attribution of engineering work.",
+      "reference": "provisions",
+      "duty": [
+        "Credit for earlier work",
+        "Engineer_B_Prior_Project_Attribution_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board encourages clearer differentiation and notes that the visibility of the notice matters."
+    },
+    "rules": {
+      "title": "Why both sets of rules matter",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should assess the proposal separately under the rules of each licensing jurisdiction.",
+      "grounds": "The general reporting requirements are similar, but the provisions governing project credit differ.",
+      "warrant": "A duty to report depends on what constitutes misconduct where the work is offered. One national assessment cannot settle both questions.",
+      "backing": "The Board applies the reporting principle of III.7 alongside the duty under III.8.a to conform to state registration laws.",
+      "reference": "provisions",
+      "duty": [
+        "Review of jurisdictional rules",
+        "Engineer_A_Jurisdictional_Rules_Review_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "state-q": {
+      "title": "The result in State Q",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A had no obligation to report the proposal in State Q.",
+      "grounds": "State Q prohibits misrepresentation. The notice identified the earlier work, despite room for improvement in clarity.",
+      "warrant": "The Board found the distinctions sufficiently clear to avoid misrepresentation. Without a basis to believe that rule was breached, the reporting requirement did not apply.",
+      "backing": "The Board compares the State Q rule quoted in the case with the prohibition on misrepresentation in II.5.a.",
+      "reference": "provisions",
+      "duty": [
+        "Honesty in qualifications",
+        "Honesty_in_Qualifications_Presentation"
+      ],
+      "analyses": []
+    },
+    "state-z": {
+      "title": "The result in State Z",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must report the misconduct of Engineer B and XYZ in writing to the State Z licensing board.",
+      "grounds": "State Z requires the former firm and the individual’s specific role beside each project listing. The introductory notice did not fulfill that requirement.",
+      "warrant": "A general acknowledgment cannot satisfy a rule specifying both the placement and content of each credit. The Board found misconduct by both the engineer and the firm.",
+      "backing": "The State Z rules in the opinion specify the required attribution and written report. NSPE Code III.8.a requires compliance with state registration law.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting in State Z",
+        "Engineer_A_State_Z_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "Who at XYZ should check the attribution before submitting a proposal.",
+    "DP5": "Whether Engineer A should disclose the competitive relationship in the report."
+  },
+  "status": "reviewed"
+}

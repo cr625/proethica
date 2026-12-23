@@ -1,0 +1,77 @@
+{
+  "case_id": "20",
+  "ber": "22-3",
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "questions_sha256": "476b22c6f98315d74a87928fb1b796992c60d0e32cb531a3340e5f304b1eca8e",
+  "conclusion_sha256": "25acedd51269c6543b6b172926ed049da8ae1e2dc2dd84a0554964f344542e21",
+  "opening": "Engineer B is in the last year of a three-year consulting contract with a city identified as Client A. The City Administrator coordinates the work, has questioned several decisions by Engineer B and will play a major part in selecting the next consultant.",
+  "participants": [
+    [
+      "Engineer C",
+      "Competing consultant with no current contract with the city",
+      "Engineer_C_Competing_Consultant_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Consultant still under contract with the city",
+      "Engineer_B_City_Consultant_Engineer"
+    ],
+    [
+      "City Administrator",
+      "Official coordinating the work and participating in the next selection",
+      "City_Administrator_Coordinating_Official"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A request to evaluate a competitor",
+      "context": "The Administrator approaches Engineer C about specific issues Engineer B has handled. Engineer C recognizes that presenting the answers from a particular perspective could help secure the next contract.",
+      "decision": "Engineer C must decide how far to go in responding to questions about Engineer B’s decisions.",
+      "outcome": "Engineer C answers the specific questions and criticizes the decisions. The Board states that Engineer B knew nothing of the conversation.",
+      "arguments": [
+        "specifics",
+        "review"
+      ]
+    }
+  ],
+  "arguments": {
+    "specifics": {
+      "title": "The limits of a general answer",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer C could discuss general matters. The Board found the specific answers and criticism unethical.",
+      "grounds": "Engineer C had no part in the earlier decisions and stood to gain from criticizing them to an official involved in the next selection.",
+      "warrant": "An opinion sincerely held on partial information may still be inaccurate. Offering that assessment to gain an advantage could unfairly damage a competitor’s professional prospects.",
+      "backing": "Section III.6 addresses improper methods of securing work. III.7 prohibits malicious or false injury to another engineer’s professional practice.",
+      "reference": "provisions",
+      "duty": [
+        "Limits on specific comments",
+        "Engineer_C_General_Comment_Limitation_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ],
+      "note": "The Board makes no finding that Engineer C deliberately lied or received the next contract."
+    },
+    "review": {
+      "title": "The continuing contract",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer C should have refrained from reviewing the work under these conditions.",
+      "grounds": "Engineer B was still under contract and unaware of the conversation. Engineer C had no contract with the city.",
+      "warrant": "A request from the client alone cannot authorize a private review while the original engineer remains engaged and unaware of it.",
+      "backing": "Section III.7.a allows review for the same client with the engineer’s knowledge or after the engineer’s connection with the work ends.",
+      "reference": "provisions",
+      "duty": [
+        "Knowledge of the review",
+        "Engineer_C_Peer_Review_Notification_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How Engineer C should have explained the limits of a response to the Administrator."
+  },
+  "status": "reviewed"
+}

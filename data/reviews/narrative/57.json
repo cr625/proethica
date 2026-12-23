@@ -1,0 +1,78 @@
+{
+  "case_id": "57",
+  "ber": "21-12",
+  "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+  "questions_sha256": "9b223ea1df9ea136b3d048f95666c03e663a92113c7b70627c412cb4371dd976",
+  "conclusion_sha256": "9573865979cc28a09af3a29d03f87b0bf3f3fd90b7e7dce944e87aed01444812",
+  "opening": "Engineer Intern A works in the state transportation department’s bridge inspection program. Engineer B, a licensed engineer and department director, supervises the intern. The intern in turn supervises a bridge inspector.",
+  "participants": [
+    [
+      "Engineer Intern A",
+      "Unlicensed engineer who reviews the inspector’s reports",
+      "Engineer_Intern_A_Engineer_Intern"
+    ],
+    [
+      "Engineer B",
+      "Licensed engineer who supervises the intern",
+      "Engineer_B_Supervising_Engineer"
+    ],
+    [
+      "Bridge inspector",
+      "Inspector responsible for the reports under review",
+      "Inspector_Bridge_Inspector"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A gap in the inspection record",
+      "context": "Engineer Intern A notices that a report omits an obvious defect in a concrete bridge member. Reports and photographs from the previous five years show that the same inspector has repeatedly missed the same visible defect.",
+      "decision": "Engineer Intern A must decide how much of the inspection history to include when reporting the defect to Engineer B.",
+      "outcome": "Engineer Intern A reports the defect but leaves out the fact that the inspector has missed it for at least five years.",
+      "arguments": [
+        "history",
+        "urgency"
+      ]
+    }
+  ],
+  "arguments": {
+    "history": {
+      "title": "The missing five years",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer Intern A to omit the fact that the inspector repeatedly missed the defect.",
+      "grounds": "The intern knew from the records that the inspector had failed to report the same visible defect for at least five years. Engineer B received only the report of the defect.",
+      "warrant": "A history of repeated omissions could affect how the supervising engineer evaluates the finding. That makes it material even when the person making the report supervises the inspector involved.",
+      "backing": "Section II.3.a requires all relevant information in professional reports. Section III.3.a prohibits omissions of material facts.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting material facts",
+        "Engineer_Intern_A_Material_Facts_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ]
+    },
+    "urgency": {
+      "title": "Who can judge the urgency",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer Intern A lacked the qualifications to decide how the history affected the urgency of an investigation.",
+      "grounds": "An unlicensed intern was reviewing inspection records under the direction of a licensed engineer.",
+      "warrant": "Evidence that a defect has remained unchanged might reduce the urgency of investigating it. Deciding what weight to give that evidence requires professional judgment beyond the intern’s qualifications in this case.",
+      "backing": "Canon I.1 gives public safety priority. Section II.3.a requires a complete report so the responsible engineer can evaluate the evidence.",
+      "reference": "provisions",
+      "duty": [
+        "Complete reporting of the defect history",
+        "Complete_Reporting_of_Defect_History"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board does not assess the urgency of investigating this bridge."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether the intern should raise a separate concern about the inspector’s competence.",
+    "DP5": "Whether the intern should recommend an inquiry into the cause of the omissions."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,161 @@
+{
+  "case_id": "16",
+  "ber": "22-7",
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "questions_sha256": "800ee72fe87b9abf8e3d5d7d6b456f5d093aef6b9f1757d1c2730c8502675fdd",
+  "conclusion_sha256": "3918f2d5751267ee43206db9c03e6fb7d83583969df49458215d35694da19035",
+  "opening": "Engineer A retains a friend, Engineer B, to design the structure of a new office building. Early in construction, part of the basement fails. Engineer A notices unusual bracing and hires Engineer R for an independent review. Engineer R finds serious errors in both the basement and the unbuilt portions of the structure. Engineer A hires Engineer R to redesign it and privately shows Engineer B the findings.",
+  "participants": [
+    [
+      "Engineer A",
+      "Owner of the consulting firm building the new office",
+      "Engineer_A_Building_Client"
+    ],
+    [
+      "Engineer B",
+      "Structural consultant and only licensed engineer at his firm",
+      "Engineer_B_Structural_Design_Consultant"
+    ],
+    [
+      "Engineer Intern C",
+      "Graduate engineer with about two years of experience",
+      "Engineer_Intern_C_Structural_Designer"
+    ],
+    [
+      "Engineer R",
+      "Structural engineer who independently reviewed the design",
+      "Engineer_R_Reviewing_Structural_Engineer"
+    ],
+    [
+      "State Board",
+      "Licensing authority that should receive the report",
+      "State_Board_Licensing_Authority"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "How the design work continued",
+      "context": "During the meeting, Engineer B describes a stroke several months earlier that left him unable to direct and review designs adequately. He feared he could not afford to suspend operations.",
+      "decision": "Engineer B had to decide whether he could continue taking responsibility for structural designs under those conditions.",
+      "outcome": "His wife took over business management. He delegated nearly all design work to Engineer Intern C and signed and sealed drawings with little or no review.",
+      "arguments": [
+        "charge"
+      ]
+    },
+    {
+      "title": "The intern’s role in preparing the drawings",
+      "context": "Engineer Intern C knew of Engineer B’s condition and worked under his authority.",
+      "decision": "Engineer Intern C had to decide whether to continue producing structural designs without effective supervision.",
+      "outcome": "The intern performed the design work and prepared the drawings that Engineer B sealed.",
+      "arguments": [
+        "participation"
+      ]
+    },
+    {
+      "title": "A friend’s responsibility after the meeting",
+      "context": "Engineer A now has both the independent findings and Engineer B’s account of the practice.",
+      "decision": "Engineer A must decide whether to report Engineer B and how to help a friend whose practice is at risk.",
+      "outcome": "Out of concern for Engineer B and their longstanding friendship, Engineer A makes no report to the State Board.",
+      "arguments": [
+        "report",
+        "assistance"
+      ]
+    },
+    {
+      "title": "The independent reviewer’s responsibility",
+      "context": "Engineer R personally discovered the defects. The Board considers it reasonable to suppose that Engineer R also learned of the arrangement with the intern.",
+      "decision": "Engineer R must decide how to fulfill a separate reporting responsibility if Engineer A takes no action.",
+      "outcome": "The facts give no account of a report by Engineer R.",
+      "arguments": [
+        "reviewer"
+      ]
+    }
+  ],
+  "arguments": {
+    "charge": {
+      "title": "Competence and control over the design",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B acted unethically by continuing to practice while unable to perform or supervise the work competently.",
+      "grounds": "Engineer B could no longer guide the intern or adequately review the work he signed and sealed.",
+      "warrant": "A professional seal requires active responsibility for design decisions. Delegation leaves that responsibility with the supervising engineer.",
+      "backing": "Sections II.2 and II.2.b address competence and control. NSPE Position Statement 10-1778 describes active engagement throughout design.",
+      "reference": "provisions",
+      "duty": [
+        "Responsible charge in sealing",
+        "Responsible_Charge_in_Sealing_Drawings"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board evaluates the decision to continue practicing under these conditions. The stroke itself raised no ethical violation."
+    },
+    "participation": {
+      "title": "Responsibility of a subordinate",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer Intern C’s knowing participation unethical.",
+      "grounds": "The intern knew of Engineer B’s condition and prepared structural work with little effective oversight.",
+      "warrant": "An intern who knows that effective supervision is absent cannot rely on a supervisor’s license to excuse helping the practice continue.",
+      "backing": "The Board applies II.1.e, II.1.f and III.8.a on assisting unlawful practice, reporting and registration requirements.",
+      "reference": "provisions",
+      "duty": [
+        "The intern’s professional obligations",
+        "Engineer_Intern_C_Licensure_Conformance_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "report": {
+      "title": "The limits of a private response",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A acted unethically by failing to report Engineer B to the State Board.",
+      "grounds": "Engineer A knew of the failure, the wider design defects and the signing arrangement.",
+      "warrant": "A redesign addresses one building. The licensing authority needs notice of a practice that can affect other projects, regardless of friendship.",
+      "backing": "Sections II.1.f and III.7 require reporting to the proper authority. Canon I.1 gives public welfare priority.",
+      "reference": "provisions",
+      "duty": [
+        "State Board reporting duty",
+        "Engineer_A_State_Board_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "assistance": {
+      "title": "Helping Engineer B after reporting",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "After reporting the matter, Engineer A could help identify a temporary arrangement with Engineer B’s approval.",
+      "grounds": "Engineer B was the only licensed engineer in the firm and was concerned about keeping it open.",
+      "warrant": "Finding qualified coverage could support competent practice while respecting the friendship and the reporting obligation.",
+      "backing": "The Board reads the duties under III.7 to report misconduct and avoid malicious or false harm to another engineer together.",
+      "reference": "provisions",
+      "duty": [
+        "Professional consideration for a friend",
+        "Professional_Dignity_in_Friendship_Consideration"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "Engineer B’s approval concerns the assistance. Engineer A needs no permission to report."
+    },
+    "reviewer": {
+      "title": "How Engineer R could report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer R also had a duty to report Engineer B to the State Board.",
+      "grounds": "Engineer R identified the defects directly. Engineer A did not report the matter.",
+      "warrant": "An independent reviewer with direct knowledge retains responsibility for bringing it to the authority even when someone else could report it.",
+      "backing": "The Board applies the reporting duty in section II.1.f to Engineer R independently.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting by the reviewer",
+        "Engineer_R_Conditional_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "qualifier": "Had Engineer A reported, that report could have recorded Engineer R’s concurrence. Otherwise Engineer R had to report directly."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

@@ -1,0 +1,115 @@
+{
+  "case_id": "22",
+  "ber": "22-2",
+  "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "questions_sha256": "330cf939aa623d573ecad6acdfe1fe2c594682ad152ba0ea2be690226c80736e",
+  "conclusion_sha256": "e002fba4f6142f809d8f35ec9b750c548da4171752e8e4637c0b20949e74646a",
+  "opening": "Engineer D works for a state agency as a fire protection engineer. The agency solicits bids for major renovations without mentioning the drawings that show the existing sprinkler system as built.",
+  "participants": [
+    [
+      "Engineer D",
+      "Fire protection engineer with access to the drawings",
+      "Engineer_D_Fire_Protection_Engineer"
+    ],
+    [
+      "Successful sprinkler contractor",
+      "Contractor who requests the drawings after award",
+      "Successful_Sprinkler_Contractor"
+    ],
+    [
+      "Prospective bidders",
+      "Sprinkler contractors who know the drawings exist from earlier projects",
+      "Sprinkler_Contractors_Requesting_Before_Bids"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A request after award",
+      "context": "After the agency awards a contract, the successful sprinkler contractor asks for the drawings.",
+      "decision": "Engineer D must decide how to give the contractor access to the agency’s information.",
+      "outcome": "Engineer D provides the drawings. The opinion does not say what permission the agency had given.",
+      "arguments": [
+        "access",
+        "permission"
+      ]
+    },
+    {
+      "title": "Requests during bidding",
+      "context": "On later projects, contractors who received drawings in the past start asking for them as soon as the agency advertises the work.",
+      "decision": "Engineer D must decide how to respond while other contractors are still preparing their bids.",
+      "outcome": "The case reports the requests and leaves Engineer D’s response open.",
+      "arguments": [
+        "selection",
+        "future"
+      ]
+    }
+  ],
+  "arguments": {
+    "access": {
+      "title": "Access through the project process",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer D may tell contractors that the drawings exist and should direct requests through the standard project process.",
+      "grounds": "The successful contractor had to ask for drawings that the bid documents never mentioned.",
+      "warrant": "Drawings can help contractors improve designs. A standard process gives all contractors the same opportunity to obtain them and protects public confidence in the agency.",
+      "backing": "Canon I.4 requires faithful service to the employer. In Case 15-7 the Board recommended an open meeting to give all interested contractors an opportunity to participate.",
+      "reference": "provisions",
+      "duty": [
+        "Formal requests for drawings",
+        "Engineer_D_Formal_Sharing_Channel_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "permission": {
+      "title": "Authority to release the drawings",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer D should obtain formal permission before releasing the drawings.",
+      "grounds": "Engineer D had access to the drawings through work for the state agency.",
+      "warrant": "The benefit of sharing information does not establish authority to release it on the employer’s behalf.",
+      "backing": "Section II.1.c requires prior consent unless the law or the Code authorizes or requires disclosure.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality of employer information",
+        "Confidentiality_of_Employer_Information"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "selection": {
+      "title": "Selective access before bids are due",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Giving drawings only to bidders who ask would be unethical.",
+      "grounds": "Contractors familiar with earlier projects knew to request information that the agency had omitted from the bid documents.",
+      "warrant": "Selective access to information about existing conditions can give the appearance of favoring some bidders in a public competition.",
+      "backing": "Section II.5.b addresses apparent influence on a public award. Section III.1 calls for honesty and integrity.",
+      "reference": "provisions",
+      "duty": [
+        "Fairness in bidding",
+        "Bid_Process_Fairness_in_Selective_Sharing"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "future": {
+      "title": "Drawings for future projects",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer D should work to include available drawings in contract documents for all bidders.",
+      "grounds": "The same requests arose on successive projects, and the drawings could improve designs.",
+      "warrant": "Including the drawings routinely would give bidders the same design information regardless of prior contact with Engineer D.",
+      "backing": "Canons I.4 and I.6 connect service to the agency with responsibility for public confidence in the profession.",
+      "reference": "provisions",
+      "duty": [
+        "Including drawings in project documents",
+        "Engineer_D_As-Built_Inclusion_Process_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

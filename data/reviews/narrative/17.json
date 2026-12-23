@@ -1,0 +1,137 @@
+{
+  "case_id": "17",
+  "ber": "22-6",
+  "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+  "questions_sha256": "8ea260844eb26645326667ce853d69a04e5ca2612b0f7f4a578590eee9e126cf",
+  "conclusion_sha256": "6cf76fa4fbbc4e07394cc48dc31575d50407e518e090b736e4453d16c72fda2e",
+  "opening": "Engineer R, licensed in State I, learns that ZZZ plans to build a truck stop near a creek that flows into a major river. A county surveyor confirms that the site was filled before current restrictions applied. The site now meets floodplain requirements. Engineer R sees that the plans place underground fuel tanks near the creek.",
+  "participants": [
+    [
+      "Engineer R",
+      "Engineer familiar with environmental regulation who speaks as a member of the public",
+      "Engineer_R_Testifying_Engineer"
+    ],
+    [
+      "Engineer H",
+      "Employee of Firm C presenting the design",
+      "Engineer_H_Design_Presenter"
+    ],
+    [
+      "Firm C",
+      "Site design firm working with ZZZ",
+      "Firm_C_Site_Design_Firm"
+    ],
+    [
+      "Person B",
+      "Representative of ZZZ",
+      "Person_B_ZZZ_Representative"
+    ],
+    [
+      "County Drainage Board",
+      "Public body considering approval of the plan",
+      "County_Drainage_Board_Approving_Body"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Raising a concern at the hearing",
+      "context": "Engineer R finds that 6% of underground tanks installed in the state during the preceding five years had a reportable leak or spill.",
+      "decision": "Engineer R must decide whether to challenge the proposed location despite floodplain compliance.",
+      "outcome": "At the public hearing, Engineer R acknowledges compliance, describes the fill and leakage concerns, cites the state data and requests a different location.",
+      "arguments": [
+        "testimony"
+      ]
+    },
+    {
+      "title": "An engineering response to the Drainage Board",
+      "context": "The vice president of the Drainage Board asks Engineer H about the testimony. Engineer H holds a license in State O and lacks one in State I.",
+      "decision": "Engineer H must decide whether to give engineering advice in this jurisdiction and how to address underground leakage.",
+      "outcome": "Engineer H describes a substantial setback and grading that directs surface spills toward pavement. Person B discusses truck access and fuel lines and offers to consult the environmental team. The Drainage Board approves the plan.",
+      "arguments": [
+        "license",
+        "leaks"
+      ]
+    },
+    {
+      "title": "Two concerns after approval",
+      "context": "Once construction begins, Engineer R observes that the tank locations remain unchanged and learns where Engineer H holds a license. The public record identifies the speaker as a person from Firm C.",
+      "decision": "Engineer R must decide whether to pursue the environmental concern further and how to respond to the licensing issue.",
+      "outcome": "The opinion records no subsequent report by Engineer R.",
+      "arguments": [
+        "reporting"
+      ]
+    }
+  ],
+  "arguments": {
+    "testimony": {
+      "title": "The environmental concern",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer R fulfilled the duty to raise the environmental concern through public testimony.",
+      "grounds": "Engineer R explained the site history and potential for leakage, acknowledged compliance and proposed moving the tanks.",
+      "warrant": "A public hearing gives the approving body an opportunity to weigh a specific risk before acting. Satisfaction of the reporting duty does not depend on the board adopting the proposal.",
+      "backing": "The Board draws on cases 79-2 and 20-4 concerning professional criticism and reporting concerns about water safety.",
+      "reference": "precedents",
+      "duty": [
+        "Public safety reporting",
+        "Engineer_R_Safety_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "If Engineer R believes public health, safety or welfare remains in danger, the Board permits further referral to a higher authority."
+    },
+    "license": {
+      "title": "Licensure for the testimony",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that Engineer H engaged in unlicensed practice in State I and acted unethically.",
+      "grounds": "Engineer H supplied technical information about the design to a public body deciding whether to approve it and held a license only in State O.",
+      "warrant": "The Board treated the substance of the engineering input and the reliance of the decision makers as grounds for requiring local licensure.",
+      "backing": "NSPE Code III.8.a requires conformity with state registration laws.",
+      "reference": "provisions",
+      "duty": [
+        "Licensure in the jurisdiction",
+        "Engineer_H_Jurisdictional_Licensure_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "qualifier": "The Board advises checking the governing definition of engineering practice in the particular jurisdiction."
+    },
+    "leaks": {
+      "title": "A surface spill and an underground leak",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer H should have explained any evaluation and protection against underground leaks or offered with Firm C to reexamine the plans.",
+      "grounds": "The response described surface drainage. The representative from ZZZ offered to consult colleagues. Neither explained how the design addressed underground leaks.",
+      "warrant": "A description of surface flow leaves an important route for contamination unexplained. Omitting it can mislead the officials deciding whether to approve the design.",
+      "backing": "Canon I.3 requires objective and truthful public statements. III.3.a addresses material omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Response to the leakage concern",
+        "Engineer_H_Concern_Response_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "reporting": {
+      "title": "Reporting unlicensed practice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board required Engineer R to report Engineer H’s unlicensed practice to State I authorities.",
+      "grounds": "Engineer R learned after the hearing that Engineer H lacked a State I license.",
+      "warrant": "Knowledge of the conduct the Board found to be a violation triggers a separate reporting duty, independent of the remaining environmental risk.",
+      "backing": "Section II.1.f requires engineers to report alleged violations to appropriate bodies and, when relevant, public authorities.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting unlicensed practice",
+        "Engineer_R_Duty_to_Report_Unlicensed_Practice"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "Whom Firm C should have chosen to present the project in place of Engineer H."
+  },
+  "status": "reviewed"
+}

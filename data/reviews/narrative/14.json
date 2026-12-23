@@ -1,0 +1,116 @@
+{
+  "case_id": "14",
+  "ber": "22-9",
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "questions_sha256": "f4a1728de10f2654faf143625de9bdc1e4638a0f0ef9c6c5b0cb5c35c9fe9635",
+  "conclusion_sha256": "7c7496bcc7174c569abad657f92ba62cc1d32d2cc9eb80365cd5792ebd3d93ac",
+  "opening": "The City Administrator of City B asks Engineer A to recommend a project delivery method for wastewater improvements. Engineer A provides construction services locally and has no contract with the City. The Administrator is not a licensed professional engineer.",
+  "participants": [
+    [
+      "Engineer A",
+      "Local professional engineer asked to recommend a delivery method",
+      "Engineer_A_Consultant_Engineer"
+    ],
+    [
+      "City Administrator",
+      "Official who requested the advice",
+      "City_Administrator_Municipal_Official"
+    ],
+    [
+      "City B",
+      "Owner of the wastewater project",
+      "City_B_Owner"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An informal request for advice",
+      "context": "The funding agency allows design-bid-build, construction management at risk, fixed-price design-build and progressive design-build. For construction management at risk, the construction manager and engineer of record must be separate entities.",
+      "decision": "Engineer A must decide whether to direct the Administrator to existing resources or prepare a comparison and which methods to cover.",
+      "outcome": "Engineer A prepares a memorandum identifying only design-bid-build and progressive design-build as viable.",
+      "arguments": [
+        "scope",
+        "services"
+      ]
+    },
+    {
+      "title": "A recommendation that could bring work",
+      "context": "Engineer A can provide construction services under both progressive design-build and construction management at risk.",
+      "decision": "Engineer A must decide how to justify a preferred method and whether to include the qualifications of the firm.",
+      "outcome": "Engineer A recommends progressive design-build without explaining the comparison and supplies experience summaries and references from past projects.",
+      "arguments": [
+        "recommendation",
+        "marketing"
+      ]
+    }
+  ],
+  "arguments": {
+    "scope": {
+      "title": "The missing alternatives",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should have covered all four available methods or referred the Administrator to sources that did.",
+      "grounds": "The memorandum omitted two approved methods, including one under which Engineer A could provide services.",
+      "warrant": "An administrator who receives a shortlist without the basis for excluding the other methods cannot assess whether the recommendation reflects the project requirements.",
+      "backing": "NSPE Code II.3.a requires relevant and pertinent information in professional reports and statements.",
+      "reference": "provisions",
+      "duty": [
+        "Complete disclosure of delivery options",
+        "Engineer_A_Complete_Options_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "services": {
+      "title": "Responding without donating engineering services",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board saw two acceptable responses to the informal request. Engineer A could refer the Administrator to complete resources or compile a full comparison from properly credited sources.",
+      "grounds": "Engineer A had no City contract and supplied a partial professional evaluation that favored a method the firm could deliver.",
+      "warrant": "Sharing existing information can answer the request without offering engineering services of value in pursuit of work. The Board criticized the free service as well as the incomplete advice.",
+      "backing": "Section II.5.b restricts offering valuable consideration to secure work.",
+      "reference": "provisions",
+      "duty": [
+        "Solicitation through free services",
+        "Engagement_Solicitation_in_Free_Services"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The Board could not establish whether the Administrator knowingly sought a donation of services."
+    },
+    "recommendation": {
+      "title": "Recommending a method the firm could deliver",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A could recommend progressive design-build on objective grounds. The actual recommendation was unethical.",
+      "grounds": "The memorandum gave no reasons for preferring this method over all the available and appropriate alternatives.",
+      "warrant": "An engineer who stands to benefit can still offer sound advice if the client can examine valid reasons for that preference against the other choices.",
+      "backing": "Section II.3.a requires objectivity and truthfulness in professional statements.",
+      "reference": "provisions",
+      "duty": [
+        "Objective advice",
+        "Engineer_A_Objectivity_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "marketing": {
+      "title": "Including qualifications and references",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it permissible to include the marketing materials.",
+      "grounds": "The attachments described prior projects and provided references for the firm.",
+      "warrant": "Evidence of a firm’s experience serves a different purpose from evidence that a delivery method suits the project. The Board assessed the two separately.",
+      "backing": "The Board distinguishes the display of qualifications from the provision of free services in its treatment of II.5.b.",
+      "reference": "provisions",
+      "duty": [
+        "Solicitation and free services",
+        "Engagement_Solicitation_in_Free_Services"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

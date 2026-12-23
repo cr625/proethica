@@ -1,0 +1,97 @@
+{
+  "case_id": "56",
+  "ber": "22-1",
+  "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "questions_sha256": "2ac7f0b2e4f5433567a7863dc97ef7894b4862c527f517d0f46a2e72e00868ef",
+  "conclusion_sha256": "1dfb1f51f08b9eaf35194c6825e6953f6173a4d8e782df8f021d991b74ffc7c9",
+  "opening": "Engineer A submits signed and sealed design documents to a state agency. The manager responsible for reviewing them for final approval holds the title “Transportation Engineer.” The case identifies that manager as B.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consulting engineer who signs and seals the design documents",
+      "Engineer_A_Consulting_Engineer"
+    ],
+    [
+      "State agency",
+      "Employer that gives B the title “Transportation Engineer”",
+      "State_Agency_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Review for final approval",
+      "context": "The state treats personal review of these designs, comments and directions to revise them as engineering practice.",
+      "decision": "B must decide whether to undertake that work personally.",
+      "outcome": "B reviews the documents, comments on them and directs changes.",
+      "arguments": [
+        "authority"
+      ]
+    },
+    {
+      "title": "The manager’s qualifications",
+      "context": "Engineer A learns that B has neither an engineering license nor an engineering degree. Engineer A is concerned that the agency assigns engineering titles to managers who lack the qualifications to approve designs.",
+      "decision": "Engineer A must decide how to respond to B’s directions and whether to report the review.",
+      "outcome": "The account ends without saying whether Engineer A made the changes or filed a report.",
+      "arguments": [
+        "report",
+        "association"
+      ]
+    }
+  ],
+  "arguments": {
+    "authority": {
+      "title": "Authority to review the design",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found B’s practice unlawful under the law of the state in this case and therefore unethical.",
+      "grounds": "B performed work the state classified as engineering without satisfying the requirements for licensure.",
+      "warrant": "An agency title can suggest professional qualifications to the public. Only meeting the applicable licensing requirements establishes authority to practice in these circumstances.",
+      "backing": "Section III.8.a requires compliance with state registration laws. Case 95-10 recognizes that a person without an engineering degree can qualify for licensure under some state laws.",
+      "reference": "provisions",
+      "duty": [
+        "Licensure in agency review",
+        "Licensure_Compliance_in_Agency_Review"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "report": {
+      "title": "Reporting unlicensed practice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must report B’s unlicensed practice to the appropriate professional bodies.",
+      "grounds": "Engineer A learned that the manager who reviewed the sealed designs and directed changes lacked a license.",
+      "warrant": "The actual work establishes a violation that Engineer A knows about. A concern about an ambiguous job title alone would leave the nature of the work in doubt.",
+      "backing": "Section II.1.f requires reporting alleged violations to appropriate professional bodies and, when relevant, public authorities.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting a violation",
+        "Engineer_A_Violation_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "association": {
+      "title": "Responding to directions from B",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A must avoid assisting B in unlicensed practice.",
+      "grounds": "B directed Engineer A to revise documents for which Engineer A had taken professional responsibility.",
+      "warrant": "The Board treats that direction as an association in the work. Engineer A therefore has a responsibility to avoid helping B exercise authority that requires a license.",
+      "backing": "Section II.1.e prohibits aiding unlawful practice. Section II.5.a addresses misrepresentation of associates’ qualifications.",
+      "reference": "provisions",
+      "duty": [
+        "Professional accountability",
+        "Professional_Accountability_of_Licensed_Engineers"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board leaves the procedure for later submissions open."
+    }
+  },
+  "open_issues": {
+    "DP4": "What technical checks Engineer A should perform on the proposed changes.",
+    "DP5": "Whether the agency should review the titles of other managers."
+  },
+  "status": "reviewed"
+}

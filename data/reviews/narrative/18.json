@@ -1,0 +1,114 @@
+{
+  "case_id": "18",
+  "ber": "22-5",
+  "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+  "questions_sha256": "80cb6d36c4a677725c665de8c229a7bb58ed646f1830a8e481d33d1f611155ff",
+  "conclusion_sha256": "078a6731d369f4c5c87204c21d7501b0cb6a96b9ffaaa7b810103188d9c62251",
+  "opening": "Engineer B lives in City M and works for ABC Engineers. The Metropolitan Water Commission asks Engineer B to evaluate a proposed switch from remote reservoirs to a local river to reduce costs. City M is a major client of ABC.",
+  "participants": [
+    [
+      "Engineer B",
+      "Consulting engineer evaluating the change in water source",
+      "Engineer_B_Consulting_Engineer"
+    ],
+    [
+      "ABC Engineers",
+      "Employer of Engineer B during the assignment",
+      "ABC_Engineers_Employer"
+    ],
+    [
+      "Metropolitan Water Commission",
+      "Client considering the switch to river water",
+      "Metropolitan_Water_Commission_Client"
+    ],
+    [
+      "XYZ Consultants",
+      "Consultant retained to help implement the change",
+      "XYZ_Consultants_Implementation_Consultant"
+    ],
+    [
+      "State Department of the Environment",
+      "Agency responsible for reviewing the proposed change",
+      "State_Department_of_the_Environment_Regulator"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Treatment postponed",
+      "context": "Engineer B warns that without adequate corrosion control, old service pipes could release lead above drinking water standards. Even brief exposure could harm residents, especially children. The commission decides to switch sources and improve treatment later.",
+      "decision": "Engineer B must decide how to communicate the unresolved danger beyond the initial report.",
+      "outcome": "Engineer B speaks at a public meeting, writes to the commissioners and sends the original report and a letter to the state water supply division.",
+      "arguments": [
+        "notice"
+      ]
+    },
+    {
+      "title": "State approval despite the warning",
+      "context": "The commission ends the engagement with Engineer B and ABC. The replacement consultant, XYZ, reports insufficient information to predict the severity of the risk. Months later, Engineer B reads that the state has approved the switch with a five-year plan for treatment improvements.",
+      "decision": "Engineer B must assess whether the recipients understood the warning and whether professional responsibilities require further action.",
+      "outcome": "Engineer B remains concerned and considers further contact as an engineer or a resident. The case records no subsequent action.",
+      "arguments": [
+        "clarity",
+        "citizen"
+      ]
+    }
+  ],
+  "arguments": {
+    "notice": {
+      "title": "Reporting the risk beyond the commission",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer B had to bring the unresolved risk to the appropriate authority as well as the client.",
+      "grounds": "The commission decided to postpone treatment despite the warning about possible lead exposure.",
+      "warrant": "When a client overrules professional judgment in circumstances that put people in danger, the regulator also needs the information to act.",
+      "backing": "The Board applies II.1.a and recalls its finding about this same engineer and commission in case 20-4.",
+      "reference": "provisions",
+      "duty": [
+        "Duty to report to the state",
+        "Engineer_B_State_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "clarity": {
+      "title": "Whether the state decision requires another report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B has fulfilled the professional duty if the commission and the regulator received a clear account of the risk.",
+      "grounds": "Both received written information. XYZ questioned how precisely the risk could be assessed. Engineer B and ABC no longer represent the commission.",
+      "warrant": "A regulator can understand a warning and still reach a different judgment. The outcome alone does not establish that Engineer B failed to communicate the risk.",
+      "backing": "Sections II.1 and II.1.a require protection of the public through notice to the appropriate parties.",
+      "reference": "provisions",
+      "duty": [
+        "Clarity of risk communication",
+        "Engineer_B_Risk_Communication_Clarity_Duty"
+      ],
+      "analyses": [
+        "DP4",
+        "DP5"
+      ],
+      "qualifier": "Engineer B should check for possible misunderstanding and consider whether another engineer could reasonably interpret the evidence differently."
+    },
+    "citizen": {
+      "title": "Further action as a resident",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "After clear notice, Engineer B may decide as a citizen whether to contact officials again or alert the public.",
+      "grounds": "Engineer B lives in the affected city. The commission ended the project engagement, but the record leaves employment with ABC unresolved.",
+      "warrant": "Voluntary action can affect residents, the former client and the employer. Continuing employment can therefore matter even after the assignment ends.",
+      "backing": "The Board considers faithful service to an employer under II.4 alongside the priority of public welfare under II.1.",
+      "reference": "provisions",
+      "duty": [
+        "Further action as a citizen",
+        "Personal_Conscience_Beyond_Required_Reporting"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "qualifier": "If Engineer B still works for ABC, the Board advises taking these additional steps with the full knowledge and concurrence of ABC.",
+      "note": "The Board expressly preserves the ability to act as a whistleblower when public health and safety are at risk."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether the business relationship with City M influenced the original report. The facts describe no pressure to soften the warning."
+  },
+  "status": "reviewed"
+}
