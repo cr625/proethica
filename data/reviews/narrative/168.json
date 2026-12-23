@@ -1,0 +1,122 @@
+{
+  "case_id": "168",
+  "ber": "77-11",
+  "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+  "questions_sha256": "9bd5fbe09d90dd4b0c4d29cd37d623b3c50badbb56114a2f6905084dc2424b62",
+  "conclusion_sha256": "11387ac1329c6581c3266a12190488d386ccad8466f8bf84e8a5ed84ddf1ed6a",
+  "opening": "Four key engineers leave Firm A together after a disagreement over policy. They form Firm B as principals. Both firms seek future work from clients who previously retained Firm A.",
+  "participants": [
+    [
+      "Four engineers",
+      "Former employees who founded Firm B",
+      "Four_Engineers_Former_Employee_Engineers"
+    ],
+    [
+      "Engineer A",
+      "Head of the original firm",
+      "Engineer_A_Firm_Principal"
+    ],
+    [
+      "Former clients",
+      "Recipients of contacts from both firms",
+      "Former_Clients_of_Firm_A"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Choosing which work to pursue",
+      "context": "Some clients have projects under discussion with Firm A without selection or negotiation. Some of the departing engineers had worked with those clients.",
+      "decision": "The four principals must decide which assignments they can pursue in light of their earlier involvement.",
+      "outcome": "Firm B promptly contacts former clients, including some with projects under discussion. Engineer A protests the solicitation.",
+      "arguments": [
+        "general",
+        "specific"
+      ]
+    },
+    {
+      "title": "Presenting Firm B",
+      "context": "Firm B is telling the clients it is available for assignments.",
+      "decision": "The four engineers must decide how to promote their services when discussing the capabilities of their former employer.",
+      "outcome": "Clients tell Engineer A that Firm B has questioned the ability of Engineer A to deliver quality services.",
+      "arguments": [
+        "criticism-b"
+      ]
+    },
+    {
+      "title": "Presenting Firm A",
+      "context": "Engineer A is also contacting clients about the capacity of the original firm after the departures.",
+      "decision": "Engineer A must decide how to reassure clients and whether to comment on Firm B’s qualifications.",
+      "outcome": "Engineer A affirms the firm’s continuing capacity and casts doubt on Firm B. The record leaves the order of the criticisms uncertain.",
+      "arguments": [
+        "criticism-a"
+      ]
+    }
+  ],
+  "arguments": {
+    "general": {
+      "title": "General solicitation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board permitted the four engineers to seek work generally from former clients after leaving.",
+      "grounds": "Firm A held no contract or selection for negotiation on the work at issue. The contacts occurred after departure.",
+      "warrant": "A past client relationship gives no exclusive claim on future work. The Board also distinguishes possible discussion among employees from solicitation while employed.",
+      "backing": "Former Sections 11(a) and 7(a) covered supplanting and promotional efforts during employment. Case 76-5 explains the threshold for selection.",
+      "reference": "provisions",
+      "duty": [
+        "Fair competition",
+        "Fair_Competition_in_Client_Solicitation"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ]
+    },
+    "specific": {
+      "title": "Projects known through employment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found a violation for projects about which the engineers had acquired particular knowledge at Firm A.",
+      "grounds": "The Board understood earlier client involvement to concern specific projects then under consideration.",
+      "warrant": "Knowledge gained on a particular project can restrict pursuit of that work independently of any claim to the client’s future business.",
+      "backing": "Former Section 7(a) addressed work involving particular and specialized knowledge without the consent of all interested parties.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty during employment",
+        "Loyalty_During_Employment"
+      ],
+      "analyses": []
+    },
+    "criticism-b": {
+      "title": "Firm B’s comments about Engineer A",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the four engineers’ criticism unethical.",
+      "grounds": "The clients reported the criticism. The Board inferred an intent to damage Engineer A’s prospects for personal advantage.",
+      "warrant": "Self-interested efforts to hinder a competitor fall outside the scope of legitimate objective criticism.",
+      "backing": "Former Section 12 protected professional reputation and prospects. Case 75-15 explains the importance of purpose.",
+      "reference": "provisions",
+      "duty": [
+        "Fair solicitation by the four engineers",
+        "Four_Engineers_Fair_Solicitation_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "criticism-a": {
+      "title": "Engineer A’s comments about Firm B",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board also found Engineer A’s criticism unethical.",
+      "grounds": "Engineer A questioned the new firm’s qualifications while seeking work from the same clients. The Board found the same self-interested purpose.",
+      "warrant": "A dispute about solicitation gives no license to undermine a competitor’s prospects for personal benefit, regardless of who spoke first.",
+      "backing": "The Board applied former Section 12 to both sides and allowed room for objective comment free of self-interest.",
+      "reference": "provisions",
+      "duty": [
+        "Objective criticism",
+        "Engineer_A_Objective_Criticism_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

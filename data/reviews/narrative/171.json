@@ -1,0 +1,131 @@
+{
+  "case_id": "171",
+  "ber": "83-1",
+  "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+  "questions_sha256": "f25b1afc44dc088cee6dc3e11237e3d869c842a7a62bfbe50080ff1e87debaf1",
+  "conclusion_sha256": "26671ffa6301c1d0bdecff878eef9ec00f563cb29e2e8146478e4bec1df9a485",
+  "opening": "On November 15, 1982, Engineer B tells Engineer A that a shortage of work will end Engineer A’s employment. Engineer A continues working for several months. A previously printed firm brochure identifies Engineer A as a key employee.",
+  "participants": [
+    [
+      "Engineer A",
+      "Employee planning a new firm",
+      "Engineer_A_Employee_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Employer distributing the brochure",
+      "Engineer_B_Employer"
+    ],
+    [
+      "Current clients",
+      "Clients approached about future work",
+      "Clients_of_Engineer_B"
+    ],
+    [
+      "Prospective clients",
+      "People considering the firm’s qualifications",
+      "Prospective_Clients_of_Engineer_B"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Seeking work during the notice period",
+      "context": "Engineer A plans to establish a new firm while still employed by Engineer B.",
+      "decision": "Engineer A must decide whether to approach current clients about future commissions before leaving.",
+      "outcome": "Engineer A tells the clients about the planned firm and asks for consideration. The Board says Engineer A failed to disclose the contacts to Engineer B.",
+      "arguments": [
+        "loyalty",
+        "knowledge"
+      ]
+    },
+    {
+      "title": "Marketing while Engineer A remains employed",
+      "context": "Engineer B knows that a person featured in the brochure will soon leave.",
+      "decision": "Engineer B must decide whether to keep distributing the brochure and what to tell prospective clients during negotiations.",
+      "outcome": "Engineer B distributes the existing brochure. The facts give no account of any disclosure during negotiations.",
+      "arguments": [
+        "interim"
+      ]
+    },
+    {
+      "title": "Marketing after employment ends",
+      "context": "Engineer A has now left. The brochure still identifies Engineer A as a key employee.",
+      "decision": "Engineer B must decide whether to continue using the same brochure after termination.",
+      "outcome": "Engineer B continues distributing it well after the termination.",
+      "arguments": [
+        "after"
+      ]
+    }
+  ],
+  "arguments": {
+    "loyalty": {
+      "title": "Solicitation while employed",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s approach to the current clients unethical.",
+      "grounds": "The clients received the request after notice but before the employment relationship ended. The Board found no disclosure to Engineer B.",
+      "warrant": "Advance notice of termination leaves duties of loyalty and good faith in force. Undisclosed competition for the employer’s current clients can undermine those duties.",
+      "backing": "The Board applies I.4 and distinguishes the post-departure solicitation in Case 77-11.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty during employment",
+        "Engineer_A_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ]
+    },
+    "knowledge": {
+      "title": "A separate issue of specialized knowledge",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board says a further violation would appear likely if Engineer A sought particular work using specialized knowledge from employment without full disclosure to Engineer B.",
+      "grounds": "The record reports client contacts but identifies no use of specialized project knowledge.",
+      "warrant": "Knowledge gained through a specific assignment can place additional restrictions on pursuing that assignment.",
+      "backing": "Section III.4.a requires consent of all interested parties in the circumstances it covers.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure of specialized knowledge",
+        "Engineer_A_Specialized_Knowledge_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "qualifier": "The Board leaves the factual premise unproved."
+    },
+    "interim": {
+      "title": "The brochure during notice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Use of the existing brochure was permissible provided Engineer B told prospective clients during negotiations about the pending termination.",
+      "grounds": "Engineer A remained employed but would soon leave.",
+      "warrant": "A key employee’s availability can affect selection. Timely disclosure during negotiations could prevent a mistaken expectation of future availability.",
+      "backing": "Sections II.5.a and III.3.a concern accurate information about staff and material omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure during negotiations",
+        "Engineer_B_Pending_Termination_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board considered a printed amendment unnecessary during this interval."
+    },
+    "after": {
+      "title": "The brochure after departure",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found continued distribution unethical and said Engineer B had to stop using the brochure bearing Engineer A’s name.",
+      "grounds": "Engineer B had personally terminated the employment and continued advertising Engineer A as a key employee.",
+      "warrant": "The listing now misrepresented a material fact. The Board inferred an intent to enhance the firm’s apparent qualifications from the knowing continuation.",
+      "backing": "The opinion applies Section II.5.a to pertinent facts about employees in promotional material.",
+      "reference": "provisions",
+      "duty": [
+        "Discontinuing the brochure",
+        "Engineer_B_Brochure_Cessation_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "167",
+  "ber": "76-6",
+  "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+  "questions_sha256": "61b5337a57da60578b398ef4a612a28ace4e2b53ea94b3a77f2efa54aeb382f4",
+  "conclusion_sha256": "286adbc25017abc9f6dd326b309a5094612d7942d14c3b4c44cc95ccefd2c1bc",
+  "opening": "Richard Roe heads an engineering firm negotiating its first contract in a particular foreign country. A senior government official tells Roe that successful firms customarily give personal gifts to the officials who can award contracts and that local law permits the practice.",
+  "participants": [
+    [
+      "Richard Roe",
+      "Professional engineer and chief executive of the firm",
+      "Richard_Roe_Firm_President_Engineer"
+    ],
+    [
+      "Government official",
+      "Official explaining the unwritten expectation",
+      "High-Ranking_Government_Official"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An unwritten condition",
+      "context": "The official says other firms have complied and warns of poor cooperation on the first job and no further work if Roe declines. The gifts would be kept out of the contract.",
+      "decision": "Roe must decide whether to accept the contract and make the gifts under these conditions.",
+      "outcome": "The case ends during negotiations. It gives no amount, acceptance or payment.",
+      "arguments": [
+        "gifts",
+        "pressure"
+      ]
+    }
+  ],
+  "arguments": {
+    "gifts": {
+      "title": "Gifts tied to the award",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Roe to accept the contract and make the gifts as described.",
+      "grounds": "The proposed recipients controlled awards. The official tied cooperation and future work to giving them personal gifts.",
+      "warrant": "The stated consequences make the gifts consideration for securing work, even without a written term or a specified amount.",
+      "backing": "Former Section 11b prohibited offering or giving consideration to secure work. Case 60-9 distinguishes inducements from ordinary courtesies.",
+      "reference": "provisions",
+      "duty": [
+        "Independent judgment",
+        "Independent_Judgment_Free_of_Gifts"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ],
+      "note": "The Board inferred that the gifts would be substantial."
+    },
+    "pressure": {
+      "title": "Local custom and commercial pressure",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board applied the same prohibition abroad and held that Roe could decline the arrangement.",
+      "grounds": "The official described local acceptance, competitors’ compliance and the risk of losing business.",
+      "warrant": "An exception for competitive pressure would let the practices of competitors determine the standard of professional integrity.",
+      "backing": "The Board invokes service before profit and cites the rescinded exception for foreign tenders as an analogy.",
+      "reference": "provisions",
+      "duty": [
+        "Ethical standards for foreign work",
+        "Uniform_Ethics_for_Foreign_Work"
+      ],
+      "analyses": [
+        "DP2",
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How Roe should conduct any further negotiations over contract language."
+  },
+  "status": "reviewed"
+}

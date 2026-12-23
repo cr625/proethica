@@ -1,0 +1,101 @@
+{
+  "case_id": "163",
+  "ber": "86-2",
+  "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+  "questions_sha256": "bd65271013fc509b1c4d0a4d6f6c26b5dde252113780fbce011b3be019155930",
+  "conclusion_sha256": "a2ad44ea95d56d4fd43ca0cf69c11dd4eb3be70b3ecb91540c87d61f5d23bca6",
+  "opening": "Engineer A is chief engineer at a large firm, helps establish design concepts and requirements, checks progress and answers technical questions. The number of simultaneous projects prevents detailed review of the designs. Engineer A has confidence in the staff.",
+  "participants": [
+    [
+      "Engineer A",
+      "Chief engineer exercising general supervision",
+      "Engineer_A_Chief_Engineer"
+    ],
+    [
+      "Registered engineers",
+      "Staff members preparing plans under general direction",
+      "Registered_Engineers_Subordinate_Engineers"
+    ],
+    [
+      "Graduate engineers",
+      "Unregistered staff members preparing other plans",
+      "Graduate_Engineers_Subordinate_Engineers"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Plans prepared by registered engineers",
+      "context": "The registered preparers leave some plans without their own seals.",
+      "decision": "Engineer A must decide whether general direction and confidence in the preparers justify applying the chief engineer’s seal.",
+      "outcome": "Engineer A seals some of these plans without detailed review.",
+      "arguments": [
+        "chief",
+        "segments"
+      ]
+    },
+    {
+      "title": "Work by unregistered graduates",
+      "context": "Other plans come from graduate engineers working under Engineer A’s general supervision.",
+      "decision": "Engineer A and the firm must decide who will control and supervise that work closely enough to seal it.",
+      "outcome": "Engineer A sometimes seals those plans as well.",
+      "arguments": [
+        "graduates"
+      ]
+    }
+  ],
+  "arguments": {
+    "chief": {
+      "title": "The chief engineer’s seal",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "In this opinion, the Board found it unethical for Engineer A to seal plans that Engineer A had not prepared or had not checked and reviewed in detail.",
+      "grounds": "Engineer A supplied guidance but could not examine the designs in detail and relied on confidence in staff.",
+      "warrant": "Taking responsibility by seal requires personal understanding of the work. Confidence in a preparer cannot establish that understanding.",
+      "backing": "The Board reads competence, direction and control, and coordination together under II.2.a through II.2.c.",
+      "reference": "provisions",
+      "duty": [
+        "Adequacy of review",
+        "Review_Adequacy_in_Chief_Engineer_Sealing"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ]
+    },
+    "segments": {
+      "title": "Responsibility for technical segments",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Each technical segment should bear the signature and seal of its qualified preparer.",
+      "grounds": "Registered engineers prepared plans that the chief engineer sealed in their place.",
+      "warrant": "Project coordination leaves responsibility for the technical work with those qualified to prepare it.",
+      "backing": "Section II.2.c distinguishes coordination of the whole project from signing and sealing each segment.",
+      "reference": "provisions",
+      "duty": [
+        "Responsibility for each segment",
+        "Engineer_A_Segment_Sealing_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "graduates": {
+      "title": "Direction of graduate engineers",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The firm must ensure that the registered engineers who seal the documents directly control and personally supervise the graduates’ work.",
+      "grounds": "Unregistered graduates prepared plans under general supervision with periodic review and access to advice.",
+      "warrant": "The seal must correspond to responsibility exercised during preparation. Availability for consultation alone falls short.",
+      "backing": "The Board interprets II.2.b using the model law definition of responsible charge as direct control and personal supervision.",
+      "reference": "provisions",
+      "duty": [
+        "Responsible supervision",
+        "Engineer_A_Responsible_Charge_Supervision_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How to organize staffing or project intake to permit adequate supervision."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,113 @@
+{
+  "case_id": "165",
+  "ber": "16-5",
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "questions_sha256": "51cf9c9c2fe2bcf70d4b9d5f030d786f839ba49debf0e5ea3eb65ebc1e4e0ef2",
+  "conclusion_sha256": "016d3dbea41c5f68fd05cd2f9515df76b64ce23d505c702f7e117bed1d64fb71",
+  "opening": "An automobile manufacturer is considering an autonomous vehicle operating system. Engineer A, a consultant to the manufacturer, joins a team asked to recommend how the system should respond to potential risks.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consultant on the engineering risk assessment team",
+      "Engineer_A_Consultant_Engineer"
+    ],
+    [
+      "Manufacturer",
+      "Company considering development of the system",
+      "AutomobileManufacturer_1"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An unavoidable crash in the team’s example",
+      "context": "The team compares protecting passengers with reducing harm to everyone involved. Hitting a stationary object could seriously injure passengers without threatening their lives. Striking a pedestrian, cyclist or motorcyclist could be fatal.",
+      "decision": "Engineer A must decide whose safety to consider and what principle to recommend when a crash is unavoidable.",
+      "outcome": "The case describes a hypothetical choice. It records no crash, recommendation or programmed response.",
+      "arguments": [
+        "harm"
+      ]
+    },
+    {
+      "title": "Evaluating the proposed system",
+      "context": "The crash example is one of several situations under consideration.",
+      "decision": "Engineer A must decide how to communicate concerns, look for safer alternatives and judge the need for further study.",
+      "outcome": "The record ends during assessment, before any decision to put the system into use.",
+      "arguments": [
+        "team",
+        "mitigation",
+        "study"
+      ]
+    }
+  ],
+  "arguments": {
+    "harm": {
+      "title": "The aim of the recommendation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must state that the prime obligation is to minimize harm so as to affect the fewest people.",
+      "grounds": "Both passengers and people outside the vehicle face possible injury in the example.",
+      "warrant": "The public whose safety matters includes everyone exposed to the vehicle’s operation. Passenger safety alone leaves out others at risk.",
+      "backing": "The Board applies I.1 and II.1 on public welfare and the principle of doing no harm.",
+      "reference": "provisions",
+      "duty": [
+        "Safety in the crash recommendation",
+        "Safety_in_Crash_Algorithm_Recommendation"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The opinion specifies no maneuver or formula for weighing injury severity against the number of people affected."
+    },
+    "team": {
+      "title": "Full participation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must participate actively and state all safety concerns clearly and unambiguously.",
+      "grounds": "The manufacturer seeks the team’s assessment before adopting the system.",
+      "warrant": "The team can evaluate the risks an engineer identifies only if those concerns reach the other members in a usable form.",
+      "backing": "Sections I.1 and II.1 make public safety the first consideration in the assessment.",
+      "reference": "provisions",
+      "duty": [
+        "Team participation",
+        "Engineer_A_Team_Participation_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "mitigation": {
+      "title": "Additional technical options",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must explore further ways to reduce the identified risks.",
+      "grounds": "The options in the example both carry a risk of serious injury.",
+      "warrant": "A duty to reduce harm requires examining whether other technical choices could reduce the danger presented by the initial alternatives.",
+      "backing": "The Board connects the public safety duty in II.1 to the aim of avoiding harm in engineering work.",
+      "reference": "provisions",
+      "duty": [
+        "Exploring risk reduction",
+        "Engineer_A_Risk_Mitigation_Exploration_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "study": {
+      "title": "Further study before use",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should propose further study by the company before use if necessary.",
+      "grounds": "The operating system is under consideration and its potential effects include severe harm.",
+      "warrant": "Where the team needs more evidence to assess the danger, additional study can inform the decision before the public is exposed.",
+      "backing": "The Board draws on Case 96-4 about communicating the technical basis for further testing.",
+      "reference": "precedents",
+      "duty": [
+        "Proposing further study",
+        "Engineer_A_Further_Study_Proposal_Duty"
+      ],
+      "analyses": []
+    }
+  },
+  "open_issues": {
+    "DP4": "What notice prospective passengers or purchasers should receive.",
+    "DP5": "How to respond if the company rejects a safety recommendation.",
+    "DP6": "Who would have final responsibility for an adopted design."
+  },
+  "status": "reviewed"
+}

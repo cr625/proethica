@@ -1,0 +1,86 @@
+{
+  "case_id": "169",
+  "ber": "79-7",
+  "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+  "questions_sha256": "45eed2962a1e923c69433c9c38efaa0a49ffbaea2d65295d2af6e3b969bcdf2c",
+  "conclusion_sha256": "857649c2ef197a17f4bc45705d8ebfbb4866394c2aab232d4c928ced248d2859",
+  "opening": "Engineer A provided mechanical and electrical engineering services for a housing project. About seven years after occupancy, the property changes hands. The new owner wants an inspection and raises concerns about the wiring.",
+  "participants": [
+    [
+      "Engineer B",
+      "Engineer retained by the new owner",
+      "Engineer_B_Consultant_Engineer"
+    ],
+    [
+      "Engineer A",
+      "Original mechanical and electrical designer",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "New owner",
+      "Client commissioning the inspection",
+      "New_Owner"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Reviewing earlier design work",
+      "context": "The facility inspection will entail examining the original designs. Engineer A’s project involvement ended years earlier.",
+      "decision": "Engineer B must decide whether to take the inspection assignment.",
+      "outcome": "The owner informs Engineer A of Engineer B’s retention. Both engineers and the city wiring inspector inspect the wiring together and find no defects.",
+      "arguments": [
+        "review"
+      ]
+    },
+    {
+      "title": "Reporting other concerns",
+      "context": "The owner then raises plumbing and heating issues. Engineer B undertakes a further study.",
+      "decision": "Engineer B must decide how to report a concern about the original equipment sizing.",
+      "outcome": "Engineer B reports no plumbing design problem but identifies inadequate hot water and heating equipment sizing and recommends higher capacity. Engineer A complains to the state registration board, alleging omissions, bias and self-interest.",
+      "arguments": [
+        "report"
+      ]
+    }
+  ],
+  "arguments": {
+    "review": {
+      "title": "Accepting the assignment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no ethical violation in accepting the inspection.",
+      "grounds": "Engineer A knew of the inspection and had ended work on the project years earlier.",
+      "warrant": "A review can proceed when the original engineer knows of it or the connection with the work has ended. Knowledge allows the original designer to explain technical choices.",
+      "backing": "Former Section 12(a) provided both exceptions for same-client reviews. The Board found no need to decide whether the client was the same.",
+      "reference": "provisions",
+      "duty": [
+        "Cooperation in review",
+        "Engineer_B_Peer_Review_Cooperation_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "report": {
+      "title": "Delivering the report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no ethical violation in rendering Engineer B’s report.",
+      "grounds": "Engineer B recommended equipment changes. The Board found no showing of an intent to harm Engineer A’s professional standing.",
+      "warrant": "An independent review must be able to identify a possible design deficiency to serve the owner. Criticism alone establishes no improper purpose.",
+      "backing": "Former Section 12 addressed injurious or indiscriminate criticism of other engineers.",
+      "reference": "provisions",
+      "duty": [
+        "Professional dignity in review",
+        "Professional_Dignity_in_Design_Review"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board declined to decide the state registration issue."
+    }
+  },
+  "open_issues": {
+    "DP3": "How Engineer A should respond to the report.",
+    "DP4": "How the original engineer should participate in any further study of plumbing and heating.",
+    "DP5": "Whether Engineer B’s technical assessment of equipment size was correct."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "170",
+  "ber": "82-6",
+  "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+  "questions_sha256": "aded645917998bf55ee799f102325e7f06455b0debdeca3fd7f1a7db76d32bcc",
+  "conclusion_sha256": "680eb0d1f3a20deaa25ce323fd377adcc8b87038e14dbef6b77508f77813a1b2",
+  "opening": "The U.S. government retains Engineer A to investigate the causes of a dam failure. The contractor on the same project files a claim against the government for additional compensation.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consultant who studied the failure for the government",
+      "Engineer_A_Failure_Study_Consultant"
+    ],
+    [
+      "U.S. government",
+      "Former client facing the claim",
+      "U.S._Government_Client"
+    ],
+    [
+      "Contractor",
+      "Claimant seeking additional compensation",
+      "Contractor_Claimant"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An approach from the other side",
+      "context": "The Board describes the government work as fully paid and the engagement as apparently over. The contractor now seeks Engineer A’s services.",
+      "decision": "Engineer A must decide whether to serve as an expert against the former client on the same project and whose consent is necessary.",
+      "outcome": "The contractor retains Engineer A. The record gives no indication of government consent or account of testimony.",
+      "arguments": [
+        "engagement",
+        "knowledge"
+      ]
+    }
+  ],
+  "arguments": {
+    "engagement": {
+      "title": "Consent to the adverse engagement",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the contractor’s retention of Engineer A as an expert unethical in these circumstances.",
+      "grounds": "Engineer A had investigated the same project for the government. The record showed no consent from that former client.",
+      "warrant": "An engineer with specialized knowledge from one party needs the consent of all interested parties before taking an adverse role on the project, even after the first engagement ends.",
+      "backing": "The Board applies Section III.4.b as revised in 1981 and distinguishes the earlier rule in Case 76-3.",
+      "reference": "provisions",
+      "duty": [
+        "Consent of interested parties",
+        "Engineer_A_Adverse_Interest_Consent_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP3"
+      ]
+    },
+    "knowledge": {
+      "title": "Continuing risk to the former client",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board saw a risk that testimony would draw on the specialized knowledge acquired for the government.",
+      "grounds": "The expert might have to address the same facts investigated in the dam study.",
+      "warrant": "Ending a retainer does not separate an expert’s judgment from firsthand knowledge gained through the earlier assignment.",
+      "backing": "The Board explains the protective purpose of III.4.b in terms of confidential information from a former client.",
+      "reference": "provisions",
+      "duty": [
+        "Confidential knowledge",
+        "Confidentiality_of_Former_Client_Knowledge"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The opinion identifies a risk of disclosure and gives no finding that disclosure occurred."
+    }
+  },
+  "open_issues": {
+    "DP1": "Whether any issue arose in accepting the original government assignment."
+  },
+  "status": "reviewed"
+}

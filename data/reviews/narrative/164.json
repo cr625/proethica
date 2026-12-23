@@ -1,0 +1,102 @@
+{
+  "case_id": "164",
+  "ber": "01-11",
+  "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+  "questions_sha256": "7627d10d4aa78b7354716c75f6837d379cf8a4d8fa0785b0e8f668fe9826ad71",
+  "conclusion_sha256": "b679356a98abc9454adb92316eabc47ea93f14aa39a28b733178e1b3240fb1b5",
+  "opening": "Engineer B resigns as the full-time engineer for City H. Engineer A presides over WXY Engineers, a longtime consultant with three current contracts for separate city projects.",
+  "participants": [
+    [
+      "Engineer A",
+      "President of WXY Engineers",
+      "Engineer_A_WXY_President_Engineer"
+    ],
+    [
+      "WXY Engineers",
+      "Firm under consideration for the city role",
+      "WXY_Prospective_City_Engineer_Firm"
+    ],
+    [
+      "City H",
+      "Municipality weighing ways to fill the vacancy",
+      "City_H_Client_Municipality"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Filling the vacancy",
+      "context": "Officials see possible savings and efficiencies in combining general consulting and specific design work. One official questions whether the three existing contracts create a conflict.",
+      "decision": "City H must decide whether to employ another full-time engineer or consider a consultant such as WXY.",
+      "outcome": "The city is still considering its options. WXY performs no private work within City H.",
+      "arguments": [
+        "appointment"
+      ]
+    },
+    {
+      "title": "Defining WXY’s responsibilities",
+      "context": "The proposed arrangement would place the same firm in advisory and design roles.",
+      "decision": "Engineer A must consider what work the firm can undertake in the city role and when circumstances would warrant disclosure.",
+      "outcome": "The case describes no appointment, review arrangement or change in WXY’s local practice.",
+      "arguments": [
+        "review",
+        "disclosure"
+      ]
+    }
+  ],
+  "arguments": {
+    "appointment": {
+      "title": "The proposed combination",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that WXY could ethically serve as city engineer, consult generally and hold specific design contracts on these facts.",
+      "grounds": "WXY has years of experience with City H, three city contracts and no local private clients.",
+      "warrant": "A municipality can benefit from a consultant’s experience in more than one role when the duties preserve undivided service to the city.",
+      "backing": "Cases 63-5 and 74-2 recognize the value of qualified consulting services to smaller municipalities.",
+      "reference": "precedents",
+      "duty": [
+        "Public benefit of retaining WXY",
+        "Public_Welfare_in_Retaining_WXY"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The discussion excludes review of WXY’s own work from its consulting duties."
+    },
+    "review": {
+      "title": "Reviewing WXY’s designs",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board excludes self-review and specifies no particular substitute procedure.",
+      "grounds": "WXY would design individual projects while advising the city.",
+      "warrant": "A firm assessing its own designs for a public client would be participating in public decisions about its own services.",
+      "backing": "Section II.4.d restricts participation in decisions involving services provided by the engineer or firm.",
+      "reference": "provisions",
+      "duty": [
+        "Limits on self-review",
+        "WXY_Self-Review_Prohibition"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "disclosure": {
+      "title": "Changed circumstances",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "WXY must disclose later circumstances that could create a conflict.",
+      "grounds": "The absence of private work in the city matters to the Board. The opinion identifies new local private work or a prospect of self-review as possible changes.",
+      "warrant": "The city needs to know when the basis for accepting the arrangement changes so it can reconsider the conflict.",
+      "backing": "Section II.4.a covers potential conflicts and appearances as well as known conflicts.",
+      "reference": "provisions",
+      "duty": [
+        "Future disclosure",
+        "WXY_Future_Conflict_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether City H should publish its safeguards.",
+    "DP5": "Which staffing option City H should choose."
+  },
+  "status": "reviewed"
+}

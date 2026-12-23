@@ -1,0 +1,56 @@
+{
+  "case_id": "166",
+  "ber": "72-11",
+  "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+  "questions_sha256": "114294784f114403898418a66b670d73493568391cb3260c5dc5639affa5e7ad",
+  "conclusion_sha256": "4ff01d25512bf5279b2c3462f7d4a3802ee70dd58ad996d89acb565941ec3db2",
+  "opening": "After twelve years in aerospace design, John Doe loses his job during industry layoffs. Months of searching in his specialty bring no offer. An employment counselor advises looking for work in technical management and administration.",
+  "participants": [
+    [
+      "John Doe",
+      "Design engineer applying for managerial work",
+      "John_Doe_Engineer_Applicant"
+    ],
+    [
+      "Employment counselor",
+      "Adviser suggesting a different kind of position",
+      "Employment_Counselor_Advisor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Revising the résumé",
+      "context": "Doe has some management and administrative experience and believes he could handle greater responsibility. Employers have repeatedly turned him down because the résumé shows little of that experience.",
+      "decision": "Doe must decide how prominently to present the managerial duties compared with the design work.",
+      "outcome": "Doe describes a minor managerial and administrative function as an important responsibility and gives less emphasis to design. He obtains a job in his general technical field.",
+      "arguments": [
+        "emphasis"
+      ]
+    }
+  ],
+  "arguments": {
+    "emphasis": {
+      "title": "Emphasis on actual experience",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no violation in Doe’s revision under the provision it applied.",
+      "grounds": "The Board acknowledged embellishment. Doe had performed the duties and could truthfully demonstrate some competence in the field of the new job.",
+      "warrant": "The rule aimed to keep employers from entrusting engineering decisions to an unqualified applicant. The Board treated the extent of emphasis here as a matter of degree.",
+      "backing": "The opinion interprets former Section 3(e) on exaggerated qualifications as covering deliberate untruths about past employment.",
+      "reference": "provisions",
+      "duty": [
+        "Accuracy of the résumé",
+        "John_Doe_Resume_Accuracy_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "qualifier": "The Board took a charitable view in light of the employment crisis and lack of earlier decisions under that provision. The opinion notes that the provision no longer exists."
+    }
+  },
+  "open_issues": {
+    "DP3": "How the new employer should verify the applicant’s experience."
+  },
+  "status": "reviewed"
+}

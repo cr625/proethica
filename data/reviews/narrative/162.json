@@ -1,0 +1,101 @@
+{
+  "case_id": "162",
+  "ber": "78-5",
+  "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+  "questions_sha256": "bcbbd1f68f14a6b871de1aeb490fa42401f1aa7b07ca368776e14d13c9f6315a",
+  "conclusion_sha256": "716840379937c11d474cda4676ecd172e57bc576d2d2e389ce54fae2fb0ebf63",
+  "opening": "A public utility authority shortlists seven firms for a complex power facility expansion. Firm A proposes a joint venture. After the initial interview, the screening committee says at a public meeting that the team lacks sufficient experience in certain areas and needs more specialist support.",
+  "participants": [
+    [
+      "Firm A",
+      "Firm proposing the joint venture",
+      "Firm_A_Consultant_Engineering_Firm"
+    ],
+    [
+      "Public utility authority",
+      "Client evaluating qualifications before negotiation",
+      "Public_Utility_Authority_Client"
+    ],
+    [
+      "Competing firms",
+      "Other candidates for the assignment",
+      "Competing_Qualified_Firms"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Addressing the gap before selection",
+      "context": "The authority has yet to select a firm for negotiation. Firm A now knows what additional support the client expects.",
+      "decision": "Firm A must decide whether to strengthen the team and seek a revision or leave the competition.",
+      "outcome": "Firm A arranges additional participation and asks to revise on the understanding that all competing firms have the same opportunity.",
+      "arguments": [
+        "qualifications",
+        "request"
+      ]
+    },
+    {
+      "title": "Considering the request",
+      "context": "The authority receives advice that no legal obstacle prevents a revision.",
+      "decision": "The authority must decide whether to allow the proposed changes after interviews.",
+      "outcome": "It grants the request and receives a revised proposal. Some members of the public and city council object. The case reports no award.",
+      "arguments": [
+        "fairness"
+      ]
+    }
+  ],
+  "arguments": {
+    "qualifications": {
+      "title": "Responding to the technical gap",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Firm A had to upgrade qualifications internally or externally or withdraw from consideration.",
+      "grounds": "The client’s screening committee identified a need for additional experience and specialist support.",
+      "warrant": "Shared responsibility in a joint venture leaves the need for technical competence intact. Remaining a candidate requires a reasonable effort to meet the client’s identified needs.",
+      "backing": "The Board applies former Section 6 on competence and specialist assistance to the jointly responsible firms.",
+      "reference": "provisions",
+      "duty": [
+        "Improving qualifications",
+        "Firm_A_Qualification_Upgrade_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "request": {
+      "title": "Asking to revise",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Firm A’s request ethical.",
+      "grounds": "Firm A had arranged for additional expertise and sought permission to reflect the change before selection.",
+      "warrant": "Improving the actual team can help a client identify the best qualified firm even when the change also improves the applicant’s prospects.",
+      "backing": "The Board extends the reasoning on engaging specialists in Case 71-2 to joint ventures.",
+      "reference": "precedents",
+      "duty": [
+        "Competence in the joint venture",
+        "Competence_in_Joint_Venture_Augmentation"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "fairness": {
+      "title": "Equal opportunity to revise",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board saw no fairness objection if all competitors had the same opportunity.",
+      "grounds": "Firm A proposed that other firms could revise too, and the authority granted the request.",
+      "warrant": "Equal access to revision allows firms to respond to the client’s needs without giving one applicant an exclusive advantage.",
+      "backing": "The Board considers the purpose of qualifications-based selection together with former Section 6.",
+      "reference": "provisions",
+      "duty": [
+        "Fair competition",
+        "Fair_Competition_in_Proposal_Revision"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board expressly leaves compliance with procurement law undecided."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether the committee should have communicated its assessment at a public meeting."
+  },
+  "status": "reviewed"
+}
