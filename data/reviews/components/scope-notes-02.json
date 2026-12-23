@@ -1,0 +1,101 @@
+{
+ "146": {
+  "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+  "ontology_sha256": "86babce5270d9d4a5bbf7d43df424cee6aea45c5573a4b87c570c7f857479a00",
+  "finding": "The Board distinguished personal privacy from concealment of professional conduct. It left disclosure to A.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/146#Engineer_A_Deceptive_Acts_Prohibition": "1dd3c8b7ed7c0b82af5eec3466120482a65f2d3d166726a4d1ccb9c669e8d263"
+  },
+  "recommendation": "omit"
+ },
+ "148": {
+  "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+  "ontology_sha256": "4868319b12126f9edffbde3b4973ef2f05ae3cbeb2e3325d7de014a222b2f99b",
+  "finding": "The revocation concerned F’s contractor license. The engineering license remained in force. The Board found an ethical duty to disclose the revocation on the application.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/148#Engineer_F_License_Number_Lending_Bar": "0d60a71d320b669960b6e8e50b4688bd87d2eae56c70b381bb6db1dd7a11c307"
+  },
+  "recommendation": "omit"
+ },
+ "161": {
+  "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+  "ontology_sha256": "c07f7042e7c16d0ec9d99972e96e4c69a67634ca59dee5585fd431f2fe4b35ff",
+  "finding": "The note on Firm A names Firm B. The Board rejected both prime proposals and allowed X to contract directly.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/161#Firm_A_Prime_Contract_Bar": "b0fe874b1188ab09f0e2377de5cf77092f618a87c4bf97cb2dab2a5d1da9ee7f"
+  },
+  "recommendation": "omit"
+ },
+ "162": {
+  "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+  "ontology_sha256": "da8e202f4fcc4a5b609766f4c0aa0fd68e83dd2dc455543b98f978f9285f3128",
+  "finding": "The Board allowed A to request a change. It assessed fairness on the assumption that competitors had the same opportunity.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/162#Utility_Authority_Equal_Opportunity_Bar": "96c6a5226230015e6fd5a902e8f238dde6e9422abeb9a6b5f41031d54109e461"
+  },
+  "recommendation": "omit"
+ },
+ "168": {
+  "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+  "ontology_sha256": "317caddae171517d240c3ba2230d67b885f4c9d263a3a933b0080e2bc6202859",
+  "finding": "The entry for A carries a discussion of Firm B’s engineers. The opinion evaluates the conduct of each side separately and preserves the distinction between objective and self-interested criticism.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/168#Engineer_A_Self-Interested_Criticism_Boundary": "153946629a7cc7751f9369c1c771a656a77507d0840a9a331122bcbd4597acb2"
+  },
+  "recommendation": "omit"
+ },
+ "172": {
+  "source_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+  "ontology_sha256": "fba1a70b94ff0a20ef851c52bcc794bf50f5a94b5b6dc18731897739dad57f19",
+  "finding": "A’s analysis did not support the plaintiff’s position. The Board disapproved of agreeing to a separate report for the opposing party.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/172#Engineer_A_Favorable_Report_Prohibition": "f4788749120d7ed8f3b7c9fcad16c5547f7222c5b68f38aad8fc991ebca65600"
+  },
+  "recommendation": "omit"
+ },
+ "175": {
+  "source_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+  "ontology_sha256": "abf77a367e2cfc216a8bfa9f5a29169133167fa876f9032a0c9bd73fe54302db",
+  "finding": "A had to stand by the objection and refuse the permit. The Board rejected withdrawal and issuance. The department authorized issuance.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/175#Engineer_A_Permit_Violation_Prohibition": "a9376405666b34f5fc2f75fa41c301d7850603236525d20fdb38bcb2c027e06c"
+  },
+  "recommendation": "omit"
+ },
+ "178": {
+  "source_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+  "ontology_sha256": "4cbeeaaec6c48809724d761db8143df00646533d65797ca132c450ec18493a80",
+  "finding": "The Board found solicitation ethical after the interval described in this case. The opinion sets no general minimum waiting period.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/178#Loyalty_to_Former_Employer_ABC": "7d9174525806dab9626754ec39b6827cc70b1f739c6c60bdc5378a35a7c123a9"
+  },
+  "recommendation": "omit"
+ },
+ "181": {
+  "source_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+  "ontology_sha256": "02a747e3d1c15ff39ed77995e1c04eba8af1b22bf09d5d8d7feceac53090a9c4",
+  "finding": "The Board left the degree of risk open. Keep immediate notice of imminent danger, possible cooperation if B fails to act and the warning about unresolved danger distinct.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/181#Engineer_A_Peer_Review_Confidentiality": "5c8200e8925f1a0b0ebf82459b3f031b66849c71226295a4071f965aa954c585"
+  },
+  "recommendation": "omit"
+ },
+ "184": {
+  "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+  "ontology_sha256": "14b3300f8e63d20eb70d98cd52f23186a0678d7901fef2cb7a15df25989d15ff",
+  "finding": "Z promised to finish the current work and requested a different assignment afterward. The Board distinguished protection from accidental harm and the choice to decline future work on grounds of conscience. Firm A’s response remains unknown.",
+  "scope_note_sha256": {
+   "http://proethica.org/ontology/case/184#Engineer_Z_Design": "0b49d1d85307ac8a1a793c6dc1c5bea852ff853077d5ff04e937b4cc213ce457",
+   "http://proethica.org/ontology/case/184#Engineer_Z_Disclosure": "e56eb4c96bf3e9e678fbd16b3a92283560175543fb93c9e11f7c9026bd138058",
+   "http://proethica.org/ontology/case/184#Engineer_Z_Engineer": "42bc3d4058ae1a82f98d2e14cbebef6f41059ab163dae51c3f5dd77da3499051",
+   "http://proethica.org/ontology/case/184#Engineer_Z_Ethical_Reasoning": "7c844abe5818fca784045cbf378874f1d1b1ed944d4c8b649f8c3702a0132b08",
+   "http://proethica.org/ontology/case/184#Engineer_Z_Project_Completion_Commitment": "302cadc88e74313c79ddca76940e27b4b355e40913a357a53b3151b4d95c3b97",
+   "http://proethica.org/ontology/case/184#Engineer_Z_Safety_Requirement_Verification_Duty": "c29db6ce1469edd133bf9a3140b3ba6747148a562cf6164a65f91c0d80a1dfab",
+   "http://proethica.org/ontology/case/184#Firm_A_Employer": "ba4c26d83ca4638aa64ec65a067c88e39f84e370db199151111f20331b2fbece",
+   "http://proethica.org/ontology/case/184#Loyalty_in_Finishing_Munitions_Project": "a6c4ab957efb404f24eaebd91be8d49ac0cd82dd165d0b2ff27c1af48c680e8b",
+   "http://proethica.org/ontology/case/184#Professional_Dissent_in_Munitions_Relocation_Request": "d2fde790ee80c10e61ce1cf743d4b232e40a7236d9eff6807e47914b6b6af24c",
+   "http://proethica.org/ontology/case/184#Public_Safety_in_Munitions_Equipment_Design": "2a6f1132cc752292c470563a719258e5285e04f977fadb55d3129a6db50b523a"
+  },
+  "recommendation": "omit"
+ }
+}
