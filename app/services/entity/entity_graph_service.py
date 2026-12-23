@@ -247,7 +247,7 @@ def _add_analysis_product_edges(case_id: int, entities: list, edges: list, label
 
     # A decision may concern several entities, including a constraint or
     # a state. Only resolve references within this case and category.
-    focus_types = {'obligations', 'constraints', 'principles', 'states'}
+    focus_types = {'obligations', 'constraints', 'principles', 'states', 'roles'}
     by_uri, by_label = {}, {}
     for row in entities:
         kind = row.extraction_type
@@ -274,8 +274,11 @@ def _add_analysis_product_edges(case_id: int, entities: list, edges: list, label
             else:
                 continue
             kind = ref.get('type')
+            # A role can itself be under review. Require an explicit role
+            # reference so legacy obligation fields never resolve to a role.
             matches = [node for category, node in candidates
-                       if kind is None or category.removesuffix('s') == kind]
+                       if (kind is None and category != 'roles')
+                       or category.removesuffix('s') == kind]
             if len(matches) == 1:
                 yield matches[0]
 

@@ -162,17 +162,24 @@ def test_decision_focus_uses_identifiers_and_distinguishes_categories(reverse):
             dict(type='obligation', uri=base + 'State'),
         ]),
         decision(11, focus_references=[dict(type='state', uri=base + 'State')]),
+        row(12, 'roles', 'Lead reviewer', 'LeadReviewer'),
+        decision(13, focus_references=[dict(type='role', uri=base + 'LeadReviewer')]),
+        decision(14, obligation_label='Lead reviewer'),
+        decision(15, obligation_uri=base + 'LeadReviewer'),
+        row(16, 'roles', 'Competence', 'OtherRole'),
+        decision(17, focus_references=[dict(type='role', uri=base + 'Duty')]),
     ]
     if reverse:
         rows.reverse()
     edges = []
-    assert _add_analysis_product_edges(9, rows, edges, {}) == 5
+    assert _add_analysis_product_edges(9, rows, edges, {}) == 6
     assert {(e['source'], e['target']) for e in edges if e['type'] == 'focuses_on'} == {
         ('canonical_decision_point_6', 'obligations_1'),
         ('canonical_decision_point_7', 'obligations_5'),
         ('canonical_decision_point_10', 'principles_2'),
         ('canonical_decision_point_10', 'constraints_3'),
         ('canonical_decision_point_11', 'states_4'),
+        ('canonical_decision_point_13', 'roles_12'),
     }
 
 

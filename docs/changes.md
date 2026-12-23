@@ -2,6 +2,12 @@
 
 ProEthica is a research prototype, and the case data are revised as the extraction improves. This page lists the revisions that change what the case pages show, newest first. Figures and examples in publications show the data at the time of writing; each **Obligation Conflicts** page gives the date of the case data it shows.
 
+## 2026-12-23
+
+**Decisions and Board conclusions.** We checked the links between decisions and Board conclusions across all 120 cases. In [the air pollution permit case](/scenario_pipeline/case/175/step4/review#decision-points), the Board found that Engineer A acted ethically in refusing to issue the permit. It also found that issuing the permit or withdrawing from the project would have been unethical. The decision about refusal now links to the Board’s third answer. Readers can see the findings on issuance and refusal together.
+
+**Case graphs.** When a decision concerns a professional role, the graph now links the decision to that role. When a decision involves both a professional duty and a constraint, readers can follow both links from the decision.
+
 ## 2026-12-22
 
 **Case facts and timelines.** We checked the facts, participants and sequence of events in all 120 cases against the original opinions. In [Case 97-2](/scenario_pipeline/case/178/step4/review#timeline), Engineer A waited a year before seeking work from clients of the former employer. The Board considered that choice in finding A's conduct ethical. It set no minimum waiting period.

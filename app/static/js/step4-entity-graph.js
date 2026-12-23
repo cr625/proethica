@@ -408,12 +408,10 @@
         });
         panel.style.display = 'block';
 
-        // Dispatch entity-navigate event for cross-view navigation
-        if (d.entity_uri) {
-            document.dispatchEvent(new CustomEvent('entity-navigate', {
-                detail: { uri: d.entity_uri, sourceGraph: 'd3' }
-            }));
-        }
+        // A node without a URI still replaces the previous selection.
+        document.dispatchEvent(new CustomEvent('entity-navigate', {
+            detail: { uri: d.entity_uri || null, sourceGraph: 'd3' }
+        }));
     }
 
     function dragstarted(event, d) {

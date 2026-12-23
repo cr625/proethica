@@ -26,17 +26,18 @@
         return active ? active.id : null;
     }
 
-    function showEntityToast(uri, entityLabel, results) {
-        var container = document.getElementById('entity-nav-toast-container');
-        if (!container) return;
-
-        // Remove any existing toast
-        var existing = container.querySelector('.toast');
+    function clearEntityToast() {
+        var existing = document.querySelector('#entity-nav-toast-container .toast');
         if (existing) {
             var bsToast = bootstrap.Toast.getInstance(existing);
             if (bsToast) bsToast.dispose();
             existing.remove();
         }
+    }
+
+    function showEntityToast(uri, entityLabel, results) {
+        var container = document.getElementById('entity-nav-toast-container');
+        if (!container) return;
 
         var linksHtml = '';
         for (var i = 0; i < results.length; i++) {
@@ -60,7 +61,8 @@
 
         container.appendChild(toastEl);
 
-        var toast = new bootstrap.Toast(toastEl, { delay: 6000 });
+        // A new selection can dispose this toast before a fade callback runs.
+        var toast = new bootstrap.Toast(toastEl, { delay: 6000, animation: false });
         toast.show();
 
         // Handle navigation button clicks
@@ -109,6 +111,7 @@
     }
 
     document.addEventListener('entity-navigate', function(e) {
+        clearEntityToast();
         var uri = e.detail.uri;
         if (!uri) return;
 

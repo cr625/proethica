@@ -76,16 +76,18 @@
         {% endif %}
       </div>
       {% endif %}
-      {% if dec.focus_references %}
+      {% set refs = dec.focus_references or [] %}
+      {% if refs or dec.obligation_label or dec.constraint_label %}
       <div class="mt-2">
-        {% for ref in dec.focus_references %}
+        {% for ref in refs %}
         <span class="entity-badge badge onto-type-{{ ref.type }} text-wrap text-start" title="{{ ref.label }} ({{ ref.type }})">{{ ref.label }}</span>
-        {% endfor %}
-      </div>
-      {% elif dec.obligation_label or dec.constraint_label %}
-      <div class="mt-2">
+        {% else %}
         {% if dec.obligation_label %}<span class="entity-badge badge onto-type-obligation">{{ dec.obligation_label }}</span>{% endif %}
-        {% if dec.constraint_label %}<span class="entity-badge badge onto-type-constraint">{{ dec.constraint_label }}</span>{% endif %}
+        {% endfor %}
+        {# A constraint can apply independently of the decision's focus. #}
+        {% if dec.constraint_label and dec.constraint_label not in refs|selectattr('type', 'equalto', 'constraint')|map(attribute='label') %}
+        <span class="entity-badge badge onto-type-constraint text-wrap text-start">{{ dec.constraint_label }}</span>
+        {% endif %}
       </div>
       {% endif %}
     </div>

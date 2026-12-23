@@ -1,4 +1,4 @@
-"""Decisions-view dedup tests.
+"""Decisions view tests.
 
 _dedupe_decision_points drops
 near-duplicate decision points produced by Step 4 Phase 3 so the
@@ -14,7 +14,32 @@ Three signals trigger a drop:
 Earliest-by-ordinal wins.
 """
 
+from bs4 import BeautifulSoup
+from flask import Flask, render_template
+
 from app.services.validation.synthesis_view_builder import SynthesisViewBuilder
+
+
+def test_decision_cards_keep_a_separate_constraint_once():
+    duty = dict(type='obligation', label='Confirm notice')
+    limit = dict(type='constraint', label='No covert review')
+    case = dict(obligation_label=duty['label'], constraint_label=limit['label'])
+    decisions = [
+        dict(case, focus_references=[duty]),
+        dict(case, focus_references=[duty, limit]),
+        case,
+        dict(constraint_label=limit['label'],
+             focus_references=[dict(type='state', label='Notice pending')]),
+    ]
+    with Flask('app').app_context():
+        html = render_template('shared/synthviews/_decisions.html', view=dict(decisions=decisions))
+    cards = BeautifulSoup(html, 'html.parser').select('.dp-card')
+    assert [[b.get_text(strip=True) for b in c.select('.entity-badge')] for c in cards] == [
+        ['Confirm notice', 'No covert review'],
+        ['Confirm notice', 'No covert review'],
+        ['Confirm notice', 'No covert review'],
+        ['Notice pending', 'No covert review'],
+    ]
 
 
 def _dp(question, ordinal=1):
