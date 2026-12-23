@@ -1,0 +1,853 @@
+{
+ "18": {
+  "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+  "prompt_id": 11200,
+  "response_sha256": "5416252e555d7c2c2251c5bd977c278a7abfdcf596c2e77a1ee6bff7ce5953ef",
+  "reviewed_narrative": {
+   "before": "a06e300d879a4fca907bfc9f9de558b022cda81fbb45f58d71cbe1f022793944",
+   "after": "86b3ebf6d94217299e97592cc4976359e4d927e4b146602ea0c2122e302948dd",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer B, a consulting engineer with ABC Engineers and a resident of City M. The Metropolitan Water Commission plans to switch from distant reservoirs to the local river to cut costs. You warn that without corrosion control, old service pipes could release lead above drinking water standards. The commission decides to delay treatment. You speak at a public meeting, write to the commissioners and send your report and a letter to the state. The commission ends your firm’s assignment and hires XYZ Consultants, who say they cannot predict the severity of the risk from the available information. Months later you read that the state approved the switch with a five-year treatment plan. You remain concerned. What more must you do?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#Metropolitan_Water_Commission_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "Metropolitan Water Commission Client",
+      "text": "Water Commission Client"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#Metropolitan_Water_Commission_Client",
+      "professional_position"
+     ],
+     "The Metropolitan Water Commission chose to defer treatment and replaced ABC with XYZ Consultants on the project."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#State_Department_of_the_Environment_Regulator",
+      "reviewed_label"
+     ],
+     {
+      "original": "State Department of the Environment Regulator",
+      "text": "Environment Department State Regulator"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#State_Department_of_the_Environment_Regulator",
+      "professional_position"
+     ],
+     "B sent the report and a letter to the water supply division of the State Department of the Environment."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#State_Water_Supply_Division_Engineer",
+      "reviewed_label"
+     ],
+     {
+      "original": "State Water Supply Division Engineer",
+      "text": "Division Engineer State Water Supply Division"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#Public_of_City_M",
+      "reviewed_label"
+     ],
+     {
+      "original": "Public of City M",
+      "text": "City Residents"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#Public_of_City_M",
+      "professional_position"
+     ],
+     "B warned that even short exposure to elevated lead levels could harm adults and especially children in City M."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/18#ProfessionalEngineerInChargeOfWaterSupplyStaff_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Professional Engineer in Charge of Water Supply (MWC Staff Engineer)",
+      "text": "Division Engineer State Water Supply Division"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "If B still worked for ABC, the Board advised taking additional personal steps with the firm’s full knowledge and agreement. The Board expressly protected whistleblowing when public health or safety was at risk."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "If B still worked for ABC, the Board advised taking additional personal steps with the firm’s full knowledge and agreement. The Board expressly protected whistleblowing when public health or safety was at risk."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "description"
+     ],
+     "XYZ could not predict the severity of the risk. The Board advised B to check whether the recipients understood the reports and whether another engineer could reasonably assess the risk differently."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "resolution_rationale"
+     ],
+     "XYZ could not predict the severity of the risk. The Board advised B to check whether the recipients understood the reports and whether another engineer could reasonably assess the risk differently."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Consulting Engineer",
+      "ABC Engineers Provider Firm",
+      "Water Commission Client",
+      "Environment Department State Regulator"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Consulting Engineer",
+      "Water Commission Client",
+      "Environment Department State Regulator"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Consulting Engineer",
+      "XYZ Consultants Implementation Consultant",
+      "Environment Department State Regulator"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Consulting Engineer",
+      "Engineer B Citizen of City M",
+      "ABC Engineers Provider Firm",
+      "City Residents"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "19": {
+  "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+  "prompt_id": 11175,
+  "response_sha256": "23840e39cff5d9510af76d3a5f40331cedfb26f3dea998ee2983944f9ef34277",
+  "reviewed_narrative": {
+   "before": "ed7044c74ed57854d31b8ed469a42ab0d606197943850f69c986ec2789d88970",
+   "after": "8ea70839410576e1d432a499c366aac5ade4400e0b7b8e1b206f11173ac9329e",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/19#Previous_Design_Firm_Employer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Previous Design Firm Employer",
+      "text": "Previous Employer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/19#Previous_Design_Firm_Employer",
+      "professional_position"
+     ],
+     "B was in responsible charge of the earlier projects while working for this firm. The proposal identified that work as B’s prior experience."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Project Manager",
+      "State Z Licensing Board",
+      "Previous Employer"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "afc688176816d79845cca44ad6be4c5b52e628eeb3e5ddac88514df02aab227b",
+   "after": "2651001b0a06687daa53ba595d6771d685e4ff28b83a958938a38bf779a9f3df"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "1eef2fd53c6a228b70d474fea63c465b05d405345dcb0b29dbebcd5507441c81",
+    "after": "78cca8fd2e3a7526b0fa6b0e35fee34ddf4849a02da6a65c3afe7c04cdcb4c6c",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found B’s and XYZ’s presentation of B’s prior experience ethically acceptable."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "At the start of B’s qualifications section, XYZ identified B’s role on the earlier projects and named the former employer and each client. The individual descriptions did not repeat that notice. The designs involved no proprietary concepts."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Code requires accurate attribution of prior work. The Board considered whether readers could tell which firm held the contracts and what B had done. It found the credit sufficient and encouraged a clearer distinction between the firms."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "A notice that readers could easily miss might leave a misleading impression. State Z also required the former firm and B’s specific role beside each listing. The proposal failed that separate test."
+     ]
+    ]
+   }
+  }
+ },
+ "22": {
+  "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "prompt_id": 11151,
+  "response_sha256": "5f3bdde27214ebc1e58c720c6a14c4025387e9924ea82f325a5a2f4c20b83d71",
+  "reviewed_narrative": {
+   "before": "e52eb78691ec55c7e1cc4cb71b6dbd76b93a063d5ca3dac8482d8b2d3c235211",
+   "after": "8e6fb60627c6e1cb18dab4a1c76daa9a2578acf4a5d56ec9ef55e059ca347d47",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer D, a fire protection engineer for a state agency. The renovation bid documents say nothing about the existing sprinkler system drawings. After the award, you give the successful contractor the as-built drawings on request. On later projects, past recipients ask for them as soon as the agency advertises the work. How should you respond while bidding is still open?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/22#Engineer_D_Faithful_Agent_Employee",
+      "professional_position"
+     ],
+     "The Board understood D’s aim as helping contractors improve their designs."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "56": {
+  "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "prompt_id": 8653,
+  "response_sha256": "4e4674822f44c96df23f96858c6d6217498eb5f3ecabfe86fdab47427ba3e256",
+  "reviewed_narrative": {
+   "before": "2a3a6cf6a2f02982a5ab32aa36d9d834b583a31cb61c00d8220c7c9b307defa0",
+   "after": "e7a8dcc1a90c69f7e69c2bad9114ae5bea0cf2ef8fe7b52485fb8c86b115f61c",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, a consultant. You submit signed and sealed design documents to a State Agency manager. The agency calls the position “Transportation Engineer.” B, the manager, personally reviews the documents for final approval, comments on them and directs changes. You learn that B has neither an engineering degree nor a license. The state treats this work as engineering practice. What must you do?"
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "The state counted B’s review, comments and directions as engineering practice. Once A learned that B lacked a license, A had to report the violation to the appropriate professional bodies."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "The state counted B’s review, comments and directions as engineering practice. Once A learned that B lacked a license, A had to report the violation to the appropriate professional bodies."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_4",
+      "affected_role_labels"
+     ],
+     [
+      "State Agency Employer",
+      "Transportation Engineer B",
+      "Public"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_7",
+      "affected_role_labels"
+     ],
+     [
+      "Public",
+      "Transportation Engineer B"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "57": {
+  "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+  "prompt_id": 8661,
+  "response_sha256": "ae1995a4be00f330733d3aa7607ac84ddcf3cafd24cf64f62df7acdc63bbb33e",
+  "reviewed_narrative": {
+   "before": "9764e7e8e24a7150683464188af9e3ae4616f85f42d150a09c55f9484ca73f8f",
+   "after": "52f0206811552168a95fdf2a6ee45ad4379fb4a64a26c49eca79ec3352275dbe",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/57#Engineer_Intern_A_Engineer_Intern",
+      "professional_position"
+     ],
+     "A was an unlicensed intern. A supervised the inspector, checked five years of records and told B about the defect without mentioning the earlier omissions."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "description"
+     ],
+     "An unchanged defect might have affected the urgency of an investigation. The Board found A unqualified to assess that question or decide that B could do without the history."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "resolution_rationale"
+     ],
+     "An unchanged defect might have affected the urgency of an investigation. The Board found A unqualified to assess that question or decide that B could do without the history."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "affected_role_labels"
+     ],
+     [
+      "Bridge Inspector",
+      "Engineer Intern A Engineer Intern",
+      "Engineer B Supervising Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer Intern A Engineer Intern",
+      "Bridge Inspector"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "58": {
+  "source_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+  "prompt_id": 8669,
+  "response_sha256": "fb14e0eb863dd0f944cf141d44814c5df15a51dca114b5149a8854f0873e4e96",
+  "reviewed_narrative": {
+   "before": "9f90c0422379df85017ea43716758654dbc0adf15ffcbf20e5d141f09bb23e0c",
+   "after": "9726e5ca0b74c237abcdcd0d81b8a47fec63b13394c7f1bab710a93da106b01c",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer Intern D. Your layout for a State DOT highway project keeps the new drainage system clear of Shadyvale’s water main. The main is old and undersized. The town cannot afford the $750,000 replacement. DOT policy covers only unavoidable utility conflicts. Engineer W, who assigned you the design, suggests changing it so the work would affect the main. Shadyvale would pay only $50,000 for the larger size. W tells you, “I’ll sign off on it.” How do you respond?"
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_5",
+      "description"
+     ],
+     "The Board was concerned about the example W’s proposal would set for D, who was about to take the PE exam."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_5",
+      "resolution_rationale"
+     ],
+     "The Board was concerned about the example W’s proposal would set for D, who was about to take the PE exam."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "description"
+     ],
+     "W’s offer to sign did not relieve D of the duty to be truthful. D’s initial layout showed the conflict could be avoided."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "resolution_rationale"
+     ],
+     "W’s offer to sign did not relieve D of the duty to be truthful. D’s initial layout showed the conflict could be avoided."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "59": {
+  "source_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+  "prompt_id": 8677,
+  "response_sha256": "f452a280abe4651460531d27f2342b3d286e163da83cd188bead6c14188a63e9",
+  "reviewed_narrative": {
+   "before": "bbad7e225e26046f62d3b40a3a17a30032776b5ee1e2b49adcea9df6b359c624",
+   "after": "41ad410fffdd229aaa147e1dbc7557047de42e2a88e49f155bb95c1a27060d96",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. A homeowner hires you to design a retaining wall and lets you store equipment in the garage. You have credentials in structural engineering and fire protection. In the unheated garage, you notice that the builder routed the retrofitted sprinkler pipes where they are exposed to freezing temperatures. What should you tell the homeowner?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/59#Homeowner_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "Homeowner Client",
+      "text": "Homeowner"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/59#Builder_Contractor",
+      "reviewed_label"
+     ],
+     {
+      "original": "Builder Contractor",
+      "text": "Builder"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "A owed the builder no duty of confidentiality. The Board’s discussion called for A to advise the homeowner in writing about the risk of frozen pipes."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "A owed the builder no duty of confidentiality. The Board’s discussion called for A to advise the homeowner in writing about the risk of frozen pipes."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Design Engineer",
+      "Homeowner"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Design Engineer",
+      "Homeowner"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Design Engineer",
+      "Homeowner",
+      "Builder"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ],
+  "ontology_sha256": {
+   "before": "ad345de5231c29236801415060c171875722ef778f5c28534a0b559079207fb2",
+   "after": "21f81aa1791500536488dbd619c7288ee3fdefe4a0fb58785d6777b5c34f1106"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "2c33fabeb26181dcc411f287509093ff2addcbe0d86538c47b547af2eea6ed04",
+    "after": "cbdbcd03bcb9c752f6aadfac8d98102488342f3c54c71e05017515cdaed4c603",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The homeowner hired A to design a retaining wall. The homeowner allowed A to store equipment in the garage, where A saw sprinkler pipes exposed to freezing temperatures."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The duty to advise the homeowner arose from the client relationship and the risk A observed. If A reasonably expected a high probability of significant damage or concluded that loss of sprinkler protection posed an imminent danger, A owed the homeowner a written warning even though the assignment concerned the retaining wall."
+     ]
+    ]
+   }
+  }
+ },
+ "60": {
+  "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "prompt_id": 11126,
+  "response_sha256": "28a9ae9b87e73592e7ecea7a766b164e98e2865af7e43b9991ea9ce7ec21d887",
+  "reviewed_narrative": {
+   "before": "1a8fd9bec4096f3cd073ad414f1593795b9149e10e26a0adddae57e205355d36",
+   "after": "e8d034a56bdf92178ef167ce0740ac5b043b78f7ec2a3ef6a8aca73fcf88bdb0",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board allowed A to serve as a non-engineering expert and identify as a consultant if A qualified independently of engineering education, experience and examination. The opinion leaves that qualification open.",
+      "A omitted the P.E. designation but signed as a Board-certified Diplomate in Forensic Engineering. A held that credential and licenses in C, D and E.",
+      "The Board found that using the credential in the report brought A under State M’s licensing requirement. A lacked a State M license, so the Board found that use unethical."
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "877666108887bed2bdd23fcc36f993b00aedc773205fd1b49bc8025ead9ef57d",
+   "after": "9b7544677565fe3e322b92c82cd5c646b60dd8fc6e3ae7cb6cb87968a25fe527"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "554e5eafa17171925b03385495b954b8b86c44bba2cb0ec5b0d26fc2c12eaf51",
+    "after": "fb0838724b075b94a5f9705ee0da797449dd139e251a588bbde9530d12550d0e",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "Attorney X sought a non-engineering expert. A held engineering licenses in three other states and lacked a State M license. The facts do not specify the subject of the proposed opinion."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board permitted the assignment only if A could qualify independently of engineering credentials. An opinion on science or mathematics that depended directly on those credentials would fall outside that permission."
+     ]
+    ]
+   }
+  }
+ },
+ "71": {
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "prompt_id": 9855,
+  "response_sha256": "d44e742b92339593788b4694ab94c78be65ac00bb4fb5626a8204f5bacf367ee",
+  "reviewed_narrative": {
+   "before": "c87bf48a815d65ec1bd06e151bcc636e6656eb999643185540b80768f7b3f7a6",
+   "after": "ec2af1ec4345114ca93ac5d6261237b9488b4a75f2b734a15139989d8fd65485",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer B. A municipality hires you to supervise test pile driving for a dock that Engineer A designed. During mediation of a contractor’s claim, a municipal expert questions whether the original piles had enough resistance when driven. A cites a prediction that the piles would gain strength over 30 days. Your test equipment fails, but the test piles do show a gain in strength over time. The original driving records indicate that 19 piles reached refusal. What should you check before issuing your report, and whom should you consult?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The test piles gained strength over 30 days. B concluded that about 19 of the 90 original piles fell short of the required safety factor. The Board left that technical question open.",
+      "B omitted the equipment failure and the records showing that the 19 piles had reached refusal. The Board found both omissions unethical because they denied others a chance to evaluate B’s conclusion.",
+      "The Board also found B’s failure to contact A’s representatives and the contractor’s supervisor and workers unethical. Each engineer remained responsible for gathering and interpreting the facts."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#Municipality_Expert_Witness",
+      "reviewed_label"
+     ],
+     {
+      "original": "Municipality Expert Witness",
+      "text": "Municipal Expert Witness"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#Municipality_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "Municipality Client",
+      "text": "Municipality"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#Contractor_Claimant",
+      "reviewed_label"
+     ],
+     {
+      "original": "Contractor Claimant",
+      "text": "Contractor"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#Geotechnical_Firm_Report_Author",
+      "professional_position"
+     ],
+     "The geotechnical firm predicted that the piles would gain sufficient strength within 30 days. A cited its report during mediation."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#Engineer_A_On-Site_Representative",
+      "reviewed_label"
+     ],
+     {
+      "original": "Engineer A On-Site Representative",
+      "text": "A’s Representatives On Site"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#OriginalGeotechnicalFirm_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Original Geotechnical Firm",
+      "text": "Geotechnical Firm Report Author"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/71#OriginalGeotechnicalFirm_1",
+      "professional_position"
+     ],
+     "The geotechnical firm predicted that the piles would gain sufficient strength within 30 days. A cited its report during mediation."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "B did not ask A’s representatives about the accuracy of the records or consult the contractor’s supervisor and workers about the driving conditions. The Board found both omissions unethical."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "B did not ask A’s representatives about the accuracy of the records or consult the contractor’s supervisor and workers about the driving conditions. The Board found both omissions unethical."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Forensic Test Engineer",
+      "Municipality"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Forensic Test Engineer",
+      "A’s Representatives On Site",
+      "Contractor"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Forensic Test Engineer",
+      "Municipality",
+      "Engineer A Design Engineer"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "72": {
+  "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "prompt_id": 8936,
+  "response_sha256": "4befdb6939b4dac06bcb8f3eb8faa3e724b22676e6b993834b9a15030956a6d2",
+  "reviewed_narrative": {
+   "before": "0d1819f541dd6e6407a248d5a2043d3ca6049a9d590071555cada8de1a76da1e",
+   "after": "9ded52d7a1ec95011e20164bcc65df0f1f90fae08fa16e42d5529152900501a7",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer Doe. XYZ Corporation hires you to assess its discharge and submit a detailed report. You tell XYZ orally that the discharge would lower water quality below the required standard and that corrective action would be costly. XYZ pays you for the work, ends your contract and instructs you to submit no written report to the company. You then learn that XYZ presented data supporting compliance at a public hearing. What must you tell the authority?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "XYZ’s instruction concerned a written report to the company. The Board considered that instruction together with XYZ’s testimony and required Doe to report the findings to the authority on learning of the hearing."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "XYZ’s instruction concerned a written report to the company. The Board considered that instruction together with XYZ’s testimony and required Doe to report the findings to the authority on learning of the hearing."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ }
+}
