@@ -1,0 +1,123 @@
+{
+  "case_id": "127",
+  "ber": "01-1",
+  "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+  "questions_sha256": "05c01119b15c0b39d6c09070e80dae60db223c70a32f010b19de7835a6c3b5ef",
+  "conclusion_sha256": "bcb9a5a4e570084c97fef66722b4b11b981571e5cff99b3a6a200f785431b07d",
+  "opening": "Engineer A leaves a small private practice, Firm X, to establish Firm Y. Engineer C works at Firm X, where Engineer B is a principal.",
+  "participants": [
+    [
+      "Engineer A",
+      "Former employee starting a consulting firm",
+      "Engineer_A_Consultant_Engineer"
+    ],
+    [
+      "Engineer C",
+      "Employee offered a position at Firm Y",
+      "Engineer_C_Employee_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Principal who learns about the offer and client contacts",
+      "Engineer_B_Firm_Principal"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Describing the new practice",
+      "context": "Engineer A is leaving Firm X as an employee.",
+      "decision": "Engineer A must decide what to tell Firm X about plans for the new practice.",
+      "outcome": "Engineer A describes a one-person firm that would be in no position to compete with Firm X.",
+      "arguments": [
+        "plans"
+      ]
+    },
+    {
+      "title": "Recruiting a colleague",
+      "context": "Engineer C still works at Firm X.",
+      "decision": "Engineer A must decide whether to offer Engineer C a position at Firm Y.",
+      "outcome": "A month after the departure, Engineer B learns that Engineer A has made the offer. The record gives no response from Engineer C.",
+      "arguments": [
+        "offer"
+      ]
+    },
+    {
+      "title": "Approaching former clients",
+      "context": "Engineer A seeks work from clients of Firm X.",
+      "decision": "Engineer A must decide what to say about Engineer C’s plans and Firm X’s ability to complete its projects.",
+      "outcome": "Engineer B learns that Engineer A has told clients that Engineer C will leave, that Firm X will struggle to perform and that they should hire Firm Y.",
+      "arguments": [
+        "solicit",
+        "plans-c"
+      ]
+    }
+  ],
+  "arguments": {
+    "plans": {
+      "title": "The assurance on departure",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A had no duty to volunteer the assurance. The Board took it as intended to be truthful and found the later conduct inconsistent with it.",
+      "grounds": "Engineer A described a solo practice and later recruited a colleague and approached existing clients of Firm X.",
+      "warrant": "A voluntary assurance can affect how an employer treats a departing employee and therefore calls for honesty.",
+      "backing": "Section I.6 calls for honorable and responsible professional conduct.",
+      "reference": "provisions",
+      "duty": [
+        "Truthful representations",
+        "Engineer_A_Truthful_Representation_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "offer": {
+      "title": "Freedom to change jobs",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the offer to Engineer C ethical.",
+      "grounds": "The Board identified no applicable written restriction or specialized project knowledge that would require consent.",
+      "warrant": "Possible disruption to an employer alone does not justify restricting an engineer’s freedom to change jobs.",
+      "backing": "The Board distinguishes Case 77-11, where specialized knowledge of particular projects affected what the engineers could do.",
+      "reference": "precedents",
+      "duty": [
+        "Employment mobility",
+        "Free_Enterprise_in_Engineer_Mobility"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "solicit": {
+      "title": "Questioning Firm X’s ability",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the solicitation unethical.",
+      "grounds": "Engineer A initiated the contacts, invoked Engineer C’s expected departure to cast doubt on Firm X and asked for the work despite the earlier assurance.",
+      "warrant": "The freedom to seek clients does not justify using questionable criticism of a competitor to secure commissions.",
+      "backing": "Sections III.6 and III.7 address improper solicitation and false or malicious injury to professional reputation.",
+      "reference": "provisions",
+      "duty": [
+        "Proper solicitation",
+        "Engineer_A_Proper_Solicitation_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "plans-c": {
+      "title": "Representing a colleague’s plans",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board separately observed that misleading clients about Engineer C’s future plans was unethical.",
+      "grounds": "Engineer A spoke of a departure as settled. The facts establish an offer and report no decision by Engineer C.",
+      "warrant": "Clients assessing continuity of service need an accurate account of a proposed change in staffing.",
+      "backing": "Sections I.6 and III.1.e call for honorable conduct and limit self-promotion at the expense of professional integrity.",
+      "reference": "provisions",
+      "duty": [
+        "Truthful statements about staffing",
+        "Engineer_A_Truthful_Representation_Duty"
+      ],
+      "analyses": []
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether a change of plans would require a separate correction to Firm X."
+  },
+  "status": "reviewed"
+}

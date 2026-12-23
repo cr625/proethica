@@ -1,0 +1,173 @@
+{
+  "case_id": "128",
+  "ber": "04-11",
+  "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+  "questions_sha256": "953d149615894d6472b2db6331382e066fa299623477bc9991e142330c8b3076",
+  "conclusion_sha256": "3ea814c0b40b4c996250f75e4e329d067f238edc88167dd943b9f7366fd73bd6",
+  "opening": "The Board considers four independent examples of Engineer A distributing a business card. The first two compare cards at a business meeting. The other two change where Engineer A is licensed and how the card is used.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer distributing the card in each example",
+      "Engineer_A_Licensed_Engineer"
+    ],
+    [
+      "Friend X",
+      "Recipient of the card in Situation 4",
+      "Friend_X_Non-Engineer_Friend"
+    ],
+    [
+      "Engineer D",
+      "Engineer who reports the exchange in Situation 4",
+      "Engineer_D_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Situation 1. A P.E. card without an address",
+      "context": "Engineer A holds licenses in States B, C and D and attends a business meeting in State E.",
+      "decision": "Engineer A must decide whether a P.E. card with a name, telephone, fax and email gives enough information.",
+      "outcome": "Engineer A hands out the card without a physical address or a list of licenses.",
+      "arguments": [
+        "missing"
+      ]
+    },
+    {
+      "title": "Situation 2. A State E address and three licenses",
+      "context": "Engineer A attends a meeting in State E with licenses in B, C and D.",
+      "decision": "Engineer A must decide how to use the P.E. designation alongside an address in a state where Engineer A lacks a license.",
+      "outcome": "The card Engineer A distributes lists the State E address and identifies B, C and D as the states of licensure.",
+      "arguments": [
+        "listed",
+        "update"
+      ]
+    },
+    {
+      "title": "Situation 3. An office in State B and a license in State C",
+      "context": "Engineer A lives and provides nonengineering consulting services in State B. The only engineering license is in State C.",
+      "decision": "Engineer A must decide how to describe the office and license on a card for use in State C.",
+      "outcome": "Engineer A hands out a card in State C identifying the State B office and specifying licensure in State C only.",
+      "arguments": [
+        "office"
+      ]
+    },
+    {
+      "title": "Situation 4. A social visit in State C",
+      "context": "Engineer A is licensed in State B and is on a social visit to State C.",
+      "decision": "Engineer A must decide whether to give Friend X a card with only State B information.",
+      "outcome": "Engineer A gives Friend X the card. Friend X later shows it to Engineer D and explains where the exchange occurred.",
+      "arguments": [
+        "social"
+      ]
+    },
+    {
+      "title": "Situation 4. A report to the licensing board",
+      "context": "Engineer D has seen the card and heard Friend X’s account.",
+      "decision": "Engineer D must decide whether this exchange warrants a report to the State C licensing board.",
+      "outcome": "Engineer D reports Engineer A. The case gives no response from the licensing board.",
+      "arguments": [
+        "report"
+      ]
+    }
+  ],
+  "arguments": {
+    "missing": {
+      "title": "Situation 1. Missing physical address",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the first card inconsistent with the Code because it lacked a physical address.",
+      "grounds": "The card used P.E. at a State E meeting without identifying any physical location or jurisdiction of licensure.",
+      "warrant": "Readers may assume local licensure. A physical address gives them a starting point for interpreting a state-specific credential.",
+      "backing": "Sections I.5 and III.3.a address deception and material omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Physical address on the card",
+        "Engineer_A_Business_Card_Address_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "listed": {
+      "title": "Situation 2. Clear identification of licenses",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board accepted the second card.",
+      "grounds": "The card identified the State E address and the licenses in B, C and D.",
+      "warrant": "Listing the licensed states corrects the inference a reader might otherwise draw from the State E address.",
+      "backing": "Sections II.5.a and III.3.a require accurate representations of qualifications.",
+      "reference": "provisions",
+      "duty": [
+        "Accurate license information",
+        "Honesty_in_Licensure_Representation"
+      ],
+      "analyses": []
+    },
+    "update": {
+      "title": "Keeping the card current",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board advises engineers and firms to update marketing materials as needed.",
+      "grounds": "The address and license information change what a reader can infer from these cards.",
+      "warrant": "Information that once identified the scope of a qualification accurately can mislead after a change in circumstances.",
+      "backing": "Sections III.3 and III.3.a address misleading statements and omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Marketing accuracy",
+        "Engineer_A_Marketing_Accuracy_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    },
+    "office": {
+      "title": "Situation 3. Different office and license states",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board accepted use of the card in State C.",
+      "grounds": "The card identified the office in State B and expressly limited licensure to State C.",
+      "warrant": "The limitation tells readers where the engineer is qualified to practice even when the office is elsewhere.",
+      "backing": "Sections I.5 and III.3.a require engineers to avoid misleading the public.",
+      "reference": "provisions",
+      "duty": [
+        "Honest advertising",
+        "Honesty_in_Business_Card_Advertising"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "social": {
+      "title": "Situation 4. Sharing a card with a friend",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s conduct consistent with the Code.",
+      "grounds": "The exchange was social and the card gave only State B information.",
+      "warrant": "A card can serve as an introduction. These circumstances gave no reason to infer a claim to State C licensure or an offer of engineering work there.",
+      "backing": "The Board applies the prohibition on deception in I.5 alongside the registration requirement in III.8.a.",
+      "reference": "provisions",
+      "duty": [
+        "Licensure and card distribution",
+        "Licensure_Compliance_in_Card_Distribution"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "qualifier": "The discussion of a firm soliciting work concerns a separate example."
+    },
+    "report": {
+      "title": "Situation 4. Judgment in reporting",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board questioned Engineer D’s judgment and discretion.",
+      "grounds": "The card referred only to State B, and Friend X received it on a social visit.",
+      "warrant": "Receipt of a card in a state provides little basis by itself for inferring a misrepresentation about licensure there.",
+      "backing": "The Board distinguishes an introduction from seeking work when discussing compliance with state requirements under III.8.a.",
+      "reference": "provisions",
+      "duty": [
+        "Judgment in reporting",
+        "Engineer_D_Reporting_Judgment_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "This observation concerns Engineer D. The four formal findings concern Engineer A."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

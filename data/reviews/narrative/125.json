@@ -1,0 +1,87 @@
+{
+  "case_id": "125",
+  "ber": "73-9",
+  "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+  "questions_sha256": "fe978be7714d9c3b95b27d6a06109980d72074654313c0ae07ff7110be6b5092",
+  "conclusion_sha256": "1a8951e54356c6b94498353492d137794aa3694942319a1b50747f2c40ba2b11",
+  "opening": "A group of citizens hires Engineer A to study route X, which the state proposes for a new highway through the city. They expect the route to affect them adversely. Engineer A prefers route Y. Engineer B, a partner in the same firm, belongs to the local chapter of the state society.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer who studied the route for the citizens",
+      "Engineer_A_Consulting_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Partner presenting the findings to the chapter",
+      "Engineer_B_Advocate_Engineer"
+    ],
+    [
+      "Chapter members",
+      "Peers asked to support route Y",
+      "Chapter_Members_Peer_Judgment"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Seeking an endorsement",
+      "context": "An endorsement from an independent group might enhance the standing of the partners in the community.",
+      "decision": "Engineer B must decide whether to ask fellow members for public support for route Y.",
+      "outcome": "Engineer B explains the project, answers all questions asked and requests the endorsement.",
+      "arguments": [
+        "request"
+      ]
+    },
+    {
+      "title": "Taking a chapter position",
+      "context": "The chapter has heard a proposal from a member whose firm represents interested citizens.",
+      "decision": "Chapter members must decide whether they can take an independent public position on the route.",
+      "outcome": "The record gives no chapter vote or announcement.",
+      "arguments": [
+        "chapter"
+      ]
+    }
+  ],
+  "arguments": {
+    "request": {
+      "title": "The partner’s request",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it ethical for Engineer B to ask for the endorsement.",
+      "grounds": "The Board assumed factual support, disclosure of the citizens’ role and payment regardless of the result. It found no indication of special influence.",
+      "warrant": "Paid work can serve a civic purpose. Ordinary membership alone gives insufficient reason to treat a request for peer review as an attempt to gain a personal advantage.",
+      "backing": "Historical Sections 1(g) and 2(b) address personal advantage and civic service. Sections 4(a) and 5(a) concern sponsorship and facts.",
+      "reference": "provisions",
+      "duty": [
+        "Integrity in seeking support",
+        "Professional_Integrity_in_Chapter_Endorsement"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "rebuttal": "The Board might reach a different result if the partners held influential positions in the chapter or brought pressure to bear.",
+      "note": "Payment regardless of outcome was an assumption. The Board prescribed no fee arrangement."
+    },
+    "chapter": {
+      "title": "The chapter’s own judgment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Chapter members may take a public position on this controversy.",
+      "grounds": "A fellow member requested support for a route on behalf of clients whose interest was known to the chapter.",
+      "warrant": "Peers can weigh the merits independently despite shared membership. Excluding every issue involving a member would limit the chapter’s civic function.",
+      "backing": "The Board applies the civic service principle in historical Section 2(b) to independent professional participation in local affairs.",
+      "reference": "provisions",
+      "duty": [
+        "Independent peer judgment",
+        "Independent_Peer_Judgment_by_Chapter"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether either partner would have been a better presenter."
+  },
+  "status": "reviewed"
+}

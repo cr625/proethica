@@ -1,0 +1,90 @@
+{
+  "case_id": "132",
+  "ber": "19-10",
+  "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+  "questions_sha256": "8793f43a528bb1809d83ed3f85c8cd9f604dd957776e5ba41db47390462a7357",
+  "conclusion_sha256": "048da9a3c0056ba527fc974a57fa5de776a2a128829d149970cec0c73e6cfee0",
+  "opening": "Client B hires Engineer A to investigate the origin and cause of a fire. Engineer A also has structural expertise and notices a sagging roof and walls leaning outward.",
+  "participants": [
+    [
+      "Engineer A",
+      "Structural engineer investigating the fire",
+      "Engineer_A_Structural_Engineer"
+    ],
+    [
+      "Client B",
+      "Client who commissioned the investigation",
+      "Client_B_Client"
+    ],
+    [
+      "Building owners",
+      "Recipients of the bracing recommendation",
+      "Building_Owners"
+    ],
+    [
+      "County building official",
+      "Official who issued the occupancy certificate",
+      "County_Building_Official"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A hazard beyond the fire investigation",
+      "context": "A preliminary investigation and discussion with Client B suggest recent alterations may have left too little lateral restraint. Engineer A sees a danger of collapse, though none appears imminent.",
+      "decision": "Engineer A must decide how to respond to instability discovered during a different assignment.",
+      "outcome": "Engineer A immediately advises Client B, calls the county building official and also recommends bracing to the owners.",
+      "arguments": [
+        "safety"
+      ]
+    },
+    {
+      "title": "An unanswered call",
+      "context": "The county issued a certificate of occupancy after the modifications. The building official has yet to return the call.",
+      "decision": "Engineer A must decide how far to pursue the concern with Client B and public officials.",
+      "outcome": "The record gives no follow-up response or confirmation that anyone braced the building.",
+      "arguments": [
+        "written"
+      ]
+    }
+  ],
+  "arguments": {
+    "safety": {
+      "title": "Continuing to work with the client",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must continue working with Client B to resolve the danger.",
+      "grounds": "A structural engineer identified signs of instability and a risk of collapse during a fire investigation.",
+      "warrant": "The potential harm to occupants calls for action even when the engineer discovers the risk outside the original assignment and collapse does not appear imminent.",
+      "backing": "Section I.1 gives public safety priority. The Board compares the scale and urgency of the risks in Cases 00-5 and 07-10.",
+      "reference": "provisions",
+      "duty": [
+        "Public safety",
+        "Engineer_A_Public_Safety_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "written": {
+      "title": "Written notice of the deficiencies",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must write to the county official’s supervisor, the fire marshal or another agency with jurisdiction about the deficiencies.",
+      "grounds": "The certificate preceded Engineer A’s observations. The first call went unanswered.",
+      "warrant": "The observed conditions still warrant attention. Written notice to someone with authority allows that person to determine whether to investigate.",
+      "backing": "The Board applies I.1 and draws on the need for written follow-up in Case 07-10.",
+      "reference": "provisions",
+      "duty": [
+        "Notice to an authority",
+        "Engineer_A_Authority_Notification_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ],
+      "note": "The Board makes no finding of misconduct in issuing the certificate."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A must personally inspect the building to verify that the owners installed bracing."
+  },
+  "status": "reviewed"
+}

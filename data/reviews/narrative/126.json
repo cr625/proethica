@@ -1,0 +1,102 @@
+{
+  "case_id": "126",
+  "ber": "93-3",
+  "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+  "questions_sha256": "2bc4d641841ff52e9e5a2eea9972e9c35840612edce2c95fa832c027b61e348a",
+  "conclusion_sha256": "b77ad1265716e1b2bdf778c41c3e405f5c529710e8158dde2e68ea4e83b3b645",
+  "opening": "A franchiser has notified Engineer A that it will let a store design contract expire. With the contract still in force, the franchiser hires Engineer B for an immediate review of outstanding design concerns at several stores.",
+  "participants": [
+    [
+      "Engineer B",
+      "Engineer asked to review the designs",
+      "Engineer_B_Reviewing_Engineer"
+    ],
+    [
+      "Engineer A",
+      "Design engineer whose contract is still in force",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Franchiser",
+      "Client seeking continuity in design services",
+      "Franchiser_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Beginning the review",
+      "context": "The franchiser specifically tells Engineer B to keep the engagement from Engineer A.",
+      "decision": "Engineer B must decide how to address the instruction and whether to begin the review while Engineer A is still under contract.",
+      "outcome": "Engineer B reviews the information the following week. The Board was divided on whether proceeding at that time was ethical.",
+      "arguments": [
+        "clarify"
+      ]
+    },
+    {
+      "title": "Contacting the designer",
+      "context": "Engineer B now has preliminary results and an instruction against disclosing the engagement.",
+      "decision": "Engineer B must decide whether to tell Engineer A about the engagement.",
+      "outcome": "Engineer B tells Engineer A about the relationship and the preliminary findings. Several weeks later, after the contract expires, the franchiser retains Engineer B as design engineer.",
+      "arguments": [
+        "disclose",
+        "timing"
+      ]
+    }
+  ],
+  "arguments": {
+    "clarify": {
+      "title": "Understanding the instruction",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer B should first have explored why the client wanted the engagement kept from Engineer A.",
+      "grounds": "The client wanted immediate review while limiting contact about it with the original designer.",
+      "warrant": "An engineer needs to understand the client’s interests to assess the conflict between loyalty and professional notice.",
+      "backing": "Section II.4 requires loyalty and fair dealing. Case 79-7 explains why an opportunity for the original designer to comment can benefit the client.",
+      "reference": "provisions",
+      "duty": [
+        "Clarifying client instructions",
+        "Engineer_B_Instruction_Clarification_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "disclose": {
+      "title": "Disclosing the relationship",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that Engineer B violated the Code by telling Engineer A about the engagement.",
+      "grounds": "Engineer B disclosed the relationship despite an explicit instruction to withhold it. The Board saw no apparent motive of personal advantage.",
+      "warrant": "Even without personal gain, an engineer may neglect a client’s interests. The Board found that the benefit of disclosure did not outweigh the potential harm to the client.",
+      "backing": "The Board treats Section II.4 as a duty of loyalty and fair dealing, distinct from the confidentiality rules in II.1.c and III.4.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty to the client",
+        "Engineer_B_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "timing": {
+      "title": "The one-week delay",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board considered the delay itself reasonable.",
+      "grounds": "Engineer B made contact the following week. The record showed no prejudice to Engineer A from the wait.",
+      "warrant": "A notice rule allowing a reasonable interval can accommodate a short delay that leaves the designer’s interests intact.",
+      "backing": "The discussion interprets the review notice rule then numbered III.8.a in light of Case 79-7.",
+      "reference": "precedents",
+      "duty": [
+        "Notice to a fellow engineer",
+        "Engineer_B_Peer_Notification_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The reference list gives a different text under III.8.a. The discussion addresses notice to the original engineer."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether proceeding with the review at that time was ethical. The Board split on this question.",
+    "DP5": "When discussions about succeeding Engineer A should have begun."
+  },
+  "status": "reviewed"
+}

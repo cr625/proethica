@@ -1,0 +1,63 @@
+{
+  "case_id": "134",
+  "ber": "05-5",
+  "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+  "questions_sha256": "9344fd179fb2aace6c1a71f5698d630d78bc2a3db3d6498fd378de4beba8f4dd",
+  "conclusion_sha256": "19018d20e0c532adf53a6ae04cfa6c3f93802a2f4e4572ae10d8a1f804626277",
+  "opening": "Engineer A leads negotiations to sell a small engineering subsidiary to Engineer B. Engineer B has been stalling. Engineer C initially expressed interest but has since decided against buying.",
+  "participants": [
+    [
+      "Engineer A",
+      "Chief negotiator seeking to complete the sale",
+      "Engineer_A_Chief_Negotiator"
+    ],
+    [
+      "Engineer B",
+      "Prospective purchaser",
+      "Engineer_B_Prospective_Purchaser"
+    ],
+    [
+      "Engineer C",
+      "Former prospect who decided against buying",
+      "Engineer_C_Former_Prospective_Purchaser"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Pressing the buyer to act",
+      "context": "Engineer A wants to move the negotiations forward.",
+      "decision": "Engineer A must decide how to describe the earlier interest in the subsidiary when urging Engineer B to act quickly.",
+      "outcome": "Engineer A mentions another company’s interest and urges haste without mentioning Engineer C’s decision. The record gives no response from Engineer B.",
+      "arguments": [
+        "pressure"
+      ]
+    }
+  ],
+  "arguments": {
+    "pressure": {
+      "title": "The implication of a competing buyer",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s statement unethical.",
+      "grounds": "Engineer A linked the earlier interest to a need for speed after Engineer C had decided against the purchase.",
+      "warrant": "A truthful statement about past interest can suggest current competition when offered as a reason for haste. That impression could materially affect the buyer’s position.",
+      "backing": "Sections III.1, II.5 and III.3.a extend honesty to business dealings and prohibit deception through material omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Truthfulness in negotiations",
+        "Engineer_A_Negotiation_Truthfulness_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP5"
+      ],
+      "rebuttal": "The Board says full disclosure of the circumstances concerning Engineer C would have changed its conclusion.",
+      "note": "The Board identifies potential harm. The record establishes no loss."
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether Engineer A needed to contact Engineer C again before referring to the earlier interest."
+  },
+  "status": "reviewed"
+}

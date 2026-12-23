@@ -1,0 +1,69 @@
+{
+  "case_id": "130",
+  "ber": "20-1",
+  "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+  "questions_sha256": "4a40646b5c5a0d55ade99481c3c3956c5c784b5fa8a5f3792f6da68f35a2da23",
+  "conclusion_sha256": "6c40e9e49164e66cb8c25db3791c47ae7d4876efacfacf7026ba8de99fd67b23",
+  "opening": "Engineer Intern A plans to move from State Y to State X. XYZ Consultants seeks an engineer with at least four years of experience and requires a State X PE license at hiring or within 90 days. The applicant has five years of experience and has twice failed the PE exam.",
+  "participants": [
+    [
+      "Engineer Intern A",
+      "Applicant preparing for another exam attempt",
+      "Engineer_Intern_A_Engineer_Intern"
+    ],
+    [
+      "XYZ Consultants",
+      "Employer requiring State X licensure",
+      "XYZ_Consultants_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Discussing licensure at the interview",
+      "context": "Engineer Intern A explains the lack of a State Y license and the plan to take the exam soon. XYZ asks no questions about earlier attempts.",
+      "decision": "Engineer Intern A must decide whether to volunteer the two previous exam results.",
+      "outcome": "Engineer Intern A omits the earlier failures. XYZ offers the job expecting progress toward licensure. A month after starting, Engineer Intern A reports a third failure and explains that State X requires additional experience and new references before another attempt.",
+      "arguments": [
+        "ethics",
+        "trust"
+      ]
+    }
+  ],
+  "arguments": {
+    "ethics": {
+      "title": "Disclosure of exam history",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no ethical violation in omitting the two earlier failures when XYZ did not ask.",
+      "grounds": "XYZ knew the applicant had yet to pass the exam. The Board found the education and experience acceptable and saw no evidence of deception.",
+      "warrant": "Truthfulness requires disclosure of material facts. In these circumstances the omission left the employer aware of the qualification still to be earned.",
+      "backing": "The Board weighs the duties in II.3.a, II.5.a and III.3.a against privacy and distinguishes an omission from misrepresenting qualifications.",
+      "reference": "provisions",
+      "duty": [
+        "Privacy of exam history",
+        "Privacy_over_Exam_History"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "trust": {
+      "title": "Prudence and trust",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board considered the omission imprudent and found that it seriously undermined trust with XYZ.",
+      "grounds": "Another failure placed the 90-day requirement in doubt. XYZ had hired Engineer Intern A without knowing about the first two attempts.",
+      "warrant": "An employer that accepts a known risk has less reason to question the employee’s candor when the risk materializes.",
+      "backing": "The Board draws on the distinction in Case 97-11 between prudent disclosure and a categorical duty to disclose.",
+      "reference": "precedents",
+      "duty": [
+        "Candor in hiring",
+        "Honesty_in_Hiring_Disclosures"
+      ],
+      "analyses": [],
+      "qualifier": "The Board acknowledges that disclosing the earlier failures could also have cost the applicant the offer."
+    }
+  },
+  "open_issues": {
+    "DP1": "How soon Engineer Intern A had to report the third result after learning it."
+  },
+  "status": "reviewed"
+}

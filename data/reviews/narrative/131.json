@@ -1,0 +1,104 @@
+{
+  "case_id": "131",
+  "ber": "92-2",
+  "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+  "questions_sha256": "6fa9b0b38fa6d14aedda7467a9e032b50f3bdffb642b87f8c8cfbb468107a737",
+  "conclusion_sha256": "e87c8d30732ee966040e58618f6e0a2f60d81ac55bfdae1eabbcd88d0e6ee2a4",
+  "opening": "Engineer A is an engineer in training with a mechanical engineering degree and almost exclusively mechanical experience. A consulting firm that also employs electrical engineers lists Engineer A as an electrical engineer in its promotional literature.",
+  "participants": [
+    [
+      "Engineer A",
+      "Employee whose specialty is listed incorrectly",
+      "Engineer_A_Mechanical_Engineer"
+    ],
+    [
+      "Marketing director",
+      "Engineer responsible for correcting the material",
+      "Marketing_Director_Professional_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Finding the error",
+      "context": "Engineer A learns how the new campaign describes the firm’s staff.",
+      "decision": "Engineer A must decide how to bring the mistake to the firm’s attention.",
+      "outcome": "Engineer A alerts the marketing director, who promises a correction.",
+      "arguments": [
+        "notice"
+      ]
+    },
+    {
+      "title": "Correcting distributed material",
+      "context": "The director now knows that the literature could mislead clients.",
+      "decision": "The marketing director must decide how quickly to correct the description and by what means.",
+      "outcome": "Six months later the error remains.",
+      "arguments": [
+        "correct"
+      ]
+    },
+    {
+      "title": "Following up after six months",
+      "context": "The director’s assurance has yet to produce a correction.",
+      "decision": "Engineer A must decide whom to approach next and what to put in writing.",
+      "outcome": "The case ends with the error still outstanding.",
+      "arguments": [
+        "principal"
+      ]
+    }
+  ],
+  "arguments": {
+    "notice": {
+      "title": "Initial notice",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board approved notifying the marketing director.",
+      "grounds": "The brochure assigned Engineer A a specialty at odds with the degree and experience described.",
+      "warrant": "A firm’s collective expertise cannot substantiate a claim about one employee. Alerting the person responsible gives the firm an opportunity to correct it.",
+      "backing": "Section II.5.a bars permitting misrepresentation of qualifications.",
+      "reference": "provisions",
+      "duty": [
+        "Calling attention to the error",
+        "Engineer_A_Credential_Error_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "correct": {
+      "title": "Prompt correction",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The director must correct the misleading impression promptly for Engineer A and for current and prospective clients.",
+      "grounds": "The director received direct notice. The Board identified an inexpensive correction sheet as one option.",
+      "warrant": "The logistics of reprinting need not leave readers relying on a known error when a simpler correction is available.",
+      "backing": "Case 90-4 explains the duty to correct misleading promotional materials within a reasonable time.",
+      "reference": "precedents",
+      "duty": [
+        "Prompt correction",
+        "Marketing_Director_Expeditious_Correction_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "principal": {
+      "title": "Involving a principal",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should raise the error with a principal and identify the applicable state board rules of professional conduct in writing.",
+      "grounds": "Six months passed after the director received notice and promised action.",
+      "warrant": "An apparent oversight can become an ethical concern when the firm knowingly leaves a misrepresentation in circulation. A principal can address that continued inaction.",
+      "backing": "Sections II.5.a and III.3.a address misrepresented qualifications and material misstatements.",
+      "reference": "provisions",
+      "duty": [
+        "Raising the matter with a principal",
+        "Engineer_A_Principal_Escalation_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP1": "What procedure the firm should use to check credentials before publication.",
+    "DP5": "Whether any later failure to correct the error would require a complaint to the state board."
+  },
+  "status": "reviewed"
+}
