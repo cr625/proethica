@@ -1,0 +1,522 @@
+{
+ "151": {
+  "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+  "prompt_id": 9123,
+  "response_sha256": "6e0a3a58ebb49fb4d141a9190d636a28e2495e182649089d568d9eed1d999885",
+  "reviewed_narrative": {
+   "before": "7c098bc3f6a48132d7dae06c87d3245b32e95cb7a0086f5803a35fef9c4396eb",
+   "after": "9186ae2b285c747e26738d81b4d1287e9ce1791777a56cde749216cbadc25982",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found that both examples violated the Code because misconduct of these kinds can undermine public confidence in engineers.",
+      "A professional society may consider official findings of misconduct. The Board cautioned against regulating purely personal habits and prescribed no sanction for either engineer.",
+      "The opinion notes that Sections 1 and 3 of the Code no longer exist."
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/151#NSPE_Professional_Society",
+      "http://proethica.org/ontology/case/151#The_Public",
+      "http://proethica.org/ontology/case/151#Engineer_A_Engineer",
+      "http://proethica.org/ontology/case/151#Engineer_B_Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/151#NSPE_Professional_Society",
+      "http://proethica.org/ontology/case/151#Proper_Legal_Authority",
+      "http://proethica.org/ontology/case/151#Engineer_A_Engineer",
+      "http://proethica.org/ontology/case/151#Engineer_B_Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Professional Society",
+      "The Public",
+      "Engineer A Engineer",
+      "Engineer B Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Professional Society",
+      "Legal Authority",
+      "Engineer A Engineer",
+      "Engineer B Engineer"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "4e13e92ff5557ed827f8e264bf69240558115cd302c12f269e820e35ded3e2b9",
+   "after": "118d6da253bc50ea727d948899ff044a425263876e0fcb85b8c551aead7eb682"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "9c899acbe6a86c4902fa9c48a2be5a9d420c84676ab2a236c376c6a561b0a251",
+    "after": "9d36d2d8c79b727768daa78affe1c8541d8fe24e68ac7cfb0bd958aa1999df32",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board reasoned that dishonest conduct outside engineering work can undermine public confidence in engineers’ integrity. The opinion reports no separate judgment on the checks or disposition of the probation."
+     ]
+    ]
+   }
+  }
+ },
+ "157": {
+  "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+  "prompt_id": 9318,
+  "response_sha256": "9a93002d5a26373692eeae9c770e4b7e80a22170c514d5b24d99f8fc65a21c23",
+  "reviewed_narrative": {
+   "before": "3cfa18c8af35e03cce90ca7446e6a6a8145111269964bdcefa000123413a034b",
+   "after": "0fb99e0571f6d60d80b6b14f2507a3d52b578095ea7e69e4eb7607b36ac578ad",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. You review subcontractors’ submissions for an industrial company that does substantial defense work. You believe one proposal would cost too much and cause delays. Management rejects your call for a redesign and later puts you on probation. Do you have a right or a duty to pursue a change in policy or report your concerns to an authority?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "60c8e15a34fcedb86f9b452aced5b5b5c0efab9562ff2aa372a97e7b34dd4b8d",
+   "after": "1be4f93a8a6f75893b41a554847dd8bba2fb8833c72bd0df305462dc5c5904ec"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "ca2c0cd0a29958b9dd27f3d0a7946e3722c485aa48d68f1fae4de8510a20c5d8",
+    "after": "59ba2033a03c7b499a432534986f7e04a9358be36f7f2f59cc273c39376064b0",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "A had an ethical right to continue seeking a change in company policy or to report the concern to the proper authority. The Board left both decisions to A’s conscience."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "1d435fd8d29766696e9e9e51b4080429100f831ed30216d0892a6fa902bf5dbf",
+    "after": "5ccfded785ef63aad661d1ddef37ad1187e9acec2ac9846dbf85cd461d580bae",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board recognized that defense spending affects public welfare. It reserved mandatory withdrawal and reporting for circumstances that endanger public health, safety and welfare. A’s spending allegation alone did not establish such danger."
+     ]
+    ]
+   }
+  }
+ },
+ "158": {
+  "source_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+  "prompt_id": 9417,
+  "response_sha256": "a517a5f0a1ac15ea81794c46b51b6ca2c86b9c967c5fd867b548c1d56142cb56",
+  "reviewed_narrative": {
+   "before": "a02aecfa693ea95d3162f4f7bea9b67e12abcfc4f7798f43666f6386e3aac4cd",
+   "after": "0df9dde32c0cf4067a53b156721e313869b2e9c7477aa4c8b3a09cd278a2be90",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Your education and experience are entirely in chemical engineering. You hold the P.E. license the county requires for its surveyor. The commissioners choose you to oversee surveying reports and highway improvements. Can you accept if others prepare the technical documents?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "99023b52adb3bed61caf80b585aff8b41ff461d23b93e3239e93b994200f26cf",
+   "after": "0691cbd2b65edeb39d36c9874d25faecde6fa3876b19df52964a7143dc014bf9"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "cdbe47b56a583be3ca7fa64f43aada37f80a259511737def5e9bd47f79ce1a28",
+    "after": "6c952d28982e9641dfde8170778363aaa863a99d8fd9338d1f6ddc0257954a62",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The ordinance required a P.E. A held that license but had studied and practiced only chemical engineering."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Code requires competence in the work the engineer undertakes. A needed experience relevant to overseeing surveying reports and highway improvements. The Board declined to interpret state registration law."
+     ]
+    ]
+   }
+  }
+ },
+ "160": {
+  "source_sha256": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+  "prompt_id": 8960,
+  "response_sha256": "08aec00ba7b7e08ce699a04168f8927811aacee28c5221ba726b9fbdc569ec6c",
+  "reviewed_narrative": {
+   "before": "bdc454e9234c05c3dea3c013d6a78c307f56b0152632b83e4ff658e45f1c80b6",
+   "after": "57c0a62878e9e7e9a9ed26288edd179256f0a42f0f27d840ce9f4b8b41bbab07",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are one of the reviewing engineers at Company B. Company A sends your employer plans for machinery. You and your colleagues identify possible errors that could put people nearby at risk. Your employer relays the warning to Company A, whose engineers consider the design safe. Your employer directs you to proceed. What can you do while you still consider the machinery unsafe?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ],
+  "ontology_sha256": {
+   "before": "3eabc4923e250d34362d878e4bd89ef1c66360bb5711357240b268f3118acf03",
+   "after": "c5e234b66036c1f9fab5b81f8715768efec90f849060bc844fd05b10f891a9e1"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "4c0d9752d28f5865041963c241faa28b1208e5bda0fac412a3e965bcf51ad178",
+    "after": "d2ae679845395fa8b4e7e71b971ce42e5848908d5d116915e1af7b8ac13141c9",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board placed public safety first. Warning the employer communicated the risk, but the design still called for changes in the judgment of B’s engineers. The Board did not resolve the technical disagreement."
+     ]
+    ]
+   },
+   "DP6": {
+    "before": "5e66279f1d504acc1e1ca1b8fc23675fe391bff68ad8d93c14dbe9670a874145",
+    "after": "d0ee27361a1a84ad82675df4961f8212309eef00739bc4c3faa84bec12f08853",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Former Section 2(c) applied when an employer insisted on proceeding with work the engineers considered unsafe. The Board read the provision to cover production even though no one had asked B’s engineers to sign or seal the plans."
+     ]
+    ]
+   }
+  }
+ },
+ "161": {
+  "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+  "prompt_id": 9030,
+  "response_sha256": "3dd43b6769d47fb71cfa2b07e5efd5b49c6d68f1686ff3260b8403a1dc2ba958",
+  "reviewed_narrative": {
+   "before": "86d417b5530db532e48f8d9bf77d29e8917d7901ad79128fa0bda02b1ea441cb",
+   "after": "130f1dec0f7de1b2fe7fdacedfadfc65f50472b3ebd275d4e5133289e3832139",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer X, a specialist and a principal in your own firm. Firm A and Firm B have each proposed to serve as prime professional while you supply the technical expertise. The Government Agency asks whether your firm would take the contract directly. How do your arrangements with the two firms affect your decision?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/161#Firm_A_Broker",
+      "professional_position"
+     ],
+     "The Board described Firm A’s proposed role as negotiating and administering the contract while X provided the technical work. It attributed the same limited role to Firm B."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "2ab0e890cd824eb0eeb1ac0a1bf5114c7b5f59123c5c726a4885a127d66567c3",
+   "after": "c07f7042e7c16d0ec9d99972e96e4c69a67634ca59dee5585fd431f2fe4b35ff"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "490454c6723fb7dc0271eec07b91b1b7a1a800b6ef4893251012cfb3fa674ef9",
+    "after": "973e42e7369c08c4745e928873c83f6ca26734d43dc6d92636e092c97b719d94",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board expected a prime professional to contribute substantial services. Since neither firm would do so, recommending X directly would give the client access to the needed expertise without a broker."
+     ]
+    ]
+   }
+  }
+ },
+ "162": {
+  "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+  "prompt_id": 9193,
+  "response_sha256": "647b67a3eb56f66fbbe5a08f1d2a956ecefcbea8226b8d2e4a2a7b7ecfb9805c",
+  "reviewed_narrative": {
+   "before": "7199efeb8f12904bf0cccdf1643113ff94ccf135e685c60d427664bd24f45e2e",
+   "after": "ed587173c2bc45d5f6b5d5818162f9cbde9f36cf7ceaaa6008f58e376b341cc7",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You represent Firm A. Your joint venture is under consideration for a major addition to a public utility’s power facilities. At a public meeting after your initial interview, the screening committee questions the team’s technical experience and backup. The authority has yet to select a firm. May you bring in specialists and ask to revise the proposal?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/162#Public_Utility_Authority_Client",
+      "professional_position"
+     ],
+     "The public utility authority narrows the field to seven firms for an addition to its power facilities. After receiving advice that no legal obstacle prevents revision, the authority grants A’s request and receives a revised proposal."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "2d02463d0b8ab18326b4e1867f71700cf13972c790858bf9844809f381ede393",
+   "after": "da8e202f4fcc4a5b609766f4c0aa0fd68e83dd2dc455543b98f978f9285f3128"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "f6c4b33739337e8a7bb2794ee1729264053dd49d7be4a0d0825d5fe71a727627",
+    "after": "05f0a8fc94f8f2af35bc740894e7dfe9439bdb6d97c3694338622f2546cf57d3",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board did not require a public discussion or prescribe how the committee should communicate its concerns."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board considered whether A could respond to the committee’s comments and whether all firms could revise their submissions. It did not evaluate the choice of a public meeting."
+     ]
+    ]
+   }
+  }
+ },
+ "163": {
+  "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+  "prompt_id": 9465,
+  "response_sha256": "739de47f82bf8a30b66cb38d055cf91eb6bb905c3236663ffe7e1f21308d609d",
+  "reviewed_narrative": {
+   "before": "297583ef34bc2812181ab5d6b63d35d6b53493270f837a61daab64c0efa08701",
+   "after": "297583ef34bc2812181ab5d6b63d35d6b53493270f837a61daab64c0efa08701",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "49a3f21ebe576c1787af71fd61b197639b7f7387c23b8f449de0cb0cde30c201",
+   "after": "987048b9a603f82fc6b752b43e159d3b44aaadc0d6212ff80324d1723b49282d"
+  },
+  "toulmin": {
+   "DP5": {
+    "before": "43fa9280ab617c2a7515cfc4bd068c116d0a878cac418e7fea40bf48ff2669f7",
+    "after": "059acb9d7b84570c03f9deefdeade81cddf10fb9b1f0ff2fd418b8832bef2834",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Section II.2.b requires the signing engineer to direct and control the work. Confidence in the preparers could not substitute for A’s own understanding of the designs."
+     ]
+    ]
+   }
+  }
+ },
+ "164": {
+  "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+  "prompt_id": 10172,
+  "response_sha256": "88f61502cf5d24e03c2137a71be97db1e830d17c3df36be2f6fde472ce3085b0",
+  "reviewed_narrative": {
+   "before": "ea1c408203085d1766f4d3962faf300773e4d0adfe8bd86a5bcf00b507cf02a8",
+   "after": "ea1c408203085d1766f4d3962faf300773e4d0adfe8bd86a5bcf00b507cf02a8",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "bcb89b9f35af57c074c32b00829f907255af8b1c2a0589880f028d0c8eaccadd",
+   "after": "c0fde1b1db6f4e5bcc2aa45266d461e1f9876dca1dc3e023e2f548c90e0209a7"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "a3faa5727811c9508a06617bf5ec71358fc38d9a3617ade67ea354efc1214a01",
+    "after": "e8be63c5011ff92cbb0b00d302bd7068086e74f557fd861ebf562c953326672e",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Section II.4.d bars WXY from participating in public decisions about its own services. Excluding review of its own work addresses that concern. The three city contracts alone did not disqualify WXY, and Section II.4.a requires disclosure if new circumstances raise a potential conflict."
+     ]
+    ]
+   }
+  }
+ },
+ "165": {
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "prompt_id": 10787,
+  "response_sha256": "b209b7b7099a299215b1528fced3ba3354d72f2d1838918d5dd5f8b4189aff33",
+  "reviewed_narrative": {
+   "before": "00bb8f32eafa1f891354118f9a0ade684c47ed73da5fd57d750fec655e8fddab",
+   "after": "00bb8f32eafa1f891354118f9a0ade684c47ed73da5fd57d750fec655e8fddab",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ],
+  "ontology_sha256": {
+   "before": "dfabf55ed37871649d57c632fe609bb491b55af0bba2d2ba7162a57f9a8ff9a3",
+   "after": "4cb7131dfd7ef37bad9370555e292adceb9a3d0753a2171f83502d3a7b6559f0"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "f9c0f9591b5bf7f89d1fef868accdc22393bafa458cc490223ea10953558c11d",
+    "after": "eea612cd69415803825acdb0f125395c178f87abeb246c12a85dc553852704d9",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A advises a manufacturer considering an autonomous vehicle system. A’s team must recommend how to handle risks that could affect passengers and other road users."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "To put public safety first, A must bring safety concerns to the team’s attention so the team can assess them before it makes a recommendation."
+     ]
+    ]
+   }
+  }
+ },
+ "166": {
+  "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+  "prompt_id": 9053,
+  "response_sha256": "5469c386b8620279175bc5c5b509ccd36a12362d6e8ad2cbba2957908a6fd6b5",
+  "reviewed_narrative": {
+   "before": "562ae159745c096e7c80890ce1535216471773bd6971fcf23e835f19f486e5c9",
+   "after": "9986e4fd1461eddeca1d1aff187f5e37aa7a0fcb398d8a36726a149d22d7f7ec",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "Employers repeatedly turned Doe down because his resume showed little experience in management and administration. Doe rewrote it to present those duties as an important responsibility and gave less prominence to his design work."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "Employers repeatedly turned Doe down because his resume showed little experience in management and administration. Doe rewrote it to present those duties as an important responsibility and gave less prominence to his design work."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ }
+}
