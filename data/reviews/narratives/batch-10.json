@@ -1,0 +1,703 @@
+{
+ "130": {
+  "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+  "prompt_id": 11029,
+  "response_sha256": "3505e98f08d85c905ac7604ff1b662e384b794990735b9cb4887d8d796f33f0a",
+  "reviewed_narrative": {
+   "before": "803eb18568f16496da96846ab4ced276ecb415796459416fae31c94ec51c52a0",
+   "after": "50458560b6a4189bc3574d39146225debeb200bf2f893334d0460bf10882be21",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/130#XYZ_Supervisor",
+      "professional_position"
+     ],
+     "One month after starting work, A tells the supervisor that he failed the exam a third time and explains the requirements for another attempt."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/130#Engineer_Intern_A_Engineer_Intern",
+      "professional_position"
+     ],
+     "A has a BS in engineering, an MS in management and five years of experience. The Board considered A’s education and experience adequate. At the interview, A says he has no State Y PE license, plans to take the exam in the coming weeks and expects to move in several months."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2"
+  ],
+  "ontology_sha256": {
+   "before": "9c88c19d6539eff64c93eb69db280b8be67a5100cb8112d605d4bdb845e575be",
+   "after": "14dd88a497fbdd91e79230d1e2c12c9ec18dbfae1d68b70d30093ba651b56e3c"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "0d33a69c9542088b5695caeb4bdeb9720991cc32f844fe9df4a0ce5ac22f77dc",
+    "after": "53dc6ec2b2e4d2165f35623cffa00eb62f6fcf00b51cfbeaf6adc86422064bdd",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The 90-day requirement concerns licensure. The facts give no date for the release of results, so the interval between learning the result and reporting it is unknown. The Board assessed the earlier omission at the interview."
+     ]
+    ]
+   }
+  }
+ },
+ "131": {
+  "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+  "prompt_id": 9658,
+  "response_sha256": "79a6291e3d60aa45836b429b1300926ae52184dd0b537d0311589453391a53e9",
+  "reviewed_narrative": {
+   "before": "be85c3880ce7188e0ebe99f59e9d88fb390bbf666aa2d7a9ceb442673ad9924a",
+   "after": "9852b8dffe657b29fb49d7014e77a07ceb070e7ed1ffc9d2f05380d9c29a872c",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/131#Marketing_Director_Professional_Engineer",
+      "professional_position"
+     ],
+     "The marketing director, a professional engineer, promises to correct A’s listing. Six months later the error remains."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "6a38a7145140b4fcbf1bade83348136c2a20a359dbfa5b25883e98a9079d3278",
+   "after": "8b9ed69571e92f5626d101e25f5a2193aa8039209e1027e0df5e1618c4882776"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "42864d774141a1d396f7d2a4a9159273b8d20e5344913e7beb2114afc1fcfa23",
+    "after": "b517983602f5ee31a139f1984c0a766b327ac7b23fb2d62526da76139b55d343",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The firm employed electrical engineers. Its brochure listed A as one of them even though A had a mechanical engineering degree and almost exclusively mechanical experience."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The firm must describe each engineer’s qualifications accurately. Other employees’ expertise cannot establish A’s specialty. The Board specifies no verification procedure."
+     ]
+    ]
+   }
+  }
+ },
+ "132": {
+  "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+  "prompt_id": 11004,
+  "response_sha256": "8f540558952c7c8335a28102b21dacfadb1debfd578776880e6519e15440fab8",
+  "reviewed_narrative": {
+   "before": "8a98859d92a88513e1171e4ac432a381087008671f512e7b94946b1a7f442555",
+   "after": "59c63369fb1c35c457b24da39646f9771116f55663680bb9f75315e9a8c49150",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "A noticed the instability while investigating the fire. Although collapse did not appear imminent, the danger to the public required A to pursue the structural concern beyond the scope of the fire investigation."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "A noticed the instability while investigating the fire. Although collapse did not appear imminent, the danger to the public required A to pursue the structural concern beyond the scope of the fire investigation."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "d9b69f210ffbbeea460ebc3c3fe5eb319b0a2d8a5080ed8fbca7a8acf1a68581",
+   "after": "e7254a7e0e2cf17468a8171f34408040bc45acabc088619e6f0f362061e78fc5"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "306ab8f4a7e358bb30e2818c06380af354158f5424d172cc1453378855c66a2e",
+    "after": "730454bd8d73fa26c2c1a3c1e11264cee16f9681c5da0f2a7becb8786e2d89c4",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The county issued a certificate of occupancy after the modifications. A observed structural instability and judged that the building could collapse."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The certificate did not resolve the danger A observed. Reporting the deficiencies would let an authority decide whether to investigate. The Board made no finding that the official issued the certificate improperly."
+     ]
+    ]
+   }
+  }
+ },
+ "133": {
+  "source_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+  "prompt_id": 10418,
+  "response_sha256": "4ed5dec5b5f04304e89195b5023012fe19c4e2857bf1bea1a121a9264f56121a",
+  "reviewed_narrative": {
+   "before": "d117800c28d7b2dcdfb82bcad28b225227ca4a4950250fa1bf3aaa8a3bf23c1e",
+   "after": "66de488fbee87f20e860c7e2d981b733a7c4ae5edc4de196d817c60d566d3152",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/133#Engineer_A_Design_Engineer",
+      "professional_position"
+     ],
+     "A designs and builds a barn with horse stalls on his property. Four years later he sells the property, including the barn, to Jones."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/133#Town_Approving_Authority",
+      "professional_position"
+     ],
+     "The town approves the changes. A certificate of occupancy follows construction of the extension."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "2db4a11e0aced963e3546a4b4cf134708aa506282e9ee61d5ca00ea77646b7b9",
+   "after": "3623bfcea1f62325a1c3084bf0d82d7b6a37966bb5f56ba09cc9186cd9070f06"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "97de5c9129c5df79609b31cf0841acb7b5865526f818723982a63a4a0ed381c5",
+    "after": "2b666746fc3ae7cbc808720912d28cec601656d0767f935eec02ec863d5963c3",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found A’s verbal notice to the town supervisor prudent and sufficient for the initial report. A should also notify Jones in writing."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "A feared the altered barn could collapse under severe snow loads. A spoke to the town supervisor, who agreed to look into the matter."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "Although the Board would have preferred A to contact Jones first, it credited the verbal report to the supervisor. It also advised A to record both communications and confirm the concern in writing to the supervisor."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "3bb67b697d52a6b28d9bb093d29c9a5cdff9bda141bdb2a1302d20eb096026e1",
+    "after": "f60815c016cedd62ab8a2072b7ab189dd15d8add87da9bbeac67f50175452652",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The town supervisor agreed to look into A’s concern about the roof supports, but no action followed."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The limited danger warranted monitoring and written follow-up. If the supervisor still fails to act after a second letter specifying a period for action, A must refer the matter to county or state building officials."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "ba6f34b1bc5018a562b698326e75999089d567aaf37cccf968518b64a9eabdbf",
+    "after": "6e2367379948a9edbb85704fde04a2803a196784e30951bb7175e48283193d61",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Jones owns the altered barn. Writing directly to Jones would give the owner a record of the concern that A had already raised with the town."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "79a6eb833ea0384c1bd8d0339daf07af155ade51b236d948e8349305c94ac799",
+    "after": "1649f0aac8872c1f04cd039e46955b8eddcc797bfbad911198bb6a9c36e8a9b6",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found A’s verbal report prudent and recommended written notice to Jones despite the town’s approval."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The town’s approval did not resolve A’s concern about the altered supports under heavy snow. A could report that concern without claiming that collapse was certain or that the town had erred."
+     ]
+    ]
+   }
+  }
+ },
+ "134": {
+  "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+  "prompt_id": 10369,
+  "response_sha256": "7494ced661794eb6d2acf418b799d6b67078829dd2a1bec16c71f64e95d7640a",
+  "reviewed_narrative": {
+   "before": "b5b1c3a317da3a5b60e1210a41de1e57650c71bf79b71d39f004522bbbc31fa1",
+   "after": "0add497f847ee646f10416885c6ff988c0dede66b8d1856b2ed2c9fefd159ac9",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "conflict_5",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/134#Engineer_A_Chief_Negotiator",
+      "http://proethica.org/ontology/case/134#Engineer_B_Prospective_Purchaser",
+      "http://proethica.org/ontology/case/134#Engineer_C_Former_Prospective_Purchaser"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_5",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Chief Negotiator",
+      "Engineer B Prospective Purchaser",
+      "Engineer C Former Prospective Purchaser"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "9eef2b6508c0cb43c4409dd1a1e3c95eded2c9eb2bbc27ab0eec931ba7629b7f",
+   "after": "bc77b109810b5096e256f872e838415f98ffa4d4a93a915b7002cfd5a7a51a7c"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "4b0ad291a99f5ef4d7a4e1d96068efe3e1e402b83ca37beb12e7f37c620b57ad",
+    "after": "441b65f48d242c2ed2f25d6394194c4ce0b56b4b0f82ad674f752549d7a7d987",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "B had been stalling. A urged B to act quickly because another company had expressed interest. A left out C’s subsequent decision against buying."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A’s warning implied that B still faced competition. A statement about past interest can mislead a buyer when it omits a change that undermines the stated reason for haste."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "c1b248376562af9e72558e27fbcaa21fd8d73fbd27cebeb4b3113f0f5a93cac0",
+    "after": "47b0bea05fe5c7a9e9cb9d825913d8cd97646daa5970c42e86bfda6612912cee",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "A’s desire to close the sale did not justify misleading B."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "As chief negotiator, A invoked C’s earlier interest to press B to act after C had decided against buying."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The duty of honesty extends to an engineer’s business negotiations. A’s warning could influence B’s decision by giving a false impression of competition."
+     ]
+    ]
+   }
+  }
+ },
+ "135": {
+  "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+  "prompt_id": 9512,
+  "response_sha256": "6038b4ebf064c5ff0e559cb47484f2ffa79ad1063fd88fc4a9cccf13f096c0f3",
+  "reviewed_narrative": {
+   "before": "d07c87ac0910184b73bd2ad3ff431f4df1ce99e24ed8ece4040b0a6e15cbe0f3",
+   "after": "16352d674c8c97fa655bbcb7c414932bc7258b7b93a159e4769c185c556389e8",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/135#Engineer_A_Staff_Engineer",
+      "professional_position"
+     ],
+     "A worked with five colleagues at Employer X. In seeking work with Employer Y, A submitted a résumé that implied sole responsibility for their joint designs."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "cc348319758edff81f0e3a4ee628cef3ab3ca68fb2cd58780133f5f4b9a5445f",
+   "after": "9358df062ce66431093c3040bbed03c81ac0f97ff91df7a6117778ec38780a81"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "91e1ff7942b9ee84e5cb132e62634634f3506b47c2c0934c3a87d32b24935078",
+    "after": "9695028ec55bfa82b0bbe8fb1afb469d0fc31d3a3e03beb4ca958fcdeb248c45",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Describing the design as a team effort gives the other engineers credit and accurately conveys the extent of A’s responsibility to Y. The Board considered that sufficient under Section III.10.a, which the opinion notes no longer exists."
+     ]
+    ]
+   }
+  }
+ },
+ "136": {
+  "source_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+  "prompt_id": 9608,
+  "response_sha256": "f41681d9b411e9d9ee6a7ac33ab7ae18b208a1a6ffcceb58969b24e223f2f05e",
+  "reviewed_narrative": {
+   "before": "3820a959542a732d4e223dea431bdc50d1f25506247b5bee392dd208f90b7b36",
+   "after": "d4ddb9d854bcc000a7934167be3b6cbfc0b511167db30bb48baae7cb4104d464",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/136#Public_Authorities_Notified_Parties",
+      "professional_position"
+     ],
+     "The Board said A should have warned the public authorities directly and immediately. A gave them no warning."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_4",
+      "description"
+     ],
+     "The attorney retained A for the owner’s benefit. The Board found that their interests in the information coincided. In case 82-2 the inspector sent a buyer’s report to a firm representing the seller."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_4",
+      "resolution_rationale"
+     ],
+     "The attorney retained A for the owner’s benefit. The Board found that their interests in the information coincided. In case 82-2 the inspector sent a buyer’s report to a firm representing the seller."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "b2faabbeb11afc4727d40e93c46fdfadce025959ac4bb84cdbeeec386281138b",
+   "after": "188507a5530ee583bf4f4edc001c4192dbc637b49681eb0d483a4400171c7b6d"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "b57afdc2aa646761c7ff370713d08ae52af0f3da4015b62a78bbe759961e7dc4",
+    "after": "8dab37f69929c0d7132a00b0af1847dc8af15316151445f1a1625aa4ed051d56",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Section II.1.c allows disclosure without client consent when the Code authorizes it. The Board held that protecting tenants from the immediate danger required A to use that exception."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "7242f9e884c54098303a6346da276a0137be3e0b53988ab7d29a7e7e9a83d3ae",
+    "after": "510cef4abeaba7958186bac128cc2afa6aa195290b1ae3434c09e5baace3a96c",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "A had to make sure the tenants and public authorities learned of the danger immediately."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "A believed the structural defects posed an immediate threat to tenants. The attorney already knew of the findings and had instructed A to keep them confidential."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Waiting for consent would leave the tenants exposed to a danger A considered immediate. The Board applied the exception to confidentiality and required direct notice without delay."
+     ]
+    ]
+   }
+  }
+ },
+ "137": {
+  "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+  "prompt_id": 10124,
+  "response_sha256": "37f8dad57f08713f65a81c41efcdd51a011eb323b6c81b82101fe016cc942f8b",
+  "reviewed_narrative": {
+   "before": "09779ddb6b695d3b05876eabfcf52505c3e8211133e6271f8d8ef9f57910faeb",
+   "after": "3dba4edf6e9e4a8e4c413fded8b8383fce85f024b4edfe04d7cc79e862759722",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/137#County_Commission",
+      "professional_position"
+     ],
+     "The commission declines a petition to reopen the bridge to limited traffic. The opinion does not identify who later decided to reopen it with a five-ton limit."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "c4909da035f79ed4fd0569a407a619457902bc8020c9961eca4d96840411c57b",
+   "after": "7b028aa961640b55664cd3a5d4ba2df991a4c5b341d4546698048537138f508c"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "b02a3b609c6604f5884007243132cfa3668132b3284ce2ad2b70dfa143aa5115",
+    "after": "2dea66b10b4f6f91695ea28f10a2b9e51fd8ae47e608c92b4391aa890015a967",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The danger to people crossing the bridge called for immediate action. The discussion urges contact with authorities. The conclusion specifies that A should press the supervisor for enforcement first and contact other authorities if that fails."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "8a3be9c621bdd05ed6c5010833e1f4d37795d3e779e0aa4868e70c080d8cf511",
+    "after": "a798a85417def268f742b68d2a39fb9e366ea051a5bfef83999f5828c2caa230",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The bridge reopened under a five-ton limit without a follow-up inspection. A saw alarming movement under traffic while reviews for replacement funding remained outstanding."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Authorization to replace the bridge offered no protection to people crossing it in the meantime. A’s duty to protect the public extended to the danger observed after reopening."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "e82b705253c69e3738edbc710c766b312c0510724ca53428dcfcf28bf59c7de3",
+    "after": "a18a70d78af4569efff8f01fc95c24f8d5493cdd986a41bf64afce7097ebf53b",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The firm’s earlier findings did not establish whether two crutch piles and a load limit would protect traffic. A joint assessment would give the supervisor a basis for evaluating those measures."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "b2baf6e8cd07e11651bfdd72d11c4735bd30382716b2641e4c39eb947e0cd8fc",
+    "after": "980c8208c0f66f8577f42294a780989196a6e6f5ef8e2c9f26cf3c4159b87f9e",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "Residents faced a 10-mile detour. A petition with about 200 signatures sought limited reopening. A explained the damage and the commission declined the request."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board placed A’s responsibility for public safety ahead of pressure to restore access while A believed the bridge posed a serious danger."
+     ]
+    ]
+   }
+  }
+ },
+ "139": {
+  "source_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+  "prompt_id": 10542,
+  "response_sha256": "59bbe128f02fac04f748e939148894cc8bfbf5f0a5d1e27dea1ad1cbbe65ad46",
+  "reviewed_narrative": {
+   "before": "272c04aab4da09adc38195412c25cc514376f8e94058dcd35f342552968e643a",
+   "after": "13cf390a136ae2b873b890243fd92355487e2821ceefb663aecbe0e4a6df5d25",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_7",
+      "description"
+     ],
+     "If the concern could disrupt work on X’s property, A could involve X in deciding whether to contact the adjacent project’s superintendent. The facts describe no disruption."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_7",
+      "resolution_rationale"
+     ],
+     "If the concern could disrupt work on X’s property, A could involve X in deciding whether to contact the adjacent project’s superintendent. The facts describe no disruption."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_8",
+      "description"
+     ],
+     "The Board assumed no imminent danger and left immediate or direct action on the adjacent project to A’s judgment."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_8",
+      "resolution_rationale"
+     ],
+     "The Board assumed no imminent danger and left immediate or direct action on the adjacent project to A’s judgment."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "75f00bfdd22f28a2db10cfd5bae0be11c91924838314f81e9f706e688b8e4fe0",
+   "after": "27f0f5d45d88ba8ff9d1c2591407048cdf7af3ec945019c299b06312e510356c"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "05c77969e5a976380e50a56414c82db648947ef78a50fc88886fb1265ae28cb0",
+    "after": "5970950b80f9592c80d212e525b60d3420eec05a644a931a29b47c54afb8102c",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "Assuming no imminent danger, the Board did not require A to warn Y or the subcontractor directly. It left further contact to A’s judgment."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A’s assignment covered X’s project. The Board suggested that A could ask the firm and X whether to alert the neighboring site’s superintendent, particularly if the issue could disrupt X’s project."
+     ]
+    ]
+   }
+  }
+ },
+ "140": {
+  "source_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+  "prompt_id": 10615,
+  "response_sha256": "64419b596ebc14455c84a741b8bdbb8df38b89cf0ca216d327b1443c315a55d8",
+  "reviewed_narrative": {
+   "before": "a8a981d1ff816a6d9d82af765f2ec7f2ae19d938e4f2f285c985f053d19b75bf",
+   "after": "7154e663718b7b7028edfa9b6ec1e1125d7198e7247314215ee3b08019b93c07",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/140#Law_Enforcement_Officials",
+      "professional_position"
+     ],
+     "The Board anticipated that a responsible person at OPQ might need to alert law enforcement. It listed greater enforcement on the parkway and ramps as one possible precaution."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "23580b7b8c9b7bd4c56ab38cb6feb3a72ba1431273e3a1d65812c59e2b4a502d",
+   "after": "0727f3b9e97e94a57f6a8225113bbedd44351e1fc3200c7654bec04642a36b23"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "76e9c18ddcab30eacd1e48286bdc9ec47cea08e60a2d77d46258e5f621983744",
+    "after": "157a61195acbc469e805b8a6d65531a5d33bd534623643de7c9183e29d36aa38",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A was to design scaffolding for a ramp with limited height and width clearance. A had seen commercial vehicles using the parkway despite the ban."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A commercial vehicle passing the scaffolding could endanger workers and others. Immediate notice would let OPQ address that risk before designing and assembling the scaffolding."
+     ]
+    ]
+   }
+  }
+ }
+}
