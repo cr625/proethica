@@ -1,0 +1,419 @@
+{
+ "177": {
+  "source_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+  "prompt_id": 9807,
+  "response_sha256": "00248c1dafbafa024cddf3d0c5552176e8be2bf55407259ac1eb0e28ca8c7f89",
+  "reviewed_narrative": {
+   "before": "d9f3f266f0e69b5c8cbaaa91245a3ca9a23b82f6001114055a2482b04b730a33",
+   "after": "a329260175f2b567ca68edc3a500651dc1f85aa313536d1fe7d117be243ff255",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You work for Firm A. The city hires your firm to review plans and inspect construction. Your firm also prepares drawings for developers and reviews those drawings for the city. Developers must pay for the city’s review and inspections and for separate inspections to protect their own interests."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "178": {
+  "source_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+  "prompt_id": 9928,
+  "response_sha256": "d397b3cf446039450c963af693f216582368cbb092f0cc917041165d717c2ecd",
+  "reviewed_narrative": {
+   "before": "a7297de6bc101311c7a80435bb6f1556114793730d7af4c65aac15606670d24e",
+   "after": "a7297de6bc101311c7a80435bb6f1556114793730d7af4c65aac15606670d24e",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "179": {
+  "source_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+  "prompt_id": 10028,
+  "response_sha256": "6f50fc131e0091ac448912dd5a4b7e12b010f27b586755b44ef8fd82900226d0",
+  "reviewed_narrative": {
+   "before": "bac670be714557d3a1129fba9f6a5fa7107eb27be48e97b85144744c3852d2dc",
+   "after": "e5f05385f501c941915919f9d24f126eb683eb77db0585e11be23f6e8bf370cf",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/179#ABC_Manufacturing_Client",
+      "professional_position"
+     ],
+     "ABC Manufacturing hired A to review documents and form an opinion in a patent matter within her expertise. ABC paid her for both that assignment and a second, unrelated patent matter several years after her work for the plaintiff."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/179#Attorney_X_Retaining_Counsel",
+      "professional_position"
+     ],
+     "Several years after A’s first patent assignment for ABC, Attorney X retained her for a plaintiff suing ABC in an unrelated product liability case."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "Several years after A’s first patent assignment for ABC, Attorney X retained her for a plaintiff suing ABC in an unrelated product liability case. Section II.4 did not give ABC a permanent claim to A’s loyalty after an engagement ended."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "Several years after A’s first patent assignment for ABC, Attorney X retained her for a plaintiff suing ABC in an unrelated product liability case. Section II.4 did not give ABC a permanent claim to A’s loyalty after an engagement ended."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "Several years after Attorney X retained A for the product liability case, ABC retained A for a second patent matter unrelated to either earlier assignment. The Board left it to the engineer’s professional judgment whether to decline an unrelated engagement adverse to a former client."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "Several years after Attorney X retained A for the product liability case, ABC retained A for a second patent matter unrelated to either earlier assignment. The Board left it to the engineer’s professional judgment whether to decline an unrelated engagement adverse to a former client."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "181": {
+  "source_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+  "prompt_id": 9904,
+  "response_sha256": "27130217bb74d80b250ed7a58af24a35a74a2f6754567dd07009dcad4031f079",
+  "reviewed_narrative": {
+   "before": "c1cfcb858f364ca1ef5fdb06832d9a123cc16efc7a43aa99da51b36311f72c09",
+   "after": "a0157060b0cba102e7f0efa0d9b3cebf57c23780bfcd7a5df0de20819e7edc52",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/181#Proper_Authorities",
+      "professional_position"
+     ],
+     "If the engineers cannot resolve the danger to the public, A must tell B that the only remaining alternative is to notify the proper authorities. The opinion reports no contact with them."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "Peer review depends on confidentiality so that firms can share the information needed for a thorough assessment. The Board gave priority to public safety and said A may cooperate with the proper authorities if B fails to address an imminent risk."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "Peer review depends on confidentiality so that firms can share the information needed for a thorough assessment. The Board gave priority to public safety and said A may cooperate with the proper authorities if B fails to address an imminent risk."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "If A determines that B’s work violates or may violate safety requirements and endangers the public, A should discuss the concerns with B immediately to clarify and resolve them."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "If A determines that B’s work violates or may violate safety requirements and endangers the public, A should discuss the concerns with B immediately to clarify and resolve them."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "b2d09f57575db9b270d6eb3eff7aed317550fde189920f741e57e287c81af8be",
+   "after": "02a747e3d1c15ff39ed77995e1c04eba8af1b22bf09d5d8d7feceac53090a9c4"
+  },
+  "toulmin": {
+   "DP5": {
+    "before": "567c9efe29da0875822ac605bbf4c6a3df35903228c01b65b5166afaa7310496",
+    "after": "757d54deff551285ed5843d701b23af4adb0fe252b95ba9e599ef83ef2bfef51",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Immediate notice gives B an opportunity to correct the danger. The discussion allows A to cooperate with the authorities if B fails to act. The conclusion requires A to warn B that notification is the only alternative if the issue remains unresolved."
+     ]
+    ]
+   }
+  }
+ },
+ "184": {
+  "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+  "prompt_id": 11563,
+  "response_sha256": "ee9f86053538c40f3ad12d0b5fdb8e4b777dd692efbb7de6db6d5fd89d5ca3a3",
+  "reviewed_narrative": {
+   "before": "163ba9e27f0cc05bee6abada3bb7fcf5f43555fa6d4ace33e6c13fbc6920c861",
+   "after": "163ba9e27f0cc05bee6abada3bb7fcf5f43555fa6d4ace33e6c13fbc6920c861",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "4": {
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "prompt_id": 8589,
+  "response_sha256": "f465e633ea9636505f63397d5380473d8146bfa3bf33c87366b01ec5d17b6af8",
+  "reviewed_narrative": {
+   "before": "c6280862e44838ce8e6ae8c6d4743a5a91945905187c3dda129750627fe01796",
+   "after": "c6280862e44838ce8e6ae8c6d4743a5a91945905187c3dda129750627fe01796",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "b685519a01ce1369103296adc21aee65c7b0add6c49b89683d73cdf232ae56e0",
+   "after": "466774e0b7d9844824b5fd76d254d24c30fc1fa88f9504a6495b9a1b9787f8a8"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "8b525f1123a149be39213f69bc18c47b4ba70522dd86fb17f38a3ef5ab25badc",
+    "after": "bd2ed9a3e5a3e53d8cd8edf2e619bc940178b8ad2eb22b5ffa5b7c4e972f7e04",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "K had a duty to assess and disclose the risk. Once the City made its choice, the Board held that the officials were accountable for that decision and K remained bound by the contract to design the approved system."
+     ]
+    ]
+   }
+  }
+ },
+ "5": {
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "prompt_id": 8597,
+  "response_sha256": "bd1dc0312dcbd6676d2fdc359628a9d7c56799424f9cfe63b9f6756796ea4aba",
+  "reviewed_narrative": {
+   "before": "629da9ab73d35eb10fcb3d28217f28610d3bf0abdfebaecc229288e83f456ad6",
+   "after": "629da9ab73d35eb10fcb3d28217f28610d3bf0abdfebaecc229288e83f456ad6",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ],
+  "ontology_sha256": {
+   "before": "126c3cd9f0c822d7c0585aa1dd069905a9be7d89eb10eaf4a21f66bf1efa5295",
+   "after": "216a29a8cedefb5fea6ea4ad59fd0c940736fe736b2332dd7339ba95c71f435a"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "887fe4da5973a33af01a57bd65a8445a89f5973e0438abad40dbc95ce7f26d19",
+    "after": "99670a16087fe2869097071b4c37a7d64a2d7bb9b50b6186fa83a5a643a48f9f",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "M should confer immediately with DBA and its responsible engineers. If they cannot agree on corrections, M should confer with the City. If the City does nothing, M must consider whether to report DBA to the state licensure board."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "DBA’s supervising engineers could help correct the report. If that effort fails, the City should hear the ethical concerns with DBA’s knowledge and possible participation. Reporting may then be necessary to prevent a recurrence."
+     ]
+    ]
+   }
+  }
+ },
+ "6": {
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "prompt_id": 8605,
+  "response_sha256": "d4b7b65028b944c1ff0fff85b48179aa4b74c09b20a12d30f8b3d022378c4c7e",
+  "reviewed_narrative": {
+   "before": "0b75fd5798f9c180cdae1419e2f776d6bff237cee73e594d7c55fe676d851b61",
+   "after": "0b75fd5798f9c180cdae1419e2f776d6bff237cee73e594d7c55fe676d851b61",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "325d126610221a736a891ae7eb79b6f704b5ee1b95634b44f3891c4a1026e7dc",
+   "after": "0aa7f9ab890668fa61890d11f77195baa02ab39e6cbbae51566db2a70e3fa161"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "e0d15f8484825010b5ba4bd7da032b1602c979bfc9ac0fdebb4e20724b83ceab",
+    "after": "ba919a20d4759dd1520303d51f5e43bf66cbaa837fa0bbe521868a44ce048133",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Once the City Engineer declined to act, A had to pursue compliance to serve the City and avoid assisting unlawful practice. The Board suggested consulting the City Manager or City Attorney. A, B and the City Engineer each had to consider whether to report to the state licensure board."
+     ]
+    ]
+   }
+  }
+ },
+ "7": {
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "prompt_id": 8613,
+  "response_sha256": "bf2d9f3f8b850ff3323077b8212194ed73e7985e19138fcd3f83bffe0a46738f",
+  "reviewed_narrative": {
+   "before": "19c7e1581d6f1163fa67df2d4a3a7aaf09d640e54d0855c114cc04f3b5812d52",
+   "after": "19c7e1581d6f1163fa67df2d4a3a7aaf09d640e54d0855c114cc04f3b5812d52",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5",
+   "DP6"
+  ],
+  "ontology_sha256": {
+   "before": "a02b52b8f989b21c9495cd354e890432a72398b12f2ba1a374b8e8fed8222636",
+   "after": "d3b0374e989cd703ca411aefba1ac1f33f6cfad166c1e15c104e39cb68156641"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "94b5347ee2fe176e79d9f92c8041803364b5d563be217ec694ed395155cc2e08",
+    "after": "9df1605c4d399e20c17f279f822b6227bef87713172ad305b01847c28af75316",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The discussion invokes Section III.9 to support acknowledging a substantial contribution. The conclusion treats disclosure of AI use as a recommendation unless the contract requires it. Permission to share W’s private information is a separate obligation."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "ccc01bbc28b63d1286a76e599be95f54b7efef768fca3e0f21ff8b7124ecbea2",
+    "after": "2ee8453e02a41debbf136553d514b698b8e44778a0b559cdfe7b0d6584aa12fd",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Section II.1.c requires prior consent for the disclosure the Board identified here. A needed permission before submitting W’s private information, regardless of how carefully A later checked the draft."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "cffa4177d74c629536ad3e69df4a332f68ff13b8738773f7abfe65edab9343be",
+    "after": "b1708a97e6cbdbf87fd244612c63357ca17c54804065ad6e76496918821b81bb",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board expected at least the scrutiny A would give to work prepared by another person. The errors W found showed why site adjustments alone could not establish that the plans met safety requirements."
+     ]
+    ]
+   }
+  }
+ },
+ "8": {
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "prompt_id": 8621,
+  "response_sha256": "961d299613ecf4a828e1c61950a122c359c168d4d8be4c96a37fc8b668abc0e3",
+  "reviewed_narrative": {
+   "before": "0ce0f716511ff8ccce98e52233272b4ed136e7ca9870cb271f49f5100f7dea8e",
+   "after": "05420e6d2a7a0d3c465518988854d2e1e400bf79da6abcc147b1244e01f34451",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "L’s contract required protection of the drinking water source from the start. At the time X requested the suspension, L had yet to assess the risk of heavier flows."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "L’s contract required protection of the drinking water source from the start. At the time X requested the suspension, L had yet to assess the risk of heavier flows."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "description"
+     ],
+     "When work resumed, L’s studies indicated that heavy rain could carry runoff into the community’s drinking water source. L warned X and recommended safeguards. The Board said L could not continue while X refused those measures."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "resolution_rationale"
+     ],
+     "When work resumed, L’s studies indicated that heavy rain could carry runoff into the community’s drinking water source. L warned X and recommended safeguards. The Board said L could not continue while X refused those measures."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP5"
+  ]
+ }
+}
