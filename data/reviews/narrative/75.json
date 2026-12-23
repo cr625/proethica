@@ -1,0 +1,99 @@
+{
+  "case_id": "75",
+  "ber": "14-8",
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "questions_sha256": "33b0dc07efe70aeefef8c58b732075f0270e81472f7896fcb690f4f27cb71bd6",
+  "conclusion_sha256": "571092c8bc48d24998abb1721f5a5e3415fb96c7f51aaac6f7493749afdf88d3",
+  "opening": "Engineer A helps a private firm analyze a client’s water rights and stamps the report with another employee. The analysis quantifies the water and sets out terms for future use, subject to court approval. After the engineering phase, Engineer A leaves the firm to work for the State, an objector in the same proceeding.",
+  "participants": [
+    [
+      "Engineer A",
+      "State employee who helped prepare the private application",
+      "Engineer_A_State_Employee"
+    ],
+    [
+      "Former employer",
+      "Private engineering firm retained for the analysis",
+      "Private_Engineering_Firm_Employer"
+    ],
+    [
+      "Private client",
+      "Applicant seeking approval of water rights",
+      "Client_Water_Rights_Applicant"
+    ],
+    [
+      "State",
+      "Objector in the proceeding and new employer of Engineer A",
+      "State_Objector"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Responsibilities after a change of employer",
+      "context": "Objections, rebuttal and possible mediation or trial remain ahead. Engineer A believes the stamped work deserves support and is concerned about these later stages.",
+      "decision": "Engineer A must decide what role to take in the proceeding and what information to share. The State must decide how to assign work while the matter continues.",
+      "outcome": "The State has kept Engineer A apart from its case. The new position involves no opposition to this or other applications.",
+      "arguments": [
+        "isolation",
+        "disclosure",
+        "silence"
+      ]
+    }
+  ],
+  "arguments": {
+    "isolation": {
+      "title": "Keeping the assignments separate",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should remain outside the State’s case. The State should respect the continuing obligations to the former firm and its client by assigning other duties.",
+      "grounds": "Engineer A helped produce the very analysis to which the new employer objects.",
+      "warrant": "Participation on both sides of the same proceeding could cast doubt on the engineer’s judgment and compromise the interests of all three parties.",
+      "backing": "Section II.4 requires faithful service. III.4.b requires consent from all interested parties before an engineer with specialized knowledge takes part for an adverse interest in the same matter.",
+      "reference": "provisions",
+      "duty": [
+        "Separation from the State’s case",
+        "Engineer_A_Conflict_Isolation_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "qualifier": "The Board specifically requires prior consent from both the former employer and the client for participation on behalf of the State. It doubts either would agree."
+    },
+    "disclosure": {
+      "title": "Protecting information from the earlier work",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A needs consent from the former firm and the client before disclosing their confidential information in this matter.",
+      "grounds": "Engineer A acquired knowledge of the application through the private engagement.",
+      "warrant": "A change of employment leaves the earlier obligation of confidentiality in force. Disclosing a conflict does not confer authority to share protected information.",
+      "backing": "Section II.4.a addresses disclosure of conflicts. III.4 protects confidential information of former clients and employers.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality",
+        "Confidentiality_of_Former_Employer_Information"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "silence": {
+      "title": "The effect of remaining silent",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Staying out of the State’s case does not make Engineer A a representative of the private client.",
+      "grounds": "Engineer A wants to support the work already stamped and has remained separate from the State’s opposition.",
+      "warrant": "An engineer can honor an existing duty by declining involvement without providing any new service to the applicant.",
+      "backing": "The Board distinguishes the continuing duties under II.4 and III.4.b from undertaking representation.",
+      "reference": "provisions",
+      "duty": [
+        "Continuing loyalty",
+        "Loyalty_to_Former_Employer_and_Client"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "Who will defend the analysis for the private firm, including any role for the other employee who stamped it."
+  },
+  "status": "reviewed"
+}

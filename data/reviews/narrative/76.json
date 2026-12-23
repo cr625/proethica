@@ -1,0 +1,114 @@
+{
+  "case_id": "76",
+  "ber": "20-4",
+  "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "questions_sha256": "d053041e76921834f72c7875fe2575057d993566d5032fcf9900cf2d44ff59f5",
+  "conclusion_sha256": "2726a719fac7d622a8d61d7590fd7cc6a186c9166aa53044379f4777998f576d",
+  "opening": "The Metropolitan Water Commission wants to cut costs and lower water rates by switching from purchased reservoir water to a local river. In a report to Engineer A, the chief engineer, consultant Engineer B recommends substantial investment and three years to evaluate water quality, design treatment improvements and build them. Without sufficient corrosion control, old service pipes could release lead above drinking water standards.",
+  "participants": [
+    [
+      "Engineer A",
+      "Superintendent and chief engineer of the water commission",
+      "Engineer_A_Chief_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Consultant retained to assess treatment needs",
+      "Engineer_B_Consulting_Engineer"
+    ],
+    [
+      "Metropolitan Water Commission",
+      "Public body deciding when to switch sources",
+      "MWC_Governing_Decision_Body"
+    ],
+    [
+      "State regulatory agency",
+      "Authority to receive a formal written report",
+      "State_Regulatory_Agency_Authority"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The vote to proceed",
+      "context": "At a meeting with few members of the public present, Engineers A and B jointly recommend delaying the change until the improvements are complete. The commission votes to change sources while accelerating evaluation and design.",
+      "decision": "Each engineer must decide how to respond to the vote, whom to notify and how to coordinate with the other engineer.",
+      "outcome": "The facts end at the vote. The Board mentions possible contact with the state agency but gives no account of a formal report or its result.",
+      "arguments": [
+        "commission",
+        "state",
+        "consent",
+        "further"
+      ]
+    }
+  ],
+  "arguments": {
+    "commission": {
+      "title": "Formal advice to the commission",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Both engineers should formally explain the danger to the commission and state their belief that the project will fail to protect the public.",
+      "grounds": "The commission voted to proceed before the recommended corrosion controls would be in place.",
+      "warrant": "If success requires protecting residents from unsafe exposure, the timing of the switch threatens the project’s success even if it lowers costs.",
+      "backing": "Section III.1.b requires engineers to advise a client or employer when they believe a project will fail.",
+      "reference": "provisions",
+      "duty": [
+        "Advice on project failure",
+        "Transparency_in_Advising_MWC_of_Project_Failure"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "state": {
+      "title": "Independent duties to report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Both engineers must notify the appropriate authorities. Each must report formally in writing to the state regulatory agency. They may submit a joint report.",
+      "grounds": "The commission overruled the professional judgment of both its chief engineer and its consultant on a serious health risk.",
+      "warrant": "The obligation arises from each engineer’s knowledge and judgment. Coordinating their response allows both to meet that obligation without shifting responsibility to the other.",
+      "backing": "Sections II.1 and II.1.a require notice to the employer or client and appropriate authorities when overruling an engineer’s judgment endangers life or property.",
+      "reference": "provisions",
+      "duty": [
+        "Engineer A’s reporting duty",
+        "Engineer_A_Regulatory_Notification_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ]
+    },
+    "consent": {
+      "title": "Reporting without permission",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Both engineers must report to the state regardless of the commission’s position on disclosure.",
+      "grounds": "The commission rejected the proposed delay. The opinion records no position on releasing information.",
+      "warrant": "A client or employer cannot prevent a disclosure that the Code requires to protect the public.",
+      "backing": "Section II.1.c expressly permits disclosures required by the Code, including those under II.1.a.",
+      "reference": "provisions",
+      "duty": [
+        "Engineer B’s reporting duty",
+        "Engineer_B_Regulatory_Notification_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "further": {
+      "title": "If the plans remain unchanged",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Both engineers must pursue the matter further if the formal presentations fail to change the plans.",
+      "grounds": "The proposed timing poses a serious risk of excessive lead exposure.",
+      "warrant": "Formal notice can fulfill the reporting duty while leaving a grave danger unresolved. The duty to protect the public still applies.",
+      "backing": "Section II.1 gives public health and safety priority. The Board cites continued efforts to resolve a danger in Case 19-10.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare in the change of source",
+        "Public_Welfare_Paramount_in_Water_Source_Change"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The Board does not decide whether Engineer A should resign or prescribe the next action."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

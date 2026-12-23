@@ -1,0 +1,107 @@
+{
+  "case_id": "58",
+  "ber": "21-11",
+  "source_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+  "questions_sha256": "74f1ac4bbb973e47c598c6d3c63d5720141b9552b3444edd495e188aa718f67d",
+  "conclusion_sha256": "e9519bc92cded448631e94261eb671d4b2f4dc1fbb6d0c59e9df93b1af48cba3",
+  "opening": "Shadyvale needs a larger water main. A consultant finds the old main generally sound, but the town cannot afford the $750,000 replacement. Engineer W, the senior state transportation engineer responsible for a highway reconstruction project in Shadyvale, delegates the design to Engineer Intern D.",
+  "participants": [
+    [
+      "Engineer W",
+      "Senior engineer responsible for the highway project",
+      "Engineer_W_Senior_DOT_Engineer"
+    ],
+    [
+      "Engineer Intern D",
+      "Designer preparing to take the professional engineering exam",
+      "Engineer_Intern_D_Project_Designer"
+    ],
+    [
+      "State DOT",
+      "Transportation department funding highway reconstruction",
+      "State_DOT_Highway_Project_Agency"
+    ],
+    [
+      "Shadyvale",
+      "Municipality responsible for utility improvements",
+      "Shadyvale_Municipality"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A way to reduce the town’s share",
+      "context": "The DOT pays only for unavoidable utility conflicts. Engineer Intern D has laid out the new drainage system clear of the water main. If the highway project required replacement, Shadyvale could afford the $50,000 difference in cost for a larger pipe.",
+      "decision": "Engineer W must decide how to help Shadyvale and what changes to the layout could justify approval.",
+      "outcome": "During design review, Engineer W indirectly suggests changing the layout to affect the main and offers to sign off.",
+      "arguments": [
+        "approval",
+        "assistance"
+      ]
+    },
+    {
+      "title": "The offer to sign off",
+      "context": "Engineer Intern D has a layout that avoids the conflict and a senior engineer willing to approve a revision that would create one.",
+      "decision": "Engineer Intern D must decide whether to change the design as suggested.",
+      "outcome": "The account ends before the intern responds. It records no approval or transfer of funds.",
+      "arguments": [
+        "revision"
+      ]
+    }
+  ],
+  "arguments": {
+    "approval": {
+      "title": "Approval of an avoidable conflict",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Approving the proposed change would violate Engineer W’s duty to the DOT.",
+      "grounds": "The existing layout demonstrated that the conflict was avoidable. The change would shift $700,000 from Shadyvale to the DOT.",
+      "warrant": "Treating an optional improvement as an unavoidable project cost would misrepresent why the employer should pay. The savings to residents cannot justify that misrepresentation.",
+      "backing": "Canons I.4 and I.5 require faithful service to the employer and prohibit deception.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty to the DOT",
+        "Engineer_W_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP3",
+        "DP5"
+      ],
+      "note": "The Board sees no indication of personal gain and acknowledges that the proposal might be efficient."
+    },
+    "assistance": {
+      "title": "Seeking assistance openly",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer W could request a joint meeting or raise the matter with DOT management.",
+      "grounds": "The highway project creates an opportunity to coordinate construction with an upgrade the town cannot afford on its own.",
+      "warrant": "Open discussion lets the parties consider savings or help with grants while keeping responsibility for costs visible.",
+      "backing": "The Board applies the duties of truthfulness and faithful service in Canons I.3 and I.4 to its proposed alternatives.",
+      "reference": "provisions",
+      "duty": [
+        "Transparency in seeking assistance",
+        "Transparency_as_Ethical_Alternative"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "qualifier": "The Board offers examples without prescribing a funding arrangement."
+    },
+    "revision": {
+      "title": "The intern’s responsibility for the layout",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer Intern D should decline to create the conflict.",
+      "grounds": "The intern knew how to avoid the main. Engineer W offered to approve a change that would affect it.",
+      "warrant": "A supervisor’s approval does not make the conflict unavoidable. The designer still has to represent the need for utility work truthfully.",
+      "backing": "The Board credits the intern’s initial layout under Canon I.3. Canon I.5 prohibits deception.",
+      "reference": "provisions",
+      "duty": [
+        "Truthfulness in design",
+        "Engineer_Intern_D_Design_Truthfulness_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

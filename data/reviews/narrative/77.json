@@ -1,0 +1,76 @@
+{
+  "case_id": "77",
+  "ber": "95-10",
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "questions_sha256": "48f3286e5ff16b583f8647ab368e0425c47612b8b367ab1fddb33b608ac71cb2",
+  "conclusion_sha256": "ec2f8707885515c38ba92a1f97b6e12ce26ffd8c90d46bdad6ceb181f1da39b7",
+  "opening": "ENGCO lists key personnel in a sales brochure. Some hold professional engineering licenses. The list includes people without engineering degrees who appear under titles such as “Engineer” and “Design Engineer.” The firm adopted this language from federal contracts that call inspection personnel engineers.",
+  "participants": [
+    [
+      "ENGCO",
+      "Engineering firm distributing the brochure",
+      "ENGCO_Engineering_Firm"
+    ],
+    [
+      "Federal agency",
+      "Contracting authority using engineering titles for inspection work",
+      "Federal_Agency_Contracting_Authority"
+    ],
+    [
+      "Brochure readers",
+      "People relying on the firm’s description of staff qualifications",
+      "Public_Brochure_Readers"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A contract title in a sales brochure",
+      "context": "ENGCO worries that the brochure implies the firm employs more engineers than it actually does.",
+      "decision": "ENGCO must decide when an engineering title accurately describes a staff member’s qualifications to prospective clients.",
+      "outcome": "The firm has already distributed the brochure. The case gives no account of a revision.",
+      "arguments": [
+        "titles",
+        "registration"
+      ]
+    }
+  ],
+  "arguments": {
+    "titles": {
+      "title": "An engineering title without a degree or registration",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for ENGCO to describe personnel who had neither an engineering degree nor registration as engineers.",
+      "grounds": "The brochure used titles drawn from federal inspection contracts to describe key personnel, including some without engineering degrees.",
+      "warrant": "Readers of a sales brochure would understand an engineering title as evidence of education or registration. A contract label for an inspection assignment establishes neither qualification.",
+      "backing": "Section II.5.a prohibits misrepresenting staff qualifications in brochures. Canons I.3 and I.5 require truthful statements and prohibit deception.",
+      "reference": "provisions",
+      "duty": [
+        "Accuracy of titles in the brochure",
+        "ENGCO_Brochure_Title_Accuracy_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    },
+    "registration": {
+      "title": "Licensure without a degree",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board allows use of the title by a person who meets state licensing requirements without an engineering degree.",
+      "grounds": "The case identifies employees without engineering degrees and gives no individual account of their registration status.",
+      "warrant": "Registration can supply the professional qualification that a reader would infer from the title even when the employee lacks a degree.",
+      "backing": "The Board applies II.5.a in light of state requirements governing use of the title.",
+      "reference": "provisions",
+      "duty": [
+        "State requirements for engineering titles",
+        "ENGCO_Title_Licensure_Compliance_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "Who at ENGCO should revise the brochure or check staff qualifications before publication."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,85 @@
+{
+  "case_id": "74",
+  "ber": "02-5",
+  "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "questions_sha256": "fc7dbf0fa469705a79fa20404de917e2d80e370f3cab3e7c7e82cfba2c75a7f1",
+  "conclusion_sha256": "4a8e6d2dfdbe0b4d5d70aff2a14f51786c6ec86206659522d8deb3c38ae68f6e",
+  "opening": "Engineer A designs the structural system for a building in a region subject to severe weather. Engineer A has experience in the area and generally tries to keep up with changes in structural design.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer responsible for the building’s structural design",
+      "Engineer_A_Design_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Choosing the design parameters",
+      "context": "Recent publications describe improved methods for severe weather in the region. Engineer A is unfamiliar with those publications.",
+      "decision": "Engineer A must decide whether the methods already familiar from local practice provide a sound basis for completing the design.",
+      "outcome": "Engineer A completes the design using principles believed to be sound. Severe weather damages the building within a year of construction. A later assessment finds that the new parameters would have prevented the failure.",
+      "arguments": [
+        "current",
+        "standards",
+        "failure"
+      ]
+    }
+  ],
+  "arguments": {
+    "current": {
+      "title": "Keeping up with design practice",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A had a duty to follow developments in structural design and adopt new methods when appropriate.",
+      "grounds": "Engineer A generally followed design trends but missed the recent publications.",
+      "warrant": "Competence requires continuing attention to new knowledge. The time needed to test a method and establish its place in practice affects what an engineer can reasonably be expected to know.",
+      "backing": "Sections II.2 and II.2.a require competence in the specific work. The Board connects those requirements to continuing education.",
+      "reference": "provisions",
+      "duty": [
+        "Keeping current",
+        "Engineer_A_Stay_Current_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board recognizes that some risks to public safety can require use of the latest methods."
+    },
+    "standards": {
+      "title": "The status of the new parameters",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no ethical violation in Engineer A’s failure to use the newly published parameters in this case.",
+      "grounds": "The record showed recent publication and local design experience. It did not establish that the parameters had become applicable standards.",
+      "warrant": "Publication alone cannot establish whether a method has passed into generally accepted practice at the time of design.",
+      "backing": "Section II.1.b restricts approval to engineering documents that conform to applicable standards.",
+      "reference": "provisions",
+      "duty": [
+        "Applicable standards",
+        "Engineer_A_Standards_Currency_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "rebuttal": "The Board says it might have reached a different result if the new parameters had constituted applicable standards."
+    },
+    "failure": {
+      "title": "What the damage establishes",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board considered the preventable failure insufficient by itself to establish unethical conduct.",
+      "grounds": "The newer design would have prevented the damage. Engineer A believed the chosen principles were sound and did not know of the new methods.",
+      "warrant": "Evidence of what would have prevented the damage does not show that the engineer intentionally disregarded a risk or acted recklessly or maliciously.",
+      "backing": "The Board distinguishes personal responsibility under III.8 from the evidence of moral culpability it requires for an ethical finding in this case.",
+      "reference": "provisions",
+      "duty": [
+        "Culpability for design failure",
+        "Moral_Culpability_for_Design_Failure"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The Board distinguishes legal negligence from ethical misconduct and makes no negligence finding."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A should have conducted a final search of the literature before completing the design."
+  },
+  "status": "reviewed"
+}

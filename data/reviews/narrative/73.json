@@ -1,0 +1,94 @@
+{
+  "case_id": "73",
+  "ber": "21-7",
+  "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+  "questions_sha256": "b021d6ff59607a8a35eb793886cccdcd62d2cb8a9428622346c9f7fd823a2778",
+  "conclusion_sha256": "5defa61255c4e53d119c1036353d376e79a2a732aa5f039e5d1cd0ac67f587e9",
+  "opening": "An organization uses a fossil-fueled cogeneration plant primarily for process heat. The generator also supplies electricity and needs substantial work to stay in service. Stakeholders propose replacing it with solar panels to reduce carbon emissions.",
+  "participants": [
+    [
+      "Engineer A",
+      "Employee preparing the assessment of the solar proposal",
+      "Engineer_A_Employee_Engineer"
+    ],
+    [
+      "Governing board",
+      "Decision makers considering the project for the organization",
+      "Organization_Board"
+    ],
+    [
+      "Utility planners",
+      "Planners assessing the supply of electricity during extreme weather",
+      "Utility_Resource_Planners"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Comparing the alternatives",
+      "context": "Engineer A finds that the panels could match the generator’s energy production under normal conditions for about the cost of rebuilding it. The budget excludes batteries for use at night or in bad weather. A utility representative reports that planners foresee possible rolling outages during extreme weather.",
+      "decision": "Engineer A must decide how to explain to the governing board the utility’s ability to meet demand, the cost of storage and the consequences of proceeding without batteries.",
+      "outcome": "Engineer A sees the solar project as viable in isolation and recognizes that it could increase demand on the utility during extreme weather. The report is still in preparation. The organization has yet to choose a system.",
+      "arguments": [
+        "supply",
+        "storage",
+        "public"
+      ]
+    }
+  ],
+  "arguments": {
+    "supply": {
+      "title": "Reliability of the utility supply",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must include the utility’s generation mix and the possibility of rolling blackouts in the report.",
+      "grounds": "Utility planners anticipate conditions that may require outages to keep generating facilities online. The proposed system could increase reliance on the utility at those times.",
+      "warrant": "A choice that changes dependence on outside power requires an assessment of whether that power will be available when needed.",
+      "backing": "Section II.3.a requires all pertinent information in professional reports.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure of blackout risk",
+        "Engineer_A_Blackout_Risk_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "storage": {
+      "title": "The cost and value of storage",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should give the cost of battery storage and explain how its absence could affect reliability at the facility.",
+      "grounds": "The affordable solar option lacks storage. The generator can supply electricity on demand when the facility has met its thermal needs.",
+      "warrant": "Two systems can produce the same amount of energy and differ in their ability to supply it at a particular time. The cost of storage matters to a comparison of dependable service.",
+      "backing": "Section II.4 requires faithful service to the employer. Section III.1.b calls for warning of possible project failure.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting on reliability",
+        "Engineer_A_Reliability_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP5"
+      ]
+    },
+    "public": {
+      "title": "Risks to other electricity users",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The report should explain how reduced reliability could affect public health, safety and welfare.",
+      "grounds": "The existing generator can reduce demand on the grid during extreme weather. Losing that capacity may increase the risk of rolling outages.",
+      "warrant": "The effects extend beyond the facility. An outage during extreme weather can endanger people who depend on a controlled indoor environment for medical reasons.",
+      "backing": "Canon I.1 gives public welfare priority. Section III.2.d encourages sustainable development.",
+      "reference": "provisions",
+      "duty": [
+        "Public safety",
+        "Engineer_A_Public_Safety_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board recognizes the environmental benefit and leaves the choice of generation system to the organization."
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether Engineer A should independently estimate the probability of an outage."
+  },
+  "status": "reviewed"
+}

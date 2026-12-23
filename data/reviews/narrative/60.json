@@ -1,0 +1,80 @@
+{
+  "case_id": "60",
+  "ber": "21-9",
+  "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "questions_sha256": "781bcc14d8a2d03ae797cf2ccaa52945f872d6e0c4d687ef26cd9ed0386375f8",
+  "conclusion_sha256": "9d68eb5cbe729378cafdac87b550e6cbf742eaac7c221221894ea876f9ed1c94",
+  "opening": "Attorney X seeks a non-engineering expert for a case in State M. Engineer A holds professional engineering licenses in States C, D and E and a board certification in forensic engineering. State M requires engineers who provide expert testimony in its courts to hold a State M license. Engineer A lacks that license.",
+  "participants": [
+    [
+      "Engineer A",
+      "Consultant asked to provide an expert opinion and testimony",
+      "Engineer_A_Forensic_Expert_Witness"
+    ],
+    [
+      "Attorney X",
+      "Attorney seeking expertise outside engineering",
+      "Attorney_X_Retaining_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The basis for accepting the assignment",
+      "context": "Attorney X wants an assessment, an expert opinion and testimony in State M.",
+      "decision": "Engineer A must determine whether the work falls within expertise independent of engineering qualifications.",
+      "outcome": "Engineer A accepts the assignment. The facts give no details of the subject of the opinion or any independent qualifications.",
+      "arguments": [
+        "expert"
+      ]
+    },
+    {
+      "title": "The signature on the report",
+      "context": "Engineer A holds a credential that identifies engineering expertise and requires professional licensure.",
+      "decision": "Engineer A must decide which qualifications to present when signing the report as a consultant.",
+      "outcome": "Engineer A signs as “Consultant A, Board-certified Diplomate in Forensic Engineering” without mentioning licensure. The account does not say whether Engineer A testified.",
+      "arguments": [
+        "title"
+      ]
+    }
+  ],
+  "arguments": {
+    "expert": {
+      "title": "Expertise outside engineering",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A could identify as a consultant without disclosing professional engineer status if qualified independently for the non-engineering work.",
+      "grounds": "The attorney requested non-engineering services. Engineer A held engineering licenses elsewhere.",
+      "warrant": "An engineer may possess expertise in another field. An opinion based on that independent expertise need not invoke authority to practice engineering in State M.",
+      "backing": "The Board relies on the third situation in Case 04-11, which distinguishes consulting in one state from engineering in another.",
+      "reference": "precedents",
+      "duty": [
+        "Non-engineering expert services",
+        "Non-Engineering_Expert_Services_Permission"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "qualifier": "This permission excludes opinions on science or mathematics directly related to Engineer A’s engineering qualifications."
+    },
+    "title": {
+      "title": "Use of the Diplomate credential",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s use of the forensic engineering credential unethical.",
+      "grounds": "Engineer A held the credential and used it in the signature without a State M license.",
+      "warrant": "The credential itself invokes professional engineering status. Omitting the P.E. designation leaves that implication intact. The Board therefore treated the signature as unlicensed practice in State M.",
+      "backing": "The Board applies the testimony rule described for State M and the principle of accurate professional identification in Case 95-10.",
+      "reference": "precedents",
+      "duty": [
+        "Accuracy in signing the report",
+        "Engineer_A_Credential_Accuracy_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether Attorney X had a separate responsibility to verify Engineer A’s license."
+  },
+  "status": "reviewed"
+}

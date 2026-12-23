@@ -1,0 +1,101 @@
+{
+  "case_id": "72",
+  "ber": "76-4",
+  "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "questions_sha256": "59e13ffda77135d2ef454610cfedb2d249f9689be550baf546c03825f431417f",
+  "conclusion_sha256": "eb635b225b0a045e7bf66ef485b395cc63ce64b1cf50565ae3eeaa8dd0f72ad6",
+  "opening": "The State Pollution Control Authority gives XYZ Corporation 60 days to apply for a permit to discharge manufacturing waste. XYZ hires Engineer Doe to study the receiving water and prepare a report in support of its position that the water will meet the minimum standard.",
+  "participants": [
+    [
+      "Engineer Doe",
+      "Consultant studying the effect of the discharge",
+      "Engineer_Doe_Consulting_Engineer"
+    ],
+    [
+      "XYZ Corporation",
+      "Manufacturer seeking to demonstrate compliance",
+      "XYZ_Corporation_Client"
+    ],
+    [
+      "State Pollution Control Authority",
+      "Regulator that calls a public hearing",
+      "State_Pollution_Control_Authority_Regulator"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "The findings contradict the client’s expectations",
+      "context": "Engineer Doe concludes that the discharge will reduce water quality below the standard and that corrective action will be costly.",
+      "decision": "Doe must decide how to advise XYZ before completing the written report.",
+      "outcome": "Doe explains the findings orally. XYZ ends the engagement, pays Doe in full for work performed and instructs Doe to submit no written report to the company.",
+      "arguments": [
+        "advice"
+      ]
+    },
+    {
+      "title": "Contrary evidence at a public hearing",
+      "context": "Doe learns of a public hearing and of data XYZ presented to support its position that the discharge meets the standard.",
+      "decision": "Doe must decide whether to report the findings directly to the authority after the engagement has ended.",
+      "outcome": "The case gives no account of Doe’s subsequent action.",
+      "arguments": [
+        "hearing",
+        "confidence"
+      ]
+    }
+  ],
+  "arguments": {
+    "advice": {
+      "title": "The advice to XYZ",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board regarded the oral warning as sufficient to meet Doe’s duty to advise XYZ.",
+      "grounds": "Doe told XYZ what the study showed before the company terminated the contract.",
+      "warrant": "Directly informing the client of the adverse findings gave it the information needed to reconsider its position.",
+      "backing": "Former sections 1 and 1(c) required faithful service and advice about a project the engineer believed would fail.",
+      "reference": "provisions",
+      "duty": [
+        "Faithful service to XYZ",
+        "Engineer_Doe_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board assumes the contract allowed termination. The instruction to withhold a written report takes on significance in light of the hearing."
+    },
+    "hearing": {
+      "title": "When the reporting duty arose",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Doe had to report the findings to the authority upon learning of the hearing.",
+      "grounds": "XYZ had requested no written report and presented data supporting compliance despite Doe’s contrary assessment.",
+      "warrant": "The Board presumes a violation would threaten public health and safety. Once the authority was considering contrary evidence, silence would leave that threat unaddressed.",
+      "backing": "Former sections 2 and 2(a) gave public welfare priority. The Board read former section 2(c) to cover engineering reports as well as plans and specifications.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting to the authority",
+        "Engineer_Doe_Authority_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "confidence": {
+      "title": "The limits of confidentiality",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Confidentiality did not prevent Doe from reporting the danger.",
+      "grounds": "Doe’s findings concerned the expected quality of the water receiving the waste.",
+      "warrant": "The authority could learn of the apparent danger without disclosure of the company’s technical processes or business affairs.",
+      "backing": "Former section 7 protected confidential business and technical information of present and former clients.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality when reporting",
+        "Confidentiality_in_Reporting_to_Authority"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "What information XYZ itself had to present at the hearing."
+  },
+  "status": "reviewed"
+}

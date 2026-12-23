@@ -1,0 +1,121 @@
+{
+  "case_id": "71",
+  "ber": "95-5",
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "questions_sha256": "519d30fac29d27046dce7a305decc3c3d1f5aff73f852fba5548dc861093388e",
+  "conclusion_sha256": "acf43e137ef293802f9b2b0d24c206e81e5afa6ac3ee0b7a41a6b179fa058137",
+  "opening": "A contractor sues a municipality and Engineer A over a dock supported by 90 piles. During mediation, a municipal expert questions the initial driving resistance of many piles. Engineer A testifies that the geotechnical report predicts sufficient strength within 30 days. The municipality and Engineer A share a $300,000 settlement. The municipality hires Engineer B to supervise a test.",
+  "participants": [
+    [
+      "Engineer A",
+      "Designer of the dock",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Engineer supervising the test for the municipality",
+      "Engineer_B_Forensic_Test_Engineer"
+    ],
+    [
+      "Geotechnical consultant",
+      "Independent observer retained by Engineer A",
+      "Geotechnical_Consultant_Test_Observer"
+    ],
+    [
+      "Municipality",
+      "Client commissioning the tests",
+      "Municipality_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "What happened during construction",
+      "context": "The original driving records indicate that 19 piles reached refusal before penetrating to the predicted depth. Representatives of Engineer A are available to discuss the accuracy of the records.",
+      "decision": "Engineer B must decide whom to consult to check the records and explain why the piles stopped at that depth.",
+      "outcome": "Engineer B contacts no representative of Engineer A and makes no inquiries of the contractor or workers before issuing the report.",
+      "arguments": [
+        "records",
+        "witnesses"
+      ]
+    },
+    {
+      "title": "What the test established",
+      "context": "The test confirms a gain in strength after 30 days. The consultant reports failure of the dynamic testing equipment and differences in how the test piles were driven. Engineer B calculates a shortfall in resistance based on the depth of penetration.",
+      "decision": "Engineer B must decide how to report the test limitations and the evidence that could support a different assessment.",
+      "outcome": "Engineer B reports that about 19 of the 90 piles fall short of the required safety factor. The report omits both the equipment failure and the recorded refusal. Engineer B first describes the records as outside the assignment and later questions their reliability.",
+      "arguments": [
+        "failure",
+        "refusal"
+      ]
+    }
+  ],
+  "arguments": {
+    "records": {
+      "title": "Checking the driving records",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer B to contact none of Engineer A’s representatives.",
+      "grounds": "The site representatives could address the accuracy of the records that Engineer B questioned.",
+      "warrant": "Responsibility for an independent assessment entails checking disputed evidence with people able to verify it. Consultation leaves the interpretation with the reviewing engineer.",
+      "backing": "The Board applies the requirement for objective and complete reporting under II.3.a to each engineer’s independent responsibility for the facts.",
+      "reference": "provisions",
+      "duty": [
+        "Objectivity in the assessment",
+        "Objectivity_in_Forensic_Opinion"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "witnesses": {
+      "title": "Consulting the construction crew",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B should have contacted the contractor’s supervisor and workers.",
+      "grounds": "They were present during construction. Engineer B made no inquiries to test possible explanations for early refusal.",
+      "warrant": "Firsthand observations could confirm or undermine a proposed explanation. Leaving those accounts unexplored weakened the factual basis for the report.",
+      "backing": "The Board treats diligence in gathering evidence as a condition of objective reporting under II.3.a.",
+      "reference": "provisions",
+      "duty": [
+        "Objectivity in a dispute",
+        "Objectivity_in_Adversarial_Setting"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "failure": {
+      "title": "Failure of the test equipment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical to omit the equipment failure.",
+      "grounds": "The independent observer testified that the equipment had failed during testing. Readers of Engineer B’s report had no notice of it.",
+      "warrant": "A reviewer needs to know what went wrong during testing to assess the weight of the results.",
+      "backing": "Sections II.3.a and III.3.a require pertinent information and prohibit material omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Complete reporting of test results",
+        "Engineer_B_Complete_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "refusal": {
+      "title": "Evidence from the 19 piles",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B had to report the recorded refusal and could explain reasons for discounting the records.",
+      "grounds": "The depth calculation suggested inadequate resistance. The driving records indicated refusal and could support a substantially higher strength estimate using wave equation calculations.",
+      "warrant": "Readers cannot evaluate competing interpretations if the report includes only evidence favoring one of them. That omission could mislead the municipality.",
+      "backing": "Section II.3.a requires all pertinent information. III.1.a prohibits distortion of facts.",
+      "reference": "provisions",
+      "duty": [
+        "Service to the municipality",
+        "Engineer_B_Client_Service_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The Board leaves the actual strength of the piles and Engineer B’s motive unresolved."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}
