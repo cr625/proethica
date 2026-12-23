@@ -1,0 +1,89 @@
+{
+  "case_id": "133",
+  "ber": "07-10",
+  "source_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+  "actor": "Engineer A",
+  "introduction": "You designed and built a barn and sold it to Jones four years later.",
+  "decisions": [
+    {
+      "title": "The altered barn",
+      "context": "Jones removed parts of the roof supports during an extension. The town approved the changes and issued an occupancy certificate. You fear the roof could collapse under heavy snow.",
+      "role": "http://proethica.org/ontology/case/133#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Jones Removes Parts of the Roof Supports",
+          "uri": "http://proethica.org/ontology/case/133#Structural_Modification"
+        },
+        {
+          "sequence": 5,
+          "label": "Completion and Occupancy Certificate",
+          "uri": "http://proethica.org/ontology/case/133#Certificate_Issuance"
+        },
+        {
+          "sequence": 6,
+          "label": "A Learns of the Extension",
+          "uri": "http://proethica.org/ontology/case/133#Extension_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "danger of collapse"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "How will you act on the concern?",
+      "options": [
+        "Contact the town supervisor about the risk.",
+        "First notify Jones directly about the suspected deficiency.",
+        "Rely on the approval and take no action."
+      ],
+      "outcome": "A raised the concern verbally with the town supervisor.",
+      "assessment": "The Board found that notifying the supervisor fulfilled A’s ethical obligation. Its discussion preferred contacting the owner first."
+    },
+    {
+      "title": "After the supervisor’s promise",
+      "context": "The supervisor agreed to investigate but has taken no action.",
+      "role": "http://proethica.org/ontology/case/133#Engineer_A_Reporting_Engineer",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "A Speaks to the Town Supervisor",
+          "uri": "http://proethica.org/ontology/case/133#Verbal_Safety_Notification"
+        },
+        {
+          "sequence": 8,
+          "label": "No Action Follows the Supervisor’s Promise",
+          "uri": "http://proethica.org/ontology/case/133#Supervisor_Inaction"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "no action is taken"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP5"
+      ],
+      "question": "How will you follow up?",
+      "options": [
+        "Write to Jones, confirm the concern in writing to the supervisor and monitor the response.",
+        "Leave the matter with the supervisor after the initial call."
+      ],
+      "outcome": "The account reports no action after the supervisor’s promise.",
+      "assessment": "The Board recommended written notice to Jones. Its discussion also called for written follow-up with the supervisor and, if inaction persisted, notice of a deadline for referral to county or state officials."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "3158db1c3163c9fd6ef5c5f6150a634d3f2d3cf5a90fac8cf601359f2e23305c"
+}

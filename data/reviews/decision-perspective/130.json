@@ -1,0 +1,90 @@
+{
+  "case_id": "130",
+  "ber": "20-1",
+  "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+  "actor": "Engineer Intern A",
+  "introduction": "You are moving to State X. XYZ Consultants requires a PE license there at hiring or within 90 days.",
+  "decisions": [
+    {
+      "title": "The interview",
+      "context": "You have failed the PE exam twice and plan another attempt soon. XYZ has not asked about past attempts.",
+      "role": "http://proethica.org/ontology/case/130#Engineer_Intern_A_Engineer_Intern",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Two Earlier PE Exam Failures",
+          "uri": "http://proethica.org/ontology/case/130#Prior_Exam_Failures"
+        },
+        {
+          "sequence": 3,
+          "label": "Licensure Status Disclosure",
+          "uri": "http://proethica.org/ontology/case/130#Licensure_Status_Disclosure"
+        },
+        {
+          "sequence": 4,
+          "label": "A Leaves Earlier Attempts Unmentioned",
+          "uri": "http://proethica.org/ontology/case/130#Nondisclosure_of_Exam_Failures"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "At his interview"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "What will you tell the interviewer?",
+      "options": [
+        "Explain your license status, exam plans and both earlier attempts.",
+        "Explain your license status and plans without volunteering the earlier results."
+      ],
+      "outcome": "A mentioned being unlicensed in State Y and planning to sit the exam. A left the two failures unmentioned and XYZ offered the job.",
+      "assessment": "The Board considered the omission imprudent and seriously damaging to trust. Because XYZ had not asked, it found no ethical violation."
+    },
+    {
+      "title": "A third result",
+      "context": "You have started work. Your third attempt was unsuccessful. State X requires additional experience and new references before you can try again.",
+      "role": "http://proethica.org/ontology/case/130#Engineer_Intern_A_Engineer_Intern",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Third Unsuccessful Attempt",
+          "uri": "http://proethica.org/ontology/case/130#Third_Exam_Failure"
+        },
+        {
+          "sequence": 7,
+          "label": "Exam Results Release",
+          "uri": "http://proethica.org/ontology/case/130#Exam_Results_Release"
+        },
+        {
+          "sequence": 8,
+          "label": "A Reports the Result and Retake Conditions",
+          "uri": "http://proethica.org/ontology/case/130#Exam_Result_Disclosure"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "new references"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "How will you update your supervisor?",
+      "options": [
+        "Explain the result and both requirements now.",
+        "Wait until you can give a new exam date."
+      ],
+      "outcome": "A told the supervisor about the third failure and the new conditions a month after starting work.",
+      "assessment": "The Board judged the interview omission. It specified no separate deadline for reporting the third result."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "4a40646b5c5a0d55ade99481c3c3956c5c784b5fa8a5f3792f6da68f35a2da23"
+}

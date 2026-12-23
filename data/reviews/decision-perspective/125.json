@@ -1,0 +1,111 @@
+{
+  "case_id": "125",
+  "ber": "73-9",
+  "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+  "actor": "Engineer A",
+  "introduction": "Residents hired you to study route X. You favor route Y. Your partner, Engineer B, belongs to the local engineering society chapter.",
+  "decisions": [
+    {
+      "title": "Speaking about the study",
+      "context": "You are considering how to explain your preference in public. The residents have an interest in the choice of route.",
+      "role": "http://proethica.org/ontology/case/125#Engineer_A_Consulting_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Citizen Group Retention",
+          "uri": "http://proethica.org/ontology/case/125#Citizen_Group_Retention"
+        },
+        {
+          "sequence": 4,
+          "label": "Professional Conclusion Formation",
+          "uri": "http://proethica.org/ontology/case/125#Professional_Conclusion_Formation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "employ Engineer A"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you identify your connection to the project?",
+      "options": [
+        "Name the residents’ group you represent and present the facts supporting Y.",
+        "Present your preference without mentioning who engaged you."
+      ],
+      "outcome": "A concluded that Y was superior. The facts describe B’s appearance before the chapter.",
+      "assessment": "The Board assumed both engineers identified the interests they represented and grounded their statements in facts. It assumed payment without prescribing a fee arrangement."
+    },
+    {
+      "title": "A request to the chapter",
+      "context": "As Engineer B, you can bring your partner’s findings to your local chapter. Your firm is involved in the project.",
+      "role": "http://proethica.org/ontology/case/125#Engineer_B_Advocate_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Chapter Appearance",
+          "uri": "http://proethica.org/ontology/case/125#Chapter_Appearance"
+        },
+        {
+          "sequence": 7,
+          "label": "Endorsement Request",
+          "uri": "http://proethica.org/ontology/case/125#Endorsement_Request"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "a partner in the same firm"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "Will you ask for the chapter’s public support?",
+      "options": [
+        "Explain the study, take questions and request endorsement of Y.",
+        "Present the study without seeking endorsement."
+      ],
+      "outcome": "B explained the project, answered questions and requested public endorsement.",
+      "assessment": "The Board found the partner’s request ethical on its assumptions."
+    },
+    {
+      "title": "The chapter’s position",
+      "context": "As a chapter member, you have heard a colleague request support for a route involving the colleague’s firm.",
+      "role": "http://proethica.org/ontology/case/125#Chapter_Members_Peer_Judgment",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Endorsement Request",
+          "uri": "http://proethica.org/ontology/case/125#Endorsement_Request"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "publicly endorse route Y"
+        }
+      ],
+      "links": [
+        "DP5"
+      ],
+      "question": "Will you take a public position?",
+      "options": [
+        "Consider a public position on the merits.",
+        "Abstain because a member’s firm is involved."
+      ],
+      "outcome": "The opinion gives no chapter vote.",
+      "assessment": "The Board permitted members to take a public position on the controversy."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "fe978be7714d9c3b95b27d6a06109980d72074654313c0ae07ff7110be6b5092"
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "127",
+  "ber": "01-1",
+  "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+  "actor": "Engineer A",
+  "introduction": "You left Firm X after describing Firm Y as a one-person practice that would be in no position to compete with X.",
+  "decisions": [
+    {
+      "title": "Recruiting a former colleague",
+      "context": "Engineer C still works for X. Hiring her would expand your practice beyond what you described on departure.",
+      "role": "http://proethica.org/ontology/case/127#Engineer_A_Former_Firm_X_Employee",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "A Describes Plans for Firm Y",
+          "uri": "http://proethica.org/ontology/case/127#Non-Competition_Representation"
+        },
+        {
+          "sequence": 3,
+          "label": "Employment Offer",
+          "uri": "http://proethica.org/ontology/case/127#Employment_Offer"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "offered her a position"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "question": "Will you offer C a job?",
+      "options": [
+        "Invite C to join Firm Y.",
+        "Keep Y a one-person firm."
+      ],
+      "outcome": "A offered C a position. The facts do not record her acceptance.",
+      "assessment": "The Board found the job offer ethical."
+    },
+    {
+      "title": "Approaching clients",
+      "context": "You want to approach X’s clients about work for Y. You have offered C a job.",
+      "role": "http://proethica.org/ontology/case/127#Engineer_A_Consultant_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "A Solicits Firm X’s Clients",
+          "uri": "http://proethica.org/ontology/case/127#Client_Solicitation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "making representations"
+        }
+      ],
+      "links": [
+        "DP3"
+      ],
+      "question": "What will you say to the clients?",
+      "options": [
+        "Describe Y’s services on their merits.",
+        "Say C is leaving X and urge clients to hire Y because X will struggle to perform."
+      ],
+      "outcome": "A told clients that C would leave and that X would be hard pressed to perform successfully. A urged them to hire Y.",
+      "assessment": "The Board found this solicitation unethical and separately criticized misleading statements about C’s plans."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "05c01119b15c0b39d6c09070e80dae60db223c70a32f010b19de7835a6c3b5ef"
+}

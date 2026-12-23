@@ -1,0 +1,93 @@
+{
+  "case_id": "132",
+  "ber": "19-10",
+  "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+  "actor": "Engineer A",
+  "introduction": "Client B hired you to investigate the cause of a fire. You are also a structural engineer.",
+  "decisions": [
+    {
+      "title": "A danger outside the assignment",
+      "context": "You see a sagging roof and outward-leaning walls. The county issued an occupancy certificate after modifications, but you believe collapse is possible although not imminent.",
+      "role": "http://proethica.org/ontology/case/132#Engineer_A_Structural_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "A Observes Instability",
+          "uri": "http://proethica.org/ontology/case/132#Structural_Hazard_Discovery"
+        },
+        {
+          "sequence": 3,
+          "label": "A Assesses the Risk of Collapse",
+          "uri": "http://proethica.org/ontology/case/132#Preliminary_Structural_Investigation"
+        },
+        {
+          "sequence": 4,
+          "label": "Certificate Issued After Modifications",
+          "uri": "http://proethica.org/ontology/case/132#Occupancy_Certificate_Issuance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "structurally unstable"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "How will you respond to the structural risk?",
+      "options": [
+        "Warn B and contact the county official now.",
+        "Limit your report to the fire because the building has an occupancy certificate."
+      ],
+      "outcome": "A immediately advised B and called the county building official. A also recommended bracing to the owners.",
+      "assessment": "The Board expected A to pursue resolution of the structural risk despite the scope of the fire investigation and the certificate."
+    },
+    {
+      "title": "An unanswered call",
+      "context": "The county official has not returned your call. You have advised the owners to brace the building.",
+      "role": "http://proethica.org/ontology/case/132#Engineer_A_Public_Responsibility_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "A Calls the Building Official",
+          "uri": "http://proethica.org/ontology/case/132#Building_Official_Contact"
+        },
+        {
+          "sequence": 7,
+          "label": "A Recommends Bracing to the Owners",
+          "uri": "http://proethica.org/ontology/case/132#Bracing_Recommendation"
+        },
+        {
+          "sequence": 8,
+          "label": "The Call Goes Unreturned",
+          "uri": "http://proethica.org/ontology/case/132#Official_Response_Omission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "did not return"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3"
+      ],
+      "question": "What further action will you take?",
+      "options": [
+        "Keep working with B and put the deficiencies in writing to an authority with jurisdiction.",
+        "Leave further contact to B and the owners.",
+        "Wait for the official to return the call."
+      ],
+      "outcome": "The account gives no returned call or confirmation of bracing.",
+      "assessment": "The Board required continued work with B and written contact with the official’s supervisor, fire marshal or another agency with jurisdiction."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "8793f43a528bb1809d83ed3f85c8cd9f604dd957776e5ba41db47390462a7357"
+}

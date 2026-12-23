@@ -1,0 +1,89 @@
+{
+  "case_id": "126",
+  "ber": "93-3",
+  "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+  "actor": "Engineer B",
+  "introduction": "A franchiser wants an immediate review of designs while Engineer A’s contract is still in force. A has received notice of nonrenewal.",
+  "decisions": [
+    {
+      "title": "Timing of the review",
+      "context": "The franchiser tells you to keep your engagement from A. Several facilities have pending design concerns.",
+      "role": "http://proethica.org/ontology/case/126#Engineer_B_Reviewing_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Reviewing Engineer Retention",
+          "uri": "http://proethica.org/ontology/case/126#Reviewing_Engineer_Retention"
+        },
+        {
+          "sequence": 3,
+          "label": "Non-Disclosure Instruction",
+          "uri": "http://proethica.org/ontology/case/126#Non-Disclosure_Instruction"
+        },
+        {
+          "sequence": 5,
+          "label": "B Reviews the Design Information",
+          "uri": "http://proethica.org/ontology/case/126#Design_Review_Performance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "before the contract expires"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP5"
+      ],
+      "question": "Will you go ahead with the review now?",
+      "options": [
+        "Review the designs immediately under the instruction.",
+        "Ask why secrecy is necessary and seek permission to involve A first.",
+        "Defer the review until A’s contract expires."
+      ],
+      "outcome": "B reviewed the designs the following week. A’s contract expired several weeks later and B then became the design engineer.",
+      "assessment": "The Board split on whether proceeding with the review at that time was ethical and reached no agreement."
+    },
+    {
+      "title": "Notice to A",
+      "context": "You now have preliminary results. The franchiser’s instruction against disclosing your engagement still stands.",
+      "role": "http://proethica.org/ontology/case/126#Engineer_B_Reviewing_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Non-Disclosure Instruction",
+          "uri": "http://proethica.org/ontology/case/126#Non-Disclosure_Instruction"
+        },
+        {
+          "sequence": 6,
+          "label": "B Tells A About the Engagement and Results",
+          "uri": "http://proethica.org/ontology/case/126#Disclosure_to_Reviewed_Engineer"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "following his review"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP4"
+      ],
+      "question": "What will you tell A?",
+      "options": [
+        "Tell A about the engagement and preliminary findings now.",
+        "Respect the restriction and seek the franchiser’s consent to notify A."
+      ],
+      "outcome": "B disclosed the relationship and preliminary results to A after the review.",
+      "assessment": "The Board found B’s disclosure of the relationship inconsistent with the Code. This conclusion was separate from the split on proceeding with the review."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "2bc4d641841ff52e9e5a2eea9972e9c35840612edce2c95fa832c027b61e348a"
+}

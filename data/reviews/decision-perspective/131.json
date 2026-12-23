@@ -1,0 +1,89 @@
+{
+  "case_id": "131",
+  "ber": "92-2",
+  "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+  "actor": "Engineer A",
+  "introduction": "You are an engineer in training. Your degree and nearly all your experience are in mechanical engineering.",
+  "decisions": [
+    {
+      "title": "The new campaign",
+      "context": "Your firm’s promotional literature lists you as an electrical engineer. Other people in the firm do have that specialty.",
+      "role": "http://proethica.org/ontology/case/131#Engineer_A_Mechanical_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "The Firm Lists A as an Electrical Engineer",
+          "uri": "http://proethica.org/ontology/case/131#Misleading_Literature_Publication"
+        },
+        {
+          "sequence": 2,
+          "label": "A Discovers the Listing Error",
+          "uri": "http://proethica.org/ontology/case/131#Error_Discovery"
+        },
+        {
+          "sequence": 3,
+          "label": "A Alerts the Marketing Director",
+          "uri": "http://proethica.org/ontology/case/131#Error_Notification"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "as an electrical engineer"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3"
+      ],
+      "question": "How will you respond to the listing?",
+      "options": [
+        "Alert the marketing director and request a correction.",
+        "Leave the listing in place because the firm offers electrical engineering services."
+      ],
+      "outcome": "A notified the marketing director, who promised a correction.",
+      "assessment": "The Board’s conclusion addresses the continued error after this initial effort."
+    },
+    {
+      "title": "Six months later",
+      "context": "The director promised a correction six months ago. The listing is still wrong.",
+      "role": "http://proethica.org/ontology/case/131#Engineer_A_Mechanical_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "The Director Promises a Correction",
+          "uri": "http://proethica.org/ontology/case/131#Correction_Commitment"
+        },
+        {
+          "sequence": 5,
+          "label": "Six Months Pass Without a Correction",
+          "uri": "http://proethica.org/ontology/case/131#Correction_Delay_Elapse"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "period of six months"
+        }
+      ],
+      "links": [
+        "DP4",
+        "DP5"
+      ],
+      "question": "What will you do next?",
+      "options": [
+        "Write to a firm principal about the error and applicable state board rules.",
+        "Continue waiting for the marketing director.",
+        "Report the firm to the state board immediately."
+      ],
+      "outcome": "The facts end with the error still uncorrected.",
+      "assessment": "The Board directed A to raise the issue with a principal and identify the relevant professional conduct requirements in writing."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "6fa9b0b38fa6d14aedda7467a9e032b50f3bdffb642b87f8c8cfbb468107a737"
+}

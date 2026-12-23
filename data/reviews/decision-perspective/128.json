@@ -1,0 +1,121 @@
+{
+  "case_id": "128",
+  "ber": "04-11",
+  "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+  "actor": "Engineer A",
+  "introduction": "The Board considers four separate situations. Your licenses, location and reason for sharing a business card vary across them.",
+  "decisions": [
+    {
+      "title": "Situations 1 and 2 · A meeting in State E",
+      "context": "You hold licenses in States B, C and D. You want to hand out a card identifying you as a P.E. at a business meeting in State E.",
+      "role": "http://proethica.org/ontology/case/128#Engineer_A_Licensed_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "A Distributes a Card Without an Address",
+          "uri": "http://proethica.org/ontology/case/128#Incomplete_Card_Distribution"
+        },
+        {
+          "sequence": 2,
+          "label": "Invitation to the State E Meeting",
+          "uri": "http://proethica.org/ontology/case/128#Business_Meeting_Invitation"
+        },
+        {
+          "sequence": 3,
+          "label": "A Lists Three Licenses Alongside a State E Address",
+          "uri": "http://proethica.org/ontology/case/128#Transparent_Card_Distribution"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "business meeting in State E"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP5"
+      ],
+      "question": "Which card will you distribute?",
+      "options": [
+        "List your name and contact details without a mailing address or licensing states.",
+        "Give your State E mailing address and identify your licenses in B, C and D."
+      ],
+      "outcome": "In Situation 1, A used the first card. In Situation 2, A used the second.",
+      "assessment": "The Board found the first card inconsistent with the Code and the second consistent with it. The second identified exactly where A held licenses."
+    },
+    {
+      "title": "Situation 3 · An office in another state",
+      "context": "You hold a license only in State C. You live in State B and perform non-engineering consulting there.",
+      "role": "http://proethica.org/ontology/case/128#Engineer_A_Licensed_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "A Identifies the State B Offices and State C License",
+          "uri": "http://proethica.org/ontology/case/128#Disclosed_Licensure_Card_Distribution"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "licensed in State C only"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "How will you present your office and license on a card in State C?",
+      "options": [
+        "List your State B office and specify that you are licensed only in State C.",
+        "Leave the office off the card and identify the State C license."
+      ],
+      "outcome": "A listed the State B office and specified the State C license alone.",
+      "assessment": "The Board found A’s actions consistent with the Code."
+    },
+    {
+      "title": "Situation 4 · Visiting a friend",
+      "context": "You hold a State B license. Your card contains only State B information. You are visiting Friend X socially in State C.",
+      "role": "http://proethica.org/ontology/case/128#Engineer_A_Licensed_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "A Gives Friend X a Card on a Social Visit",
+          "uri": "http://proethica.org/ontology/case/128#Social_Card_Distribution"
+        },
+        {
+          "sequence": 6,
+          "label": "Friend X Shares the Card with D",
+          "uri": "http://proethica.org/ontology/case/128#Card_Sharing"
+        },
+        {
+          "sequence": 7,
+          "label": "D Reports A to the State C Board",
+          "uri": "http://proethica.org/ontology/case/128#Licensure_Board_Report"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "a social visit"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP4"
+      ],
+      "question": "Will you give X the card?",
+      "options": [
+        "Give X the card as a social contact.",
+        "Share personal contact details without the business card."
+      ],
+      "outcome": "A gave X the card. X showed it to Engineer D, who reported A to the State C board.",
+      "assessment": "The Board found A’s conduct consistent with the Code. Its conclusion concerns A’s social exchange with X."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "953d149615894d6472b2db6331382e066fa299623477bc9991e142330c8b3076"
+}

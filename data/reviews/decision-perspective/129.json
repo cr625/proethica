@@ -1,0 +1,84 @@
+{
+  "case_id": "129",
+  "ber": "19-3",
+  "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+  "actor": "Engineer A",
+  "introduction": "You chair a boiler standards and safety committee. Attorney X asks you to investigate a pressure vessel explosion and possibly testify for the manufacturer.",
+  "decisions": [
+    {
+      "title": "The defense engagement",
+      "context": "The plaintiff’s expert, Engineer B, sits on a technical subcommittee of the committee you chair.",
+      "role": "http://proethica.org/ontology/case/129#Engineer_A_Forensic_Expert",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Attorney X Requests an Investigation and Possible Testimony",
+          "uri": "http://proethica.org/ontology/case/129#Expert_Engagement_Request"
+        },
+        {
+          "sequence": 4,
+          "label": "A Learns of B’s Subcommittee Role",
+          "uri": "http://proethica.org/ontology/case/129#Opposing_Expert_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "expert for the plaintiff"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3"
+      ],
+      "question": "How will you respond to X’s request?",
+      "options": [
+        "Explain both committee roles to X while considering the engagement.",
+        "Mention your chairmanship alone.",
+        "Decline because of the committee connection."
+      ],
+      "outcome": "A learned of B’s position. The facts give no decision on the engagement.",
+      "assessment": "The Board saw no clear or apparent conflict from the private expert role and required A to tell X about both positions."
+    },
+    {
+      "title": "Contact with B",
+      "context": "The litigation is pending and you continue to chair the committee on which B serves through a subcommittee.",
+      "role": "http://proethica.org/ontology/case/129#Engineer_A_Committee_Chair",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "A Chairs the Boiler Standards Committee",
+          "uri": "http://proethica.org/ontology/case/129#Volunteer_Committee_Chairmanship"
+        },
+        {
+          "sequence": 4,
+          "label": "A Learns of B’s Subcommittee Role",
+          "uri": "http://proethica.org/ontology/case/129#Opposing_Expert_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "technical subcommittees"
+        }
+      ],
+      "links": [
+        "DP4",
+        "DP5"
+      ],
+      "question": "How will you handle exchanges with B?",
+      "options": [
+        "Keep committee dealings professional and discuss the case with B only at counsel’s direction.",
+        "Approach B directly to compare views of the litigation."
+      ],
+      "outcome": "The case reports no exchange between the experts about the litigation.",
+      "assessment": "The Board required respect for B and barred written or verbal exchanges about the case without direction from legal counsel."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "269d37d30f19570271150249b6ccb52b5ceaae52633dad57407f554e054685e8"
+}

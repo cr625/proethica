@@ -1,0 +1,56 @@
+{
+  "case_id": "134",
+  "ber": "05-5",
+  "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+  "actor": "Engineer A",
+  "introduction": "You lead negotiations to sell a small engineering subsidiary to Engineer B.",
+  "decisions": [
+    {
+      "title": "A stalled sale",
+      "context": "B is delaying the deal. Engineer C once showed interest and has since decided against buying.",
+      "role": "http://proethica.org/ontology/case/134#Engineer_A_Chief_Negotiator",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "C Decides Against Buying",
+          "uri": "http://proethica.org/ontology/case/134#Purchase_Interest_Withdrawal"
+        },
+        {
+          "sequence": 3,
+          "label": "B Delays the Negotiations",
+          "uri": "http://proethica.org/ontology/case/134#Negotiation_Stalling"
+        },
+        {
+          "sequence": 4,
+          "label": "A Uses C’s Earlier Interest to Press B",
+          "uri": "http://proethica.org/ontology/case/134#Misleading_Urgency_Statement"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "expressed some initial interest"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4",
+        "DP5"
+      ],
+      "question": "What will you tell B to move the sale forward?",
+      "options": [
+        "Cite the earlier interest and urge B to act quickly without mentioning C’s decision.",
+        "Explain that C considered the purchase and decided against it.",
+        "Ask B for a decision without invoking another buyer."
+      ],
+      "outcome": "A cited another company’s interest and pressed B to move quickly, leaving out C’s decision against buying.",
+      "assessment": "The Board found A’s statement unethical. It gave a misleading impression of current competition for the purchase."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "9344fd179fb2aace6c1a71f5698d630d78bc2a3db3d6498fd378de4beba8f4dd"
+}
