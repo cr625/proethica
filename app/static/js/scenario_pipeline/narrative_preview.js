@@ -1,4 +1,4 @@
-// Preview only. Keep existing pane IDs so graph navigation and old bookmarks work.
+// Keep existing pane IDs so graph navigation and old bookmarks work.
 document.addEventListener('DOMContentLoaded', function () {
     const tabs = document.getElementById('reviewTabs');
     const buttons = new Map();
@@ -15,14 +15,18 @@ document.addEventListener('DOMContentLoaded', function () {
         const selected = view === 'reasoning' ? 'argument-' : view === 'narrative' ? 'moment-' : '';
         const section = key && selected && document.getElementById(selected + key);
         function reveal() {
-            if (section) {
-                const proof = section.querySelector('details');
-                if (proof) proof.open = true;
-                section.focus({preventScroll: true});
-                section.scrollIntoView({block: 'start', behavior: 'instant'});
-            } else {
-                tabs.scrollIntoView({block: 'start', behavior: 'instant'});
-            }
+            if (!section) return;
+            const proof = section.querySelector('details');
+            if (proof) proof.open = true;
+            section.focus({preventScroll: true});
+
+            // Keep the tabs visible when the expanded card fits below them.
+            const top = tabs.getBoundingClientRect().top;
+            const bottom = section.getBoundingClientRect().bottom;
+            if (top >= 0 && bottom <= window.innerHeight) return;
+            const margin = parseFloat(getComputedStyle(tabs).scrollMarginTop);
+            const target = bottom - top + margin <= window.innerHeight ? tabs : section;
+            target.scrollIntoView({block: 'start', behavior: 'instant'});
         }
         if (button.classList.contains('active')) {
             reveal();

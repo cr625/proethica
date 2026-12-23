@@ -113,8 +113,16 @@ def test_combined_reader_requires_a_local_review_and_preserves_other_views(clien
 
     def narrative(perspective, conclusions, *, include_draft):
         calls.append(include_draft)
-        return dict(ber="24-1", opening="Engineer L reviews the plans.", moments=[],
-                    participants=[], arguments={}, open_issues={})
+        return dict(
+            ber="24-1", status="reviewed", opening="Engineer L reviews the plans.",
+            moments=[dict(title="Reviewing the plans", decision="Engineer L must decide whether to sign.",
+                          arguments=["sign"])],
+            participants=[], open_issues={},
+            arguments={"sign": dict(title="Signing the plans", claim="The plans need review.",
+                                    attribution="ProEthica’s analysis", grounds="The review is incomplete.",
+                                    warrant="Signing implies responsibility.", backing="Code provision",
+                                    duty=["Review", "Review_Duty"])},
+        )
 
     monkeypatch.setattr(views, "narrative_preview", narrative)
     monkeypatch.delenv("PROETHICA_NARRATIVE_PREVIEW", raising=False)
@@ -129,7 +137,18 @@ def test_combined_reader_requires_a_local_review_and_preserves_other_views(clien
         isolated.setattr(views, "reviewed_perspective", unexpected_choices)
         assert not page(client, path + "?reader=original").select(".perspective")
         combined = page(client, path)
-    assert combined.select_one("#narrative .case-reading")
+    for pane in ("narrative", "decisionpoints", "questions"):
+        assert combined.select_one(f"#{pane} > .card > .card-header")
+        assert combined.select_one(f"#{pane} > .card > .card-body .synthview, "
+                                   f"#{pane} > .card > .card-body.synthview")
+    assert "Reader preview" not in combined.select_one(".step-info").get_text()
+    # Only a link to a specific decision or argument should switch tabs from the reading pane.
+    assert [a["href"] for a in combined.select('.case-reading a[href^="#"]')] == [
+        "#narrative/1", "#reasoning/sign",
+    ]
+    assert not combined.select('#questions a[href="#narrative"], #questions a[href="#reasoning"]')
+    assert combined.select_one("#moment-1 a")["href"] == "#reasoning/sign"
+    assert combined.select_one("#argument-sign .dp-toulmin-grounds dd").text == "The review is incomplete."
     assert combined.select_one('a[href$="?reader=original#decision-points"]')
     assert calls == [False]
     assert page(client, path + "?reader=combined").select_one("#decisionpoints .case-reading")

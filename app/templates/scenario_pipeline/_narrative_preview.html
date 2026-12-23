@@ -1,33 +1,43 @@
-<article class="case-reading" aria-labelledby="story-heading">
-    <header>
-        <h2 id="story-heading">Narrative &amp; Decisions</h2>
-        <a href="{{ url_for('cases.view_case', id=case.id) }}">Original Case {{ trial.ber }} <i class="bi bi-arrow-up-right"></i></a>
+<article class="card case-reading" aria-labelledby="story-heading">
+    <header class="card-header">
+        <h2 class="h5 mb-0" id="story-heading"><i class="bi bi-book"></i> Narrative
+            <span class="text-nowrap">({{ trial.moments|length }} decision{{ 's' if trial.moments|length != 1 }})</span></h2>
     </header>
-    <p>{{ trial.opening }}</p>
-    {% for moment in trial.moments %}
-    <section class="case-moment" id="moment-{{ loop.index }}" tabindex="-1">
-        <h3><span>{{ loop.index }}</span> {{ moment.title }}</h3>
-        <p>{{ moment.context }}</p>
-        <p><strong>{{ moment.decision }}</strong> {{ moment.outcome }}</p>
-        <nav aria-label="Analysis for decision {{ loop.index }}">
-            {% for key in moment.arguments %}
-            <a href="#reasoning/{{ key }}">{{ trial.arguments[key].title }} <i class="bi bi-arrow-right"></i></a>
-            {% endfor %}
-        </nav>
-    </section>
-    {% endfor %}
-    <details class="case-people">
-        <summary>People and Organizations</summary>
-        <dl>
-            {% for label, role, fragment in trial.participants %}
-            <dt><a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ fragment|urlencode }}"
-                   data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ fragment }}">{{ label }}</a></dt>
-            <dd>{{ role }}</dd>
-            {% endfor %}
-        </dl>
-    </details>
-    <nav class="case-links" aria-label="Related views">
-        <a href="#timeline"><i class="bi bi-clock"></i> Event Timeline</a>
-        <a href="#questions">Questions &amp; Conclusions <i class="bi bi-arrow-right"></i></a>
-    </nav>
+    <div class="card-body synthview">
+        <h3 class="h6">Opening Context</h3>
+        <p class="mb-3 p-3 bg-light rounded border-start border-4 border-success">{{ trial.opening }}</p>
+        {% for moment in trial.moments %}
+        <section class="card case-moment mb-3" id="moment-{{ loop.index }}" tabindex="-1">
+            <h3 class="card-header h6 d-flex align-items-center gap-2 fw-bold mb-0">
+                <span class="badge bg-primary">Decision {{ loop.index }}</span>
+                {{ moment.title }}
+            </h3>
+            <div class="card-body py-2">
+                <p class="mb-2">{{ moment.context }}</p>
+                <p class="mb-2"><strong>{{ moment.decision }}</strong> {{ moment.outcome }}</p>
+                <nav class="d-flex flex-wrap align-items-baseline gap-2 column-gap-3 small mb-1" aria-label="Analysis for decision {{ loop.index }}">
+                    <span class="text-muted fw-semibold"><i class="bi bi-diagram-2"></i> Reasoning</span>
+                    {% for key in moment.arguments %}
+                    <a href="#reasoning/{{ key }}">{{ trial.arguments[key].title }}</a>
+                    {% endfor %}
+                </nav>
+            </div>
+        </section>
+        {% endfor %}
+        <details class="case-people">
+            <summary class="dp-header small">
+                <i class="bi bi-chevron-right dp-chevron"></i>
+                <span><i class="bi bi-people me-1"></i> People and Organizations ({{ trial.participants|length }})</span>
+            </summary>
+            <dl class="dp-body border border-top-0 rounded-bottom mb-0 small">
+                {% for label, role, fragment in trial.participants %}
+                <div class="row g-1 {{ 'mb-2' if not loop.last }}">
+                    <dt class="col-md-4"><a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ fragment|urlencode }}"
+                        data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ fragment }}">{{ label }}</a></dt>
+                    <dd class="col-md-8 mb-0">{{ role }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </details>
+    </div>
 </article>

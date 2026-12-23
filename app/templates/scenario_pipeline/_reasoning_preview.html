@@ -1,47 +1,69 @@
-<article class="case-reading" aria-labelledby="reasoning-heading">
-    <header>
-        <h2 id="reasoning-heading">Ethical Reasoning</h2>
-        <a href="#questions">Questions &amp; Conclusions <i class="bi bi-arrow-right"></i></a>
+{# Use the same Toulmin colors and icons as the shared decision cards.
+   A qualifier can be a complete sentence, so give it room to wrap. #}
+{% set fields = [
+    ('grounds', 'dp-toulmin-grounds', 'bi-file-earmark-text text-primary'),
+    ('warrant', 'dp-toulmin-warrants', 'bi-check-circle text-success'),
+    ('backing', 'dp-toulmin-backing', 'bi-book'),
+    ('qualifier', 'bg-light border-start border-3 border-secondary', 'bi-info-circle text-secondary'),
+    ('rebuttal', 'dp-toulmin-rebuttals', 'bi-x-circle text-danger')
+] %}
+<article class="card case-reading" aria-labelledby="reasoning-heading">
+    <header class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h2 class="h5 mb-0" id="reasoning-heading"><i class="bi bi-diagram-2"></i> Ethical Reasoning
+            <span class="text-nowrap">({{ trial.arguments|length }} argument{{ 's' if trial.arguments|length != 1 }})</span></h2>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?reader=original#decision-points">
+            <i class="bi bi-signpost-split"></i> Original Decision Cards</a>
     </header>
-    {% for moment in trial.moments %}
-    {% set number = loop.index %}
-    {% for key in moment.arguments %}
-    {% set argument = trial.arguments[key] %}
-    <section class="case-argument" id="argument-{{ key }}" tabindex="-1">
-        <div class="case-attribution">
-            <a href="#narrative/{{ number }}">Decision {{ number }}</a>
-            <span>{{ argument.attribution }}</span>
-        </div>
-        <h3>{{ argument.title }}</h3>
-        <p><span class="claim-label">Claim</span>{{ argument.claim }}</p>
-        <details>
-            <summary>Toulmin Argument</summary>
-            <dl>
-                {% for field in ['grounds', 'warrant', 'backing', 'qualifier', 'rebuttal'] if argument[field] %}
-                <dt>{{ field|capitalize }}</dt>
-                <dd>{{ argument[field] }}</dd>
-                {% endfor %}
-            </dl>
-            {% if argument.note %}<p class="case-limits">{{ argument.note }}</p>{% endif %}
-            <nav aria-label="Sources for {{ argument.title }}">
-                <a href="#{{ argument.reference }}">{{ 'Code Provisions' if argument.reference == 'provisions' else 'Board Precedents' }}</a>
-                <a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ argument.duty[1]|urlencode }}"
-                   data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ argument.duty[1] }}">{{ argument.duty[0] }} <i class="bi bi-arrow-up-right"></i></a>
-            </nav>
+    <div class="card-body synthview">
+        {% for moment in trial.moments %}
+        {% set number = loop.index %}
+        {% for key in moment.arguments %}
+        {% set argument = trial.arguments[key] %}
+        <section class="card case-argument mb-3" id="argument-{{ key }}" tabindex="-1">
+            <div class="card-header case-attribution d-flex flex-wrap align-items-center gap-2">
+                <a class="badge bg-primary text-decoration-none" href="#narrative/{{ number }}" title="Return to Decision {{ number }} in Narrative">
+                    Decision {{ number }}</a>
+                <h3 class="h6 fw-bold mb-0">{{ argument.title }}</h3>
+                <span class="small text-muted ms-md-auto">{{ argument.attribution }}</span>
+            </div>
+            <div class="card-body py-2">
+                <div class="dp-toulmin-card dp-toulmin-claim">
+                    <strong><i class="bi bi-flag me-1"></i> Claim</strong>
+                    <p class="mb-0 mt-1">{{ argument.claim }}</p>
+                </div>
+                <details>
+                    <summary class="dp-header small">
+                        <i class="bi bi-chevron-right dp-chevron"></i> Toulmin Argument
+                    </summary>
+                    <div class="dp-body border border-top-0 rounded-bottom">
+                        <dl class="mb-0">
+                            {% for field, style, icon in fields if argument[field] %}
+                            <div class="dp-toulmin-card {{ style }}">
+                                <dt><i class="bi {{ icon }} me-1"></i> {{ field|capitalize }}</dt>
+                                <dd class="mb-0 mt-1">{{ argument[field] }}</dd>
+                            </div>
+                            {% endfor %}
+                        </dl>
+                        {% if argument.note %}<p class="small mb-2"><i class="bi bi-info-circle me-1"></i> {{ argument.note }}</p>{% endif %}
+                        <a class="small" href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ argument.duty[1]|urlencode }}"
+                           data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ argument.duty[1] }}">{{ argument.duty[0] }} <i class="bi bi-box-arrow-up-right"></i></a>
+                    </div>
+                </details>
+            </div>
+        </section>
+        {% endfor %}
+        {% endfor %}
+        {% if trial.open_issues %}
+        <details class="case-open">
+            <summary class="dp-header small">
+                <i class="bi bi-chevron-right dp-chevron"></i> What the Board Left Open ({{ trial.open_issues|length }})
+            </summary>
+            <div class="dp-body border border-top-0 rounded-bottom">
+                <ul class="small mb-0 ps-3">
+                    {% for issue in trial.open_issues.values() %}<li>{{ issue }}</li>{% endfor %}
+                </ul>
+            </div>
         </details>
-    </section>
-    {% endfor %}
-    {% endfor %}
-    {% if trial.open_issues %}
-    <details class="case-open">
-        <summary>What the Board Left Open</summary>
-        <ul>
-        {% for issue in trial.open_issues.values() %}<li>{{ issue }}</li>{% endfor %}
-        </ul>
-    </details>
-    {% endif %}
-    <nav class="case-links" aria-label="Related views">
-        <a href="#narrative"><i class="bi bi-arrow-left"></i> Narrative &amp; Decisions</a>
-        <a href="{{ request.path }}?reader=original#decision-points">Compare the Original Decision Cards</a>
-    </nav>
+        {% endif %}
+    </div>
 </article>

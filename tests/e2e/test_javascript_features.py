@@ -41,17 +41,20 @@ class TestStep4FullViewTabs:
         page.goto(f"{base_url}/scenario_pipeline/case/{CASE_ID}/step4/review")
         page.locator("#entities-tab-badge:not(:empty)").wait_for()
         assert page.locator("#reviewTabs .badge").count() == 8
+        combined = page.locator("#narrative .case-reading").count() > 0
         for tab, rows in {
             "provisions": "#provisions .provision-card",
             "precedents": "#precedents .precedent-item",
             "questions": "#questions .qc-board-question",
-            "decision-points": "#decisionpoints .dp-card",
+            "decision-points": "#decisionpoints .case-argument" if combined else "#decisionpoints .dp-card",
             "timeline": "#timeline .tl-compact-node",
-            "narrative": "#narrative .synthview .mb-4 > [id] strong .char-mention",
+            "narrative": ("#narrative .case-moment" if combined else
+                          "#narrative .synthview .mb-4 > [id] strong .char-mention"),
         }.items():
             badge = page.locator(f"#{tab}-tab .badge")
             assert badge.text_content() == str(page.locator(rows).count()), tab
 
+        page.locator("#fullgraph-tab").click()
         entities = page.locator("#entities-tab-badge")
         assert page.locator("#d3-node-count").text_content().startswith(
             f"Showing {entities.text_content()} of "
@@ -73,6 +76,29 @@ class TestStep4FullViewTabs:
         assert flow.text_content() == str(initial)
         page.locator('label[for="show-entities"]').click()
         assert page.locator("#flow-node-count").text_content().startswith(f"{flow.text_content()} node")
+
+    def test_decision_links_use_review_tabs(self, page, base_url):
+        page.goto(f"{base_url}/scenario_pipeline/case/{CASE_ID}/step4/review#narrative")
+        if not page.locator("#narrative .case-reading").count():
+            pytest.skip("The combined reader is disabled on this server")
+
+        link = page.locator("#moment-1 a").first
+        key = link.get_attribute("href").split("/")[1]
+        link.click()
+        argument = page.locator(f"#argument-{key}")
+        argument.locator("details[open] dd").first.wait_for()
+        assert page.locator("#decision-points-tab.active").is_visible()
+        argument.locator('a[href="#narrative/1"]').click()
+        page.locator("#narrative.active #moment-1:focus").wait_for()
+        assert page.locator("#narrative-tab.active").is_visible()
+
+        page.locator("#questions-tab").click()
+        page.locator("#questions.active").wait_for()
+        assert page.url.endswith("#questions")
+        page.locator("#decision-points-tab").click()
+        page.locator("#decisionpoints.active").wait_for()
+        assert page.url.endswith("#reasoning")
+        assert argument.locator("details[open]").is_visible()
 
     def test_tab_switching(self, page, base_url):
         page.goto(

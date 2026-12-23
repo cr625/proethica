@@ -4,14 +4,14 @@
 {% block step_title %}Full View{% endblock %}
 {% block step_header %}Step 4: Full View{% endblock %}
 {% block step_subtitle %}Entities, provisions, decisions, and narrative{% endblock %}
-{% block step_info %}{% if trial %}Case {{ trial.ber }} · Reader preview{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block step_info %}{{ super() }}{% if trial %} · Case {{ trial.ber }}{% if trial.status == 'draft' %} · Reader preview{% endif %}{% endif %}{% endblock %}
 
 {% block step_styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ontology-labels.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/step4-review.css', v='reader-decisions') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/synthesis_views.css') }}">
 {% if trial %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/narrative_preview.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/narrative_preview.css', v='review-tabs') }}">
 {% endif %}
 {% if print_mode %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/step4_review.css') }}">
@@ -141,12 +141,6 @@
     </div>
     <div class="tab-pane fade" id="questions" role="tabpanel">
         {% include 'scenario_pipeline/_review_tab_questions.html' %}
-        {% if trial %}
-        <nav class="case-links" aria-label="Related views">
-            <a href="#narrative">Read the Narrative</a>
-            <a href="#reasoning">Explore the Reasoning <i class="bi bi-arrow-right"></i></a>
-        </nav>
-        {% endif %}
     </div>
     <div class="tab-pane fade" id="decisionpoints" role="tabpanel">
         {% if trial %}
@@ -220,7 +214,7 @@ window.ENTITY_LOOKUP = {
 <script src="{{ url_for('static', filename='js/synthesis_views.js', v='case-links') }}"></script>
 <!-- Tab Hash Activation -->
 {% if trial %}
-<script src="{{ url_for('static', filename='js/scenario_pipeline/narrative_preview.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scenario_pipeline/narrative_preview.js', v='review-tabs') }}"></script>
 {% else %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
