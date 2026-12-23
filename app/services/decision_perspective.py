@@ -2,23 +2,59 @@
 import hashlib
 import json
 import logging
+from functools import lru_cache
 from pathlib import Path
 
 _DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "reviews" / "decision-perspective"
 log = logging.getLogger(__name__)
 
 
-def narrative_preview(perspective, conclusions, *, include_draft=False):
+def _questions_sha256(indexed):
+    questions = {key: " ".join(dp["decision_question"].split()) for key, dp in indexed.items()}
+    return hashlib.sha256(json.dumps(questions, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def _reviewed_sources(directory):
+    """Index the opinion fingerprints from the original narrative review."""
+    sources = {}
+    for path in directory.glob("*.json"):
+        for key, record in json.loads(path.read_text(encoding="utf-8")).items():
+            # An opinion can have separate narrative and argument reviews.
+            digest = record["source_sha256"]
+            if sources.setdefault(key, digest) != digest:
+                sources[key] = None
+    return sources
+
+
+def narrative_context(case_id, ber, decisions):
+    """Match the original decisions to the opinion reviewed for this case."""
+    if not decisions or not ber:
+        return None
+    key = str(case_id)
+    try:
+        source = _reviewed_sources(_DIRECTORY.parent / "narratives").get(key)
+        indexed = {dp["focus_id"]: dp for dp in decisions}
+        if not source or len(indexed) != len(decisions):
+            return None
+        return dict(case_id=key, ber=ber, source_sha256=source,
+                    questions_sha256=_questions_sha256(indexed), decision_ids=list(indexed))
+    except (KeyError, AttributeError, OSError, TypeError, ValueError):
+        log.exception("Cannot check narrative source for case %s", case_id)
+        return None
+
+
+def narrative_preview(review, conclusions, *, include_draft=False):
     """Use the combined reader only for a matching review and Board record."""
-    if not perspective or not conclusions:
+    if not review or not conclusions:
         return None
     try:
-        path = _DIRECTORY.parent / "narrative" / f"{int(perspective['case_id'])}.json"
+        path = _DIRECTORY.parent / "narrative" / f"{int(review['case_id'])}.json"
         trial = json.loads(path.read_text(encoding="utf-8"))
         if trial.get('status') != 'reviewed' and not include_draft:
             return None
         for key in ("case_id", "ber", "source_sha256", "questions_sha256"):
-            if trial[key] != perspective[key]:
+            if trial[key] != review[key]:
                 return None
         digest = hashlib.sha256("\n".join(conclusions).encode()).hexdigest()
         if trial["conclusion_sha256"] != digest:
@@ -27,12 +63,9 @@ def narrative_preview(perspective, conclusions, *, include_draft=False):
         arguments = trial["arguments"]
         if not moments or sorted(k for item in moments for k in item["arguments"]) != sorted(arguments):
             return None
-        groups = list(perspective["decisions"])
-        if perspective.get("other_perspective"):
-            groups.append(perspective["other_perspective"])
         refs = [dp for arg in arguments.values() for dp in arg["analyses"]]
         refs.extend(trial["open_issues"])
-        if sorted(refs) != sorted(dp for group in groups for dp in group["links"]):
+        if sorted(refs) != sorted(review["decision_ids"]):
             return None
         return trial
     except FileNotFoundError:
@@ -56,11 +89,7 @@ def reviewed_perspective(case_id, decisions):
         if data["status"] != "reviewed" or data["case_id"] != str(case_id):
             return None
         indexed = {dp["focus_id"]: dp for dp in decisions}
-        questions = {key: " ".join(dp["decision_question"].split()) for key, dp in indexed.items()}
-        fingerprint = hashlib.sha256(
-            json.dumps(questions, sort_keys=True, ensure_ascii=False).encode()
-        ).hexdigest()
-        if data["questions_sha256"] != fingerprint or not data["decisions"]:
+        if data["questions_sha256"] != _questions_sha256(indexed) or not data["decisions"]:
             return None
 
         groups = list(data["decisions"])

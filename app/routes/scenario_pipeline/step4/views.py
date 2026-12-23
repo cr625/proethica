@@ -15,7 +15,7 @@ from flask import render_template, request, jsonify, redirect, url_for, session 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.services.step4_synthesis.precedents import CITATION_TREATMENTS
 from app.services.step4_synthesis.qc_refs import is_board_record
-from app.services.decision_perspective import narrative_preview, reviewed_perspective
+from app.services.decision_perspective import narrative_context, narrative_preview, reviewed_perspective
 from app.services.pipeline_status_service import PipelineStatusService
 from app.utils.environment_auth import auth_optional
 
@@ -613,9 +613,7 @@ def register_view_routes(bp):
                 'rich_analysis': rich_analysis,
                 'decision_points': decision_points_data,
                 'synth_views': synth_views,
-                'perspective': None if validation_study_mode else reviewed_perspective(
-                    case_id, synth_views.get('decisions', {}).get('decisions', [])
-                ),
+                'perspective': None,
                 'board_link_groups': board_links(case_id, synth_views.get('qc')),
                 'narrative_data': _load_narrative_for_review(case_id),
                 'temporal_timeline': _load_temporal_timeline(case_id, decision_points_data),
@@ -631,12 +629,15 @@ def register_view_routes(bp):
             context['print_preset'] = request.args.get('preset', 'column')
             # Apply checked cases locally. Drafts still need an explicit preview link.
             reader = request.args.get('reader')
-            if (reader in (None, 'combined')
-                    and not validation_study_mode and not context['print_mode']
-                    and (current_app.config.get('ENVIRONMENT') == 'development'
-                         or os.environ.get('PROETHICA_NARRATIVE_PREVIEW') == '1')):
+            local_reader = (current_app.config.get('ENVIRONMENT') == 'development'
+                            or os.environ.get('PROETHICA_NARRATIVE_PREVIEW') == '1')
+            decisions = synth_views.get('decisions', {}).get('decisions', [])
+            if not validation_study_mode and (context['print_mode'] or not local_reader):
+                context['perspective'] = reviewed_perspective(case_id, decisions)
+            elif not validation_study_mode and reader in (None, 'combined'):
+                review = narrative_context(case_id, (case.doc_metadata or {}).get('case_number'), decisions)
                 context['trial'] = narrative_preview(
-                    context['perspective'], (synth_views.get('narrative') or {}).get('board_deliberation'),
+                    review, (synth_views.get('narrative') or {}).get('board_deliberation'),
                     include_draft=reader == 'combined',
                 )
 

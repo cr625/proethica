@@ -7,13 +7,51 @@ from flask import Flask, render_template
 from app.services import decision_perspective as service
 
 
+def test_narrative_without_a_practice_questionnaire(tmp_path, monkeypatch):
+    practice = tmp_path / 'decision-perspective'
+    monkeypatch.setattr(service, '_DIRECTORY', practice)
+    for folder in (practice, tmp_path / 'narratives', tmp_path / 'narrative'):
+        folder.mkdir()
+    (tmp_path / 'narratives/batch-12.json').write_text(json.dumps({'135': {'source_sha256': 'src'}}))
+    (tmp_path / 'narratives/initial-15.json').write_text(json.dumps({
+        '135': {'source_sha256': 'src'}, '136': {'source_sha256': 'other'},
+    }))
+    (tmp_path / 'narratives/batch-14.json').write_text(json.dumps({'136': {'source_sha256': 'conflict'}}))
+    original = [dict(focus_id='DP1', decision_question='First  question?')]
+    trial = dict(case_id='135', ber='1-2', source_sha256='src', status='reviewed',
+                 questions_sha256=hashlib.sha256(b'{"DP1": "First question?"}').hexdigest(),
+                 conclusion_sha256=hashlib.sha256(b'Board').hexdigest(),
+                 moments=[dict(arguments=['one'])], arguments={'one': dict(analyses=['DP1'])},
+                 open_issues={})
+    path = tmp_path / 'narrative/135.json'
+    path.write_text(json.dumps(trial))
+
+    def render(decisions=original, ber='1-2', board='Board'):
+        context = service.narrative_context(135, ber, decisions)
+        return service.narrative_preview(context, [board])
+
+    assert render() == trial
+    assert render(original * 2) is None
+    assert render([]) is None
+    assert render([dict(original[0], decision_question='Changed')]) is None
+    assert render(ber='1-3') is None
+    assert render(board='Changed') is None
+    assert service.narrative_context(136, '1-2', original) is None
+    for change in (dict(source_sha256='other'), dict(open_issues={'DP1': 'duplicate'})):
+        path.write_text(json.dumps(dict(trial, **change)))
+        assert render() is None
+    path.write_text(json.dumps(trial))
+    (practice / '135.json').write_text('{"status": "draft"}')
+    assert render() == trial
+
+
 def test_narrative_preview_requires_matching_review_and_board_text(tmp_path, monkeypatch):
     monkeypatch.setattr(service, '_DIRECTORY', tmp_path / 'decision-perspective')
     root = tmp_path / 'narrative'
     root.mkdir()
     board = ['First finding', 'Second finding']
     review = dict(case_id='111', ber='15-2', source_sha256='source', questions_sha256='questions',
-                  decisions=[dict(links=['DP1', 'DP2'])], other_perspective=dict(links=['DP3']))
+                  decision_ids=['DP1', 'DP2', 'DP3'])
     trial = dict(review, conclusion_sha256=hashlib.sha256('\n'.join(board).encode()).hexdigest(),
                  moments=[dict(arguments=['a', 'b'])],
                  arguments={'a': dict(analyses=['DP1']), 'b': dict(analyses=['DP2'])},

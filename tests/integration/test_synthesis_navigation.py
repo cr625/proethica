@@ -122,7 +122,13 @@ def test_combined_reader_requires_a_local_review_and_preserves_other_views(clien
     assert not page(client, path + "?reader=combined").select(".case-reading")
     assert not calls
     monkeypatch.setitem(client.application.config, "ENVIRONMENT", "development")
-    combined = page(client, path)
+    with monkeypatch.context() as isolated:
+        def unexpected_choices(*args):
+            raise AssertionError("The local reader must be independent of the earlier choices")
+
+        isolated.setattr(views, "reviewed_perspective", unexpected_choices)
+        assert not page(client, path + "?reader=original").select(".perspective")
+        combined = page(client, path)
     assert combined.select_one("#narrative .case-reading")
     assert combined.select_one('a[href$="?reader=original#decision-points"]')
     assert calls == [False]

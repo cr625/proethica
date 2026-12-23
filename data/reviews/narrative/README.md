@@ -8,6 +8,6 @@ The `analyses` lists and `open_issues` account for each original decision identi
 
 ## Local review
 
-Compare the original opinion, Board record and prior arguments for each case. Check role and duty links against the ontology for that case. Test the draft with `?reader=combined#narrative` before marking the case `reviewed`. ProEthica checks the case identification, stored source and decision fingerprints, Board conclusions and coverage of the earlier decisions. A mismatch leaves the original reader available.
+Compare the original opinion, Board record and prior arguments for each case. Check role and duty links against the ontology for that case. Test the draft with `?reader=combined#narrative` before marking the case `reviewed`. The reader checks the case number and the checksum of the opinion recorded in the earlier review against the new review. It also checks the original decision identifiers and questions and the Board conclusions. If any check fails, the reader shows the original decision cards and their Toulmin arguments. The local reader uses the same checks for every case and does not present the earlier multiple-choice exercise.
 
 Reviewed records appear by default in development or when the local preview flag is enabled. Drafts require the explicit preview link. Print mode and the validation study use their existing views.
