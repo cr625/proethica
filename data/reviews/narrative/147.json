@@ -1,0 +1,78 @@
+{
+  "case_id": "147",
+  "ber": "97-11",
+  "source_sha256": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+  "questions_sha256": "fed1e8bea040d97ad0fccee82ec1bb4baa26e44b98441d46da4bc53213b7d273",
+  "conclusion_sha256": "63f33e06437f1e91ecd6578860eef345076564e59140be9a7a0c359cb67f6484",
+  "opening": "Engineer A prepares plans, specifications and a Critical Path Method schedule for Client B’s manufacturing facility. During the engagement, the state engineering board contacts Engineer A about an ethics complaint by Client C alleging a lack of competence on another project involving similar services.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer performing the design and scheduling work",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Client B",
+      "Client on the manufacturing project",
+      "Client_B_Client"
+    ],
+    [
+      "Client C",
+      "Client who filed the complaint about a separate project",
+      "Client_C_Complainant_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Considering advance notice",
+      "context": "The complaint concerns work similar to the services for Client B. The record contains no ruling on the allegation.",
+      "decision": "Engineer A must decide whether to volunteer information about the pending complaint to Client B.",
+      "outcome": "Engineer A sees no need to report it. Client B learns of it through another party, expresses concern and says Engineer A should have given notice.",
+      "arguments": [
+        "report",
+        "background"
+      ]
+    }
+  ],
+  "arguments": {
+    "report": {
+      "title": "No automatic duty to report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it ethical for Engineer A to withhold notice of this complaint from Client B.",
+      "grounds": "Client C alleged incompetence on similar work. The state board had contacted Engineer A about the complaint.",
+      "warrant": "A pending allegation establishes no deficiency in the engineer’s qualifications. Similarity of the work alone does not make silence about the allegation deceptive.",
+      "backing": "The Board applies II.3.a and III.3.a by considering whether the omission misled the client.",
+      "reference": "provisions",
+      "duty": [
+        "Honesty toward Client B",
+        "Honesty_toward_Client_B"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    },
+    "background": {
+      "title": "Prudence of limited notice",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should have weighed giving Client B limited, impartial background information in light of the nature and seriousness of the charge.",
+      "grounds": "The complaint concerned similar services and eventually reached Client B through a third party.",
+      "warrant": "Advance information could help the client respond to questions without prejudging the complaint.",
+      "backing": "The Board draws on faithful service to the client and the importance of objectivity under II.3.a.",
+      "reference": "provisions",
+      "duty": [
+        "Faithful service",
+        "Engineer_A_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "What disclosure a complaint about Client B’s own project might require.",
+    "DP5": "How an actual finding of incompetence would affect disclosure.",
+    "DP6": "How to answer a direct question about pending complaints."
+  },
+  "status": "reviewed"
+}

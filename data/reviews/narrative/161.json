@@ -1,0 +1,115 @@
+{
+  "case_id": "161",
+  "ber": "71-2",
+  "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+  "questions_sha256": "157e1cb8961c2332838c811ea784c2c05e1258d3b244e91e8158cc8270daf1b0",
+  "conclusion_sha256": "eb72cf86d8c2b67452f59ac1ed1f441524a17fbd646e3915cbc17061a38b3216",
+  "opening": "A government agency invites 15 engineering firms to describe their interest and capabilities for a highly specialized project. Eight respond. The firm of Engineer X, a recognized expert capable of performing the entire assignment, was outside the original group.",
+  "participants": [
+    [
+      "Firm A",
+      "One of two respondents relying on Engineer X",
+      "Firm_A_Consultant_Engineer"
+    ],
+    [
+      "Firm B",
+      "Other respondent proposing the same specialist",
+      "FirmBConsultantEngineer_1"
+    ],
+    [
+      "Government agency",
+      "Client seeking specialized services",
+      "Government_Agency_Client"
+    ],
+    [
+      "Engineer X",
+      "Specialist and principal of an independent firm",
+      "Engineer_X_Consultant_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Offering to lead the work",
+      "context": "Firms A and B have each arranged to use Engineer X. Each firm’s own services would be nominal.",
+      "decision": "The engineers at each firm must decide whether to seek the prime contract or recommend direct contact with Engineer X.",
+      "outcome": "Both firms offer to serve as prime and identify Engineer X as the source of the specialized expertise.",
+      "arguments": [
+        "prime"
+      ]
+    },
+    {
+      "title": "Looking beyond the respondents",
+      "context": "The agency concludes that neither firm would make a substantial contribution.",
+      "decision": "The engineers directing the selection must decide whether to approach Engineer X directly.",
+      "outcome": "The agency describes the two proposals to Engineer X and asks about taking the contract directly.",
+      "arguments": [
+        "agency"
+      ]
+    },
+    {
+      "title": "Responding to the invitation",
+      "context": "Engineer X could perform all the work but already has arrangements with the two firms.",
+      "decision": "Engineer X must decide whether to accept the prime role independently.",
+      "outcome": "Engineer X submits qualifications without making a definite commitment.",
+      "arguments": [
+        "accept"
+      ]
+    }
+  ],
+  "arguments": {
+    "prime": {
+      "title": "The offers by Firms A and B",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found both offers unethical. The responsible engineers should have recommended direct contact with Engineer X.",
+      "grounds": "Engineer X would supply the entire technical contribution. The firms would provide little beyond contract administration.",
+      "warrant": "A prime professional should contribute substantial services. Merely arranging access to the only technical contributor amounts to brokerage.",
+      "backing": "The Board interprets former Section 6 on qualifications and specialist assistance together and applies it to the individuals directing each firm.",
+      "reference": "provisions",
+      "duty": [
+        "Competence for a prime contract",
+        "Competence_in_Prime_Contract_Acceptance"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP3"
+      ],
+      "rebuttal": "Using a specialist would be appropriate with a substantial contribution from the prime. Location and local knowledge could count toward that contribution."
+    },
+    "agency": {
+      "title": "Direct contact by the agency",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board approved approaching Engineer X directly.",
+      "grounds": "Two respondents identified the same qualified specialist. The agency had made no commitment to either respondent.",
+      "warrant": "An invitation to express interest gives no entitlement to the work. A referral alone creates no obligation to use an intermediary.",
+      "backing": "The Board applies the Code to the engineers who decide or effectively recommend the agency’s course. Participation in the initial inquiry gave neither firm a commitment under former Section 11(a).",
+      "reference": "provisions",
+      "duty": [
+        "Responsibility for agency decisions",
+        "Individual_Accountability_Despite_Business_Form"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "accept": {
+      "title": "Possible acceptance by Engineer X",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer X or the firm could ethically accept a direct contract on these facts.",
+      "grounds": "The work was wholly within the specialist’s expertise, and neither competing firm had secured a commitment.",
+      "warrant": "A direct engagement cannot displace a selected engineer where the client has taken no definite step toward retaining one.",
+      "backing": "Cases 62-10 and 62-18 explain when former Section 11(a) on supplanting applies.",
+      "reference": "precedents",
+      "duty": [
+        "Limits on supplanting",
+        "Engineer_X_Supplanting_Bar"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "qualifier": "The Board also advises Engineer X to consider whether acceptance would violate any arrangement with either firm."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

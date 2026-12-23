@@ -1,0 +1,72 @@
+{
+  "case_id": "157",
+  "ber": "82-5",
+  "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+  "questions_sha256": "2550aa1f71f91bfe80d7c479046080e00b1457435653725ecdeabd5b3a0e71f0",
+  "conclusion_sha256": "cd424eec0d01c6c6c53eb9ba964e9b4c9430bcc18cd9ae1c7ce6d750692edbfe",
+  "opening": "Engineer A reviews subcontractors’ plans for a company with substantial defense work. In memoranda to management, Engineer A urges rejection and correction of submissions believed to be deficient, including a redesign to address alleged excessive cost and delay.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer reviewing subcontractor submissions",
+      "Engineer_A_Review_Engineer"
+    ],
+    [
+      "Employer",
+      "Industrial company whose management rejects the recommendations",
+      "Industrial_Company_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Continuing the disagreement",
+      "context": "Management rejects the recommendations. After further memoranda, management adds a critical note to Engineer A’s personnel file and imposes three months of probation, warning of termination if performance fails to improve.",
+      "decision": "Engineer A must decide whether to continue seeking a change in company policy and whether to report the concern to a proper authority.",
+      "outcome": "Engineer A continues to press for compliance with the specifications as the engineer understands them and seeks ethical review. The record reports no outside complaint or termination.",
+      "arguments": [
+        "right",
+        "duty"
+      ]
+    }
+  ],
+  "arguments": {
+    "right": {
+      "title": "Freedom to pursue the concern",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board recognizes Engineer A’s ethical right to press for change or report the concern as a matter of conscience.",
+      "grounds": "The dispute involves possible waste of defense funds and has continued despite management’s rejection and employment consequences.",
+      "warrant": "Substantial public expenditures implicate public welfare. Management’s refusal alone cannot settle whether an engineer should continue raising that concern.",
+      "backing": "The Board distinguishes the commercial design dispute in Case 61-10 and discusses the public welfare interest under III.2.b.",
+      "reference": "provisions",
+      "duty": [
+        "Conscience in whistleblowing",
+        "Personal_Conscience_in_Whistleblowing"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ]
+    },
+    "duty": {
+      "title": "Limits of the obligation",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no ethical obligation to pursue either course here.",
+      "grounds": "Engineer A challenges cost, delay and the adequacy of plans without alleging danger to health or safety.",
+      "warrant": "A public interest in spending alone does not establish the kind of danger that the Board identifies as grounds for compulsory reporting and withdrawal.",
+      "backing": "The Board reads II.1.a and III.2.b in light of the distinction between a spending dispute and danger to the public.",
+      "reference": "provisions",
+      "duty": [
+        "Conditions for withdrawal",
+        "Engineer_A_Conditional_Withdrawal_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer A should withhold a certification.",
+    "DP5": "Whether management acted properly in placing Engineer A on probation."
+  },
+  "status": "reviewed"
+}

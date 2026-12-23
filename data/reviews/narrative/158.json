@@ -1,0 +1,72 @@
+{
+  "case_id": "158",
+  "ber": "85-3",
+  "source_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+  "questions_sha256": "00f582e0146f2395444e76f66b140337b3dfbbe0c18db217beea9302c8e1e2a1",
+  "conclusion_sha256": "827f331085730c6132bcf62eb75ecd70b4705dffadbec735b0d3ae82ed5ab749",
+  "opening": "A county ordinance requires the county surveyor to hold a P.E. license. The first appointee lacks that license and cannot continue. The commissioners select Engineer A, a licensed professional engineer whose education and experience are entirely in chemical engineering.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer selected for the surveyor position",
+      "Engineer_A_County_Surveyor"
+    ],
+    [
+      "County commissioners",
+      "Officials who make the appointment",
+      "County_Commissioners_Appointing_Body"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Assessing the oversight role",
+      "context": "The county surveyor oversees surveying reports and highway improvements. The position does not involve preparing engineering or surveying documents.",
+      "decision": "Engineer A must decide whether a background in chemical engineering qualifies an engineer to take responsibility for that oversight.",
+      "outcome": "Engineer A accepts the position.",
+      "arguments": [
+        "accept",
+        "staff"
+      ]
+    }
+  ],
+  "arguments": {
+    "accept": {
+      "title": "Competence for the appointment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer A to accept the position.",
+      "grounds": "Engineer A met the stated P.E. requirement but lacked relevant training or experience in surveying and highway improvements.",
+      "warrant": "Protecting the public through oversight requires judgment specific to the work being overseen. A general license alone cannot establish that capacity.",
+      "backing": "Sections II.2 and II.2.a require competence in the particular fields involved.",
+      "reference": "provisions",
+      "duty": [
+        "Competence for the appointment",
+        "Engineer_A_Competence_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ],
+      "qualifier": "The Board addresses the Code and expressly declines to interpret state registration laws."
+    },
+    "staff": {
+      "title": "Relying on specialists",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board rejected the suggestion that qualified staff preparing or approving the documents would resolve the problem.",
+      "grounds": "The surveyor would retain responsibility for overseeing the work even if others prepared the documents.",
+      "warrant": "Delegating preparation leaves the surveyor responsible for judgments that require substantive knowledge of the field.",
+      "backing": "The Board reads the coordination provision in II.2.c together with the competence limits in II.2 and II.2.a.",
+      "reference": "provisions",
+      "duty": [
+        "Qualified oversight",
+        "Engineer_A_Qualified_Oversight_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How to assess the commissioners’ own selection process."
+  },
+  "status": "reviewed"
+}

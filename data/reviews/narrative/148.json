@@ -1,0 +1,73 @@
+{
+  "case_id": "148",
+  "ber": "03-6",
+  "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+  "questions_sha256": "2ffa617da8a1fe8f6647df8f69c0c958d2f553d55ea0d0e7cf0947980a90a4df",
+  "conclusion_sha256": "36bb61c9cf6b0688748a171fc6a0101e65ff46854382f134dd342b1ba8ec1401",
+  "opening": "Engineer F applies for an engineering position after owning a fire sprinkler contracting firm. The contractor’s license was revoked because Engineer F allowed an unrelated, unlicensed individual to use its number on another project. The engineering license has never been suspended or revoked.",
+  "participants": [
+    [
+      "Engineer F",
+      "Engineer applying for employment",
+      "Engineer_F_Professional_Engineer_Applicant"
+    ],
+    [
+      "Engineering firm",
+      "Prospective employer asking about discipline",
+      "Engineering_Firm_Prospective_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Answering the licensing question",
+      "context": "The application asks about discipline in professional engineering or suspension or revocation of a license.",
+      "decision": "Engineer F must decide whether to include the contractor’s license revocation in the answer.",
+      "outcome": "Engineer F answers no. The firm later learns of the revocation. The employment outcome is unknown.",
+      "arguments": [
+        "report",
+        "safety"
+      ]
+    }
+  ],
+  "arguments": {
+    "report": {
+      "title": "Disclosure on the application",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer F had to report the revocation on the application.",
+      "grounds": "The contractor’s license was revoked for established misconduct. The engineering license remained unaffected.",
+      "warrant": "An employer assessing integrity and credibility has a material interest in an adjudicated violation even when it concerns a different license.",
+      "backing": "Sections II.5, III.1 and III.3.a address honesty and material omissions. The Board distinguishes the pending allegation in Case 97-11.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure of discipline",
+        "Engineer_F_Disciplinary_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP5"
+      ],
+      "rebuttal": "The Board rejected the argument that a narrow reading limited to engineering discipline could excuse the omission."
+    },
+    "safety": {
+      "title": "Relevance of the contracting work",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board considered the fire protection context particularly relevant to the employer’s assessment.",
+      "grounds": "The violation involved use of a license number from a fire sprinkler contracting business.",
+      "warrant": "Responsibility for public welfare extends to work engineers perform in other capacities. Conduct affecting safeguards in such work bears on professional trust.",
+      "backing": "The Board invokes Fundamental Canon I.1 and the broader concern for professional integrity in Case 75-5.",
+      "reference": "provisions",
+      "duty": [
+        "Public safety across professional roles",
+        "Engineer_F_Public_Safety_Paramount_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "What action the firm should take after learning about the revocation."
+  },
+  "status": "reviewed"
+}

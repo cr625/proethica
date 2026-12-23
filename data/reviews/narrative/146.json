@@ -1,0 +1,72 @@
+{
+  "case_id": "146",
+  "ber": "19-1",
+  "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+  "questions_sha256": "498d82964468cb7a96e4046aadf764618695cefd8781cafd0c543126782c6f74",
+  "conclusion_sha256": "59e2babdd59b9aca07c5fa9c7462a35e528aad89e3a7fddd62a69ab69a04f165",
+  "opening": "Engineer A specializes in air pollution control and emissions permitting, holds licenses in four states and has practiced successfully for 25 years. Engineer A has kept his autism private from employers, including the firm where he has worked for five years.",
+  "participants": [
+    [
+      "Engineer A",
+      "Professional engineer considering self-advocacy",
+      "Engineer_A_Professional_Engineer"
+    ],
+    [
+      "Current employer",
+      "Employer with whom Engineer A is considering sharing personal information",
+      "Current_Employer_of_Engineer_A"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Considering disclosure",
+      "context": "After hearing a conference speaker discuss self-advocacy, Engineer A would like to speak openly about his autism. He worries about possible bias and wonders whether keeping the information private was deceptive.",
+      "decision": "Engineer A must decide whether to share this information with his employer.",
+      "outcome": "The case reports his deliberation and leaves his choice open.",
+      "arguments": [
+        "privacy",
+        "deception"
+      ]
+    }
+  ],
+  "arguments": {
+    "privacy": {
+      "title": "A personal choice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board leaves disclosure entirely to Engineer A. He is free to advocate for himself or keep the information private.",
+      "grounds": "Engineer A has a sustained record of successful practice and is weighing openness against concern about possible career consequences.",
+      "warrant": "Respect for privacy allows the individual to choose whether to share personal information that has little if any apparent bearing on professional performance.",
+      "backing": "The Board reads I.5 in light of personal privacy and highlights the duty of dignity, fairness and nondiscrimination in III.1.f.",
+      "reference": "provisions",
+      "duty": [
+        "Personal privacy",
+        "Personal_Privacy_of_Engineer_A"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "deception": {
+      "title": "The meaning of deception",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no deception in the earlier nondisclosure.",
+      "grounds": "The record shows competent practice and no attempt to conceal professional conduct.",
+      "warrant": "Extending the prohibition on deception to private information in these circumstances would exceed its purpose.",
+      "backing": "The Board distinguishes I.5 as applied here from Case 03-6, which concerned a revoked contractor’s license and professional conduct.",
+      "reference": "provisions",
+      "duty": [
+        "Scope of the rule on deception",
+        "Avoidance_of_Deception_Scope"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP3": "What specific measures an employer should take to address possible bias.",
+    "DP5": "How to answer a direct interview question about autism."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,102 @@
+{
+  "case_id": "149",
+  "ber": "92-6",
+  "source_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+  "questions_sha256": "e4ef2fb854f1a8efe4187eb4bc2e33afda32d285007d26b0aa07704399893b8a",
+  "conclusion_sha256": "e5ba85a5345c30081c48c0f69465cde7d536c1e3a3af0ebd99b1bdab8730a6a2",
+  "opening": "Engineer B directs Technician A to sample drums on a client’s property. Based on experience, Technician A thinks analysis would probably classify the contents as hazardous waste and asks what to do with the samples.",
+  "participants": [
+    [
+      "Engineer B",
+      "Supervisor directing the environmental work",
+      "Engineer_B_Supervising_Environmental_Engineer"
+    ],
+    [
+      "Technician A",
+      "Field technician who collected the samples",
+      "Technician_A_Field_Technician"
+    ],
+    [
+      "Client",
+      "Property owner who arranges removal",
+      "Client_Property_Owner_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Responding to the technician",
+      "context": "The client has other business with the firm.",
+      "decision": "Engineer B must decide how to follow up on the samples in light of the possible danger.",
+      "outcome": "Engineer B directs Technician A only to document their existence and cites the other business in explaining the limited response.",
+      "arguments": [
+        "business"
+      ]
+    },
+    {
+      "title": "Advising the client",
+      "context": "The contents remain unconfirmed in the record.",
+      "decision": "Engineer B must decide how to describe the risk and what to recommend before removal.",
+      "outcome": "Engineer B mentions drums containing “questionable material” and suggests removal. The client has another firm remove the material. The case provides no test result or disposal details.",
+      "arguments": [
+        "warning",
+        "analysis"
+      ]
+    }
+  ],
+  "arguments": {
+    "business": {
+      "title": "The client relationship",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board rejected the limited response and saw preserving business relations as Engineer B’s apparent priority.",
+      "grounds": "Engineer B referred to the other business. The Board found no promise of confidentiality.",
+      "warrant": "Avoiding a difficult conversation could endanger workers and the public and harm the client’s own long-term interests.",
+      "backing": "Sections I.1 and III.1 give priority to safety and require professional integrity.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare",
+        "Engineer_B_Paramount_Public_Welfare_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "warning": {
+      "title": "A direct warning",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical to give only the limited notice. Engineer B should have explicitly identified the suspected hazard.",
+      "grounds": "Technician A thought a hazardous classification likely. Engineer B described the material as questionable.",
+      "warrant": "Even a strong hint leaves the client to infer a material risk that bears directly on how the drums should be handled.",
+      "backing": "Sections II.3.a and III.3.a address pertinent information and material omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure of the suspected hazard",
+        "Engineer_B_Drum_Hazard_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    },
+    "analysis": {
+      "title": "Advice on removal and disposal",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B should have advised the client on removal and disposal under applicable federal, state and local requirements.",
+      "grounds": "Engineer B suggested removal without the recommended guidance. The discussion calls for analysis of the contents.",
+      "warrant": "The classification bears on the precautions and requirements for disposal. A recommendation to remove the drums alone leaves that question unanswered.",
+      "backing": "The Board applies the public safety duties in I.1 and II.1 to the advice given before removal.",
+      "reference": "provisions",
+      "duty": [
+        "Advice about hazardous waste",
+        "Engineer_B_Hazardous_Waste_Notification_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "qualifier": "If analysis confirms the hazard, the Board places responsibility for proper disposal on the client."
+    }
+  },
+  "open_issues": {
+    "DP5": "How Technician A should respond to the instruction to document the samples."
+  },
+  "status": "reviewed"
+}

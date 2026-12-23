@@ -1,0 +1,107 @@
+{
+  "case_id": "150",
+  "ber": "08-10",
+  "source_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+  "questions_sha256": "1a952d72cf121a2225011d7f369dadfce2d01aac37bf8d1bc4c9a90d600fbd47",
+  "conclusion_sha256": "669e5b8b5aa08548f80147032047ab73bd6f9e50d6f120b84da3bf5dd4233727",
+  "opening": "Engineer B asks a colleague at MedTech, Engineer A, to evaluate a respirator designed for infants. Engineer A is an experienced professional engineer with no special expertise in respirators.",
+  "participants": [
+    [
+      "Engineer A",
+      "Employee who reviews the device",
+      "Engineer_A_Employee_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Colleague requesting the evaluation",
+      "Engineer_B_Colleague_Engineer"
+    ],
+    [
+      "Manager",
+      "Nonengineer who receives the concern",
+      "MedTech_Manager"
+    ],
+    [
+      "Design team",
+      "Group the manager says is investigating",
+      "MedTech_Design_Team"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Raising a possible hazard",
+      "context": "Engineer A suspects the placement of a relief valve could expose infants to excessive pressure in some circumstances. No incidents have been reported. A correction would interrupt manufacturing for part of a week.",
+      "decision": "Engineer A must decide how to raise the concern within MedTech.",
+      "outcome": "Engineer A brings the concern and a proposed solution to the manager and expects immediate action.",
+      "arguments": [
+        "raise"
+      ]
+    },
+    {
+      "title": "A month without a correction",
+      "context": "Engineer B reports no correction. Hundreds of new units are on the market. Engineer A again urges immediate action, and the manager says a design team is investigating.",
+      "decision": "Engineer A must decide how to assess that response and whether to raise the prospect of a federal report.",
+      "outcome": "Engineer A tells the manager that failure to act promptly will compel a report to a federal regulator. The case reports no actual filing.",
+      "arguments": [
+        "threat",
+        "follow"
+      ]
+    }
+  ],
+  "arguments": {
+    "raise": {
+      "title": "Initial notice",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board considered it proper to raise the safety issue.",
+      "grounds": "Engineer A identified a potential danger during a requested evaluation and brought it to management.",
+      "warrant": "A concern about potentially serious harm merits attention even while specialists still need to assess it.",
+      "backing": "Section I.1 gives public safety priority.",
+      "reference": "provisions",
+      "duty": [
+        "Public safety",
+        "Engineer_A_Public_Safety_Duty"
+      ],
+      "analyses": []
+    },
+    "threat": {
+      "title": "The threatened report",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the threat unethical and said Engineer A should first have found out what MedTech was doing.",
+      "grounds": "Engineer A lacked specialist knowledge and had no part in the original design decisions. The manager described an ongoing inquiry despite the absence of a correction.",
+      "warrant": "A delay in correction alone cannot establish that a review is inadequate. Understanding the work underway would help distinguish investigation from inaction.",
+      "backing": "The Board weighs I.1 and II.4 and distinguishes the direct knowledge and scheduled hearing in Case 76-4.",
+      "reference": "provisions",
+      "duty": [
+        "Internal inquiry",
+        "Engineer_A_Internal_Recourse_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP3"
+      ],
+      "note": "The Board names no particular official whom Engineer A had to ask."
+    },
+    "follow": {
+      "title": "When to consider outside action",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "If inquiry showed no meaningful action, Engineer A should pursue further internal options. Only an unsatisfactory result from those efforts would lead to considering outside action here.",
+      "grounds": "The risk remained a concern and the record gives no result of further inquiry.",
+      "warrant": "The adequacy of the response determines whether additional channels are needed to protect the public.",
+      "backing": "The Board applies public safety and faithful service under I.1 and II.4 to the sequence of further steps.",
+      "reference": "provisions",
+      "duty": [
+        "Internal recourse before external action",
+        "Internal_Recourse_Before_External_Reporting"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "qualifier": "The Board calls for considering outside action at that stage. It prescribes no automatic report."
+    }
+  },
+  "open_issues": {
+    "DP5": "Whether Engineer B should seek a separate internal review."
+  },
+  "status": "reviewed"
+}
