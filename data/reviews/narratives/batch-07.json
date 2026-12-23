@@ -1,0 +1,593 @@
+{
+ "96": {
+  "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+  "prompt_id": 10932,
+  "response_sha256": "0efc0ac033d48b4a8ba3e38b62c78c6ea35a7f9823c961eddfc2cebb6c702316",
+  "reviewed_narrative": {
+   "before": "a0db240fca8cb9bb9c2a12d2600659813799b3d849f41d8dd554a9552b68b78f",
+   "after": "11c3921b8781af6702ce5963214adf99c18e59360f8edfcd55d16c1b7ffde23e",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/96#State_Agency_Client",
+      "professional_position"
+     ],
+     "The state agency prepared the road design and hired ABC to review the existing construction plans and specifications."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "The reviewer in case 96-8 faced possible safety violations after a request to sign a confidentiality agreement. A’s road project had no such agreement. The opinion gives A no general permission to share nonpublic information."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "The reviewer in case 96-8 faced possible safety violations after a request to sign a confidentiality agreement. A’s road project had no such agreement. The opinion gives A no general permission to share nonpublic information."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "8d3bf9472f02009b9babaa2fbf5e4af945518ecd6cfae666816b026a9d192c10",
+   "after": "a2822e0a10830804bd9ac70c621d67923861cc8b724db69aaf73dc43e2560c60"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "c452c15fd761ca4a1f0618aaa8ee2267f05eb7ecf6c0cd5cbfac8eb8694e94f7",
+    "after": "5312a88e2698c8688c20686be2fbee80c0af636d7b1601b6e1d6f97e078ee9cc",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A led ABC’s limited review of the agency’s plans. The agency incorporated the clarifications and refinements into its request for proposals. XYZ then invited ABC to join a design-build team."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board found no conflict in joining the team after the limited review. The agency retained control over approval, and the Board recognized that state rules on conflicts could differ."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "Access to nonpublic information could give A an advantage. The Board considered that possibility and still allowed participation under the stated conditions."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "1fafc5243d6970541b875d0bf8769f00c2ae9b8e228063541032a816d505f685",
+    "after": "d70b29d53bf79e499f6ee48b324cd32cb5aac26ab56cc8fd27009e6d8e438745",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The state agency solicited proposals about a year after ABC completed the review. XYZ invited ABC to participate. The facts end with that invitation."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board made agency approval a condition of participation. It left the means of securing that approval open, including whether ABC should seek a formal conflict determination or notify competitors."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "6db30bfefd5cb91b868cf45839df6e77b29363feb1cca3113de511f2d33763f8",
+    "after": "addd69ad5bf1a3b5952b0f06a1ac5c9cb16365de325b76dd27f6c0b82d60065d",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board left open whether A’s external review counted as public service under Section II.4.d and whose consent Section III.4.a might require."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The ruling concerned a later proposal. The facts assign A no role in choosing among bidders. The Board stated the conditions for participation without classifying A’s earlier work under the public service provision."
+     ]
+    ]
+   }
+  }
+ },
+ "97": {
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "prompt_id": 9290,
+  "response_sha256": "8e514ff4412aa7f69d252299bbcfa0a3ce5290ada393446315bcb3d04ce4898f",
+  "reviewed_narrative": {
+   "before": "96198c926763e99eacb27e76896991f3d3e2e780da5c0531102f7b6d568d9616",
+   "after": "6ccb33a79a6a03266c4ff8114fe5e305660eadb4c9d8f9ab70af5365e4495a6c",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/97#Owners_of_Residence",
+      "professional_position"
+     ],
+     "The owners were selling the residence through the real estate firm that received a copy of A’s report."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/97#Real_Estate_Firm_Sale_Handler",
+      "professional_position"
+     ],
+     "The real estate firm represented the sellers. A sent it a copy of the report the buyers had commissioned."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "9e6800b9518704c530eb4adf5ba4a68d341b4a06d11e496853b49509776cb2cf",
+   "after": "3806e62ce0c1cfd60513d5cfea4b4603fd71d6f42d650270061f76355c1e5729"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "fd367c4931b19ab80f50f6177f6589cd8ce12bd64caac35e4a63d3e8a8ffbe13",
+    "after": "2496c82d1a7891050412ef6e8cbdf10cdf93adee99806d3869878a66cd805ad1",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The buyers paid for the inspection. A sent a copy of the report to the firm representing the sellers. The buyers said that doing so weakened their bargaining position."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board assumed A wanted both sides to have the same facts. Section II.1.c gave the buyers the right to control disclosure of findings A obtained for them. That right applied even though the buyers had supplied no confidential information of the kind Section III.4 covers."
+     ]
+    ]
+   }
+  }
+ },
+ "98": {
+  "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+  "prompt_id": 10689,
+  "response_sha256": "6f89967aa0a3f57973e4ebb66d748c7c68bb314929fa8f255331cec9b04ed0bc",
+  "reviewed_narrative": {
+   "before": "7c4bb2d920d257d2d81bd1edde7af98f6c7e0e66195e37c5cc5a001cc9c7ff38",
+   "after": "f33333d59dd33e88c282d730e21897904c189b6ee250fda087590069231f0b70",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "A could invite all interested contractors to an advertised meeting. That would broaden the advice available to A and avoid the appearance of favoring B. The Board also suggested considering a consultant."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "A could invite all interested contractors to an advertised meeting. That would broaden the advice available to A and avoid the appearance of favoring B. The Board also suggested considering a consultant."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "7c1deb3e6e5704e76e0ac82475e0070281a58c087a19ceba097a5d9ad8e19ec0",
+   "after": "3bf130055d0dff2d2778955a0bf945ea40892342c678a346999e6d5e8dcecc3d"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "2ec8286d4c14e41caf6ee2e85d2e609b5cd3a3ad8ed8787912c55287ea1451e7",
+    "after": "a2834a06bdf5f84a4a80d28192a633158bc67772e1339d322fed8db5cfdd01ff",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found that a private discussion of constructability with B or another potential bidder would be unethical."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Giving one potential bidder private access to project details could suggest favoritism. A’s duty to the municipality included protecting the integrity of public bidding while seeking advice on the design."
+     ]
+    ]
+   }
+  }
+ },
+ "99": {
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "prompt_id": 10762,
+  "response_sha256": "188330c315b074090c03d85f02d52bf55a1cf299b18980734f4f6f997a26042d",
+  "reviewed_narrative": {
+   "before": "c4030c9b44f81ac232e3e367bbc3bde0fd870fd1a7d5cd684db1e7b366110b54",
+   "after": "6eef3c315f1e8640369c3868e4d1f9e69e83153f1d1cdfafcf6bac2e2a607be3",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, the contact for the City X team selecting a firm to design a public building. Firm B has performed well on previous city projects. The city clerk’s office had to receive all statements of qualifications by 10 a.m. on January 30. That afternoon the city manager’s administrative assistant stops you with Firm B’s envelope. The stamp shows receipt at the city manager’s office at 2:05 p.m. What should you do?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "100": {
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "prompt_id": 9978,
+  "response_sha256": "514c4a913580e8ccf8bdd276cbe81c7064972b53fb8703654c36c0ae03d29a8b",
+  "reviewed_narrative": {
+   "before": "20a7b165e9e31786f3495ca5d9d61d355c2c025572c66118311ee7edefc5cb81",
+   "after": "88f3e35f6bbd1e4558ba333924d938a8bdfef6dc315d71eef689524083d3bd5b",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "A told VWX about the apparent defect. VWX passed the information to the public agency orally. A’s observation gave the Board little reason to expect confidentiality.",
+      "A could omit the suspected link to the wall failure from the final pavement report because it lacked support from testing or a qualified evaluation. A had to preserve the field notes.",
+      "A could forgo a separate report to another authority if the public agency took corrective action within a relatively short time. A had to follow up and consider alternatives if the agency failed to act.",
+      "The opinion leaves the agency’s response open."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/100#PublicAgency_1",
+      "professional_position"
+     ],
+     "The agency hired VWX for the overhaul and learned of A’s concern from VWX. The opinion gives no account of corrective action."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "079f27adfc99228ea10f2dad95cb8de8728ab2166e5b61e6a39b641ca0034ce3",
+   "after": "cad064e2951f0bab7cfd8c9afa78f9c83a2587bf58ad2987e8ff2f17ec79a13c"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "151561d48f709922b9849c00a567a24ea1afe47f81bd938fbf0c45dc95622daa",
+    "after": "7894bb6ea1dab49bfd0f0ac84d7f8ce2df23e93a3edb82aab02c9dc92f21ab07",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "A could forgo reporting to another authority if the public agency took corrective action within a relatively short time."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The public agency already knew of the concern. Given the uncertainty about the wall defect, the Board expected A to check the agency’s response before considering other steps."
+     ]
+    ]
+   }
+  }
+ },
+ "102": {
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "prompt_id": 8884,
+  "response_sha256": "b5335e70c6e9b8fe50859a7015c84a8775759e552c227b60152471794e5cbd9e",
+  "reviewed_narrative": {
+   "before": "ef6c164920383e1e4b9cdaa66b842899f273d51d729c7269de12479757b2d333",
+   "after": "14786333a4b416b3cad729b8656c73afe4ed0ffd9ee64a1204010d29d5e70146",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are one of the Federal Engineers who prepared the basic plans for a hydroelectric project abroad. The Foreign Government invites proposals to complete the design and supervise construction. While still employed by the U.S. agency, you negotiate with at least two firms, reach an agreement with one and form a corporation. How should you account for the advantage your project knowledge and contacts give you?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/102#U.S._Agency_Employer",
+      "professional_position"
+     ],
+     "The U.S. agency employed the engineers and prepared the basic plans. A team from the agency helped a foreign government agency prepare the project report."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/102#Agency_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "U.S. Agency (Employer Institution)",
+      "text": "U.S. Agency Employer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/102#Agency_1",
+      "professional_position"
+     ],
+     "The U.S. agency employed the engineers and prepared the basic plans. A team from the agency helped a foreign government agency prepare the project report."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "9b97617cecda038609a3d1deee440b295fc8f8950cc0fe3b463b0fe5d26fe7b7",
+   "after": "9a24b5e66055bded0cac528e8303ad8c2460bbd8c6c9e6b963fb3d8863484e5f"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "7f1ab6271edcf26f0c0e00a3cc3773b0605720261426d7c88ec48a8e2481a8b7",
+    "after": "872c53f7a941e6cab8878681cf052db6632c5613722bd039f23cd11f7b74a7a8",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The majority believed that using a public position to pursue future work on the same project could discredit the profession. It proposed a more specific rule to deter the practice. Nicholson dissented because he would judge the engineers by the existing text, under which he found no violation."
+     ]
+    ]
+   }
+  }
+ },
+ "103": {
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "prompt_id": 8685,
+  "response_sha256": "cf4da84a696f3db85e0809c91d74db756be3602e53edfe19922f3304d9adb2b5",
+  "reviewed_narrative": {
+   "before": "397efe6b12ed4462aff644f2149814cc950609c4dbebcb7e80aa5f3c2075e796",
+   "after": "87b3892bcaeb390ae79dd4f53bdbe576f2d5725e26105cdb9b9134fadf3714e5",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "The Board understood the city to have waived its right to a separate review. The Canons and Rules left that choice to the city. The opinion identifies no plans the engineer actually approved for his own design."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "The Board understood the city to have waived its right to a separate review. The Canons and Rules left that choice to the city. The opinion identifies no plans the engineer actually approved for his own design."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "cde1f0fa061bfb6cc7c6fb975ec852b2667fafc757f638648f87cebd018b8292",
+   "after": "3b13b0f2caf381abd9300cc5df2e538556b51119b9cf2900d4e06209bf19bdc6"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "a13b4ee7f31b2befd77b7f011cd4e6e32af11aa289e966ca941470a160c5173b",
+    "after": "d71b009051088db49f54ad63241fd40331b75981f1239dc13094a07296b5d6a8",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found no requirement in the Canons or Rules for a separate engineer to review the plans."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The right of review belonged to the city, which could waive it. The Board treated that waiver as sufficient to address the concern about reviewing one’s own work."
+     ]
+    ]
+   }
+  }
+ },
+ "104": {
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "prompt_id": 9099,
+  "response_sha256": "2ea3c65ae4cd7f7bef5fd4cc49d2ded3f217f754dc255fcbb41d87d724e3f8c9",
+  "reviewed_narrative": {
+   "before": "cf24d7644b6fb48483812055e1eef6e2383e76a957038d9a736e796b511dae88",
+   "after": "44020cc847a93fd680a32b8dabf7fbe524327eacb3dc2f0a9b5e2bac603e70ad",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "Former Section 8(b) limited participation in public decisions about an engineer’s own private work. The Board treated this engineer as a consultant whose qualifications mattered for further work. The opinion notes that Section 8(b) no longer exists."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "Former Section 8(b) limited participation in public decisions about an engineer’s own private work. The Board treated this engineer as a consultant whose qualifications mattered for further work. The opinion notes that Section 8(b) no longer exists."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "0828cd21bb4634889b129fc755bae860fe4aaf17a6358704945bacb1be8c07d4",
+   "after": "67622efa22fa8a8578588b1f0fad596cfd1989c9549a0840a05da4eb9eb59631"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "5db04ba298c8143f933599ccbef979c8b5e68fc031d2a1d283236afa73146bce",
+    "after": "33e39812192f6da12f4810c1cb39d7489f15d24cbb3ede0615fac9f97dbd4b9a",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board reasoned that a small community could obtain competent engineering services by retaining a consultant. The municipality kept the power to accept or reject recommendations. The Board left open whether state law required formal employment."
+     ]
+    ]
+   }
+  }
+ },
+ "105": {
+  "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+  "prompt_id": 10591,
+  "response_sha256": "f005cae35fd4c8fd7dbe0a8db0fe041ecbbadeb69478814ab506789d1a69d892",
+  "reviewed_narrative": {
+   "before": "7ab889d97b7061b070426ca15df1f62de4261d3f34b9520e8c1cee1c13da98de",
+   "after": "21422cfb2afd46cb02b314f0f42a50f741b240330352527bccbf9ccc97815c93",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/105#Engineer_B_Design_Engineer",
+      "professional_position"
+     ],
+     "Smithtown selected B to design the road. In A’s judgment, B’s preliminary work fell short of the contract standards. The opinion records the end of B’s engagement without identifying who made that decision or what prompted it."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "719a71a09b858d0fce6ffe4841fd7efc0b22aca27c14bbeda456bcf23f7589d7",
+   "after": "4d3c7ffabd8543fe9249751c8f15e0f2cca8cd64183f74e17d7abffe795f5a46"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "4ee66218a0039c3a121aa10757cadfaf037e6c036fffe3222864aad3d20046a8",
+    "after": "54330fda428b305aa9aead3cbdd0180f0a6b402eb446c01644d1368d0ded5d3e",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A served as town engineer and reviewed B’s preliminary work. After B’s contract ended, A offered to have his own firm design the road and Smithtown agreed."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board inferred that A was an officer or principal of the firm. It applied Section II.4.e to bar A from seeking or accepting the work regardless of procurement compliance. A might also have to review his own design. The Board found disclosure insufficient to resolve the conflict."
+     ]
+    ]
+   }
+  }
+ },
+ "106": {
+  "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+  "prompt_id": 10712,
+  "response_sha256": "b5f8156c7ac4e1fb28bbee686d49f604767860f645be8a9c7ac4e4f74878526c",
+  "reviewed_narrative": {
+   "before": "b80072575bd77f0a5b4ff10542740ae099811dc6bdf33834f197508013f23177",
+   "after": "7aebdf4b4d9c5735337576e8cf054c6cd2d52403e5cbebc9c1615ffd2d8c4436",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Your work for a government agency gave you access to confidential design information from Company X. You left the agency and accepted an engineering position with Company Y, a direct competitor of X. What should you have told Y before accepting the job? What information must you still protect?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/106#Company_X_Approval_Applicant",
+      "professional_position"
+     ],
+     "Company X submitted its confidential and proprietary design information to the agency to seek approval of its facility designs."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "b25bec942810a905c5c1e2b2c099cbbbac500791ea2279219dfac88d85d19d43",
+   "after": "2a5ba26afa282caadd2f727d84bb88a2b73b6f83311138eedd5fde760c228f3b"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "28fcede492b73962ea7b5dedc4c95ab5563b826bcc9e496f6e8b953274d7e147",
+    "after": "4c4129bf886dc5f1cea74ececf05bcbd228c9ca63113c09de9befe40b4d28146",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A had access to X’s confidential design submissions through her government work. She later accepted a position with Y, a direct competitor of X. The facts leave open whether she explained her obligation to Y."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "X entrusted its designs to the agency. A’s duty to safeguard that information continued after she left. Telling Y about the restriction before accepting the job would make clear what information she had to withhold while working for a competitor."
+     ]
+    ]
+   }
+  }
+ }
+}
