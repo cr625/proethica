@@ -1,0 +1,70 @@
+{
+  "case_id": "99",
+  "ber": "16-3",
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "actor": "Engineer A",
+  "introduction": "You are the City’s contact for selecting an engineering firm. Qualifications were due at the clerk’s office by 10 a.m. on January 30.",
+  "decisions": [
+    {
+      "title": "The envelope",
+      "context": "Firm B has done good work for the City. Its envelope bears a stamp from the manager’s office at 2:05 p.m. that day.",
+      "role": "http://proethica.org/ontology/case/99#Engineer_A_QBS_Review_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Encounter with the Administrative Assistant",
+          "uri": "http://proethica.org/ontology/case/99#Submittal_Handoff"
+        },
+        {
+          "sequence": 9,
+          "label": "Late Submittal Discovery",
+          "uri": "http://proethica.org/ontology/case/99#Late_Submittal_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "large envelope"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2"
+      ],
+      "question": "How will you handle the submission?",
+      "options": [
+        "Return it unopened and explain the late receipt.",
+        "Open it and consider the firm despite the delay."
+      ],
+      "outcome": "The assistant presented the envelope to A. The facts end before A responds.",
+      "assessment": "The Board recommended returning it unopened with an explanation. Prior performance did not change the deadline."
+    }
+  ],
+  "other_perspective": {
+    "title": "Administrative follow-up",
+    "context": "The Board did not prescribe an additional receipt record, notice to other firms or an internal delivery review.",
+    "role": "http://proethica.org/ontology/case/99#City_X_Procurement_Authority",
+    "timeline": [
+      {
+        "sequence": 7,
+        "label": "Submittal Time Stamping",
+        "uri": "http://proethica.org/ontology/case/99#Submittal_Time_Stamping"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "time-stamped"
+      }
+    ],
+    "links": [
+      "DP3",
+      "DP4",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "9f9fe184a2ec6691cc11af593e7597f24538d9cc3d76551433a7a442eccb3f92"
+}

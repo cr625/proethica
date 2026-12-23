@@ -1,0 +1,65 @@
+{
+  "case_id": "96",
+  "ber": "18-10",
+  "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+  "actor": "Engineer A",
+  "introduction": "You own ABC Engineering and led a limited review of state road plans. The agency incorporated refinements in its request for design-build proposals about a year later.",
+  "decisions": [
+    {
+      "title": "A joint venture invitation",
+      "context": "XYZ invites ABC to compete for the project you reviewed.",
+      "role": "http://proethica.org/ontology/case/96#Engineer_A_Lead_Peer_Review_Engineer",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Joint Venture Invitation",
+          "uri": "http://proethica.org/ontology/case/96#Joint_Venture_Invitation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "invites ABC"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4",
+        "DP5"
+      ],
+      "question": "How will you respond?",
+      "options": [
+        "Decline because of ABC’s earlier role.",
+        "Raise the prior role with the agency and participate only with approval and compliance with state requirements."
+      ],
+      "outcome": "XYZ extended the invitation. The opinion gives no decision by ABC.",
+      "assessment": "The Board allowed participation subject to approval and legal compliance. The timing in the facts establishes no general waiting period."
+    }
+  ],
+  "other_perspective": {
+    "title": "Information from the review",
+    "context": "The absence of a confidentiality agreement does not by itself authorize unrestricted use of review information. The Board’s conclusion addresses eligibility to compete.",
+    "role": "http://proethica.org/ontology/case/96#Engineer_A_Lead_Peer_Review_Engineer",
+    "timeline": [
+      {
+        "sequence": 3,
+        "label": "Peer Review Performance",
+        "uri": "http://proethica.org/ontology/case/96#Peer_Review_Performance"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "confidentiality agreement"
+      }
+    ],
+    "links": [
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "1e8e8f037811a02a5c803265be200083dc57230f9c585d15cc49f93f3a5f65e8"
+}

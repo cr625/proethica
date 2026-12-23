@@ -1,0 +1,83 @@
+{
+  "case_id": "92",
+  "ber": "88-6",
+  "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+  "actor": "Engineer A",
+  "introduction": "You direct public works. Canning and heavy rain can overload the sanitary system. You have alerted Administrator C and spoken privately with council members.",
+  "decisions": [
+    {
+      "title": "Loss of authority",
+      "context": "C puts Technician B in charge, places you on probation and threatens dismissal for further discussion.",
+      "role": "http://proethica.org/ontology/case/92#Engineer_A_City_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Authority Reassignment",
+          "uri": "http://proethica.org/ontology/case/92#Authority_Reassignment"
+        },
+        {
+          "sequence": 8,
+          "label": "Covert Advisory Continuation",
+          "uri": "http://proethica.org/ontology/case/92#Covert_Advisory_Continuation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "placed on probation"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you respond to the loss of engineering oversight?",
+      "options": [
+        "Report the override to the proper authorities.",
+        "Accept reassignment and continue advising B privately."
+      ],
+      "outcome": "A retained her position and advised B without C’s knowledge.",
+      "assessment": "The Board called for reporting the override. Reassignment alone did not settle A’s responsibilities."
+    },
+    {
+      "title": "The storms arrive",
+      "context": "Overflow threatens the river. State law requires notice of this condition.",
+      "role": "http://proethica.org/ontology/case/92#Engineer_A_Public_Responsibility",
+      "timeline": [
+        {
+          "sequence": 10,
+          "label": "Overflow Threat Emergence",
+          "uri": "http://proethica.org/ontology/case/92#Overflow_Threat_Emergence"
+        },
+        {
+          "sequence": 11,
+          "label": "Statutory Reporting Trigger",
+          "uri": "http://proethica.org/ontology/case/92#Statutory_Reporting_Trigger"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "over flow the levees"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP5"
+      ],
+      "question": "Will you rely on your earlier warnings?",
+      "options": [
+        "Notify the state pollution control authority.",
+        "Leave the matter with City officials."
+      ],
+      "outcome": "A warned City officials but did not report externally.",
+      "assessment": "The Board found internal notice insufficient despite the employment risk. It did not issue a separate ruling on B."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "ba844c80bd6cc7908fa92ec5badc31bebaab196a60c53bc4a573f06fdaee3978"
+}

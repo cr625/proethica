@@ -1,0 +1,45 @@
+{
+  "case_id": "97",
+  "ber": "82-2",
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "actor": "Engineer A",
+  "introduction": "Prospective buyers pay you to inspect a home. Your report describes a generally sound house with minor items needing attention.",
+  "decisions": [
+    {
+      "title": "Distributing the report",
+      "context": "The real estate firm represents the owners. Your clients have not authorized a copy for it.",
+      "role": "http://proethica.org/ontology/case/97#Engineer_A_Inspection_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Copy Sent to the Owners’ Real Estate Firm",
+          "uri": "http://proethica.org/ontology/case/97#Unauthorized_Report_Disclosure"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "carbon copy"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4",
+        "DP5"
+      ],
+      "question": "Who will receive your findings?",
+      "options": [
+        "Send the report only to the buyers unless they consent to sharing.",
+        "Copy the real estate firm so both sides receive the same facts."
+      ],
+      "outcome": "A copied the firm. The buyers objected that this reduced their bargaining power.",
+      "assessment": "The Board found the disclosure unethical. A belief that sharing was proper could not replace client consent."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "d7e841b4710898a2e98ae2347acff6b66d6a6e7222fcec058b995241d60995d9"
+}

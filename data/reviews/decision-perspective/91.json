@@ -1,0 +1,44 @@
+{
+  "case_id": "91",
+  "ber": "98-2",
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "actor": "Engineer A",
+  "introduction": "You are an NSPE International Member working for foreign governments. Your home country permits businesses to deduct certain payments to foreign officials.",
+  "decisions": [
+    {
+      "title": "Competing for government work",
+      "context": "Local law permits offering officials cash or property to obtain or retain business.",
+      "role": "http://proethica.org/ontology/case/91#Engineer_A_NSPE_Member_Consultant",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Question About Payments to Foreign Officials",
+          "uri": "http://proethica.org/ontology/case/91#Ethical_Question_Arising"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "cash payments"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "Will you use that practice?",
+      "options": [
+        "Offer the payment permitted at home.",
+        "Compete without offering the official cash or property."
+      ],
+      "outcome": "The case describes the legal setting without reporting a payment by A.",
+      "assessment": "The Board rejected the payments under the Code it applied to international members. It did not advise A to leave NSPE."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "4c97548f030eccaef0a1bcfa805f0e95b9dab422360920b9221069b22d099174"
+}

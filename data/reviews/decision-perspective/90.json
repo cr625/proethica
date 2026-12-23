@@ -1,0 +1,72 @@
+{
+  "case_id": "90",
+  "ber": "60-3",
+  "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+  "actor": "a principal in the engineering firm",
+  "introduction": "Your firm occasionally performs work the opinion calls sub-professional. You receive an invitation to bid solely for those services.",
+  "decisions": [
+    {
+      "title": "The invitation",
+      "context": "All the principals are professional engineers. The proposed work is related to engineering services.",
+      "role": "http://proethica.org/ontology/case/90#Engineering_Firm_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Bid Invitation Receipt",
+          "uri": "http://proethica.org/ontology/case/90#Bid_Invitation_Receipt"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "written bid"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "Will you submit a written competitive bid?",
+      "options": [
+        "Bid for the specified services.",
+        "Decline because of the restriction on professional bidding."
+      ],
+      "outcome": "The facts record an invitation only.",
+      "assessment": "Under the Canons then in force, the Board allowed bidding for this distinct category of work."
+    },
+    {
+      "title": "Distinguishing the services",
+      "context": "Clients also know your firm for professional engineering.",
+      "role": "http://proethica.org/ontology/case/90#Engineering_Firm_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Sub-Professional Service Provision",
+          "uri": "http://proethica.org/ontology/case/90#Sub-Professional_Service_Provision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "on occasion"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you distinguish the two kinds of work?",
+      "options": [
+        "Use a distinct organization and name.",
+        "Identify the distinction in contracts or correspondence within the same firm."
+      ],
+      "outcome": "The case describes occasional work without specifying a separate organization.",
+      "assessment": "The discussion allowed other ways to distinguish the services when separation was impractical."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "f1976c71575183da20fb4f580ff628b9b68ee3198893f7187c8b6c84af36c1c3"
+}

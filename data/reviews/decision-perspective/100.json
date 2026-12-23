@@ -1,0 +1,78 @@
+{
+  "case_id": "100",
+  "ber": "97-13",
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "actor": "Engineer A",
+  "introduction": "VWX hired you to inspect bridge pavement. A fatal crash occurred near a section of wall where you now see a possible pre-existing defect.",
+  "decisions": [
+    {
+      "title": "Preparing the written report",
+      "context": "You recorded a possible connection to the crash and notified VWX. The agency heard the concern and asks through VWX that your report cover pavement alone.",
+      "role": "http://proethica.org/ontology/case/100#Engineer_A_Inspector_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Verbal Safety Reporting",
+          "uri": "http://proethica.org/ontology/case/100#Verbal_Safety_Reporting"
+        },
+        {
+          "sequence": 10,
+          "label": "Omission Request",
+          "uri": "http://proethica.org/ontology/case/100#Omission_Request"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "engineering notes"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3"
+      ],
+      "question": "Where will you document the wall observation?",
+      "options": [
+        "Include it in the final report as a possible concern.",
+        "Keep it in your field notes and limit the report to pavement."
+      ],
+      "outcome": "A agreed to retain the notes and omit the observation from the report.",
+      "assessment": "The Board accepted that response given the limited scope and prior communication."
+    },
+    {
+      "title": "Further notice",
+      "context": "The agency knows about the possible defect. You have no confirmation of repair.",
+      "role": "http://proethica.org/ontology/case/100#Engineer_A_Inspector_Engineer",
+      "timeline": [
+        {
+          "sequence": 12,
+          "label": "Nonreporting to Authorities",
+          "uri": "http://proethica.org/ontology/case/100#Nonreporting_to_Authorities"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "any other public agency"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4",
+        "DP5"
+      ],
+      "question": "Will you contact another authority now?",
+      "options": [
+        "Report the concern to another authority immediately.",
+        "Allow a short period for corrective action before deciding on further notice."
+      ],
+      "outcome": "A made no additional report. The case does not confirm repairs.",
+      "assessment": "The Board accepted withholding further notice only if the agency took corrective action relatively soon."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "c22055a3c57e1a7d09e351d355a710a78f2900e6cbda82c9aa52a5df3f38d011"
+}

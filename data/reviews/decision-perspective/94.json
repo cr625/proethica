@@ -1,0 +1,70 @@
+{
+  "case_id": "94",
+  "ber": "05-4",
+  "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+  "actor": "Engineer A",
+  "introduction": "You present Developer F’s waterfront proposal at a public hearing. Converting an industrial site to parkland brings environmental benefits.",
+  "decisions": [
+    {
+      "title": "What to volunteer",
+      "context": "You foresee possible traffic, air and noise impacts from commercial development. Nobody has asked about them.",
+      "role": "http://proethica.org/ontology/case/94#Engineer_A_Consultant_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Questions at the Hearing",
+          "uri": "http://proethica.org/ontology/case/94#Question_Omission"
+        },
+        {
+          "sequence": 6,
+          "label": "What A Did Not Volunteer",
+          "uri": "http://proethica.org/ontology/case/94#Adverse_Information_Nondisclosure"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "not specifically questioned"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "What will you include in your presentation?",
+      "options": [
+        "Explain the possible adverse effects because you consider them pertinent.",
+        "Leave them out if your professional judgment places them outside the pertinent issues."
+      ],
+      "outcome": "A did not volunteer the effects and would have answered if asked. Other witnesses later raised them.",
+      "assessment": "The Board found no violation on these facts. Its discussion requires disclosure of pertinent information. The facts identify A while the printed conclusion uses X."
+    }
+  ],
+  "other_perspective": {
+    "title": "Hearing procedures",
+    "context": "The opinion sets no separate presentation requirement for the planning board.",
+    "role": "http://proethica.org/ontology/case/94#City_Planning_Board",
+    "timeline": [
+      {
+        "sequence": 2,
+        "label": "Public Hearing Requirement",
+        "uri": "http://proethica.org/ontology/case/94#Hearing_Requirement_Trigger"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "public hearing"
+      }
+    ],
+    "links": [
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "f49c39eccf3a1e1055128a32654ffa329d6f55865988dfe8979a28f360d4cb3e"
+}

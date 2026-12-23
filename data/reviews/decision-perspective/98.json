@@ -1,0 +1,66 @@
+{
+  "case_id": "98",
+  "ber": "15-7",
+  "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+  "actor": "Engineer A",
+  "introduction": "You design a municipal water treatment facility. You know Contractor B from earlier work and value B’s views on constructability.",
+  "decisions": [
+    {
+      "title": "Seeking practical advice",
+      "context": "B may bid on construction. You want input before the design is complete.",
+      "role": "http://proethica.org/ontology/case/98#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Considering a Discussion with Contractor B",
+          "uri": "http://proethica.org/ontology/case/98#Consultation_Deliberation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "unfair advantage"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP5"
+      ],
+      "question": "How will you obtain that advice?",
+      "options": [
+        "Consult B privately.",
+        "Advertise an open meeting for all interested contractors.",
+        "Consider hiring a constructability consultant."
+      ],
+      "outcome": "A considered consulting B. The case records no meeting.",
+      "assessment": "The Board rejected private discussions with a potential bidder and offered both the open meeting and a consultant as alternatives."
+    }
+  ],
+  "other_perspective": {
+    "title": "Additional precautions",
+    "context": "The opinion does not prescribe a firm-wide procedure or separate notices about A’s past work with B or the risk of private consultation.",
+    "role": "http://proethica.org/ontology/case/98#Engineering_Firm_X_Provider",
+    "timeline": [
+      {
+        "sequence": 2,
+        "label": "Design Task Assignment",
+        "uri": "http://proethica.org/ontology/case/98#Design_Task_Assignment"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "Engineering Firm X"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP3",
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "30ff4123a94bcd10f54ed4268daaadb279a138923a8c017b66eb3f86fdd87d1d"
+}

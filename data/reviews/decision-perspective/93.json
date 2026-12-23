@@ -1,0 +1,44 @@
+{
+  "case_id": "93",
+  "ber": "09-10",
+  "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+  "actor": "Engineer A",
+  "introduction": "You own ABC Engineering in State P. Former client L retains Engineer X’s out-of-state firm for a project in P.",
+  "decisions": [
+    {
+      "title": "The firm’s authority",
+      "context": "You learn XYZ lacks a current certificate of authority in P. L once hired your firm.",
+      "role": "http://proethica.org/ontology/case/93#Engineer_A_Firm_Owner_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Certificate Deficiency Discovery",
+          "uri": "http://proethica.org/ontology/case/93#Certificate_Deficiency_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "current certificate"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "Whom will you contact first?",
+      "options": [
+        "Ask X to clarify the firm’s status.",
+        "Take the issue straight to the former client."
+      ],
+      "outcome": "A learned of the missing certificate. The record gives no explanation from X.",
+      "assessment": "The Board recommended contacting X. An unsatisfactory explanation could require a report to the licensing board. It did not direct disclosure to L."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "45a760dab7023506ad23c19a0ed5140fb014ac0345cc049b4cb52a01b0b47fe1"
+}
