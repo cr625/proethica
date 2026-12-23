@@ -1,0 +1,606 @@
+{
+ "107": {
+  "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+  "prompt_id": 10811,
+  "response_sha256": "abb528c34ac8587804090cf5eeccd223bc9c62e36ee9bf55b3823c97a538cc2d",
+  "reviewed_narrative": {
+   "before": "bd395ed2e8922d189f9bbf0dce181ed532c410c0fdf40e870dbb60aae5efa524",
+   "after": "6d36ff2441596652563d69197b59ee33a738030996a43439e8b9d1d68316583a",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Attorney X hired you to investigate a mechanical product failure that seriously injured X’s client. After submitting your report, you discover that more accurate data would change your conclusions about the cause. Settlement negotiations are still underway. Whom must you tell, and when?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/107#Attorney_X_Retaining_Client",
+      "professional_position"
+     ],
+     "Attorney X retained A to investigate the cause of the product failure. X was negotiating with the defendant’s attorney when A discovered the error."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "Attorney X needed to know that more accurate data would change A’s conclusions while settlement negotiations were still underway. The opinion leaves open whether A notified X or submitted a revised report."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "Attorney X needed to know that more accurate data would change A’s conclusions while settlement negotiations were still underway. The opinion leaves open whether A notified X or submitted a revised report."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "0a8ff15ed636515b72c3a7d588acef49704b9b0828446b54f50e2b1336d58a1c",
+   "after": "4de360a4ae96f4b0bedd59d4fd6669f850c7f492600f0ff501e3e1f61f352c15"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "c4b4d245d96755b87e1d3122ffa0687660b0dfc71321d34fafd1a3746f860fe1",
+    "after": "8407e3fd4918120d7287bab8523c2fdbaa3c870ff6a6170fc184542a232a078b",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "After sending the report to X, A learned that more accurate data would change his conclusions about the cause of the accident. X was still negotiating with the defendant’s attorney."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "An expert must acknowledge errors that affect the report. X needed the correction while evaluating a possible settlement, regardless of how negotiations ended."
+     ]
+    ]
+   }
+  }
+ },
+ "108": {
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "prompt_id": 9783,
+  "response_sha256": "60e3deeacf73b2aa1f33ab8489c3229b3d9fa88c052d4835716f3001ef95c1dd",
+  "reviewed_narrative": {
+   "before": "c741e0642032114a500d8ae234c8197bb2c95555039041457d7c53e59d8aabdc",
+   "after": "bb0accdcba8070641b0b9d89b1b7ad795cfd56c46f6c9b7d987dfdcaf58b7298",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/108#Engineer_A_Civil_Engineer",
+      "professional_position"
+     ],
+     "A introduced the clause in the early 1980s when pollution coverage was unavailable. He continued to require it in all agreements for pollution services after insurers began offering limited coverage."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "5ab72cbe74f21a56197538fb48ce7729c74735343fda973fc2c70fcc15a4cc45",
+   "after": "13d6683d5bd8fd837a4110b5262dd1d8ba34e22b496cb55deddeac329670278a"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "f8f27b875ad6111fc44f12da9e74a30c8cf3198d43aa5117e588afa22a90ce4b",
+    "after": "c1177abd70b095fa0db3451aa125868064bd4787fb8d94e98b29fcdce4a83097",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The historical Section III.9 quoted in the discussion allowed indemnification only where other protection was unavailable and excluded gross negligence. Once insurers offered limited coverage again, A needed to assess each project before asking the client to assume liability."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "789d78dcb4bcb70fc5aacdbbda7b651a806c8c78f069933de9a8b6a1d5bd27db",
+    "after": "77631a1abfa13a509a57382343347710d35be7cff71baed97dfaf1738a36f396",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "When protection is reasonably available and affordable, A should obtain it and avoid asking the client to cover ordinary negligence unless special circumstances apply."
+     ]
+    ]
+   }
+  }
+ },
+ "109": {
+  "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+  "prompt_id": 10076,
+  "response_sha256": "c34e0ba77a1beacdd950bcf33659ceaa8ce9ac6dd58285279682e1135822339c",
+  "reviewed_narrative": {
+   "before": "6b51ff7b40c3d78c49df6fb66277c14119aab53dd2d85dd85e8e0cae3f7453b6",
+   "after": "d591f78db7047f09cdbfcaef605b9fef87c3792bf50defb886879b4cb2ea8be0",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/109#Engineer_A_Civil_Engineer",
+      "professional_position"
+     ],
+     "A headed the Building and Grounds Division at a U.S. Army installation. A had expertise in civil engineering but little training or knowledge of the Army regulations governing the storage rooms and racks."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "The Board understood certification as a guarantee of compliance. Even with the relevant expertise, A could not perform the exhaustive inspection needed to support that guarantee. Signing would therefore mislead others."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "The Board understood certification as a guarantee of compliance. Even with the relevant expertise, A could not perform the exhaustive inspection needed to support that guarantee. Signing would therefore mislead others."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "110": {
+  "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+  "prompt_id": 9831,
+  "response_sha256": "37d8b16d327efc9082bb696cac55d0604caade5c881ea7f7a773f6ee2798693a",
+  "reviewed_narrative": {
+   "before": "a4b3398ada83404f7abc012a76d19dc65d46ca4c124700c42efb9b1a4d99a910",
+   "after": "75a28b4e255cd3930424f4da2e5b0c108ee2f2293451cf68da2b3fe424abec3b",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "If B refuses to withdraw, A must bring the matter to the client and to the authorities as appropriate. If the concern persists, A must also withdraw when necessary. The facts end with A’s report to the contractor."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "If B refuses to withdraw, A must bring the matter to the client and to the authorities as appropriate. If the concern persists, A must also withdraw when necessary. The facts end with A’s report to the contractor."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "3d8478764a3aeabf083c8ecf898b8194374a6ce588b0f0add372669d86e82b93",
+   "after": "f40ccf623c4d807eed788b57c4e898a8c071801d0cbc7d0675b4e3cf80058f22"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "a6311f9f7a5446f158f6ad0aff863c506d684ce197d24391fb5945d3f2ccd827",
+    "after": "8ec084345dc49014b236d053b21429765e1cb741ca5a4c4658e62227ccf203ba",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "A had a duty to question B’s competence for the footing design and report the concern to the contractor."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "0b370ccce29a5b10b57928081ae6a76d81c4d628360c4ca2b995fd42d340b707",
+    "after": "502af89eef4d5820ea5d0b6f277371d4003fd7da77c6edc94a518e46ae5c9bd5",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If B refuses to withdraw, A must inform the client and the authorities as appropriate. A must also withdraw if necessary while the concern remains unresolved."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "b236be9658f3c04b7306e39946f595750e9265b8344c61dfd701d89e2bab6c98",
+    "after": "1ffce90696f30a910eb322a3622e252929113d9d1823d90b00becdfd694650c7",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If A determines that B lacks the necessary qualifications, A should raise the concern directly with B and recommend that B withdraw."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "B had a chemical engineering background. A could not establish whether B had received subsequent training in foundation design and reported reservations to the contractor."
+     ]
+    ]
+   }
+  }
+ },
+ "111": {
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "prompt_id": 10665,
+  "response_sha256": "9b3d21248b9c964a59c8110f436dd52ab36d42c340268b457221591597d830ec",
+  "reviewed_narrative": {
+   "before": "23b699a8657021b31f212e725858f03a357d0ef56b86722ed11a673eebea4585",
+   "after": "32f679dcd74b3aa45eafc5a91cd43d7b4373e72398e6a53d6c7d9ba9f693610d",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/111#Property_Insurance_Company_Client",
+      "professional_position"
+     ],
+     "The insurer retained XYZ to distinguish covered hurricane damage from damage due to pre-existing conditions. B sent the reports to the insurer."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/111#Supervisor_B_Firm_Principal_Supervisor",
+      "http://proethica.org/ontology/case/111#XYZ_Engineering_Employer",
+      "http://proethica.org/ontology/case/111#Residential_Property_Owners",
+      "http://proethica.org/ontology/case/111#Engineer_A_Inspector_Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Supervisor B Firm Principal",
+      "XYZ Engineering Employer",
+      "Property Owners Claimants",
+      "Engineer A Inspecting Engineer"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "d0e3759da558fa24afeb837f7703a8c3b1cf60048efbed2a582da22f188988b7",
+   "after": "a12220733229cedc09cbc82e2bdea8eeff7d947ba71658d509f1a9db275075ff"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "b529c73ada4abd6e4c6682c7d6a42f150bae72793ec631f78f52ae047022ccb5",
+    "after": "0765845470119fc82fe9ab75b5e5e4c9b298430ce5823b19cdcb9ba854f13435",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If A finds an effort to misrepresent his conclusions, he should seek immediate correction through the state engineering licensure board and other enforcement officials as appropriate."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "A’s signature and seal identify the findings for which he took professional responsibility. An effort to pass off different findings under his seal would undermine that assurance and call for intervention by the appropriate authorities."
+     ]
+    ]
+   }
+  }
+ },
+ "112": {
+  "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "prompt_id": 10884,
+  "response_sha256": "11d3459adb5083f8168dd5a74d0e416aebe7fc9cda1f7b85f57981b8e04c77c6",
+  "reviewed_narrative": {
+   "before": "75b196d322600847866ac1ef6176a2452b3eb8642fcee281d7085b6d38bef457",
+   "after": "d19a92573ab29f8df8d5396905112f3639e5b5e54f85cf9a65f8da329339781b",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. A council member introduces a change to a local ordinance that a citizens’ group supports. You and other local engineers believe the proposed infrastructure would be unsafe. State law requires an engineering study first. The city attorney raises these issues at a public forum, but the council votes to proceed. What do you still have to report, and to whom?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/112#Public_Authorities_Regulatory_Authority",
+      "professional_position"
+     ],
+     "The Board said public authorities already knew the circumstances. A still had to report the concern further, although the Board left the form of communication open."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "e0ccdd999129ddc8669dc5e0a2f4460dd21153ae7df441647b0b1efbd1ace548",
+   "after": "b9638ac4a2eee74e8de5d018f9bf199121852653ad56e70dbacb9bde074dd67b"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "0d53f4a8a06ba8edd463a20282eaf6ca24f5076776825da213e571c9a319ac9e",
+    "after": "6abb85df29dfad6b392e19dfcc6677ce8e5b44d2980d78a81db25a9c0671645d",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board tied the choice of recipients to protecting the public through appropriate engineering standards. It identified three levels of government and left the particular office and order of contact open."
+     ]
+    ]
+   }
+  }
+ },
+ "113": {
+  "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+  "prompt_id": 9218,
+  "response_sha256": "3ae27654a0fc9a347b873f2cb20d03cbfd0ca947f4ded0d24d16bef594e3f95e",
+  "reviewed_narrative": {
+   "before": "36e12121fd50ad89ec465d5c23a220b1456311c5db649269e8f60570c2bbfbfc",
+   "after": "ed5e0e239ba5ddeb3467996e62cf97fdd0c87f81da82067856b99bb905c2d22e",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, the town engineer. You and Engineer B project that the landfill will run out of space in about three years or soon afterward. The council finds no alternative site and accepts the design you and B prepare, which would raise the hill more than 100 feet above the original proposal. Engineer C, a resident, publicly questions the risks of methane migration and groundwater pollution. How should the Board assess your participation and C’s criticism?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "If the proposed expansion would in fact harm the community’s environment, A and B would have to decline. If the public authority chose to proceed after considering the objections, everyone should recognize that the engineers could disagree and still act ethically."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "If the proposed expansion would in fact harm the community’s environment, A and B would have to decline. If the public authority chose to proceed after considering the objections, everyone should recognize that the engineers could disagree and still act ethically."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "cc74c7b09ba88edbceecf682edd155c416cf2a35d8d8fe315ec9ceefa2466b10",
+   "after": "0b321d48a4091545d67a0ad361cb6c72d4ffcedd2b71b82d1b85035eee75e9a9"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "80b437b01cf68381c67c3ec70eaf5889f4b60a907e5f753d80ef7860517249c0",
+    "after": "43a382fd965277591a93fbdbd0950d7183a27ac74c7fe7fb17bcfb3a891cb172",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The existing site had about three years of capacity left, perhaps slightly more. The council found no alternative site. The redesign used minimum setbacks and maximum allowable slopes."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board cited proposed federal guidelines to illustrate why the technical assessment must account for conditions at the particular site. Engineers should weigh relevant data and exercise judgment about the resulting risks."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "6b38f86422eea26fb26627a265b2e6a14140d21b4fddb35cabd885c019215459",
+    "after": "cf155c62caaa875affbdd4f940778f64bfce3cd36cb64efbacd9013418f39c0c",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "If the appropriate public authority decided to proceed after considering the competing views, everyone should accept that all three engineers had acted ethically."
+     ]
+    ]
+   }
+  }
+ },
+ "114": {
+  "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "prompt_id": 8888,
+  "response_sha256": "e7135870b33cc4c305a7d9f649a6eba99d627d45faca3c4a64907410ced87220",
+  "reviewed_narrative": {
+   "before": "26674d41b9b1ea195b1e56718d3b4efd012ff3da694770d57c5e14d1e9dcf295",
+   "after": "61c9f1b22d8bcd2e685371309940d4162a8641c73cd06865312655d26a2ba7e9",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board allowed engineers to express conflicting opinions and criticize one another’s work at public hearings if they maintained high professional standards.",
+      "Under Canon 24, witnesses should focus on the engineering analysis and offer alternatives without personal attacks.",
+      "Engineers can agree on physical facts and still reach different conclusions. Estimates of construction costs, growth and future technology also call for judgment.",
+      "The Board recognized a role for public policy in the final decision. The opinion records no legislative choice between the two proposals.",
+      "Canons 5 and 7 required adequate knowledge of the facts and an honest professional opinion.",
+      "Rule 10 addressed advocacy of legislation. The Board cited it to explain why engineers might support different proposals. Each engineer had to consider the public interest.",
+      "The opinion notes that Canons 5, 7 and 24 and Rule 10 are no longer in force."
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "Rule 10 addressed advocacy of legislation. The Board cited it to explain why engineers might support different proposals. Each engineer had to consider the public interest."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "Rule 10 addressed advocacy of legislation. The Board cited it to explain why engineers might support different proposals. Each engineer had to consider the public interest."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "116": {
+  "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+  "prompt_id": 10245,
+  "response_sha256": "2a66090b9da43a95ebdd478f046a7c338754543d241e26ff7089662f968f9ae2",
+  "reviewed_narrative": {
+   "before": "1a0c9988cb682e24ec67f6d9e422e595ffff00b2efe8e9bc6459b39fe6951d91",
+   "after": "bbbf3bf766a8ab92f82f4e151438529a09defc8601a81e67d62536b36419429e",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/116#State_Engineering_Licensure_Board",
+      "professional_position"
+     ],
+     "A sent the state engineering licensure board a letter identifying B and describing the alleged violation. The opinion leaves open whether the board had a procedure for anonymous complaints or acted on the letter."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "The Board warned that the absence of an identified complainant could weaken a case. A still had a duty to cooperate with the licensing board. The opinion records no further request for assistance."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "The Board warned that the absence of an identified complainant could weaken a case. A still had a duty to cooperate with the licensing board. The opinion records no further request for assistance."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "4ab77226770e68f3080846705ef0eb22c78923376a23a5fcb51e16872e374e18",
+   "after": "a4e1af4839272838d00b4bed53df54e07b7b3db574b5a4e51e8251f0bd24fe13"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "cd026b9381908f221822e7e4521d131bf285f4221cdbdf8daa1cfd14e58186ed",
+    "after": "7530248d47ae7e224f2f034c7564670946ef05b56bff6592b584bbd870100beb",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "The Board found A’s anonymous letter ethical if the state board had a procedure for accepting anonymous complaints."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "A identified B and the circumstances of the alleged violation but omitted his own name. The facts leave the state board’s procedure open."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board favored open reporting as a matter of fairness. It also recognized that a legitimate anonymous complaint can accomplish more than silence. A still owed the state board cooperation."
+     ]
+    ]
+   }
+  }
+ },
+ "117": {
+  "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "prompt_id": 10468,
+  "response_sha256": "12bf3d1c984bbb90d8ee057fab9fef299e600b2c1500668b8c6b8221042d1b08",
+  "reviewed_narrative": {
+   "before": "f380de4b10f166533ed9c334811d10534df0968b3638b2d8877019b7cb2a7cda",
+   "after": "34d6263bde0f1263bf1fc359bcb57b22be2854b16ea2c29502b9bf1d17641dfa",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "C promised to select A’s firm in recognition of the grant work. The opinion records no request for preferential treatment and no award to A’s firm. The Board assumed the city had procedures for selecting engineers."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "C promised to select A’s firm in recognition of the grant work. The opinion records no request for preferential treatment and no award to A’s firm. The Board assumed the city had procedures for selecting engineers."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ }
+}
