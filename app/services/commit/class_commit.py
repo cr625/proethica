@@ -227,7 +227,7 @@ class ClassCommitMixin:
                     logger.info("Class %s minted under a reference-sheet IRI; sheet definition used.",
                                 safe_label)
                 else:
-                    self._emit_definitions(g, class_uri, entity, rdf_data, scope_notes=False)
+                    self._emit_definitions(g, class_uri, entity, rdf_data)
 
                 # XAI: persist the matcher's type/match decision as annotation
                 # provenance (which canonical class, confidence, rationale).

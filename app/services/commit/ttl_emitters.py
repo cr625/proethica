@@ -57,46 +57,17 @@ class EmitterMixin:
     definition + provenance + match-decision + synthesis-marker helpers, and
     the single per-individual property serializer used by both commit paths."""
 
-    def _emit_definitions(self, g: Graph, subject_uri: URIRef, entity, rdf_data: Dict,
-                          *, scope_notes: bool = True) -> None:
-        """Emit rdfs:comment + skos:definition (primary) for a class OR an
-        individual, and skos:scopeNote (alternates) when scope_notes is true.
-
-        Single source of truth for definition serialization, shared by the class
-        path and the individual path so the two cannot drift in how the primary
-        is chosen. The individual path keeps the default and records each
-        alternate as a scope note tagged with its source; the class path passes
-        scope_notes=False, since a class carries its own definition and no
-        scope note.
-        """
-        definitions = (rdf_data or {}).get('definitions', [])
+    def _emit_definitions(self, g: Graph, subject_uri: URIRef, entity, rdf_data: Dict) -> None:
+        """Publish the primary definition. Alternate readings stay in the working store."""
+        definitions = (rdf_data or {}).get('definitions') or []
         if definitions:
             primary = next((d for d in definitions if d.get('is_primary')), definitions[0])
-            if primary.get('text'):
-                g.add((subject_uri, RDFS.comment, Literal(primary['text'])))
-                g.add((subject_uri, SKOS.definition, Literal(primary['text'])))
-            if not scope_notes:
-                return
-            for defn in definitions:
-                if defn is primary:
-                    continue
-                text = defn.get('text', '')
-                if not text:
-                    continue
-                # Tag the scope note with its source so the review UI and OntServe
-                # both read "Inherited from <X>". Prefer the source CLASS (e.g.
-                # EngineerRole, the matched parent whose definition this is) so the
-                # specific class survives the commit, not just the source ontology.
-                # Fall back to the section (a second extraction definition), then the
-                # source ontology, then the type.
-                src_uri = defn.get('source_uri')
-                src_class = src_uri.rsplit('#', 1)[-1].rsplit('/', 1)[-1] if src_uri else None
-                source_tag = src_class or defn.get('source_section') or defn.get('source_ontology') or defn.get('source_type', '')
-                tagged_text = f"[{source_tag}] {text}" if source_tag else text
-                g.add((subject_uri, SKOS.scopeNote, Literal(tagged_text)))
-        elif getattr(entity, 'entity_definition', None):
-            g.add((subject_uri, RDFS.comment, Literal(entity.entity_definition)))
-            g.add((subject_uri, SKOS.definition, Literal(entity.entity_definition)))
+            text = primary.get('text')
+        else:
+            text = getattr(entity, 'entity_definition', None)
+        if text:
+            g.add((subject_uri, RDFS.comment, Literal(text)))
+            g.add((subject_uri, SKOS.definition, Literal(text)))
 
     def _ensure_match_annotation_decls(self, g: Graph, prov_ns: Namespace) -> None:
         """Emit the owl:AnnotationProperty declarations for the matcher-provenance

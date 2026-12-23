@@ -545,9 +545,6 @@ def _role_definition_block() -> str:
 # citation is any non-nested parenthetical carrying a 1900-2099 year (covers "(McLaren 2003)",
 # "(Kroll 2020; Wright 1985 NESS cause-in-fact)", and the bare "(2017)" after a possessive author name).
 _CITATION_PAREN_RE = re.compile(r'\s*\(([^()]*\b(?:19|20)\d{2}\b[^()]*)\)')
-# The "This is the X component of the formal specification D=(...)" sentence the 115s close with.
-_COMPONENT_SENTENCE_RE = re.compile(r'This is the \S+ component[^.]*\.')
-_TRAILING_COMPONENT_SENTENCE_RE = re.compile(r'\s*This is the \S+ component[^.]*\.\s*$')
 
 
 def _strip_inline_citations(text: str) -> str:
@@ -560,14 +557,7 @@ def _strip_inline_citations(text: str) -> str:
 
 
 def _component_definition_block(component_class: str) -> str:
-    """The governing definitional anchor for a non-Role component (the Role-pattern generalization):
-    the class's iao:0000115 textual definition plus the operational sentences of its iao:0000116
-    editor note, read from proethica-core.ttl (the same TTL read as _role_definition_block /
-    _component_schema_block). Deterministic TRIM at injection: inline parenthetical author-year
-    citations are stripped; a trailing "This is the X component..." sentence in the 116 is dropped
-    when the 115 already carries one; the skos:scopeNote is NEVER included (it has its own
-    {{ <comp>_individuation }} slot). Raises on unreadable TTL or a missing annotation (no silent
-    empty). Role keeps its bespoke _role_definition_block (Stage 4)."""
+    """Read the definition and any editorial guidance. The template supplies extraction rules."""
     import rdflib
     IAO_DEF = rdflib.URIRef('http://purl.obolibrary.org/obo/IAO_0000115')
     IAO_NOTE = rdflib.URIRef('http://purl.obolibrary.org/obo/IAO_0000116')
@@ -579,16 +569,10 @@ def _component_definition_block(component_class: str) -> str:
     note = next((str(o) for o in g.objects(cls, IAO_NOTE)), None)
     if not defn:
         raise RuntimeError(f"core:{component_class} iao:0000115 definition not found in proethica-core.ttl")
-    if not note:
-        raise RuntimeError(f"core:{component_class} iao:0000116 editor note not found in proethica-core.ttl")
-    defn = _strip_inline_citations(defn)
-    note = _strip_inline_citations(note)
-    # The block supplies its own framing line; drop a leading "Extraction framing:" prefix in the 116.
-    note = re.sub(r'^\s*Extraction framing:\s*', '', note)
-    if _COMPONENT_SENTENCE_RE.search(defn):
-        note = _TRAILING_COMPONENT_SENTENCE_RE.sub('', note).strip()
-    return (f"=== {component_class.upper()} (ontology definition) ===\n{defn}\n"
-            f"Extraction framing:\n{note}")
+    block = f"=== {component_class.upper()} (ontology definition) ===\n{_strip_inline_citations(defn)}"
+    if note:
+        block += f"\nEditor’s note\n{_strip_inline_citations(note)}"
+    return block
 
 
 # Banned-example phrasing for the eight non-Role D-tuple components (D-EXCLUDE). The component LIST is read
@@ -1062,10 +1046,7 @@ def concept_ontology_slots(concept_type: str, section_type: str = None) -> Dict[
         }
     comp = _COMPONENT_SHAPE.get(concept_type)
     if comp:
-        # Generic ontology-driven schema slot for the other eight components: {{ <concept>_schema }} read from
-        # the component's DefinitionShape. The per-component prompt body wires this in (Phase-3 migration).
-        # {{ <concept>_definition }} is the generalized Role-pattern definitional anchor (iao:0000115 + the
-        # 116 extraction framing, trimmed at injection), registered here so preview == live by construction.
+        # The preview and the extractor use the same ontology annotations.
         return {
             f'{comp.lower()}_definition': _component_definition_block(comp),
             f'{comp.lower()}_schema': _component_schema_block(comp),

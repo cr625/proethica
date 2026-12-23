@@ -1,0 +1,183 @@
+{
+  "review": "Scope and editorial notes",
+  "date": "2026-12-23",
+  "plan_sha256": "507627d674952ddb2ad531025621aa8b473d543ff95b8279d137f0f47e960068",
+  "reviewed": 92,
+  "retained": 5,
+  "revised": 42,
+  "omitted": 45,
+  "ontologies": {
+    "proethica-core": {
+      "before_sha256": "8c9666ce5381a757391970941616885c7141810d27e2b2d3620911228f1c791c",
+      "after_sha256": "12d2d099cd51b99be35ef3896a884ed0e0d1f3ec7c9367b5135a4ee2143bd0ef",
+      "revised": 24,
+      "omitted": 2
+    },
+    "proethica-intermediate": {
+      "before_sha256": "0989ec5690ccdd7ea6e49e6dc0dc973d050f7eba75112086c5655d8f75a7d53b",
+      "after_sha256": "966524824a2811d00eefd8182289b81bac0c73533fbf4fdcfd6f788060ab6f84",
+      "revised": 16,
+      "omitted": 3
+    },
+    "proethica-cases": {
+      "before_sha256": "4d3306839a27bde444820a681538be9c64673c77bfa5a9ba76e9285a361724ba",
+      "after_sha256": "a4935a530c06250583fad5a824c8990957bf6813a9089b74dfc7e5f37e968aa0",
+      "revised": 2,
+      "omitted": 9
+    },
+    "proethica-case-11": {
+      "before_sha256": "96e34157df5c1fd174e60dd3dace88deb9f6320bcb01acc74d8c806c692e79c8",
+      "after_sha256": "fe0b3897dfc88336956bdd8274432060c769a88629fa66e6631318f3172fbf01",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 1
+    },
+    "proethica-case-13": {
+      "before_sha256": "a0437fa810e96b2b58bd25a8cfa908158a6f146b76aa0143334afeebfa28204e",
+      "after_sha256": "004473d2146bd4c17f331a4a176623eba5cb874200a3071bcaadb4430e67f1f2",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 2
+    },
+    "proethica-case-60": {
+      "before_sha256": "9b7544677565fe3e322b92c82cd5c646b60dd8fc6e3ae7cb6cb87968a25fe527",
+      "after_sha256": "94a627ee35265d3dc054506fd79bb9d1b26ed8fb1e1945de74e35992371d5e7a",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-75": {
+      "before_sha256": "c40be9639a314a646d9bbf05bcd22b6919003784b8926a86b1ee40ae9ba6896c",
+      "after_sha256": "e20fbb92ba44e87e2468790f5a44668b385b3482e2f249da0e0f23c0db887b60",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 4
+    },
+    "proethica-case-82": {
+      "before_sha256": "e057db7d7ddd38993a22b406bed5a658ea7da9800961bb5988d16916e8ba7cf8",
+      "after_sha256": "315e3fa51d2c7ab4fe5ced896d8b579062178a67e04a45586c17576cab777b30",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 2
+    },
+    "proethica-case-84": {
+      "before_sha256": "5236c8dbe8dce1a24949889e08b60cd532129a91529fc1898ec736fc6ec221bb",
+      "after_sha256": "e53ba587bebb2d5602a7d2819edbeffbf6796049ccd2ec32066b1d3f1b260c91",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 1
+    },
+    "proethica-case-88": {
+      "before_sha256": "99a4e82c420d20c0af2aecaea4fae8c94bcdfbb5c94956810caa489e808188b7",
+      "after_sha256": "fb3084cff933067dd5d51caf8b2a85fcf8f0b98e3c816dcfde2c1d4532797ed7",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-99": {
+      "before_sha256": "3428c9068cf7cd0e8718730592409862aae6653f8e8d094a347d0f232fd85dd8",
+      "after_sha256": "ca252b9f5c785ad4d0eed02cc2f85b46e7d095fe6f608845cb68f6e501df4692",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 3
+    },
+    "proethica-case-100": {
+      "before_sha256": "cad064e2951f0bab7cfd8c9afa78f9c83a2587bf58ad2987e8ff2f17ec79a13c",
+      "after_sha256": "30577e9baabe3b23feb5b35200fa45f6b3e01422d794ca8f50b38f3d4d7ce6c6",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 2
+    },
+    "proethica-case-126": {
+      "before_sha256": "b905580cdee42ae1244a186f37227b2bcdc58b7f38f34bfa4ad0b7e91dc50af3",
+      "after_sha256": "5ba42f8b1823e2ff34193c0f622709ad0b049181597574369cac486266556924",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-142": {
+      "before_sha256": "89258c99e6d5da827846edb8a04633d3439ad99c1778c0d5c5d5f226fc4547da",
+      "after_sha256": "df5af590960dece9e688bc65553f60052b0029fcd4eb8b5cc4ae6c5ae3c0d14e",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 3
+    },
+    "proethica-case-143": {
+      "before_sha256": "f464d4dd4e3019598d499a852dc334f2583cd4ea277955100466c2d7ffc46acb",
+      "after_sha256": "44a5fe2e75b024ac4c94094cf0d751e0dee21a60a13f72fd43cd6db4d146a735",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 1
+    },
+    "proethica-case-146": {
+      "before_sha256": "86babce5270d9d4a5bbf7d43df424cee6aea45c5573a4b87c570c7f857479a00",
+      "after_sha256": "962a1d21223e8e44d5d2d7ca230e751aa242a43d81ec44470a123040dcb54d3b",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-148": {
+      "before_sha256": "4868319b12126f9edffbde3b4973ef2f05ae3cbeb2e3325d7de014a222b2f99b",
+      "after_sha256": "0f49c2093d5de4f35bcaf0b179bb558eeb65fe7eb7a6a0d3595067dda8bef066",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-161": {
+      "before_sha256": "c07f7042e7c16d0ec9d99972e96e4c69a67634ca59dee5585fd431f2fe4b35ff",
+      "after_sha256": "2f908d9c876dba62c9cace7ad57f07925e1a8f02665a04745ecff52ce8c31b3e",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 1
+    },
+    "proethica-case-162": {
+      "before_sha256": "da8e202f4fcc4a5b609766f4c0aa0fd68e83dd2dc455543b98f978f9285f3128",
+      "after_sha256": "ae3c5d4714a530c35655e0b47d4e54b605acd2f5b3c0c53cd1c62719d71ffba5",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 2
+    },
+    "proethica-case-168": {
+      "before_sha256": "317caddae171517d240c3ba2230d67b885f4c9d263a3a933b0080e2bc6202859",
+      "after_sha256": "d5abe569fd67df0848666867426b6e2ec13b194de3d7e8895b9b20a821fdb0e1",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 2
+    },
+    "proethica-case-172": {
+      "before_sha256": "fba1a70b94ff0a20ef851c52bcc794bf50f5a94b5b6dc18731897739dad57f19",
+      "after_sha256": "24494b64d77d97811da4a5efe79759a7e01f0747e186e88c3620a5c00f08427a",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-175": {
+      "before_sha256": "abf77a367e2cfc216a8bfa9f5a29169133167fa876f9032a0c9bd73fe54302db",
+      "after_sha256": "026a0115a9acd39a1cbe789334fe0cd3cd6939b365ad16ab25f3d35f1e86d0f5",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 3
+    },
+    "proethica-case-178": {
+      "before_sha256": "4cbeeaaec6c48809724d761db8143df00646533d65797ca132c450ec18493a80",
+      "after_sha256": "21fdf152631c4bc6763c1fd1eeb9c5347779222a1c50da57afa9e15959b32817",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 1
+    },
+    "proethica-case-181": {
+      "before_sha256": "02a747e3d1c15ff39ed77995e1c04eba8af1b22bf09d5d8d7feceac53090a9c4",
+      "after_sha256": "f2fb2d95cff56989800def0ca3d2782c5f68184069b759ff177f50a63f03e217",
+      "revised": 0,
+      "omitted": 1,
+      "unchanged_role_archetype_findings": 0
+    },
+    "proethica-case-184": {
+      "before_sha256": "14b3300f8e63d20eb70d98cd52f23186a0678d7901fef2cb7a15df25989d15ff",
+      "after_sha256": "4a8ecbaffba2e6a903a449b01a6ecdf6058484b64171facd3957163f078191a2",
+      "revised": 0,
+      "omitted": 10,
+      "unchanged_role_archetype_findings": 1
+    }
+  }
+}

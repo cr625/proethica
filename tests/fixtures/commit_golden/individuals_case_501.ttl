@@ -185,7 +185,6 @@ case501:Engineer_A_Original_Design_Engineer a proeth-core:Role,
     proeth-prov:sourceText "Engineer A served as the original design engineer of record." ;
     rdfs:comment "Served as the engineer of record for the original tower designs." ;
     skos:definition "Served as the engineer of record for the original tower designs." ;
-    skos:scopeNote "[EngineerRole] Occupational archetype head for engineer specializations." ;
     prov:generatedAtTime "2024-01-01T09:00:00+00:00"^^xsd:dateTime ;
     prov:wasAttributedTo "claude-test-model" ;
     prov:wasGeneratedBy "ProEthica Case 501 Extraction" .

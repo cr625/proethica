@@ -524,16 +524,11 @@ def test_individual_definition_emits_comment_and_skos():
     primary = 'Created the original plans and designs for both towers.'
     assert (uri, RDFS.comment, Literal(primary)) in g
     assert (uri, SKOS.definition, Literal(primary)) in g
-    # Alternate definition -> skos:scopeNote tagged with the source CLASS (from
-    # source_uri), not the source ontology, so it reads "Inherited from EngineerRole".
-    assert (uri, SKOS.scopeNote,
-            Literal('[EngineerRole] Occupational archetype head for engineer specializations.')) in g
+    assert not list(g.objects(uri, SKOS.scopeNote))
     assert len(list(g.objects(uri, RDFS.comment))) == 1
 
 
-def test_scopenote_tag_falls_back_to_ontology_then_section():
-    """Without a source_uri the scope-note tag falls back to the source ontology,
-    then the section (a second extraction definition from another pass)."""
+def test_alternate_sources_do_not_create_scope_notes():
     svc = _svc()
     g = Graph()
     uri = CASE['X']
@@ -544,14 +539,12 @@ def test_scopenote_tag_falls_back_to_ontology_then_section():
         {'text': 'discussion def', 'is_primary': False, 'source_section': 'discussion'},
     ]}
     svc._emit_definitions(g, uri, entity, rdf_data)
-    assert (uri, SKOS.scopeNote, Literal('[proethica-intermediate] onto def')) in g
-    assert (uri, SKOS.scopeNote, Literal('[discussion] discussion def')) in g
+    assert set(g.objects(uri, SKOS.definition)) == {Literal('primary')}
+    assert not list(g.objects(uri, SKOS.scopeNote))
+    assert len(rdf_data['definitions']) == 3
 
 
-def test_individual_path_keeps_alternates_as_scope_notes():
-    """The individual serializer records an alternate definition as a [source]
-    scope note; the class path (scope_notes=False) emits the same primary and
-    no scope note."""
+def test_individual_and_class_publish_only_primary_and_preserve_curated_scope():
     svc = _svc()
     g = Graph()
     uri = CASE['Risk_Disclosure_Duty']
@@ -564,14 +557,15 @@ def test_individual_path_keeps_alternates_as_scope_notes():
          'source_uri': 'http://proethica.org/ontology/intermediate#DisclosureObligation',
          'source_type': 'ontology'},
     ]}
+    curated = Literal('The duty covers the risk identified before approval.')
+    g.add((uri, SKOS.scopeNote, curated))
     svc._add_individual_properties(g, uri, entity, rdf_data, CASE)
     primary = Literal('The duty to tell Client X about the runoff risk.')
     assert (uri, SKOS.definition, primary) in g
-    assert set(g.objects(uri, SKOS.scopeNote)) == {
-        Literal('[DisclosureObligation] An obligation to disclose information.')}
+    assert set(g.objects(uri, SKOS.scopeNote)) == {curated}
 
     cls = PROETHICA['RiskDisclosureObligation']
-    svc._emit_definitions(g, cls, entity, rdf_data, scope_notes=False)
+    svc._emit_definitions(g, cls, entity, rdf_data)
     assert set(g.objects(cls, SKOS.definition)) == {primary}
     assert set(g.objects(cls, RDFS.comment)) == {primary}
     assert not list(g.objects(cls, SKOS.scopeNote))

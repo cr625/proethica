@@ -1,14 +1,4 @@
-"""Definition-wire tests: _component_definition_block + the {{ <comp>_definition }} slot.
-
-The block generalizes the Role pattern (_role_definition_block) to the eight non-Role components:
-iao:0000115 (the served class definition) + the operational sentences of iao:0000116 ("Extraction
-framing"), read from proethica-core.ttl and trimmed deterministically at injection (inline
-parenthetical author-year citations stripped; trailing "This is the X component..." sentence
-dropped from the 116 when the 115 carries one; skos:scopeNote never included -- it has its own
-{{ <comp>_individuation }} slot).
-
-DB/LLM-free: the block and concept_ontology_slots read only the ontology TTL / SHACL files.
-"""
+"""Test ontology annotations and extraction rules in the rendered prompt."""
 import re
 from pathlib import Path
 
@@ -51,9 +41,27 @@ def test_block_resolves_non_empty(component):
     block = _component_definition_block(component)
     assert block.startswith(f"=== {component.upper()} (ontology definition) ===")
     header, rest = block.split("===\n", 1)
-    definition, framing = rest.split("Extraction framing:", 1)
-    assert definition.strip(), f"{component}: empty 115 definition paragraph"
-    assert framing.strip(), f"{component}: empty 116 extraction-framing section"
+    definition, guidance = rest.split("Editor’s note\n", 1)
+    assert definition.strip()
+    assert guidance.strip()
+
+
+def test_editorial_guidance_is_optional_and_scope_is_separate(tmp_path, monkeypatch):
+    from app.services import prompt_variable_resolver as resolver
+
+    path = tmp_path / 'core.ttl'
+    path.write_text("""
+        @prefix core: <http://proethica.org/ontology/core#> .
+        @prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
+        @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+        core:Principle iao:0000115 "An ethical value." ;
+            skos:scopeNote "A boundary." .
+    """)
+    monkeypatch.setattr(resolver, '_ontology_ttl', lambda _: str(path))
+    assert _component_definition_block("Principle") == (
+        "=== PRINCIPLE (ontology definition) ===\nAn ethical value."
+    )
+    assert 'A boundary.' in resolver._component_individuation_directive("Principle")
 
 
 @pytest.mark.parametrize("concept_type", sorted(_SLOT_BY_CONCEPT))
@@ -89,13 +97,10 @@ def test_no_citation_survives_trim(component):
     assert m is None, f"{component}: citation survived the trim: ({m.group(1)})"
 
 
-def test_scope_note_not_included():
-    # The scopeNote has its own {{ <comp>_individuation }} slot; the definition block must not
-    # duplicate it. Spot-check with a scopeNote-distinctive phrase per component.
-    assert "attach to the case individuals and edges, not to the class" \
-        not in _component_definition_block("Principle")
-    assert "The obligation TYPE is defined by the duty it specifies" \
-        not in _component_definition_block("Obligation")
+def test_capability_requires_evidence_of_possession():
+    rendered = _render("capabilities")
+    assert "A duty alone does not establish competence." in rendered
+    assert "unexercised competence is NOT a capability" not in rendered
 
 
 # ---------------------------------------------------------------------------
@@ -123,7 +128,7 @@ def test_rendered_principles_template():
     # The injected ontology definition replaces the hand-written header.
     assert "=== PRINCIPLE (ontology definition) ===" in rendered
     assert "individuated by the value it expresses" in rendered
-    # The per-value granularity directive (canonical Principle 116 sentence).
+    # The template supplies the rule for repeated values.
     assert ("a case yields at most one principle individual per distinct value, and distinct "
             "values remain separate individuals") in rendered
     # OUTPUT FORMAT rewritten to the per-value rule (no more "specific invocations").
@@ -135,7 +140,7 @@ def test_rendered_obligations_template():
     rendered = _render("obligations")
     assert "WHAT A" not in rendered
     assert "=== OBLIGATION (ontology definition) ===" in rendered
-    # The firmness + prohibition + compliance directive lines (canonical Obligation 116 sentences).
+    # These extraction rules belong to the template.
     assert "A must-not or shall-not statement is a Constraint, not an Obligation." in rendered
     assert ("Required-ness is the differentia: guidance the source treats as recommended best "
             "practice is not an Obligation and routes to the Principle pass.") in rendered
