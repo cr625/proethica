@@ -52,8 +52,8 @@
       "backing": "Section II.1.b restricts approval to engineering documents that conform to applicable standards.",
       "reference": "provisions",
       "duty": [
-        "Applicable standards",
-        "Engineer_A_Standards_Currency_Duty"
+        "Approval of documents under applicable standards",
+        "Engineer_A_Nonconforming_Standard_Approval"
       ],
       "analyses": [
         "DP2"

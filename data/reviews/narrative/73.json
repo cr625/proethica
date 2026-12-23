@@ -17,9 +17,19 @@
       "Organization_Board"
     ],
     [
+      "Utility representative",
+      "Discusses the load profile with Engineer A and conveys the planners’ concern about possible outages",
+      "Local_Utility_Representative"
+    ],
+    [
       "Utility planners",
       "Planners assessing the supply of electricity during extreme weather",
       "Utility_Resource_Planners"
+    ],
+    [
+      "People at risk during outages",
+      "People whose health or living conditions could suffer during outages in extreme weather",
+      "Vulnerable_Public_Members"
     ]
   ],
   "moments": [

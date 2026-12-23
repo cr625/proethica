@@ -51,11 +51,17 @@
       "backing": "Section III.1.b requires engineers to advise a client or employer when they believe a project will fail.",
       "reference": "provisions",
       "duty": [
-        "Advice on project failure",
-        "Transparency_in_Advising_MWC_of_Project_Failure"
+        "Engineer A’s duty to advise the commission",
+        "Engineer_A_Project_Failure_Advisement_Duty"
       ],
       "analyses": [
         "DP2"
+      ],
+      "related_entities": [
+        [
+          "Engineer B’s duty to advise the commission",
+          "Engineer_B_Project_Failure_Advisement_Duty"
+        ]
       ]
     },
     "state": {
@@ -73,6 +79,12 @@
       "analyses": [
         "DP1",
         "DP5"
+      ],
+      "related_entities": [
+        [
+          "Engineer B’s reporting duty",
+          "Engineer_B_Regulatory_Notification_Duty"
+        ]
       ]
     },
     "consent": {
@@ -84,11 +96,17 @@
       "backing": "Section II.1.c expressly permits disclosures required by the Code, including those under II.1.a.",
       "reference": "provisions",
       "duty": [
-        "Engineer B’s reporting duty",
-        "Engineer_B_Regulatory_Notification_Duty"
+        "Engineer A’s duty to report without waiting for consent",
+        "Engineer_A_No_MWC_Consent_Gate"
       ],
       "analyses": [
         "DP3"
+      ],
+      "related_entities": [
+        [
+          "Engineer B’s duty to report without waiting for consent",
+          "Engineer_B_No_MWC_Consent_Gate"
+        ]
       ]
     },
     "further": {
@@ -100,13 +118,19 @@
       "backing": "Section II.1 gives public health and safety priority. The Board cites continued efforts to resolve a danger in Case 19-10.",
       "reference": "provisions",
       "duty": [
-        "Public welfare in the change of source",
-        "Public_Welfare_Paramount_in_Water_Source_Change"
+        "Engineer A’s duty to pursue the matter further",
+        "Engineer_A_Further_Pursuit_Duty"
       ],
       "analyses": [
         "DP4"
       ],
-      "note": "The Board does not decide whether Engineer A should resign or prescribe the next action."
+      "note": "The Board does not decide whether Engineer A should resign or prescribe the next action.",
+      "related_entities": [
+        [
+          "Engineer B’s duty to pursue the matter further",
+          "Engineer_B_Further_Pursuit_Duty"
+        ]
+      ]
     }
   },
   "open_issues": {},

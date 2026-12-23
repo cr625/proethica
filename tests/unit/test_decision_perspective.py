@@ -67,12 +67,60 @@ def test_narrative_preview_requires_matching_review_and_board_text(tmp_path, mon
     assert service.narrative_preview(review, board) == trial
     assert service.narrative_preview(None, board) is None
     assert service.narrative_preview(review, board[::-1]) is None
+    shared = dict(trial, moments=[dict(arguments=['a']),
+                                  dict(arguments=['b'], related_arguments=['a'])])
+    path.write_text(json.dumps(shared))
+    assert service.narrative_preview(review, board) == shared
+    for invalid in (['missing'], ['a', 'a'], ['b'], 'a', None):
+        shared['moments'][1]['related_arguments'] = invalid
+        path.write_text(json.dumps(shared))
+        assert service.narrative_preview(review, board) is None
+    paired = dict(trial, arguments=dict(trial['arguments'], a=dict(
+        analyses=['DP1'], duty=['A’s duty', 'Duty_A'], related_entities=[['B’s duty', 'Duty_B']])))
+    path.write_text(json.dumps(paired))
+    assert service.narrative_preview(review, board) == paired
+    for invalid in (None, ['Duty_B'], [['B', '']], [['B', 'Duty_A']], [['B', 'Duty_B']] * 2):
+        paired['arguments']['a']['related_entities'] = invalid
+        path.write_text(json.dumps(paired))
+        assert service.narrative_preview(review, board) is None
+    path.write_text(json.dumps(trial))
     for field in ('source_sha256', 'questions_sha256', 'ber', 'case_id'):
         assert service.narrative_preview(dict(review, **{field: '12'}), board) is None
     for invalid in (dict(moments=[dict(arguments=['a', 'a'])]),
                     dict(open_issues={}), dict(open_issues={'DP2': 'Duplicate'})):
         path.write_text(json.dumps(dict(trial, **invalid)))
         assert service.narrative_preview(review, board) is None
+
+
+def test_narrative_and_reasoning_link_each_decision_to_one_copy_of_each_argument():
+    app = Flask('app')
+    paths = list((service._DIRECTORY.parent / 'narrative').glob('[0-9]*.json'))
+    assert paths
+    with app.test_request_context():
+        for path in paths:
+            trial = json.loads(path.read_text())
+            context = dict(case={'id': path.stem}, trial=trial, ontserve_web_url='https://example.org')
+            soup = BeautifulSoup(''.join(
+                render_template(f'scenario_pipeline/_{name}_preview.html', **context)
+                for name in ('narrative', 'reasoning')
+            ), 'html.parser')
+            moments = trial['moments']
+            assert len(soup.select('.case-argument')) == len(trial['arguments']), path
+            for number, moment in enumerate(moments, 1):
+                links = soup.select(f'#moment-{number} nav a')
+                keys = moment['arguments'] + moment.get('related_arguments', [])
+                assert [a['href'] for a in links] == [f'#reasoning/{key}' for key in keys], path
+            for key, argument in trial['arguments'].items():
+                card, = soup.find_all(id=f'argument-{key}')
+                returns = [(a['href'], a.get_text(' ', strip=True)) for a in card.select('nav a')]
+                assert returns == [
+                    (f'#narrative/{i}', f"Decision {i} {m['title']}")
+                    for i, m in enumerate(moments, 1)
+                    if key in m['arguments'] + m.get('related_arguments', [])
+                ], path
+                assert [a['data-entity-uri'].split('#')[-1] for a in card.select('[data-entity-uri]')] == [
+                    pair[1] for pair in [argument['duty']] + argument.get('related_entities', [])
+                ], path
 
 
 def test_reviewed_decisions_group_without_losing_arguments(tmp_path, monkeypatch):

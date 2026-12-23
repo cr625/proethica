@@ -1,0 +1,490 @@
+{
+ "58": {
+  "source_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+  "source_lines": [
+   3,
+   7,
+   9,
+   45,
+   49,
+   53,
+   55,
+   57,
+   59,
+   63,
+   65
+  ],
+  "ontology_sha256": "0bcb1d5b22717a9b97b844747ea9d4037c3b4ea75fc9f7bde6ccfe19a7ef0796",
+  "published_components": 54,
+  "published_class_rows": 33,
+  "unselected_graph_rows": [
+   94461,
+   94517,
+   94518
+  ],
+  "linked_beyond_type": [],
+  "finding": "D’s layout avoided the main. W proposed a change and offered to sign. Neither revision nor payment is reported. The Board made truthfulness central despite the possible efficiency and benefit to the town.",
+  "review": "W favored the town over the employer. The Board inferred no personal benefit. An affected party can differ from the person directing the action.",
+  "links": "Decision 1 concerns W’s offer to approve the change. Decision 2 concerns D’s response. The offer helps explain D’s choice. D remains responsible for the response.",
+  "follow_up": {
+   "94458": "Check whether a directive contrary to policy warrants the conflict of interest class separately from the misalignment at 94471.",
+   "94519": "The Board suggested a meeting. Check whether W’s truthfulness duty requires stakeholder engagement. Neither the meeting nor an application for assistance is reported.",
+   "94461": "The adjudicator and two Board capabilities at 94517 and 94518 connect only to their types. Revisit together with other institutional roles."
+  },
+  "notes": [],
+  "applied": "Aligned W’s and D’s constraints with the published class for nondeception. Attributed the assessment of loyalty and public welfare to the Board.",
+  "changed_rows": [
+   94478,
+   94479,
+   94496,
+   94497
+  ],
+  "verified": {
+   "version": 32,
+   "board_conclusions": 2,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 2,
+   "decision_argument_links": 3
+  }
+ },
+ "59": {
+  "source_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+  "source_lines": [
+   3,
+   7,
+   63,
+   65,
+   67,
+   69,
+   71,
+   73,
+   75,
+   77,
+   81
+  ],
+  "ontology_sha256": "60e42880501d602f71cfdafed4c32762d3a4283278116a57793972b7a2a0692e",
+  "published_components": 39,
+  "published_class_rows": 17,
+  "unselected_graph_rows": [
+   95045
+  ],
+  "linked_beyond_type": [],
+  "finding": "A observed sprinkler piping exposed to freezing while working on a retaining wall. The opinion identifies separate tests for property damage and public danger. It reports no frozen pipes or actual warning.",
+  "review": "The ordinance required sprinklers. The opinion makes no determination of liability for the builder.",
+  "links": "The single decision raises four issues. The arguments distinguish the two tests for notice, the limits of A’s assignment and the absence of a duty of confidentiality to the builder.",
+  "follow_up": {
+   "95045": "Check whether the unselected Board role adds information beyond the Board record.",
+   "95065": "Compare risk assessment at 95072 and disclosure at 95066 and 95071. Preserve the distinction between competence and advice actually given."
+  },
+  "notes": [],
+  "applied": "Linked the claim about the builder to the absence of a confidentiality duty. Linked the risk of public harm to A’s reporting duty. The action title now identifies written notice as conditional.",
+  "changed_rows": [
+   95048,
+   95070,
+   95077
+  ],
+  "verified": {
+   "version": 36,
+   "board_conclusions": 1,
+   "reader_arguments": 4,
+   "original_arguments": 6,
+   "role_warnings": 0,
+   "decision_argument_links": 4
+  }
+ },
+ "60": {
+  "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "source_lines": [
+   3,
+   7,
+   51,
+   53,
+   55,
+   57,
+   59,
+   61,
+   63,
+   65,
+   67,
+   69,
+   73
+  ],
+  "ontology_sha256": "e9022707867166c0a670fe1ec022a8909d6dd4e7d03358e50786924e3803e5bd",
+  "published_components": 40,
+  "published_class_rows": 25,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The Board allowed independently qualified consulting without disclosure of professional engineer status. A used the Diplomate credential. That signature invoked State M’s licensing rule. The facts record no courtroom testimony.",
+  "review": "The credential invoked an existing rule. It did not create a new law. Preserve the earlier annotation review.",
+  "links": "The test of independent expertise applies both to accepting the assignment and to signing as a consultant. Decisions 1 and 2 now share that argument. A’s use of the credential raises a separate issue.",
+  "follow_up": {
+   "115916": "Review whether the evidence of awareness at 115928 suffices for A’s separate ability to assess licensing law.",
+   "115880": "Review overlap with 115896. Keep the signed report distinct from testimony in court."
+  },
+  "notes": [],
+  "applied": "Removed the assertion that A had independent expertise and the claim that the permission guided acceptance of the assignment. Attributed the tests of qualification and accuracy to the Board. Preserved the conditional permission.",
+  "changed_rows": [
+   115902,
+   115903,
+   115927,
+   115930
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "original_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 3
+  }
+ },
+ "71": {
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "source_lines": [
+   5,
+   9,
+   13,
+   15,
+   41,
+   55,
+   57,
+   67,
+   71
+  ],
+  "ontology_sha256": "a39c84f5cdba0a0b090910f135b7c1d875f45ba6186d8bae8a706fb76778af42",
+  "published_components": 61,
+  "published_class_rows": 29,
+  "unselected_graph_rows": [
+   107252
+  ],
+  "linked_beyond_type": [],
+  "finding": "The Board faulted B for two failures to consult and two omissions in the report. The equipment failed and the records indicated refusal. The Board settled neither the capacity of the piles nor B’s motive.",
+  "review": "The consultant attributed reduced skin friction to the hammer drops. The opinion reports gain in strength without resolving the safety factor.",
+  "links": "The arguments for decision 1 distinguish B’s failure to consult A’s representatives from the failure to consult the crew. The arguments for decision 2 address the equipment failure and the recorded refusal separately.",
+  "follow_up": {
+   "107202": "Revisit the distinction between the project records, reports and calculations at 107202–107205 and generally applicable reference material.",
+   "107219": "The firm is responsible for the prediction. Check whether its engineering role implies an individual practitioner.",
+   "107252": "The unselected objectivity duty overlaps the published duty of diligence. Preserve the decision and action references to 107274."
+  },
+  "notes": [],
+  "applied": "Linked both consultations to B’s published duty of diligence and corrected its publication status. Attributed completeness and objectivity to the Board. Removed the inference that these principles guided the omissions.",
+  "changed_rows": [
+   107247,
+   107248,
+   107274,
+   107286,
+   107287
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 4,
+   "reader_arguments": 4,
+   "original_arguments": 4,
+   "role_warnings": 2,
+   "decision_argument_links": 4
+  }
+ },
+ "72": {
+  "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "source_lines": [
+   5,
+   9,
+   13,
+   17
+  ],
+  "ontology_sha256": "0aee3aff21a8f316e62349bd815a2a62ebc311ed0e39e15b0d666f80a1fe5489",
+  "published_components": 53,
+  "published_class_rows": 36,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "Doe advised XYZ orally. XYZ then ended the engagement and told Doe to submit no written report to the company. Learning of the hearing triggered a separate reporting duty. The opinion describes no subsequent action by Doe.",
+  "review": "The Board read the instruction together with the hearing testimony under former Section 2(c). It ruled on Doe’s duty and left XYZ’s intent open.",
+  "links": "The first decision concerns oral advice. The second concerns notice to the authority. Its argument identifies the hearing as the trigger and addresses the limits of confidentiality.",
+  "follow_up": {
+   "100947": "Compare the asserted competition between completed advice and subsequent public reporting duties. Preserve the Board’s priority for public safety and its express treatment of confidentiality.",
+   "100973": "Check the recognition and judgment capabilities at 100973 and 100974. The analysis belongs to the Board. The case does not describe Doe’s later deliberation."
+  },
+  "notes": [],
+  "applied": "Reconciled eleven class references. The cost of correction established no limit on XYZ’s ability to pay. Removed the link from the client’s later instruction to the earlier duty of advice. Attributed the assessment of loyalty and public welfare to the Board. Identified notice to the authority as required.",
+  "changed_rows": [
+   100917,
+   100919,
+   100923,
+   100929,
+   100937,
+   100942,
+   100943,
+   100948,
+   100949,
+   100952,
+   100953,
+   100957,
+   100963,
+   100967,
+   100983
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 4,
+   "role_warnings": 3,
+   "decision_argument_links": 3
+  }
+ },
+ "73": {
+  "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+  "source_lines": [
+   5,
+   9,
+   81,
+   83,
+   85,
+   87,
+   89,
+   91,
+   93,
+   95,
+   97,
+   99,
+   103
+  ],
+  "ontology_sha256": "a81436149320e4e1e0cca886c85d2e029fd549e4db54e5182827cd58e259e499",
+  "published_components": 49,
+  "published_class_rows": 33,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "A is preparing a report. Equivalent energy under normal conditions leaves reliability open. The Board requires information on the utility mix and blackout risk and advises including battery costs and consequences for public welfare.",
+  "review": "The governing board will decide. Keep the existing NSPE Board agent for the reasoning and precedent links. The separate question of a shared adjudicator role remains open.",
+  "links": "Three arguments address the contents of A’s report. The organization’s board will decide on the project. The ethics board evaluated the advice A should give.",
+  "follow_up": {
+   "115754": "Review whether report preparation demonstrates the complete reporting principles applied by the Board. A had yet to present the report."
+  },
+  "notes": [],
+  "applied": "Distinguished the utility, its representative and its resource planners. The facts give no engineering credentials for the planners. Linked the affected organization, utility and public to the corresponding conditions. Identified the cited blackouts as examples from California and Texas.",
+  "changed_rows": [
+   115692,
+   115703,
+   115705,
+   115706,
+   115707,
+   115716,
+   115717,
+   115719,
+   115758,
+   118635,
+   118636
+  ],
+  "verified": {
+   "version": 21,
+   "board_conclusions": 2,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 5,
+   "decision_argument_links": 3
+  }
+ },
+ "74": {
+  "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "source_lines": [
+   5,
+   9,
+   17,
+   19,
+   53,
+   55,
+   57,
+   59,
+   63,
+   65,
+   67,
+   69,
+   73
+  ],
+  "ontology_sha256": "5e14f07aa17fe0233fcb72d5e0a3eac58e1e584812f490272d03feb2adb7ef4e",
+  "published_components": 36,
+  "published_class_rows": 25,
+  "unselected_graph_rows": [
+   109637,
+   109675,
+   109676,
+   109687,
+   117912
+  ],
+  "linked_beyond_type": [
+   109687
+  ],
+  "finding": "The new parameters would have prevented the damage. The Board found no evidence that they were applicable standards or that A was morally culpable. It made no finding of negligence.",
+  "review": "Keep the retrospective evaluation distinct from decisions by A. The unselected evaluation has a link beyond its type.",
+  "links": "The arguments address current practice, acceptance of new methods and the significance of the failure. The later assessment supplies evidence about one design decision.",
+  "follow_up": {
+   "109637": "Check the unselected adjudicator, Board capabilities at 109675 and 109676 and limit at 117912 against the collection-wide treatment of Board reasoning.",
+   "109654": "Review the overlap with 109669 and of 109655 with 109668 before any simplification."
+  },
+  "notes": [],
+  "applied": "Linked the standards argument to the constraint on approval of engineering documents. Attributed the assessment of competence and currency to the Board. Preserved the ability the duties require and removed the claim that A demonstrated it. Identified weather as the immediate cause of the damage.",
+  "changed_rows": [
+   109650,
+   109651,
+   109677,
+   109692,
+   117914
+  ],
+  "verified": {
+   "version": 15,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 3
+  }
+ },
+ "75": {
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "source_lines": [
+   5,
+   9,
+   25,
+   33,
+   41,
+   53,
+   55,
+   57,
+   59,
+   63
+  ],
+  "ontology_sha256": "6713dcc5b014cc317819f7281a340def2e1d94502a1767bed9ab97ca539f2c5a",
+  "published_components": 46,
+  "published_class_rows": 26,
+  "unselected_graph_rows": [
+   112601
+  ],
+  "linked_beyond_type": [],
+  "finding": "The State objected in this proceeding and employed A. Others may object as part of the usual process. A remained separate from the State’s case. The Board required continued protection of the former firm and client.",
+  "review": "The case describes the other signatory as a firm employee. Retain the corrected title and stable URI.",
+  "links": "The three arguments cover A’s exclusion from the State’s case, permission to disclose and the meaning of silence. The opinion leaves open who would defend the report.",
+  "follow_up": {
+   "112627": "Check whether stamping alone establishes supervisory control. The record gives no detail on supervision.",
+   "112601": "Keep the adjudicator distinct from the State and courts during the institutional role review."
+  },
+  "notes": [],
+  "applied": "Distinguished the State’s objection from the right of others to object. Removed the proposed duty to defend the report and its two dependent references. Preserved A’s belief. Attributed the assessment of isolation to the Board and removed the inference that A personally made the judgment about consent.",
+  "changed_rows": [
+   112585,
+   112588,
+   112615,
+   112618,
+   112641,
+   112650,
+   112675,
+   112708
+  ],
+  "verified": {
+   "version": 19,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 3,
+   "decision_argument_links": 3
+  }
+ },
+ "76": {
+  "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "source_lines": [
+   5,
+   9,
+   17,
+   19,
+   25,
+   27,
+   35,
+   45,
+   47,
+   49,
+   51,
+   53,
+   55,
+   59
+  ],
+  "ontology_sha256": "78f118fac09bf7cefeae9e686d8f107a30d36638bd99eb4d3ae05d640d14f27e",
+  "published_components": 47,
+  "published_class_rows": 21,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The MWC overruled both engineers. Each had to report formally in writing to the state agency even if they filed together. The Board mentioned possible earlier contact. The opinion gives no completed switch or measurements of lead.",
+  "review": "A and B jointly recommended delay to protect the public. Keep the Board’s later decision distinct from that recommendation. DP4 and DP5 concern A specifically. Preserve their focus.",
+  "links": "The vote overruled both engineers. Each argument now links to the corresponding records for A and B. A joint report would satisfy a duty each engineer held individually.",
+  "follow_up": {
+   "115365": "The duty to pursue the matter further is conditional. Compare the assumed capabilities at 115365 and 115366 with the evidence for them."
+  },
+  "notes": [],
+  "applied": "Linked all four arguments to both engineers. Named their parallel reporting constraints and classified the concern as a risk of project failure. The revised titles distinguish possible earlier contact with the agency and the risk of lead exposure from completed events.",
+  "changed_rows": [
+   115337,
+   115356,
+   115357,
+   115358,
+   115371,
+   115373,
+   115389,
+   115390,
+   115391,
+   115479,
+   117931,
+   118618,
+   118619,
+   118620,
+   118621
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 2,
+   "reader_arguments": 4,
+   "original_arguments": 5,
+   "role_warnings": 2,
+   "decision_argument_links": 4
+  }
+ },
+ "77": {
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   31,
+   39,
+   47,
+   55,
+   59
+  ],
+  "ontology_sha256": "fd08a4a3a7850707cc437703f2a1bc34fb66b95bf7d1d9757c5133e497907245",
+  "published_components": 30,
+  "published_class_rows": 18,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "ENGCO used contract terminology in its brochure. The Board objected to the designation for personnel lacking both an engineering degree and registration. It allowed people who qualified for licensure without a degree to use the title.",
+  "review": "ENGCO raised the concern about misrepresenting its staff. The Board assessed when the title was misleading.",
+  "links": "Both arguments concern the use of engineering titles. The second qualifies the first by explaining the exception for licensure without a degree.",
+  "follow_up": {
+   "107471": "The Board discussed state laws in general. Review whether ENGCO demonstrated the ability to apply them and the scope of the unconditional violation links.",
+   "107436": "The actor now agrees with the role label. Check the generic Role match against the employer relationship type when reviewing the hierarchy."
+  },
+  "notes": [],
+  "applied": "Described the staff by their education and left their registration status open. Removed the claim that honesty guided ENGCO’s use and distribution of the disputed titles.",
+  "changed_rows": [
+   107436,
+   107474,
+   107475
+  ],
+  "verified": {
+   "version": 16,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "original_arguments": 4,
+   "role_warnings": 3,
+   "decision_argument_links": 2
+  }
+ }
+}

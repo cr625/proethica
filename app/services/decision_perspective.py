@@ -63,6 +63,27 @@ def narrative_preview(review, conclusions, *, include_draft=False):
         arguments = trial["arguments"]
         if not moments or sorted(k for item in moments for k in item["arguments"]) != sorted(arguments):
             return None
+        # Keep a single card for each argument. Other decisions can refer to it.
+        for moment in moments:
+            related = moment.get('related_arguments', [])
+            if not isinstance(related, list):
+                return None
+            if len(set(related)) != len(related) or any(
+                key not in arguments or key in moment['arguments'] for key in related
+            ):
+                return None
+        for argument in arguments.values():
+            entities = argument.get('related_entities', [])
+            if not isinstance(entities, list):
+                return None
+            if entities:
+                seen = set()
+                for pair in [argument['duty'], *entities]:
+                    if (not isinstance(pair, list) or len(pair) != 2
+                            or not all(isinstance(s, str) and s.strip() for s in pair)
+                            or pair[1] in seen):
+                        return None
+                    seen.add(pair[1])
         refs = [dp for arg in arguments.values() for dp in arg["analyses"]]
         refs.extend(trial["open_issues"])
         if sorted(refs) != sorted(review["decision_ids"]):

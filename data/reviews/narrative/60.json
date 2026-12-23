@@ -34,6 +34,9 @@
       "outcome": "Engineer A signs as “Consultant A, Board-certified Diplomate in Forensic Engineering” without mentioning licensure. The account does not say whether Engineer A testified.",
       "arguments": [
         "title"
+      ],
+      "related_arguments": [
+        "expert"
       ]
     }
   ],

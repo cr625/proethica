@@ -20,11 +20,19 @@
         {% for key in moment.arguments %}
         {% set argument = trial.arguments[key] %}
         <section class="card case-argument mb-3" id="argument-{{ key }}" tabindex="-1">
-            <div class="card-header case-attribution d-flex flex-wrap align-items-center gap-2">
-                <a class="badge bg-primary text-decoration-none" href="#narrative/{{ number }}" title="Return to Decision {{ number }} in Narrative">
-                    Decision {{ number }}</a>
-                <h3 class="h6 fw-bold mb-0">{{ argument.title }}</h3>
-                <span class="small text-muted ms-md-auto">{{ argument.attribution }}</span>
+            <div class="card-header case-attribution">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h3 class="h6 fw-bold mb-0">{{ argument.title }}</h3>
+                    <span class="small text-muted ms-md-auto">{{ argument.attribution }}</span>
+                </div>
+                <nav class="d-flex flex-wrap align-items-baseline gap-2 column-gap-3 small mt-1" aria-label="Narrative decisions for {{ argument.title }}">
+                    <span class="text-muted fw-semibold"><i class="bi bi-book"></i> Narrative</span>
+                    {% for decision in trial.moments %}
+                    {% if loop.index == number or key in decision.get('related_arguments', []) %}
+                    <a href="#narrative/{{ loop.index }}"><span class="badge bg-primary me-1">Decision {{ loop.index }}</span>{{ decision.title }}</a>
+                    {% endif %}
+                    {% endfor %}
+                </nav>
             </div>
             <div class="card-body py-2">
                 <div class="dp-toulmin-card dp-toulmin-claim">
@@ -45,8 +53,12 @@
                             {% endfor %}
                         </dl>
                         {% if argument.note %}<p class="small mb-2"><i class="bi bi-info-circle me-1"></i> {{ argument.note }}</p>{% endif %}
-                        <a class="small" href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ argument.duty[1]|urlencode }}"
-                           data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ argument.duty[1] }}">{{ argument.duty[0] }} <i class="bi bi-box-arrow-up-right"></i></a>
+                        <div class="d-flex flex-wrap gap-2 column-gap-3">
+                            {% for label, fragment in [argument.duty] + argument.get('related_entities', []) %}
+                            <a class="small" href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ fragment|urlencode }}"
+                               data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ fragment }}">{{ label }} <i class="bi bi-box-arrow-up-right"></i></a>
+                            {% endfor %}
+                        </div>
                     </div>
                 </details>
             </div>

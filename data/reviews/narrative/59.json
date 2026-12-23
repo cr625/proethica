@@ -64,8 +64,8 @@
       "backing": "Canon I.1 gives public health, safety and welfare priority.",
       "reference": "provisions",
       "duty": [
-        "Public safety and sprinkler failure",
-        "Public_Welfare_in_Frozen_Sprinkler_Piping"
+        "Reporting a risk to the homeowner",
+        "Engineer_A_Owner_Reporting_Duty"
       ],
       "analyses": [],
       "qualifier": "If Engineer A reasonably believes that freezing would disable the system, the Board says Engineer A could reasonably find the danger imminent."
@@ -96,8 +96,8 @@
       "backing": "Sections II.1.c and III.4 protect information arising from specified professional relationships.",
       "reference": "provisions",
       "duty": [
-        "Duty to the homeowner",
-        "Faithful_Agent_Duty_to_Homeowner"
+        "No confidentiality duty to the builder",
+        "No_Confidentiality_Duty_to_Builder"
       ],
       "analyses": [
         "DP6"

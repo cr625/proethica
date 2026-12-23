@@ -59,6 +59,9 @@
       "outcome": "The opinion records no subsequent report by Engineer R.",
       "arguments": [
         "reporting"
+      ],
+      "related_arguments": [
+        "testimony"
       ]
     }
   ],
