@@ -1,0 +1,450 @@
+{
+ "167": {
+  "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+  "prompt_id": 9147,
+  "response_sha256": "b7b724fab2b66ccc6710f801128180a218382b92dcbd53d7d9abeb6600019a7f",
+  "reviewed_narrative": {
+   "before": "4f36c0b3927ba2262de873dbb0d4d6f35fee9be23bdd4e403c648664b309708c",
+   "after": "7277b7f3b5fea8a796d01d2b3f8092b254856843f48ea0df9cdcb37d5fcdc431",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board concluded that accepting the contract and making the gifts as described would be unethical.",
+      "The opinion reports no decision by Roe, contract award, payment or retaliation.",
+      "The Board inferred that the gifts would be substantial. The facts give no amount.",
+      "The Board applied Section 11b to professional work abroad even if local custom and law permitted the gifts.",
+      "Roe could decline to participate. The prospect of losing business and the example of competitors gave him no ethical justification for making the gifts.",
+      "The Board reasoned that making gifts for work would undermine public confidence in the commitment to put service before profit.",
+      "The Board warned that permitting an exception abroad could erode professional standards at home.",
+      "Case 60-9 distinguished occasional meals from cash payments and an expensive automobile. Those examples concerned a different case.",
+      "The NSPE Board of Directors had rescinded an exception for foreign tenders. That exception concerned competitive bidding and gave no permission to offer gifts for work.",
+      "The opinion notes that Section 11b no longer exists."
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "fd7c954260eb16f1d56c155440f26d2f4021d7692c43398151395e64f52309e0",
+   "after": "b65c98c46d4b442ee6a4d157896e9f31ce66a2aa32b0e0b67eb86d323abd598c"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "c85ac57608ed64d67d693c09ac3fc7575776a87d3d74b3fb4430fdbe6b6b0f93",
+    "after": "abeb2e8ddd083773911b01e7a67d32a446b9d843b4a49656fe75ca327f3bcb9c",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "During negotiations, a government official told Roe that firms awarded contracts customarily gave personal gifts to the officials who could award them. The official said local law permitted the practice."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "86669eb15a562c9ecba00b3e65d981607e31a5fd60ca64d9f3083f029910c34d",
+    "after": "6877d495323ab4399a7ba763b26227cd211913c210478f2f266eb139d47dc41a",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The official warned Roe to expect poor cooperation and no further work if he withheld the gifts. The Board inferred that the gifts would be substantial even though the facts give no amount."
+     ]
+    ]
+   }
+  }
+ },
+ "168": {
+  "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+  "prompt_id": 9170,
+  "response_sha256": "1c33c919c1374ab296dec4ccb91f1a6283c6fbda582c584e94142f4355c153e0",
+  "reviewed_narrative": {
+   "before": "aa64fd537450efb5faade9c17f6aa05942b6e2c3b254f72267d178c3a9a98247",
+   "after": "d4d9064df9e96b4d88e007ba46ba3646a7734a3bc05a5817732340058009924a",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are one of four engineers who leave Firm A together and form Firm B. Your new firm contacts former clients as Engineer A also seeks their business. Some clients have projects under discussion with A. One or more of you worked with some of those clients at Firm A."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "a4e4d37eb283f8ad935068a8b928c21156c6a126aff33a089608cffea3e08ba7",
+   "after": "317caddae171517d240c3ba2230d67b885f4c9d263a3a933b0080e2bc6202859"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "6e4be4a8861e3840370b799eaec5908850dc42ebc9c756ebf26cf852acfec0a4",
+    "after": "604d823d7eb53a872dcac6cf51243d8604d83541a256cf72dd1737fcd0a8c3e6",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board found that A questioned B’s qualifications to hurt B’s prospects and win business. That purpose brought A’s criticism within former Section 12 regardless of who spoke first."
+     ]
+    ]
+   }
+  }
+ },
+ "169": {
+  "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+  "prompt_id": 9241,
+  "response_sha256": "ce869f97773bfda83843ba44d9c4782a9cc433a6901efc1d3a71efbc00be2e57",
+  "reviewed_narrative": {
+   "before": "7faed63693d315de9d5c879b5c3d2cc4bfe4a6a93b02b698c8509397195bf353",
+   "after": "7fef7862426e2f10d993e1211878b3858e9c4eb6eee8cdfdbd646139d547a818",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/169#State_Engineering_Registration_Board",
+      "professional_position"
+     ],
+     "A asked the state engineering registration board to find B guilty of misconduct for allegedly obtaining work by criticizing A without his knowledge. The opinion reports no outcome of that complaint."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "6f6aba7b4a2e62aff9ca388d4d4da89bb9d2b442793737f321d4b2096dd38682",
+   "after": "1c9eb23caebea37e6549937e09a17ec8601f4684b3aff35c2c3ab9c988010706"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "5b686154647f819650629248086ffdb481d6c3a6a5a5d500e3caafa4dabd5392",
+    "after": "3aba2c3aa7db1a7c6ca931ac90f97325c7be3a528ab968acdd93e659d6bc44dd",
+    "changes": [
+     [
+      [
+       "qualifier"
+      ],
+      "Scope of the opinion"
+     ],
+     [
+      [
+       "claim"
+      ],
+      "The Board did not decide how A should respond to B’s report."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "A filed a complaint with the state registration board alleging that B omitted pertinent information and acted in his own interest. The question before the Board of Ethical Review concerned B’s acceptance of the assignment and report to the owner."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board applied former Sections 12 and 12(a) to B’s review of A’s work. Its finding that B acted ethically does not prescribe a response for A."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "A’s request for a finding of misconduct raised a separate question under state registration law. The Board declined to decide it."
+     ],
+     [
+      [
+       "backing_provisions"
+      ],
+      []
+     ]
+    ]
+   }
+  },
+  "provision_labels": {
+   "DP3": {
+    "before": "8c9607d43d23ff9d357017a137a477ab36c02a1bfef6974c4aa0207071922c70",
+    "after": "a960fbc1cf1dedce9a65b1b0f1135f3dd1ce4a19f58eef1cb3461d0b55f22d6f",
+    "changes": [
+     [
+      [
+       "provision_labels"
+      ],
+      []
+     ]
+    ]
+   }
+  }
+ },
+ "170": {
+  "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+  "prompt_id": 9343,
+  "response_sha256": "781101ce1d5039ce4cfbf6f164b0951df4ed4f814be5a5bffbb83f30cf631f4b",
+  "reviewed_narrative": {
+   "before": "b8ff4f434b5afa33464d49a576581f0c81aa2999148ffda3a9f1969ae6c35b72",
+   "after": "b8ff4f434b5afa33464d49a576581f0c81aa2999148ffda3a9f1969ae6c35b72",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "d0f7eb6ff29665f0b8457e619c59614642a1300a061c8a2548be0b67b243d2ae",
+   "after": "4bfb5dc8f2d6abeea6bc19899bdbc343f3db5ae906b7c387249acccefce89a9e"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "5deb6ad2cba5c0c67b808cf4bf2aa78a113894b52d70886cf971c4f3cb7250e3",
+    "after": "07e0600b12b6a4e31eb4fd1b57a6eb086a9285d0b545ce0f92f2d20784d0b5e3",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The contractor’s claim opposed the U.S. government on the same project A had investigated for the government. The record gives no indication of government consent."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Section III.4.b requires all interested parties to consent when the engineer gained specialized knowledge for a former client on the project. That requirement includes the government even after the engagement ends."
+     ]
+    ]
+   }
+  }
+ },
+ "171": {
+  "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+  "prompt_id": 9367,
+  "response_sha256": "f1a15d31fb747272112cc71ba70f44416e9b02aa344d94ade4f755d186465fc0",
+  "reviewed_narrative": {
+   "before": "c7f001bb1bafbeef50b8b9e1080412d7cf51cf4894ab0d98678774d79c6c0139",
+   "after": "c7f001bb1bafbeef50b8b9e1080412d7cf51cf4894ab0d98678774d79c6c0139",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "172": {
+  "source_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+  "prompt_id": 9441,
+  "response_sha256": "adf67ef19319d3b8a725b022c126dd217bad099204ad6a1eb0085285807f60f5",
+  "reviewed_narrative": {
+   "before": "ca8f6f2e5bcba5186fb8bf04cfee1a4f404a0bd62a405dec2ac089c1bbcaa060",
+   "after": "9bfe96cb876ad3f78464482e92de6177e18b50a7eb446710ebbc108828c76972",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/172#Engineer_A_Forensic_Expert_Witness_Engineer",
+      "professional_position"
+     ],
+     "Attorney Z hired A, a forensic engineer, to prepare an engineering and safety report and testify for the plaintiff. A’s analysis pointed to fault on the plaintiff’s part. After the first engagement ended, A agreed to prepare a separate report for Attorney X, who represented the defendant in the same case."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "173": {
+  "source_sha256": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+  "prompt_id": 9488,
+  "response_sha256": "80838bdaa8a77ce2f3c880d9270ad72b1f66f39651bbcf24f322629d48db85d3",
+  "reviewed_narrative": {
+   "before": "29623f1aa77d44011932e61e9927eed7f17bfb5dbec52576e4287d75444296c3",
+   "after": "f59cb1b7227318b45d7ad2394906f451589a49d267426d8c74b3881c8103d340",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/173#Engineer_B_Redesign_Engineer",
+      "professional_position"
+     ],
+     "B deleted a grading sheet, raised the housing pads and changed the street route. B also revised storm drains, pipe dimensions, sewers and utilities. B signed neither set and left A’s signature and seal on the public improvement plans."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "732213fe8dd1ac154c0c4085484e58d2d00dca9beb311ae8cbc96bbe1abaa183",
+   "after": "1a8277fc727d78380bd6e356ae6570ac7d1a0969790a2cb717f0159989d7d4b2"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "efa33700521771da4f1cd779506f89388c737703b65f6dd6ee408db081640975",
+    "after": "de3db41e3a6d19ad571ca85a64f238132df09c385bfd788113b6d59480a9b609",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "B changed grading, street routing, drainage and utilities while retaining parts of A’s design. The title sheet mentioned responsibility only for unspecified revisions."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The majority reasoned that fundamental changes to individual systems could affect the integrity of the whole design, so B had to acknowledge responsibility for the entire set. One dissent said B had never controlled A’s retained work. The other objected to the breadth of liability that full responsibility implied."
+     ]
+    ]
+   }
+  }
+ },
+ "174": {
+  "source_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+  "prompt_id": 9584,
+  "response_sha256": "8c79f21ff1a26cf0835dbfd2f81946436942725ffab4017ddc0eef8c23470812",
+  "reviewed_narrative": {
+   "before": "b6e4d8ac64b85a37790632d3dbc944e581d9228bc9154ea038a050167fd93270",
+   "after": "b6e4d8ac64b85a37790632d3dbc944e581d9228bc9154ea038a050167fd93270",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "1cd96858eb031547127e7d30db4b4308343303c8578eb0ffd14a089493d8342a",
+   "after": "7e83e1c2e0764f07a7402ec2ed469bb08ef1f7281d37eed11c11dfc08651ec5a"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "fc04aa80c270a3af83568e6dd849a4869713dd1a3468629646c04c3c90fd99d6",
+    "after": "2bcd062743290503ebc61c93d23d71f3fed68297290a748450883e0c5d75ff21",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "Z continued to list X in the brochure and firm resume after she gave notice. The Board recognized the practical difficulty of updating printed materials and suggested errata, cover letters, strikeouts or reprinting as needed."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "An oversight can still mislead clients about who is available for their projects. Firms should correct false impressions promptly even when the original listing involved no ethical violation."
+     ]
+    ]
+   }
+  }
+ },
+ "175": {
+  "source_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+  "prompt_id": 9686,
+  "response_sha256": "951943fbb0cf41d8dc92d1d9648bca947a98adaa777e9abf554f4dfa51bd18b1",
+  "reviewed_narrative": {
+   "before": "5baec71d4c526e3f3eaf242bbf459cb71c0d4b1b925b9dd2df0246352467ee3d",
+   "after": "5baec71d4c526e3f3eaf242bbf459cb71c0d4b1b925b9dd2df0246352467ee3d",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "8d3c8e3de5a9b7951f3058cf39689f1477c7f6736cb60411d576d43fc5b07c0d",
+   "after": "abf77a367e2cfc216a8bfa9f5a29169133167fa876f9032a0c9bd73fe54302db"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "43c4039d6b2710259d4c941e73d07aac2cf5c04fb6dc180732b6ef239c5efd87",
+    "after": "9c75f84495117fee8f4c373064c53a4749cc9ee6eddf1b39c3d1c6ccd35acf40",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "A believed the plans failed to meet pollution standards. The duty to protect the public required A to stand by that judgment and withhold approval. The Board also approved A’s decision to consult the registration board."
+     ]
+    ]
+   },
+   "DP2": {
+    "before": "9efa13c7308bff1604a2aa376713bd7aaa4c92358374237e6255146ea997c81f",
+    "after": "6e43d71f70e998dd00e34f20ddf550bf1369213176d0ba43d3b83231ebd43c76",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board reasoned that public safety required A to stand by his technical judgment and refuse the permit. Its first conclusion expressly rejects withdrawal, despite the reference to disassociation at the end of the discussion."
+     ]
+    ]
+   }
+  }
+ },
+ "176": {
+  "source_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+  "prompt_id": 9758,
+  "response_sha256": "ad4e8eacae0a7735fcb5e615efdde18bd74f4ec284fe10dd42ed15a8899599ca",
+  "reviewed_narrative": {
+   "before": "e3b522e352aa1318f10725cea2f254e718da8b06dd7207c66876a927b46ae78f",
+   "after": "e3b522e352aa1318f10725cea2f254e718da8b06dd7207c66876a927b46ae78f",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "2d13ee59929e42ff634d2eacbbf317524298122d2a1e4a4565b093b54473089a",
+   "after": "07ca376c7c1e66df6edaff4ed45239ffb8f6a716ec5cdc6e485a676adce4eec2"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "06f29577c53e025a1be3b04b37af7b820779448a24bdebafe7becb1cdf67c71a",
+    "after": "8f05eb5e263dd04929326d29dbdee9d4d67c74253a5aff60bacdc6314bff983b",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Owner engaged A both to provide design services and to judge the work. A fulfilled the duty of loyalty under that agreement by giving the Owner an impartial assessment of the dispute."
+     ]
+    ]
+   }
+  }
+ }
+}
