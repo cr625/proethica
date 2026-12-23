@@ -1,0 +1,140 @@
+{
+  "status": "trial",
+  "case_id": "14",
+  "ber": "22-9",
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "short": "Advice to City B",
+  "actor": "Engineer A",
+  "introduction": "You provide construction services in City B. The City Administrator asks how the City should deliver a wastewater project. You have no contract with the City. The proposed funding source allows four methods. Your firm can provide construction services under two of them.",
+  "decisions": [
+    {
+      "title": "The Administrator’s request",
+      "context": "The four methods are design-bid-build, construction management at risk, fixed-price design-build and progressive design-build. The Administrator wants a recommendation.",
+      "question": "How will you respond to this informal request?",
+      "options": [
+        "Refer the Administrator to a source that compares all four methods.",
+        "Compile the advantages and disadvantages of all four from sources you cite.",
+        "Send a short memo identifying design-bid-build and progressive design-build as the viable options."
+      ],
+      "outcome": "A’s memo named only those two methods. It gave no analysis explaining why A left the others out.",
+      "assessment": "The Board accepted either a referral or a complete comparison compiled from properly credited sources. It regarded neither as providing engineering services. It found A’s partial evaluation and self-serving recommendation unethical and also treated them as free engineering services.",
+      "role": "http://proethica.org/ontology/case/14#Engineer_A_Consultant_Engineer",
+      "obligation": "http://proethica.org/ontology/case/14#Engineer_A_Complete_Options_Disclosure_Duty",
+      "links": {
+        "DP4": "A must decide how to respond before writing the memo.",
+        "DP1": "The scope of the comparison depends on the form of the response."
+      },
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Solicitation Receipt",
+          "uri": "http://proethica.org/ontology/case/14#Solicitation_Receipt"
+        },
+        {
+          "sequence": 4,
+          "label": "Selective Method Presentation",
+          "uri": "http://proethica.org/ontology/case/14#Selective_Method_Presentation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "four approved project delivery methods"
+        },
+        {
+          "section": "Discussion",
+          "line": 49,
+          "anchor": "provided complete analyses of the various methodologies"
+        },
+        {
+          "section": "Discussion",
+          "line": 49,
+          "anchor": "compiling properly referenced resources from others"
+        },
+        {
+          "section": "Conclusions",
+          "line": 53,
+          "anchor": "leave out relevant and pertinent information"
+        }
+      ]
+    },
+    {
+      "title": "The recommendation",
+      "context": "You are drafting the memo. You favor progressive design-build, a method under which your firm could provide construction services. The City could also use three other methods.",
+      "question": "What support will you give the Administrator for your recommendation?",
+      "options": [
+        "Name progressive design-build as your preferred method and describe your firm’s experience with it.",
+        "Compare the four methods for this project and recommend progressive design-build only if you can explain why it fits best."
+      ],
+      "outcome": "A recommended progressive design-build and supplied information about the firm’s past work without an objective comparison of the available methods.",
+      "assessment": "The Board allowed A to recommend a method the firm could provide if A gave valid, objective reasons and compared the appropriate alternatives. It found A’s recommendation unethical because A did not provide that support.",
+      "role": "http://proethica.org/ontology/case/14#Engineer_A_Consultant_Engineer",
+      "obligation": "http://proethica.org/ontology/case/14#Engineer_A_Objectivity_Duty",
+      "links": {
+        "DP2": "The possible benefit to A’s firm makes the basis of the advice important."
+      },
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Delivery Method Recommendation",
+          "uri": "http://proethica.org/ontology/case/14#Delivery_Method_Recommendation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "Engineer A recommended Progressive Design Build"
+        },
+        {
+          "section": "Conclusions",
+          "line": 55,
+          "anchor": "as long as reasons are objective"
+        },
+        {
+          "section": "Conclusions",
+          "line": 55,
+          "anchor": "did not provide objective support"
+        }
+      ]
+    },
+    {
+      "title": "The firm’s qualifications",
+      "context": "You have project summaries and references from your firm’s past work with progressive design-build. They could help the City decide whether to hire your firm.",
+      "question": "Will you include these materials with the recommendation?",
+      "options": [
+        "Send the recommendation on its own.",
+        "Attach the relevant project summaries and references."
+      ],
+      "outcome": "A included a summary of the firm’s experience and references from past projects.",
+      "assessment": "The Board found it permissible to include the firm’s qualifications. It did not require A to include them. The attachments could describe the firm’s experience, but they could not supply the missing comparison of delivery methods.",
+      "role": "http://proethica.org/ontology/case/14#Engineer_A_Consultant_Engineer",
+      "obligation": null,
+      "links": {
+        "DP3": "The Board permitted the attachment. There is no obligation to market the firm."
+      },
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Firm Credentials Attachment",
+          "uri": "http://proethica.org/ontology/case/14#Firm_Credentials_Attachment"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "references from past projects"
+        },
+        {
+          "section": "Conclusions",
+          "line": 57,
+          "anchor": "It was not unethical to include marketing materials"
+        }
+      ]
+    }
+  ],
+  "other_perspective": null,
+  "review": "Three choices cover four cards. The first brings two permissible informal responses together. The next two distinguish reasons for a recommendation from evidence of the firm’s qualifications."
+}

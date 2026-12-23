@@ -1,0 +1,123 @@
+{
+  "status": "trial",
+  "case_id": "184",
+  "ber": "25-1",
+  "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+  "short": "Conscience and Munitions Work",
+  "actor": "Engineer Z",
+  "introduction": "You recently joined Firm A. The firm is designing equipment to handle live munitions. Your work includes specifying safety interlocks and supervising prototype tests.",
+  "decisions": [
+    {
+      "title": "During the design review",
+      "context": "The project documents describe two aims. The equipment should reduce injuries to the people handling munitions. It should also make deployment in combat faster and more reliable.",
+      "question": "Given those two purposes, will you continue on the project?",
+      "options": [
+        "Continue because your work can protect the people who handle munitions.",
+        "Decline to participate on grounds of conscience because the equipment also makes the use of lethal force more effective."
+      ],
+      "outcome": "Z decided to continue working on the project.",
+      "assessment": "The Board recognized both courses as ethical. It considered the protection of personnel a reason to participate and recognized the right to decline on grounds of conscience. It regarded Z’s commitment to finish as faithful service. That commitment came after Z considered the choice.",
+      "role": "http://proethica.org/ontology/case/184#Engineer_Z_Engineer",
+      "obligation": "http://proethica.org/ontology/case/184#Engineer_Z_Ethical_Conduct_Duty",
+      "links": {
+        "DP1": "Z faces the choice during design reviews.",
+        "DP2": "Z’s later commitment helps explain the decision. It does not establish an earlier duty to finish."
+      },
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Z Weighs Both Objectives",
+          "uri": "http://proethica.org/ontology/case/184#Project_Objective_Reflection"
+        },
+        {
+          "sequence": 8,
+          "label": "Z Decides to Continue",
+          "uri": "http://proethica.org/ontology/case/184#Project_Continuation_Decision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "Engineer Z begins to reflect on the dual objectives"
+        },
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "decides to continue their work"
+        },
+        {
+          "section": "Discussion",
+          "line": 45,
+          "anchor": "acting as a faithful agent of Firm A"
+        },
+        {
+          "section": "Conclusions",
+          "line": 49,
+          "anchor": "as a matter of conscience"
+        }
+      ]
+    },
+    {
+      "title": "The email to Firm A",
+      "context": "Suppose you decide to finish this project but want to avoid future munitions work. You are writing to the firm’s leadership.",
+      "question": "How much will you tell Firm A about the work you are willing to take on?",
+      "options": [
+        "Confirm that you will finish this project and ask to move to a team outside munitions work afterward.",
+        "Limit this email to your commitment to complete the current project."
+      ],
+      "outcome": "Z told Firm A that they would finish the project and requested a transfer after delivering the documents.",
+      "assessment": "The Board found Z’s notice ethical. It saw the request as a way to disclose a conflicting interest and act on conscience. It did not separately judge an email that left future assignments unmentioned.",
+      "role": "http://proethica.org/ontology/case/184#Engineer_Z_Engineer",
+      "obligation": "http://proethica.org/ontology/case/184#Engineer_Z_Conflicting_Interest_Disclosure_Duty",
+      "links": {
+        "DP3": "Z’s email concerns both present and future work. Limiting the message to the current project is an implied alternative."
+      },
+      "timeline": [
+        {
+          "sequence": 9,
+          "label": "Z Requests a Change of Teams",
+          "uri": "http://proethica.org/ontology/case/184#Reassignment_Request"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "I am requesting relocation to a team"
+        },
+        {
+          "section": "Discussion",
+          "line": 45,
+          "anchor": "disclosing a conflicting interest"
+        },
+        {
+          "section": "Conclusions",
+          "line": 51,
+          "anchor": "It is ethical for Engineer Z to notify Firm A"
+        }
+      ]
+    }
+  ],
+  "other_perspective": {
+    "title": "Firm A’s response",
+    "role": "http://proethica.org/ontology/case/184#Firm_A_Employer",
+    "context": "The facts end with Z’s email. The Board hoped Firm A could accommodate the request and discussed what might happen if the firm could not. The opinion reports no reply, transfer or resignation.",
+    "links": {
+      "DP4": "Only the firm can decide how to respond. The Board describes a possible difficulty without imposing a duty to reassign Z."
+    },
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "I am requesting relocation to a team"
+      },
+      {
+        "section": "Discussion",
+        "line": 45,
+        "anchor": "Ideally, Firm A can accede"
+      }
+    ]
+  },
+  "review": "Two decisions belong to Z. The commitment to finish comes after the first choice. The employer’s response is a separate issue that the facts leave open."
+}

@@ -1,0 +1,224 @@
+{
+  "status": "trial",
+  "case_id": "7",
+  "ber": "24-2",
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "short": "AI in Engineering Practice",
+  "actor": "Engineer A",
+  "introduction": "You are an environmental engineer. Client W has asked you for a groundwater report and plans for changes to the same site. Your mentor has retired. You are considering two AI tools, one for writing and one for design.",
+  "decisions": [
+    {
+      "title": "Client information",
+      "context": "You have gathered W’s private information for the report. The open-source AI interface can use it to draft the text. You have no permission from W to share it through that interface.",
+      "question": "How will you handle W’s information when you start the draft?",
+      "options": [
+        "Use the information W supplied for the report to generate the draft now.",
+        "Keep the information out of the tool until W gives permission to share it."
+      ],
+      "outcome": "A entered the information without obtaining permission. A later checked the draft thoroughly.",
+      "assessment": "The Board treated entering W’s private information in this interface as disclosure. W’s consent had to come first. Checking the accuracy of the draft afterward could not supply that consent.",
+      "role": "http://proethica.org/ontology/case/7#Engineer_A_Environmental_Engineer",
+      "obligation": "http://proethica.org/ontology/case/7#Engineer_A_Client_Consent_Confidentiality_Duty",
+      "links": {
+        "DP3": "The choice occurs before A shares the information.",
+        "DP4": "The effect of later verification belongs in the explanation of that choice."
+      },
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Confidential Data Input",
+          "uri": "http://proethica.org/ontology/case/7#Confidential_Data_Input"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "Engineer A input the information gathered from Client W"
+        },
+        {
+          "section": "Discussion",
+          "line": 107,
+          "anchor": "When Engineer A uploaded Client W’s information"
+        },
+        {
+          "section": "Conclusions",
+          "line": 131,
+          "anchor": "did not obtain client permission"
+        }
+      ]
+    },
+    {
+      "title": "Sources for the report",
+      "context": "You have checked the draft against professional journal articles and searched for matching phrases. You are preparing to send the draft to W.",
+      "question": "How will you account for the technical sources behind the report?",
+      "options": [
+        "Document the relevant technical sources in the draft and credit the work you used.",
+        "Send the checked draft with your own edits and leave the sources out."
+      ],
+      "outcome": "A verified key facts, checked the language and made edits. The report lacked the required technical citations.",
+      "assessment": "The Board credited A’s verification of the report. Giving credit for technical work was a separate responsibility. The Board found the report work partly ethical and partly unethical.",
+      "role": "http://proethica.org/ontology/case/7#Engineer_A_Environmental_Engineer",
+      "obligation": "http://proethica.org/ontology/case/7#Engineer_A_Citation_Credit_Duty",
+      "links": {
+        "DP6": "Credit for technical work arises when preparing the report for delivery."
+      },
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Thorough Report Review",
+          "uri": "http://proethica.org/ontology/case/7#Thorough_Report_Review"
+        },
+        {
+          "sequence": 7,
+          "label": "Report Sealing and Submission",
+          "uri": "http://proethica.org/ontology/case/7#Report_Sealing_and_Submission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "cross-checking key facts against professional journal articles"
+        },
+        {
+          "section": "Conclusions",
+          "line": 131,
+          "anchor": "document required technical citations"
+        }
+      ]
+    },
+    {
+      "title": "Direction of the design",
+      "context": "You are about to use a new drafting tool for the first time. It can propose layouts and technical specifications for the groundwater system.",
+      "question": "When will you make the engineering decisions that shape the plans?",
+      "options": [
+        "Let the tool develop the plans and make your assessment once the drawings are ready.",
+        "Set the design constraints yourself and challenge the tool’s proposals as the plans develop."
+      ],
+      "outcome": "A relied on the tool to develop preliminary plans, then made site adjustments after a brief review.",
+      "assessment": "The Board distinguished A’s technical competence from A’s direction of the work. Responsible Charge requires involvement throughout design. Even a review of the completed drawings cannot replace that involvement.",
+      "role": "http://proethica.org/ontology/case/7#Engineer_A_Responsible_Charge_Engineer",
+      "obligation": "http://proethica.org/ontology/case/7#Engineer_A_Responsible_Charge_QA_Duty",
+      "links": {
+        "DP1": "Direction during design is distinct from the later decision to release the plans."
+      },
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "AI Design Generation",
+          "uri": "http://proethica.org/ontology/case/7#AI_Design_Generation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "Engineer A had no previous experience with the tool"
+        },
+        {
+          "section": "Discussion",
+          "line": 123,
+          "anchor": "outline solution guidelines and constraints"
+        },
+        {
+          "section": "Conclusions",
+          "line": 133,
+          "anchor": "failing to maintain Responsible Charge"
+        }
+      ]
+    },
+    {
+      "title": "Release of the plans",
+      "context": "The preliminary plans are ready. You have looked them over and adjusted some elements for site conditions.",
+      "question": "Are you ready to give W the plans, or will you do more work first?",
+      "options": [
+        "Hold the plans while you check the design in detail against site conditions and applicable requirements.",
+        "Send W the plans after the high-level review and site adjustments."
+      ],
+      "outcome": "A sent the plans. W found misaligned dimensions and missing safety features required by local regulations and requested revisions.",
+      "assessment": "The Board found the oversight inadequate. The defects help explain the consequences of releasing the plans. A had to exercise engineering judgment during design as well as check the output before release.",
+      "role": "http://proethica.org/ontology/case/7#Engineer_A_Design_Engineer",
+      "obligation": "http://proethica.org/ontology/case/7#Engineer_A_Design_Review_Duty",
+      "links": {
+        "DP5": "The defects W later found appear only after the reader considers release."
+      },
+      "timeline": [
+        {
+          "sequence": 9,
+          "label": "Cursory Design Review",
+          "uri": "http://proethica.org/ontology/case/7#Cursory_Design_Review"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "AI-generated plans and adjusted certain elements to align with site-specific conditions"
+        },
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "misaligned dimensions and an omission of key safety features"
+        },
+        {
+          "section": "Discussion",
+          "line": 121,
+          "anchor": "at least the same level of scrutiny as human-created work"
+        }
+      ]
+    },
+    {
+      "title": "Disclosure at each delivery",
+      "context": "At each delivery you have a chance to explain how you prepared the work. The tools contributed substantially to the report and the plans.",
+      "question": "If the agreement leaves disclosure up to you, what will you tell W?",
+      "options": [
+        "Deliver the work without mentioning the AI tools.",
+        "Explain to W how the tools contributed to the report and the plans."
+      ],
+      "outcome": "A did not cite either tool. The opinion does not report a contract term requiring disclosure.",
+      "assessment": "The Board found no general duty to tell W about AI use. A contractual requirement would control. When AI contributes substantially, the Board favors transparency. This is separate from permission to share W’s information and credit for technical work.",
+      "role": "http://proethica.org/ontology/case/7#Engineer_A_Environmental_Engineer",
+      "obligation": "http://proethica.org/ontology/case/7#Engineer_A_AI_Citation_Duty",
+      "links": {
+        "DP2": "This choice applies to both deliveries. The question states its condition explicitly."
+      },
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Report Sealing and Submission",
+          "uri": "http://proethica.org/ontology/case/7#Report_Sealing_and_Submission"
+        },
+        {
+          "sequence": 10,
+          "label": "Design AI Disclosure Omission",
+          "uri": "http://proethica.org/ontology/case/7#Design_AI_Disclosure_Omission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "Engineer A did not cite their use of AI-software"
+        },
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "Engineer A did not cite the AI-assisted drafting tools"
+        },
+        {
+          "section": "Conclusions",
+          "line": 135,
+          "anchor": "unless such disclosure is required under Engineer A’s contract"
+        },
+        {
+          "section": "Conclusions",
+          "line": 135,
+          "anchor": "Ethical principles favor transparency"
+        }
+      ]
+    }
+  ],
+  "other_perspective": null,
+  "review": "Five choices cover six existing cards. Disclosure applies at each delivery. Later review of the report explains why verification could not cure the earlier disclosure of private information."
+}
