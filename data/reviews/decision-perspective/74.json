@@ -1,0 +1,49 @@
+{
+  "case_id": "74",
+  "ber": "02-5",
+  "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "actor": "Engineer A",
+  "introduction": "You design building structures in a region subject to severe weather. You generally follow changes in design practice.",
+  "decisions": [
+    {
+      "title": "Completing the design",
+      "context": "You have used principles you consider sound based on regional experience.",
+      "role": "http://proethica.org/ontology/case/74#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Structural System Design",
+          "uri": "http://proethica.org/ontology/case/74#Structural_System_Design"
+        },
+        {
+          "sequence": 4,
+          "label": "Design Completion",
+          "uri": "http://proethica.org/ontology/case/74#Design_Completion"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "sound structural engineering principles"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you check the design basis before completion?",
+      "options": [
+        "Proceed on the basis of your experience and usual review of developments.",
+        "Search the latest regional design literature again before finishing."
+      ],
+      "outcome": "A completed the design without knowing of new parameters. Severe weather damaged the building within a year. The new parameters would have prevented the failure.",
+      "assessment": "The Board found no ethical violation in missing the recent publication. The preventable damage did not establish misconduct or a specific last-minute search requirement."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "fc7dbf0fa469705a79fa20404de917e2d80e370f3cab3e7c7e82cfba2c75a7f1"
+}

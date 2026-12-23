@@ -1,0 +1,66 @@
+{
+  "case_id": "59",
+  "ber": "21-10",
+  "source_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+  "actor": "Engineer A",
+  "introduction": "You hold structural and fire protection credentials. A homeowner hires you for a retaining wall and lets you store equipment in the garage.",
+  "decisions": [
+    {
+      "title": "Pipes exposed to freezing",
+      "context": "You notice sprinkler piping in the unheated garage. Fire protection falls outside your assignment.",
+      "role": "http://proethica.org/ontology/case/59#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Hazard Condition Observation",
+          "uri": "http://proethica.org/ontology/case/59#Hazard_Condition_Observation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "unheated garage"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4",
+        "DP6"
+      ],
+      "question": "What will you do about the risk?",
+      "options": [
+        "Tell the homeowner in writing what you observed and why it matters.",
+        "Limit your comments to the wall."
+      ],
+      "outcome": "The facts stop at A’s observation.",
+      "assessment": "A must advise the homeowner if A reasonably expects a high probability of significant damage. A reasonable belief that freezing would disable the sprinklers could also establish imminent danger requiring notice."
+    }
+  ],
+  "other_perspective": {
+    "title": "Scope of the warning",
+    "context": "The Board did not prescribe a particular investigation, remedy or separate report to the City.",
+    "role": "http://proethica.org/ontology/case/59#Engineer_A_Design_Engineer",
+    "timeline": [
+      {
+        "sequence": 7,
+        "label": "Hazard Condition Observation",
+        "uri": "http://proethica.org/ontology/case/59#Hazard_Condition_Observation"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "exposing the pipes"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP3",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "5d522cf7b2ca1369a0df9507df8f82c81a5b91b03c774e8b1541be48dbfd5572"
+}

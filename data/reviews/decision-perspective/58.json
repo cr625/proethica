@@ -1,0 +1,70 @@
+{
+  "case_id": "58",
+  "ber": "21-11",
+  "source_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+  "actor": "Engineer Intern D",
+  "introduction": "You laid out drainage for a state highway project to avoid Shadyvale’s old water main. DOT pays only for unavoidable conflicts.",
+  "decisions": [
+    {
+      "title": "A suggestion from W",
+      "context": "W suggests a revision that would reduce the town’s replacement bill from $750,000 to $50,000 and offers to sign.",
+      "role": "http://proethica.org/ontology/case/58#Engineer_Intern_D_Project_Designer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Design Revision Directive",
+          "uri": "http://proethica.org/ontology/case/58#Design_Revision_Directive"
+        },
+        {
+          "sequence": 7,
+          "label": "Sign-Off Commitment",
+          "uri": "http://proethica.org/ontology/case/58#Sign-Off_Commitment"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "sign off"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP5"
+      ],
+      "question": "Will you revise your layout?",
+      "options": [
+        "Keep the drainage clear of the main.",
+        "Create the suggested conflict and rely on W’s approval."
+      ],
+      "outcome": "W offered to sign. D’s response is unknown.",
+      "assessment": "The Board rejected creating a conflict despite the savings and W’s assurance."
+    }
+  ],
+  "other_perspective": {
+    "title": "W’s responsibility",
+    "context": "The Board also rejected W’s proposed sign-off. It suggested discussing assistance openly with DOT or exploring grant support.",
+    "role": "http://proethica.org/ontology/case/58#Engineer_W_Senior_DOT_Engineer",
+    "timeline": [
+      {
+        "sequence": 7,
+        "label": "Sign-Off Commitment",
+        "uri": "http://proethica.org/ontology/case/58#Sign-Off_Commitment"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 3,
+        "anchor": "indirect way"
+      }
+    ],
+    "links": [
+      "DP3",
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "74f1ac4bbb973e47c598c6d3c63d5720141b9552b3444edd495e188aa718f67d"
+}

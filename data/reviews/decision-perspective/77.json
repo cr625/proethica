@@ -1,0 +1,49 @@
+{
+  "case_id": "77",
+  "ber": "95-10",
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "actor": "ENGCO",
+  "introduction": "Your federal contracts refer to inspection personnel as engineers. Your firm has adopted similar titles in a brochure listing key staff.",
+  "decisions": [
+    {
+      "title": "Describing staff qualifications",
+      "context": "Some employees listed as engineers have neither an engineering degree nor registration. You worry readers may overestimate the number of engineers on staff.",
+      "role": "http://proethica.org/ontology/case/77#ENGCO_Engineering_Firm",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Brochure Distribution",
+          "uri": "http://proethica.org/ontology/case/77#Brochure_Distribution"
+        },
+        {
+          "sequence": 6,
+          "label": "Concern Emergence",
+          "uri": "http://proethica.org/ontology/case/77#Concern_Emergence"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "key personnel"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you describe these employees in the brochure?",
+      "options": [
+        "Keep the titles used in the federal contracts.",
+        "Describe their inspection work without calling them engineers."
+      ],
+      "outcome": "ENGCO distributed the brochure and questioned its accuracy.",
+      "assessment": "The Board rejected the titles for staff lacking both qualifications. Contract terminology did not justify them. The opinion prescribes no particular correction process."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "48f3286e5ff16b583f8647ab368e0425c47612b8b367ab1fddb33b608ac71cb2"
+}

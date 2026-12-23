@@ -1,0 +1,73 @@
+{
+  "case_id": "76",
+  "ber": "20-4",
+  "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "actor": "Engineer A",
+  "introduction": "You are the water commission’s chief engineer. Consultant B recommends three years for evaluation and improvements to prevent lead leaching. You both advise delaying the switch to river water.",
+  "decisions": [
+    {
+      "title": "The commission overrides you",
+      "context": "The commission votes to switch sources while accelerating work on treatment.",
+      "role": "http://proethica.org/ontology/case/76#Engineer_A_Chief_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Commission Override Vote",
+          "uri": "http://proethica.org/ontology/case/76#Commission_Override_Vote"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "voted to proceed"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "question": "What will you do after the vote?",
+      "options": [
+        "Treat your presentation at the meeting as sufficient.",
+        "Formally explain why you expect the project to fail and identify the public danger."
+      ],
+      "outcome": "The facts end with the vote.",
+      "assessment": "The Board required both engineers to notify the commission and appropriate authorities. It did not decide whether A should resign."
+    },
+    {
+      "title": "Reporting to the state",
+      "context": "B prepared the technical report and shares your concern.",
+      "role": "http://proethica.org/ontology/case/76#Engineer_A_Public_Responsibility",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Engineering Judgment Overruled",
+          "uri": "http://proethica.org/ontology/case/76#Engineering_Judgment_Overruled"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "recommended that the change"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP5"
+      ],
+      "question": "How will you handle notice to the regulator?",
+      "options": [
+        "Ensure you report in writing, individually or jointly with B.",
+        "Leave the decision to B or wait for commission approval."
+      ],
+      "outcome": "The opinion records no state filing.",
+      "assessment": "Each engineer had an independent duty to report in writing. They could file jointly regardless of client consent or opposition."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "d053041e76921834f72c7875fe2575057d993566d5032fcf9900cf2d44ff59f5"
+}

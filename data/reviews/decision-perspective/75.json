@@ -1,0 +1,70 @@
+{
+  "case_id": "75",
+  "ber": "14-8",
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "actor": "Engineer A",
+  "introduction": "You stamped a water-rights analysis with another employee. You now work for the State, an objector in the same proceeding.",
+  "decisions": [
+    {
+      "title": "The remaining proceedings",
+      "context": "Your State assignment keeps you out of the dispute. You believe you should stand behind your earlier work.",
+      "role": "http://proethica.org/ontology/case/75#Engineer_A_State_Employee",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Case Isolation Assignment",
+          "uri": "http://proethica.org/ontology/case/75#Case_Isolation_Assignment"
+        },
+        {
+          "sequence": 7,
+          "label": "Refraining from Involvement",
+          "uri": "http://proethica.org/ontology/case/75#Refraining_from_Involvement"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "isolated from the State"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP4"
+      ],
+      "question": "What role will you take as the proceeding continues?",
+      "options": [
+        "Remain outside the State’s case and protect the earlier client’s information.",
+        "Seek a role in the State’s handling of the analysis you stamped."
+      ],
+      "outcome": "The State isolated A from the proceeding. A’s position involved no opposition work.",
+      "assessment": "The Board called for continued separation and respect for earlier obligations. Remaining silent on the State’s side does not amount to representing the private client."
+    }
+  ],
+  "other_perspective": {
+    "title": "Allocating responsibility",
+    "context": "The Board advised the State to assign A other work. It did not transfer responsibility for defending the report to the other employee who stamped it.",
+    "role": "http://proethica.org/ontology/case/75#State_Employer",
+    "timeline": [
+      {
+        "sequence": 6,
+        "label": "Case Isolation Assignment",
+        "uri": "http://proethica.org/ontology/case/75#Case_Isolation_Assignment"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "current position"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "33b0dc07efe70aeefef8c58b732075f0270e81472f7896fcb690f4f27cb71bd6"
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "72",
+  "ber": "76-4",
+  "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "actor": "Engineer Doe",
+  "introduction": "Your study indicates XYZ’s discharge would put the receiving water below established standards. You tell XYZ orally. The company pays you, ends the contract and asks for no written report.",
+  "decisions": [
+    {
+      "title": "Learning of the hearing",
+      "context": "You learn that the authority has called a hearing and XYZ has presented data supporting compliance.",
+      "role": "http://proethica.org/ontology/case/72#Engineer_Doe_Public_Responsibility",
+      "timeline": [
+        {
+          "sequence": 9,
+          "label": "Hearing Testimony Awareness",
+          "uri": "http://proethica.org/ontology/case/72#Hearing_Testimony_Awareness"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "public hearing"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "Will you disclose your findings to the authority?",
+      "options": [
+        "Keep the findings between you and your former client.",
+        "Report your findings upon learning of the hearing."
+      ],
+      "outcome": "Doe learned of the hearing and XYZ’s position. The facts stop there.",
+      "assessment": "The Board required Doe to report at that point despite the confidentiality concern."
+    }
+  ],
+  "other_perspective": {
+    "title": "XYZ’s choices",
+    "context": "The ruling concerns Doe’s reporting duty. It does not specify whom XYZ had to retain or the data it had to submit.",
+    "role": "http://proethica.org/ontology/case/72#XYZ_Corporation_Client",
+    "timeline": [
+      {
+        "sequence": 5,
+        "label": "Contract Termination",
+        "uri": "http://proethica.org/ontology/case/72#Contract_Termination"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "full payment"
+      }
+    ],
+    "links": [
+      "DP1",
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "59e13ffda77135d2ef454610cfedb2d249f9689be550baf546c03825f431417f"
+}

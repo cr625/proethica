@@ -1,0 +1,77 @@
+{
+  "case_id": "71",
+  "ber": "95-5",
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "actor": "Engineer B",
+  "introduction": "The municipality hires you to supervise pile tests for a dock designed by A. The tests differ from the original installation in depth and driving method.",
+  "decisions": [
+    {
+      "title": "Checking construction conditions",
+      "context": "You need to interpret the tests in light of how the contractor drove the original piles.",
+      "role": "http://proethica.org/ontology/case/71#Engineer_B_Forensic_Test_Engineer",
+      "timeline": [
+        {
+          "sequence": 14,
+          "label": "Consultation Omission",
+          "uri": "http://proethica.org/ontology/case/71#Consultation_Omission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "Driving conditions"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3"
+      ],
+      "question": "Whom will you consult?",
+      "options": [
+        "Ask A’s representatives and the contractor’s supervisor and workers about installation.",
+        "Rely on the tests without contacting either group."
+      ],
+      "outcome": "B contacted neither group.",
+      "assessment": "The Board found each omission unethical."
+    },
+    {
+      "title": "Writing the report",
+      "context": "Test equipment failed. Your calculations raise concerns about 19 piles whose original records indicate refusal.",
+      "role": "http://proethica.org/ontology/case/71#Engineer_B_Forensic_Test_Engineer",
+      "timeline": [
+        {
+          "sequence": 10,
+          "label": "Test Equipment Failure",
+          "uri": "http://proethica.org/ontology/case/71#Test_Equipment_Failure"
+        },
+        {
+          "sequence": 16,
+          "label": "Selective Report Issuance",
+          "uri": "http://proethica.org/ontology/case/71#Selective_Report_Issuance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "dynamic test equipment"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "How will you present the evidence?",
+      "options": [
+        "Report the apparent shortfall alone.",
+        "Include the equipment failure and the refusal records alongside your assessment."
+      ],
+      "outcome": "B reported a shortfall without those facts.",
+      "assessment": "The Board found both omissions unethical. Doubting the records did not justify leaving them out."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "519d30fac29d27046dce7a305decc3c3d1f5aff73f852fba5548dc861093388e"
+}

@@ -1,0 +1,72 @@
+{
+  "case_id": "60",
+  "ber": "21-9",
+  "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "actor": "Engineer A",
+  "introduction": "You hold engineering licenses in three states. Attorney X wants a nonengineering expert in State M, where engineering testimony requires local licensure.",
+  "decisions": [
+    {
+      "title": "Accepting the engagement",
+      "context": "You have no State M license.",
+      "role": "http://proethica.org/ontology/case/60#Engineer_A_Forensic_Expert_Witness",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Engagement Acceptance",
+          "uri": "http://proethica.org/ontology/case/60#Engagement_Acceptance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "non-engineering expert"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2"
+      ],
+      "question": "On what basis will you accept?",
+      "options": [
+        "Accept only if you qualify independently of engineering credentials.",
+        "Decline if the opinion requires engineering expertise."
+      ],
+      "outcome": "A agreed to evaluate the case and testify.",
+      "assessment": "The Board allowed a consultant to omit engineering status if independently qualified for the nonengineering assignment."
+    },
+    {
+      "title": "Signing the opinion",
+      "context": "You hold a Diplomate credential in forensic engineering.",
+      "role": "http://proethica.org/ontology/case/60#Engineer_A_Forensic_Expert_Witness",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Report Signing with Credential",
+          "uri": "http://proethica.org/ontology/case/60#Report_Signing_with_Credential"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 3,
+          "anchor": "signs the report"
+        }
+      ],
+      "links": [
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you sign the report?",
+      "options": [
+        "Identify yourself as a consultant alone.",
+        "Include the Diplomate credential without a P.E. designation."
+      ],
+      "outcome": "A included the credential.",
+      "assessment": "The Board found that invoking the engineering credential made the presentation unethical. It did not decide X’s verification duties."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "781bcc14d8a2d03ae797cf2ccaa52945f872d6e0c4d687ef26cd9ed0386375f8"
+}

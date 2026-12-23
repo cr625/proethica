@@ -1,0 +1,78 @@
+{
+  "case_id": "73",
+  "ber": "21-7",
+  "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+  "actor": "Engineer A",
+  "introduction": "Your employer could replace an aging generator with solar panels for about the same cost as rebuilding it. Solar can match normal output. The organization cannot afford batteries.",
+  "decisions": [
+    {
+      "title": "The report to your employer",
+      "context": "The utility warns of possible rolling outages in extreme weather. Solar without storage could add to the strain.",
+      "role": "http://proethica.org/ontology/case/73#Engineer_A_Employee_Engineer",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Utility Consultation",
+          "uri": "http://proethica.org/ontology/case/73#Utility_Consultation"
+        },
+        {
+          "sequence": 8,
+          "label": "Board Report Preparation",
+          "uri": "http://proethica.org/ontology/case/73#Board_Report_Preparation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "rolling outages"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP4",
+        "DP5"
+      ],
+      "question": "How broadly will you assess the proposal?",
+      "options": [
+        "Compare cost and normal output for the facility alone.",
+        "Also explain the generation mix, possible outages and effects on the public."
+      ],
+      "outcome": "A was preparing the report. The opinion gives no final contents.",
+      "assessment": "The Board required the wider assessment without specifying an independent probability calculation."
+    },
+    {
+      "title": "The storage comparison",
+      "context": "The capital budget excludes storage.",
+      "role": "http://proethica.org/ontology/case/73#Engineer_A_Faithful_Agent_Engineer",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Board Report Preparation",
+          "uri": "http://proethica.org/ontology/case/73#Board_Report_Preparation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "cost of installing"
+        }
+      ],
+      "links": [
+        "DP2"
+      ],
+      "question": "Will you include batteries in the comparison?",
+      "options": [
+        "Explain storage costs and how going without it could affect reliability and public safety.",
+        "Omit an option outside the budget."
+      ],
+      "outcome": "A recognized the budget constraint and reliability issue.",
+      "assessment": "The Board still expected cost and reliability information. It did not direct the organization to purchase batteries."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "b021d6ff59607a8a35eb793886cccdcd62d2cb8a9428622346c9f7fd823a2778"
+}
