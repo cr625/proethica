@@ -1,0 +1,61 @@
+{
+  "case_id": "117",
+  "ber": "08-8",
+  "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "questions_sha256": "b58a99eea7db2384622561d78d39811e1fe551a19ce8d615bf850c890e96a816",
+  "conclusion_sha256": "2345743374c63c771bdaff443e147605b686dc74995c1da09cc85a16082b807d",
+  "opening": "Engineer B, a local civil engineer, retains Engineer A’s firm on a speculative basis to help City X apply for a federal grant. The city obtains the grant for wastewater treatment equipment upgrades. Engineer B receives the design assignment.",
+  "participants": [
+    [
+      "Engineer A",
+      "Principal of the firm that assisted with the application",
+      "Engineer_A_Consultant_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Civil engineer retained to design the upgrades",
+      "Engineer_B_Civil_Design_Engineer"
+    ],
+    [
+      "Engineer C",
+      "Chief city engineer for City X",
+      "Engineer_C_Chief_City_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Recognition for the grant assistance",
+      "context": "Engineer C wants to recognize Engineer A’s contribution to the successful application.",
+      "decision": "Engineer C must decide whether to commit the city to selecting Engineer A’s firm for future work.",
+      "outcome": "Engineer C verbally promises the firm a future project. The opinion identifies no subsequent award or response from Engineer A.",
+      "arguments": [
+        "promise"
+      ]
+    }
+  ],
+  "arguments": {
+    "promise": {
+      "title": "The advance promise",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer C to promise selection of Engineer A’s firm for a future city project.",
+      "grounds": "Engineer C made the promise in recognition of grant assistance before any comparison of firms for the future work.",
+      "warrant": "Committing to a firm in advance defeats an open selection process by settling the outcome before the city considers qualifications, experience and the needs of the project.",
+      "backing": "Canon I.6 and section III.1 call for responsible conduct and integrity. The Board applies them to the public procurement procedures it assumes governed the city.",
+      "reference": "provisions",
+      "duty": [
+        "Procurement integrity",
+        "Procurement_Integrity_in_City_X_Selection"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board assumes public announcement and an open opportunity for qualified firms. The opinion identifies no particular selection method."
+    }
+  },
+  "open_issues": {
+    "DP2": "How Engineer A should respond to the promise.",
+    "DP3": "Whether Engineer B should intervene if informed of the promise.",
+    "DP4": "Whether Engineers A and B should have addressed future work when arranging the grant assistance."
+  },
+  "status": "reviewed"
+}

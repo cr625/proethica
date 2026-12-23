@@ -1,0 +1,77 @@
+{
+  "case_id": "124",
+  "ber": "65-9",
+  "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+  "questions_sha256": "4eff857075c57fabea6962c5f6b97828c53827fbf6876b583954ada4d1051938",
+  "conclusion_sha256": "298e8c6a73a2d859f6bbdbb24bd2fd8f6f8cc1053f08d01d65b40aea3b2fd0f0",
+  "opening": "The state highway department favors route B for an interstate bypass. A city official publicly objects, citing possible harm to the water supply and plans for recreation at a lake. A consulting engineer whose firm worked on the connecting highway disagrees with the department’s estimates.",
+  "participants": [
+    [
+      "Consulting engineer",
+      "Principal of the firm that worked on the connecting highway",
+      "Consulting_Engineer_Public_Letter_Principal"
+    ],
+    [
+      "State highway department",
+      "Agency that evaluated three routes",
+      "State_Highway_Department_Route_Proposer"
+    ],
+    [
+      "City official",
+      "Critic of route B",
+      "City_Official_Route_Critic"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Joining the public debate",
+      "context": "The department has made cost estimates for three routes. The consulting engineer sees another possibility.",
+      "decision": "The consulting engineer must decide whether to challenge the estimates publicly and propose a fourth route.",
+      "outcome": "The local press publishes the engineer’s letter criticizing route B and proposing route D. The newspaper also quotes the city official in support of D. The record gives no final route selection.",
+      "arguments": [
+        "comment",
+        "cost"
+      ]
+    }
+  ],
+  "arguments": {
+    "comment": {
+      "title": "Criticism and an alternative",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it ethical for the consultant to criticize the proposed routes publicly and suggest route D.",
+      "grounds": "The firm had worked on the connecting highway. The letter was constructive, and the Board found no indication of client advocacy or personal gain.",
+      "warrant": "Informed, fair criticism can help the public evaluate a project affecting daily life. The prior work gave the Board reason to infer adequate knowledge.",
+      "backing": "Historical Sections 2(b), 4(a), 5 and 5(a) address civic service, private interests and the factual basis for public opinions.",
+      "reference": "provisions",
+      "duty": [
+        "Informed public comment",
+        "Consulting_Engineer_Informed_Comment_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board leaves the merits of route D to the appropriate public authority."
+    },
+    "cost": {
+      "title": "Disagreement over estimates",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The disagreement about costs in itself raised no ethical objection.",
+      "grounds": "The consultant challenged the department’s estimates in measured terms. The Board found no evidence of unfairness or malice.",
+      "warrant": "Qualified engineers can draw different conclusions from the same facts. Disputing an estimate alone gives no reason to infer an attack on a colleague.",
+      "backing": "The Board cites Case 63-9 on differences of professional judgment and applies historical Section 12 on unfair criticism.",
+      "reference": "precedents",
+      "duty": [
+        "Fair criticism of engineers",
+        "Non-Malicious_Criticism_of_Engineers"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether the letter had to describe the firm’s earlier work.",
+    "DP3": "Whether the consultant should have contacted the department privately first."
+  },
+  "status": "reviewed"
+}

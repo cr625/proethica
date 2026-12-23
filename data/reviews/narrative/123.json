@@ -1,0 +1,85 @@
+{
+  "case_id": "123",
+  "ber": "15-12",
+  "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+  "questions_sha256": "d094bf06b52d33293ed7544236173cf3fd04e6675d9d15f043edc2240075f8c4",
+  "conclusion_sha256": "50f0277229a9d8f91daff70eb94ae93570a997eb0a7f4c88c444bee2588ed59d",
+  "opening": "The state has hired JKL Engineering to specify a road route between two towns. Engineer A finds that the shortest workable route could save about 30 minutes on a two-hour trip. The route would affect a historic family farmhouse more than a century old.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer evaluating the route for JKL Engineering",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "State",
+      "Client with authority to pursue condemnation",
+      "State_Road_Project_Client"
+    ],
+    [
+      "Farmhouse owner",
+      "Owner who explains the family’s position on a sale",
+      "Farmhouse_Owner"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Assessing the impact of the route",
+      "context": "The time savings would benefit travelers. The state would have to address the effect on the farmhouse.",
+      "decision": "Engineer A must decide whose interests to weigh in evaluating the route.",
+      "outcome": "Engineer A visits the owner and learns that the family has no interest in selling to anyone.",
+      "arguments": [
+        "balance"
+      ]
+    },
+    {
+      "title": "Advising the state",
+      "context": "Engineer A knows the state could exercise eminent domain to proceed with the shortest route.",
+      "decision": "Engineer A must decide which alternatives to present to the state in light of the family’s position.",
+      "outcome": "The record ends before Engineer A advises the state. Moving the house is a possibility the Board raises.",
+      "arguments": [
+        "advice"
+      ]
+    }
+  ],
+  "arguments": {
+    "balance": {
+      "title": "Interests affected by the road",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board calls for balancing the interests of the state, both towns and the farmhouse owners.",
+      "grounds": "The route would shorten the trip substantially and affect a historic home the family wants to keep.",
+      "warrant": "Evaluating the public benefit requires considering who bears the costs as well as who saves travel time.",
+      "backing": "Sections II.1 and III.2 place public welfare and service to the public at the center of engineering judgment.",
+      "reference": "provisions",
+      "duty": [
+        "Balancing affected interests",
+        "Engineer_A_Interest_Balancing_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "advice": {
+      "title": "Scope of the advice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must advise the state on all feasible and reasonable solutions, including moving the house to a suitable site owned by the family or another party.",
+      "grounds": "The family declines a sale. Condemnation could make the route possible, and relocation could preserve the house.",
+      "warrant": "A client seeking a solution consistent with public welfare needs to know which options could reconcile its project with the owners’ interests.",
+      "backing": "Sections II.4 and III.2 connect faithful advice to the state with service to the public interest.",
+      "reference": "provisions",
+      "duty": [
+        "Advice on feasible alternatives",
+        "Engineer_A_Solutions_Advisory_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "qualifier": "The Board calls for an effort to reach agreement. It leaves the route and disposition of the house undecided."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Engineer A had to discuss eminent domain with the owner.",
+    "DP4": "Whether JKL should require a separate internal review."
+  },
+  "status": "reviewed"
+}

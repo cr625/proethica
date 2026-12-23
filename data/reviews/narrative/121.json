@@ -1,0 +1,72 @@
+{
+  "case_id": "121",
+  "ber": "98-3",
+  "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+  "questions_sha256": "9feb7c606eec27bf5554dace0f11fc275c13443fa0ddba1083a443cb9adea203",
+  "conclusion_sha256": "e30d57abe3381fb584e465db9bf0b83f0e4a25d75b41879c45216c571fd1d46b",
+  "opening": "Engineer A is a chemical engineer with no experience in facilities design or construction. A vendor sends an advertisement for a CD-ROM library of standard designs. It promises faster work and higher profits even for engineers new to a field, using highway design as an example.",
+  "participants": [
+    [
+      "Engineer A",
+      "Chemical engineer considering a new area of practice",
+      "Engineer_A_Chemical_Engineer"
+    ],
+    [
+      "Vendor",
+      "Supplier advertising the design library",
+      "CD-ROM_Vendor_Supplier"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Offering services in an unfamiliar field",
+      "context": "The advertisement claims the library makes it easy to specify, design and estimate the cost of construction projects regardless of experience.",
+      "decision": "Engineer A must decide whether access to the library provides an adequate basis for offering facilities design and construction services.",
+      "outcome": "Engineer A orders the CD-ROM and begins offering those services. The case identifies no particular client or project.",
+      "arguments": [
+        "offer",
+        "tool"
+      ]
+    }
+  ],
+  "arguments": {
+    "offer": {
+      "title": "Competence to offer the services",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s offer of facilities design and construction services unethical on these facts.",
+      "grounds": "Engineer A had no experience in this work. The record gives no evidence of relevant preparation beyond obtaining the library.",
+      "warrant": "A product’s promised speed or profitability says nothing about the user’s ability to evaluate a design. Engineers need relevant education and experience to exercise the judgment on which public safety depends.",
+      "backing": "Sections II.2 and II.2.a restrict engineering work to fields in which the engineer has the requisite competence.",
+      "reference": "provisions",
+      "duty": [
+        "Practicing within one’s competence",
+        "Engineer_A_Practice_Within_Competence_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3",
+        "DP4"
+      ]
+    },
+    "tool": {
+      "title": "Use of a design library",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board accepts technology as an aid to professional judgment.",
+      "grounds": "The product offered standard designs and promised access to unfamiliar work without prior experience.",
+      "warrant": "Retrieving a design and judging its suitability for a particular project require different abilities. Access to the first cannot establish the second.",
+      "backing": "The Board applies II.2.a to the knowledge needed to judge a solution and compares reliance on the product alone to self-certification.",
+      "reference": "provisions",
+      "duty": [
+        "Engineering judgment in using the library",
+        "Judgment_Primacy_over_CD-ROM_Library"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether to refer a particular assignment to a specialist or retain a qualified engineer if a client approaches Engineer A."
+  },
+  "status": "reviewed"
+}

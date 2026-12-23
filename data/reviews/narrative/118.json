@@ -1,0 +1,91 @@
+{
+  "case_id": "118",
+  "ber": "80-1",
+  "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+  "questions_sha256": "ceca1996b186a87de368b100efc045b50a50e426e07915aec31967ee3f77daa0",
+  "conclusion_sha256": "705bdda1a65924ad66780b4efd8e9c79f0a1c7457bc15752dbe4b14bd8efa588",
+  "opening": "A state agency seeks a designer for a highway bridge. After reviewing qualifications, it shortlists Firms A, B and C. All three attend a meeting on the scope of work. Price will influence the selection, but the agency need not choose the lowest proposal.",
+  "participants": [
+    [
+      "Firm A",
+      "Firm proposing the lowest fee",
+      "Firm_A_Competing_Firm"
+    ],
+    [
+      "Firm B",
+      "One of the two competing firms that protest",
+      "Firm_B_Competing_Firm"
+    ],
+    [
+      "Firm C",
+      "Other firm joining the protest",
+      "FirmCCompetingFirm_1"
+    ],
+    [
+      "State agency",
+      "Agency selecting the designer",
+      "State_Agency_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Pricing the bridge design",
+      "context": "The firms have received more information about what the agency expects from the designer.",
+      "decision": "The principals of Firm A must decide what fee to offer while providing competent, safe engineering services.",
+      "outcome": "Firm A proposes $50,000. Firm B proposes $120,000 and Firm C proposes $200,000. The agency announces its intention to award the work to Firm A.",
+      "arguments": [
+        "fee"
+      ]
+    },
+    {
+      "title": "A challenge to the proposed award",
+      "context": "Firms B and C question whether the low fee can support adequate design. They foresee higher construction and maintenance costs and possible danger to the public.",
+      "decision": "Their principals must decide whether to protest the proposed award and request a public hearing.",
+      "outcome": "Both firms protest to the agency and call for a hearing. A principal of Firm A challenges the ethics of the protest. The other principals challenge the ethics of the proposal.",
+      "arguments": [
+        "protest"
+      ]
+    }
+  ],
+  "arguments": {
+    "fee": {
+      "title": "The low fee",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no ethical violation in submitting Firm A’s proposal.",
+      "grounds": "Firm A offered substantially less than its competitors. The Board had no technical analysis establishing what the bridge design would require.",
+      "warrant": "A firm can accept a loss or support work from other revenue. Differences in price alone cannot establish that the engineer will provide inadequate service.",
+      "backing": "Sections II.2 and II.2.a require competence in the work undertaken. The Board applies that obligation to the service the firm can deliver.",
+      "reference": "provisions",
+      "duty": [
+        "Competent service at a reduced fee",
+        "Fee_Cutting_and_Competent_Service"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "rebuttal": "Reducing a fee to the point of providing incompetent and dangerous service would be unethical. The Board assessed none of the prices for technical adequacy."
+    },
+    "protest": {
+      "title": "The protest and request for a hearing",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the protest and hearing request ethical on the assumption that Firms B and C acted from genuine concern for public safety.",
+      "grounds": "The firms raised a possible safety problem with the agency responsible for the award.",
+      "warrant": "A competitor who knows the project requirements can recognize a serious risk and bring it to the authority capable of acting. The Board distinguished this purpose from injuring a rival for personal advantage.",
+      "backing": "Former section 12 addressed improper injury to another engineer and reporting suspected misconduct to the proper authority.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare in the protest",
+        "Public_Welfare_in_Bid_Protest"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ],
+      "note": "The Board leaves open whether the protesting firms could receive the assignment if the proposed award fell through."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether the agency should make a separate assessment of the proposed fee before awarding the contract."
+  },
+  "status": "reviewed"
+}

@@ -1,0 +1,77 @@
+{
+  "case_id": "114",
+  "ber": "63-6",
+  "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "questions_sha256": "f6c4e157097b42db04644b628f383a910b58640387227882b97860e99f754982",
+  "conclusion_sha256": "79fbf4676e7d490f73e43de99db76f4a69f640f08f3d387af5aff71e523ebf5a",
+  "opening": "After years of debate over water supply, flood control and electricity generation, a state legislative committee holds hearings. Engineers representing the state power commission and a private power company testify about different ways to meet the same needs.",
+  "participants": [
+    [
+      "Commission engineer",
+      "Witness presenting studies conducted with colleagues",
+      "State_Commission_Engineer_Engineering_Witness"
+    ],
+    [
+      "Company engineer",
+      "Witness presenting the private company’s alternative",
+      "PrivatePowerCompanyEngineerEngineeringWitness_1"
+    ],
+    [
+      "Legislative committee",
+      "Public body hearing the proposals",
+      "State_Legislature_Committee"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Competing designs at the hearing",
+      "context": "The commission engineer’s studies favor several low dams. The company engineer’s analysis favors one high dam as more effective and less costly.",
+      "decision": "Each engineer must decide how to present a recommendation and how to challenge the other witness’s analysis in public.",
+      "outcome": "Both witnesses submit extensive engineering data and criticize each other’s findings. The opinion gives no legislative decision or judgment on which design is better.",
+      "arguments": [
+        "opinion",
+        "criticism"
+      ]
+    }
+  ],
+  "arguments": {
+    "opinion": {
+      "title": "Different conclusions from engineering studies",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Both witnesses could present informed, honestly held opinions even though their recommendations conflicted.",
+      "grounds": "Each engineer supported a different design with extensive data for the same public objectives.",
+      "warrant": "Engineers may interpret physical evidence differently and have to estimate uncertain costs and future needs. More than one design can rest on sound engineering principles.",
+      "backing": "Former Canons 5 and 7 required adequate knowledge and honest conviction. The Board extended the principle governing expert testimony to public hearings.",
+      "reference": "provisions",
+      "duty": [
+        "Objectivity in testimony",
+        "Objectivity_in_Dam_Testimony"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ]
+    },
+    "criticism": {
+      "title": "Public criticism of the competing analysis",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Either witness could criticize the other’s analysis in the public interest with professional restraint.",
+      "grounds": "The committee sought advice on competing proposals, and each witness challenged the other’s conclusions.",
+      "warrant": "Comparing how the witnesses apply engineering data helps the committee assess the proposals. Personal attacks would add nothing to that comparison.",
+      "backing": "The Board interpreted former Canon 24 to allow technical criticism in a public hearing when engineers address the reasoning and avoid personal abuse.",
+      "reference": "provisions",
+      "duty": [
+        "Restraint in public criticism",
+        "Due_Restraint_in_Public_Criticism"
+      ],
+      "analyses": [
+        "DP3",
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "Whether the company engineer should make a separate statement about the company’s interests."
+  },
+  "status": "reviewed"
+}

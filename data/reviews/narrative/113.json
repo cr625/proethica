@@ -1,0 +1,122 @@
+{
+  "case_id": "113",
+  "ber": "79-2",
+  "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+  "questions_sha256": "8d0f6d4aa9bcdf726c3943dd339975400a3e4a723ea5549fd58f5fc57a11dd56",
+  "conclusion_sha256": "646cc9c0f30ffe7186a756191d6838f8d2143ecb27db5349639299ee5389e94f",
+  "opening": "Engineer A, the town engineer, and Engineer B, a consultant, estimate that the landfill will run out of space in about three years or soon afterward. The town council cannot find an alternative disposal site.",
+  "participants": [
+    [
+      "Engineer A",
+      "Town engineer studying the landfill",
+      "Engineer_A_Town_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Consultant retained by the council",
+      "Engineer_B_Consulting_Engineer"
+    ],
+    [
+      "Engineer C",
+      "Town resident who challenges the design",
+      "Engineer_C_Resident_Critic"
+    ],
+    [
+      "Town council",
+      "Body seeking additional disposal capacity",
+      "Town_Council_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A higher landfill",
+      "context": "The council asks for higher contours consistent with state environmental law. Several redesigns fail to gain acceptance.",
+      "decision": "Engineers A and B must judge whether they can responsibly increase the capacity of this site.",
+      "outcome": "The council accepts their design using minimum setbacks and maximum allowable slopes. The proposed hill is more than 100 feet higher than originally planned.",
+      "arguments": [
+        "design",
+        "guidance"
+      ]
+    },
+    {
+      "title": "Public objections",
+      "context": "Engineer C believes methane will reach neighboring property and the expanded landfill will pollute groundwater.",
+      "decision": "Engineer C must decide whether to challenge the approach publicly.",
+      "outcome": "Engineer C raises both concerns and questions the designers’ participation. Public controversy follows. The opinion reports no final decision after debate.",
+      "arguments": [
+        "criticism",
+        "agreement"
+      ]
+    }
+  ],
+  "arguments": {
+    "design": {
+      "title": "Participation in the redesign",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the participation of Engineers A and B ethical on the assumption that they sincerely believed the design would protect public health.",
+      "grounds": "The council lacked an alternative site. The designers evaluated the terrain, surrounding uses and environmental concerns. Engineer C predicted adverse effects.",
+      "warrant": "Engineers can reach different conclusions about an uncertain risk. A competing prediction alone cannot establish that the designers disregarded public welfare.",
+      "backing": "Former section 2(a) made public welfare paramount. The Board applied that principle to the evidence available about this site.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare at the landfill",
+        "Public_Welfare_Paramount_in_Landfill_Case"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ],
+      "rebuttal": "If the harmful effects were established, the Board says the designers would have to decline to proceed."
+    },
+    "guidance": {
+      "title": "Judgment about this site",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineers A and B should consider relevant technical guidance and assess the particular site.",
+      "grounds": "The proposal makes intensive use of the available land under the state requirements.",
+      "warrant": "The environmental effect of a particular slope or setback depends on local conditions. General criteria alone cannot settle that judgment.",
+      "backing": "The Board cites proposed federal landfill guidelines to illustrate the need for individual assessment without treating those guidelines as controlling.",
+      "reference": "provisions",
+      "duty": [
+        "Professional judgment",
+        "Professional_Judgment_as_Final_Arbiter"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "criticism": {
+      "title": "A public challenge",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer C’s public challenge ethical.",
+      "grounds": "Engineer C questioned the effects on neighboring land and groundwater.",
+      "warrant": "Public debate allows a community to examine competing technical assessments before resolving a policy question. Engineers can challenge an analysis while respecting the people who made it.",
+      "backing": "Case 63-6 and former section 12 call for restraint and criticism grounded in engineering analysis.",
+      "reference": "precedents",
+      "duty": [
+        "Professional criticism",
+        "Engineer_C_Restrained_Criticism_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "agreement": {
+      "title": "After public deliberation",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "If the appropriate authority decides to proceed after considering the competing views, those involved should accept that all three engineers acted ethically.",
+      "grounds": "The designers and Engineer C expressed different judgments about the same proposal.",
+      "warrant": "Accepting the professional integrity of colleagues leaves room for continuing technical disagreement.",
+      "backing": "The Board relies on Case 63-6, which recognizes honest differences in interpreting physical facts.",
+      "reference": "precedents",
+      "duty": [
+        "Accepting differing professional judgments",
+        "Involved_Engineers_Decision_Acceptance_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

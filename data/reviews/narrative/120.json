@@ -1,0 +1,102 @@
+{
+  "case_id": "120",
+  "ber": "90-6",
+  "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+  "questions_sha256": "10e485bd41a82fbf0a67c22a8c97b38677cb9722f5e597a81be3ab0c6b167929",
+  "conclusion_sha256": "f505c0a742ff5d7e79406b3da5faf027f2df695f2b43947db091ed91d1bb73ab",
+  "opening": "Two registered professional engineers consider documents produced with a computer-assisted drafting and design system (CADD). The opinion considers two ways of preparing those documents.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer who personally prepares the documents",
+      "Engineer_A_Signing_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Engineer who directs and controls the work of others",
+      "Engineer_B_Responsible_Charge_Engineer"
+    ],
+    [
+      "CADD operators",
+      "People who prepare documents under Engineer B’s direction",
+      "CADD_Operators_Under_Engineer_B"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Personally prepared documents",
+      "context": "Engineer A uses CADD to prepare the documents.",
+      "decision": "Engineer A must decide whether the design is sufficiently understood and checked to take responsibility for it.",
+      "outcome": "Engineer A signs and seals the documents. The facts describe no particular checking method.",
+      "arguments": [
+        "personal"
+      ]
+    },
+    {
+      "title": "Documents prepared by others",
+      "context": "In the second situation, other people use CADD under Engineer B’s direction and control.",
+      "decision": "Engineer B must decide whether the supervision and review support signing and sealing work prepared by others.",
+      "outcome": "Engineer B signs and seals the documents. The record gives no detail about individual review steps.",
+      "arguments": [
+        "supervision",
+        "review"
+      ]
+    }
+  ],
+  "arguments": {
+    "personal": {
+      "title": "Responsibility for personally prepared work",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer A’s signing and sealing ethical, subject to competence, review and full responsibility for the work.",
+      "grounds": "Engineer A personally prepared the documents with CADD.",
+      "warrant": "The engineer can use software to assist with design while exercising professional judgment about the resulting solution. Confidence in the system cannot supply that judgment.",
+      "backing": "Sections II.2.a and II.2.b require competence in the subject and control of work bearing the engineer’s signature.",
+      "reference": "provisions",
+      "duty": [
+        "Accountability for the seal",
+        "Engineer_A_Sealing_Accountability_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board calls for understanding the limits of CADD and checking the work in some detail."
+    },
+    "supervision": {
+      "title": "Responsibility for work prepared by others",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer B’s signing and sealing ethical under the stated direction and control, with competent review and full responsibility.",
+      "grounds": "Others prepared the documents under Engineer B’s direction and control.",
+      "warrant": "An engineer can exercise responsible charge through careful direction and review while others carry out individual drafting tasks.",
+      "backing": "Section II.2.b addresses competence and direction and control of the work.",
+      "reference": "provisions",
+      "duty": [
+        "Direction and control",
+        "Engineer_B_Direction_and_Control_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "review": {
+      "title": "The extent of review",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer B must check the plans in some detail. The Board clarifies that personal preparation of every element is unnecessary.",
+      "grounds": "The earlier Case 86-2 involved a chief engineer who could not review designs in detail. Its discussion raised doubts about delegated work.",
+      "warrant": "Requiring personal performance of every drafting task would preclude ordinary delegation. Substantive checking preserves accountability for the design.",
+      "backing": "The Board clarifies its interpretation of II.2.b in Case 86-2 and retains the duty of review.",
+      "reference": "precedents",
+      "duty": [
+        "Detailed review",
+        "Engineer_B_Detailed_Review_Duty"
+      ],
+      "analyses": [
+        "DP3",
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "How closely the engineers must understand the internal algorithms of the CADD system."
+  },
+  "status": "reviewed"
+}

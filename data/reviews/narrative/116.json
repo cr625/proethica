@@ -1,0 +1,77 @@
+{
+  "case_id": "116",
+  "ber": "02-11",
+  "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+  "questions_sha256": "a8ab53a345d4dda5b7889b06fc73f36349aff4cdd48163b049b49630c0825a22",
+  "conclusion_sha256": "c47bc8804353d23b419843a7e6bdc53a99ef78af1ee5e6325d70ee8e4a3c5580",
+  "opening": "Engineer A observes conduct by Engineer B that Engineer A believes seriously violates the state licensing board’s rules. The engineers have no personal acquaintance and do not compete with each other.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer who observed the conduct",
+      "Engineer_A_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Engineer named in the complaint",
+      "Engineer_B_Accused_Engineer"
+    ],
+    [
+      "State engineering licensure board",
+      "Recipient of the complaint",
+      "State_Engineering_Licensure_Board"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Whether to sign the complaint",
+      "context": "Engineer A can identify the engineer involved and describe the circumstances of the suspected violation.",
+      "decision": "Engineer A must decide how to bring the allegation to the state board and whether to give a name as the complainant.",
+      "outcome": "Engineer A sends an anonymous letter identifying Engineer B and describing the circumstances. The case gives no information about the state board’s procedures or its response.",
+      "arguments": [
+        "report",
+        "anonymous"
+      ]
+    }
+  ],
+  "arguments": {
+    "report": {
+      "title": "Reporting and cooperation",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A had a duty to report the suspected violation and cooperate with the state board.",
+      "grounds": "Engineer A personally observed the conduct and considered it a serious breach of professional rules.",
+      "warrant": "Professional oversight depends on engineers bringing apparent violations to the attention of those who can investigate and supplying information needed to evaluate them.",
+      "backing": "Section II.1.f requires reporting and cooperation. Section III.7 addresses referral of suspected unethical or illegal conduct to the proper authority.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting suspected misconduct",
+        "Engineer_A_Misconduct_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "anonymous": {
+      "title": "The condition for an anonymous letter",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board of Ethical Review found the letter ethical if the state board had a procedure for accepting anonymous complaints.",
+      "grounds": "The letter identified the subject and circumstances of the allegation while withholding the complainant’s identity.",
+      "warrant": "Where an authority provides a way to receive anonymous complaints, a legitimate report can bring a concern to light that might otherwise go unreported.",
+      "backing": "The Board weighs the reporting and cooperation duties of II.1.f alongside the obligation under III.7 to avoid malicious or false injury.",
+      "reference": "provisions",
+      "duty": [
+        "Fairness to the accused engineer",
+        "Fairness_to_Accused_Engineer_B"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The Board favors open reporting because knowing the source can help the accused understand the allegation and an absent complainant can weaken the case."
+    }
+  },
+  "open_issues": {
+    "DP3": "How the state board should investigate an anonymous complaint fairly.",
+    "DP4": "How a personal or competitive relationship would affect the choice of reporting method."
+  },
+  "status": "reviewed"
+}
