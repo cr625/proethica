@@ -1,0 +1,2078 @@
+{
+ "8": {
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "prompt_id": 8621,
+  "response_sha256": "961d299613ecf4a828e1c61950a122c359c168d4d8be4c96a37fc8b668abc0e3",
+  "reviewed_narrative": {
+   "before": "e5e46749c20837d77c9aabc00d22faabfad265b992a1a226602326dd370eba41",
+   "after": "0ce0f716511ff8ccce98e52233272b4ed136e7ca9870cb271f49f5100f7dea8e",
+   "changes": [
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "L could honor X's request to suspend work without raising the preliminary concern. The Board said a warning might have been prudent."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "L could honor X's request to suspend work without raising the preliminary concern. The Board said a warning might have been prudent."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "description"
+     ],
+     "X proposed addressing any compliance issues later. Local standards required steps to protect public water sources. L could serve X as a faithful agent by explaining the risk and recommending safeguards."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "resolution_rationale"
+     ],
+     "X proposed addressing any compliance issues later. Local standards required steps to protect public water sources. L could serve X as a faithful agent by explaining the risk and recommending safeguards."
+    ]
+   ]
+  }
+ },
+ "10": {
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "prompt_id": 8629,
+  "response_sha256": "a2a6dd3b6313cace223451b8ff9675dac8712e665eeee8739911792e9d26df50",
+  "reviewed_narrative": {
+   "before": "dc5e797fbe7f1eeb7f1eb92f7b2f5b0bfc4b1d659994b31a6ebf0a7b5cdf404a",
+   "after": "ce0a8c51052cb182b1fc70992a4171f4c9b86446fa19c6f5327cd836b3ee0841",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer D. As City Engineer, you were one of the main contacts for firms and contractors on contract awards and major project issues. The City has no revolving door clause in its contracts with senior employees. You announced plans to step down and said you had accepted a position without naming the firm. Shortly afterward, Firm AE&R announced that it had hired you as an associate. AE&R has completed many City projects and plans to seek more work. Which City assignments could you take on right away?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/10#City_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "City Client",
+      "text": "The City Client"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/10#City_Client",
+      "professional_position"
+     ],
+     "The City employed D as City Engineer and engaged AE&R for many projects during D's tenure."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/10#City_Employer",
+      "reviewed_label"
+     ],
+     {
+      "original": "City Employer",
+      "text": "The City Employer"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer D City Engineer",
+      "Engineer D AE&R Associate",
+      "The City Employer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer D AE&R Associate",
+      "The City Employer",
+      "Firm AE&R Principals"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "The City Client",
+      "Engineer D AE&R Associate",
+      "Engineer D Prospective City Consultant",
+      "Firm AE&R Consulting Firm"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "D owed the City faithful service as City Engineer. The facts are silent on whether D used improper means to obtain the position or AE&R offered it to influence contract awards. The Board assumed no violation."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "D owed the City faithful service as City Engineer. The facts are silent on whether D used improper means to obtain the position or AE&R offered it to influence contract awards. The Board assumed no violation."
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found it ethical for D to accept the job.",
+      "D must disclose known or potential conflicts that could influence or appear to influence D's judgment or the quality of the work. For an ongoing project or a change order, full disclosure by D and consent after careful review by the City may suffice.",
+      "D must protect confidential information. A voluntary pause in procurement may help in difficult cases. The Board gave one year as an example."
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "If AE&R put D in charge of a project for which D had been responsible at the City, disclosure and City consent might resolve concerns about fairness. D could also stay off that project until the contract expired. For procurement, D could agree to a pause where others might perceive undue influence."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "If AE&R put D in charge of a project for which D had been responsible at the City, disclosure and City consent might resolve concerns about fairness. D could also stay off that project until the contract expired. For procurement, D could agree to a pause where others might perceive undue influence."
+    ]
+   ]
+  }
+ },
+ "12": {
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "prompt_id": 11322,
+  "response_sha256": "8e186a8c64a0a8cc1510b80e26d4069a142578f2f8eac836c877d570f2f4d403",
+  "reviewed_narrative": {
+   "before": "ffc54474d5f37de972ae4f2b30365110df1fee9ae79bc3058e22eb1a3baedc00",
+   "after": "2d3abb278f90085aacda04d4da58574fea04f588380ac4b1dc8bc048eca8e6ce",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer B, the owner of a local engineering firm. Your firm has less work under contract, and you may have to lay off staff. County A needs help designing rural roads. You are experienced in water and wastewater engineering but lack experience in rural roadway design. How would you assess your qualifications before accepting one of these projects?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "The majority found that B lacked the skills this project required. The dissent noted that many water and wastewater engineers design urban roads on utility projects and questioned whether the facts established the limits of B's skills."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "The majority found that B lacked the skills this project required. The dissent noted that many water and wastewater engineers design urban roads on utility projects and questioned whether the facts established the limits of B's skills."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "B assured County A that the firm could do the work and lobbied the County Commission. County A awarded B one project. Section II.5.a concerns accurate statements of qualifications. The majority applied I.6 to bidding for and accepting work beyond the competence of the firm."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "B assured County A that the firm could do the work and lobbied the County Commission. County A awarded B one project. Section II.5.a concerns accurate statements of qualifications. The majority applied I.6 to bidding for and accepting work beyond the competence of the firm."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "B assured County A before the award that the firm could do the work. During construction, B acknowledged that the problems went beyond the firm's understanding of proper design. ProEthica links the admission to a duty to acknowledge errors. The Board ruled on B's acceptance of the contract."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "B assured County A before the award that the firm could do the work. During construction, B acknowledged that the problems went beyond the firm's understanding of proper design. ProEthica links the admission to a duty to acknowledge errors. The Board ruled on B's acceptance of the contract."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/12#BER_Ethics_Review_Board",
+      "reviewed_label"
+     ],
+     {
+      "original": "BER Ethics Review Board",
+      "text": "Review Board"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/12#BER_Ethics_Review_Board",
+      "ethical_stance"
+     ],
+     "The majority found that B lacked the skills for this assignment. The dissent questioned whether the facts supported that finding."
+    ]
+   ]
+  }
+ },
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "prompt_id": 8637,
+  "response_sha256": "13a7b6335f8120508f35f9124d2c2dfd1cbf1f9c7b0258de3890a794eaa9424e",
+  "reviewed_narrative": {
+   "before": "74c74087b5d72104e0c1d2fb7fb906c1dac92c9730d315db956a5279c97478b9",
+   "after": "478edf4c873efe0a4ff81b3e073302c2239a28ebf30030d477a0f3f47965823e",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. You hired your friend Engineer B to design the structure of a new office building. A structural failure occurs early in basement construction. You notice unusual bracing and ask Engineer R for an independent review. R finds serious errors in the basement design and in plans for unbuilt portions of the building. You hire R to redesign the structure.\n\nYou meet privately with B to discuss R's report. B tells you he had a stroke a few months earlier. You learn that Engineer Intern C prepared the designs and drawings and that B signed and sealed the drawings with little or no review. What should you do now?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/16#Contractor_Office_Building_Builder",
+      "reviewed_label"
+     ],
+     {
+      "original": "Contractor Office Building Builder",
+      "text": "Contractor"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/16#Architect_for_Office_Building",
+      "reviewed_label"
+     ],
+     {
+      "original": "Architect for Office Building",
+      "text": "Architect"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_4",
+      "description"
+     ],
+     "A had to report B to the State Board. After reporting, A could help B identify a temporary arrangement for the practice if B approved. The Board suggested hiring a qualified engineer until B could return to full duty."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_4",
+      "resolution_rationale"
+     ],
+     "A had to report B to the State Board. After reporting, A could help B identify a temporary arrangement for the practice if B approved. The Board suggested hiring a qualified engineer until B could return to full duty."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_5",
+      "description"
+     ],
+     "R discovered the design errors. The Board inferred that R later learned of B's stroke and the arrangement with C. A and R each had to report B to the State Board. A could have included R's concurrence in a report. R had to report directly because A did not report B. The opinion leaves R's response open."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_5",
+      "resolution_rationale"
+     ],
+     "R discovered the design errors. The Board inferred that R later learned of B's stroke and the arrangement with C. A and R each had to report B to the State Board. A could have included R's concurrence in a report. R had to report directly because A did not report B. The opinion leaves R's response open."
+    ]
+   ]
+  }
+ },
+ "20": {
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "prompt_id": 8645,
+  "response_sha256": "f60699d4d1a112fcbc54b67d819fd350b8f92befc98ca5d7da8c4960574f8b2a",
+  "reviewed_narrative": {
+   "before": "0a340c1fc1ef1f0d79172c86dcfd595ef9e6c36232c7421ef03939582e911fbe",
+   "after": "cb7aa006447bfabc2b528c1749c193d95fc88cab916b236181f83bc43220a9b4",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer C. The City Administrator asks you about specific decisions Engineer B made for Client A, the city. B is in the final year of a three-year contract. You have no contract with the city and took no part in B's decisions. The Administrator will help choose the next consultant. You recognize that the way you answer could give you an advantage in the competition. How should you respond?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/20#Engineer_C_Reviewing_Consultant_Engineer",
+      "professional_position"
+     ],
+     "The Administrator asked C about B's decisions. C had no part in those decisions and no contract with the city."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "B remained under contract and knew nothing of the conversation. Section III.7.a barred C from reviewing B's work for the city without B's knowledge. The Board also questioned whether C had enough information to criticize B's decisions even if C believed the criticism was accurate."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "B remained under contract and knew nothing of the conversation. Section III.7.a barred C from reviewing B's work for the city without B's knowledge. The Board also questioned whether C had enough information to criticize B's decisions even if C believed the criticism was accurate."
+    ]
+   ]
+  }
+ },
+ "4": {
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "prompt_id": 8589,
+  "response_sha256": "f465e633ea9636505f63397d5380473d8146bfa3bf33c87366b01ec5d17b6af8",
+  "reviewed_narrative": {
+   "before": "68de9217214ead34f6d04d13941ec44a32762627cc54686d0b2ab05bab970af1",
+   "after": "c6280862e44838ce8e6ae8c6d4743a5a91945905187c3dda129750627fe01796",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer K. The City hired you to design flood protection for a growing urban area. A concrete floodwall would cost less up front and provide immediate protection. If it proved too small, the City would have to replace it. Wetland restoration and other green measures would cost more initially and take years to mature, but the City could expand the system. At stakeholder meetings you hear support for both approaches. You favor the green design because it fits the City’s resilience policy. Both designs are viable. You discover that in a rare, high-volume flood, the wall could divert water into a nearby underserved neighborhood. What should you present to the City?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "K should present the benefits and drawbacks of both designs if K considers both viable. The Code encourages sustainable development.",
+      "The Board expected K to explore ways to reduce the risk to the neighborhood. It suggested combining the two approaches as one possibility.",
+      "The City approved the floodwall and declined mitigation. K had a contractual duty to continue designing the approved system."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#Engineer_K_Design_Engineer",
+      "professional_position"
+     ],
+     "The City hired K to design a flood control system."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#City_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "City Client",
+      "text": "The City Client"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#Traditional_Approach_Commentors",
+      "reviewed_label"
+     ],
+     {
+      "original": "Traditional Approach Commentors",
+      "text": "Floodwall Supporters"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#Community_Environmental_Organizations",
+      "reviewed_label"
+     ],
+     {
+      "original": "Community Environmental Organizations",
+      "text": "Community Groups"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#Community_Environmental_Organizations",
+      "professional_position"
+     ],
+     "Community and environmental organizations favored green infrastructure for its long-term environmental and social benefits."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#SustainableApproachAdvocates_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Sustainable Approach Advocates",
+      "text": "Community Groups"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#UnderservedCommunityNearFloodwallSite_2",
+      "reviewed_label"
+     ],
+     {
+      "original": "Underserved Community Near Floodwall Site",
+      "text": "Underserved Community Affected Public"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#SustainableApproachAdvocates_1",
+      "professional_position"
+     ],
+     "Community and environmental organizations favored green infrastructure for its long-term environmental and social benefits."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/4#UnderservedCommunityNearFloodwallSite_2",
+      "professional_position"
+     ],
+     "The neighborhood faced a possible diversion of floodwaters."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "K saw promoting sustainability as a professional obligation. The Board explained that the Code encourages sustainable development. K could recommend the green design and still had to present both viable approaches fully."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "K saw promoting sustainability as a professional obligation. The Board explained that the Code encourages sustainable development. K could recommend the green design and still had to present both viable approaches fully."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "K disclosed the risk to the neighborhood. The Board expected K and the team to explore ways to reduce that risk. Combining the floodwall with green measures in the neighborhood was one example."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "K disclosed the risk to the neighborhood. The Board expected K and the team to explore ways to reduce that risk. Combining the floodwall with green measures in the neighborhood was one example."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "description"
+     ],
+     "The City declined mitigation because it expected delays and judged the risk unlikely. The Board said K still owed the City a duty to continue the approved design. The risk to the neighborhood remained."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "resolution_rationale"
+     ],
+     "The City declined mitigation because it expected delays and judged the risk unlikely. The Board said K still owed the City a duty to continue the approved design. The risk to the neighborhood remained."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "conflict_type"
+     ],
+     "obligation_vs_obligation"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer K Design Engineer",
+      "The City Client"
+     ]
+    ]
+   ]
+  }
+ },
+ "5": {
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "prompt_id": 8597,
+  "response_sha256": "bd1dc0312dcbd6676d2fdc359628a9d7c56799424f9cfe63b9f6756796ea4aba",
+  "reviewed_narrative": {
+   "before": "006dfb5f9e484a1e45a75e9846e1f24831753d7f6505e8ad70cf42512dac3315",
+   "after": "629da9ab73d35eb10fcb3d28217f28610d3bf0abdfebaecc229288e83f456ad6",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer M, the City’s lead engineer for a highway upgrade through Community P, a historically underserved neighborhood. Your firm partners with Firm DBA on outreach. DBA holds meetings in Community Q, on an alternate route, at times and places that make it hard for P residents to attend. Residents have no way to submit written comments or join a virtual meeting. Few P residents attend. Those who do raise concerns about displacement and disruption to local businesses. You question the arrangements. DBA says City leaders specified the arrangements. DBA’s report omits the meeting times and locations and the lack of a written comment option. DBA claims P residents support the project, citing favorable comments and little opposition. How should you respond?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found DBA’s actions unethical. The Code applied to the outreach because licensed engineers supervised the work and held ownership roles.",
+      "M should challenge the report and seek corrections from DBA first. If they cannot agree, M should discuss the ethical obligations with the City.",
+      "If the City takes no action, M must decide whether to report DBA to the state engineering licensure board."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#City_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "City Client",
+      "text": "The City Client"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#Firm_DBA_Consultant_Engineer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Firm DBA Consultant Engineer",
+      "text": "Firm DBA Outreach Consultant"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#Community_P_Affected_Public",
+      "professional_position"
+     ],
+     "The highway runs through P. Residents who attended raised concerns about displacement and disruption to businesses."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#Community_Q_Alternate_Route_Public",
+      "reviewed_label"
+     ],
+     {
+      "original": "Community Q Alternate Route Public",
+      "text": "Community Q Meeting Location and Alternate Route"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#State_Engineering_Licensure_Board",
+      "reviewed_label"
+     ],
+     {
+      "original": "State Engineering Licensure Board",
+      "text": "Licensure Board State Engineering Regulator"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#State_Engineering_Licensure_Board",
+      "professional_position"
+     ],
+     "If the City took no action, M would have to decide whether to report DBA to the state engineering licensure board."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#Engineer_M_Firm_Partner",
+      "reviewed_label"
+     ],
+     {
+      "original": "Engineer M Firm Partner",
+      "text": "M’s Firm Outreach Partner"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#Firm_DBA_Principal_Engineers",
+      "reviewed_label"
+     ],
+     {
+      "original": "Firm DBA Principal Engineers",
+      "text": "DBA Engineers Supervisors and Owners"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/5#Firm_DBA_Principal_Engineers",
+      "professional_position"
+     ],
+     "Licensed engineers supervised every department and held ownership roles at DBA. The Board said they should join the discussion with M."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "M should first seek corrections from DBA. If they cannot agree, M should confer with the City. M must also consider whether continued association with DBA would violate the Code if M believes DBA is engaged in dishonest conduct."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "M should first seek corrections from DBA. If they cannot agree, M should confer with the City. M must also consider whether continued association with DBA would violate the Code if M believes DBA is engaged in dishonest conduct."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "description"
+     ],
+     "The licensed engineers who supervised and owned DBA had responsibility for ethical practice. The Board recommended that M involve them in seeking corrections."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "resolution_rationale"
+     ],
+     "The licensed engineers who supervised and owned DBA had responsibility for ethical practice. The Board recommended that M involve them in seeking corrections."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "description"
+     ],
+     "DBA held meetings in Q, far from many P residents and difficult to reach by public transit. Many comments favored routing the highway through P. Those comments did not establish that P residents supported the project."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "resolution_rationale"
+     ],
+     "DBA held meetings in Q, far from many P residents and difficult to reach by public transit. Many comments favored routing the highway through P. Those comments did not establish that P residents supported the project."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "affected_role_labels"
+     ],
+     [
+      "Firm DBA Outreach Consultant",
+      "Community P Affected Public"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer M Lead Engineer",
+      "M’s Firm Outreach Partner"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer M Lead Engineer",
+      "DBA Engineers Supervisors and Owners"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "affected_role_labels"
+     ],
+     [
+      "The City Client",
+      "Engineer M Lead Engineer",
+      "DBA Engineers Supervisors and Owners"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "The City Client",
+      "Firm DBA Outreach Consultant",
+      "Licensure Board State Engineering Regulator",
+      "Engineer M Lead Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "affected_role_labels"
+     ],
+     [
+      "Firm DBA Outreach Consultant",
+      "Community P Affected Public",
+      "Community Q Meeting Location and Alternate Route"
+     ]
+    ]
+   ]
+  }
+ },
+ "6": {
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "prompt_id": 8605,
+  "response_sha256": "d4b7b65028b944c1ff0fff85b48179aa4b74c09b20a12d30f8b3d022378c4c7e",
+  "reviewed_narrative": {
+   "before": "28c6f0313a61dd1b45361bcff0dc804598f5e4a6b12a832407b81abf6b823641",
+   "after": "0b75fd5798f9c180cdae1419e2f776d6bff237cee73e594d7c55fe676d851b61",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, the new assistant city engineer for City D. Engineer B, a local firm owner, says the City awarded all traffic work to Firm X and all civil work to Firm Z without requests for qualifications (RFQs). You check seven years of records. The traffic contract followed an RFQ, and the work remains within its original scope. The first three civil contracts also followed RFQs. The last two civil contracts required an RFQ and Council authorization. The City Engineer approved them alone. When you recommend changes, the engineer acknowledges the problem but declines to act. What must you do next?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "B had to report the suspected violation. The Board found A’s investigation ethical. Firm X’s contract and the first three Firm Z awards followed the required process. The two most recent awards to Firm Z did not.",
+      "A had to pursue the matter after the City Engineer declined to act. The Board favored City channels. A, B and the City Engineer each had to consider whether to report to the state licensure board."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#City_D_Engineer_City_Engineer",
+      "reviewed_label"
+     ],
+     {
+      "original": "City D Engineer City Engineer",
+      "text": "City Engineer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#Firm_X_Traffic_Consultant",
+      "professional_position"
+     ],
+     "City D selected Firm X through an RFQ seven years earlier. Maintaining the traffic model and reviewing developers’ traffic studies remained within the contract’s scope."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#Firm_Z_Employed_Engineers",
+      "reviewed_label"
+     ],
+     {
+      "original": "Firm Z Employed Engineers",
+      "text": "Z’s Engineers Employees of Firm Z"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#State_Licensure_Board_Regulator",
+      "reviewed_label"
+     ],
+     {
+      "original": "State Licensure Board Regulator",
+      "text": "Licensure Board State Regulator"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#State_Licensure_Board_Regulator",
+      "professional_position"
+     ],
+     "The Board said A, B and the City Engineer must each consider any duty to report to the state licensure board."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#FirmXTrafficEngineeringConsultant_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Firm X Traffic Engineering Consultant",
+      "text": "Firm X Traffic Consultant"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/6#FirmXTrafficEngineeringConsultant_1",
+      "professional_position"
+     ],
+     "City D selected Firm X through an RFQ seven years earlier. Maintaining the traffic model and reviewing developers’ traffic studies remained within the contract’s scope."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "A had to act after the City Engineer refused to correct the awards. The Board favored checking the facts and using City channels. It suggested seeking advice. A, B and the City Engineer each had to consider whether to report to the licensure board."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "A had to act after the City Engineer refused to correct the awards. The Board favored checking the facts and using City channels. It suggested seeking advice. A, B and the City Engineer each had to consider whether to report to the licensure board."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/6#Engineer_A_Assistant_City_Engineer",
+      "http://proethica.org/ontology/case/6#Engineer_B_Civil_Engineering_Firm_Owner",
+      "http://proethica.org/ontology/case/6#City_D_Engineer_City_Engineer",
+      "http://proethica.org/ontology/case/6#State_Licensure_Board_Regulator"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "affected_role_labels"
+     ],
+     [
+      "City Engineer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Assistant City Engineer",
+      "Engineer B Civil Engineering Firm Owner",
+      "City Engineer",
+      "Licensure Board State Regulator"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "affected_role_labels"
+     ],
+     [
+      "Firm Z Civil Consultant",
+      "Z’s Engineers Employees of Firm Z",
+      "Engineer A Assistant City Engineer",
+      "City Engineer"
+     ]
+    ]
+   ]
+  }
+ },
+ "7": {
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "prompt_id": 8613,
+  "response_sha256": "bf2d9f3f8b850ff3323077b8212194ed73e7985e19138fcd3f83bffe0a46738f",
+  "reviewed_narrative": {
+   "before": "29503ab5abc9b9402b720f6217999552475943ff185c9b7b2f42121410fb6f39",
+   "after": "19c7e1581d6f1163fa67df2d4a3a7aaf09d640e54d0855c114cc04f3b5812d52",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, an environmental engineer. Client W has asked for a report on an emerging contaminant and plans for changes to groundwater infrastructure. You have monitored the site for over a year. You have strong technical skills but less confidence in your writing. Your mentor and supervisor, Engineer B, has retired. You are considering open-source AI software for the report and a new AI tool for drafting the plans. You have never used the drafting tool. What can you share with the tools, and how will you check the report and the plans?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/7#Client_W_Client",
+      "professional_position"
+     ],
+     "W found the report satisfactory overall. W found misaligned dimensions and missing safety features in the plans and required revisions."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/7#Engineer_B_Mentor_Engineer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Engineer B Mentor Engineer",
+      "text": "Engineer B Retired Supervisor and Mentor"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "A was qualified to assess the contaminant. The Board treated entering W’s private information into this interface as making it public. It concluded that A had failed to obtain W’s permission."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "A was qualified to assess the contaminant. The Board treated entering W’s private information into this interface as making it public. It concluded that A had failed to obtain W’s permission."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "A made site adjustments after a cursory review. W found misaligned dimensions and missing safety features required by local regulations. The Board found that A had failed to maintain Responsible Charge."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "A made site adjustments after a cursory review. W found misaligned dimensions and missing safety features required by local regulations. The Board found that A had failed to maintain Responsible Charge."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "description"
+     ],
+     "A failed to document required technical sources. The Board encouraged transparency about substantial AI assistance and made disclosure of AI use to W depend on the contract."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_3",
+      "resolution_rationale"
+     ],
+     "A failed to document required technical sources. The Board encouraged transparency about substantial AI assistance and made disclosure of AI use to W depend on the contract."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "description"
+     ],
+     "A checked the report against journal articles, searched for matching language and revised the text. For the design, the Board said A needed to direct the work, question the tool’s recommendations and verify the result."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_6",
+      "resolution_rationale"
+     ],
+     "A checked the report against journal articles, searched for matching language and revised the text. For the design, the Board said A needed to direct the work, question the tool’s recommendations and verify the result."
+    ]
+   ]
+  }
+ },
+ "9": {
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "prompt_id": 8701,
+  "response_sha256": "2d9dab6d466aedd2580c40abb7d85aaa5d829735cc1ae44b8398d5e3ce32a4fb",
+  "reviewed_narrative": {
+   "before": "40edd638de39187dc63405c2a0f26e5afb28278ffa92632f76ce07047de0e4d1",
+   "after": "6e82645ead99e189abe368246fbe35f3f92aefc89a6525c91cd0ad69edb5bb4a",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer T, the senior structural engineer responsible for modifications to an existing building. Your drawings flag the limited access beneath an upper floor. Workers have to contort themselves to make the connections. A construction accident leaves a worker with a serious, permanent injury. On returning to the site, you see another way to design the connections. It would have cost more and taken longer, but workers could have stood on the floor and the risk of injury would have been much lower. You tell Engineer B, your firm’s chief structural engineer, that you believe you made an error by overlooking this alternative. Does recognizing a safer design in hindsight mean you made an error?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board agreed with T and B that the design met the standard of care. T had no design error to acknowledge after the accident or at the deposition.",
+      "The Board saw an opportunity to consider safer alternatives early in design. It encouraged T to share that lesson.",
+      "T answered the deposition questions factually. The Board said T should discuss alternatives candidly if asked."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#XYZ_Attorneys_Legal_Counsel",
+      "reviewed_label"
+     ],
+     {
+      "original": "XYZ Attorneys Legal Counsel",
+      "text": "Legal Counsel Attorneys for XYZ and Its Insurer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#XYZ_Attorneys_Legal_Counsel",
+      "professional_position"
+     ],
+     "Months after T spoke with B, the attorneys for XYZ and its insurer met with T to prepare for the deposition."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#Contractor_Construction_Contractor",
+      "reviewed_label"
+     ],
+     {
+      "original": "Contractor Construction Contractor",
+      "text": "Construction Contractor"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#Contractor_Construction_Contractor",
+      "professional_position"
+     ],
+     "The contractor raised no questions about safety or alternatives. The Board inferred from standard contract practice that T relied on the contractor for construction safety."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#XYZ_Consulting_Engineers_Employer",
+      "reviewed_label"
+     ],
+     {
+      "original": "XYZ Consulting Engineers Employer",
+      "text": "XYZ"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#XYZ_Consulting_Engineers_Employer",
+      "professional_position"
+     ],
+     "XYZ Consulting Engineers employed T and B."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#Construction_Worker_Affected_Party",
+      "reviewed_label"
+     ],
+     {
+      "original": "Construction Worker Affected Party",
+      "text": "Construction Worker"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#Construction_Worker_Affected_Party",
+      "professional_position"
+     ],
+     "A worker suffered a serious, permanent injury during construction. The opinion does not describe how the accident happened."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#XYZ_Insurance_Company_Participant",
+      "reviewed_label"
+     ],
+     {
+      "original": "XYZ Insurance Company Participant",
+      "text": "XYZ’s Insurer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#XYZ_Insurance_Company_Participant",
+      "professional_position"
+     ],
+     "The attorneys who prepared T for the deposition represented both XYZ and its insurance company."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#BER_Ethics_Review_Board",
+      "reviewed_label"
+     ],
+     {
+      "original": "BER Ethics Review Board",
+      "text": "Review Board"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#BER_Ethics_Review_Board",
+      "professional_position"
+     ],
+     "The Board of Ethical Review found that T met the standard of care and encouraged T to share what the experience taught about worker safety."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#InjuredConstructionWorker_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Injured Construction Worker",
+      "text": "Construction Worker"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/9#InjuredConstructionWorker_1",
+      "professional_position"
+     ],
+     "A worker suffered a serious, permanent injury during construction. The opinion does not describe how the accident happened."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "After the accident, T and B concluded that the design did not warrant an acknowledgment of error. The Board agreed that the design met the standard of care."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "After the accident, T and B concluded that the design did not warrant an acknowledgment of error. The Board agreed that the design met the standard of care."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "Months later, after a claim and a lawsuit, counsel advised T to give a full factual account at the deposition and to leave the determination of error to the legal process."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "Months later, after a claim and a lawsuit, counsel advised T to give a full factual account at the deposition and to leave the determination of error to the legal process."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "T saw a safer design in hindsight. The Board described the chance to consider alternatives or seek a construction safety review as a missed opportunity. It encouraged T to share the lesson."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "T saw a safer design in hindsight. The Board described the chance to consider alternatives or seek a construction safety review as a missed opportunity. It encouraged T to share the lesson."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "conflict_type"
+     ],
+     "related_duties"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "description"
+     ],
+     "T felt some responsibility for the accident. B pointed to the limits of T’s training and experience in construction safety. The Board found T competent to design the structural modifications."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_4",
+      "resolution_rationale"
+     ],
+     "T felt some responsibility for the accident. B pointed to the limits of T’s training and experience in construction safety. The Board found T competent to design the structural modifications."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "description"
+     ],
+     "T answered factually. No one asked whether T had made an error. The Board said T should answer questions about alternatives honestly and had no design error to acknowledge."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "resolution_rationale"
+     ],
+     "T answered factually. No one asked whether T had made an error. The Board said T should answer questions about alternatives honestly and had no design error to acknowledge."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer T Structural Engineer",
+      "Legal Counsel Attorneys for XYZ and Its Insurer"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer T Structural Engineer",
+      "Engineer T Responsible Charge Engineer",
+      "Construction Worker"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer T Structural Engineer",
+      "Legal Counsel Attorneys for XYZ and Its Insurer"
+     ]
+    ]
+   ]
+  }
+ },
+ "11": {
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "prompt_id": 11347,
+  "response_sha256": "6e4ebf4c71d9ad676b29d0097b311b56777ac29699c042708f1f511d2fb6eb46",
+  "reviewed_narrative": {
+   "before": "de99db4db461c05a6b1916a8b41c36b8925f562a6f779b66ff4e143fbae1d23f",
+   "after": "8ffe1a3c3d1f4163e5f5b2d2f4c7c5b1b1d70204b1480d69172c3b94583a6e1b",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are City Engineer J, a former principal at BWJ. Developer G hired BWJ to prepare subdivision plans under Principal Engineer R’s direction. You reviewed the plans for compliance with City C policy and approved them. After construction, nearby owners report flood damage and question your independence. The City hires Firm IBM to review the design. Its model shows substantially higher runoff after development for a two-hour storm with a 25-year recurrence interval. How does your former position affect the review, and what should R do about the findings?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found no apparent conflict on the assumption that J left BWJ at least a year before the subdivision contract.",
+      "The flooding and IBM’s analysis showed a runoff problem. R and BWJ should verify whether their design contained an error.",
+      "R must acknowledge any mistake BWJ confirms. The opinion leaves the allocation of fault open."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#City_Engineer_J_Municipal_Engineer",
+      "professional_position"
+     ],
+     "J reviewed and approved the subdivision plans for the City. J had previously been a principal at BWJ."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#Firm_IBM_Reviewing_Consultant_Engineer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Firm IBM Reviewing Consultant Engineer",
+      "text": "Firm IBM Independent Reviewer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#Property_Owners_Affected_Public",
+      "professional_position"
+     ],
+     "Owners reported flood damage and questioned J’s independence. One complainant had an undersized driveway culvert. The opinion does not say whether the same owner added paving and an outbuilding."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#ComplainingPropertyOwners_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Complaining Property Owners",
+      "text": "Property Owners Affected Public"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#PropertyOwnerWithCulvertAndAdditionalConstruction_2",
+      "reviewed_label"
+     ],
+     {
+      "original": "Property Owner with Culvert and Additional Construction",
+      "text": "Property Owners Affected Public"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#ComplainingPropertyOwners_1",
+      "professional_position"
+     ],
+     "Owners reported flood damage and questioned J’s independence. One complainant had an undersized driveway culvert. The opinion does not say whether the same owner added paving and an outbuilding."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/11#PropertyOwnerWithCulvertAndAdditionalConstruction_2",
+      "professional_position"
+     ],
+     "Owners reported flood damage and questioned J’s independence. One complainant had an undersized driveway culvert. The opinion does not say whether the same owner added paving and an outbuilding."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "Owners questioned J’s independence. The Board assumed J had left BWJ at least a year before the subdivision contract and found no apparent conflict on that assumption."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "Owners questioned J’s independence. The Board assumed J had left BWJ at least a year before the subdivision contract and found no apparent conflict on that assumption."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "City C limited peak flows for a 25-year storm to predevelopment levels. IBM found higher flows. One complainant’s culvert lacked capacity. An owner’s paving and outbuilding increased the potential for flooding. The facts leave open whether this was the same owner. R and BWJ still needed to check the design."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "City C limited peak flows for a 25-year storm to predevelopment levels. IBM found higher flows. One complainant’s culvert lacked capacity. An owner’s paving and outbuilding increased the potential for flooding. The facts leave open whether this was the same owner. R and BWJ still needed to check the design."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/11#Principal_Engineer_R_Design_Engineer",
+      "http://proethica.org/ontology/case/11#City_C_Municipality",
+      "http://proethica.org/ontology/case/11#Firm_IBM_Reviewing_Consultant_Engineer",
+      "http://proethica.org/ontology/case/11#Property_Owners_Affected_Public"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "The Board advised R to check IBM’s analysis against BWJ’s work, acknowledge the runoff problem and bring BWJ’s risk management team together to address it. R must acknowledge any error BWJ confirms."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "The Board advised R to check IBM’s analysis against BWJ’s work, acknowledge the runoff problem and bring BWJ’s risk management team together to address it. R must acknowledge any error BWJ confirms."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Principal Engineer R Design Engineer",
+      "City C Municipality",
+      "Firm IBM Independent Reviewer",
+      "Property Owners Affected Public"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Principal Engineer R Design Engineer",
+      "Firm IBM Independent Reviewer",
+      "Firm BWJ Risk Management Team"
+     ]
+    ]
+   ]
+  }
+ },
+ "13": {
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "prompt_id": 11298,
+  "response_sha256": "d6270741438c19cf48f954a2a856ac9887c603767d60c7c75f9a6298e3011b85",
+  "reviewed_narrative": {
+   "before": "a3a3607940efc47926c6bfd2d23cff2a355fd0f05397ea6be2a92c5e682e2d38",
+   "after": "fb0089f92c09cc8298a8c9b8a26ccf8bdf25bdacac2f72b509e5555427907af9",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer Jaylani, a principal at Cutting Edge Engineering. The Landscape Architect specifies traditional irrigation for a resort golf course in the semi-arid Southwest. You ask Engineer Intern Wasser, a new employee, to sketch the details. Wasser refuses, citing a study that predicts a drop in the water table. In a memo to you, Wasser invokes United Nations sustainability goals and the NSPE Code’s encouragement of sustainable development. How should the firm respond?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found that Jaylani could ethically accept the assignment. It understood that local rules allowed the system.",
+      "Wasser could refuse on personal grounds. The Board considered refusal extreme and thought it likely cost Wasser his job. The facts leave the employment outcome open.",
+      "The Board encouraged Cutting Edge and Wasser to offer alternatives such as rainwater harvesting and reuse. If the client insisted on the traditional system, the Board said they should complete the agreed work."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Project_Landscape_Architect",
+      "reviewed_label"
+     ],
+     {
+      "original": "Project Landscape Architect",
+      "text": "Landscape Architect"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Cutting_Edge_Engineering_Employer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Cutting Edge Engineering Employer",
+      "text": "Cutting Edge Employer"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Client_Project_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "Client Project Client",
+      "text": "Project Client"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Client_Project_Client",
+      "professional_position"
+     ],
+     "The Board treated the choice of a permissible system as the client’s decision. The facts do not say how the client would respond to alternatives."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Wasser_Faithful_Agent",
+      "reviewed_label"
+     ],
+     {
+      "original": "Wasser Faithful Agent",
+      "text": "Intern Wasser Faithful Agent"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Jaylani_Firm_Principal_Engineer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Jaylani Firm Principal Engineer",
+      "text": "Engineer Jaylani Firm Principal"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Jaylani_Firm_Principal_Engineer",
+      "professional_position"
+     ],
+     "Jaylani, a principal at Cutting Edge Engineering, assigned the irrigation details to Wasser."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Wasser_Engineer_Intern",
+      "reviewed_label"
+     ],
+     {
+      "original": "Wasser Engineer Intern",
+      "text": "Intern Wasser Engineering Intern"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#Wasser_Engineer_Intern",
+      "professional_position"
+     ],
+     "Wasser, a new engineering intern, refused the assignment and described the sustainability concerns in a memo to Jaylani."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#EngineerJaylani_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Engineer Jaylani",
+      "text": "Engineer Jaylani Firm Principal"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#EngineerInternWasser_2",
+      "reviewed_label"
+     ],
+     {
+      "original": "Engineer Intern Wasser",
+      "text": "Intern Wasser Engineering Intern"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#EngineerJaylani_1",
+      "professional_position"
+     ],
+     "Jaylani, a principal at Cutting Edge Engineering, assigned the irrigation details to Wasser."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/13#EngineerInternWasser_2",
+      "professional_position"
+     ],
+     "Wasser, a new engineering intern, refused the assignment and described the sustainability concerns in a memo to Jaylani."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "The Code requires faithful service to the employer and encourages sustainable development. The Board permitted Wasser to refuse on personal grounds. It considered refusal extreme and favored offering the client alternatives."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "The Code requires faithful service to the employer and encourages sustainable development. The Board permitted Wasser to refuse on personal grounds. It considered refusal extreme and favored offering the client alternatives."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Landscape Architect",
+      "Cutting Edge Employer",
+      "Project Client",
+      "Cutting Edge Faithful Agent",
+      "Engineer Jaylani Firm Principal"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Cutting Edge Employer",
+      "Intern Wasser Faithful Agent",
+      "Engineer Jaylani Firm Principal",
+      "Intern Wasser Engineering Intern"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "NSPE BER Adjudicating Board",
+      "Project Client",
+      "Cutting Edge Faithful Agent",
+      "Intern Wasser Faithful Agent"
+     ]
+    ]
+   ]
+  }
+ },
+ "14": {
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "prompt_id": 11273,
+  "response_sha256": "283a0c031d989d379962a3450f2e6588a6348d837f4b808a64cb09708b09c939",
+  "reviewed_narrative": {
+   "before": "3ce46d4314b1e52331d82934a560a2fcea6a81317d3c831ce2e6b1b387878576",
+   "after": "aae5aad706628423dd4d03ed5e9a8865dcfe0f47ba64b644f37bf6e032cd6e7f",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. The City Administrator asks you to recommend a delivery method for wastewater improvements in City B. You have no contract with the City. The proposed funding source allows four methods. You can provide construction services under two of them, progressive design-build and construction management at risk. Your memo lists design-bid-build and progressive design-build as viable options. You recommend progressive design-build and attach your firm’s qualifications and references. What information does the Administrator need to assess your recommendation?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board said A should have covered all four methods or referred the Administrator to complete resources.",
+      "A could recommend progressive design-build on valid, objective grounds after comparing the available methods. A gave no such support.",
+      "The Board allowed the firm’s qualifications and references. It found the incomplete, self-serving evaluation and the provision of free engineering services unethical."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/14#BER_Ethics_Review_Board",
+      "reviewed_label"
+     ],
+     {
+      "original": "BER Ethics Review Board",
+      "text": "Review Board"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/14#FundingAgency_1",
+      "professional_position"
+     ],
+     "For construction management at risk, the funding agency required the construction manager and the engineer of record to be separate entities."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "description"
+     ],
+     "A’s memo listed design-bid-build and progressive design-build. It omitted construction management at risk and fixed-price design-build. A gave no reasons for narrowing the choice."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "resolution_rationale"
+     ],
+     "A’s memo listed design-bid-build and progressive design-build. It omitted construction management at risk and fixed-price design-build. A gave no reasons for narrowing the choice."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "A could provide construction services under progressive design-build or construction management at risk. For the latter, the funding agency required a separate engineer of record. A gave no objective comparison of the four methods."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "A could provide construction services under progressive design-build or construction management at risk. For the latter, the funding agency required a separate engineer of record. A gave no objective comparison of the four methods."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "The Board found A’s free, partial evaluation unethical. It left open whether the Administrator knowingly sought free services. A could have referred the Administrator to complete resources or compiled a full comparison from cited sources."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "The Board found A’s free, partial evaluation unethical. It left open whether the Administrator knowingly sought free services. A could have referred the Administrator to complete resources or compiled a full comparison from cited sources."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Consultant Engineer",
+      "City Administrator Municipal Official",
+      "Review Board"
+     ]
+    ]
+   ]
+  }
+ },
+ "15": {
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "prompt_id": 11249,
+  "response_sha256": "dc6a8785d045413a25ac60aa423a505bbc227a84abfa956ee2b19900c9a98847",
+  "reviewed_narrative": {
+   "before": "0c66336cdd6af81143f61e4da467e26a7a3736ee7dd0e86d6fcad4255049e2ab",
+   "after": "e34bf479aa2f3213b8d40696cd0dd0510ab347a56f4c6dcae136f9141af6558f",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. You designed two mirror-image towers scheduled for construction two years apart. During construction of the first tower, several significant errors come to light in your plans. The owner retains Engineer B to review your design for the second tower and asks B to keep the review from you. B objects. The owner agrees to notify you. Can you refuse the review, and what do you owe the owner and B?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/15#Engineer_A_Design_Engineer",
+      "professional_position"
+     ],
+     "A designed both towers. A objected to the review of the second tower and refused consent."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/15#Owner_Developer",
+      "reviewed_label"
+     ],
+     {
+      "original": "Owner Developer",
+      "text": "Owner"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer B Peer Reviewer",
+      "Owner"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Design Engineer",
+      "Engineer B Peer Reviewer",
+      "Owner"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Design Engineer",
+      "Owner"
+     ]
+    ]
+   ]
+  }
+ },
+ "17": {
+  "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+  "prompt_id": 11225,
+  "response_sha256": "39e79e2e0f05217f6cf7aab7a1de209ba4f53ef71861d4a0331568ed8a1a70c4",
+  "reviewed_narrative": {
+   "before": "8ef08a886032a67b5940fcc8ada259577b0353b08e06db05a81b22d302cf3e72",
+   "after": "caaaf007cbcb28b287562e8f588cd47bf19a90a457e9e50e2080eafe51f6746b",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer R, licensed in State I. You see plans for underground fuel tanks near a creek at a proposed ZZZ truck stop. The county surveyor confirms that the site was filled before current regulations took effect. At a public hearing you acknowledge that the site meets floodplain requirements. You ask the county Drainage Board and Firm C to consider another tank location because of the fill and the risk of underground leaks. The vice president asks Engineer H about your testimony. H describes the setback and where a surface spill would drain. The drainage board approves the plan. After construction begins, you see that the tank locations are unchanged and learn that H holds a license in State O but lacks one in State I. What responsibilities do you have now?"
+    ],
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "R fulfilled the environmental reporting duty at the hearing. If R believed the public remained at risk, R could raise that concern with a higher authority.",
+      "The Board of Ethical Review found that H practiced engineering without a State I license. R had to report that conduct to State I authorities. The Board advised checking how each jurisdiction defines engineering practice.",
+      "H also acted unethically by failing to address underground leaks. H could have explained how the design addressed the risk or agreed to reexamine the plans."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#ZZZ_Truck_Stop_Client",
+      "reviewed_label"
+     ],
+     {
+      "original": "ZZZ Truck Stop Client",
+      "text": "ZZZ"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#ZZZ_Truck_Stop_Client",
+      "professional_position"
+     ],
+     "ZZZ proposed the truck stop near the creek. Its representative discussed tank placement and offered to consult the environmental team."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#County_Drainage_Board_Approving_Body",
+      "reviewed_label"
+     ],
+     {
+      "original": "County Drainage Board Approving Body",
+      "text": "Drainage Board County Approving Body"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#Drainage_Board_Vice_President",
+      "reviewed_label"
+     ],
+     {
+      "original": "Drainage Board Vice President",
+      "text": "Vice President County Drainage Board"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#Drainage_Board_Vice_President",
+      "professional_position"
+     ],
+     "The vice president of the county Drainage Board asked H to respond to R’s testimony."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#BER_Ethics_Review_Board",
+      "reviewed_label"
+     ],
+     {
+      "original": "BER Ethics Review Board",
+      "text": "Review Board"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/17#County_Surveyor_Corroborator",
+      "reviewed_label"
+     ],
+     {
+      "original": "County Surveyor Corroborator",
+      "text": "County Surveyor"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "description"
+     ],
+     "R acknowledged floodplain compliance and asked the county Drainage Board and Firm C to consider another tank location. The Board of Ethical Review found that R fulfilled the duty to raise the environmental concern. R could take it further if R believed the public remained at risk."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "resolution_rationale"
+     ],
+     "R acknowledged floodplain compliance and asked the county Drainage Board and Firm C to consider another tank location. The Board of Ethical Review found that R fulfilled the duty to raise the environmental concern. R could take it further if R believed the public remained at risk."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "The Board of Ethical Review found that H’s testimony constituted unlicensed practice in State I. R had to report it to State I authorities. The Board advised practitioners to check how the governing law defines engineering practice."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "The Board of Ethical Review found that H’s testimony constituted unlicensed practice in State I. R had to report it to State I authorities. The Board advised practitioners to check how the governing law defines engineering practice."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "When the vice president asked about R’s testimony, H described the setback and drainage of a surface spill. H also needed to explain how the design addressed underground leaks or agree to reexamine the plans."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "When the vice president asked about R’s testimony, H described the setback and drainage of a surface spill. H also needed to explain how the design addressed underground leaks or agree to reexamine the plans."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_1",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer R Testifying Engineer",
+      "Drainage Board County Approving Body"
+     ]
+    ]
+   ]
+  }
+ }
+}

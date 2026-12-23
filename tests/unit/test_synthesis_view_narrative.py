@@ -356,3 +356,33 @@ def test_character_tension_count_matches_visible_list():
         c for c in view['grouped_main_characters'] if c['short_name'] == 'Engineer A'
     )
     assert eng_a['tension_count'] == len(eng_a['tensions']) == 2
+
+
+@pytest.mark.parametrize(
+    'position, stance, tensions, expected',
+    [
+        ('The firm employed A.', '', [], 'The firm employed A.'),
+        ('The firm employed A.', 'A opposed the change.', [], 'A opposed the change.'),
+        ('The firm employed A.', '', [{'tension': _make_tension(
+            'Duty A', 'Duty B', description='A disclosed the conflict.'
+        )}], 'A disclosed the conflict.'),
+        ('', '', [], None),
+    ],
+)
+def test_additional_character_only_expands_with_content(position, stance, tensions, expected):
+    from bs4 import BeautifulSoup
+    from flask import current_app
+
+    char = dict(short_name='Engineer A', professional_position=position,
+                ethical_stance=stance, tensions=tensions, role_suffixes=[])
+    template = current_app.jinja_env.get_template('shared/synthviews/_narrative.html')
+    html = template.render(view=dict(has_content=True, grouped_other_characters=[char]))
+    group = BeautifulSoup(html, 'html.parser').select_one('#synth-other-chars-section')
+    assert group.find('strong').get_text(strip=True) == 'Engineer A'
+    toggle = group.select_one('[data-bs-target="#synth-other-char-1"]')
+    panel = group.select_one('#synth-other-char-1')
+    if expected is None:
+        assert toggle is None and panel is None
+    else:
+        assert toggle is not None
+        assert [p.get_text(strip=True) for p in panel.find_all('p')] == [expected]

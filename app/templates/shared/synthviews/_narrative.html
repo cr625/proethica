@@ -121,23 +121,31 @@
   <div class="collapse mb-4" id="synth-other-chars-section">
     {% for char in other_chars %}
     {% set char_id = 'synth-other-char-' ~ loop.index %}
+    {% set has_details = char.ethical_stance or char.tensions or char.professional_position %}
     <div class="mb-1 border rounded bg-light p-2 small">
-      <div class="d-flex align-items-center flex-wrap gap-2" style="cursor: pointer;"
-           data-bs-toggle="collapse" data-bs-target="#{{ char_id }}" role="button" aria-expanded="false">
-        <i class="bi bi-chevron-right small text-muted tension-chevron"></i>
+      <div class="d-flex align-items-center flex-wrap gap-2"
+           {% if has_details %}style="cursor: pointer;" data-bs-toggle="collapse"
+           data-bs-target="#{{ char_id }}" role="button" aria-expanded="false"{% endif %}>
+        {% if has_details %}<i class="bi bi-chevron-right small text-muted tension-chevron"></i>{% endif %}
         <strong>{{ char.short_name }}</strong>
         {% if char.role_suffixes %}
         <span class="text-muted d-none d-md-inline">{{ char.role_suffixes|join(', ')|truncate(80) }}</span>
         {% endif %}
       </div>
+      {% if has_details %}
       <div class="collapse" id="{{ char_id }}">
         <div class="pt-2 ps-4 small">
-          {% if char.ethical_stance %}<p class="mb-1">{{ char.ethical_stance }}</p>{% endif %}
+          {% if char.ethical_stance %}
+          <p class="mb-1">{{ char.ethical_stance }}</p>
+          {% elif not char.tensions %}
+          <p class="mb-1">{{ char.professional_position }}</p>
+          {% endif %}
           {% for entry in char.tensions %}
             {{ tension_block(entry.tension, 'synth-other-tension-' ~ loop.index ~ '-' ~ char_id) }}
           {% endfor %}
         </div>
       </div>
+      {% endif %}
     </div>
     {% endfor %}
   </div>
