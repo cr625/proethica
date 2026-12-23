@@ -1,0 +1,93 @@
+{
+  "case_id": "114",
+  "ber": "63-6",
+  "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "actor": "the state power commission’s engineer",
+  "introduction": "A legislative committee wants recommendations on water supply, flood control and power generation. Your studies favor several low dams.",
+  "decisions": [
+    {
+      "title": "Testimony for the commission",
+      "context": "At the hearing the company’s engineer argues that one high dam would cost less and work better.",
+      "role": "http://proethica.org/ontology/case/114#State_Commission_Engineer_Engineering_Witness",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Studies of Low Dams",
+          "uri": "http://proethica.org/ontology/case/114#Engineering_Study_Conduct"
+        },
+        {
+          "sequence": 6,
+          "label": "Testimony for the Commission",
+          "uri": "http://proethica.org/ontology/case/114#Expert_Testimony_Presentation"
+        },
+        {
+          "sequence": 10,
+          "label": "Criticism by Both Engineers",
+          "uri": "http://proethica.org/ontology/case/114#Public_Peer_Criticism"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "a series of low dams"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you defend your recommendation?",
+      "options": [
+        "Present the low dam studies and address the competing analysis directly.",
+        "Limit your testimony to the merits of the commission’s proposal."
+      ],
+      "outcome": "The commission’s witness supported several low dams with extensive data and criticized the other analysis.",
+      "assessment": "The Board allowed conflicting opinions and criticism in the public interest provided the engineers maintained high professional standards in the hearing."
+    },
+    {
+      "title": "Testimony for the company",
+      "context": "Now take the private company engineer’s place. Your calculations favor one high dam. The commission’s witness favors several low dams.",
+      "role": "http://proethica.org/ontology/case/114#PrivatePowerCompanyEngineerEngineeringWitness_1",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Analysis of One High Dam",
+          "uri": "http://proethica.org/ontology/case/114#Engineering_Analysis_Conduct"
+        },
+        {
+          "sequence": 7,
+          "label": "Testimony for the Company",
+          "uri": "http://proethica.org/ontology/case/114#Opposing_Expert_Testimony"
+        },
+        {
+          "sequence": 10,
+          "label": "Criticism by Both Engineers",
+          "uri": "http://proethica.org/ontology/case/114#Public_Peer_Criticism"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "one high dam"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP5"
+      ],
+      "question": "How will you present your findings to the committee?",
+      "options": [
+        "Recommend one high dam and explain where you dispute the competing analysis.",
+        "Submit your data without challenging the commission’s recommendation."
+      ],
+      "outcome": "The company’s witness recommended one high dam, supplied supporting data and criticized the commission engineer’s analysis.",
+      "assessment": "The Board allowed the company’s witness the same latitude to disagree professionally. It did not decide which design was better."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "f6c4e157097b42db04644b628f383a910b58640387227882b97860e99f754982"
+}

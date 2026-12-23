@@ -1,0 +1,75 @@
+{
+  "case_id": "121",
+  "ber": "98-3",
+  "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+  "actor": "Engineer A",
+  "introduction": "You are a chemical engineer with no experience in facilities design or construction.",
+  "decisions": [
+    {
+      "title": "Expanding your services",
+      "context": "You have ordered a CD-ROM whose vendor claims its library of standard designs can help you take on unfamiliar projects, even highway design.",
+      "role": "http://proethica.org/ontology/case/121#Engineer_A_Chemical_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Solicitation Receipt",
+          "uri": "http://proethica.org/ontology/case/121#Solicitation_Receipt"
+        },
+        {
+          "sequence": 2,
+          "label": "Product Ordering",
+          "uri": "http://proethica.org/ontology/case/121#Product_Ordering"
+        },
+        {
+          "sequence": 3,
+          "label": "A Offers Facilities Design and Construction Services",
+          "uri": "http://proethica.org/ontology/case/121#Service_Offering_Commencement"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "orders the CD-ROM"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP4",
+        "DP5"
+      ],
+      "question": "What services will you offer with the library in hand?",
+      "options": [
+        "Begin offering facilities design and construction services.",
+        "Keep your services within your existing competence while you develop relevant expertise."
+      ],
+      "outcome": "A ordered the CD-ROM and began offering facilities design and construction services.",
+      "assessment": "The Board found the offer unethical on these facts. Access to the design library did not establish A’s competence in the field."
+    }
+  ],
+  "other_perspective": {
+    "title": "A possible client",
+    "context": "No client approaches A in the facts. Referral or hiring a specialist concerns a possible future engagement.",
+    "role": "http://proethica.org/ontology/case/121#Engineer_A_Facilities_Design_Provider",
+    "timeline": [
+      {
+        "sequence": 3,
+        "label": "A Offers Facilities Design and Construction Services",
+        "uri": "http://proethica.org/ontology/case/121#Service_Offering_Commencement"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "begins to offer"
+      }
+    ],
+    "links": [
+      "DP2"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "9feb7c606eec27bf5554dace0f11fc275c13443fa0ddba1083a443cb9adea203"
+}

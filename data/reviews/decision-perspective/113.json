@@ -1,0 +1,88 @@
+{
+  "case_id": "113",
+  "ber": "79-2",
+  "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+  "actor": "Engineer A",
+  "introduction": "You and Engineer B estimate that the landfill has roughly three years of capacity left. The town has found no alternative site.",
+  "decisions": [
+    {
+      "title": "A higher landfill",
+      "context": "The council wants you and B to redesign the site with higher contours under state environmental law. Environmental effects and nearby land use are part of your assignment.",
+      "role": "http://proethica.org/ontology/case/113#Engineer_A_Town_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Alternate Site Search Failure",
+          "uri": "http://proethica.org/ontology/case/113#Alternate_Site_Search_Failure"
+        },
+        {
+          "sequence": 4,
+          "label": "Higher Contour Design Request",
+          "uri": "http://proethica.org/ontology/case/113#Higher_Contour_Design_Request"
+        },
+        {
+          "sequence": 7,
+          "label": "Final Design Preparation",
+          "uri": "http://proethica.org/ontology/case/113#Final_Design_Preparation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "higher final contours"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP3",
+        "DP5"
+      ],
+      "question": "Will you work on the higher design?",
+      "options": [
+        "Evaluate the site and technical guidance with B and develop a design you can support.",
+        "Decline to design for more intensive use of the site."
+      ],
+      "outcome": "A and B developed an accepted design with minimum setbacks and maximum allowable slopes, over 100 feet higher than first proposed.",
+      "assessment": "The opinion supports participation on these facts. A and B had to exercise site-specific judgment and would have had to decline if the use would actually harm the community’s environment."
+    },
+    {
+      "title": "A resident’s challenge",
+      "context": "Now take Engineer C’s position as a local resident. You believe methane will move onto adjacent property and the design will pollute groundwater.",
+      "role": "http://proethica.org/ontology/case/113#Engineer_C_Resident_Critic",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Design Acceptance",
+          "uri": "http://proethica.org/ontology/case/113#Design_Acceptance"
+        },
+        {
+          "sequence": 9,
+          "label": "Public Criticism",
+          "uri": "http://proethica.org/ontology/case/113#Public_Criticism"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "a resident of the town"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you raise your objections?",
+      "options": [
+        "Challenge the design publicly on engineering grounds.",
+        "Discuss your concerns privately with the designers alone."
+      ],
+      "outcome": "C publicly challenged the design and questioned the engineers’ participation.",
+      "assessment": "The Board’s discussion supports professional public criticism. It allows for honest engineering disagreement and leaves the predicted harm unsettled."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "8d0f6d4aa9bcdf726c3943dd339975400a3e4a723ea5549fd58f5fc57a11dd56"
+}

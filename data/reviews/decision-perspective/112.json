@@ -1,0 +1,71 @@
+{
+  "case_id": "112",
+  "ber": "17-7",
+  "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "actor": "Engineer A",
+  "introduction": "You and other local engineers consider the proposed traffic infrastructure unsafe and inconsistent with engineering standards. State law requires an engineering study before the change.",
+  "decisions": [
+    {
+      "title": "After the council vote",
+      "context": "The city attorney raised these concerns at a public forum. The council voted to proceed with the ordinance change anyway.",
+      "role": "http://proethica.org/ontology/case/112#Engineer_A_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "City Attorney Addresses the Council",
+          "uri": "http://proethica.org/ontology/case/112#Public_Concern_Explanation"
+        },
+        {
+          "sequence": 4,
+          "label": "Council Votes to Proceed",
+          "uri": "http://proethica.org/ontology/case/112#Legislative_Vote_Decision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "voted to proceed"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP5"
+      ],
+      "question": "What will you do now that the council has heard the concerns?",
+      "options": [
+        "Rely on the city attorney’s public explanation.",
+        "Report the safety issue to the appropriate authorities, alone or with colleagues.",
+        "Concentrate solely on getting the council to reverse the vote."
+      ],
+      "outcome": "The account ends with the council vote.",
+      "assessment": "The Board required A to report further to appropriate local, state or federal authorities to protect public health, safety and welfare."
+    }
+  ],
+  "other_perspective": {
+    "title": "Possible inaction",
+    "context": "The case gives no response from an authority to a further report by A.",
+    "role": "http://proethica.org/ontology/case/112#Engineer_A_Reporting_Engineer",
+    "timeline": [
+      {
+        "sequence": 4,
+        "label": "Council Votes to Proceed",
+        "uri": "http://proethica.org/ontology/case/112#Legislative_Vote_Decision"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "city council voted"
+      }
+    ],
+    "links": [
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "2897c05832e129af3bc139376dbc4bb8e32cd1e7832eb2318bd365c67e5a98e1"
+}

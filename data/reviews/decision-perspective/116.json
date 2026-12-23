@@ -1,0 +1,70 @@
+{
+  "case_id": "116",
+  "ber": "02-11",
+  "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+  "actor": "Engineer A",
+  "introduction": "You have observed what you believe is a serious breach of the state board’s professional conduct rules by Engineer B. You neither know B personally nor compete with B.",
+  "decisions": [
+    {
+      "title": "An allegation against another engineer",
+      "context": "You can identify B and describe the circumstances to the licensing board.",
+      "role": "http://proethica.org/ontology/case/116#Engineer_A_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "A Observes a Possible Violation",
+          "uri": "http://proethica.org/ontology/case/116#Violation_Observation"
+        },
+        {
+          "sequence": 2,
+          "label": "Anonymous Complaint Submission",
+          "uri": "http://proethica.org/ontology/case/116#Anonymous_Complaint_Submission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "observes what he believes"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you report the suspected violation?",
+      "options": [
+        "Check whether the board accepts anonymous complaints and use that procedure if available.",
+        "Send a signed account of what you observed.",
+        "Withhold the complaint."
+      ],
+      "outcome": "A submitted an anonymous complaint naming B and describing the circumstances.",
+      "assessment": "The Board found an anonymous submission ethical provided the state licensure board has a procedure for accepting it. The opinion does not establish that B violated the rules."
+    }
+  ],
+  "other_perspective": {
+    "title": "Fairness to B",
+    "context": "The licensing board would have to handle the complaint. The account gives no investigation or ruling on the allegation.",
+    "role": "http://proethica.org/ontology/case/116#State_Engineering_Licensure_Board",
+    "timeline": [
+      {
+        "sequence": 2,
+        "label": "Anonymous Complaint Submission",
+        "uri": "http://proethica.org/ontology/case/116#Anonymous_Complaint_Submission"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "state engineering licensure board"
+      }
+    ],
+    "links": [
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "a8ab53a345d4dda5b7889b06fc73f36349aff4cdd48163b049b49630c0825a22"
+}

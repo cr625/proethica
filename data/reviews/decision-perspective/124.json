@@ -1,0 +1,60 @@
+{
+  "case_id": "124",
+  "ber": "65-9",
+  "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+  "actor": "a principal of a consulting engineering firm",
+  "introduction": "Your firm worked on a section of interstate highway that a proposed bypass would join.",
+  "decisions": [
+    {
+      "title": "A fourth route",
+      "context": "The highway department favors route B. A city official has raised concerns about water and recreation. You dispute the department’s estimates and favor a fourth route.",
+      "role": "http://proethica.org/ontology/case/124#Consulting_Engineer_Public_Letter_Principal",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Department Preference for Route B",
+          "uri": "http://proethica.org/ontology/case/124#Route_Preference_Announcement"
+        },
+        {
+          "sequence": 3,
+          "label": "Public Route Criticism",
+          "uri": "http://proethica.org/ontology/case/124#Public_Route_Criticism"
+        },
+        {
+          "sequence": 4,
+          "label": "Public Letter Issuance",
+          "uri": "http://proethica.org/ontology/case/124#Public_Letter_Issuance"
+        },
+        {
+          "sequence": 5,
+          "label": "Route D in the Same Letter",
+          "uri": "http://proethica.org/ontology/case/124#Alternate_Route_Proposal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "cost estimates for three possible routes"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "How will you present your analysis?",
+      "options": [
+        "Write a public letter challenging the estimates and proposing route D.",
+        "Discuss the estimates and route D privately with the department first.",
+        "Keep your analysis out of the public debate."
+      ],
+      "outcome": "The consultant’s published letter disputed the costs, identified drawbacks and proposed route D. The newspaper also quoted the official supporting D.",
+      "assessment": "The Board found public criticism and the alternative proposal ethical under the circumstances. It did not determine which route was superior."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "4eff857075c57fabea6962c5f6b97828c53827fbf6876b583954ada4d1051938"
+}

@@ -1,0 +1,73 @@
+{
+  "case_id": "120",
+  "ber": "90-6",
+  "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+  "actor": "Engineer B",
+  "introduction": "You are a registered professional engineer. Others have used a CADD system to prepare documents under your direction and control.",
+  "decisions": [
+    {
+      "title": "Documents prepared under your supervision",
+      "context": "Your team prepared the documents. You have to decide whether to take responsibility for the work under your seal.",
+      "role": "http://proethica.org/ontology/case/120#Engineer_B_Responsible_Charge_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Sign and Seal Supervised Work",
+          "uri": "http://proethica.org/ontology/case/120#Sign_and_Seal_Supervised_Work"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "direction and control"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP4",
+        "DP5"
+      ],
+      "question": "Will you sign and seal these documents?",
+      "options": [
+        "Sign and seal the work prepared under your direction and control.",
+        "Require personal preparation of the documents before signing and sealing."
+      ],
+      "outcome": "B signed and sealed the supervised work.",
+      "assessment": "The Board found B’s action ethical given B’s direction and control over the work."
+    },
+    {
+      "title": "Documents you prepared yourself",
+      "context": "Consider the parallel example as Engineer A. You personally prepared the documents using CADD.",
+      "role": "http://proethica.org/ontology/case/120#Engineer_A_Signing_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Sign and Seal Own Work",
+          "uri": "http://proethica.org/ontology/case/120#Sign_and_Seal_Own_Work"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "documents he prepared"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "How will you handle the seal on your work?",
+      "options": [
+        "Sign and seal your CADD documents.",
+        "Withhold the seal because the documents were produced with CADD."
+      ],
+      "outcome": "A signed and sealed the documents.",
+      "assessment": "The Board found it ethical for A to sign and seal documents A prepared using CADD."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "10e485bd41a82fbf0a67c22a8c97b38677cb9722f5e597a81be3ab0c6b167929"
+}

@@ -1,0 +1,79 @@
+{
+  "case_id": "117",
+  "ber": "08-8",
+  "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "actor": "Engineer C",
+  "introduction": "You are City X’s chief city engineer. Engineer B engaged Engineer A’s firm on a speculative basis to help the city obtain a federal grant.",
+  "decisions": [
+    {
+      "title": "Recognition for grant work",
+      "context": "The city won the grant and retained B to design the wastewater equipment upgrades. You want to recognize A’s contribution.",
+      "role": "http://proethica.org/ontology/case/117#Engineer_C_Chief_City_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Grant Application Success",
+          "uri": "http://proethica.org/ontology/case/117#Grant_Application_Success"
+        },
+        {
+          "sequence": 4,
+          "label": "B Is Retained to Design the Upgrades",
+          "uri": "http://proethica.org/ontology/case/117#Design_Contract_Retention"
+        },
+        {
+          "sequence": 5,
+          "label": "Verbal Selection Promise",
+          "uri": "http://proethica.org/ontology/case/117#Verbal_Selection_Promise"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "In recognition of"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "What will you offer A’s firm?",
+      "options": [
+        "Give a verbal commitment to select the firm for a future city project.",
+        "Acknowledge the grant work and leave future selection open."
+      ],
+      "outcome": "C verbally promised to select A’s firm for a future city project.",
+      "assessment": "The Board found it unethical for C to promise that future selection."
+    }
+  ],
+  "other_perspective": {
+    "title": "The consultants’ positions",
+    "context": "The case records no prior agreement about future selection, response from A or knowledge of the promise by B. The Board judged C’s promise.",
+    "role": "http://proethica.org/ontology/case/117#Engineer_A_Consultant_Engineer",
+    "timeline": [
+      {
+        "sequence": 1,
+        "label": "Speculative Retention",
+        "uri": "http://proethica.org/ontology/case/117#Speculative_Retention"
+      },
+      {
+        "sequence": 5,
+        "label": "Verbal Selection Promise",
+        "uri": "http://proethica.org/ontology/case/117#Verbal_Selection_Promise"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "verbally promises"
+      }
+    ],
+    "links": [
+      "DP2",
+      "DP3",
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "b58a99eea7db2384622561d78d39811e1fe551a19ce8d615bf850c890e96a816"
+}

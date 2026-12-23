@@ -1,0 +1,75 @@
+{
+  "case_id": "123",
+  "ber": "15-12",
+  "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+  "actor": "Engineer A",
+  "introduction": "The state hired JKL Engineering to specify a road route between two towns. The shortest workable route would save about half an hour on a two-hour trip.",
+  "decisions": [
+    {
+      "title": "The route through the farm",
+      "context": "The route requires land occupied by a historic farmhouse. The owner says the family will not sell. You know the state could condemn the property.",
+      "role": "http://proethica.org/ontology/case/123#Engineer_A_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "A Estimates the Travel Time Savings",
+          "uri": "http://proethica.org/ontology/case/123#Route_Determination"
+        },
+        {
+          "sequence": 3,
+          "label": "Land Needed for the Shortest Route",
+          "uri": "http://proethica.org/ontology/case/123#Farmhouse_Impact_Discovery"
+        },
+        {
+          "sequence": 5,
+          "label": "The Family’s Position on Selling",
+          "uri": "http://proethica.org/ontology/case/123#Sale_Refusal"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "no interest in selling"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3"
+      ],
+      "question": "What advice will you give the state?",
+      "options": [
+        "Recommend the shortest route using eminent domain.",
+        "Set the route aside because the family will not sell.",
+        "Present all feasible ways to meet the travel need and address the effects on the family and farmhouse."
+      ],
+      "outcome": "A spoke with the owner. The facts end before A advises the state or the state selects a route.",
+      "assessment": "The Board required A to explain all feasible and reasonable solutions in pursuit of an amicable resolution consistent with the public interest. It specifically included moving the farmhouse to another suitable site."
+    }
+  ],
+  "other_perspective": {
+    "title": "Internal review",
+    "context": "The opinion gives the firm’s assignment and A’s duty to advise the state. It describes no separate firm review.",
+    "role": "http://proethica.org/ontology/case/123#JKL_Engineering_Provider_Firm",
+    "timeline": [
+      {
+        "sequence": 1,
+        "label": "JKL’s Contract with the State",
+        "uri": "http://proethica.org/ontology/case/123#Contract_Award"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "a contract with the state"
+      }
+    ],
+    "links": [
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "d094bf06b52d33293ed7544236173cf3fd04e6675d9d15f043edc2240075f8c4"
+}

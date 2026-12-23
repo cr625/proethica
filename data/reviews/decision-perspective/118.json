@@ -1,0 +1,109 @@
+{
+  "case_id": "118",
+  "ber": "80-1",
+  "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+  "actor": "a principal of Firm B",
+  "introduction": "The state agency has shortlisted three firms to design a highway bridge. Price is one selection factor.",
+  "decisions": [
+    {
+      "title": "A proposed award",
+      "context": "The agency plans to select Firm A at $50,000. You worry the fee leaves too little for a sound design and could increase costs or put people at risk.",
+      "role": "http://proethica.org/ontology/case/118#Firm_B_Public_Safety_Protester",
+      "timeline": [
+        {
+          "sequence": 8,
+          "label": "Price Disparity Emergence",
+          "uri": "http://proethica.org/ontology/case/118#Price_Disparity_Emergence"
+        },
+        {
+          "sequence": 9,
+          "label": "Proposed Award to Firm A",
+          "uri": "http://proethica.org/ontology/case/118#Contract_Award_Announcement"
+        },
+        {
+          "sequence": 10,
+          "label": "Protest and Hearing Request",
+          "uri": "http://proethica.org/ontology/case/118#Protest_Filing"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "announced its intention"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you raise the concern?",
+      "options": [
+        "Join C in a public protest and request a hearing on design adequacy and safety.",
+        "Ask the agency to examine the fee privately.",
+        "Let the proposed award stand without objection."
+      ],
+      "outcome": "B and C protested and requested a public hearing. The competing principals then accused one another of unethical conduct.",
+      "assessment": "The Board found the protest and request for a hearing ethical. The safety concern was a prediction about the design."
+    },
+    {
+      "title": "The fee proposal",
+      "context": "Step back to the scope meeting as a principal of Firm A. You know the project requirements and are considering a fee of $50,000.",
+      "role": "http://proethica.org/ontology/case/118#Firm_A_Principal_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Scope Meeting Held",
+          "uri": "http://proethica.org/ontology/case/118#Scope_Meeting_Held"
+        },
+        {
+          "sequence": 6,
+          "label": "Low Price Proposal Submission",
+          "uri": "http://proethica.org/ontology/case/118#Low_Price_Proposal_Submission"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "price proposals"
+        }
+      ],
+      "links": [
+        "DP1"
+      ],
+      "question": "What will you submit?",
+      "options": [
+        "Offer to design the bridge for $50,000.",
+        "Reconsider the scope and increase the proposed fee.",
+        "Withdraw from consideration."
+      ],
+      "outcome": "A submitted the $50,000 proposal.",
+      "assessment": "The Board found no ethical violation in submitting the proposal."
+    }
+  ],
+  "other_perspective": {
+    "title": "The agency’s review",
+    "context": "The opinion gives no final award, fee review or completed bridge design.",
+    "role": "http://proethica.org/ontology/case/118#State_Agency_Client",
+    "timeline": [
+      {
+        "sequence": 9,
+        "label": "Proposed Award to Firm A",
+        "uri": "http://proethica.org/ontology/case/118#Contract_Award_Announcement"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "public hearing"
+      }
+    ],
+    "links": [
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "ceca1996b186a87de368b100efc045b50a50e426e07915aec31967ee3f77daa0"
+}
