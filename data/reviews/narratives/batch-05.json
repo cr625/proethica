@@ -1,0 +1,618 @@
+{
+ "73": {
+  "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+  "prompt_id": 11102,
+  "response_sha256": "fc9b6997c3301a4c6e178c49d4d5e5b2ac5f16eaedf3289c8b868b83d3daf430",
+  "reviewed_narrative": {
+   "before": "8a2e38bfc53ec9c068da43d48d1619f4cebfd17ab42d26a74f0aff6610df6192",
+   "after": "f48123098a6f7f3dc14b1a486a978367364adf74f30ea8f6763af82b57c95d87",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. Stakeholders want to replace an aging generator with solar panels to reduce the organization’s carbon footprint. Your study shows that the panels could supply equivalent energy under normal conditions. The organization lacks funds for batteries. A utility representative tells you that utility planners foresee possible rolling outages during extreme weather. You realize that switching to solar without storage could increase that risk. What should you tell the organization’s board?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "description"
+     ],
+     "The panels would cost about as much as rebuilding the generator. The organization lacked funds for storage. A still had to explain how operating without storage could affect people who depend on reliable power."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "resolution_rationale"
+     ],
+     "The panels would cost about as much as rebuilding the generator. The organization lacked funds for storage. A still had to explain how operating without storage could affect people who depend on reliable power."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/73#Engineer_A_Employee_Engineer",
+      "http://proethica.org/ontology/case/73#Organization_Employer",
+      "http://proethica.org/ontology/case/73#Vulnerable_Public_Members"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Employee Engineer",
+      "Employer",
+      "Vulnerable Public Members"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "44fa423afa631a131588fca2614dc0e1d3bd7d4814810a21faa5de9b695c9525",
+   "after": "25db879b97c9127b6b17416b61c31ad5658f7b7e14a3eb1949414b8d145563e6"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "c32c4831f42d093e296761adef25edc05b234f80f7e10a6ac43c08615c48b678",
+    "after": "4f0f4b8e5530745f3aa531633e01ce3d1d8e57a588b250af20ec157dccba01e8",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The panels would cost about as much as rebuilding the generator. The organization lacked funds for batteries to store energy for use at night or in bad weather."
+     ]
+    ]
+   }
+  }
+ },
+ "74": {
+  "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "prompt_id": 10196,
+  "response_sha256": "fdded9e2d41f45441f2b02816d42461bb3165bb128a15392112249594a5aa180",
+  "reviewed_narrative": {
+   "before": "b26c57cab4e1fc80fb4e182b2a3fee71388f3b84db29b8d5b98ff43ac70f93ed",
+   "after": "460487d0655bb74dab6d689ab8392a401a25bf366411923301d872ba3b1a287b",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. You have experience designing structural systems in a region subject to severe weather. You design the structural system for a building there. You try to stay current but are unfamiliar with recently published design methods. Within a year of construction, severe weather causes significant structural damage. A later assessment finds that applying the new parameters would have prevented the failure. How should the Board evaluate your conduct?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "75": {
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "prompt_id": 10640,
+  "response_sha256": "c44a9eb5e8289525e93c902a88bdf0eff81bf28332f04d68942153244cdb7f71",
+  "reviewed_narrative": {
+   "before": "fca80484b0901df79291e3486c109b8e0730185eea11077791de1ffcdc28be76",
+   "after": "9e42ec95d7acec1c8ee173d618536d33a7a9e67d807b74299911db599e2865dd",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/75#Engineer_A_State_Employee",
+      "professional_position"
+     ],
+     "A’s State position involved no work opposing this or other cases."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/75#Local_Courts_Approving_Authority",
+      "professional_position"
+     ],
+     "The terms and conditions for future water use require approval by the local courts."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "bf0dbbfbe5d4f9e2ee1d63a91408761b3208da83b3c44b6a6bbc1c9ca7ecc8e2",
+   "after": "c40be9639a314a646d9bbf05bcd22b6919003784b8926a86b1ee40ae9ba6896c"
+  },
+  "toulmin": {
+   "DP3": {
+    "before": "97063d00aca959b11f0fa522a690d28520ecfced9674e6cee42895dae5c56210",
+    "after": "5c837b38c95fc27bc61f6a47111f0d25ecb3077d780d15ef0ba09f9aab91b1c0",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The duty to protect confidential information continued when A changed employers. The Board required permission from both the former firm and its client. Reporting a potential conflict to the State would leave that duty intact."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "5d5a37e74c2f9425d1decad66a53225408674feab1c00ac6967b9b2053aab78f",
+    "after": "653e754efab247cb320d0c1fff9efe0b6386890134835d72f970ddeb5d9fe176",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "A wanted to support the work in the stamped report. The State had kept A out of its case, and A’s new duties excluded opposing this and other cases."
+     ]
+    ]
+   }
+  }
+ },
+ "76": {
+  "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "prompt_id": 11053,
+  "response_sha256": "dc105dde3a26d616fbf1352450ddf3f3a77006d35d57b33d091548d11b71249a",
+  "reviewed_narrative": {
+   "before": "487c635c4f780bc74730b82579f73f3c062fbfe7a8984e0bc40b0d4d228e53e3",
+   "after": "fd689a56b0d6217bee0cfb5493ba8ebca09fe23a6d552f23190f1c9c392b25e0",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "Both engineers should formally advise the MWC that they believe an early switch would fail to protect the public. They must notify the MWC and other appropriate authorities of the danger.",
+      "Each engineer must report in writing to the state regulatory agency. They may file together regardless of the MWC’s consent or opposition.",
+      "If the MWC persists after the formal presentations, both engineers must pursue the matter further."
+     ]
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/76#MWC_Employer",
+      "reviewed_label"
+     ],
+     {
+      "original": "MWC Employer",
+      "text": "Water Commission Employer of A and Client of B"
+     }
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "description"
+     ],
+     "A and B should tell the MWC formally why they believed the early switch would fail to protect the public. If the MWC persisted after the formal presentations, both engineers had to pursue the matter further."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "resolution_rationale"
+     ],
+     "A and B should tell the MWC formally why they believed the early switch would fail to protect the public. If the MWC persisted after the formal presentations, both engineers had to pursue the matter further."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Chief Engineer",
+      "Engineer B Consulting Engineer",
+      "Water Commission Employer of A and Client of B"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "77": {
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "prompt_id": 9879,
+  "response_sha256": "ba540e0c91fd03ddb63fe15053c5e9806effcf88ab7191e82808a55939a95d01",
+  "reviewed_narrative": {
+   "before": "b9f66b918f3e6087e3d7cd58908ca0c302ab0538375323ff2de9e73bdb455731",
+   "after": "84ac0006a51ad75a8f6b46ab407b46a4e909fed5cad2b9fa4314b50459d4fcff",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "ENGCO distributes a brochure listing key staff. Some hold professional engineering licenses. The firm gives some employees without engineering degrees titles such as Engineer and Design Engineer, following the practice in federal contracts for inspection work. ENGCO wonders whether readers will overestimate the number of engineers on staff. When can the firm use those titles?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_1",
+      "affected_role_labels"
+     ],
+     [
+      "ENGCO",
+      "ENGCO Personnel Without Engineering Degrees"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_2",
+      "affected_role_labels"
+     ],
+     [
+      "ENGCO",
+      "ENGCO Personnel Without Engineering Degrees"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "f2e38fa64dd79e4756b46bd21b91e4b34db91f9424203a8c03dccdcc17bda84b",
+   "after": "98650f4126c5846df3f6f8d8712fc82e20cb424e23dd9aba070f72bdec09dba2"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "7a0b8b1c6d8b70ecbfecb3dd6dcb4a4026d931b800d3a9c7ad28b6d08c8c1a4f",
+    "after": "51ab07c1c16bec699f0de675a064c61d1435bc971e7260112f56563fd72a7412",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Readers of a sales brochure would take an engineering title as evidence of education or registration. ENGCO had to describe staff qualifications accurately even when an agency used the same title for inspection work."
+     ]
+    ]
+   },
+   "DP4": {
+    "before": "00438e02c785822778e37624dcf37b8634cc8f5fad32b03651b7281bfc0aa997",
+    "after": "6934abdaa192e78f42e85b1fb3d41a2daca0eae6a2a6076eb324cfa062d883c1",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "Some of the employees with engineering titles lacked engineering degrees. The facts leave open which of those employees had met state licensing requirements."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "Readers could reasonably take the title to indicate either engineering education or registration. The Board therefore allowed its use for a person who qualified through state licensure."
+     ]
+    ]
+   }
+  }
+ },
+ "78": {
+  "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+  "prompt_id": 10860,
+  "response_sha256": "f585580af499a38bbf5b0733cc129caadf5ed9119a7ed4192f6987cf05bb1d5f",
+  "reviewed_narrative": {
+   "before": "04b7bde8160363bb765463203a8f3fdd8ed5fd70bca2364fca1cddc0af956d8b",
+   "after": "6b3386e1ccd82863c21f901883215058f4d312def44de241db8488cc91bc17b1",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. An insurance company asks you to examine a beam after an arson fire. The construction contractor believes the beam can be reused. You find slight charring, but your calculations show that the design provides too little support. You report the defect and the possibility that other homes with the same design share it. The State Board of Professional Engineers tells you that your written report to the insurer fulfilled your professional obligation. What further steps does the NSPE Code require?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "79": {
+  "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+  "prompt_id": 10052,
+  "response_sha256": "2d38de829df37ae7ff82e41eceec9b2c9e137fdb9fa50f44f5e3e80878165531",
+  "reviewed_narrative": {
+   "before": "9ce2ac3a04b1207e3d5c3a4ef531907f792ef405e9e556c981f50ab9ca0af4f6",
+   "after": "1c7ebe52b5f55c1fa0a9eb8c9d5b061863640554bb31d57f01b5ded74b246d8c",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, director of the city building department. You must sign off on final inspection reports. You doubt anyone can make 60 adequate inspections a day under the new requirements. The Council Chairman offers to authorize hiring and asks you to support an ordinance that would let certain buildings under construction follow the older rules. How should you respond?"
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/79#CodeOfficialsDepartmentStaff_1",
+      "reviewed_label"
+     ],
+     {
+      "original": "Code Officials Department Staff",
+      "text": "Code Officials Inspection Staff"
+     }
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/79#CodeOfficialsDepartmentStaff_1",
+      "professional_position"
+     ],
+     "The code officials often faced up to 60 inspections in one day."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/79#City_Employer",
+      "http://proethica.org/ontology/case/79#Engineer_A_Building_Department_Director",
+      "http://proethica.org/ontology/case/79#Code_Officials_Inspection_Staff"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_3",
+      "affected_role_labels"
+     ],
+     [
+      "The City",
+      "Engineer A Building Department Director",
+      "Code Officials Inspection Staff"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "82": {
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "prompt_id": 9006,
+  "response_sha256": "c112ac298682a04201f2d27808d8d98493f9eae2e5a2e80594277abd1a462be5",
+  "reviewed_narrative": {
+   "before": "a0310138688e1ca7e118aa1f65411690cd5ed1e86319768c2cde74e7939b505c",
+   "after": "c26999c6a3600723152db1a9e2767e3a673ed881125508cbd2a51e39fdcddb0c",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A at XYZ Manufacturing Company. You believe better engineering could make consumer products more durable and efficient. You join a group of engineers from several firms to form the Citizens Committee for Quality Products. You speak in favor of minimum standards without singling out any company’s products. Your supervisor, Engineer B, threatens dismissal if you continue. How did the Code in effect at the time apply to each of you?"
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ]
+ },
+ "83": {
+  "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+  "prompt_id": 10393,
+  "response_sha256": "d89e4119a75b2b5fb6247ee888a9965d118e110bfd8246609019b6e2976aa33f",
+  "reviewed_narrative": {
+   "before": "7a7cac2ca94dcb61f8916a55fad59b016ed6d810cad4cbe0a88fbd0de0ee9334",
+   "after": "f7941337c5d1563349e5c60055fec4aee20999c50a0997630628d4c31502f3aa",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A, a principal in an environmental engineering firm. A developer asks you to assess property next to protected wetlands. Your firm’s biologist believes the proposed condominium could harm a bird species there. Federal and state regulators classify the species as threatened. You mention the concern to the developer but leave it out of the report intended for the public authority. What should you have reported and told the developer?"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "Engineer A Environmental Engineer",
+      "NSPE"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "926dec051f57c888736065100278757f5ffc94245e4e8dfb723f7ea8e8eb715f",
+   "after": "170ba04a4fe00406a99869bc55bb2a44b624debeb10f40211debde328b6ba282"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "894184e24af5336b6ca985dc833243df7e336d51c3e51d6e96159ceb51951b73",
+    "after": "327146c01393d2fa5821d05bca1ec69fff9be98f406d0521c8985bc6d3d28f64",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "A should have included the concern in the report and told the developer about that inclusion."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "A mentioned the risk to the developer orally but omitted it from the written report intended for the public authority."
+     ]
+    ]
+   }
+  }
+ },
+ "84": {
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "prompt_id": 9559,
+  "response_sha256": "237eb5be1f1215f28ac78efa82eb7a44ecf3fa1a5b6bb834e69a4a518b70f7f4",
+  "reviewed_narrative": {
+   "before": "5574a11ca9fce81a12d1bc39bd230c11efc52b744b651cbc3e51652edcb2e162",
+   "after": "5acf335ffab10e3501253f796a8ead00a466f3ca1c15bb936adbc3c33e8e0e08",
+   "changes": [
+    [
+     [
+      "opening_context"
+     ],
+     "You are Engineer A. A client plans to sell an occupied apartment building as is and asks for a confidential structural report. Your tests show that the structure is sound. The client tells you in confidence about electrical and mechanical code violations. You warn the client about the risk to occupants and briefly mention the conversation in the report. Does the confidentiality agreement justify withholding notice from public authorities?"
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "description"
+     ],
+     "The client disclosed the violations in confidence. Section II.1.c allows disclosures the Code requires. Reading it with Section II.1.a, the Board found that A had to report the danger to the appropriate authorities."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "resolution_rationale"
+     ],
+     "The client disclosed the violations in confidence. Section II.1.c allows disclosures the Code requires. Reading it with Section II.1.a, the Board found that A had to report the danger to the appropriate authorities."
+    ],
+    [
+     [
+      "conflicts",
+      "conflict_2",
+      "conflict_type"
+     ],
+     "obligation_vs_obligation"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "description"
+     ],
+     "A owed the client loyalty and had agreed to keep the structural report confidential. The Board gave priority to protecting the occupants and required notice of the violations."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "resolution_rationale"
+     ],
+     "A owed the client loyalty and had agreed to keep the structural report confidential. The Board gave priority to protecting the occupants and required notice of the violations."
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "conflict_type"
+     ],
+     "obligation_vs_obligation"
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_uris"
+     ],
+     [
+      "http://proethica.org/ontology/case/84#Appropriate_Authority",
+      "http://proethica.org/ontology/case/84#Engineer_A_Structural_Inspection_Engineer",
+      "http://proethica.org/ontology/case/84#Client_Apartment_Building_Seller",
+      "http://proethica.org/ontology/case/84#Building_Occupants"
+     ]
+    ],
+    [
+     [
+      "conflicts",
+      "tension_5",
+      "affected_role_labels"
+     ],
+     [
+      "Appropriate Authority",
+      "Engineer A Structural Inspection Engineer",
+      "Building Seller",
+      "Building Occupants"
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "d6ea9a930dc14f2ee746dfa8c2e86889c8e248ba9572b6b91d6b8ddc13ba1a5c",
+   "after": "5236c8dbe8dce1a24949889e08b60cd532129a91529fc1898ec736fc6ec221bb"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "621d32c096c40eb76ba05d4b459295fdb1f6ef50d548b76e78777581b7ed6d06",
+    "after": "ce3c53a38eed4397b4fc1b55c74350267abe23568acf2038c9f63c8b7b4dc9f1",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The client told A in confidence about electrical and mechanical violations and planned no repairs before the sale. A recognized that the violations could injure occupants."
+     ]
+    ]
+   },
+   "DP5": {
+    "before": "c5fc82601b6e57fbe34e994c757472cd1178550b693043ff2e59a430ff378f93",
+    "after": "1bed84190371c33577029eb8d97bc1cdeff028fc8af2f903558c22491c85a1ab",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The structural tests answered a different question from the one the client’s disclosure raised. The Board held that A’s duty to protect occupants required reporting the danger A recognized, even though the assignment concerned the structure."
+     ]
+    ]
+   }
+  }
+ }
+}
