@@ -1,0 +1,429 @@
+{
+ "9": {
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "prompt_id": 8701,
+  "response_sha256": "2d9dab6d466aedd2580c40abb7d85aaa5d829735cc1ae44b8398d5e3ce32a4fb",
+  "reviewed_narrative": {
+   "before": "6e82645ead99e189abe368246fbe35f3f92aefc89a6525c91cd0ad69edb5bb4a",
+   "after": "6e82645ead99e189abe368246fbe35f3f92aefc89a6525c91cd0ad69edb5bb4a",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "1e12aabdec3ca06d960ff7ba88745ce24fb74236765a72a16bf88a9a2ef6f683",
+   "after": "29a6622cde8b922549300b033444a335ed72468b1285ae6d2256f49a4e1c6982"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "711f7b04c0f7842709d72a4ae59532358702fc02f6f27af126f70a6b4a5bb200",
+    "after": "3c406b19b3d6463b47b16c867d76086e2b42a0dee4e668594eb6365ae89a30a2",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "After the accident T recognized a safer approach and raised the possibility of an error with B. They considered the scope of the assignment, the access warning on the drawings and the contractor’s lack of questions before deciding that no acknowledgment was warranted."
+     ]
+    ]
+   }
+  }
+ },
+ "10": {
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "prompt_id": 8629,
+  "response_sha256": "a2a6dd3b6313cace223451b8ff9675dac8712e665eeee8739911792e9d26df50",
+  "reviewed_narrative": {
+   "before": "ce0a8c51052cb182b1fc70992a4171f4c9b86446fa19c6f5327cd836b3ee0841",
+   "after": "ce0a8c51052cb182b1fc70992a4171f4c9b86446fa19c6f5327cd836b3ee0841",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "74f89766302fde36ab21549a8d70362e6f67317797085059528135ae848e29f7",
+   "after": "cbf738aa47dcb27b235be2e3a231d325cba97c9c2dfa5e2838d5a2ab6b8fb373"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "61ef1350669a87dc8a47f6a88649165ba6b26ced24d835ecdeb0a4c0f52439c5",
+    "after": "e70f363eb77edf84ebe85a986fe81632fa855dc5d7a8aade06c11d5244d064be",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board recognized D’s freedom to change employers in the absence of a contractual restriction. It assumed no improper inducement because the facts were silent on that issue. D’s duties concerning particular City projects remained in effect."
+     ]
+    ]
+   }
+  }
+ },
+ "11": {
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "prompt_id": 11347,
+  "response_sha256": "6e4ebf4c71d9ad676b29d0097b311b56777ac29699c042708f1f511d2fb6eb46",
+  "reviewed_narrative": {
+   "before": "8ffe1a3c3d1f4163e5f5b2d2f4c7c5b1b1d70204b1480d69172c3b94583a6e1b",
+   "after": "8ffe1a3c3d1f4163e5f5b2d2f4c7c5b1b1d70204b1480d69172c3b94583a6e1b",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "3d2439ebbfb1b79d049be56f56508682c35dfe6372718c0ec2760650375018a3",
+   "after": "96e34157df5c1fd174e60dd3dace88deb9f6320bcb01acc74d8c806c692e79c8"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "74f59d8d40de4bcf751bffb96a394c1502da91d446f55053277cfed812de86aa",
+    "after": "c0f911a91af82171ed16472406f5148b4640047ffcaa1bf41ac587558184351e",
+    "changes": [
+     [
+      [
+       "claim"
+      ],
+      "J could review and approve the plans without an apparent conflict of interest."
+     ],
+     [
+      [
+       "data_summary"
+      ],
+      "J had been a principal at BWJ. The owners questioned J’s impartiality. The opinion gives no departure date, so the Board assumed J had left BWJ at least a year before the subdivision work went under contract."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board distinguished J’s earlier employment from a change of employers during the same project, as in Case 14-8. On the timing it assumed, J’s former position alone did not establish divided loyalties."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "The Board cautioned that a move within the previous year could raise ethical questions. It did not impose a one-year prohibition."
+     ]
+    ]
+   }
+  }
+ },
+ "12": {
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "prompt_id": 11322,
+  "response_sha256": "8e186a8c64a0a8cc1510b80e26d4069a142578f2f8eac836c877d570f2f4d403",
+  "reviewed_narrative": {
+   "before": "2d3abb278f90085aacda04d4da58574fea04f588380ac4b1dc8bc048eca8e6ce",
+   "after": "dae0fd913aa48545bcccebf66c973a15c2bb8e5d09471dc4c74727c6fdd72aac",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/12#BER_Ethics_Review_Board",
+      "professional_position"
+     ],
+     "The Board considered whether B could ethically accept County A’s rural roadway design contract."
+    ],
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/12#BER_Ethics_Review_Board",
+      "ethical_stance"
+     ],
+     "The majority found B lacked the necessary skills. The dissent questioned how much the facts revealed about B’s qualifications."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "7339b4095c053c06065d1e238bf95665a9cd8ccd0f2e1604057f564d8d00168d",
+   "after": "da1bac0f0abb7d195136fba8a0f146baf2af2a306ee12abf94c4abf14c3aa2cc"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "18c080df574ca67e0738711ea0e65776e339ebf00ecbec4e850bedae1c3fb201",
+    "after": "96155f3784479bb58579cd17bf2692abe0b0f8a94528aea097942264410e4bf1",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "B had experience in water and wastewater engineering but none in rural roadway design. During construction, the County had to resolve quantity errors and numerous field revisions. B acknowledged that the problems exceeded the firm’s understanding of proper design."
+     ],
+     [
+      [
+       "rebuttals_summary"
+      ],
+      "The dissent noted that many water and wastewater engineers design urban roads on utility projects. It questioned whether the limited facts established what B could do."
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "8158732d2db1a46e1771dfd63a84f5893dd10f89444906dc8bd9366eb0873569",
+    "after": "4a159e827881df1ce63e8f61457f283751b8c577095db3218c4bea04cfe63c32",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "B’s admission helped explain the problems that arose during construction. The majority used that evidence to assess B’s competence when accepting the assignment and gave no separate ruling on the meeting."
+     ]
+    ]
+   }
+  }
+ },
+ "13": {
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "prompt_id": 11298,
+  "response_sha256": "d6270741438c19cf48f954a2a856ac9887c603767d60c7c75f9a6298e3011b85",
+  "reviewed_narrative": {
+   "before": "fb0089f92c09cc8298a8c9b8a26ccf8bdf25bdacac2f72b509e5555427907af9",
+   "after": "fb0089f92c09cc8298a8c9b8a26ccf8bdf25bdacac2f72b509e5555427907af9",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "eda9e7ddf5f025385943a323c6226cefb78041f44e76f27ed25223c947251a8b",
+   "after": "a0437fa810e96b2b58bd25a8cfa908158a6f146b76aa0143334afeebfa28204e"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "36dd8e29e000801ad8d9d2c7a90c764228b55d17572068fecc89ff5a09472ee1",
+    "after": "316d02fb370d4d34bd57dda569525ca4e9ff110f38d67b46c2c18833dd9e3984",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "Wasser refused the irrigation assignment, cited a study indicating that the proposed water use would lower the water table and sent Jaylani a memorandum explaining the sustainability objections."
+     ],
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Code requires faithful service and encourages sustainable development. Offering alternatives would let Wasser address the water concern and inform the client. If the client insisted on a lawful traditional system, the Board said Cutting Edge and Wasser should complete the work."
+     ],
+     [
+      [
+       "backing_provisions"
+      ],
+      [
+       "III.2.d",
+       "I.4"
+      ]
+     ]
+    ]
+   },
+   "DP3": {
+    "before": "4f99bd349edcb8e9bb401c5d42c88240feeb682bc06d7805dc1a0db6b5261965",
+    "after": "f476d04b4488ff86af436ae6257c42c5827b2dfc0800be356c9f73841697fd38",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "The Board explained how the firm could respond to the water concern by offering the client alternatives. It left the firm to decide who would review Wasser’s memorandum. Its prediction about Wasser’s job does not establish a dismissal."
+     ]
+    ]
+   }
+  },
+  "provision_labels": {
+   "DP2": {
+    "before": "740a8687add4f18c27e0f067bf8a42f564d5c3250c838cf2c7e74fa87f665273",
+    "after": "5dc87c77655c8604a3dd27e7428d4621dc28019dbf761b2c74e6c67f7f2b8f80",
+    "changes": [
+     [
+      [
+       "provision_labels"
+      ],
+      [
+       "III.2.d",
+       "I.4"
+      ]
+     ]
+    ]
+   }
+  }
+ },
+ "14": {
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "prompt_id": 11273,
+  "response_sha256": "283a0c031d989d379962a3450f2e6588a6348d837f4b808a64cb09708b09c939",
+  "reviewed_narrative": {
+   "before": "aae5aad706628423dd4d03ed5e9a8865dcfe0f47ba64b644f37bf6e032cd6e7f",
+   "after": "aae5aad706628423dd4d03ed5e9a8865dcfe0f47ba64b644f37bf6e032cd6e7f",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "757698d85e0c0cc15ec66e1ae012764df3fa7a394651b6b2d1e774d48926db17",
+   "after": "8d07bf0acbd94536fa90ca49d28a342f718413ac63ae7bd766522bb9e078fb31"
+  },
+  "toulmin": {
+   "DP1": {
+    "before": "80d2ef1f33cbc70200ad1025b40f3ccc5fed3ca10246c81945c850a672f7b9ed",
+    "after": "c64d19bf0bc316c29453b4f6ba4b7628ac1e51710352a06df1a108b6830fd28f",
+    "changes": [
+     [
+      [
+       "warrants_summary"
+      ],
+      "Section II.3.a requires relevant information. Without the advantages and disadvantages of all four approved methods, the Administrator could not tell from the memo why A favored progressive design-build."
+     ]
+    ]
+   }
+  }
+ },
+ "15": {
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "prompt_id": 11249,
+  "response_sha256": "dc6a8785d045413a25ac60aa423a505bbc227a84abfa956ee2b19900c9a98847",
+  "reviewed_narrative": {
+   "before": "e34bf479aa2f3213b8d40696cd0dd0510ab347a56f4c6dcae136f9141af6558f",
+   "after": "e34bf479aa2f3213b8d40696cd0dd0510ab347a56f4c6dcae136f9141af6558f",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "prompt_id": 8637,
+  "response_sha256": "13a7b6335f8120508f35f9124d2c2dfd1cbf1f9c7b0258de3890a794eaa9424e",
+  "reviewed_narrative": {
+   "before": "478edf4c873efe0a4ff81b3e073302c2239a28ebf30030d477a0f3f47965823e",
+   "after": "7ad02fe99b8740a68f7f29ee267e31605ea69e4391982862dea44b0b2e58cd68",
+   "changes": [
+    [
+     [
+      "key_takeaways"
+     ],
+     [
+      "The Board found that B acted unethically by continuing to practice while unable to direct or review C’s work. It also found C’s knowing participation unethical. The case attributes the basement failure to this arrangement.",
+      "A had a duty to report B to the State Board and failed to do so. After reporting and with B’s approval, A could have helped find a temporary arrangement for the practice.",
+      "R also had to report B. A’s report could have recorded R’s concurrence. The opinion does not say whether R reported B."
+     ]
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ]
+ },
+ "17": {
+  "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+  "prompt_id": 11225,
+  "response_sha256": "39e79e2e0f05217f6cf7aab7a1de209ba4f53ef71861d4a0331568ed8a1a70c4",
+  "reviewed_narrative": {
+   "before": "caaaf007cbcb28b287562e8f588cd47bf19a90a457e9e50e2080eafe51f6746b",
+   "after": "caaaf007cbcb28b287562e8f588cd47bf19a90a457e9e50e2080eafe51f6746b",
+   "changes": []
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4",
+   "DP5"
+  ],
+  "ontology_sha256": {
+   "before": "836a54aed44de34b8a224d8a3c91d5538e5234259707b19151b0b9246f266a6b",
+   "after": "3c89b3f8a93653ea6ce93997c1957f6cd80425538edb6d24c500affa58d74d6d"
+  },
+  "toulmin": {
+   "DP2": {
+    "before": "b1ed0cb105b6989ec7db522efd36c74acc7f1981f5dfd630c5b4cf64aa37b15f",
+    "after": "e9650327f45eb543d185114c04c4fc398d51cf9b49301bb5d53f02d58dcaaa96",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "H answered questions about tank setback and site grading before the Drainage Board voted. H held a license in State O and lacked a license in State I, where the hearing took place."
+     ]
+    ]
+   }
+  }
+ },
+ "20": {
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "prompt_id": 8645,
+  "response_sha256": "f60699d4d1a112fcbc54b67d819fd350b8f92befc98ca5d7da8c4960574f8b2a",
+  "reviewed_narrative": {
+   "before": "cb7aa006447bfabc2b528c1749c193d95fc88cab916b236181f83bc43220a9b4",
+   "after": "e40dbbfd4b606b3cb94d11278d0464d6f189005633b5a7506269914c6a17fa5e",
+   "changes": [
+    [
+     [
+      "character_facts",
+      "http://proethica.org/ontology/case/20#Engineer_C_Competing_Consultant_Engineer",
+      "professional_position"
+     ],
+     "C recognized that criticism of B could give C an advantage in the competition for the City’s next three-year contract."
+    ]
+   ]
+  },
+  "arguments_checked": [
+   "DP1",
+   "DP2",
+   "DP3",
+   "DP4"
+  ],
+  "ontology_sha256": {
+   "before": "ef3033139488b078bb3e13470d90b3f56ba540411ef77907f18151c2ccf01852",
+   "after": "11b688ddede4a04f041db6faea9a2a5093473cc1a66e69daee07fcd89f5b952c"
+  },
+  "toulmin": {
+   "DP4": {
+    "before": "53e2fa401fc20ac2a11186456aeb867b71d083cbc7d2c01bcec937f5a192ffda",
+    "after": "ee1dfa9e9ff15e019dcba52466558b054eea8a91f05f690f6f15b0026a81a1b7",
+    "changes": [
+     [
+      [
+       "data_summary"
+      ],
+      "The Administrator asked about specific matters B had handled for the City. C answered and criticized B’s decisions. The Board said C could have answered in general terms."
+     ]
+    ]
+   }
+  }
+ }
+}
