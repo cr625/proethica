@@ -5,7 +5,7 @@
         'provisions': 'Provisions',
         'precedents': 'Precedents',
         'questions': 'Q&C',
-        'decisionpoints': 'Decisions',
+        'decisionpoints': document.getElementById('decision-points-tab')?.dataset.viewTitle || 'Decisions',
         'timeline': 'Timeline',
         'narrative': 'Narrative'
     };
@@ -92,6 +92,9 @@
             if (!pane) return;
             var target = pane.querySelector('[data-entity-uri="' + uri + '"]');
             if (!target) return;
+
+            const details = target.closest('.case-reading details');
+            if (details) details.open = true;
 
             // Auto-expand accordion if target is inside a collapsed one
             var accordionBody = target.closest('.accordion-collapse');

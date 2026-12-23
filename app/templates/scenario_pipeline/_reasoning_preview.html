@@ -1,0 +1,47 @@
+<article class="case-reading" aria-labelledby="reasoning-heading">
+    <header>
+        <h2 id="reasoning-heading">Ethical Reasoning</h2>
+        <a href="#questions">Board Question &amp; Conclusion <i class="bi bi-arrow-right"></i></a>
+    </header>
+    {% for moment in trial.moments %}
+    {% set number = loop.index %}
+    {% for key in moment.arguments %}
+    {% set argument = trial.arguments[key] %}
+    <section class="case-argument" id="argument-{{ key }}" tabindex="-1">
+        <div class="case-attribution">
+            <a href="#narrative/{{ number }}">Decision {{ number }}</a>
+            <span>{{ argument.attribution }}</span>
+        </div>
+        <h3>{{ argument.title }}</h3>
+        <p><span class="claim-label">Claim</span>{{ argument.claim }}</p>
+        <details>
+            <summary>Toulmin Argument</summary>
+            <dl>
+                {% for field in ['grounds', 'warrant', 'backing', 'qualifier', 'rebuttal'] if argument[field] %}
+                <dt>{{ field|capitalize }}</dt>
+                <dd>{{ argument[field] }}</dd>
+                {% endfor %}
+            </dl>
+            {% if argument.note %}<p class="case-limits">{{ argument.note }}</p>{% endif %}
+            <nav aria-label="Sources for {{ argument.title }}">
+                <a href="#{{ argument.reference }}">{{ 'Code Provisions' if argument.reference == 'provisions' else 'Board Precedents' }}</a>
+                <a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ argument.duty[1]|urlencode }}"
+                   data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ argument.duty[1] }}">{{ argument.duty[0] }} <i class="bi bi-arrow-up-right"></i></a>
+            </nav>
+        </details>
+    </section>
+    {% endfor %}
+    {% endfor %}
+    {% if trial.open_issues %}
+    <details class="case-open">
+        <summary>What the Board Left Open</summary>
+        <ul>
+        {% for issue in trial.open_issues.values() %}<li>{{ issue }}</li>{% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+    <nav class="case-links" aria-label="Related views">
+        <a href="#narrative"><i class="bi bi-arrow-left"></i> Narrative &amp; Decisions</a>
+        <a href="{{ request.path }}#decision-points">Compare the Original Decision Cards</a>
+    </nav>
+</article>

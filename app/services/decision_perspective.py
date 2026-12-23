@@ -8,6 +8,38 @@ _DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "reviews" / "decisio
 log = logging.getLogger(__name__)
 
 
+def narrative_preview(perspective, conclusions):
+    """Load an opt-in reader trial only for its reviewed case and Board text."""
+    if not perspective or not conclusions:
+        return None
+    try:
+        path = _DIRECTORY.parent / "narrative" / f"{int(perspective['case_id'])}.json"
+        trial = json.loads(path.read_text(encoding="utf-8"))
+        for key in ("case_id", "ber", "source_sha256", "questions_sha256"):
+            if trial[key] != perspective[key]:
+                return None
+        digest = hashlib.sha256("\n".join(conclusions).encode()).hexdigest()
+        if trial["conclusion_sha256"] != digest:
+            return None
+        moments = trial["moments"]
+        arguments = trial["arguments"]
+        if not moments or sorted(k for item in moments for k in item["arguments"]) != sorted(arguments):
+            return None
+        groups = list(perspective["decisions"])
+        if perspective.get("other_perspective"):
+            groups.append(perspective["other_perspective"])
+        refs = [dp for arg in arguments.values() for dp in arg["analyses"]]
+        refs.extend(trial["open_issues"])
+        if sorted(refs) != sorted(dp for group in groups for dp in group["links"]):
+            return None
+        return trial
+    except FileNotFoundError:
+        return None
+    except (KeyError, AttributeError, OSError, TypeError, ValueError):
+        log.exception("Cannot load narrative preview")
+        return None
+
+
 def reviewed_perspective(case_id, decisions):
     """Leave the original view intact if a case was re-extracted or changed.
 

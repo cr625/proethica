@@ -4,11 +4,15 @@
 {% block step_title %}Full View{% endblock %}
 {% block step_header %}Step 4: Full View{% endblock %}
 {% block step_subtitle %}Entities, provisions, decisions, and narrative{% endblock %}
+{% block step_info %}{% if trial %}Case {{ trial.ber }} · Reader preview{% else %}{{ super() }}{% endif %}{% endblock %}
 
 {% block step_styles %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/ontology-labels.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/step4-review.css', v='reader-decisions') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/synthesis_views.css') }}">
+{% if trial %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/narrative_preview.css') }}">
+{% endif %}
 {% if print_mode %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/scenario_pipeline/step4_review.css') }}">
 {% endif %}
@@ -44,7 +48,7 @@
 {% endif %}
 
 <!-- Transformation Details (if available) -->
-{% if transformation_data and transformation_data.type %}
+{% if not trial and transformation_data and transformation_data.type %}
 <div class="alert alert-light border mb-4">
     <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="fw-semibold">Transformation
@@ -103,8 +107,9 @@
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="decision-points-tab" data-bs-toggle="tab" data-bs-target="#decisionpoints" type="button">
-            <i class="bi bi-signpost-split"></i> Decisions <span class="badge">{{ perspective.decisions|length if perspective else synth_views.decisions.count }}</span>
+        <button class="nav-link" id="decision-points-tab" data-bs-toggle="tab" data-bs-target="#decisionpoints" type="button"{% if trial %} title="Ethical reasoning and Toulmin arguments" data-view-title="Reasoning"{% endif %}>
+            {% if trial %}<i class="bi bi-diagram-2"></i> Reasoning <span class="badge">{{ trial.arguments|length }}</span>
+            {% else %}<i class="bi bi-signpost-split"></i> Decisions <span class="badge">{{ perspective.decisions|length if perspective else synth_views.decisions.count }}</span>{% endif %}
         </button>
     </li>
     <li class="nav-item" role="presentation">
@@ -113,8 +118,8 @@
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="narrative-tab" data-bs-toggle="tab" data-bs-target="#narrative" type="button" title="Main characters">
-            <i class="bi bi-book"></i> Narrative <span class="badge">{{ main_character_count }}</span>
+        <button class="nav-link" id="narrative-tab" data-bs-toggle="tab" data-bs-target="#narrative" type="button" title="{{ 'Decision points in the narrative' if trial else 'Main characters' }}">
+            <i class="bi bi-book"></i> Narrative <span class="badge">{{ trial.moments|length if trial else main_character_count }}</span>
         </button>
     </li>
 </ul>
@@ -136,15 +141,29 @@
     </div>
     <div class="tab-pane fade" id="questions" role="tabpanel">
         {% include 'scenario_pipeline/_review_tab_questions.html' %}
+        {% if trial %}
+        <nav class="case-links" aria-label="Related views">
+            <a href="#narrative">Read the Narrative</a>
+            <a href="#reasoning">Explore the Reasoning <i class="bi bi-arrow-right"></i></a>
+        </nav>
+        {% endif %}
     </div>
     <div class="tab-pane fade" id="decisionpoints" role="tabpanel">
+        {% if trial %}
+        {% include 'scenario_pipeline/_reasoning_preview.html' %}
+        {% else %}
         {% include 'scenario_pipeline/_review_tab_decisions.html' %}
+        {% endif %}
     </div>
     <div class="tab-pane fade" id="timeline" role="tabpanel">
         {% include 'scenario_pipeline/_review_tab_timeline.html' %}
     </div>
     <div class="tab-pane fade" id="narrative" role="tabpanel">
+        {% if trial %}
+        {% include 'scenario_pipeline/_narrative_preview.html' %}
+        {% else %}
         {% include 'scenario_pipeline/_review_tab_narrative.html' %}
+        {% endif %}
     </div>
 </div>
 
@@ -195,11 +214,14 @@ window.ENTITY_LOOKUP = {
 <script src="{{ url_for('static', filename='js/ontology-popovers.js') }}"></script>
 <script src="{{ url_for('static', filename='js/step4-flow-graph.js', v='557d0fe2') }}"></script>
 <script src="{{ url_for('static', filename='js/step4-entity-graph.js', v='3bd927f8') }}"></script>
-<script src="{{ url_for('static', filename='js/step4-toulmin-arguments.js') }}"></script>
+{% if not trial %}<script src="{{ url_for('static', filename='js/step4-toulmin-arguments.js') }}"></script>{% endif %}
 <!-- Shared synthesis-view behaviors (popovers, collapse chevrons) for the
      templates/shared/synthviews/ partials -->
 <script src="{{ url_for('static', filename='js/synthesis_views.js', v='case-links') }}"></script>
 <!-- Tab Hash Activation -->
+{% if trial %}
+<script src="{{ url_for('static', filename='js/scenario_pipeline/narrative_preview.js') }}"></script>
+{% else %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     var hash = window.location.hash;
@@ -213,9 +235,10 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+{% endif %}
 
 <!-- Cross-View Entity Navigation -->
-<script src="{{ url_for('static', filename='js/scenario_pipeline/step4_review.js', v='cc8d2248') }}"></script>
+<script src="{{ url_for('static', filename='js/scenario_pipeline/step4_review.js', v='view-title') }}"></script>
 {% if print_mode %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {

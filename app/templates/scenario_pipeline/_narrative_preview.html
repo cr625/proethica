@@ -1,0 +1,33 @@
+<article class="case-reading" aria-labelledby="story-heading">
+    <header>
+        <h2 id="story-heading">Narrative &amp; Decisions</h2>
+        <a href="{{ url_for('cases.view_case', id=case.id) }}">Original Case {{ trial.ber }} <i class="bi bi-arrow-up-right"></i></a>
+    </header>
+    <p>{{ trial.opening }}</p>
+    {% for moment in trial.moments %}
+    <section class="case-moment" id="moment-{{ loop.index }}" tabindex="-1">
+        <h3><span>{{ loop.index }}</span> {{ moment.title }}</h3>
+        <p>{{ moment.context }}</p>
+        <p><strong>{{ moment.decision }}</strong> {{ moment.outcome }}</p>
+        <nav aria-label="Analysis for decision {{ loop.index }}">
+            {% for key in moment.arguments %}
+            <a href="#reasoning/{{ key }}">{{ trial.arguments[key].title }} <i class="bi bi-arrow-right"></i></a>
+            {% endfor %}
+        </nav>
+    </section>
+    {% endfor %}
+    <details class="case-people">
+        <summary>People and Organizations</summary>
+        <dl>
+            {% for label, role, fragment in trial.participants %}
+            <dt><a href="{{ ontserve_web_url.rstrip('/') }}/entity/proethica-case-{{ case.id }}/{{ fragment|urlencode }}"
+                   data-entity-uri="http://proethica.org/ontology/case/{{ case.id }}#{{ fragment }}">{{ label }}</a></dt>
+            <dd>{{ role }}</dd>
+            {% endfor %}
+        </dl>
+    </details>
+    <nav class="case-links" aria-label="Related views">
+        <a href="#timeline"><i class="bi bi-clock"></i> Event Timeline</a>
+        <a href="#questions">Board Question &amp; Conclusion <i class="bi bi-arrow-right"></i></a>
+    </nav>
+</article>

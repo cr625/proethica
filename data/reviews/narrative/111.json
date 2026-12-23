@@ -1,0 +1,73 @@
+{
+  "case_id": "111",
+  "ber": "15-2",
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "conclusion_sha256": "4bacb3674c575c76671816264c434060f96cc4d7fa6997b57ac4561e7bdb96aa",
+  "questions_sha256": "03c2f8f80d48c8530612bde29bd2054d187d6433aa8563d3d9a60e2bc8180b2f",
+  "opening": "After a hurricane, a property insurer hires XYZ Engineering to inspect damaged homes. The insurer covers hurricane damage but excludes pre-existing structural conditions. Engineer A inspects the homes and signs and seals his reports. In most of them, he attributes the damage to the hurricane.",
+  "participants": [
+    ["Engineer A", "Licensed engineer who inspected the homes", "Engineer_A_Inspector_Engineer"],
+    ["Supervisor B", "Principal at XYZ Engineering who reviewed the reports", "Supervisor_B_Firm_Principal_Supervisor"],
+    ["XYZ Engineering", "Engineer A’s employer", "XYZ_Engineering_Employer"],
+    ["Property insurer", "The firm’s client", "Property_Insurance_Company_Client"],
+    ["Homeowners", "Owners who reported the claim denials to Engineer A", "Residential_Property_Owners"]
+  ],
+  "moments": [
+    {
+      "title": "A request to change the findings",
+      "context": "Supervisor B, a principal of XYZ Engineering who is not a professional engineer, asks Engineer A to attribute the damage in some reports to pre-existing conditions. Engineer A finds no factual or technical basis for the change.",
+      "decision": "Engineer A must decide whether to revise the findings in reports he has already signed and sealed.",
+      "outcome": "He refuses. Supervisor B sends the reports to the insurer.",
+      "arguments": ["refusal"]
+    },
+    {
+      "title": "The owners report a discrepancy",
+      "context": "Homeowners tell Engineer A that the insurer denied their claims. They say the reports bearing his signature and seal attribute the damage to pre-existing conditions. Engineer A had attributed that damage to the hurricane.",
+      "decision": "Engineer A must decide how to investigate the discrepancy and when to seek a correction.",
+      "outcome": "The account ends here. The opinion identifies neither the person who may have changed the reports nor a motive.",
+      "arguments": ["inquiry", "correction"]
+    }
+  ],
+  "arguments": {
+    "refusal": {
+      "title": "Why Engineer A refused the change",
+      "attribution": "ProEthica’s interpretation of the refusal",
+      "claim": "Engineer A should decline the requested change on the available evidence.",
+      "grounds": "The inspections supported a finding of hurricane damage. Engineer A found no evidence supporting the alternative cause Supervisor B proposed.",
+      "warrant": "An engineer who changes a technical finding needs evidence for the revised finding. A supervisor’s request alone provides no such evidence.",
+      "backing": "NSPE Code II.3.a requires objectivity and truthfulness in professional reports.",
+      "reference": "provisions",
+      "duty": ["Truthful reporting", "Engineer_A_Truthful_Reporting_Duty"],
+      "note": "The Board addressed Engineer A’s obligations after the owners contacted him. It gave no separate ruling on the refusal.",
+      "analyses": []
+    },
+    "inquiry": {
+      "title": "Why Engineer A must investigate",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must find out what XYZ Engineering did with the reports.",
+      "grounds": "After Engineer A refused the changes, Supervisor B sent the reports to the insurer. The owners later described findings that conflicted with those Engineer A signed and sealed.",
+      "warrant": "A professional seal identifies the engineer who prepared the report or directly supervised its preparation. A credible report of different findings under that seal calls for an explanation from the responsible engineer.",
+      "backing": "In cases 86-2 and 09-6, the Board examined responsibility for sealing work and for revising another engineer’s drawings. Here, Engineer A prepared and sealed the reports himself.",
+      "reference": "precedents",
+      "duty": ["Duty to investigate", "Engineer_A_Findings_Inquiry_Duty"],
+      "analyses": ["DP1"]
+    },
+    "correction": {
+      "title": "When Engineer A must seek correction",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "If someone is trying to misrepresent Engineer A’s findings, he must immediately seek correction through the state engineering licensure board and other enforcement officials as appropriate.",
+      "grounds": "The owners say the insurer relied on contrary findings to deny their claims. The case provides no further technical information that would explain the apparent reversal.",
+      "warrant": "Passing off different findings under Engineer A’s seal would falsely attribute them to him. An internal inquiry alone cannot fulfill the duty to report such conduct to the appropriate authorities.",
+      "backing": "NSPE Code II.1.f calls for reporting alleged violations to professional bodies and, when relevant, public authorities. The Board specifies whom Engineer A should contact in this case.",
+      "reference": "provisions",
+      "duty": ["Duty to seek correction", "Engineer_A_Correction_Requirement_Duty"],
+      "note": "The owners’ accounts trigger the inquiry. The Board makes immediate correction conditional on an effort to misrepresent Engineer A’s conclusions.",
+      "analyses": ["DP2"]
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A should have checked the outgoing copies before Supervisor B sent them.",
+    "DP4": "Whether Engineer A should have contacted the homeowners separately after hearing about the denials.",
+    "DP5": "Whether XYZ Engineering should require a final comparison with the signed originals."
+  }
+}

@@ -7,6 +7,31 @@ from flask import Flask, render_template
 from app.services import decision_perspective as service
 
 
+def test_narrative_preview_requires_matching_review_and_board_text(tmp_path, monkeypatch):
+    monkeypatch.setattr(service, '_DIRECTORY', tmp_path / 'decision-perspective')
+    root = tmp_path / 'narrative'
+    root.mkdir()
+    board = ['First finding', 'Second finding']
+    review = dict(case_id='111', ber='15-2', source_sha256='source', questions_sha256='questions',
+                  decisions=[dict(links=['DP1', 'DP2'])], other_perspective=dict(links=['DP3']))
+    trial = dict(review, conclusion_sha256=hashlib.sha256('\n'.join(board).encode()).hexdigest(),
+                 moments=[dict(arguments=['a', 'b'])],
+                 arguments={'a': dict(analyses=['DP1']), 'b': dict(analyses=['DP2'])},
+                 open_issues={'DP3': 'Unresolved'})
+    path = root / '111.json'
+    assert service.narrative_preview(review, board) is None
+    path.write_text(json.dumps(trial))
+    assert service.narrative_preview(review, board) == trial
+    assert service.narrative_preview(None, board) is None
+    assert service.narrative_preview(review, board[::-1]) is None
+    for field in ('source_sha256', 'questions_sha256', 'ber', 'case_id'):
+        assert service.narrative_preview(dict(review, **{field: '12'}), board) is None
+    for invalid in (dict(moments=[dict(arguments=['a', 'a'])]),
+                    dict(open_issues={}), dict(open_issues={'DP2': 'Duplicate'})):
+        path.write_text(json.dumps(dict(trial, **invalid)))
+        assert service.narrative_preview(review, board) is None
+
+
 def test_reviewed_decisions_group_without_losing_arguments(tmp_path, monkeypatch):
     monkeypatch.setattr(service, '_DIRECTORY', tmp_path)
     original = [dict(focus_id=f'DP{i}', decision_question=f'Did L choose {i}?',

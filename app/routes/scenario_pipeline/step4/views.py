@@ -15,7 +15,7 @@ from flask import render_template, request, jsonify, redirect, url_for, session 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
 from app.services.step4_synthesis.precedents import CITATION_TREATMENTS
 from app.services.step4_synthesis.qc_refs import is_board_record
-from app.services.decision_perspective import reviewed_perspective
+from app.services.decision_perspective import narrative_preview, reviewed_perspective
 from app.services.pipeline_status_service import PipelineStatusService
 from app.utils.environment_auth import auth_optional
 
@@ -629,6 +629,14 @@ def register_view_routes(bp):
             context['print_mode'] = request.args.get('print', '') == '1'
             context['print_tab'] = request.args.get('tab', '')
             context['print_preset'] = request.args.get('preset', 'column')
+            # Keep the study, paper screenshots and ordinary links on their existing views.
+            if (request.args.get('reader') == 'combined'
+                    and not validation_study_mode and not context['print_mode']
+                    and (current_app.config.get('ENVIRONMENT') == 'development'
+                         or os.environ.get('PROETHICA_NARRATIVE_PREVIEW') == '1')):
+                context['trial'] = narrative_preview(
+                    context['perspective'], synth_views['narrative'].get('board_deliberation')
+                )
 
             return render_template('scenario_pipeline/step4_review.html', **context)
 
