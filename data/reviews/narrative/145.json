@@ -1,0 +1,102 @@
+{
+  "case_id": "145",
+  "ber": "07-12",
+  "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+  "questions_sha256": "c180fe2ae1ca2ffed7bffb9bfc54451d996f97e9c7b8ae1d95dd77e9c9163562",
+  "conclusion_sha256": "a25ee05c473df4c6584cb08a4d45df9fae884bf3f70e4c06704df6ed4a568ce1",
+  "opening": "Engineer A works on coal bed methane for the U.S. Department of Energy (DOE), consults primarily for companies in the same industry and serves on the State X Environmental Quality Council. The council in State Y holds a hearing on proposed discharge permit rules.",
+  "participants": [
+    [
+      "Engineer A",
+      "Federal employee who also consults privately",
+      "Engineer_A_DOE_Employee"
+    ],
+    [
+      "Coal bed methane company",
+      "Company retaining Engineer A to testify",
+      "Coal_Bed_Methane_Company_Client"
+    ],
+    [
+      "State Y council",
+      "Body hearing testimony on the proposed rules",
+      "State_Y_Environmental_Quality_Council"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Taking the engagement",
+      "context": "A coal bed methane company wants testimony at the hearing on rules affecting the industry.",
+      "decision": "Engineer A must decide whether to undertake private expert work in the same field as the federal assignment.",
+      "outcome": "The company retains Engineer A, who appears at the State Y hearing.",
+      "arguments": [
+        "engagement"
+      ]
+    },
+    {
+      "title": "Identifying the interests behind the testimony",
+      "context": "Engineer A has a federal position and private consulting relationships relevant to the subject of the hearing.",
+      "decision": "Engineer A must decide how to identify those roles and explain whose interests the testimony represents.",
+      "outcome": "Engineer A mentions licensure only in State X, names DOE and displays the federal title, omitting the industry work. Asked about representing DOE, Engineer A says the testimony is personal. A newspaper describes a DOE researcher. Later it emerges that the company paid for attendance through the consulting business.",
+      "arguments": [
+        "presentation",
+        "interests"
+      ]
+    }
+  ],
+  "arguments": {
+    "engagement": {
+      "title": "Serving as a witness",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical for Engineer A to serve as an expert witness in these circumstances.",
+      "grounds": "The private engagement concerned the same industry as Engineer A’s DOE responsibilities.",
+      "warrant": "The overlap created competing loyalties that disclosure of the sponsor alone could not resolve.",
+      "backing": "Sections I.4 and II.4 require faithful service to the employer. The Board compares Cases 67-1 and 02-8 on public and private roles.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty to DOE",
+        "Faithful_Agent_Loyalty_to_DOE"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "presentation": {
+      "title": "The manner of testifying",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the manner of giving testimony unethical.",
+      "grounds": "Engineer A displayed a DOE title without explaining the private engagement. The newspaper identified a DOE researcher.",
+      "warrant": "Emphasizing official credentials while omitting a relevant private relationship could lead listeners to attribute the testimony to a government agency.",
+      "backing": "Sections II.3.a and II.3.c require relevant information and identification of interested parties behind technical statements.",
+      "reference": "provisions",
+      "duty": [
+        "Truthful testimony",
+        "Engineer_A_Truthful_Testimony_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "qualifier": "The Board found the presentation inappropriate whether the title appeared through carelessness or a deliberate attempt to lend credibility."
+    },
+    "interests": {
+      "title": "Whom the witness represented",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board could not determine whom Engineer A represented.",
+      "grounds": "Engineer A claimed to speak personally, yet an industry client had retained the witness and paid for attendance.",
+      "warrant": "Payment establishes a financial connection. The unexplained relationship between the payment and the claim of personal testimony leaves the capacity in which the engineer spoke unclear.",
+      "backing": "Sections II.3.c and II.4.a call for disclosure of relevant interests and potential conflicts.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure at the hearing",
+        "Conflict_Disclosure_at_Hearing"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP5": "Whether Engineer A should seek a correction if aware of the newspaper account."
+  },
+  "status": "reviewed"
+}

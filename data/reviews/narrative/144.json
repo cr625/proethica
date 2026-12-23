@@ -1,0 +1,79 @@
+{
+  "case_id": "144",
+  "ber": "02-8",
+  "source_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+  "questions_sha256": "38612050bd945c2b8e993c75ce6bc6dd453727cad0c3130ac7a5226a6a753930",
+  "conclusion_sha256": "c7df20904167142bd04427ff9974069eb4a437dfd45d33c457d46bf1257a795d",
+  "opening": "Engineer A reviews traffic signal contracts and plans for the state transportation department. Municipalities submit work for review. The department also funds municipal airport improvements through grants and supplies federal selection guidelines. Municipalities select and hire their own airport consultants.",
+  "participants": [
+    [
+      "Engineer A",
+      "State traffic engineer with previous airport design experience",
+      "Engineer_A_State_DOT_Traffic_Engineer"
+    ],
+    [
+      "Former consulting firm",
+      "Firm seeking municipal airport work",
+      "Former_Consulting_Firm_Consultant"
+    ],
+    [
+      "Municipalities",
+      "Potential clients of the consulting firm",
+      "Municipalities_Airport_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An approach from a former employer",
+      "context": "The former firm does no traffic signal work on the state highway system. It asks Engineer A to help obtain municipal airport design contracts part time.",
+      "decision": "Engineer A must decide whether to represent the firm to municipalities while continuing state traffic reviews.",
+      "outcome": "The case describes the proposal and gives no acceptance or response from the department.",
+      "arguments": [
+        "dual",
+        "caution"
+      ]
+    }
+  ],
+  "arguments": {
+    "dual": {
+      "title": "Seeking airport contracts while in state service",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the proposed combination unethical.",
+      "grounds": "Engineer A could deal with the same municipalities in both roles. Highway access and airport operations can affect each other even though municipalities choose the consultants.",
+      "warrant": "Private solicitation can compromise public judgment or appear to do so when the engineer evaluates related work from the same parties.",
+      "backing": "Sections II.4 and II.4.a address loyalty and actual or apparent conflicts. The Board distinguishes the employment arrangement in Case 97-1.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty to the employer",
+        "Engineer_A_Faithful_Agent_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "rebuttal": "The Board reaches the same result even assuming both employers know of the arrangement and neither objects."
+    },
+    "caution": {
+      "title": "Additional precautions in outside work",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board also cautions Engineer A to follow government procedures, consider liability and avoid using public resources for private work.",
+      "grounds": "The proposed assignment would run alongside continuing state employment.",
+      "warrant": "Private work can affect a public employer’s interests through demands on resources and exposure to liability.",
+      "backing": "Sections III.1.c and III.6.b address effects on regular employment and compliance with employer policies.",
+      "reference": "provisions",
+      "duty": [
+        "Government procedures",
+        "Engineer_A_Government_Procedures_Compliance"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "note": "The record gives no instance of resource misuse. These precautions would leave the municipal conflict unresolved."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether changing the state review assignment could make another arrangement acceptable."
+  },
+  "status": "reviewed"
+}

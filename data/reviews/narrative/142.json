@@ -1,0 +1,123 @@
+{
+  "case_id": "142",
+  "ber": "16-10",
+  "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+  "questions_sha256": "e2401c90418f251caf7876d20b522ba878707b68949fee6e7556e0c63ce4b39f",
+  "conclusion_sha256": "6d191ea89d496c9c4027be894322b7f5b784b3dc7a5705a75110e83796c48256",
+  "opening": "Engineer A works on a new consumer product at Company X. The product passes the company’s standard safety tests, but Engineer A observes inconsistent performance during and after testing. No product-specific government or industry standard yet applies.",
+  "participants": [
+    [
+      "Engineer A",
+      "Product engineer who later considers testifying",
+      "Engineer_A_Company_Engineer"
+    ],
+    [
+      "Supervisor B",
+      "Recipient of the testing recommendation",
+      "Supervisor_B_Supervisor"
+    ],
+    [
+      "Company X",
+      "Manufacturer and later former employer",
+      "Company_X_Employer"
+    ],
+    [
+      "Government agency",
+      "Agency announcing the standards hearing",
+      "Government_Agency_Standards_Regulator"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Seeking additional tests",
+      "context": "Engineer A suspects that the inconsistent performance raises safety issues for consumers.",
+      "decision": "Engineer A must decide whether to seek more testing despite the standard results.",
+      "outcome": "Engineer A recommends a new series of tests to Supervisor B. Company X declines because of potential cost and delay. Engineer A later resigns.",
+      "arguments": [
+        "testing"
+      ]
+    },
+    {
+      "title": "Considering a public hearing",
+      "context": "One year later a government agency announces a hearing on standards for this product and competing products.",
+      "decision": "Engineer A must decide whether to testify, what information to present and how to raise any continuing safety concern.",
+      "outcome": "Engineer A is considering appearing as a witness. The record reports no testimony or agency notification.",
+      "arguments": [
+        "hearing",
+        "disclosure",
+        "report"
+      ]
+    }
+  ],
+  "arguments": {
+    "testing": {
+      "title": "The company’s response",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board considered the decision to forgo further internal tests reasonable in the circumstances.",
+      "grounds": "The standard results were acceptable. The observed variability raised a concern without demonstrating a specific hazard. There was no product-specific standard.",
+      "warrant": "A reason to study a possible hazard does not establish that the manufacturer has disregarded an identified safety requirement.",
+      "backing": "The Board distinguishes Case 76-4, where the engineer found that a discharge would fall short of established standards.",
+      "reference": "precedents",
+      "duty": [
+        "Proportionate corrective action",
+        "Corrective_Action_Proportionality_Here"
+      ],
+      "analyses": []
+    },
+    "hearing": {
+      "title": "Participation as an expert",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board saw no clear ethical bar to Engineer A participating under the stated conditions.",
+      "grounds": "The hearing concerns products in a field in which Engineer A has worked. The observations and standard test results differ in what they establish.",
+      "warrant": "Relevant professional knowledge can inform standards if the witness explains the evidence and its limits accurately.",
+      "backing": "Sections II.3.a and II.3.b require truthful, objective testimony grounded in facts and expertise.",
+      "reference": "provisions",
+      "duty": [
+        "Objective testimony",
+        "Engineer_A_Hearing_Objectivity_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP5"
+      ],
+      "qualifier": "Engineer A must be technically competent in the subject, testify objectively and truthfully and honor any confidentiality agreements with Company X."
+    },
+    "disclosure": {
+      "title": "Company information",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A must avoid disclosures about the product that would violate any confidentiality agreement with Company X.",
+      "grounds": "Engineer A worked on the product before resigning. The proposed testimony would come after employment ended.",
+      "warrant": "Leaving employment does not extinguish obligations to protect confidential information acquired there.",
+      "backing": "Section III.4 covers the business affairs and technical processes of former employers.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality after employment",
+        "Engineer_A_Confidentiality_Compliance_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The opinion identifies no particular agreement or protected item."
+    },
+    "report": {
+      "title": "A good faith concern",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "If Engineer A believes in good faith that this or other industry products raise consumer safety concerns, Engineer A should alert the appropriate government authorities for investigation.",
+      "grounds": "Standard tests gave acceptable results, yet Engineer A observed inconsistent performance.",
+      "warrant": "A credible concern can justify investigation before a particular defect has been proved. The need to raise it is independent of a decision to testify.",
+      "backing": "Section I.1 gives public safety priority.",
+      "reference": "provisions",
+      "duty": [
+        "Referral for review",
+        "Engineer_A_Agency_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether the testing recommendation to Supervisor B had to be in writing."
+  },
+  "status": "reviewed"
+}

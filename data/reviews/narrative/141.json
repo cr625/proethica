@@ -1,0 +1,100 @@
+{
+  "case_id": "141",
+  "ber": "10-8",
+  "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+  "questions_sha256": "b77221deb2aaf4d6662c724fe768de1f130f4e78bec172c683c9064e1ddcfdfa",
+  "conclusion_sha256": "9c2d4c2e440a5ad78fb96474d1b6c48994ed02cb1ce663458c0b96a79e4f99b3",
+  "opening": "A state agency invites firms to submit qualifications for a public engineering project. Engineer A responds. Engineer B intends to compete for the same work.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer whose firm submits qualifications first",
+      "Engineer_A_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Competitor considering a public records request",
+      "Engineer_B_Competitor"
+    ],
+    [
+      "State agency",
+      "Agency conducting the procurement",
+      "State_Agency_Procurement_Agency"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Preparing a public submission",
+      "context": "The agency uses the state’s public procurement procedures.",
+      "decision": "Engineer A must decide what information about the firm to include in a submission to a public agency.",
+      "outcome": "Engineer A submits the firm’s qualifications. The record identifies no confidential or proprietary material in them.",
+      "arguments": [
+        "caution"
+      ]
+    },
+    {
+      "title": "Seeking a competitor’s qualifications",
+      "context": "Before interviews, Engineer B has yet to submit the competing firm’s qualifications.",
+      "decision": "Engineer B must decide whether and when to use the state Freedom of Information Act to obtain Engineer A’s submission.",
+      "outcome": "Engineer B requests and receives the material from the state, then submits the firm’s own qualifications.",
+      "arguments": [
+        "request",
+        "timing"
+      ]
+    }
+  ],
+  "arguments": {
+    "caution": {
+      "title": "Sensitive information",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board cautions submitting engineers to consider omitting confidential or proprietary information.",
+      "grounds": "The agency supplied one firm’s submission to a competitor.",
+      "warrant": "A public submission may place sensitive business information within reach of others through ordinary disclosure procedures.",
+      "backing": "The Board links the possibility of disclosure under the applicable rules to the need to protect legitimate interests under II.4.",
+      "reference": "provisions",
+      "duty": [
+        "Confidentiality in public submissions",
+        "Confidentiality_in_Public_Submissions"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "request": {
+      "title": "Access under the state procedures",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found Engineer B’s request ethical under the state’s procedures.",
+      "grounds": "The state provided the qualifications through its public records process. The Board saw apparent compliance apart from its concern about timing.",
+      "warrant": "Public scrutiny of qualifications can help expose misleading representations and protect the public interest in selecting qualified engineers.",
+      "backing": "The Board considers open competition alongside II.4 on faithful service and II.5 on deceptive acts.",
+      "reference": "provisions",
+      "duty": [
+        "Openness in procurement",
+        "Public_Interest_in_Procurement_Openness"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "timing": {
+      "title": "Submitting before requesting",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer B should have waited until after the firm submitted its own qualifications.",
+      "grounds": "Engineer B obtained a competitor’s submission while the firm still had its own response to prepare or submit.",
+      "warrant": "Obtaining that access first could create an appearance of unfair advantage even when the procedure allows the request.",
+      "backing": "The Board applies the principle of free and open competition and the concern for fair dealing reflected in II.4.",
+      "reference": "provisions",
+      "duty": [
+        "Fair competition",
+        "Free_and_Open_Competition_in_Procurement"
+      ],
+      "analyses": [],
+      "note": "The opinion reports no copying or other use of the information."
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether the state should change its access rules.",
+    "DP4": "How soon the agency had to release the submission."
+  },
+  "status": "reviewed"
+}

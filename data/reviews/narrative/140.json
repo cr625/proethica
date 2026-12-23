@@ -1,0 +1,78 @@
+{
+  "case_id": "140",
+  "ber": "12-11",
+  "source_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+  "questions_sha256": "a668efb922f778bfaf1791876d637d1dc6ab7c3c019b8a9a47253c9258b5fdb3",
+  "conclusion_sha256": "01d444529182f8761112a5de8874435b6789e9e8aa2a6b6638462e21f60984b7",
+  "opening": "The state transportation department hires OPQ Construction to inspect and repair ramps. Engineer A’s supervisor assigns the scaffolding design for a cloverleaf ramp with limited overhead and side clearance. The parkway prohibits commercial vehicles.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer assigned the scaffolding design",
+      "Engineer_A_Design_Engineer"
+    ],
+    [
+      "Supervisor",
+      "Person directing the design work",
+      "Supervisor_of_Engineer_A"
+    ],
+    [
+      "OPQ Construction",
+      "Contractor responsible for inspection and repair",
+      "OPQ_Construction_Contractor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Accounting for prohibited traffic",
+      "context": "On the commute to work, Engineer A has seen commercial vehicles using the parkway illegally. A vehicle passing the proposed scaffolding could endanger workers and others.",
+      "decision": "Engineer A must decide when and how to alert the supervisor to the risk before design and assembly.",
+      "outcome": "The record ends with Engineer A’s concern. It describes no vehicle passing the proposed scaffolding.",
+      "arguments": [
+        "notice",
+        "coordination"
+      ]
+    }
+  ],
+  "arguments": {
+    "notice": {
+      "title": "Immediate verbal notice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should tell the immediate supervisor about the danger at once and follow up in writing if necessary.",
+      "grounds": "The ramp has restricted clearance. Engineer A has seen drivers disregard the commercial traffic ban.",
+      "warrant": "A prohibition alone cannot establish safe clearance when violations are foreseeable. Early notice allows the contractor to protect workers before exposure.",
+      "backing": "Section II.1 gives safety priority. The Board distinguishes the more immediate and widespread danger in Case 00-5.",
+      "reference": "provisions",
+      "duty": [
+        "Notice to the supervisor",
+        "Engineer_A_Supervisor_Notification_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ]
+    },
+    "coordination": {
+      "title": "Possible coordination by OPQ",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board expects the supervisor or another responsible person at OPQ will probably need to advise transportation officials and involve law enforcement as necessary.",
+      "grounds": "OPQ is working on a state project where traffic could affect the safety of the installation.",
+      "warrant": "Measures affecting traffic may require coordination beyond the design team. The choice of protection can change the design itself.",
+      "backing": "The Board applies the safety principle in II.1 to measures considered before design and assembly.",
+      "reference": "provisions",
+      "duty": [
+        "Coordination with officials",
+        "OPQ_Construction_Authority_Advisement_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP5"
+      ],
+      "note": "Examples include increased enforcement, closing affected exits or accommodating commercial vehicles in the design. The Board selects no single measure."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether Engineer A could seal a particular scaffolding design."
+  },
+  "status": "reviewed"
+}

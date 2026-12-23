@@ -1,0 +1,131 @@
+{
+  "case_id": "137",
+  "ber": "00-5",
+  "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+  "questions_sha256": "7a2a77229c3e20ec12a3ac6ef4169b04f8589dc2c3a27c9c61f15d1c0c15b3f3",
+  "conclusion_sha256": "a0dd8171a5fa1f0848647a4782aafdcf4e45d988d80d80a5c2ba9d10cfef7016",
+  "opening": "A bridge inspector tells Engineer A, a local government engineer, that rotten pilings require closing a bridge. Engineer A has signs and barricades installed within an hour. A consulting firm identifies seven pilings for replacement. Engineer A obtains authorization to replace the bridge, but funding still requires agency reviews.",
+  "participants": [
+    [
+      "Engineer A",
+      "Local government engineer responding to the unsafe bridge",
+      "Engineer_A_Municipal_Engineer"
+    ],
+    [
+      "County Commission",
+      "Body considering the residents’ petition",
+      "County_Commission"
+    ],
+    [
+      "Consulting engineering firm",
+      "Firm that documented the damaged pilings",
+      "Consulting_Engineering_Firm"
+    ],
+    [
+      "Retired bridge inspector",
+      "Person selected later to examine the bridge",
+      "Retired_Bridge_Inspector"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Pressure to reopen",
+      "context": "The closure adds ten miles to local travel. Residents petition the County Commission for limited access.",
+      "decision": "Engineer A must decide how to respond to pressure for reopening while replacement is pending.",
+      "outcome": "Engineer A explains the damage and replacement efforts. The commission declines to reopen the bridge.",
+      "arguments": [
+        "pressure"
+      ]
+    },
+    {
+      "title": "Traffic returns",
+      "context": "The public works director selects a retired inspector to examine the bridge. A later decision calls for two crutch piles and reopening with a five-ton limit. No follow-up inspection takes place. Engineer A sees alarming movement and regular crossings by log trucks and tankers.",
+      "decision": "Engineer A must decide how to secure enforcement and establish whether the interim arrangement can protect travelers.",
+      "outcome": "The account ends with traffic crossing the bridge. School buses take the detour.",
+      "arguments": [
+        "limit",
+        "assessment"
+      ]
+    },
+    {
+      "title": "The inspector’s role",
+      "context": "The retired inspector selected by the director is not an engineer.",
+      "decision": "Engineer A must decide whether the work provides grounds for a report to the state board.",
+      "outcome": "The account identifies neither the person who authorized reopening nor any complaint about the inspector.",
+      "arguments": [
+        "inspector"
+      ]
+    }
+  ],
+  "arguments": {
+    "pressure": {
+      "title": "Responding to the petition",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board cautions Engineer A against yielding to pressure in the face of serious danger.",
+      "grounds": "The petition drew about 200 signatures. The engineering report identified seven pilings requiring replacement.",
+      "warrant": "The inconvenience of a detour supplies no evidence that a damaged bridge can safely carry traffic.",
+      "backing": "Section II.1 places the safety of the public first.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare during closure",
+        "Public_Welfare_in_Bridge_Closure"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    },
+    "limit": {
+      "title": "Immediate enforcement and further contact",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should immediately press the supervisor for strict enforcement of the five-ton limit and contact appropriate authorities if that fails.",
+      "grounds": "The bridge moved alarmingly under traffic. A replacement authorization offered no immediate protection.",
+      "warrant": "A stated load limit cannot protect travelers unless traffic complies. The engineer’s responsibility continues after reopening.",
+      "backing": "Sections II.1 and II.1.a require action to protect life and property when safety judgments are overruled.",
+      "reference": "provisions",
+      "duty": [
+        "Notice to authorities",
+        "Engineer_A_Authority_Notification_Duty"
+      ],
+      "analyses": [
+        "DP1",
+        "DP2"
+      ],
+      "note": "The discussion urges immediate contact with authorities, including county prosecutors. The conclusion starts with the supervisor and lists transportation officials, the licensure board, the public works director, county commissioners and other appropriate officials if enforcement efforts fail."
+    },
+    "assessment": {
+      "title": "Testing the interim solution",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should assess the two crutch piles and five-ton limit with the consulting firm and report the result to the supervisor.",
+      "grounds": "The firm documented the damage before the decision to reopen. No later inspection verified the arrangement.",
+      "warrant": "The earlier diagnosis cannot establish the effectiveness of different supports under a proposed load. The supervisor needs a technical assessment of that combination.",
+      "backing": "The Board applies II.1 to the continuing risk from a bridge in use.",
+      "reference": "provisions",
+      "duty": [
+        "Public welfare on the bridge",
+        "Public_Welfare_in_Bridge_Case"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "inspector": {
+      "title": "Possible unlicensed practice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should determine whether the inspector’s activities warrant a report to the state board.",
+      "grounds": "A nonengineer was selected to examine the bridge. The record gives little detail on the work performed.",
+      "warrant": "Assessing whether someone undertook regulated engineering work requires examining the activities themselves.",
+      "backing": "Sections II.1.e and III.8.a address unlawful practice and conformity with registration laws.",
+      "reference": "provisions",
+      "duty": [
+        "Reporting to authorities",
+        "Engineer_A_Authority_Notification_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "qualifier": "The Board makes no finding of unlicensed practice."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

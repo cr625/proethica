@@ -1,0 +1,77 @@
+{
+  "case_id": "135",
+  "ber": "86-6",
+  "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+  "questions_sha256": "b4b7db3517957a175d8784b34800298ce7bc24804aaf5491263ba541fec624b5",
+  "conclusion_sha256": "4c72afbf70ff24322289973647d4c2a38e7b4c63ac249145429ba6688bc860f0",
+  "opening": "Engineer A and five other staff engineers of equal rank at Employer X jointly design a series of patented products. All six receive credit. Engineer A now seeks a position with Employer Y.",
+  "participants": [
+    [
+      "Engineer A",
+      "Staff engineer preparing a résumé",
+      "Engineer_A_Staff_Engineer"
+    ],
+    [
+      "Five colleagues",
+      "Engineers who shared design responsibility",
+      "Five_Other_Staff_Engineers"
+    ],
+    [
+      "Employer Y",
+      "Prospective employer receiving the résumé",
+      "Employer_Y_Prospective_Employer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Describing the patented products",
+      "context": "Engineer A has genuine experience designing the products as part of a team.",
+      "decision": "Engineer A must decide how to describe personal responsibility for the designs and acknowledge the team’s contribution.",
+      "outcome": "The résumé submitted to Employer Y implies that Engineer A was individually responsible for the designs.",
+      "arguments": [
+        "resume",
+        "credit"
+      ]
+    }
+  ],
+  "arguments": {
+    "resume": {
+      "title": "Implying individual responsibility",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the implication unethical.",
+      "grounds": "Six peers shared design credit. The Board read the résumé as deliberately obscuring that fact even though it contained no express claim of sole responsibility.",
+      "warrant": "Prospective employers rely on the scope of past responsibility to judge competence. A deliberate implication can distort that assessment as much as an express statement.",
+      "backing": "Section II.5.a prohibits misrepresenting or exaggerating responsibility for prior assignments.",
+      "reference": "provisions",
+      "duty": [
+        "Honesty about design responsibility",
+        "Honesty_in_Resume_Representations"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board expressly declines to treat every inadvertent inaccuracy as unethical."
+    },
+    "credit": {
+      "title": "Acknowledging the team",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A should identify the work as a team effort. The Board saw no need to list every colleague by name.",
+      "grounds": "The other five engineers also participated and received credit at Employer X.",
+      "warrant": "Acknowledging the collective effort gives colleagues credit while conveying the limits of the applicant’s role.",
+      "backing": "The Board applies the spirit of former Section III.10.a on due credit. The opinion notes that the section no longer exists.",
+      "reference": "provisions",
+      "duty": [
+        "Credit for team design",
+        "Engineer_A_Team_Credit_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP2": "Whether Employer Y should verify the account independently.",
+    "DP3": "How the other engineers should respond if they learn of the résumé."
+  },
+  "status": "reviewed"
+}

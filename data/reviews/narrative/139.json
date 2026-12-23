@@ -1,0 +1,84 @@
+{
+  "case_id": "139",
+  "ber": "10-5",
+  "source_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+  "questions_sha256": "82615c841d28c9079d987ac8f1ec06dfae83fa24742873a0b10184b8aa29bbc4",
+  "conclusion_sha256": "c2e87da09fd4f69c202289727cfbf6267eb33490712672044f9e7ec9ea655543",
+  "opening": "Engineer A works for ES Consulting and observes construction for Client X. On the adjoining property, a subcontractor is working on a separate project for Owner Y.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer observing construction for Client X",
+      "Engineer_A_Construction_Observation_Engineer"
+    ],
+    [
+      "ES Consulting",
+      "Firm employing Engineer A",
+      "ES_Consulting_Employer"
+    ],
+    [
+      "Client X",
+      "Client on the assigned project",
+      "Client_X_Client"
+    ],
+    [
+      "Owner Y",
+      "Owner of the neighboring project",
+      "Owner_Y_Owner"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A concern on the adjacent site",
+      "context": "Engineer A observes potential safety issues in the subcontractor’s work. Neither Engineer A, the firm nor Client X has a direct relationship with Owner Y.",
+      "decision": "Engineer A must decide whom to alert about a concern outside the assigned project.",
+      "outcome": "The account ends at the observation. It gives no assessment of severity or report of subsequent action.",
+      "arguments": [
+        "internal",
+        "scope"
+      ]
+    }
+  ],
+  "arguments": {
+    "internal": {
+      "title": "Notice within ES Consulting",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer A should bring the concern to the supervisor and ES Consulting.",
+      "grounds": "Engineer A recognized possible danger during professional observation of a neighboring project.",
+      "warrant": "Raising a particular safety concern within the firm allows consideration of a response even when the engineer has no authority over the work.",
+      "backing": "Section I.1 gives public safety priority and III.2 calls for service to the public interest.",
+      "reference": "provisions",
+      "duty": [
+        "Public safety",
+        "Engineer_A_Paramount_Public_Safety_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "scope": {
+      "title": "Limits on further reporting",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board requires no report beyond Engineer A’s superiors on the stated assumption.",
+      "grounds": "The subcontractor works on a different site for an unrelated owner. Engineer A’s assignment covers Client X’s project.",
+      "warrant": "Observing an unrelated risk does not by itself transfer responsibility for supervising the work. Further contact depends on professional judgment in these circumstances.",
+      "backing": "The Board applies I.1 in light of the engineer’s assignment, distinguishing the official responsibilities in Case 88-6.",
+      "reference": "provisions",
+      "duty": [
+        "Scope of responsibility",
+        "Bounded_Responsibility_for_Adjacent_Hazard"
+      ],
+      "analyses": [
+        "DP3",
+        "DP4"
+      ],
+      "qualifier": "The Board assumes there is no imminent danger.",
+      "note": "The discussion suggests consulting the firm and Client X about contacting the adjacent superintendent, particularly if the issue could disrupt work for Client X."
+    }
+  },
+  "open_issues": {
+    "DP2": "How to verify the level of danger.",
+    "DP5": "What response a finding of imminent danger would require."
+  },
+  "status": "reviewed"
+}
