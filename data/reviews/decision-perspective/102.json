@@ -1,0 +1,49 @@
+{
+  "case_id": "102",
+  "ber": "58-1",
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "actor": "one of the U.S. agency engineers",
+  "introduction": "Your agency prepared the basic plans for a hydroelectric project abroad.",
+  "decisions": [
+    {
+      "title": "Private work on the same project",
+      "context": "The foreign government now wants a firm to finish the design and supervise construction. You still work for the agency and know the project in detail.",
+      "role": "http://proethica.org/ontology/case/102#U.S._Agency_Engineers_Group",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Proposal Invitation",
+          "uri": "http://proethica.org/ontology/case/102#Proposal_Invitation"
+        },
+        {
+          "sequence": 5,
+          "label": "Negotiation While Employed",
+          "uri": "http://proethica.org/ontology/case/102#Negotiation_While_Employed"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "invited proposals"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "Will you approach consulting firms about a share of the work?",
+      "options": [
+        "Negotiate a joint role now and wait to sign until after leaving the agency.",
+        "Refrain from promoting private work on this project while employed by the agency."
+      ],
+      "outcome": "The engineers negotiated with firms and formed a corporation while still employed. They resigned around the end of negotiations with the foreign government and signed shortly afterward.",
+      "assessment": "The majority found a violation of the spirit of the Canons and Rules. Signing later did not resolve the concern about negotiations while employed. The evidence did not establish a specific rule violation. The Board proposed a new rule."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "f774dde2b9be05a55d29249ed3225cd0442b59945d8e7606ac79d2a840acce61"
+}

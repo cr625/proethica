@@ -1,0 +1,78 @@
+{
+  "case_id": "103",
+  "ber": "63-5",
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "actor": "the part-time city engineer",
+  "introduction": "You advise the council and also run a private engineering practice.",
+  "decisions": [
+    {
+      "title": "Advice to the council",
+      "context": "The council may later pay you a separate fee to design a project you recommend.",
+      "role": "http://proethica.org/ontology/case/103#City_Engineer_Municipal_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Advice to the Council",
+          "uri": "http://proethica.org/ontology/case/103#Advisory_Recommendation"
+        },
+        {
+          "sequence": 4,
+          "label": "Prospect of a Design Fee",
+          "uri": "http://proethica.org/ontology/case/103#Self-Interest_Risk_Arising"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "offering recommendations"
+        }
+      ],
+      "links": [
+        "DP3"
+      ],
+      "question": "How will you evaluate the project for the council?",
+      "options": [
+        "Assess the project on its merits independently of the possible design fee.",
+        "Recommend that the council seek advice from someone with no prospect of the design work."
+      ],
+      "outcome": "The opinion describes a standing arrangement. It gives no particular recommendation.",
+      "assessment": "The Board required scrupulous care to keep the prospect of design work from influencing advice."
+    },
+    {
+      "title": "A separate design fee",
+      "context": "Suppose the same council asks you to prepare the plans and specifications for a professional fee above your retainer.",
+      "role": "http://proethica.org/ontology/case/103#City_Engineer_Project_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Prospect of a Design Fee",
+          "uri": "http://proethica.org/ontology/case/103#Self-Interest_Risk_Arising"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 7,
+          "anchor": "preparation of plans"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4",
+        "DP5"
+      ],
+      "question": "Will you take the design assignment?",
+      "options": [
+        "Accept the design assignment for the city.",
+        "Limit your role to advising the council."
+      ],
+      "outcome": "The city may retain its engineer for design work under this arrangement.",
+      "assessment": "The Board allowed both roles for the same city, subject to independent professional judgment."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "124efd01079c8a92cc4b11342249af414cc51ce552b08df652ae78a62c4e5fdf"
+}

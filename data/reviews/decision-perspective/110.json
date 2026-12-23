@@ -1,0 +1,83 @@
+{
+  "case_id": "110",
+  "ber": "94-8",
+  "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+  "actor": "Engineer A",
+  "introduction": "You work with the contractor on an industrial facility. The contractor has hired Engineer B to design the structural footings.",
+  "decisions": [
+    {
+      "title": "A concern about qualifications",
+      "context": "B’s background is in chemical engineering. You cannot verify later training in foundation design and have doubts about B’s qualifications.",
+      "role": "http://proethica.org/ontology/case/110#Engineer_A_Project_Engineer",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "A Considers B’s Qualifications",
+          "uri": "http://proethica.org/ontology/case/110#Qualification_Investigation"
+        },
+        {
+          "sequence": 3,
+          "label": "Unconfirmed Training in Foundation Design",
+          "uri": "http://proethica.org/ontology/case/110#Qualification_Verification_Failure"
+        },
+        {
+          "sequence": 5,
+          "label": "A Reports the Concern to the Contractor",
+          "uri": "http://proethica.org/ontology/case/110#Concern_Reporting"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "has been unable to establish"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3",
+        "DP5"
+      ],
+      "question": "What will you do with those doubts?",
+      "options": [
+        "Raise the competence issue with the contractor now.",
+        "Wait for proof of a design error before bringing the issue to the contractor."
+      ],
+      "outcome": "A reported the concern to the contractor. The record does not establish that B refused to withdraw.",
+      "assessment": "The Board required A to question competence and report the concern. If A determined B lacked the qualifications, A should recommend withdrawal to B. A refusal would call for further action."
+    },
+    {
+      "title": "B’s assignment",
+      "context": "Now consider the assignment as Engineer B. The contractor has retained you specifically to design the footings. Your background is in chemical engineering.",
+      "role": "http://proethica.org/ontology/case/110#Engineer_B_Footing_Design_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Contractor Retains B for the Footings",
+          "uri": "http://proethica.org/ontology/case/110#Specialist_Retention_Decision"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "to design structural footings"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "Will you undertake the design on the qualifications described?",
+      "options": [
+        "Proceed with the design yourself.",
+        "Withdraw from the assignment so a qualified designer can take it."
+      ],
+      "outcome": "The contractor retained B. The opinion gives no completed design.",
+      "assessment": "The Board found it unethical for B to perform the design on these facts."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "666c5e659e886535f909ea180e3a2a4dd62c66b73be687fa588c825a3a052925"
+}

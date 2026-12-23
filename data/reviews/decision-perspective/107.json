@@ -1,0 +1,76 @@
+{
+  "case_id": "107",
+  "ber": "16-7",
+  "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+  "actor": "Engineer A",
+  "introduction": "You investigated a mechanical product failure that injured Attorney X’s client.",
+  "decisions": [
+    {
+      "title": "A report under negotiation",
+      "context": "X has your report and settlement talks are underway. You discover an error in the data that changes your conclusions about the accident.",
+      "role": "http://proethica.org/ontology/case/107#Engineer_A_Forensic_Engineer",
+      "timeline": [
+        {
+          "sequence": 4,
+          "label": "Report Submission",
+          "uri": "http://proethica.org/ontology/case/107#Report_Submission"
+        },
+        {
+          "sequence": 5,
+          "label": "Settlement Talks Underway",
+          "uri": "http://proethica.org/ontology/case/107#Settlement_Negotiations_Commencement"
+        },
+        {
+          "sequence": 6,
+          "label": "Data Inaccuracy Discovery",
+          "uri": "http://proethica.org/ontology/case/107#Data_Inaccuracy_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "data had been used"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4",
+        "DP5"
+      ],
+      "question": "Whom will you tell and when?",
+      "options": [
+        "Alert X immediately to the error and its effect on the conclusions.",
+        "Wait until you have completed a revised report before contacting X.",
+        "Contact both attorneys directly now."
+      ],
+      "outcome": "The account ends with A’s discovery during the negotiations.",
+      "assessment": "The Board required immediate notice to X because the information could affect the negotiations. Its conclusion addresses the retaining attorney."
+    }
+  ],
+  "other_perspective": {
+    "title": "Possible continued reliance",
+    "context": "The facts do not say that X continued to use the report after learning of the error.",
+    "role": "http://proethica.org/ontology/case/107#Engineer_A_Forensic_Engineer",
+    "timeline": [
+      {
+        "sequence": 5,
+        "label": "Settlement Talks Underway",
+        "uri": "http://proethica.org/ontology/case/107#Settlement_Negotiations_Commencement"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "settlement negotiations"
+      }
+    ],
+    "links": [
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "ed34ce1646295633bf95acc13b7c8886880128b87620ec6bbacab47a59eb2334"
+}

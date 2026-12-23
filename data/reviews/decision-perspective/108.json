@@ -1,0 +1,49 @@
+{
+  "case_id": "108",
+  "ber": "93-8",
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "actor": "Engineer A",
+  "introduction": "When pollution insurance was unavailable you began requiring clients to cover even damages and legal costs arising from your own negligence.",
+  "decisions": [
+    {
+      "title": "Terms for the next pollution project",
+      "context": "Insurers now offer limited coverage for an extra premium. Your standard agreement still transfers the full risk to the client.",
+      "role": "http://proethica.org/ontology/case/108#Engineer_A_Civil_Engineer",
+      "timeline": [
+        {
+          "sequence": 5,
+          "label": "Insurance Market Reentry",
+          "uri": "http://proethica.org/ontology/case/108#Insurance_Market_Reentry"
+        },
+        {
+          "sequence": 6,
+          "label": "A’s Blanket Requirement",
+          "uri": "http://proethica.org/ontology/case/108#Continued_Indemnification_Requirement"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "limited pollution coverage"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3",
+        "DP4"
+      ],
+      "question": "What terms will you propose now?",
+      "options": [
+        "Keep the broad provision for every pollution project.",
+        "Review the coverage available for each project and negotiate the liability you will accept."
+      ],
+      "outcome": "A continued to require the broad provision in every agreement for pollution services.",
+      "assessment": "The Board found the blanket requirement unethical. A should accept reasonable liability and consider the insurance available for the particular project."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "e91c6e64f510ded71a172175dde4ca078605460d07f930cf658ffa6ee3a80dc6"
+}

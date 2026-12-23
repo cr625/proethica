@@ -1,0 +1,75 @@
+{
+  "case_id": "106",
+  "ber": "15-8",
+  "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+  "actor": "Engineer A",
+  "introduction": "Your agency work gave you access to Company X’s confidential and proprietary design information.",
+  "decisions": [
+    {
+      "title": "Joining a competitor",
+      "context": "You are leaving government service. Company Y competes with X and offers you engineering work.",
+      "role": "http://proethica.org/ontology/case/106#Engineer_A_Government_Agency_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Confidential Information Access",
+          "uri": "http://proethica.org/ontology/case/106#Confidential_Information_Access"
+        },
+        {
+          "sequence": 4,
+          "label": "A Leaves the Agency",
+          "uri": "http://proethica.org/ontology/case/106#Employment_Termination"
+        },
+        {
+          "sequence": 5,
+          "label": "Competitor Position Acceptance",
+          "uri": "http://proethica.org/ontology/case/106#Competitor_Position_Acceptance"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "a competitor of Company X"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you handle X’s information as you consider the position?",
+      "options": [
+        "Explain the confidentiality obligation to Y before accepting and protect X’s information.",
+        "Accept and keep the information confidential without discussing the obligation with Y.",
+        "Decline the job."
+      ],
+      "outcome": "A left the agency and accepted a job with Y. The facts do not say what she told Y.",
+      "assessment": "The Board permitted the move provided A made the obligation clear to Y before accepting and kept X’s confidential and proprietary information private."
+    }
+  ],
+  "other_perspective": {
+    "title": "Future assignments",
+    "context": "The record identifies no particular assignment at Y. A similar design project is a hypothetical extension of the employment question.",
+    "role": "http://proethica.org/ontology/case/106#Engineer_A_Company_Y_Engineer",
+    "timeline": [
+      {
+        "sequence": 5,
+        "label": "Competitor Position Acceptance",
+        "uri": "http://proethica.org/ontology/case/106#Competitor_Position_Acceptance"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "an engineering position"
+      }
+    ],
+    "links": [
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "477d6944ee623bd8a77beb3bf7dd1b9ba9741702284b2fe45af192a9e884cd1f"
+}

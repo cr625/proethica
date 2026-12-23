@@ -1,0 +1,69 @@
+{
+  "case_id": "109",
+  "ber": "98-8",
+  "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+  "actor": "Engineer A",
+  "introduction": "You are a civil engineer heading the Building and Grounds Division at an Army installation.",
+  "decisions": [
+    {
+      "title": "The certification request",
+      "context": "An Army official asks you to certify arms storage rooms and racks under detailed security regulations. You lack significant training or knowledge in this area. The installation has no funds for the available training.",
+      "role": "http://proethica.org/ontology/case/109#Engineer_A_Civil_Engineer",
+      "timeline": [
+        {
+          "sequence": 1,
+          "label": "Certification Request",
+          "uri": "http://proethica.org/ontology/case/109#Certification_Request"
+        },
+        {
+          "sequence": 2,
+          "label": "Training Funds Unavailability",
+          "uri": "http://proethica.org/ontology/case/109#Training_Funds_Unavailability"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "training funds are not available"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP3"
+      ],
+      "question": "How will you respond to the official?",
+      "options": [
+        "Certify compliance on the strength of your civil engineering qualifications.",
+        "Decline to certify and explain the limits of your expertise."
+      ],
+      "outcome": "The case records the request and the limits on training. A’s response is open.",
+      "assessment": "The Board found that it would be unethical for A to certify the rooms and racks as a qualified engineer under these circumstances."
+    }
+  ],
+  "other_perspective": {
+    "title": "The official’s response",
+    "context": "The official’s next step if A declines lies outside the events described.",
+    "role": "http://proethica.org/ontology/case/109#Army_Official_Government_Official",
+    "timeline": [
+      {
+        "sequence": 1,
+        "label": "Certification Request",
+        "uri": "http://proethica.org/ontology/case/109#Certification_Request"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "An Army official"
+      }
+    ],
+    "links": [
+      "DP4"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "88a51a6fb9ed4e27f46907280b801fd101e7531ac8334a4f64942bb0858471ee"
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "104",
+  "ber": "74-2",
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "actor": "a principal in a consulting firm",
+  "introduction": "A small community needs a municipal engineer and cannot afford a full-time office.",
+  "decisions": [
+    {
+      "title": "The municipal appointment",
+      "context": "The community hires consultants on a fee or retainer basis. Your firm could later handle the community’s capital projects.",
+      "role": "http://proethica.org/ontology/case/104#Consulting_Firm_Principal_Engineer_Consultant",
+      "timeline": [
+        {
+          "sequence": 2,
+          "label": "Consultant Firm Retention",
+          "uri": "http://proethica.org/ontology/case/104#Consultant_Firm_Retention"
+        },
+        {
+          "sequence": 3,
+          "label": "Municipal Engineer Designation",
+          "uri": "http://proethica.org/ontology/case/104#Municipal_Engineer_Designation"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "a principal of the firm"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4",
+        "DP5"
+      ],
+      "question": "Will you serve as municipal engineer while remaining available for those projects through your firm?",
+      "options": [
+        "Accept the appointment and continue to participate in the firm’s work for the community.",
+        "Decline the appointment and pursue the capital projects alone."
+      ],
+      "outcome": "In the arrangement described, a principal serves as municipal engineer and the municipality usually retains the firm for capital projects.",
+      "assessment": "The Board permitted the arrangement because the principal served the municipality as a consultant. The distinction from a municipal employee mattered to this conclusion."
+    }
+  ],
+  "other_perspective": {
+    "title": "Advice on selecting the firm",
+    "context": "Advising on consultant selection is among the usual duties. The facts do not describe a principal advising the municipality to select the principal’s own firm.",
+    "role": "http://proethica.org/ontology/case/104#Firm_Principal_Municipal_Engineer",
+    "timeline": [
+      {
+        "sequence": 4,
+        "label": "Capital Project Retention",
+        "uri": "http://proethica.org/ontology/case/104#Capital_Project_Retention"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "retention of consultants"
+      }
+    ],
+    "links": [
+      "DP3"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "27e837944c5dc6f58c4e2cdf605d8706594039a5faf9f1983bdd3fb92a2b072a"
+}

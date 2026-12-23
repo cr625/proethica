@@ -1,0 +1,108 @@
+{
+  "case_id": "111",
+  "ber": "15-2",
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "actor": "Engineer A",
+  "introduction": "You signed and sealed reports on hurricane damage to homes for XYZ Engineering. The insurer covers hurricane damage and excludes pre-existing conditions.",
+  "decisions": [
+    {
+      "title": "The supervisor’s request",
+      "context": "Supervisor B wants you to attribute some damage to pre-existing conditions. You see no factual or technical support for the change.",
+      "role": "http://proethica.org/ontology/case/111#Engineer_A_Inspector_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Report Signing and Sealing",
+          "uri": "http://proethica.org/ontology/case/111#Report_Signing_and_Sealing"
+        },
+        {
+          "sequence": 4,
+          "label": "Report Change Request",
+          "uri": "http://proethica.org/ontology/case/111#Report_Change_Request"
+        },
+        {
+          "sequence": 5,
+          "label": "Refusal to Alter Reports",
+          "uri": "http://proethica.org/ontology/case/111#Refusal_to_Alter_Reports"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "asks Engineer A to make changes"
+        }
+      ],
+      "links": [
+        "DP3"
+      ],
+      "question": "How will you respond before the reports go out?",
+      "options": [
+        "Stand by your findings and decline the changes.",
+        "Decline the changes and ask to check the outgoing copies against your signed reports."
+      ],
+      "outcome": "A refused the changes. B then sent reports to the insurer.",
+      "assessment": "The Board’s conclusion addresses the later discrepancy. It specifies no separate precaution at this earlier stage."
+    },
+    {
+      "title": "Conflicting accounts of your findings",
+      "context": "Owners say the insurer denied claims because reports bearing your signature and seal attributed damage to pre-existing conditions. You had attributed it to the hurricane.",
+      "role": "http://proethica.org/ontology/case/111#Engineer_A_Inspector_Engineer",
+      "timeline": [
+        {
+          "sequence": 7,
+          "label": "Claim Denials Reported by Owners",
+          "uri": "http://proethica.org/ontology/case/111#Insurance_Claim_Denial"
+        },
+        {
+          "sequence": 8,
+          "label": "A Learns of the Discrepancy",
+          "uri": "http://proethica.org/ontology/case/111#Alteration_Discovery"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "claims were denied"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP2",
+        "DP4"
+      ],
+      "question": "How will you follow up on the owners’ accounts?",
+      "options": [
+        "Ask the firm what it sent and seek immediate correction through the authorities if you find misrepresentation.",
+        "Explain your original findings to the owners and leave further inquiry to them."
+      ],
+      "outcome": "The record ends with the discrepancy. It supplies no technical basis for the apparent alteration or proof of who made it.",
+      "assessment": "The Board required A to investigate the firm’s actions and, if there was an effort to misrepresent the findings, seek immediate correction through the licensure board and other appropriate officials."
+    }
+  ],
+  "other_perspective": {
+    "title": "The firm’s procedures",
+    "context": "A final comparison of outgoing reports with signed copies is a possible safeguard. The facts do not describe the firm’s procedures.",
+    "role": "http://proethica.org/ontology/case/111#XYZ_Engineering_Provider",
+    "timeline": [
+      {
+        "sequence": 6,
+        "label": "Report Transmission",
+        "uri": "http://proethica.org/ontology/case/111#Report_Transmission"
+      }
+    ],
+    "evidence": [
+      {
+        "section": "Facts",
+        "line": 5,
+        "anchor": "sends them to the client"
+      }
+    ],
+    "links": [
+      "DP5"
+    ]
+  },
+  "status": "reviewed",
+  "questions_sha256": "03c2f8f80d48c8530612bde29bd2054d187d6433aa8563d3d9a60e2bc8180b2f"
+}

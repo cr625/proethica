@@ -1,0 +1,82 @@
+{
+  "case_id": "105",
+  "ber": "11-12",
+  "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+  "actor": "Engineer A",
+  "introduction": "You advise Smithtown part time as town engineer and have a consulting practice.",
+  "decisions": [
+    {
+      "title": "The preliminary design",
+      "context": "You supported the town’s selection of Engineer B. After reviewing B’s road design, you believe the preliminary work falls short of the contract standards.",
+      "role": "http://proethica.org/ontology/case/105#Engineer_A_Town_Engineer",
+      "timeline": [
+        {
+          "sequence": 3,
+          "label": "Preliminary Work Review",
+          "uri": "http://proethica.org/ontology/case/105#Preliminary_Work_Review"
+        },
+        {
+          "sequence": 4,
+          "label": "A’s Assessment of B’s Work",
+          "uri": "http://proethica.org/ontology/case/105#Deficiency_Finding"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "reviews Engineer B"
+        }
+      ],
+      "links": [
+        "DP1",
+        "DP4"
+      ],
+      "question": "What will you tell Smithtown?",
+      "options": [
+        "Report your assessment of the work against B’s contract.",
+        "Withhold your assessment pending a separate review."
+      ],
+      "outcome": "The Board considered A’s advice to Smithtown about B’s performance. The facts describe A’s judgment without quoting a report.",
+      "assessment": "The Board found it ethical for A to tell Smithtown about the shortcomings."
+    },
+    {
+      "title": "The vacant assignment",
+      "context": "Smithtown has terminated B’s contract under its terms. The town still needs design services for the road.",
+      "role": "http://proethica.org/ontology/case/105#Engineer_A_Firm_Principal",
+      "timeline": [
+        {
+          "sequence": 6,
+          "label": "Contract Termination",
+          "uri": "http://proethica.org/ontology/case/105#Contract_Termination"
+        },
+        {
+          "sequence": 7,
+          "label": "A’s Offer of His Firm’s Services",
+          "uri": "http://proethica.org/ontology/case/105#Self-Selection_Service_Offer"
+        }
+      ],
+      "evidence": [
+        {
+          "section": "Facts",
+          "line": 5,
+          "anchor": "Following the termination"
+        }
+      ],
+      "links": [
+        "DP2",
+        "DP3"
+      ],
+      "question": "Will you offer your firm’s services?",
+      "options": [
+        "Offer to take over the design through your firm.",
+        "Keep your firm out of the replacement assignment."
+      ],
+      "outcome": "A offered the firm’s services and Smithtown agreed.",
+      "assessment": "The Board found it unethical for A to offer and agree to take over the work after reviewing B’s performance."
+    }
+  ],
+  "other_perspective": null,
+  "status": "reviewed",
+  "questions_sha256": "3b5bc7a9beeef47243f3abd73e328296b89fe55635a2e2746394c6d2f15be32a"
+}
