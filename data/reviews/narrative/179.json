@@ -1,0 +1,102 @@
+{
+  "case_id": "179",
+  "ber": "98-4",
+  "source_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+  "questions_sha256": "56592ccb04c0b5c5a9863e7ed296a954427a95bef1ea23d3b7cb8ee01b9754b6",
+  "conclusion_sha256": "d5d097018413637e56e410d89c4f939428e0cf5f1b864eebd0849e871e698271",
+  "opening": "Engineer A reviews documents for ABC Manufacturing to form an expert opinion in a patent dispute. The company pays her for the work. Several years later Attorney X represents a plaintiff in a product liability suit against ABC.",
+  "participants": [
+    [
+      "Engineer A",
+      "Engineer providing independent technical opinions",
+      "Engineer_A_Forensic_Expert_Witness"
+    ],
+    [
+      "ABC Manufacturing",
+      "Client in two patent disputes",
+      "ABC_Manufacturing_Client"
+    ],
+    [
+      "Attorney X",
+      "Counsel retaining Engineer A for the plaintiff in the intervening suit",
+      "Attorney_X_Retaining_Counsel"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "An assignment adverse to a former client",
+      "context": "The product liability suit is unrelated to the patent work.",
+      "decision": "Engineer A must decide whether her earlier service to ABC prevents her from working for the plaintiff.",
+      "outcome": "Attorney X retains Engineer A for the product liability litigation.",
+      "arguments": [
+        "plaintiff"
+      ]
+    },
+    {
+      "title": "Returning to ABC",
+      "context": "Several more years pass. ABC has a different patent dispute unrelated to either earlier matter.",
+      "decision": "Engineer A must decide whether she can work for ABC again after serving the opposing side in the product liability case.",
+      "outcome": "Engineer A performs the new assignment and receives payment. On cross-examination, opposing counsel suggests that her earlier work on different sides was improper.",
+      "arguments": [
+        "return",
+        "independence"
+      ]
+    }
+  ],
+  "arguments": {
+    "plaintiff": {
+      "title": "Working for the plaintiff",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it ethical for Engineer A to accept the unrelated product liability assignment.",
+      "grounds": "The patent engagement had ended years earlier. The later claim involved no aspect of that work.",
+      "warrant": "Loyalty to a former client does not create a permanent bar to taking an adverse position on an independent matter.",
+      "backing": "The Board interprets the faithful service requirement of II.4 in light of professional autonomy.",
+      "reference": "provisions",
+      "duty": [
+        "Limits of loyalty",
+        "Loyalty_Limits_to_Former_Clients"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "The Board recognizes that an engineer could exercise discretion to decline."
+    },
+    "return": {
+      "title": "Returning for another patent dispute",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board also approved the later service to ABC.",
+      "grounds": "The second patent case was separate from both prior matters despite the return of the same client.",
+      "warrant": "The relationship between the assignments matters to whether earlier loyalties compromise the new work. Repeated appearances involving one party alone establish no such conflict.",
+      "backing": "Section II.4 requires faithful service in each engagement while leaving room for independent judgment.",
+      "reference": "provisions",
+      "duty": [
+        "Successive engagements",
+        "Conflict_of_Interest_in_Serial_Engagements"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    },
+    "independence": {
+      "title": "The suggestion of improper advocacy",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board rejected the implication that serving different sides in these matters established a conflict.",
+      "grounds": "Opposing counsel questioned the engineer’s work for and against ABC during cross-examination.",
+      "warrant": "An engineering expert owes independent technical judgment and need not align permanently with plaintiffs or defendants.",
+      "backing": "The Board reads II.4 in light of the distinction between technical expertise and advocacy.",
+      "reference": "provisions",
+      "duty": [
+        "Professional independence",
+        "Professional_Independence_in_Adverse_Engagements"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "note": "The Board acknowledges possible disagreement about appearances and gives no ruling on trial procedure."
+    }
+  },
+  "open_issues": {
+    "DP2": "When Engineer A should have discussed the earlier work with opposing counsel."
+  },
+  "status": "reviewed"
+}

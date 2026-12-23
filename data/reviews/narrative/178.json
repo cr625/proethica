@@ -1,0 +1,103 @@
+{
+  "case_id": "178",
+  "ber": "97-2",
+  "source_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+  "questions_sha256": "a726b25a920a0dd1364811122240467c11556a171f62c92f12b134731af398cf",
+  "conclusion_sha256": "2ac883dfb0fab4ce6ac0c5dcc02ac79ca747b05da5ea4b0a0774c563db381f6d",
+  "opening": "As an employee of ABC Engineering Company, Engineer A prepares a funding report for Clover City’s water treatment plant expansion. The report includes funding for an elevated storage tank beyond the original scope. The city pays ABC for the report. ABC has no contract to design the tank.",
+  "participants": [
+    [
+      "Engineer A",
+      "ABC employee considering independent practice",
+      "Engineer_A_Employee_Engineer"
+    ],
+    [
+      "ABC Engineering Company",
+      "Employer with a major client in Clover City",
+      "ABC_Engineering_Company_Employer"
+    ],
+    [
+      "Clover City",
+      "City that commissioned the report",
+      "Clover_City_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "A suggestion from the city",
+      "context": "Impressed by Engineer A’s initiative, officials suggest opening a firm in Clover City. They would consider a city retainer and a tank design contract.",
+      "decision": "Engineer A must decide whether to establish a firm and how to handle the city’s interest while employed by ABC.",
+      "outcome": "Six months later Engineer A decides to establish the firm. The Board notes no disclosure to ABC and no agreement with the city.",
+      "arguments": [
+        "firm",
+        "disclosure"
+      ]
+    },
+    {
+      "title": "Approaching ABC’s clients",
+      "context": "Engineer A initially refrains from soliciting ABC’s clients. There is no noncompete agreement.",
+      "decision": "Engineer A must decide when to approach those clients and whether the earlier work limits competition.",
+      "outcome": "After a year has passed, Engineer A begins seeking work from ABC’s clients, including Clover City. The case reports no resulting award.",
+      "arguments": [
+        "clients"
+      ]
+    }
+  ],
+  "arguments": {
+    "firm": {
+      "title": "Establishing the firm",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it ethical for Engineer A to establish a firm in Clover City.",
+      "grounds": "Engineer A was an employee. The city expressed preliminary interest without promising a contract.",
+      "warrant": "An engineer is free to establish a practice. The Board saw the decision as independent of any developing arrangement with this client.",
+      "backing": "The Board reconciles the loyalty requirement in II.4 with the freedom to enter independent practice.",
+      "reference": "provisions",
+      "duty": [
+        "Independent practice",
+        "Free_Enterprise_in_Firm_Establishment"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "disclosure": {
+      "title": "The absence of disclosure",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board gave little weight to the lack of disclosure to ABC in these circumstances.",
+      "grounds": "The city initiated the contact and no agreement followed. Engineer A deferred competition.",
+      "warrant": "A preliminary expression of interest carried less weight when the decision to leave appeared independently motivated.",
+      "backing": "In comparing Case 86-5 the Board distinguishes telling an employer of a client’s interest from obtaining consent.",
+      "reference": "precedents",
+      "duty": [
+        "Disclosure to the employer",
+        "Disclosure_to_Employer_ABC"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "note": "The Board does not recommend secrecy."
+    },
+    "clients": {
+      "title": "Solicitation after a year",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board approved Engineer A’s later solicitation, including contact with Clover City.",
+      "grounds": "The city valued Engineer A’s work. Engineer A waited, had no noncompete agreement and appeared to have no specialized project knowledge restricting competition.",
+      "warrant": "A client’s choice and an employee’s opportunity to compete can coexist with respect for the former employer’s goodwill. Familiarity with a client alone need not restrict solicitation.",
+      "backing": "The Board distinguishes the specialized knowledge in Case 77-11 and considers the limits in III.4 and III.4.a.",
+      "reference": "provisions",
+      "duty": [
+        "Balancing the parties’ interests",
+        "Fair_and_Equitable_Balancing_of_Interests"
+      ],
+      "analyses": [
+        "DP2",
+        "DP5"
+      ],
+      "qualifier": "The opinion sets no general one-year waiting period and gives no permission to disclose confidential information."
+    }
+  },
+  "open_issues": {
+    "DP4": "Whether including tank funding beyond the original scope was appropriate."
+  },
+  "status": "reviewed"
+}

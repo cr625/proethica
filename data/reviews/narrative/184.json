@@ -1,0 +1,116 @@
+{
+  "case_id": "184",
+  "ber": "25-1",
+  "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+  "questions_sha256": "dfe8cdd2a16f82c3658101313552518f88430028fcfbbc74a2c63d374bf5891f",
+  "conclusion_sha256": "e44fd3ae4e1e0385f9a207fbca6def3898761c5fc26b2c91356565c3b589b9c0",
+  "opening": "Engineer Z recently joined Firm A, a mechanical engineering firm designing ground support equipment for a munitions manufacturer. The work has two stated purposes. It protects military personnel from accidental injury while handling live munitions and makes the delivery of lethal force more effective.",
+  "participants": [
+    [
+      "Engineer Z",
+      "Professional engineer responsible for safety interlocks and supervision of prototype testing",
+      "Engineer_Z_Engineer"
+    ],
+    [
+      "Firm A",
+      "Employer performing the equipment contract",
+      "Firm_A_Employer"
+    ],
+    [
+      "Ordnance technicians",
+      "Personnel whose handling risks the project addresses",
+      "Ordnance_Technicians_End_User"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Continuing the current assignment",
+      "context": "During design reviews, Engineer Z considers how the work contributes to both aims of the project.",
+      "decision": "Engineer Z must decide whether continuing the safety work is consistent with their conscience given the equipment’s role in combat.",
+      "outcome": "Engineer Z decides to continue working on the project.",
+      "arguments": [
+        "safety",
+        "conscience"
+      ]
+    },
+    {
+      "title": "Setting a limit on future work",
+      "context": "Engineer Z wants to move to a different team after delivering the current documents.",
+      "decision": "Engineer Z must decide how to communicate the commitment to finish this assignment and the wish to avoid future munitions projects.",
+      "outcome": "Engineer Z emails the leadership of Firm A, promises to finish and requests reassignment after delivery. The account ends with the request.",
+      "arguments": [
+        "notice",
+        "response"
+      ]
+    }
+  ],
+  "arguments": {
+    "safety": {
+      "title": "Participation to protect personnel",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found participation to protect military personnel from accidental harm ethical.",
+      "grounds": "The assignment includes verifying safety requirements for equipment intended to reduce injuries during handling.",
+      "warrant": "The duty to protect people from harm extends to military personnel exposed to occupational hazards.",
+      "backing": "The Board applies Fundamental Canon I.1 on public safety, health and welfare.",
+      "reference": "provisions",
+      "duty": [
+        "Safety of personnel",
+        "Public_Safety_in_Munitions_Equipment_Design"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "conscience": {
+      "title": "Freedom to decline",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "Engineer Z could also ethically decline work that makes delivery of lethal force more effective as a matter of conscience.",
+      "grounds": "The same assignment supports safer handling and more effective use of force. Engineer Z reflects on both purposes.",
+      "warrant": "An ethical reason to contribute to personnel safety leaves room for a conscientious objection to the other purpose.",
+      "backing": "The Board draws on Case 06-8 on conscience in military service and Case 22-10 on professional dissent.",
+      "reference": "precedents",
+      "duty": [
+        "Conscientious dissent",
+        "Professional_Dissent_in_Munitions_Relocation_Request"
+      ],
+      "analyses": [],
+      "note": "The Board suggests that staying on the project could help preserve lives. It leaves the choice to Engineer Z."
+    },
+    "notice": {
+      "title": "Notice about future assignments",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it ethical to tell Firm A that Engineer Z would finish this project and decline future munitions work.",
+      "grounds": "The email commits to completion and asks for a move to another team after document delivery.",
+      "warrant": "Honoring the current commitment serves the employer. Explaining the conflict gives the firm an opportunity to plan future assignments consistent with the engineer’s conscience.",
+      "backing": "The Board applies I.4 on faithful service and II.4.a on disclosure of conflicting interests.",
+      "reference": "provisions",
+      "duty": [
+        "Disclosure to the firm",
+        "Engineer_Z_Conflicting_Interest_Disclosure_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP3"
+      ]
+    },
+    "response": {
+      "title": "The employer’s response",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board hopes Firm A can accommodate the request and recognizes that it may be unable to do so.",
+      "grounds": "Engineer Z has requested a transfer. The record gives no decision by Firm A.",
+      "warrant": "Respect for a conscientious decision guides how colleagues should respond without guaranteeing that suitable work is available.",
+      "backing": "Section III.1.f calls for dignity, respect, fairness and freedom from discrimination.",
+      "reference": "provisions",
+      "duty": [
+        "Respect for conscience",
+        "Dignity_Toward_Engineer_Zs_Conscience"
+      ],
+      "analyses": [
+        "DP4"
+      ],
+      "qualifier": "The Board describes resignation as likely if the firm continues munitions work and cannot accommodate the request. The case reports no resignation."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

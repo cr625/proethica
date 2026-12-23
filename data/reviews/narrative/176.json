@@ -1,0 +1,77 @@
+{
+  "case_id": "176",
+  "ber": "93-4",
+  "source_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+  "questions_sha256": "285dae8cb56ad0e5791006455783e02647db68dbb7041990af94eb3b6b9fd52d",
+  "conclusion_sha256": "cb771bb439decd9294cc6a3d6ae700d39ecd571c795579a455cc03ac4e380215",
+  "opening": "The owner retains Engineer A for design and construction services. Their contract makes Engineer A the initial interpreter of the contract documents and judge of the work’s acceptability. During construction the owner and general contractor disagree over a concrete pour.",
+  "participants": [
+    [
+      "Engineer A",
+      "Designer assigned to interpret the contract",
+      "Engineer_A_Contract_Interpreter"
+    ],
+    [
+      "Owner",
+      "Client who approved changes in the work",
+      "Owner_Project_Owner"
+    ],
+    [
+      "General contractor",
+      "Contractor responsible for the concrete pour",
+      "General_Contractor"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Judging the concrete work",
+      "context": "Both parties ask Engineer A to review the dispute. In reviewing the work, Engineer A finds that the owner approved changes and the contractor complied with them.",
+      "decision": "Engineer A must decide how to reconcile loyalty to the owner with the responsibility to judge the work impartially.",
+      "outcome": "Engineer A agrees with the contractor. The owner accepts the interpretation but argues that loyalty should have produced a favorable decision for the owner.",
+      "arguments": [
+        "finding",
+        "loyalty"
+      ]
+    }
+  ],
+  "arguments": {
+    "finding": {
+      "title": "Following the professional findings",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found that ruling for the owner against Engineer A’s considered findings would have been unethical.",
+      "grounds": "The contractor complied with the changes the owner approved.",
+      "warrant": "An objective determination must reflect the agreed requirements and the work performed. The client’s preference cannot alter that evidence.",
+      "backing": "Section II.3.a requires objective and truthful statements. Case 85-5 illustrates the need to address evidence that challenges a preferred result.",
+      "reference": "provisions",
+      "duty": [
+        "Objective judgment",
+        "Engineer_A_Objectivity_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "loyalty": {
+      "title": "Loyalty through impartiality",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer A fulfilled the duty of loyalty by acting impartially in the assigned role.",
+      "grounds": "The contract expressly gave Engineer A the initial decision, and both parties sought the review.",
+      "warrant": "A candid interpretation provides the service the owner commissioned, helps resolve the dispute promptly and avoids the appearance of collusion.",
+      "backing": "The Board reads the duty of faithful service in II.4 together with the impartiality called for in the preamble.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty to the owner",
+        "Loyalty_to_Owner_via_Impartiality"
+      ],
+      "analyses": [
+        "DP1",
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "Who would judge the work under a design contract without this provision.",
+    "DP5": "Whether a separate explanation of the provision was needed before signing."
+  },
+  "status": "reviewed"
+}

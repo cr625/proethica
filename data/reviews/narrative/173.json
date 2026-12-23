@@ -1,0 +1,156 @@
+{
+  "case_id": "173",
+  "ber": "86-4",
+  "source_sha256": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+  "questions_sha256": "74e878fd377851332c08b9918f28bc69fd56f99400247013fdc189f28c090d0b",
+  "conclusion_sha256": "bc736688c631a0001f067dc3d296b1cc0b6634b4bf190d00fa756156ea01b168",
+  "opening": "Engineer A signs and seals the sheets of two sets of subdivision plans, five sheets for grading and 38 for public improvements. Dissatisfied with the plans, the client pays the full fee, discharges Engineer A and obtains the originals. Engineer A retains reproducible copies.",
+  "participants": [
+    [
+      "Engineer A",
+      "Original designer of the subdivision",
+      "Engineer_A_Original_Design_Engineer"
+    ],
+    [
+      "Engineer B",
+      "Engineer retained to review and redesign the project",
+      "Engineer_B_Redesign_Engineer"
+    ],
+    [
+      "Client",
+      "Client who provides the original drawings",
+      "Client_Subdivision_Project_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Taking over the work",
+      "context": "The client gives Engineer B the original drawings as a guide.",
+      "decision": "Engineer B must decide whether to notify Engineer A before review and whether to consult before making changes.",
+      "outcome": "The engineers have no contact after Engineer B is retained.",
+      "arguments": [
+        "notice"
+      ]
+    },
+    {
+      "title": "Identifying revisions",
+      "context": "Engineer B deletes a grading sheet, raises housing pads, reroutes a street and makes major changes to storm drains, pipe dimensions, sewers and utilities.",
+      "decision": "Engineer B must decide how to identify the changes and give credit for the work retained.",
+      "outcome": "Engineer B signs neither set and makes no specific notation of the changes. Engineer A’s signature and seal remain on the public improvement plans.",
+      "arguments": [
+        "changes",
+        "credit"
+      ]
+    },
+    {
+      "title": "Defining responsibility for the combined design",
+      "context": "The revised drawings incorporate both engineers’ work.",
+      "decision": "Engineer B must decide what responsibility to acknowledge for the complete set.",
+      "outcome": "Engineer B adds a note to the public improvement title sheet accepting responsibility for unspecified revisions.",
+      "arguments": [
+        "majority",
+        "control",
+        "liability"
+      ]
+    }
+  ],
+  "arguments": {
+    "notice": {
+      "title": "Review without prior notice",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found no violation in undertaking the services without first notifying Engineer A.",
+      "grounds": "The client paid and discharged the original designer before retaining Engineer B.",
+      "warrant": "Termination satisfied the exception to the review restriction. The original work still informed the redesign, making consultation useful before modification.",
+      "backing": "The discussion applies the historical peer review provision then numbered III.8.a and cites Case 79-7 on the value of the designer’s explanation.",
+      "reference": "precedents",
+      "duty": [
+        "Consulting the original designer",
+        "Peer_Review_Consultation_with_Engineer_A"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "changes": {
+      "title": "Identifying the revisions",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found it unethical to change individual sheets without clearly marking the changes.",
+      "grounds": "The general note referred to revisions without identifying any change to the systems or grading.",
+      "warrant": "A reader cannot tell from an unspecified note which features have changed. The omission misleads regardless of intent.",
+      "backing": "Section III.3.a addresses material misrepresentations and omissions.",
+      "reference": "provisions",
+      "duty": [
+        "Identifying changes",
+        "Engineer_B_Change_Notation_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ]
+    },
+    "credit": {
+      "title": "Credit for the work retained",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "Engineer B needed to distinguish each engineer’s contribution.",
+      "grounds": "Parts of the original design remained alongside new work without attribution.",
+      "warrant": "Taking responsibility for revisions does not identify the author of each part.",
+      "backing": "Section III.9 calls for due credit and recognition of others’ proprietary interests.",
+      "reference": "provisions",
+      "duty": [
+        "Attribution of design work",
+        "Engineer_B_Work_Attribution_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ]
+    },
+    "majority": {
+      "title": "Majority on the complete set",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The majority found it unethical for Engineer B to omit acknowledgment of full responsibility for the entire set.",
+      "grounds": "Engineer B made fundamental changes to several interconnected systems while accepting responsibility only for revisions.",
+      "warrant": "Changes in individual systems can affect the integrity of the design as a whole, making a limited statement inadequate in the majority’s view.",
+      "backing": "The majority invokes Section III.9 in its analysis of responsibility for the combined work.",
+      "reference": "provisions",
+      "duty": [
+        "Full design responsibility",
+        "Engineer_B_Full_Design_Responsibility_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ],
+      "rebuttal": "Two dissents challenge this finding for different reasons."
+    },
+    "control": {
+      "title": "First dissent on responsible charge",
+      "attribution": "ProEthica’s analysis of the dissent",
+      "claim": "The first dissent says Engineer B could not ethically assume responsibility for the entire design.",
+      "grounds": "Engineer B retained work that Engineer A had prepared and controlled. The dissent also describes missing design information.",
+      "warrant": "Responsibility for technical work should follow preparation and control. Review alone cannot give a successor responsible charge of the original work.",
+      "backing": "The dissent invokes II.2.c on the qualified preparer’s seal for each technical segment.",
+      "reference": "provisions",
+      "duty": [
+        "Responsible charge",
+        "Responsible_Charge_over_Sealed_Plans"
+      ],
+      "analyses": []
+    },
+    "liability": {
+      "title": "Second dissent on the extent of liability",
+      "attribution": "ProEthica’s analysis of the dissent",
+      "claim": "The second dissent would find no violation on the third question.",
+      "grounds": "The client arranged for one engineer to revise drawings prepared by another.",
+      "warrant": "Requiring full personal responsibility for both contributions would impose potentially unlimited liability on the successor in this dissent’s view.",
+      "backing": "The dissent challenges the majority’s reading of III.9 in light of the permission to undertake the review under the historical III.8.a.",
+      "reference": "provisions",
+      "duty": [
+        "Responsibility for revisions",
+        "Engineer_B_Revision_Responsibility_Duty"
+      ],
+      "analyses": []
+    }
+  },
+  "open_issues": {
+    "DP4": "What procedure to use for Engineer A’s existing signature and seal."
+  },
+  "status": "reviewed"
+}

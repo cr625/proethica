@@ -1,0 +1,120 @@
+{
+  "case_id": "172",
+  "ber": "85-4",
+  "source_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+  "questions_sha256": "d5c6610655b3b1128ac4fff9ea99b3afa21d8b5beeb1556dc3ba849633e44552",
+  "conclusion_sha256": "ae732aa2034843d8ee20ce78de82bb1f177d3a17c002a35c953acd533630176a",
+  "opening": "Attorney Z hires Engineer A, a forensic engineer, to prepare an engineering and safety analysis and testify for the plaintiff in a personal injury case.",
+  "participants": [
+    [
+      "Engineer A",
+      "Forensic engineer asked to work for opposing parties in succession",
+      "Engineer_A_Forensic_Expert_Witness_Engineer"
+    ],
+    [
+      "Attorney Z",
+      "Attorney for the plaintiff and first client",
+      "Attorney_Z_Retaining_Attorney"
+    ],
+    [
+      "Attorney X",
+      "Defense attorney seeking a second report",
+      "Attorney_X_Retaining_Attorney"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Findings unfavorable to the client",
+      "context": "Engineer A’s analysis suggests that the plaintiff was at fault.",
+      "decision": "Engineer A must decide whether the evidence supports the favorable report Attorney Z sought.",
+      "outcome": "Engineer A determines that it does not. The engagement ends and the fee is paid in full.",
+      "arguments": [
+        "objective"
+      ]
+    },
+    {
+      "title": "A request from the defense",
+      "context": "Attorney X learns why Engineer A could not support the plaintiff and asks for an independent analysis in the same proceeding.",
+      "decision": "Engineer A must decide how to address obligations to Attorney Z before agreeing to work for the defense.",
+      "outcome": "Engineer A agrees to provide the report. The record gives no account of delivery or testimony.",
+      "arguments": [
+        "adverse",
+        "consultation",
+        "loyalty"
+      ]
+    }
+  ],
+  "arguments": {
+    "objective": {
+      "title": "Objectivity in the first assignment",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board approved Engineer A’s refusal to give an opinion the analysis could not support.",
+      "grounds": "The assessment ran against the position of the party paying for the work.",
+      "warrant": "An expert’s responsibility for an accurate opinion persists when the findings disadvantage the client.",
+      "backing": "Section II.3.a requires objective and truthful professional reports and testimony.",
+      "reference": "provisions",
+      "duty": [
+        "Objectivity in reporting",
+        "Engineer_A_Objectivity_Duty"
+      ],
+      "analyses": [
+        "DP4"
+      ]
+    },
+    "adverse": {
+      "title": "Accepting the opposing assignment",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the agreement to provide the defense report unethical.",
+      "grounds": "The plaintiff and Attorney Z had shared information in the first review. Attorney X knew the circumstances of its outcome.",
+      "warrant": "The same expert could not simply disregard information acquired from one side when assessing the same events for the other.",
+      "backing": "The Board applies III.4.b and compares the adverse engagement in Case 82-6.",
+      "reference": "provisions",
+      "duty": [
+        "Conflicting engagements",
+        "Conflict_of_Interest_in_Successive_Retentions"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "rebuttal": "Payment, termination and describing the second analysis as independent did not resolve the conflict."
+    },
+    "consultation": {
+      "title": "Discussion with Attorney Z",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "At a minimum, Engineer A should have discussed the matter fully with Attorney Z.",
+      "grounds": "The request came from opposing counsel in the same case after the original work ended.",
+      "warrant": "The former client has an interest in how specialized knowledge acquired during the assignment might be used.",
+      "backing": "Section III.4.b requires the consent of all interested parties under these circumstances.",
+      "reference": "provisions",
+      "duty": [
+        "Consultation with the former client",
+        "Engineer_A_Attorney_Z_Consultation_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "qualifier": "The Board gives no assurance that discussing the matter with Attorney Z alone would suffice."
+    },
+    "loyalty": {
+      "title": "Duration of trust and loyalty",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board recognized a continuing duty through at least the duration of this proceeding.",
+      "grounds": "Engineer A still held information obtained from the plaintiff’s side while the dispute continued.",
+      "warrant": "The former client remains exposed to adverse use of information as long as the same dispute is pending.",
+      "backing": "Sections II.1.c and III.4.b protect confidential information and the interests of a former client.",
+      "reference": "provisions",
+      "duty": [
+        "Loyalty to a former client",
+        "Engineer_A_Former_Client_Loyalty_Duty"
+      ],
+      "analyses": [
+        "DP5"
+      ],
+      "note": "The Board left the ultimate duration open."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether an advance waiver should have been sought when the first engagement ended."
+  },
+  "status": "reviewed"
+}

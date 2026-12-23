@@ -1,0 +1,91 @@
+{
+  "case_id": "177",
+  "ber": "94-5",
+  "source_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+  "questions_sha256": "fedad3027af1447e7fcb2f51bb8e5a0ebcc98531333b9f189a8e7559c131bd57",
+  "conclusion_sha256": "ff0c85431ee3cf8dce65195b19c46e54aa2b1e0295927fd0cc95df8da9ca7210",
+  "opening": "The city retains Firm A to review development plans and inspect infrastructure that will pass to the city. Developers pay the city’s review expenses and the cost of inspection for compliance with city standards. The ordinance also requires separate inspection at the developers’ expense to protect their own interests.",
+  "participants": [
+    [
+      "Firm A as city engineer",
+      "Consultant performing review and inspection for the city",
+      "Firm_A_City_Engineer"
+    ],
+    [
+      "Firm A as private consultant",
+      "Provider of design and inspection services to developers",
+      "Firm_A_Private_Developer_Consultant"
+    ],
+    [
+      "City",
+      "Beneficiary of the municipal review and inspections",
+      "City_Client"
+    ],
+    [
+      "Developers",
+      "Private clients of the same firm",
+      "Private_Developers_Client"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Serving both sides of the review",
+      "context": "Developers must submit their plans to the city for approval.",
+      "decision": "Firm A must decide whether to serve developers whose work the firm reviews for the city.",
+      "outcome": "Firm A provides private design and inspection services and reviews developer drawings for the city. The Board describes the firm as reviewing drawings it prepared.",
+      "arguments": [
+        "dual"
+      ]
+    },
+    {
+      "title": "Promoting inspection services",
+      "context": "The municipal and private inspections serve different purposes.",
+      "decision": "Firm A must decide how to represent the value of its municipal role to potential private clients.",
+      "outcome": "Firm A promotes its position as city engineer and tells prospective clients they can save 50 percent on inspection costs by hiring the firm.",
+      "arguments": [
+        "marketing"
+      ]
+    }
+  ],
+  "arguments": {
+    "dual": {
+      "title": "Conflicting responsibilities",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the combination of city engineer and private review and inspection services unethical on these facts.",
+      "grounds": "Firm A prepared drawings for developers and reviewed them for the city. One client paid for services benefiting the other.",
+      "warrant": "The firm would have to judge its own private work for a public client whose interests may differ. The payment arrangement deepens that conflict.",
+      "backing": "Section II.4.d restricts public participation in decisions about services the engineer or firm provides.",
+      "reference": "provisions",
+      "duty": [
+        "Conflict between clients",
+        "Conflict_of_Interest_in_Dual_Client_Service"
+      ],
+      "analyses": [
+        "DP1",
+        "DP4"
+      ],
+      "note": "The question and conclusion use Engineer A. The facts and discussion describe Firm A. The Board prescribes no replacement funding arrangement."
+    },
+    "marketing": {
+      "title": "The claimed savings",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board questioned using the city position to market a 50 percent saving.",
+      "grounds": "Firm A promoted savings while the ordinance required a separate inspection to protect the developer.",
+      "warrant": "Meeting city standards alone might leave private interests unprotected. The offer raised a question about the scope of service the developer would receive.",
+      "backing": "The discussion applies the conflict concern in II.4.d to the different purposes of the two inspections.",
+      "reference": "provisions",
+      "duty": [
+        "Marketing the city role",
+        "Proper_Solicitation_in_City_Engineer_Marketing"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "qualifier": "The Board raises a possibility. The case establishes neither actual savings nor a deficient inspection."
+    }
+  },
+  "open_issues": {
+    "DP3": "Whether the city should revise its ordinance or change how it selects inspectors."
+  },
+  "status": "reviewed"
+}

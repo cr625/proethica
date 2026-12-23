@@ -1,0 +1,89 @@
+{
+  "case_id": "181",
+  "ber": "96-8",
+  "source_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+  "questions_sha256": "a16aead1e8e3f3cdbcd34df238f0e14dc02ffe4be559e61571dc12aa28de5e9f",
+  "conclusion_sha256": "9fae0a30fdff462ed96f67679906ee677e5caf8866d96a164d0d265d55cb2458",
+  "opening": "Engineer A participates in a peer review program that uses confidentiality agreements to encourage firms to share information. At Engineer B’s firm, Engineer A examines technical documents for several recent design projects.",
+  "participants": [
+    [
+      "Engineer A",
+      "Peer reviewer assessing the safety concern",
+      "Engineer_A_Peer_Reviewer"
+    ],
+    [
+      "Engineer B",
+      "Engineer whose design work is under review",
+      "Engineer_B_Design_Engineer"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Possible safety violations in a confidential review",
+      "context": "The documents suggest that the work may violate state and local safety requirements and could endanger the public.",
+      "decision": "Engineer A must assess the danger, decide how to raise the concern with Engineer B and determine what to do if the issue remains unresolved.",
+      "outcome": "The case ends with the discovery. It describes no discussion, refusal to correct the work or notification of authorities.",
+      "arguments": [
+        "risk",
+        "discussion",
+        "warning"
+      ]
+    }
+  ],
+  "arguments": {
+    "risk": {
+      "title": "Assessing urgency",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board leaves the risk assessment to Engineer A and calls for immediate notice to Engineer B if harm is imminent.",
+      "grounds": "The facts indicate possible violations and possible danger without establishing imminence.",
+      "warrant": "The reviewer must judge urgency from the available circumstances. Immediate notice gives the designer an opportunity to address a serious risk.",
+      "backing": "The Board applies the priority of public safety in its discussion of threats to life, people or property.",
+      "reference": "provisions",
+      "duty": [
+        "Assessing public safety",
+        "Engineer_A_Public_Safety_Duty"
+      ],
+      "analyses": [
+        "DP3",
+        "DP5"
+      ],
+      "note": "In discussing imminent danger, the Board says Engineer A may cooperate with authorities if Engineer B fails to take appropriate corrective action."
+    },
+    "discussion": {
+      "title": "Seeking early resolution",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "If Engineer A determines that the work violates or may violate safety requirements and endangers the public, Engineer A should immediately discuss the matter with Engineer B.",
+      "grounds": "The possible violations surfaced through access to technical information in a confidential review.",
+      "warrant": "Direct discussion can clarify the concern promptly while respecting the purpose of the review. Certainty about a violation need not precede action on a danger.",
+      "backing": "The Board weighs the confidentiality interest in III.4 against the responsibility to protect the public.",
+      "reference": "provisions",
+      "duty": [
+        "Prompt notice to the designer",
+        "Engineer_A_Peer_Notification_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ]
+    },
+    "warning": {
+      "title": "When the engineers cannot resolve the issue",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "If the issue remains unresolved, Engineer A must tell Engineer B that notifying and informing the proper authorities is the only remaining alternative.",
+      "grounds": "The review depends on confidentiality, yet the concern involves public danger if the Board’s conditions are met.",
+      "warrant": "When private efforts cannot address such danger, the public safety duty takes priority. The condition concerns resolution of the issue regardless of intent.",
+      "backing": "The Board interprets the limits of confidentiality under III.4 in light of the duty to cooperate with appropriate authorities discussed in the opinion.",
+      "reference": "provisions",
+      "duty": [
+        "Warning of further notification",
+        "Engineer_A_Escalation_Warning_Duty"
+      ],
+      "analyses": [
+        "DP2",
+        "DP4"
+      ],
+      "qualifier": "The opinion gives no general permission to release the firm’s records."
+    }
+  },
+  "open_issues": {},
+  "status": "reviewed"
+}

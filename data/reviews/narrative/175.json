@@ -1,0 +1,122 @@
+{
+  "case_id": "175",
+  "ber": "92-4",
+  "source_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+  "questions_sha256": "e8b4ced0402f8d67d1ba6ebb8605ff9be68f8e02e6787d10b04bb12db73b9bcc",
+  "conclusion_sha256": "6d03de73b28d3965df46b76332d103945c4f59634932e6ff1ea7deb5d36b3103",
+  "opening": "Engineer A, an environmental engineer for the state, is assigned a construction permit for a power plant at a manufacturing facility. A superior urges quick action and believes the proposed boiler process will remove 90 percent of the sulfur dioxide and satisfy the rules. Engineer A believes external scrubbers are necessary.",
+  "participants": [
+    [
+      "Engineer A",
+      "State engineer reviewing the permit",
+      "Engineer_A_Environmental_Engineer"
+    ],
+    [
+      "Superior",
+      "Supervisor pressing for prompt preparation",
+      "Superior_Supervisor"
+    ],
+    [
+      "Registration board",
+      "Body consulted about the licensing implications",
+      "State_Engineering_Registration_Board"
+    ],
+    [
+      "State authorities",
+      "Officials investigating the matter",
+      "State_Authorities_Investigators"
+    ]
+  ],
+  "moments": [
+    {
+      "title": "Responding to the disagreement",
+      "context": "Engineer A believes a permit based on the proposed design would violate air pollution standards.",
+      "decision": "Engineer A must decide whether to seek guidance, issue the permit, refuse approval or withdraw from further work.",
+      "outcome": "The registration board warns of possible license consequences on limited information. Engineer A refuses to issue the permit and submits findings to the superior. The department authorizes issuance.",
+      "arguments": [
+        "guidance",
+        "permit",
+        "withdrawal"
+      ]
+    },
+    {
+      "title": "Considering additional notice",
+      "context": "The matter receives widespread publicity and state authorities are investigating.",
+      "decision": "Engineer A must consider whether another notice to public officials would serve a purpose.",
+      "outcome": "The opinion reports an ongoing investigation and gives no result.",
+      "arguments": [
+        "notice"
+      ]
+    }
+  ],
+  "arguments": {
+    "guidance": {
+      "title": "Consulting the registration board",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board of Ethical Review considered the inquiry appropriate.",
+      "grounds": "Engineer A sought advice about the possible consequences of approving a permit believed to violate environmental rules.",
+      "warrant": "Consulting the body responsible for licensure can clarify professional responsibilities when a superior disputes a safety judgment.",
+      "backing": "The Board treats the inquiry as consistent with II.1.a on raising concerns when judgment is overruled.",
+      "reference": "provisions",
+      "duty": [
+        "Accountability under pressure",
+        "Engineer_A_Accountability_Under_Pressure"
+      ],
+      "analyses": []
+    },
+    "permit": {
+      "title": "Issuance and refusal",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board found the refusal ethical and said issuing the permit would have been unethical.",
+      "grounds": "Engineer A considered the proposed controls inadequate despite the superior’s contrary assessment.",
+      "warrant": "An engineer who believes a design fails applicable safety requirements cannot justify approving it on the strength of a superior’s assurance.",
+      "backing": "Sections I.1 and II.1.b give public safety priority and restrict approval to conforming documents.",
+      "reference": "provisions",
+      "duty": [
+        "Regulatory compliance",
+        "Engineer_A_Regulatory_Compliance_Duty"
+      ],
+      "analyses": [
+        "DP1"
+      ],
+      "note": "The Board gives no independent determination of the boiler’s performance."
+    },
+    "withdrawal": {
+      "title": "Continuing responsibility",
+      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "claim": "The Board expressly found that withdrawing from further work would have been unethical.",
+      "grounds": "Engineer A saw a public health issue and had documented the grounds for refusal.",
+      "warrant": "The Board reasoned that an engineer in this public role should stand by the technical judgment when public safety is at stake.",
+      "backing": "The opinion invokes the public welfare duty in I.1 and distinguishes the spending dispute in Case 82-5.",
+      "reference": "provisions",
+      "duty": [
+        "Standing by a safety judgment",
+        "Engineer_A_Stand_By_Position_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "note": "The final sentence of the discussion describes disassociation as avoiding professional compromise. That language is in tension with the explicit conclusion on withdrawal."
+    },
+    "notice": {
+      "title": "Further contact with authorities",
+      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "claim": "The Board saw no need for another notice on these facts.",
+      "grounds": "State officials already knew of the issue and had opened an investigation.",
+      "warrant": "The purpose of alerting responsible authorities had been met. Another notice would convey no new warning.",
+      "backing": "The Board contrasts the hidden problem in Case 88-6 when explaining the scope of II.1.a.",
+      "reference": "precedents",
+      "duty": [
+        "Reporting safety concerns",
+        "Engineer_A_Findings_Reporting_Duty"
+      ],
+      "analyses": [
+        "DP3"
+      ]
+    }
+  },
+  "open_issues": {
+    "DP4": "How to judge the superior’s instruction separately."
+  },
+  "status": "reviewed"
+}
