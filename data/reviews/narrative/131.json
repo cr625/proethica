@@ -2,7 +2,7 @@
   "case_id": "131",
   "ber": "92-2",
   "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
-  "questions_sha256": "6fa9b0b38fa6d14aedda7467a9e032b50f3bdffb642b87f8c8cfbb468107a737",
+  "questions_sha256": "bde1f51dc7a4e4716836f303d1dea8df9a9a9a1507b810b15fe4fa2ecf6dfd2f",
   "conclusion_sha256": "e87c8d30732ee966040e58618f6e0a2f60d81ac55bfdae1eabbcd88d0e6ee2a4",
   "opening": "Engineer A is an engineer in training with a mechanical engineering degree and almost exclusively mechanical experience. A consulting firm that also employs electrical engineers lists Engineer A as an electrical engineer in its promotional literature.",
   "participants": [
@@ -49,7 +49,7 @@
   "arguments": {
     "notice": {
       "title": "Initial notice",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board approved notifying the marketing director.",
       "grounds": "The brochure assigned Engineer A a specialty at odds with the degree and experience described.",
       "warrant": "A firm’s collective expertise cannot substantiate a claim about one employee. Alerting the person responsible gives the firm an opportunity to correct it.",
@@ -61,11 +61,38 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer A is an EIT who is employed by a medium-sized consulting engineering firm in a small city. Engineer A has a degree in mechanical engineering and has performed services almost exclusively in the field of mechanical engineering. Engineer A learns that the firm has begun a marketing campaign and in its literature lists Engineer A as an electrical engineer. There are other electrical engineers in the firm. Engineer A alerts the marketing director, also an engineer, to the error in the promotional literature, and the marketing director, indicates that the error will be corrected. However, after a period of six months, the error is not corrected.",
+        "Engineers, as with all professionals are admonished to perform professional services only in areas of their competence. As part of the engineer's relations with his client, employer and the general public the engineer has a fundamental obligation to issue public statements in a objective and truthful manner (Code Section I.3.) In addition, where the engineer is seeking professional engagements, the engineer must always take all reasonable steps to avoid misleading and deceptive acts in the solicitation of professional employment.",
+        "In closing, while we believe Engineer A has taken an appropriate step in alerting the marketing director to the error in the brochure, we believe that after a period of six months during which the error was not corrected, Engineer A should raise the issue with a principal in the firm. While there is no indication that what has occurred under these facts is anything other than an negligent oversight, continued inaction by the firm in light of actual knowledge of the error could easily raise questions of improper and unethical conduct."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Mechanical Engineer",
+          "Engineer_A_Mechanical_Engineer"
+        ],
+        [
+          "Erroneous Electrical Engineer Listing",
+          "Erroneous_Electrical_Engineer_Listing"
+        ],
+        [
+          "Engineer A Awareness Of Listing Error",
+          "Engineer_A_Awareness_Of_Listing_Error"
+        ],
+        [
+          "Marketing Director Notified Of Error",
+          "Marketing_Director_Notified_Of_Error"
+        ],
+        [
+          "Honesty in Marketing Credentials",
+          "Honesty_in_Marketing_Credentials"
+        ]
       ]
     },
     "correct": {
       "title": "Prompt correction",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The director must correct the misleading impression promptly for Engineer A and for current and prospective clients.",
       "grounds": "The director received direct notice. The Board identified an inexpensive correction sheet as one option.",
       "warrant": "The logistics of reprinting need not leave readers relying on a known error when a simpler correction is available.",
@@ -77,11 +104,42 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "note": "The Board found intentional misrepresentation in Case 83-1. In Case 90-4 it found an apparent oversight and still urged prompt correction. Here the firm received actual notice.",
+      "evidence": [
+        "Significantly, in BER Case 90-4, the Board noted that it was in no way condoning the failure of an engineering firm to correct material (brochures, resumes, etc.) which might have the unintentional effect of misleading clients, potential clients and others. While the Board recognized the realities of firm practice and the logistical problems involved in marketing and promotion, the Board noted it was important for firms to take actions to expeditiously correct any false impressions which might exist. In this regard, the Board indicated that engineering firms that use printed material as part of their marketing efforts should take reasonable steps to assure that such written material is as accurate and up-to-date as possible. In the case of marketing brochures and other similar materials, errata sheets, cover letters, strike-outs and, if necessary, reprints should be employed within a reasonable period of time in order to correct inaccuracies, particularly where a firm has reason to believe that a misunderstanding might occur. Firms that fail to take such measures run the risk of breaching ethical behavior.",
+        "We believe that the instant case presents a clear illustration of the last point raised earlier by the Board in BER Case 90-4. Under the facts, the firm's marketing director has been informed by the engineer in question that the firm's marketing brochure contains inaccurate information that could mislead and deceive a client or potential client. Under the reasoning in BER Case 90-4, the marketing director has an ethical obligation to take expeditious action to correct the error. Again, while we recognize basic logistical problems involved in distributing, correcting and reprinting brochures and other promotional material, we believe the marketing director, a professional engineer, has an ethical obligation both to the clients and potential clients as well as to the Engineer A to expeditiously correct the mis-impression which may have been created. As we noted in BER Case 90-4, this could take the form of a simple and inexpensive errata sheet inserted into the brochure."
+      ],
+      "related_entities": [
+        [
+          "Marketing Director Professional Engineer",
+          "Marketing_Director_Professional_Engineer"
+        ],
+        [
+          "Marketing Director Notified Of Error",
+          "Marketing_Director_Notified_Of_Error"
+        ],
+        [
+          "BER Case 83-1",
+          "BER_Case_83-1"
+        ],
+        [
+          "BER Case 90-4",
+          "BER_Case_90-4"
+        ],
+        [
+          "Honesty in Brochure Correction",
+          "Honesty_in_Brochure_Correction"
+        ],
+        [
+          "Marketing Director Representation Correction",
+          "Marketing_Director_Representation_Correction"
+        ]
       ]
     },
     "principal": {
       "title": "Involving a principal",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should raise the error with a principal and identify the applicable state board rules of professional conduct in writing.",
       "grounds": "Six months passed after the director received notice and promised action.",
       "warrant": "An apparent oversight can become an ethical concern when the firm knowingly leaves a misrepresentation in circulation. A principal can address that continued inaction.",
@@ -93,12 +151,34 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "qualifier": "The Board describes apparent negligence and warns about continued inaction. It recommends raising the issue within the firm and gives no instruction to file a complaint with the state board.",
+      "evidence": [
+        "Engineer A alerts the marketing director, also an engineer, to the error in the promotional literature, and the marketing director, indicates that the error will be corrected. However, after a period of six months, the error is not corrected.",
+        "In closing, while we believe Engineer A has taken an appropriate step in alerting the marketing director to the error in the brochure, we believe that after a period of six months during which the error was not corrected, Engineer A should raise the issue with a principal in the firm. While there is no indication that what has occurred under these facts is anything other than an negligent oversight, continued inaction by the firm in light of actual knowledge of the error could easily raise questions of improper and unethical conduct.",
+        "Engineer A should raise the issue of the error with a principal in the firm and note the appropriate requirements under the state board's rules of professional conduct in writing."
+      ],
+      "related_entities": [
+        [
+          "Uncorrected Marketing Error After Six Months",
+          "Uncorrected_Marketing_Error_After_Six_Months"
+        ],
+        [
+          "Board’s Assessment of the Uncorrected Listing",
+          "Negligent_Oversight_Finding_on_Brochure"
+        ],
+        [
+          "Firm Principal Escalation Recipient",
+          "Firm_Principal_Escalation_Recipient"
+        ],
+        [
+          "Engineer A Principal Escalation",
+          "Engineer_A_Principal_Escalation"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP1": "What procedure the firm should use to check credentials before publication.",
-    "DP5": "Whether any later failure to correct the error would require a complaint to the state board."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

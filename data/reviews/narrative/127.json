@@ -2,7 +2,7 @@
   "case_id": "127",
   "ber": "01-1",
   "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
-  "questions_sha256": "05c01119b15c0b39d6c09070e80dae60db223c70a32f010b19de7835a6c3b5ef",
+  "questions_sha256": "87bffbc62fb6caf050379331a1da9b4b591d017fe061353c10dcec96276b2782",
   "conclusion_sha256": "bcb9a5a4e570084c97fef66722b4b11b981571e5cff99b3a6a200f785431b07d",
   "opening": "Engineer A leaves a small private practice, Firm X, to establish Firm Y. Engineer C works at Firm X, where Engineer B is a principal.",
   "participants": [
@@ -55,7 +55,7 @@
   "arguments": {
     "plans": {
       "title": "The assurance on departure",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A had no duty to volunteer the assurance. The Board took it as intended to be truthful and found the later conduct inconsistent with it.",
       "grounds": "Engineer A described a solo practice and later recruited a colleague and approached existing clients of Firm X.",
       "warrant": "A voluntary assurance can affect how an employer treats a departing employee and therefore calls for honesty.",
@@ -67,11 +67,34 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "qualifier": "The later inconsistency gave the Board reason for concern. It did not find that A had planned to deceive Firm X at the time of departure.",
+      "evidence": [
+        "Engineer A had represented that he was going to start his own one-person consulting firm, Firm Y, and that he would not be in the position of competing with Firm X.",
+        "First, Engineer A made it clear at the time of his departure from Firm X that he was going to start his own one-person consulting firm, Firm Y, and that he would not be in the position of competing with Firm X. While Engineer A was not ethically obligated to make this statement, one must assume that Engineer A intended the statement to be a truthful and honest statement of fact. Engineer A’s statement clearly could have a significant impact on the manner in which Firm X treated Engineer A during Engineer A’s departure from Firm X. However, it is apparent that Engineer A’s subsequent actions were in direct conflict with his statement."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Former Firm X Employee",
+          "Engineer_A_Former_Firm_X_Employee"
+        ],
+        [
+          "Honesty in Departure Representations",
+          "Honesty_in_Departure_Representations"
+        ],
+        [
+          "A’s Conduct Conflicts with the Departure Statement",
+          "Contradicted_Non-Compete_Representation"
+        ],
+        [
+          "Engineer A Contradicted Departure Statement Bar",
+          "Engineer_A_Contradicted_Departure_Statement_Bar"
+        ]
       ]
     },
     "offer": {
       "title": "Freedom to change jobs",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the offer to Engineer C ethical.",
       "grounds": "The Board identified no applicable written restriction or specialized project knowledge that would require consent.",
       "warrant": "Possible disruption to an employer alone does not justify restricting an engineer’s freedom to change jobs.",
@@ -83,11 +106,47 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "qualifier": "The Board took account of A’s status as a former employee. A had been neither a partner nor a principal of X.",
+      "evidence": [
+        "A month after Engineer A departs from Firm X, Engineer B, a principal in Firm X learns that Engineer A has contacted one of Firm X’s employees, Engineer C, and offered her a position with Firm Y.",
+        "Moving to the specific facts of this case and balancing the interests of all parties involved in this matter, the Board believes that Engineer A’s actions in offering a position to Engineer C was not in and of itself unethical. The BER cannot find any specific language in the NSPE Code of Ethics that would prevent one engineer from offering an employment position to another engineer. Offers of employment are common practices in today’s marketplace and most engineers understand that in the absence of a written agreement or other restriction, an employed engineer has the freedom to move from one engineering position to another. Unlike BER Case No. 77-11, it does not appear that Engineer C has obtained any particular specialized knowledge as an employee of Firm X that would restrict her ability to go to work for Firm Y and eventually compete against Firm X. Also, no formal written agreement between Engineer C and Firm X would address the issue of whether and under what terms Engineer C could compete with Firm X after departing from Firm X. This approach is in essence the “flip side” of the standard employment relationship where an employer, with few exceptions, may generally discontinue the services of an employed engineer “at will.”",
+        "While the departure of an employee is often disruptive and costly to an employer’s operations as well as to a client’s needs, this is the price that a free society pays in striking a balance between the rights of individual employees and the legitimate business considerations in the employment market. It should also be noted that there does not appear to be anything under the facts to suggest that Engineer C is engaged in a specific project for which she has gained particular and specialized knowledge that would require Engineer C to gain the consent of Firm X or appropriate clients  to perform work for Firm Y. Also the Board believes that Engineer A’s conduct in hiring Engineer C is appropriate and within the bounds of what would be considered reasonable, particularly since Engineer A was an employee of Firm X and not a partner or principal of the firm."
+      ],
+      "related_entities": [
+        [
+          "Engineer C Employee Engineer",
+          "Engineer_C_Employee_Engineer"
+        ],
+        [
+          "Job Offer to Engineer C",
+          "Outstanding_Offer_To_Engineer_C"
+        ],
+        [
+          "Engineer C Specialized Knowledge Absence",
+          "Engineer_C_Specialized_Knowledge_Absence"
+        ],
+        [
+          "No Written Restriction on C’s Competition",
+          "Engineer_C_Noncompete_Agreement_Absence"
+        ],
+        [
+          "Engineer C Conditional Consent Duty",
+          "Engineer_C_Conditional_Consent_Duty"
+        ],
+        [
+          "Engineer A Former Employer Responsibility Duty",
+          "Engineer_A_Former_Employer_Responsibility_Duty"
+        ],
+        [
+          "Case 77-11",
+          "Nos._77-11"
+        ]
       ]
     },
     "solicit": {
       "title": "Questioning Firm X’s ability",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the solicitation unethical.",
       "grounds": "Engineer A initiated the contacts, invoked Engineer C’s expected departure to cast doubt on Firm X and asked for the work despite the earlier assurance.",
       "warrant": "The freedom to seek clients does not justify using questionable criticism of a competitor to secure commissions.",
@@ -99,11 +158,47 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "note": "In Case 97-2 the client encouraged the engineer to start a practice. The Board saw no comparable initiative from Firm X’s clients.",
+      "evidence": [
+        "Soon thereafter, Engineer B learns that Engineer A has contacted Firm X’s clients and is making representations that because Engineer C is going to be leaving Firm X to work for Firm Y, Firm X will be “hard pressed” to perform successfully on its projects and that Firm X’s clients should hire Firm Y to perform engineering services.",
+        "But under the facts, Engineer A has made at least one statement to the clients of Firm X stating or implying that Firm X might be incapable of fulfilling its professional obligations to them because of Engineer C’s pending departure. The combination of the departure of  Engineer C from Firm X and the hiring of Engineer C by Firm Y, along with the earlier expressed assurances by Engineer A about his intentions in establishing a new firm, give the Board great pause and concern in reviewing the motives and intentions of Engineer A. Moreover, unlike the facts in BER Case No. 97-2, in which the client actually approached the engineer and encouraged the engineer to open his own company and suggested that the engineer could expect a retainer with the client, there does not appear to be any client impetus that would mitigate the actions taken by Engineer A under the facts.  Considering all factors and earlier BER cases on this issue, the Board must conclude that Engineer A’s actions fell below the standards of appropriate ethical conduct.",
+        "It was not ethical for Engineer A to make representations that because Engineer C is going to be leaving Firm X to work for Firm Y, that Firm X will be “hard pressed” to perform successfully on its projects and that Firm X’s clients should hire Firm Y to perform engineering services."
+      ],
+      "related_entities": [
+        [
+          "Firm X Clients",
+          "Firm_X_Clients"
+        ],
+        [
+          "Disparaging Representations To Firm X Clients",
+          "Disparaging_Representations_To_Firm_X_Clients"
+        ],
+        [
+          "No Apparent Client Initiative",
+          "Absent_Client_Impetus_For_Engineer_A"
+        ],
+        [
+          "Engineer A Untruthful Criticism Solicitation Bar",
+          "Engineer_A_Untruthful_Criticism_Solicitation_Bar"
+        ],
+        [
+          "Engineer A Reputation Injury Boundary",
+          "Engineer_A_Reputation_Injury_Boundary"
+        ],
+        [
+          "Case 97-2",
+          "BER_Case_No._97-2"
+        ],
+        [
+          "Client Choice in Firm Retention",
+          "Client_Choice_in_Firm_Retention"
+        ]
       ]
     },
     "plans-c": {
       "title": "Representing a colleague’s plans",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board separately observed that misleading clients about Engineer C’s future plans was unethical.",
       "grounds": "Engineer A spoke of a departure as settled. The facts establish an offer and report no decision by Engineer C.",
       "warrant": "Clients assessing continuity of service need an accurate account of a proposed change in staffing.",
@@ -113,11 +208,29 @@
         "Truthful statements about staffing",
         "Engineer_A_Truthful_Representation_Duty"
       ],
-      "analyses": []
+      "analyses": [],
+      "note": "The Board calls the statements misleading. The opinion leaves C’s actual response to the offer unstated.",
+      "evidence": [
+        "Soon thereafter, Engineer B learns that Engineer A has contacted Firm X’s clients and is making representations that because Engineer C is going to be leaving Firm X to work for Firm Y, Firm X will be “hard pressed” to perform successfully on its projects and that Firm X’s clients should hire Firm Y to perform engineering services.",
+        "As an observation, the Board believes it was unethical for Engineer A to make misleading statements about Engineer C’s future plans."
+      ],
+      "related_entities": [
+        [
+          "Job Offer to Engineer C",
+          "Outstanding_Offer_To_Engineer_C"
+        ],
+        [
+          "Honesty in Departure Representations",
+          "Honesty_in_Departure_Representations"
+        ],
+        [
+          "Engineer C Employee Engineer",
+          "Engineer_C_Employee_Engineer"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether a change of plans would require a separate correction to Firm X."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

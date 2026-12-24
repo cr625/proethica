@@ -240,3 +240,42 @@ def test_timeline_uses_only_a_unique_visible_reviewed_action_for_a_punctuated_re
     assert explanations(action) == ['']
     link.rdf_json_ld = dict(source, action_id='case-163#Sealing_Registered_Engineers__Plans')
     assert explanations(action) == [source['reasoning']]
+
+
+def test_reference_note_stays_with_the_provision_and_preserves_quoted_text(monkeypatch):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock
+
+    from bs4 import BeautifulSoup
+    from flask import Flask, render_template
+    from app.services.validation.synthesis_view_builder import source_views
+
+    note = 'The Board discusses notice under this number. <em>Check the discussion.</em>'
+    text = 'Engineers shall conform with state registration laws in the practice of engineering.'
+    rows = [
+        TemporaryRDFStorage(id=1, case_id=126, extraction_type='code_provision_reference',
+                            entity_label='III.8.a.', entity_definition=text,
+                            rdf_json_ld={'referenceNote': note}),
+        TemporaryRDFStorage(id=2, case_id=126, extraction_type='code_provision_reference',
+                            entity_label='II.4.', entity_definition='Other section',
+                            rdf_json_ld={}),
+    ]
+    storage = MagicMock()
+    storage.query.filter.return_value.order_by.return_value.all.return_value = rows
+    monkeypatch.setattr(source_views, 'TemporaryRDFStorage', storage)
+    document = MagicMock()
+    document.query.get.return_value = SimpleNamespace(doc_metadata={})
+    monkeypatch.setattr(source_views, 'Document', document)
+    builder = source_views.SourceViewsMixin()
+    monkeypatch.setattr(builder, '_published_filter', lambda query: query, raising=False)
+    monkeypatch.setattr(builder, '_fetch_class_definitions', lambda labels: {}, raising=False)
+    with Flask('app').app_context():
+        view = builder.get_provisions_view(126)
+        html = render_template('shared/synthviews/_provisions.html', view=view)
+
+    page = BeautifulSoup(html, 'html.parser')
+    reference, = page.select('.provision-reference-note')
+    assert reference.text == note and reference.find('em') is None
+    card = reference.find_parent(class_='provision-card')
+    assert card.select_one('.provision-code').text == 'III.8.a'
+    assert card.select_one('.provision-text').text == text

@@ -140,6 +140,7 @@ class SourceViewsMixin:
                 'iao_label': prov.iao_document_label,
                 'applies_to': applies_to,
                 'top_mappings': _top_mappings(applies_to, max_n=3),
+                'reference_note': rdf_data.get('referenceNote'),
                 'case_excerpt': rdf_data.get('relevantExcerpt', ''),
                 'confidence': prov.match_confidence or 0.0
             })

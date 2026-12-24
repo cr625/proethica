@@ -2,7 +2,7 @@
   "case_id": "128",
   "ber": "04-11",
   "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
-  "questions_sha256": "953d149615894d6472b2db6331382e066fa299623477bc9991e142330c8b3076",
+  "questions_sha256": "3365fa6216671bef097b514d97340aec79d82b8eaf87ed3fc0839221660af4b0",
   "conclusion_sha256": "3ea814c0b40b4c996250f75e4e329d067f238edc88167dd943b9f7366fd73bd6",
   "opening": "The Board considers four independent examples of Engineer A distributing a business card. The first two compare cards at a business meeting. The other two change where Engineer A is licensed and how the card is used.",
   "participants": [
@@ -38,8 +38,7 @@
       "decision": "Engineer A must decide how to use the P.E. designation alongside an address in a state where Engineer A lacks a license.",
       "outcome": "The card Engineer A distributes lists the State E address and identifies B, C and D as the states of licensure.",
       "arguments": [
-        "listed",
-        "update"
+        "listed"
       ]
     },
     {
@@ -73,7 +72,7 @@
   "arguments": {
     "missing": {
       "title": "Situation 1. Missing physical address",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the first card inconsistent with the Code because it lacked a physical address.",
       "grounds": "The card used P.E. at a State E meeting without identifying any physical location or jurisdiction of licensure.",
       "warrant": "Readers may assume local licensure. A physical address gives them a starting point for interpreting a state-specific credential.",
@@ -85,11 +84,42 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Situation 1. Engineer A is licensed in States B, C, and D. Engineer A participates in a business meeting in State E and hands out a business card indicating that he is a P.E. The business card lists Engineer A’s name, phone, fax, and e-mail address but does not list a mailing address, nor does it identify the states in which Engineer A is licensed.",
+        "Situation (1) presents a circumstance that could easily raise questions concerning Engineer A being perceived as a “professional engineer” in a state where he/she is not licensed, e.g., State E. In recognition that engineering licensure falls within the jurisdiction of the states, it is the opinion of this Board that, to avoid confusion or any appearance of deception about licensure, business cards should identify a physical address for the engineer. The business card in Situation (1) does not identify a physical address, and for this reason the scenario is not acceptable.",
+        "Situation 1. Engineer A’s actions were not consistent with the NSPE Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Licensed Engineer",
+          "Engineer_A_Licensed_Engineer"
+        ],
+        [
+          "States B C D Licensure",
+          "States_B_C_D_Licensure"
+        ],
+        [
+          "State E Card Licensure Omission",
+          "State_E_Card_Licensure_Omission"
+        ],
+        [
+          "Situation 1 Licensure Misperception Risk",
+          "Situation_1_Licensure_Misperception_Risk"
+        ],
+        [
+          "Engineer A Card Address Omission",
+          "Engineer_A_Card_Address_Omission"
+        ],
+        [
+          "Conventional PE Card Assumption",
+          "Conventional_PE_Card_Assumption"
+        ]
       ]
     },
     "listed": {
       "title": "Situation 2. Clear identification of licenses",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board accepted the second card.",
       "grounds": "The card identified the State E address and the licenses in B, C and D.",
       "warrant": "Listing the licensed states corrects the inference a reader might otherwise draw from the State E address.",
@@ -99,27 +129,44 @@
         "Accurate license information",
         "Honesty_in_Licensure_Representation"
       ],
-      "analyses": []
-    },
-    "update": {
-      "title": "Keeping the card current",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board advises engineers and firms to update marketing materials as needed.",
-      "grounds": "The address and license information change what a reader can infer from these cards.",
-      "warrant": "Information that once identified the scope of a qualification accurately can mislead after a change in circumstances.",
-      "backing": "Sections III.3 and III.3.a address misleading statements and omissions.",
-      "reference": "provisions",
-      "duty": [
-        "Marketing accuracy",
-        "Engineer_A_Marketing_Accuracy_Duty"
+      "analyses": [],
+      "evidence": [
+        "Situation 2. Engineer A is licensed in States B, C and D. Engineer A is invited to a business meeting in State E and hands out a business card indicating that he is a P.E. The business card indicates that Engineer A is licensed in States B, C and D and lists Engineer A’s mailing address, etc. in State E.",
+        "In Situation (2), Engineer A identifies his residence as State E, the state in which he is attending the business meeting, and also identifies the states in which he is licensed. The clear representation is that Engineer A is not licensed in State E even though his business address is there. Under the NSPE Code of Ethics, Engineer A’s actions are truthful and not deceptive. The view of this Board is that a conventional assumption prevails; namely, that the engineer whose name and “P.E.” designation appears on a business card is licensed in the state indicated by the physical address on the card. If the engineer is not licensed in the state where he/she resides (or where his/her business resides) as per the physical address, then the card should clearly indicate the state(s) in which the person is licensed. Such is the case in Situation (2); there is no deception. By the same line of reasoning, Situation (3) also describes an ethically acceptable practice.",
+        "Situation 2. Engineer A’s actions were consistent with the NSPE Code of Ethics.",
+        "These items should be maintained and updated as necessary in order to avoid public misunderstanding about their, or their firm’s qualifications."
       ],
-      "analyses": [
-        "DP5"
-      ]
+      "related_entities": [
+        [
+          "States B C D Licensure",
+          "States_B_C_D_Licensure"
+        ],
+        [
+          "State E Card Licensure Disclosure",
+          "State_E_Card_Licensure_Disclosure"
+        ],
+        [
+          "Conventional PE Card Assumption",
+          "Conventional_PE_Card_Assumption"
+        ],
+        [
+          "Engineer A Business Card Address Duty",
+          "Engineer_A_Business_Card_Address_Duty"
+        ],
+        [
+          "Engineer A Marketing Accuracy Duty",
+          "Engineer_A_Marketing_Accuracy_Duty"
+        ],
+        [
+          "Situations 2 and 3 Truthful Representation",
+          "Situations_2_and_3_Truthful_Representation"
+        ]
+      ],
+      "note": "The Board also advises keeping cards and other marketing materials current so that a change in address or licensure does not mislead readers."
     },
     "office": {
       "title": "Situation 3. Different office and license states",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board accepted use of the card in State C.",
       "grounds": "The card identified the office in State B and expressly limited licensure to State C.",
       "warrant": "The limitation tells readers where the engineer is qualified to practice even when the office is elsewhere.",
@@ -131,11 +178,38 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Situation 3. Engineer A’s business card notes that Engineer A’s offices are in State B but that Engineer A is licensed in State C only. Engineer A resides and performs non-engineering consulting services in State B. Engineer A hands out his business card in State C.",
+        "If the engineer is not licensed in the state where he/she resides (or where his/her business resides) as per the physical address, then the card should clearly indicate the state(s) in which the person is licensed. Such is the case in Situation (2); there is no deception. By the same line of reasoning, Situation (3) also describes an ethically acceptable practice.",
+        "Situation 3. Engineer A’s actions were consistent with the NSPE Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "State C Only Licensure",
+          "State_C_Only_Licensure"
+        ],
+        [
+          "Non-Engineering Consulting In State B",
+          "Non-Engineering_Consulting_In_State_B"
+        ],
+        [
+          "Offices B License C Card Disclosure",
+          "Offices_B_License_C_Card_Disclosure"
+        ],
+        [
+          "Engineer A Business Card Address Duty",
+          "Engineer_A_Business_Card_Address_Duty"
+        ],
+        [
+          "Situations 2 and 3 Truthful Representation",
+          "Situations_2_and_3_Truthful_Representation"
+        ]
       ]
     },
     "social": {
       "title": "Situation 4. Sharing a card with a friend",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s conduct consistent with the Code.",
       "grounds": "The exchange was social and the card gave only State B information.",
       "warrant": "A card can serve as an introduction. These circumstances gave no reason to infer a claim to State C licensure or an offer of engineering work there.",
@@ -148,11 +222,39 @@
       "analyses": [
         "DP3"
       ],
-      "qualifier": "The discussion of a firm soliciting work concerns a separate example."
+      "qualifier": "The Board distinguishes giving someone a card from soliciting work. Its separate example of a firm seeking work assumes locally licensed engineers would represent the firm.",
+      "evidence": [
+        "Situation 4. Engineer A is licensed in State B and his business card contains only State B information. On a social visit to State C, Engineer A provides his business card to a non-engineer Friend X. Friend X shares the card with Engineer D, telling Engineer D that Engineer A recently gave Friend X the card while visiting State C. Engineer D reports Engineer A to the State C engineering licensure board.",
+        "This Board does not take the position that handing out a business card, in whatever setting, is tantamount to offering to do work.",
+        "Finally, as to Situation 4, the Board can see no violation of the NSPE Code. Clearly Engineer A’s distribution of his business card during a social occasion was entirely proper and was not intended as a representation that Engineer A was licensed in State C.",
+        "Situation 4. Engineer A’s actions were consistent with the NSPE Code of Ethics"
+      ],
+      "related_entities": [
+        [
+          "Situation 4 State B Licensure",
+          "State_B_Only_Licensure"
+        ],
+        [
+          "Friend X Non-Engineer Friend",
+          "Friend_X_Non-Engineer_Friend"
+        ],
+        [
+          "Situation 4 Proper Card Distribution",
+          "Situation_4_Proper_Card_Distribution"
+        ],
+        [
+          "Engineer A Licensure Compliance Duty",
+          "Engineer_A_Licensure_Compliance_Duty"
+        ],
+        [
+          "Engineer A Unlicensed State Solicitation",
+          "Engineer_A_Unlicensed_State_Solicitation"
+        ]
+      ]
     },
     "report": {
       "title": "Situation 4. Judgment in reporting",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board questioned Engineer D’s judgment and discretion.",
       "grounds": "The card referred only to State B, and Friend X received it on a social visit.",
       "warrant": "Receipt of a card in a state provides little basis by itself for inferring a misrepresentation about licensure there.",
@@ -165,9 +267,32 @@
       "analyses": [
         "DP4"
       ],
-      "note": "This observation concerns Engineer D. The four formal findings concern Engineer A."
+      "note": "This observation concerns Engineer D. The four formal findings concern Engineer A.",
+      "evidence": [
+        "Situation 4. Engineer A is licensed in State B and his business card contains only State B information. On a social visit to State C, Engineer A provides his business card to a non-engineer Friend X. Friend X shares the card with Engineer D, telling Engineer D that Engineer A recently gave Friend X the card while visiting State C. Engineer D reports Engineer A to the State C engineering licensure board.",
+        "Finally, as to Situation 4, the Board can see no violation of the NSPE Code. Clearly Engineer A’s distribution of his business card during a social occasion was entirely proper and was not intended as a representation that Engineer A was licensed in State C. However, the Board notes in passing that it would appear that Engineer D did not exercise appropriate judgment and discretion by bringing this matter to the State C engineering licensure board."
+      ],
+      "related_entities": [
+        [
+          "Engineer D Engineer",
+          "Engineer_D_Engineer"
+        ],
+        [
+          "Report To State C Board",
+          "Report_To_State_C_Board"
+        ],
+        [
+          "State C Licensure Board",
+          "State_C_Licensure_Board"
+        ],
+        [
+          "Friend X Non-Engineer Friend",
+          "Friend_X_Non-Engineer_Friend"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "139",
   "ber": "10-5",
   "source_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
-  "questions_sha256": "82615c841d28c9079d987ac8f1ec06dfae83fa24742873a0b10184b8aa29bbc4",
+  "questions_sha256": "4f39456e5b8113143d14a88d3556080827ff073ae553a5f3fe2af92596841f47",
   "conclusion_sha256": "c2e87da09fd4f69c202289727cfbf6267eb33490712672044f9e7ec9ea655543",
   "opening": "Engineer A works for ES Consulting and observes construction for Client X. On the adjoining property, a subcontractor is working on a separate project for Owner Y.",
   "participants": [
@@ -42,9 +42,9 @@
   "arguments": {
     "internal": {
       "title": "Notice within ES Consulting",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should bring the concern to the supervisor and ES Consulting.",
-      "grounds": "Engineer A recognized possible danger during professional observation of a neighboring project.",
+      "grounds": "While observing construction for Client X, Engineer A noticed a possible safety issue in a subcontractor’s work next door.",
       "warrant": "Raising a particular safety concern within the firm allows consideration of a response even when the engineer has no authority over the work.",
       "backing": "Section I.1 gives public safety priority and III.2 calls for service to the public interest.",
       "reference": "provisions",
@@ -54,12 +54,44 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "note": "The concern arose during A’s work for X. The facts give no account of what A did next.",
+      "evidence": [
+        "Engineer A works for ES Consulting, a consulting engineering firm. In performing engineering services for ES Consulting, Engineer A performs construction observation services on a project for Client X. During the performance of the construction observation services for Client X, Engineer A observes potential safety issues relating to the performance of work by a subcontractor on a project being constructed on an adjacent piece of property for Owner Y, a party with whom neither Engineer A, ES Consulting, or Client X has any direct relationship.",
+        "An engineer’s role in protecting the public health and safety is fundamental and basic to the overall ethical responsibilities of all engineers. The NSPE Code of Ethics places the obligation to hold paramount the safety, health, and welfare of the public as the engineer’s first and primary obligation. Because of their education, experience, and training, engineers possess unique qualifications which often permit them to identify situations and circumstances that may raise serious risks.",
+        "Engineer A should bring this potential safety issue to the attention of Engineer A’s supervisor and ES Consulting."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Construction Observation Engineer",
+          "Engineer_A_Construction_Observation_Engineer"
+        ],
+        [
+          "ES Consulting Employer",
+          "ES_Consulting_Employer"
+        ],
+        [
+          "Potential Safety Issue on the Adjacent Site",
+          "Adjacent_Project_Safety_Risk"
+        ],
+        [
+          "Engineer A Potential Risk Awareness",
+          "Engineer_A_Potential_Risk_Awareness"
+        ],
+        [
+          "Recommended Notice Within ES Consulting",
+          "Superior_Notification_Option_Available"
+        ],
+        [
+          "Public Safety in Adjacent Project Observation",
+          "Public_Safety_in_Adjacent_Project_Observation"
+        ]
       ]
     },
     "scope": {
       "title": "Limits on further reporting",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board requires no report beyond Engineer A’s superiors on the stated assumption.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Assuming no imminent danger, the Board finds no duty to report beyond Engineer A’s superiors at ES Consulting.",
       "grounds": "The subcontractor works on a different site for an unrelated owner. Engineer A’s assignment covers Client X’s project.",
       "warrant": "Observing an unrelated risk does not by itself transfer responsibility for supervising the work. Further contact depends on professional judgment in these circumstances.",
       "backing": "The Board applies I.1 in light of the engineer’s assignment, distinguishing the official responsibilities in Case 88-6.",
@@ -69,16 +101,57 @@
         "Bounded_Responsibility_for_Adjacent_Hazard"
       ],
       "analyses": [
-        "DP3",
-        "DP4"
+        "DP3"
       ],
-      "qualifier": "The Board assumes there is no imminent danger.",
-      "note": "The discussion suggests consulting the firm and Client X about contacting the adjacent superintendent, particularly if the issue could disrupt work for Client X."
+      "qualifier": "The Board gives no assessment of the severity of the observed condition. Its conclusion depends on the assumption about imminence.",
+      "note": "The discussion suggests consulting the firm and Client X about contacting the adjacent superintendent, particularly if the issue could disrupt work for Client X.",
+      "evidence": [
+        "Engineer A works for ES Consulting, a consulting engineering firm. In performing engineering services for ES Consulting, Engineer A performs construction observation services on a project for Client X. During the performance of the construction observation services for Client X, Engineer A observes potential safety issues relating to the performance of work by a subcontractor on a project being constructed on an adjacent piece of property for Owner Y, a party with whom neither Engineer A, ES Consulting, or Client X has any direct relationship.",
+        "The facts in the present case are somewhat different from the earlier cited cases, notably because the unsafe condition observed by Engineer A is not within the professional scope of responsibility of Engineer A. The Board is of the view that this is a key factual distinction from the earlier BER cases. As a general rule, an engineer cannot be expected to take on personal or professional responsibility for each and every potential health and safety risk they may be exposed to during the course of a day, which are essentially unrelated to the services for which the engineer is being professionally engaged. To impose such a responsibility upon an engineer could thrust the engineer into a never-ending scope of activities that are beyond what is reasonable, and could expose the engineer to unlimited personal and professional liability.",
+        "Having said that, the facts in the present case suggest that Engineer A’s recognition of potential safety issues in connection with the adjacent construction project might cause Engineer A to decide that the matter requires some level of response on Engineer A’s part. One potential response could include bringing the matter to the attention of Engineer A’s superiors in ES Consulting and Client X to explore informing appropriate responsible parties on the adjacent site (e.g., project superintendent), particularly if the safety issues involved could cause some disruption and have some bearing on the progress of the work on Client X’s property. However, in the Board of Ethical Review’s opinion, this is a personal judgment and does not constitute an ethical obligation that can be imposed on Engineer A to take immediate or direct action. To do otherwise would make Engineer A accountable for a wide range of public duties and responsibilities that are beyond the bounds of reason.",
+        "Engineer A should bring this potential safety issue to the attention of Engineer A’s supervisor and ES Consulting. The Board assumes that the potential safety issues do not pose an imminent danger; therefore, Engineer A does not have an obligation to report this issue beyond his superiors in ES Consulting."
+      ],
+      "related_entities": [
+        [
+          "Client X Client",
+          "Client_X_Client"
+        ],
+        [
+          "Owner Y Owner",
+          "Owner_Y_Owner"
+        ],
+        [
+          "Subcontractor Contractor",
+          "Subcontractor_Contractor"
+        ],
+        [
+          "Engagement Limited To Client X",
+          "Engagement_Limited_To_Client_X"
+        ],
+        [
+          "No Duty to Report Beyond ES Consulting Under the Board’s Assumption",
+          "No_Duty_For_Adjacent_Site_Action"
+        ],
+        [
+          "Engineer A Safety Duty Scope Limit",
+          "Engineer_A_Safety_Duty_Scope_Limit"
+        ],
+        [
+          "Personal Judgment Response Option",
+          "Personal_Judgment_Response_Option"
+        ],
+        [
+          "BER Case No. 88-6",
+          "BER_Case_No._88-6"
+        ],
+        [
+          "Engineer A Paramount Public Safety Duty",
+          "Engineer_A_Paramount_Public_Safety_Duty"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "How to verify the level of danger.",
-    "DP5": "What response a finding of imminent danger would require."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

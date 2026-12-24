@@ -2,7 +2,7 @@
   "case_id": "123",
   "ber": "15-12",
   "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
-  "questions_sha256": "d094bf06b52d33293ed7544236173cf3fd04e6675d9d15f043edc2240075f8c4",
+  "questions_sha256": "9fdac4322f8be9f9eb758f29288a88a9c4e31f3a53979606f57c662809efdbb8",
   "conclusion_sha256": "50f0277229a9d8f91daff70eb94ae93570a997eb0a7f4c88c444bee2588ed59d",
   "opening": "The state has hired JKL Engineering to specify a road route between two towns. Engineer A finds that the shortest workable route could save about 30 minutes on a two-hour trip. The route would affect a historic family farmhouse more than a century old.",
   "participants": [
@@ -45,7 +45,7 @@
   "arguments": {
     "balance": {
       "title": "Interests affected by the road",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board calls for balancing the interests of the state, both towns and the farmhouse owners.",
       "grounds": "The route would shorten the trip substantially and affect a historic home the family wants to keep.",
       "warrant": "Evaluating the public benefit requires considering who bears the costs as well as who saves travel time.",
@@ -57,11 +57,49 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "qualifier": "The Board generally favors the greatest good for the greatest number. It acknowledges that this could favor condemnation.",
+      "note": "The Board cites the landfill dispute in Case 79-2 to illustrate why professional judgment matters when public benefits come at a cost.",
+      "evidence": [
+        "Engineer A is a professional engineer with JKL Engineering. JKL Engineering has a contract with the state to specify the route for a road connecting two towns. Engineer A determines that the shortest workable route would save approximately 30 minutes from what would otherwise be a two-hour trip. However, in order to build the shortest route, the state would be required to address the impact to a historic family farmhouse that has existed for over 100 years on the land required for the route. Engineer A visits the farmhouse’s owner, who indicates that the family has no interest in selling the farmhouse to the state or to anyone else. Engineer A is aware that the option exists for the state to exercise eminent domain and condemn the farmhouse and allow the state to proceed with the design and construction of the new route between the two towns.",
+        "It is not uncommon for professional engineers to be thrust into situations that involve the potential for public controversy and concern, either on an individual basis or more broadly, affecting the larger community. When confronted with such situations, professional engineers have an obligation to be honest and objective in their professional statements and activities.",
+        "In deciding that all professional engineers involved acted ethically, the Board noted that “there is no finite answer to the balance or ‘trade-off’ which is involved in the overall concerns about Case No. 79-2 environmental dangers for particular projects. At the federal, state, and local levels there is a growing body of law and regulation designed to establish governing criteria. But despite these efforts professional judgment will be the final arbiter of the best balance between society's needs for certain facilities and the level of environmental degradation which may be unavoidable in filling those basic needs.”",
+        "Turning to the facts in the present case, it is the Board of Ethical Review’s position that Engineer A has an ethical obligation to balance the interests of all interested and relevant parties, including the state, the two towns in question, and the owners of the historic family farmhouse."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Design Engineer",
+          "Engineer_A_Design_Engineer"
+        ],
+        [
+          "State Road Project Client",
+          "State_Road_Project_Client"
+        ],
+        [
+          "Two Towns Affected Municipalities",
+          "Two_Towns_Affected_Municipalities"
+        ],
+        [
+          "Farmhouse Owner",
+          "Farmhouse_Owner"
+        ],
+        [
+          "Historic Farmhouse Impact Exposure",
+          "Historic_Farmhouse_Impact_Exposure"
+        ],
+        [
+          "Greatest Good in Route Selection",
+          "Greatest_Good_in_Route_Selection"
+        ],
+        [
+          "BER Case 79-2",
+          "BER_Case_79-2"
+        ]
       ]
     },
     "advice": {
       "title": "Scope of the advice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must advise the state on all feasible and reasonable solutions, including moving the house to a suitable site owned by the family or another party.",
       "grounds": "The family declines a sale. Condemnation could make the route possible, and relocation could preserve the house.",
       "warrant": "A client seeking a solution consistent with public welfare needs to know which options could reconcile its project with the owners’ interests.",
@@ -74,12 +112,46 @@
       "analyses": [
         "DP3"
       ],
-      "qualifier": "The Board calls for an effort to reach agreement. It leaves the route and disposition of the house undecided."
+      "qualifier": "The Board calls for an effort to reach agreement. It leaves the route and disposition of the house undecided.",
+      "note": "The Board cites Case 05-4 on judging the relevance of information. Here the Board expressly includes the possibility of moving the house in the advice A owes the state.",
+      "evidence": [
+        "Engineer A visits the farmhouse’s owner, who indicates that the family has no interest in selling the farmhouse to the state or to anyone else. Engineer A is aware that the option exists for the state to exercise eminent domain and condemn the farmhouse and allow the state to proceed with the design and construction of the new route between the two towns.",
+        "Turning to the facts in the present case, it is the Board of Ethical Review’s position that Engineer A has an ethical obligation to balance the interests of all interested and relevant parties, including the state, the two towns in question, and the owners of the historic family farmhouse. While in general the Board is of the view that the rule in favor of the greatest good for the greatest number should prevail under the circumstances as those presented in this case—which would suggest potential condemnation proceedings—there may be alternative creative solutions that might exist to address the issue. Among these might include an offer to physically move the historic farmhouse to another appropriate site owned by the family or another party. Engineer A has an obligation to advise the state on feasible and reasonable solutions in an attempt to reach an amicable resolution of this matter, consistent with the interests of the public.",
+        "Engineer A has an obligation to advise the state on all feasible and reasonable solutions in an attempt to reach an amicable resolution of this matter, consistent with the interests of the public, including physically moving the historic farmhouse to another appropriate site owned by the family or another party."
+      ],
+      "related_entities": [
+        [
+          "Farmhouse Owner Sale Refusal",
+          "Farmhouse_Owner_Sale_Refusal"
+        ],
+        [
+          "Eminent Domain Option Availability",
+          "Eminent_Domain_Option_Availability"
+        ],
+        [
+          "Creative Alternative Solutions Possibility",
+          "Creative_Alternative_Solutions_Possibility"
+        ],
+        [
+          "Public Welfare in Route Advice",
+          "Public_Welfare_in_Route_Advice"
+        ],
+        [
+          "Engineer A Public Responsibility",
+          "Engineer_A_Public_Responsibility"
+        ],
+        [
+          "Engineer A Honest Objective Statements Duty",
+          "Engineer_A_Honest_Objective_Statements_Duty"
+        ],
+        [
+          "BER case 05-4",
+          "BER_case_05-4"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A had to discuss eminent domain with the owner.",
-    "DP4": "Whether JKL should require a separate internal review."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

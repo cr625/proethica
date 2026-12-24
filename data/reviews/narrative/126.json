@@ -2,7 +2,7 @@
   "case_id": "126",
   "ber": "93-3",
   "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
-  "questions_sha256": "2bc4d641841ff52e9e5a2eea9972e9c35840612edce2c95fa832c027b61e348a",
+  "questions_sha256": "a007e204ac918d119b9b4a2acb259c6a320e82bcb68d59448b6e2128e95d1250",
   "conclusion_sha256": "b77ad1265716e1b2bdf778c41c3e405f5c529710e8158dde2e68ea4e83b3b645",
   "opening": "A franchiser has notified Engineer A that it will let a store design contract expire. With the contract still in force, the franchiser hires Engineer B for an immediate review of outstanding design concerns at several stores.",
   "participants": [
@@ -29,7 +29,8 @@
       "decision": "Engineer B must decide how to address the instruction and whether to begin the review while Engineer A is still under contract.",
       "outcome": "Engineer B reviews the information the following week. The Board was divided on whether proceeding at that time was ethical.",
       "arguments": [
-        "clarify"
+        "clarify",
+        "review"
       ]
     },
     {
@@ -46,7 +47,7 @@
   "arguments": {
     "clarify": {
       "title": "Understanding the instruction",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer B should first have explored why the client wanted the engagement kept from Engineer A.",
       "grounds": "The client wanted immediate review while limiting contact about it with the original designer.",
       "warrant": "An engineer needs to understand the client’s interests to assess the conflict between loyalty and professional notice.",
@@ -58,11 +59,35 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "qualifier": "The Board expressed concern about the omission. It did not reach agreement on whether B should have begun the review.",
+      "evidence": [
+        "Prior to the review, franchiser specifically tells Engineer B not to disclose to Engineer A, Engineer B's relationship with franchiser.",
+        "In BER Case 79-7, an engineer was asked to inspect mechanical and electrical engineering work performed seven years earlier. The Board concluded that the engineer notified the former engineer that the engineer was being retained to perform review and inspection services and that the review would entail a review of the original design. Said the Board: \"It may be helpful for future guidance to again point out that the purpose of Section 12(a) (now Section III.8.a.) is to provide the engineer whose work is being reviewed by another engineer an opportunity to submit...comments or explanations for...technical decisions, thereby enabling the reviewing engineer to have the benefit of a fuller understanding of the technical considerations in the original design in framing comments or suggestions for the benefit of the client.\" We believe the reasoning cited by the Board in BER Case 79-7 are as cogent today as they were when the Board issued its opinion.",
+        "Finally, we are troubled by the fact that Engineer B took this project without first exploring the reason why the client wanted Engineer B not to disclose his relationship with the client. We believe this issue should first be clarified."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Reviewing Engineer",
+          "Engineer_B_Reviewing_Engineer"
+        ],
+        [
+          "Franchiser Nondisclosure Directive",
+          "Franchiser_Nondisclosure_Directive"
+        ],
+        [
+          "Reason for the Client’s Instruction Left Unexplored",
+          "Unclarified_Nondisclosure_Instruction_Motive"
+        ],
+        [
+          "BER Case 79-7",
+          "BER_Case_79-7"
+        ]
       ]
     },
     "disclose": {
       "title": "Disclosing the relationship",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that Engineer B violated the Code by telling Engineer A about the engagement.",
       "grounds": "Engineer B disclosed the relationship despite an explicit instruction to withhold it. The Board saw no apparent motive of personal advantage.",
       "warrant": "Even without personal gain, an engineer may neglect a client’s interests. The Board found that the benefit of disclosure did not outweigh the potential harm to the client.",
@@ -74,15 +99,47 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Prior to the review, franchiser specifically tells Engineer B not to disclose to Engineer A, Engineer B's relationship with franchiser. Nevertheless, Engineer B reviews the design information the following week and following his review, notifies Engineer A of his relationship with franchiser and the preliminary results of his review.",
+        "Frankly , it is not clear from a plain reading of the Code whether the original drafters intended that the term \"trustee\" embrace the fiduciary and confidentiality relationship or whether it was the intent of the drafters to express a more general duty of loyalty and fair dealing. However, in view of the fact that drafters of the Code included separate provisions specifically addressing the obligations of engineers to not disclose confidential information (See Code Sections II.1.c., III.4. and III.4.a & b.), we interpret the term \"trustee\" to refer to the more general duty of loyalty and fair dealing.",
+        "The facts in this case present the Board with two conflicting provisions of the Code of Ethics: (1) the obligation of the engineer to provide appropriate notice to another engineer in connection with his reviewing the work of that engineer, and (2) the general duty of the engineer as \"faithful agent and trustee.\" In light of the facts and consistent with BER Case 79-7, we are persuaded that Engineer B acted unethically in notifying Engineer A of Engineer B's relationship with the client. Engineer B had an obligation not to notify Engineer A once Engineer B was told by client not to tell Engineer A about Engineer B's relationship with the client.",
+        "A review of the facts in this case makes clear that Engineer B did not appear to be motivated by personal advantage in informing Engineer A of his relationship with client. We surmise that Engineer B's disclosure of his relationship with client constitutes a neglect of the interests of his client and we believe that on balance that the benefits to be derived by Engineer B's disclosure for all parties involved did not outweigh detriments that may be suffered by the client."
+      ],
+      "related_entities": [
+        [
+          "Franchiser Client",
+          "Franchiser_Client"
+        ],
+        [
+          "Engineer B Relationship Nondisclosure Directive",
+          "Engineer_B_Relationship_Nondisclosure_Directive"
+        ],
+        [
+          "Board’s Assessment of B’s Motive",
+          "Absent_Personal_Advantage_Motive_Finding"
+        ],
+        [
+          "Loyalty as Faithful Agent and Trustee",
+          "Loyalty_as_Faithful_Agent_and_Trustee"
+        ],
+        [
+          "Engineer B Client Interest Neglect Limit",
+          "Engineer_B_Client_Interest_Neglect_Limit"
+        ],
+        [
+          "Engineer B Peer Review Notice Duty",
+          "Engineer_B_Peer_Review_Notice_Duty"
+        ]
       ]
     },
     "timing": {
       "title": "The one-week delay",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board considered the delay itself reasonable.",
       "grounds": "Engineer B made contact the following week. The record showed no prejudice to Engineer A from the wait.",
       "warrant": "A notice rule allowing a reasonable interval can accommodate a short delay that leaves the designer’s interests intact.",
-      "backing": "The discussion interprets the review notice rule then numbered III.8.a in light of Case 79-7.",
+      "backing": "In the discussion the Board interprets the review notice provision to allow a reasonable time after the engagement and review.",
       "reference": "precedents",
       "duty": [
         "Notice to a fellow engineer",
@@ -91,12 +148,75 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The reference list gives a different text under III.8.a. The discussion addresses notice to the original engineer."
+      "note": "The reference list prints the state registration rule under III.8.a. The discussion uses that number for notice to the original engineer. The Board rejected the disclosure itself even though it considered the delay reasonable.",
+      "evidence": [
+        "Section III.8.a. admonishes engineers against reviewing the work of another engineer for the same client except with expressed knowledge of the engineer or unless the original relationship between the first engineer and the client has been terminated.",
+        "Finally, in passing, we would note that Engineer B's delay in informing Engineer A of his relationship with client and the preliminary results of his review was not a violation of Section III.8.a. We interpret Section III.8.a. to require disclosure within a reasonable period of time following the establishment of the relationship and the review. We find nothing to suggest that Engineer A's rights were prejudiced by the short delay. In view of all of the facts and circumstances involved in this case, we believe the one week delay is not unreasonable and consistent with Section III.8.a."
+      ],
+      "related_entities": [
+        [
+          "One Week Notification Delay",
+          "One_Week_Notification_Delay"
+        ],
+        [
+          "Peer Review Notice in Succession Review",
+          "Peer_Review_Notice_in_Succession_Review"
+        ],
+        [
+          "BER Case 79-7",
+          "BER_Case_79-7"
+        ],
+        [
+          "Engineer A Review Awareness",
+          "Engineer_A_Review_Awareness"
+        ]
+      ]
+    },
+    "review": {
+      "title": "Proceeding before the contract expired",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board reached no agreement on whether B acted ethically in proceeding with the review at that time.",
+      "grounds": "A’s contract was still in force. The franchiser wanted an immediate review for continuity and told B to keep the engagement from A.",
+      "warrant": "A could have explained the design to B. The client’s instruction limited that opportunity. The Board’s finding about what B could disclose leaves the separate question of starting the work unresolved.",
+      "backing": "The discussion weighs the value of peer notice in Case 79-7 against loyalty to the client under II.4. The conclusion expressly records the split.",
+      "reference": "provisions",
+      "duty": [
+        "Notice when reviewing another engineer’s work",
+        "Engineer_B_Peer_Review_Notice_Duty"
+      ],
+      "analyses": [
+        "DP2"
+      ],
+      "evidence": [
+        "Engineer A is retained by an major franchiser to provide engineering design services for a chain of stores throughout the United States. After several years, the franchiser decides to terminate its relationship with Engineer A and provides Engineer A of notice of its intent not to renew its contract with Engineer A's firm. In order to maintain continuity and before the contract expires, the franchiser begins discussions with Engineer B and retains Engineer B to provide immediate review of design concerns that are pending in connection with the design of several franchise facilities throughout the US. Prior to the review, franchiser specifically tells Engineer B not to disclose to Engineer A, Engineer B's relationship with franchiser. Nevertheless, Engineer B reviews the design information the following week and following his review, notifies Engineer A of his relationship with franchiser and the preliminary results of his review. Several weeks later, Engineer A's agreement with the franchiser expires and the franchiser retains Engineer B as its design engineer.",
+        "The facts in this case present the Board with two conflicting provisions of the Code of Ethics: (1) the obligation of the engineer to provide appropriate notice to another engineer in connection with his reviewing the work of that engineer, and (2) the general duty of the engineer as \"faithful agent and trustee.\" In light of the facts and consistent with BER Case 79-7, we are persuaded that Engineer B acted unethically in notifying Engineer A of Engineer B's relationship with the client. Engineer B had an obligation not to notify Engineer A once Engineer B was told by client not to tell Engineer A about Engineer B's relationship with the client.",
+        "Engineer B's act of notifying Engineer A of his relationship with franchiser was not consistent with the Code. The Board was split on the second question and could not reach agreement."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Design Engineer",
+          "Engineer_A_Design_Engineer"
+        ],
+        [
+          "Non-Renewal Notice Window",
+          "Non-Renewal_Notice_Window"
+        ],
+        [
+          "B’s Review While A Remains Under Contract",
+          "Covert_Review_Engagement"
+        ],
+        [
+          "Engineer B Faithful Agent Duty",
+          "Engineer_B_Faithful_Agent_Duty"
+        ],
+        [
+          "BER Case 79-7",
+          "BER_Case_79-7"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether proceeding with the review at that time was ethical. The Board split on this question.",
-    "DP5": "When discussions about succeeding Engineer A should have begun."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

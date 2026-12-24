@@ -2,7 +2,7 @@
   "case_id": "134",
   "ber": "05-5",
   "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
-  "questions_sha256": "9344fd179fb2aace6c1a71f5698d630d78bc2a3db3d6498fd378de4beba8f4dd",
+  "questions_sha256": "204a2d7b178e1cf110083ae15a26e951f22d27d83ca4be7de96bf877e2f1181f",
   "conclusion_sha256": "19018d20e0c532adf53a6ae04cfa6c3f93802a2f4e4572ae10d8a1f804626277",
   "opening": "Engineer A leads negotiations to sell a small engineering subsidiary to Engineer B. Engineer B has been stalling. Engineer C initially expressed interest but has since decided against buying.",
   "participants": [
@@ -36,7 +36,7 @@
   "arguments": {
     "pressure": {
       "title": "The implication of a competing buyer",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s statement unethical.",
       "grounds": "Engineer A linked the earlier interest to a need for speed after Engineer C had decided against the purchase.",
       "warrant": "A truthful statement about past interest can suggest current competition when offered as a reason for haste. That impression could materially affect the buyer’s position.",
@@ -47,17 +47,67 @@
         "Engineer_A_Negotiation_Truthfulness_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2",
-        "DP3",
-        "DP5"
+        "DP1"
       ],
       "rebuttal": "The Board says full disclosure of the circumstances concerning Engineer C would have changed its conclusion.",
-      "note": "The Board identifies potential harm. The record establishes no loss."
+      "note": "In Case 72-11 the Board accepted an emphasis on experience the applicant had. In 86-6 a claim of individual credit implied something untrue about a team effort. Here the omission changed what B could infer about competition for the purchase.",
+      "evidence": [
+        "Engineer A is acting as the chief negotiator in the sale of a small engineering subsidiary to Engineer B. Engineer A wants to move the negotiations forward to finalize the deal but Engineer B has been stalling. Engineer C had expressed some initial interest in buying the subsidiary, but following consideration, Engineer C decided she was definitely not interested in purchasing the subsidiary. In an effort to move the negotiations forward, referring to Engineer C’s earlier interest, Engineer A tells Engineer B, “Another company has expressed an interest in buying our subsidiary, so you had better move quickly if you are interested.”",
+        "In deciding that Doe was not in violation of the code for rewriting his employment resume to emphasize his managerial and administrative experience and playing down his technical experience in order to obtain new employment, the Board noted that under the circumstances stated, “we are inclined to the more charitable view that his action can be condoned as something less than an ‘exaggeration’ in that it more nearly might be considered a degree of emphasis.",
+        "In deciding that it was unethical for Engineer A to imply on his resume that he was personally responsible for the design of the products, the Board indicated that although Engineer A did not specifically state that he was personally responsible for the work in question, Engineer A implied such in a manner intended to obscure truth to a prospective employer. Such statements, said the Board, are intentionally designed to mislead a potential employer by obscuring the truth.",
+        "Turning to the facts in the present case, the Board is of the view that the two earlier cases and the present case are different in a variety of ways. But, importantly, the Board believes that Engineers A’s comments to Engineer B, were misleading and are of a nature that merit the rebuke of the Board. The Board is of the view that Engineer A’s comments were artfully misleading comments made during a business negotiation with potential purchaser intended to move discussions off “dead center.” This Board strongly believes that honesty and truthfulness are hallmark qualities of a practicing engineer. The facts of this case suggest potential material harm to an interested party during negotiations.",
+        "the Board would note that if Engineer A had fully disclosed the full circumstances relating to Engineer C, the Board’s conclusion would have been different.",
+        "It was unethical for Engineer A to make the statement to Engineer B in an effort to move the negotiations forward."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Chief Negotiator",
+          "Engineer_A_Chief_Negotiator"
+        ],
+        [
+          "Engineer B Prospective Purchaser",
+          "Engineer_B_Prospective_Purchaser"
+        ],
+        [
+          "Engineer C Former Prospective Purchaser",
+          "Engineer_C_Former_Prospective_Purchaser"
+        ],
+        [
+          "C’s Decision Against the Purchase",
+          "Engineer_C_Withdrawn_Purchase_Interest"
+        ],
+        [
+          "Misleading Impression of Continuing Interest",
+          "Misleading_Competing_Buyer_Claim"
+        ],
+        [
+          "Negotiation Material Harm Exposure",
+          "Negotiation_Material_Harm_Exposure"
+        ],
+        [
+          "Engineer A Engineer C Disclosure Duty",
+          "Engineer_A_Engineer_C_Disclosure_Duty"
+        ],
+        [
+          "Engineer A Misleading Negotiation Comments",
+          "Engineer_A_Misleading_Negotiation_Comments"
+        ],
+        [
+          "BER Case No. 72-11",
+          "BER_Case_No._72-11"
+        ],
+        [
+          "BER Case No. 86-6",
+          "BER_Case_No._86-6"
+        ]
+      ],
+      "reservation": {
+        "passage": "the Board would note that if Engineer A had fully disclosed the full circumstances relating to Engineer C, the Board’s conclusion would have been different.",
+        "text": "The Board says that full disclosure of C’s circumstances would have changed its conclusion."
+      }
     }
   },
-  "open_issues": {
-    "DP4": "Whether Engineer A needed to contact Engineer C again before referring to the earlier interest."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

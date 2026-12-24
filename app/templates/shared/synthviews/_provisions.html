@@ -26,6 +26,9 @@
     {% endif %}
     <span class="provision-text">{{ prov.provision_text }}</span>
   </div>
+  {% if prov.reference_note %}
+  <p class="provision-reference-note small mb-2">{{ prov.reference_note }}</p>
+  {% endif %}
   {% if prov.case_excerpt %}<div class="provision-excerpt">&ldquo;{{ prov.case_excerpt|truncate(200) }}&rdquo;</div>{% endif %}
   {% if prov.top_mappings %}
   {% set prov_id = 'synth-prov-applies-' ~ loop.index %}

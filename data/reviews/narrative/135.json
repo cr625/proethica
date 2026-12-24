@@ -2,7 +2,7 @@
   "case_id": "135",
   "ber": "86-6",
   "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
-  "questions_sha256": "b4b7db3517957a175d8784b34800298ce7bc24804aaf5491263ba541fec624b5",
+  "questions_sha256": "518e02206a63c8537b838b33786deb07f412a61b779583a0dd57f83dd42c30bd",
   "conclusion_sha256": "4c72afbf70ff24322289973647d4c2a38e7b4c63ac249145429ba6688bc860f0",
   "opening": "Engineer A and five other staff engineers of equal rank at Employer X jointly design a series of patented products. All six receive credit. Engineer A now seeks a position with Employer Y.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "resume": {
       "title": "Implying individual responsibility",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the implication unethical.",
       "grounds": "Six peers shared design credit. The Board read the résumé as deliberately obscuring that fact even though it contained no express claim of sole responsibility.",
       "warrant": "Prospective employers rely on the scope of past responsibility to judge competence. A deliberate implication can distort that assessment as much as an express statement.",
@@ -50,11 +50,52 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board expressly declines to treat every inadvertent inaccuracy as unethical."
+      "qualifier": "The Board expressly declines to treat every inadvertent inaccuracy as unethical.",
+      "note": "Case 72-11 allowed emphasis on actual experience. Case 79-5 concerned an academic credential that obscured the nature of the degree. The Board explains how the Code changed before this résumé came before it.",
+      "evidence": [
+        "Engineer A is seeking employment with Employer Y. As an employee for Employer X, Engineer A was a staff engineer along with five other staff engineers of equal rank. This team of six was responsible for the design of certain products. While working for Employer X, Engineer A along with five other engineers in his team participated in and was credited with the design of a series of patented products.Engineer A submits his resume to Employer Y and on it implies that he personally was responsible for the design of products which were actually designed through a joint effort of the members of the team.",
+        "In Case 72-11, we found that Doe could truthfully show some degree of competence in the managerial and administrative technical areas of the employment even though Doe strongly emphasized its extent and level.",
+        "Since our decision in Case 79-5, the NSPE Code of Ethics has again been modified. The Code language appears to restrict even further the representations which engineers may make in resumes, brochures, correspondence, etc. New Section II.5.a. specifically addresses the issue of professional qualification misrepresentation. In the context of the present case, we interpret Section II.5.a. to prohibit Engineer A to imply on his resume that he was personally responsible for the design of products which were actually designed through the joint efforts of the members of the design team. While we acknowledge that Engineer A did not in fact state that he was personally responsible for the work in question, we interpret the term \"misrepresentation\" in Section II.5.a. to include implications which are intended to obscure truth to a client, members of the public, or prospective employers for that matter. We stress however, that we do not mean to suggest that unintentionally false or inaccurate statements would be unethical per se. Instead, we are referring to statements such as those made by Engineer A which are intentionally designed to mislead a potential employer by obscuring the truth.",
+        "It was unethical for Engineer A to imply on his resume that he was personally responsible for the design of the products which were actually designed through the joint efforts of the members of the design team."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Staff Engineer",
+          "Engineer_A_Staff_Engineer"
+        ],
+        [
+          "Employer Y Prospective Employer",
+          "Employer_Y_Prospective_Employer"
+        ],
+        [
+          "Implied Individual Responsibility for Joint Work",
+          "Resume_Sole_Credit_Misattribution"
+        ],
+        [
+          "Engineer A Deceptive Resume Intent",
+          "Engineer_A_Deceptive_Resume_Intent"
+        ],
+        [
+          "Risk of Misleading Employer Y",
+          "Employer_Competence_Deception_Exposure"
+        ],
+        [
+          "Engineer A Resume Responsibility Misrepresentation",
+          "Engineer_A_Resume_Responsibility_Misrepresentation"
+        ],
+        [
+          "Case 72-11",
+          "Case_72-11"
+        ],
+        [
+          "Case 79-5",
+          "Case_79-5"
+        ]
+      ]
     },
     "credit": {
       "title": "Acknowledging the team",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should identify the work as a team effort. The Board saw no need to list every colleague by name.",
       "grounds": "The other five engineers also participated and received credit at Employer X.",
       "warrant": "Acknowledging the collective effort gives colleagues credit while conveying the limits of the applicant’s role.",
@@ -66,12 +107,38 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "qualifier": "The Board describes an apparent violation of the former section. Its formal answer addresses the misleading implication under II.5.a.",
+      "evidence": [
+        "As an employee for Employer X, Engineer A was a staff engineer along with five other staff engineers of equal rank. This team of six was responsible for the design of certain products. While working for Employer X, Engineer A along with five other engineers in his team participated in and was credited with the design of a series of patented products.",
+        "Finally, we note that by his conduct, Engineer A appears to have been in violation of Section III.10.a. by failing to provide due credit to those five other staff engineers who worked with Engineer A in designing certain products. While we certainly are not suggesting that Engineer A indicate the names of the five other engineers on his employment resume, we do believe that Engineer A has an obligation to express the fact that the design work was performed as a result of a team effort as opposed to an individual effort. By noting such, we believe that in the context of the fact in this case, Engineer A would be in compliance with the spirit and intent of Section III.10.a.",
+        "Note: Code III.10.a no longer exists."
+      ],
+      "related_entities": [
+        [
+          "Five Other Staff Engineers",
+          "Five_Other_Staff_Engineers"
+        ],
+        [
+          "Team Credit for Patented Products",
+          "Team_Credit_for_Patented_Products"
+        ],
+        [
+          "Due Credit for Team Design",
+          "Due_Credit_for_Team_Design"
+        ],
+        [
+          "Engineer A Product Design",
+          "Engineer_A_Product_Design"
+        ],
+        [
+          "Five Other Staff Engineers Product Design",
+          "Five_Other_Staff_Engineers_Product_Design"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Employer Y should verify the account independently.",
-    "DP3": "How the other engineers should respond if they learn of the résumé."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

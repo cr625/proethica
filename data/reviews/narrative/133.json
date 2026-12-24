@@ -2,7 +2,7 @@
   "case_id": "133",
   "ber": "07-10",
   "source_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
-  "questions_sha256": "3158db1c3163c9fd6ef5c5f6150a634d3f2d3cf5a90fac8cf601359f2e23305c",
+  "questions_sha256": "43f3b300e912b52a43d04753c0b15d6cce009671f54edd4ed43a4620afcbc2b1",
   "conclusion_sha256": "077980ff95a91407fcea4253043aab8b0aa974a791a9fbac6d16d464059aec20",
   "opening": "Engineer A designs and builds a barn with horse stalls and sells the property to Jones four years later. Jones extends the barn, removing parts of the columns and footings supporting the roof. The town approves the changes and a certificate of occupancy follows.",
   "participants": [
@@ -47,24 +47,55 @@
   "arguments": {
     "initial": {
       "title": "The initial report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that Engineer A fulfilled the obligation to alert the town by speaking to the supervisor.",
       "grounds": "The original designer saw a risk under heavy snow and alerted the official who appeared to have the most authority locally.",
       "warrant": "Town approval leaves room for a specific safety concern. Bringing it to an official able to act is a prudent response.",
-      "backing": "Sections II.1 and II.1.f address protection of the public and reporting concerns to appropriate authorities.",
+      "backing": "Section II.1 gives public safety priority. The Board emphasizes the supervisor’s apparent authority to address a local danger.",
       "reference": "provisions",
       "duty": [
         "Reporting the danger",
         "Engineer_A_Danger_Reporting_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP4"
+        "DP1"
+      ],
+      "note": "Section II.1.f in the references concerns alleged Code violations. The Board made no finding of a violation by Jones or the town.",
+      "evidence": [
+        "Engineer A designs and builds a barn with horse stalls on his property. Four years later, Engineer A sells the property, including the barn, to Jones. Later, Jones proposes to extend the barn and, as part of the extension, removes portions of the columns and footings that support the roof. The changes were approved by the town and the extension is built and a certificate of occupancy is issued. Engineer A learns of the extension and is concerned that the structure may be in danger of collapse due to severe snow loads. Engineer A verbally contacts the town supervisor who agrees to look into the matter, but no action is taken.",
+        "The facts and circumstances of the present case are somewhat different in several respects than the situation involved in BER Case No. 00-5. First, the danger involved, while possibly significant, is not nearly as imminent or widespread as the potential bridge collapse involved in BER Case No. 00-5. In addition, in BER Case No. 00-5, as an employee of the local government, Engineer A had a specific responsibility for the bridge in question and was compelled both as a professional engineer but also as a public employee to take appropriate measures to address the issue. Finally, in BER Case No. 00-5, the circumstances dictated a “full-bore” campaign to bring this matter to the attention of public officials in positions of authority who could take immediate steps to address the situation. In the present case, the limited nature of the danger does not appear to require this level of response.",
+        "Engineer A has fulfilled his ethical obligation by taking prudent action in notifying the town supervisor—the individual presumably with the most authority in the jurisdiction."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Design Engineer",
+          "Engineer_A_Design_Engineer"
+        ],
+        [
+          "Town Supervisor Municipal Official",
+          "Town_Supervisor_Municipal_Official"
+        ],
+        [
+          "Possible Collapse Under Severe Snow Loads",
+          "Barn_Collapse_Risk"
+        ],
+        [
+          "Town Approval of the Changes",
+          "Approved_Extension_Standing"
+        ],
+        [
+          "Engineer A Public Safety Duty",
+          "Engineer_A_Public_Safety_Duty"
+        ],
+        [
+          "Proportionate Response to Limited Danger",
+          "Proportionate_Response_to_Limited_Danger"
+        ]
       ]
     },
     "owner": {
       "title": "Written notice to Jones",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should also notify Jones in writing of the perceived deficiency.",
       "grounds": "Jones now owns the barn and altered the roof supports. The reported conversation was with the town.",
       "warrant": "Direct written notice gives the person responsible for the property a record of the concern and an opportunity to act.",
@@ -77,41 +108,110 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board would have preferred notice to Jones first."
+      "note": "The Board would have preferred notice to Jones first.",
+      "evidence": [
+        "Four years later, Engineer A sells the property, including the barn, to Jones. Later, Jones proposes to extend the barn and, as part of the extension, removes portions of the columns and footings that support the roof.",
+        "At the same time, in the Board’s view, it would have been more appropriate to first notify the current owner of his concerns regarding the structural integrity of the barn.",
+        "However, Engineer A should also notify the new owner in writing of the perceived deficiency."
+      ],
+      "related_entities": [
+        [
+          "Jones Property Owner",
+          "Jones_Property_Owner"
+        ],
+        [
+          "Engineer A Collapse Concern",
+          "Engineer_A_Collapse_Concern"
+        ],
+        [
+          "Public Welfare in Barn Collapse Concern",
+          "Public_Welfare_in_Barn_Collapse_Concern"
+        ]
+      ]
     },
     "monitor": {
       "title": "Documentation and monitoring",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should record both communications, confirm the concern in writing to the supervisor and continue monitoring.",
       "grounds": "The supervisor agreed to look into the matter and took no action.",
       "warrant": "A record and continued attention allow the engineer to assess whether a limited but potentially serious risk is being addressed.",
       "backing": "Case 00-5 concerned more immediate and widespread danger at a bridge and a public employee responsible for it. The Board distinguishes the response needed here.",
       "reference": "precedents",
       "duty": [
-        "Monitoring corrective action",
-        "Engineer_A_Corrective_Action_Monitoring_Duty"
+        "Written follow-up with the town",
+        "Engineer_A_Written_Notification_Duty"
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer A verbally contacts the town supervisor who agrees to look into the matter, but no action is taken.",
+        "The facts and circumstances of the present case are somewhat different in several respects than the situation involved in BER Case No. 00-5. First, the danger involved, while possibly significant, is not nearly as imminent or widespread as the potential bridge collapse involved in BER Case No. 00-5. In addition, in BER Case No. 00-5, as an employee of the local government, Engineer A had a specific responsibility for the bridge in question and was compelled both as a professional engineer but also as a public employee to take appropriate measures to address the issue. Finally, in BER Case No. 00-5, the circumstances dictated a “full-bore” campaign to bring this matter to the attention of public officials in positions of authority who could take immediate steps to address the situation. In the present case, the limited nature of the danger does not appear to require this level of response.",
+        "Engineer A should make a written record of his communication with the owner and town supervisor and follow the verbal communication up with a written confirmation to the town supervisor, restating Engineer A’s concern and continue to monitor the situation."
+      ],
+      "related_entities": [
+        [
+          "Town Inaction After Report",
+          "Town_Inaction_After_Report"
+        ],
+        [
+          "Limited Barn Danger Finding",
+          "Limited_Barn_Danger_Finding"
+        ],
+        [
+          "BER Case No. 00-5",
+          "BER_Case_No._00-5"
+        ],
+        [
+          "Monitoring Barn Corrective Action",
+          "Monitoring_Barn_Corrective_Action"
+        ],
+        [
+          "Engineer A Corrective Action Monitoring Duty",
+          "Engineer_A_Corrective_Action_Monitoring_Duty"
+        ]
       ]
     },
     "escalate": {
       "title": "Further notice if inaction continues",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "If appropriate action fails to follow within a reasonable time, Engineer A should write again, set a period for action and explain that continued inaction will require referral to county or state building officials.",
       "grounds": "The initial conversation produced no action. The opinion gives no elapsed time.",
       "warrant": "A stated period allows a local response while setting a limit on how long the danger can remain unaddressed before referral.",
-      "backing": "The Board applies II.1 and II.1.f in stages according to the extent and urgency of the danger.",
+      "backing": "The Board distinguishes the immediate response to the bridge danger in Case 00-5. It applies the public safety duty in II.1 to the more limited danger at the barn.",
       "reference": "provisions",
       "duty": [
-        "Written follow-up",
-        "Engineer_A_Written_Notification_Duty"
+        "Monitoring and further notice",
+        "Engineer_A_Corrective_Action_Monitoring_Duty"
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "The NSPE Board of Ethical Review has considered this ethical dilemma on several occasions and each of these situations is dependent upon the facts and circumstances involved. There is no black and white standard that can be applied to these types of cases.",
+        "If appropriate steps are not taken within a reasonable period of time, Engineer A should again contact the town supervisor in writing and indicate that if steps are not taken within a specific period of time to adequately address the situation, Engineer A will be required to bring the matter to the attention of county or state building officials, as appropriate."
+      ],
+      "related_entities": [
+        [
+          "Town Inaction After Report",
+          "Town_Inaction_After_Report"
+        ],
+        [
+          "Engineer A Written Notification Duty",
+          "Engineer_A_Written_Notification_Duty"
+        ],
+        [
+          "Engineer A Proportionate Response Limit",
+          "Engineer_A_Proportionate_Response_Limit"
+        ],
+        [
+          "Engineer A Corrective Action Monitoring",
+          "Engineer_A_Corrective_Action_Monitoring"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

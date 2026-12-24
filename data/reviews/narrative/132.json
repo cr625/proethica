@@ -2,7 +2,7 @@
   "case_id": "132",
   "ber": "19-10",
   "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
-  "questions_sha256": "8793f43a528bb1809d83ed3f85c8cd9f604dd957776e5ba41db47390462a7357",
+  "questions_sha256": "7044ef6d0b8b3224baa57cfc2232bc7b8435370c50270dbc376e612216c95e44",
   "conclusion_sha256": "048da9a3c0056ba527fc974a57fa5de776a2a128829d149970cec0c73e6cfee0",
   "opening": "Client B hires Engineer A to investigate the origin and cause of a fire. Engineer A also has structural expertise and notices a sagging roof and walls leaning outward.",
   "participants": [
@@ -50,8 +50,8 @@
   "arguments": {
     "safety": {
       "title": "Continuing to work with the client",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "Engineer A must continue working with Client B to resolve the danger.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Engineer A had to act on the danger discovered during the fire investigation and continue working with Client B.",
       "grounds": "A structural engineer identified signs of instability and a risk of collapse during a fire investigation.",
       "warrant": "The potential harm to occupants calls for action even when the engineer discovers the risk outside the original assignment and collapse does not appear imminent.",
       "backing": "Section I.1 gives public safety priority. The Board compares the scale and urgency of the risks in Cases 00-5 and 07-10.",
@@ -62,13 +62,54 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "note": "A alerted B and recommended bracing to the owners. The opinion does not establish whether anyone installed it.",
+      "evidence": [
+        "Engineer A is hired by Client B to conduct a building investigation to determine the origin and cause of a fire resulting in financial loss. During the investigation, Engineer A, who was also a structural engineer, observes that the building is structurally unstable. Engineer A performs a preliminary investigation of the building and after speaking with Client B, concludes that there were recent structural changes made to the building that may have caused the roof to sag and the walls to lean outward due to insufficient lateral restraint. Engineer A also learns that following construction modifications, the building was issued a certificate of occupancy by a county building official. Although not imminent, collapse of the building is a danger, Engineer A believes. Engineer A immediately advises Client B and calls the county building official. The county building official did not return Engineer A’s phone call. Engineer A also recommended to the owners to brace the building to prevent its collapse.",
+        "The role of the professional engineer in protecting the public health, safety, and welfare is fundamental to the practice of engineering and is the overriding value in the NSPE Code of Ethics. The NSPE Board of Ethical Review has considered ethical dilemmas involving the public health and safety on many occasions. While there can be no one standard that applies to these types of cases, there are basic values and principles in the NSPE Code of Ethics that provide important guidance to professional engineers who are faced with such situations.",
+        "First, the danger involved, while possibly significant, was not nearly as imminent or widespread as the potential bridge collapse in BER Case 00-5.",
+        "This case presents another example of a fundamental ethical dilemma faced by professional engineers in their professional practice. In this case, a professional engineer is presented with a situation involving a potential impact on the safety and welfare of the public. In such cases, professional engineers must decide, after pointing out the situation, how far their obligation to seek corrective action reaches. Here, Engineer A brought his concerns to Client B and also contacted the county building official who did not return Engineer A’s phone call. Although Engineer A did not believe the building was in danger of imminent collapse, Engineer A had an obligation to continue to pursue a resolution of the matter by working with Client B and in contacting the supervisor of the county official, the fire marshal, or any other agency having jurisdiction to determine whether an investigation was warranted after the issuance of the certificate of occupancy."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Building Investigation Engineer",
+          "Engineer_A_Building_Investigation_Engineer"
+        ],
+        [
+          "Engineer A Structural Engineer",
+          "Engineer_A_Structural_Engineer"
+        ],
+        [
+          "Building Collapse Danger",
+          "Building_Collapse_Danger"
+        ],
+        [
+          "Engineer A Risk Disclosure Duty",
+          "Engineer_A_Risk_Disclosure_Duty"
+        ],
+        [
+          "Client B Client",
+          "Client_B_Client"
+        ],
+        [
+          "BER Case No. 00-5",
+          "BER_Case_No._00-5"
+        ],
+        [
+          "BER Case 07-10",
+          "BER_Case_07-10"
+        ],
+        [
+          "Corrective Action Proportionality for Building",
+          "Corrective_Action_Proportionality_for_Building"
+        ]
       ]
     },
     "written": {
       "title": "Written notice of the deficiencies",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must write to the county official’s supervisor, the fire marshal or another agency with jurisdiction about the deficiencies.",
-      "grounds": "The certificate preceded Engineer A’s observations. The first call went unanswered.",
+      "grounds": "A learned of an occupancy certificate issued after the changes. The county official did not return A’s call.",
       "warrant": "The observed conditions still warrant attention. Written notice to someone with authority allows that person to determine whether to investigate.",
       "backing": "The Board applies I.1 and draws on the need for written follow-up in Case 07-10.",
       "reference": "provisions",
@@ -80,11 +121,47 @@
         "DP2",
         "DP4"
       ],
-      "note": "The Board makes no finding of misconduct in issuing the certificate."
+      "note": "The Board makes no finding of misconduct in issuing the certificate.",
+      "qualifier": "The Board leaves the need for an investigation to the authority. It makes no finding of misconduct in issuing the certificate.",
+      "evidence": [
+        "Engineer A also learns that following construction modifications, the building was issued a certificate of occupancy by a county building official. Although not imminent, collapse of the building is a danger, Engineer A believes. Engineer A immediately advises Client B and calls the county building official. The county building official did not return Engineer A’s phone call. Engineer A also recommended to the owners to brace the building to prevent its collapse.",
+        "According to the Board, Engineer A should have made a written record of his communication with the owner and town supervisor and follow the verbal communication up with a written confirmation to the town supervisor, restating his concerns, while continuing to monitor the situation.",
+        "This case presents another example of a fundamental ethical dilemma faced by professional engineers in their professional practice. In this case, a professional engineer is presented with a situation involving a potential impact on the safety and welfare of the public. In such cases, professional engineers must decide, after pointing out the situation, how far their obligation to seek corrective action reaches. Here, Engineer A brought his concerns to Client B and also contacted the county building official who did not return Engineer A’s phone call. Although Engineer A did not believe the building was in danger of imminent collapse, Engineer A had an obligation to continue to pursue a resolution of the matter by working with Client B and in contacting the supervisor of the county official, the fire marshal, or any other agency having jurisdiction to determine whether an investigation was warranted after the issuance of the certificate of occupancy.",
+        "Engineer A had an obligation to continue to pursue a resolution of the matter by working with Client B and in contacting in writing the supervisor of the county official, the fire marshal, or any other agency with jurisdiction, advising them of the structural deficiencies."
+      ],
+      "related_entities": [
+        [
+          "Certificate of Occupancy Issued After Modifications",
+          "Certificate_Of_Occupancy_In_Force"
+        ],
+        [
+          "Unanswered Official Notification",
+          "Unanswered_Official_Notification"
+        ],
+        [
+          "County Building Official",
+          "County_Building_Official"
+        ],
+        [
+          "Available Escalation Avenues After Unreturned Call",
+          "Available_Escalation_Avenues_After_Unreturned_Call"
+        ],
+        [
+          "Engineer A Continued Pursuit Duty",
+          "Engineer_A_Continued_Pursuit_Duty"
+        ],
+        [
+          "Engineer A Resolution Pursuit Engagement",
+          "Engineer_A_Resolution_Pursuit_Engagement"
+        ],
+        [
+          "Engineer A Proportionate Response Boundary",
+          "Engineer_A_Proportionate_Response_Boundary"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A must personally inspect the building to verify that the owners installed bracing."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
