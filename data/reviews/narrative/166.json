@@ -2,7 +2,7 @@
   "case_id": "166",
   "ber": "72-11",
   "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
-  "questions_sha256": "114294784f114403898418a66b670d73493568391cb3260c5dc5639affa5e7ad",
+  "questions_sha256": "efb95c488f0946a360c985e59441d1d21ac32276bd4bbef87a93b3ff0881f836",
   "conclusion_sha256": "4ff01d25512bf5279b2c3462f7d4a3802ee70dd58ad996d89acb565941ec3db2",
   "opening": "After twelve years in aerospace design, John Doe loses his job during industry layoffs. Months of searching in his specialty bring no offer. An employment counselor advises looking for work in technical management and administration.",
   "participants": [
@@ -31,11 +31,11 @@
   "arguments": {
     "emphasis": {
       "title": "Emphasis on actual experience",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found no violation in Doe’s revision under the provision it applied.",
-      "grounds": "The Board acknowledged embellishment. Doe had performed the duties and could truthfully demonstrate some competence in the field of the new job.",
-      "warrant": "The rule aimed to keep employers from entrusting engineering decisions to an unqualified applicant. The Board treated the extent of emphasis here as a matter of degree.",
-      "backing": "The opinion interprets former Section 3(e) on exaggerated qualifications as covering deliberate untruths about past employment.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found no violation of former Section 3(e). It treated Doe’s account as an emphasis on duties he had performed.",
+      "grounds": "Doe presented a minor managerial function as an important responsibility. He had done that work and could demonstrate some competence in the field of the new job.",
+      "warrant": "The Board drew the line at deliberate falsehoods about past employment. In its view, Doe changed the emphasis he gave to genuine experience without inventing a responsibility.",
+      "backing": "The Board applied Section 3(e) to applications for employment. It read the provision as protecting employers from entrusting engineering decisions to unqualified applicants. The opinion notes that the section no longer exists.",
       "reference": "provisions",
       "duty": [
         "Accuracy of the résumé",
@@ -46,11 +46,29 @@
         "DP2",
         "DP4"
       ],
-      "qualifier": "The Board took a charitable view in light of the employment crisis and lack of earlier decisions under that provision. The opinion notes that the provision no longer exists."
+      "rebuttal": "The Board acknowledged that presenting minor work as important looked like an exaggeration. It took a charitable view in the circumstances and stressed the degree of emphasis involved.",
+      "evidence": [
+        "Under the stated facts there is little doubt that Doe embellished the facts of his experience in order to obtain new employment, his field of technical expertise having \"dried up\" during the aerospace unemployment crisis.",
+        "In this case, however, Doe could truthfully show some degree of competence in the managerial and administrative technical area of the employment, even though he strongly emphasized its extent and level.",
+        "We hold that the word \"exaggerated\" in the code applies only to deliberate untruths of the facts of former employment rather than the emphasis placed on the degree of experience or other qualifications which may be involved."
+      ],
+      "related_entities": [
+        [
+          "How Doe changed the résumé",
+          "Doe_Misrepresented_Resume"
+        ],
+        [
+          "Extent of managerial competence",
+          "John_Doe_Managerial_Competence"
+        ],
+        [
+          "Scope of former Section 3(e)",
+          "Doe_Qualification_Exaggeration_Prohibition"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "How the new employer should verify the applicant’s experience."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

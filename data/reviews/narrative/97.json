@@ -2,7 +2,7 @@
   "case_id": "97",
   "ber": "82-2",
   "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
-  "questions_sha256": "d7e841b4710898a2e98ae2347acff6b66d6a6e7222fcec058b995241d60995d9",
+  "questions_sha256": "e69c873d27d530687c9354f8c8d55f332d5b8d65d2caabcfedf6cc4fc5de2543",
   "conclusion_sha256": "8b7e77d231a4c473655e1b1902f91e0e094c992f1f78ee21b43b91c700c7edbe",
   "opening": "A couple considering buying a house pays Engineer A to inspect it. The one-page report describes the house as generally sound, lists several minor items needing attention and identifies no major repairs.",
   "participants": [
@@ -37,11 +37,11 @@
   "arguments": {
     "release": {
       "title": "Control of the inspection report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer A to send the report to the real estate firm.",
       "grounds": "The buyers paid for the findings. The firm receiving the copy represented the other side of the transaction.",
       "warrant": "Information an engineer obtains for a client can matter to negotiations with a party whose interests differ. The client’s right to control disclosure holds even without proof of financial loss.",
-      "backing": "Section II.1.c protects information obtained for a client. Section II.4 requires faithful service.",
+      "backing": "Section II.1.c protects information obtained for a client. It allows disclosure with prior consent or when authorized or required by law or the Code. Section II.4 requires faithful service.",
       "reference": "provisions",
       "duty": [
         "Confidentiality of the report",
@@ -50,11 +50,33 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board distinguishes III.4 because the buyers gave Engineer A no confidential information about their business affairs."
+      "note": "The Board distinguishes III.4 because the buyers gave Engineer A no confidential information about their business affairs.",
+      "evidence": [
+        "At the same time, Section II.1.c. recognizes the proprietary rights of clients to have exclusive benefit of facts, data, and information obtained by the engineer on behalf of the client.",
+        "Here, however, there was no transmission of confidential information by the client to the engineer."
+      ],
+      "related_entities": [
+        [
+          "The buyers’ report",
+          "Engineer_A_Inspection_Report"
+        ],
+        [
+          "Exclusive benefit of the findings",
+          "Engineer_A_Client_Confidentiality_Duty"
+        ],
+        [
+          "Why Section III.4 did not govern",
+          "Section_III.4_Inapplicability"
+        ]
+      ],
+      "reservation": {
+        "passage": "Whether or not the client in this case actually suffered an economic disadvantage by the reduction of its bargaining power in negotiating the price of the residence through the owner having knowledge gained from the inspection report, the same principle should apply in any case where the engineer voluntarily provides a copy of a report commissioned by a client to a party with an actual or potential adverse interest.",
+        "text": "The buyers said that the copy weakened their bargaining position. The Board left the amount and existence of any loss unresolved because neither determined the duty of confidentiality."
+      }
     },
     "openness": {
       "title": "The limits of openness",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "A desire to give both sides the same facts could not take the place of the buyers’ consent.",
       "grounds": "The Board assumes that Engineer A wanted both parties to negotiate with equal information and had no ulterior motive.",
       "warrant": "An engineer can present findings honestly while leaving the client in control of distribution. Good intentions give no authority to choose additional recipients.",
@@ -67,12 +89,25 @@
       "analyses": [
         "DP2",
         "DP4"
+      ],
+      "rebuttal": "The Board gave A the benefit of the doubt about intent. It still found that A had failed to recognize the duty of confidentiality.",
+      "evidence": [
+        "We read into this case an assumption that Engineer A acted without thought or consideration of any ulterior motive; that he, as a matter of course, considered it right and proper to make his findings known to all interested parties in order that the parties handle their negotiations for the property with both sides having the same factual data flowing from his services.",
+        "Thus, although we tend to exonerate Engineer A of substantial or deliberate wrongdoing, he was nevertheless incorrect in not recognizing the confidentiality of his relationship to the client."
+      ],
+      "related_entities": [
+        [
+          "The Board’s assumption about motive",
+          "Engineer_A_Good_Faith_Assumption"
+        ],
+        [
+          "Consent before release",
+          "Engineer_A_Report_Confidentiality_Duty"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether any continuing business relationship with the real estate firm existed or required a change.",
-    "DP5": "How Engineer A should obtain and record the buyers’ consent."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

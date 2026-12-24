@@ -2,7 +2,7 @@
   "case_id": "143",
   "ber": "67-1",
   "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
-  "questions_sha256": "4330cf903b382416c12e35e06ba7f7c5a7c58b7559b6c93339b50f4b6c570cfc",
+  "questions_sha256": "029fa69174711913561977b07badfb0564abf63400697cae4aca97771bd3af76",
   "conclusion_sha256": "bd7604f796ad966b819fe2c15f7d42d009a92b09e044596dafdefde239b55c5c",
   "opening": "John Doe serves as county engineer and sits on the county planning board. In a part-time consulting practice, Doe prepares plans for a subdivision that will come before that board.",
   "participants": [
@@ -40,14 +40,17 @@
       "outcome": "Doe votes to approve them. The record gives no tally or final board action.",
       "arguments": [
         "vote"
+      ],
+      "related_arguments": [
+        "disclosure"
       ]
     }
   ],
   "arguments": {
     "review": {
       "title": "Official review of private work",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found Doe’s conduct unethical. The county engineer’s responsibility for the recommendation alone was enough to create the conflict.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Doe acted unethically when he recommended approval of the plans he had prepared privately. His county employment alone brought that recommendation within former Section 8(b).",
       "grounds": "Doe designed the subdivision privately and recommended approval in a county role.",
       "warrant": "An engineer charged with evaluating a submission for the public cannot provide independent scrutiny of that same engineer’s private services.",
       "backing": "Former Section 8(b) barred public participation in matters concerning the engineer’s own private work.",
@@ -58,11 +61,25 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "In his capacity as an engineer in private practice he prepared plans for approval by a governmental body on which he served as a member.",
+        "He would be in violation of Section 8(b) even if he had not been a member of the county planning board by virtue of his employment as the county engineer and the responsibility of the county engineer to submit the plans to the county planning board with recommendation."
+      ],
+      "related_entities": [
+        [
+          "Official recommendation",
+          "Approval_Recommendation"
+        ],
+        [
+          "County duty to recommend",
+          "John_Doe_Plan_Submission_Duty"
+        ]
       ]
     },
     "disclosure": {
       "title": "Limits of disclosure",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Full disclosure would not have authorized the recommendation.",
       "grounds": "Doe’s work fell within the specific prohibition on public participation.",
       "warrant": "A general provision for disclosing unavoidable conflicts cannot supply an exception to an unconditional restriction on participation.",
@@ -75,13 +92,23 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The record does not say whether Doe disclosed the interest."
+      "note": "The record does not say whether Doe disclosed the interest.",
+      "evidence": [
+        "The broader language of Section 8 and Section 8(a), which requires that the Engineer will inform his client or employer of any possible conflict of interest, does not condone the violation in this case.",
+        "Section 8(b) is specific in prohibiting the type of conflict of interest here involved. Neither does it excuse compliance on the condition that the Engineer inform his client or employer of all the pertinent circumstances."
+      ],
+      "related_entities": [
+        [
+          "The specific prohibition",
+          "John_Doe_Section_8b_Participation_Prohibition"
+        ]
+      ]
     },
     "vote": {
       "title": "Participation in the vote",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Doe should also have refrained from voting. Abstention alone would have left the earlier conflict in place.",
-      "grounds": "Doe voted on plans already recommended for approval as county engineer.",
+      "grounds": "Doe voted as a planning board member to approve his own plans after recommending them as county engineer.",
       "warrant": "Each public role afforded a separate opportunity to influence the disposition of Doe’s private work.",
       "backing": "Former Section 8(b) applied to members, advisers and employees. The opinion notes that the cited provisions no longer exist.",
       "reference": "provisions",
@@ -91,11 +118,24 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "When in public service as a member, advisor, or employee of a governmental body or department, an Engineer shall not participate in considerations or actions with respect to services provided by him or his organization in private engineering practice.",
+        "He would be in violation of Section 8(b) even if he had not been a member of the county planning board by virtue of his employment as the county engineer and the responsibility of the county engineer to submit the plans to the county planning board with recommendation."
+      ],
+      "related_entities": [
+        [
+          "Doe’s vote",
+          "Approval_Vote"
+        ],
+        [
+          "Participation in official action",
+          "John_Doe_Section_8b_Participation_Prohibition"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "What procedure the county should use to handle this conflict."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

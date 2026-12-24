@@ -33,7 +33,7 @@
   "arguments": {
     "scope": {
       "title": "Scope of the historical rules",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board held that the Canons and Rules then in effect did not apply to this contract.",
       "grounds": "The invitation concerned only services the opinion classifies as sub-professional. All principals held professional qualifications.",
       "warrant": "The nature of the contracted result determines whether the engagement is professional engineering work. The qualifications of the people performing it do not settle that question.",
@@ -46,11 +46,21 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board distinguishes a professional engineering contract that also includes supporting tasks."
+      "qualifier": "The Board distinguishes a professional engineering contract that also includes supporting tasks.",
+      "evidence": [
+        "It is clear that the Canons of Ethics and Rules of Professional Conduct are intended to apply only to professional engineering practice, and not to business activities in which a professional engineer may engage, either as his sole activity or in conjunction with his engineering practice.",
+        "Virtually all contracts for professional engineering services require some sub-professional and nonprofessional work to furnish the final professional result. This situation is not relative to the present case which relates only to those contracts which are solely of a sub-professional nature."
+      ],
+      "related_entities": [
+        [
+          "Scope of the invitation",
+          "Sub-Professional_Work_Bid_Invitation"
+        ]
+      ]
     },
     "bid": {
       "title": "Competitive bidding under the rules of the time",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board allowed competitive bidding for work of this kind when the services could be specified clearly and accurately.",
       "grounds": "The firm received a request for a written bid covering only the separate services.",
       "warrant": "A precise specification lets bidders price the same defined work. The Board considered the risk of sacrificing professional quality for price inapplicable to that situation.",
@@ -62,14 +72,24 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "qualifier": "The opinion records an invitation. It gives no specifications to assess and reports no bid or award.",
+      "evidence": [
+        "In applying the distinction noted above, it should be kept in mind that the prohibition against competitive bidding for professional services is based on protection of the public through avoidance of the sacrifice of quality to the lowest price. This principle is not applicable to sub-professional or nonprofessional services, and this difference permits competitive bidding for sub-professional or nonprofessional (business or commercial) services, which may be clearly and accurately specified."
+      ],
+      "related_entities": [
+        [
+          "Historical bidding restriction",
+          "Firm_Professional_Services_Bidding_Limit"
+        ]
       ]
     },
     "clarity": {
       "title": "Distinguishing the services",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The engineers should make the distinction clear to clients and the public. They could do so in contracts or correspondence.",
-      "grounds": "One firm offered both kinds of work and performed the separate services only occasionally.",
-      "warrant": "Clients could otherwise assume that the professional nature of one service extends to every assignment the firm accepts.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The engineers were responsible for making clear to clients and the public which services were professional and which were sub-professional.",
+      "grounds": "All the principals were professional engineers. The firm occasionally performed related work that the Board classified as sub-professional.",
+      "warrant": "Clients and the public could mistake the scope of the professional engagement when the same firm provided both kinds of services.",
       "backing": "Former Canon 19 asked engineers to protect the profession against misrepresentation and misunderstanding.",
       "reference": "provisions",
       "duty": [
@@ -80,9 +100,24 @@
         "DP2",
         "DP4"
       ],
-      "note": "The Board favored a separate organization with a distinct name when these services formed a large share of a firm’s work."
+      "qualifier": "The Board favored a separate organization with a distinct name when sub-professional work formed a large share of the business. Where that was impracticable, or one firm handled both kinds of work, the engineers could distinguish the services in contracts or correspondence.",
+      "evidence": [
+        "it becomes incumbent upon the engineer involved to be scrupulously careful to make clear to his clients and the public the distinction between the two categories of work.",
+        "It is desirable where the sub-professional work is a large part of the firm's activities, to operate through a separate form of organization, with a distinct name. Where this is not practicable, and in the case of an operation in both categories by the same firm, the engineer should adopt other means to segregate the types of work, including references in the contract or in correspondence."
+      ],
+      "related_entities": [
+        [
+          "Protection against misunderstanding",
+          "Public_Confidence_Against_Misrepresentation"
+        ],
+        [
+          "One firm providing both services",
+          "Firm_Operating_In_Both_Categories"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

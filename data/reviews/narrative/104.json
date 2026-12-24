@@ -2,7 +2,7 @@
   "case_id": "104",
   "ber": "74-2",
   "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
-  "questions_sha256": "27e837944c5dc6f58c4e2cdf605d8706594039a5faf9f1983bdd3fb92a2b072a",
+  "questions_sha256": "e1676bd2510e0279ec91a777fd39586a42eb1f175cb96da67a4dbcc2b301ef3b",
   "conclusion_sha256": "eacce7b524aaea7607e582074906c47a6b657a34f21a89c080949029cd1817b2",
   "opening": "Every municipality in the state must have a municipal engineer. Some small communities cannot afford a full-time engineer and staff. They retain a consulting firm and appoint one of its principals as municipal engineer for a fee or monthly retainer.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "appointment": {
       "title": "The nature of the appointment",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board saw no ethical bar to appointing a competent consultant on the terms described.",
       "grounds": "The engineer receives fees or a retainer. The municipality reviews the recommendations through its own procedures.",
       "warrant": "A municipal title alone says little about who directs the work. These arrangements support treating the municipality as a client and allow a small community to obtain professional services.",
@@ -46,11 +46,28 @@
         "DP1",
         "DP4"
       ],
-      "note": "The Board leaves open whether state law intended to require formal employment."
+      "evidence": [
+        "The engineers, in many instances, are paid for these services on a fee or retainer basis and as such are acting in the traditional and accepted role as consultants whose recommendations are approved or disapproved by the appropriate municipal processes.",
+        "There seems no ethical reason to believe that the engineering consultant cannot act as the \"municipal engineer.\""
+      ],
+      "related_entities": [
+        [
+          "The consulting relationship",
+          "Designated_Consultant_Municipal_Engineer_Relationship"
+        ],
+        [
+          "Uncertainty about the statute",
+          "Municipal_Engineer_Statute_Intent_Ambiguity"
+        ]
+      ],
+      "reservation": {
+        "passage": "However, it is not clear whether the intent is to require that the municipal engineer must be an employee of the municipality in the formal sense.",
+        "text": "The Board left open whether state law required a municipal employee. Its conclusion addresses the ethics of the consulting arrangement described."
+      }
     },
     "projects": {
       "title": "Eligibility for project work",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "A qualified consultant serving the municipality as a client may also provide engineering services to it through the firm.",
       "grounds": "The principal already advises the municipality, and the firm usually performs capital improvement work.",
       "warrant": "Continuity can benefit the municipality when the engineer is qualified. The appointment alone gives no reason to exclude the firm from later work under these conditions.",
@@ -63,11 +80,25 @@
       "analyses": [
         "DP2",
         "DP5"
+      ],
+      "qualifier": "The conclusion depends on the municipality being the engineer’s client. The Board did not extend its approval to a municipal employee.",
+      "evidence": [
+        "Continuity of municipal engineering services tends to insure the best services to the municipality, assuming that the best available are utilized. Therefore, it would seem that the engineer-consultant who is designated as the \"municipal engineer\" should not be barred from serving the municipality as the one to furnish complete engineering services through his own organization if he is qualified.",
+        "However, it must be evident that the relationship between the engineer and the municipality must be one of engineer to client (municipality) and not engineer to employer (municipality) for this principle to be valid in accordance with the mandate of Section 8(b)."
+      ],
+      "related_entities": [
+        [
+          "Qualification for the work",
+          "Firm_Principal_Qualification_Duty"
+        ],
+        [
+          "Former public service restriction",
+          "Municipal_Engineer_Self-Dealing_Participation_Bar"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "How the principal should handle disclosure or participation when the municipality considers hiring the principal’s own firm."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

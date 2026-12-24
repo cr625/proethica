@@ -2,7 +2,7 @@
   "case_id": "112",
   "ber": "17-7",
   "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
-  "questions_sha256": "2897c05832e129af3bc139376dbc4bb8e32cd1e7832eb2318bd365c67e5a98e1",
+  "questions_sha256": "19109e687db6cf83f9735f133113204e4f38e4d4b9ff2fea2c94c0ac37ff5754",
   "conclusion_sha256": "6f81f8bcf9ccfbd09aa084f202ec8ff58cdf8d8a810519113c2a546bccbed6cb",
   "opening": "A city council member proposes an ordinance change promoted by a citizens group. Engineer A and other local engineers consider the proposed traffic infrastructure unsafe and inconsistent with engineering standards. State law requires an engineering study before the change proceeds.",
   "participants": [
@@ -37,11 +37,11 @@
   "arguments": {
     "report": {
       "title": "Further reporting after the vote",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "Engineer A must bring the situation to the attention of appropriate local, state or federal authorities.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Engineer A must report the situation further to the appropriate local, state or federal authorities.",
       "grounds": "The council decided to proceed despite a public discussion of the safety concerns, engineering standards and state study requirement.",
-      "warrant": "Public awareness alone cannot resolve a continuing concern about safety. Further reporting can bring the technical issue to officials able to address it.",
-      "backing": "Canon I.1 gives public safety priority. Section II.1.f addresses reporting to appropriate bodies and public authorities.",
+      "warrant": "Officials already know about the proposal, but the vote leaves the safety concern unresolved. A further report can bring the engineering issue to authorities able to address it.",
+      "backing": "Canon I.1 gives public safety priority. Section II.1.f addresses reports of alleged Code violations. The Board grounds its advice here in protecting the public and identifies no individual violator.",
       "reference": "provisions",
       "duty": [
         "Further reporting",
@@ -51,27 +51,56 @@
         "DP1",
         "DP2"
       ],
-      "qualifier": "The Board says a formal filing may be unnecessary because officials already know the circumstances. It names no specific office or sequence."
+      "qualifier": "Officials’ existing knowledge may make formal notice unnecessary. The Board still requires further reporting and specifies no particular office or order of contact.",
+      "evidence": [
+        "While it may not be necessary for Engineer A to formally report the situation to a public authority since public authorities are aware of the facts and circumstances, Engineer A has an obligation to further report the situation to appropriate local, state, and/or federal authorities to ensure that relevant engineering standards are consistent with protecting the public health, safety, and welfare."
+      ],
+      "related_entities": [
+        [
+          "The vote to proceed",
+          "Council_Proceeding_Despite_Warnings"
+        ],
+        [
+          "Limit on formal reporting",
+          "Engineer_A_Formal_Report_Limit"
+        ],
+        [
+          "Public safety duty",
+          "Engineer_A_Public_Safety_Duty"
+        ]
+      ]
     },
     "evidence": {
       "title": "The basis for public statements",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "Engineer A should be prepared to explain the relevant facts and the engineering basis for the concern.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "A must report honestly and should be prepared to explain how engineering standards bear on the safety concern.",
       "grounds": "The proposal has public support and the council has voted to proceed. Several local engineers question its safety.",
       "warrant": "Officials and residents need to understand why the applicable standards matter to safety in order to evaluate a recommendation that may be unpopular.",
-      "backing": "Sections II.3.a and II.3.b require objective reporting and a factual and technical basis for public opinions.",
+      "backing": "Section II.3.a requires objective, truthful reporting. Section II.3.b permits public technical opinions when the speaker knows the facts and has the relevant competence.",
       "reference": "provisions",
       "duty": [
         "Honesty in reporting",
         "Engineer_A_Honest_Reporting_Duty"
       ],
-      "analyses": []
+      "analyses": [],
+      "qualifier": "The Board encourages the ability to explain the situation to civic groups. It does not require A to address a particular group.",
+      "evidence": [
+        "In addition to their public health and safety responsibilities, professional engineers must explore the specific affirmative actions to take, to whom the information should be reported, and the responsibility to be honest and truthful in their reporting.",
+        "Professional engineers should be certain that they are in command of the facts and relevant technical information, may need to deliver recommendations that may not be well-received by the public or pubic officials, are capable of engaging with civic groups to explain the situation, and can articulate why engineering judgment and expertise matter."
+      ],
+      "related_entities": [
+        [
+          "Command of the facts",
+          "Engineer_A_Fact_Command"
+        ],
+        [
+          "Honesty in reporting",
+          "Honesty_in_Public_Safety_Reporting"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should report individually or with other engineers.",
-    "DP4": "What further steps would be necessary if the authorities took no action after receiving the report.",
-    "DP5": "Whether Engineer A should seek a separate reversal of the vote."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "82",
   "ber": "67-10",
   "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
-  "questions_sha256": "73face29ccd33aa49fb00217ec85b389cf15709e142d294c4fb0b527cb7f1506",
+  "questions_sha256": "0ad960784b43b8ec32c8c69adb191c85eb76c1b08d84c749838bec56e1e7ff1c",
   "conclusion_sha256": "2358ccf09b3d81f57cb208158d3b9973af8b8a1baedc9d8f51758a87d09ec045",
   "opening": "Engineer A works for XYZ Manufacturing Company, which makes products for home use. Engineer A believes that inadequate engineering contributes to declining quality and that greater engineering effort could improve durability and efficiency.",
   "participants": [
@@ -49,7 +49,7 @@
   "arguments": {
     "advocacy": {
       "title": "Participation in the campaign",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A’s committee work and public advocacy complied with the Code.",
       "grounds": "The engineers sought minimum standards for products generally. Engineer A made no criticism of a specific product or manufacturer.",
       "warrant": "A general campaign to improve product quality can serve the community even when an employer sees its interests differently.",
@@ -63,11 +63,31 @@
         "DP1",
         "DP2"
       ],
-      "qualifier": "The Board assumes good faith and leaves the engineers’ assessment of product quality open."
+      "qualifier": "The Board assumed sincerity. It considered the merits of the engineers’ opinion about product quality irrelevant to the ethical question.",
+      "rebuttal": "In Case 61-10, engineers were assigned to design a particular product and had to flag safety hazards. A’s campaign addressed product standards across companies.",
+      "evidence": [
+        "Whether or not the engineer-members of the Citizens Committee were justified in their opinions is not germane to this case. It is sufficient to assume that they were sincere in those opinions and believed they were serving the public interest in their activities.",
+        "What was being done, assuming good faith, was in full accord with the mandate of Section 2(b) of the Code.",
+        "In this case, we are not dealing with the product of a particular company or any particular product."
+      ],
+      "related_entities": [
+        [
+          "Assumption of good faith",
+          "Committee_Members_Sincere_Public_Interest_Belief"
+        ],
+        [
+          "Distinction from Case 61-10",
+          "Case_61-10"
+        ],
+        [
+          "General product standards",
+          "Public_Advocacy_Campaign"
+        ]
+      ]
     },
     "threat": {
       "title": "The threat of dismissal",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B violated the Code by threatening Engineer A’s job.",
       "grounds": "Engineer B used the prospect of dismissal to discourage committee work that might embarrass XYZ.",
       "warrant": "A supervisor who tries to prevent legitimate civic service to spare an employer embarrassment gives the employer’s interest priority over public welfare.",
@@ -79,25 +99,48 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "rebuttal": "The Board considered the possibility that B meant to protect the employer. That purpose could not excuse the threat.",
+      "evidence": [
+        "The same principles and Code provisions are binding on the engineering supervisor who threatened Engineer A with the possible discharge if he continued his activities on behalf of the Citizens Committee. By so doing, Engineer B may have intended to act in the interests of the employer of both, but at the same time he was subordinating the public welfare requirements of the Code.",
+        "Engineer B, even though intending to act in the best interests of his employer, is in conflict with the cited sections of the Code because by his threat he intends to preclude other engineers from carrying out what they believe to be motives consonant with the Code."
+      ],
+      "related_entities": [
+        [
+          "Threat of discharge",
+          "Discharge_Threat"
+        ],
+        [
+          "B’s duty as a supervisor",
+          "Engineer_B_Public_Welfare_Subordination_Bar"
+        ]
       ]
     },
     "limits": {
       "title": "Limits of the Code’s protection",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board cautioned that the Code could not protect Engineer A against punitive action by XYZ.",
       "grounds": "An individual engineer made the threat in a supervisory capacity.",
-      "warrant": "An ethical finding about the supervisor’s conduct cannot determine how the company will respond.",
-      "backing": "The Board explains that the Code in this opinion applied to individual engineers and had no authority over companies.",
+      "warrant": "The Code governed the engineers individually. A finding against B gave A no remedy under the Code against an employer that chose to act on the threat.",
+      "backing": "In distinguishing professional obligations from the consequences of employment, the Board expressly limited the reach of the Code to individuals.",
       "reference": "provisions",
       "duty": [
         "Who the Code covers",
         "Code_Inapplicability_To_Companies"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "evidence": [
+        "If punitive action is taken by one or more employers of the engineers engaged in this activity, the Code will not rescue them because the Code applies only to individual engineers and not to companies."
+      ],
+      "related_entities": [
+        [
+          "The risk to A’s job",
+          "Engineer_A_Discharge_Threat"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "117",
   "ber": "08-8",
   "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
-  "questions_sha256": "b58a99eea7db2384622561d78d39811e1fe551a19ce8d615bf850c890e96a816",
+  "questions_sha256": "7314b1633c8d4deda6bc1b98679ecb69e901b37a50646c24fea51dc86d6f7376",
   "conclusion_sha256": "2345743374c63c771bdaff443e147605b686dc74995c1da09cc85a16082b807d",
   "opening": "Engineer B, a local civil engineer, retains Engineer A’s firm on a speculative basis to help City X apply for a federal grant. The city obtains the grant for wastewater treatment equipment upgrades. Engineer B receives the design assignment.",
   "participants": [
@@ -36,11 +36,11 @@
   "arguments": {
     "promise": {
       "title": "The advance promise",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer C to promise selection of Engineer A’s firm for a future city project.",
       "grounds": "Engineer C made the promise in recognition of grant assistance before any comparison of firms for the future work.",
       "warrant": "Committing to a firm in advance defeats an open selection process by settling the outcome before the city considers qualifications, experience and the needs of the project.",
-      "backing": "Canon I.6 and section III.1 call for responsible conduct and integrity. The Board applies them to the public procurement procedures it assumes governed the city.",
+      "backing": "Canon I.6 and Section III.1 address responsible conduct and integrity. The Board explained that restrictions on professional societies’ selection policies left public procurement laws in force.",
       "reference": "provisions",
       "duty": [
         "Procurement integrity",
@@ -49,13 +49,29 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board assumes public announcement and an open opportunity for qualified firms. The opinion identifies no particular selection method."
+      "qualifier": "The Board assumed that public procurement rules applied and required, at a minimum, public notice and open consideration. It identified no particular selection method or subsequent award.",
+      "evidence": [
+        "For purposes of this case, this Board is assuming that public procurement laws and regulations were in place that outlined the policies and the procedures for selecting an engineering firm.",
+        "Regardless of the method of professional selection utilized in City X, one must assume that the method would, at a minimum, involve public announcement along with free and open opportunity for all qualified and eligible engineers and engineering firms to be considered for the contract.",
+        "By promising Engineer A in advance that Engineer A would be selected for a future contract without considering the qualifications, experience, and other factors is not consistent with either the spirit or the intent of the NSPE Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "Assumed procurement procedures",
+          "City_X_Procurement_Laws_In_Force"
+        ],
+        [
+          "C’s responsibility for open selection",
+          "Engineer_C_Procurement_Compliance_Duty"
+        ],
+        [
+          "The promise of future work",
+          "Verbal_Selection_Promise"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "How Engineer A should respond to the promise.",
-    "DP3": "Whether Engineer B should intervene if informed of the promise.",
-    "DP4": "Whether Engineers A and B should have addressed future work when arranging the grant assistance."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "102",
   "ber": "58-1",
   "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
-  "questions_sha256": "f774dde2b9be05a55d29249ed3225cd0442b59945d8e7606ac79d2a840acce61",
+  "questions_sha256": "9451bc22cb864eee17e7c31f752839806563014ce576eca32f1fbaf6e79efd8f",
   "conclusion_sha256": "d912978700ca2a1e851de5e01a3ba4e0976c1c254e7cfee28d0cb521ce0495e6",
   "opening": "A U.S. government agency prepares the basic plans for a hydroelectric project abroad. An agency of the foreign government invites firms to complete the design and supervise construction. Several U.S. agency engineers who worked on the preliminary design want to take part privately.",
   "participants": [
@@ -38,11 +38,11 @@
   "arguments": {
     "majority": {
       "title": "The majority’s objection",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The majority found a violation of the spirit of the Canons and Rules then in force.",
-      "grounds": "The engineers pursued private work on the same project while in public employment. They signed the contract after resigning.",
+      "grounds": "Work on the preliminary plans gave the engineers knowledge of the project and access to the owner’s representatives. They negotiated with consulting firms and formed a corporation while still employed. They signed the foreign contract after resigning.",
       "warrant": "Promoting future work on the strength of inside knowledge while still in office can undermine trust in the profession. The date of signature leaves that earlier conduct at issue.",
-      "backing": "Former Canon 19 addressed misunderstanding of the profession. Professional Policy 52 recognized freedom to change employment subject to professional obligations.",
+      "backing": "Section 19 concerned protecting the profession from misrepresentation and misunderstanding. Professional Policy 52 recognized the right to seek other employment subject to duties to employers and clients.",
       "reference": "provisions",
       "duty": [
         "Protecting the profession",
@@ -51,15 +51,34 @@
       "analyses": [
         "DP1",
         "DP3"
+      ],
+      "qualifier": "The majority viewed the pursuit of work on the same project as ethically suspect whether the engineers planned private practice or salaried employment. It found no proven breach of a specific provision.",
+      "evidence": [
+        "It seems axiomatic that the personal and intimate knowledge of the project which the employees gained from their work on the preliminary design of the project and the acquaintance they made with the representatives of the owner of the project gave them many distinct advantages over any other firms who may have considered the offering of their services to the owner.",
+        "The Board believes that the men in question have violated the spirit of the Canons and Rules, although the evidence does not prove them to be in violation of specific paragraph, as now worded."
+      ],
+      "related_entities": [
+        [
+          "Negotiations during employment",
+          "Negotiation_While_Employed"
+        ],
+        [
+          "Resignation and contract timing",
+          "Resignation_To_Foreign_Contract_Transition"
+        ],
+        [
+          "Employment mobility under Policy 52",
+          "Engineers_Employment_Mobility_Canon_Consistency_Duty"
+        ]
       ]
     },
     "proof": {
       "title": "Limits of the evidence",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The majority found no proven violation of a specific provision and proposed a new rule under Canon 27.",
-      "grounds": "The engineers held a competitive advantage. The evidence did not establish withholding information, misrepresenting its importance or quoting an improper price.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The majority could not establish a breach of a specific provision. It proposed a new rule to cover negotiations for work on the same project.",
+      "grounds": "The Board could neither meet to discuss the case nor question witnesses. It found no proof of withheld information, misrepresentation to the owner or an improper price.",
       "warrant": "An advantage from an earlier assignment does not by itself show unfair use. A more specific rule would address negotiations directly.",
-      "backing": "Former Canon 27 prohibited using the advantages of a salaried position to compete unfairly.",
+      "backing": "Section 27 barred unfair use of the advantages of a salaried position. The proposed supplement would address conduct during employment directly.",
       "reference": "provisions",
       "duty": [
         "Fair competition",
@@ -68,25 +87,44 @@
       "analyses": [
         "DP4"
       ],
-      "note": "The record includes a motion to refer drafting to the Ethical Practices Committee. It records no adoption of the proposed rule."
+      "note": "The record reports a motion and a second to refer rule drafting to the Ethical Practices Committee. It records no vote or adoption.",
+      "evidence": [
+        "He will not use the advantages of a salaried position to compete unfairly with another engineer.",
+        "The crucial question is, therefore, \"Were these advantages used unfairly?\" This could have been accomplished by withholding certain information from the competitors, by misrepresentation to the owner of the importance of their inside information, or by quoting a price which was lower than could be considered proper for the securing of data for and the design of the project. It has not been established that any of these things occurred.",
+        "In the hope of deterring and ultimately eliminating such practices, the Board proposes the following rule to supplement Section 27 of the Canons:"
+      ],
+      "related_entities": [
+        [
+          "Unfair use of an advantage",
+          "Former_Agency_Engineers_Unfair_Advantage_Use"
+        ],
+        [
+          "Limits of the inquiry",
+          "Board_Review_Limitation"
+        ]
+      ]
     },
     "dissent": {
       "title": "Nicholson’s dissent",
-      "attribution": "ProEthica’s analysis of the dissent",
+      "attribution": "ProEthica's analysis of the dissent",
       "claim": "Ezra K. Nicholson would have found no violation of the existing Canons or Rules.",
-      "grounds": "The majority could identify no specific provision the evidence proved the engineers had violated.",
+      "grounds": "The majority identified no proven breach of a particular provision. Nicholson observed that interpretations of the spirit of the Canons varied with the interpreter and the circumstances.",
       "warrant": "A finding based on an unstated intent depends on the interpreter. A gap in an existing rule calls for consideration of a new rule for future cases.",
       "backing": "Nicholson cites the introduction to Ethics for Engineers on interpreting rules according to their express terms.",
       "reference": "provisions",
       "duty": [
-        "Freedom to change employment",
-        "Employment_Mobility_of_Agency_Engineers"
+        "The Canons disputed by Nicholson and the majority",
+        "NSPE_Canons_of_Ethics"
       ],
-      "analyses": []
+      "analyses": [],
+      "qualifier": "Nicholson favored asking the Ethical Practices Committee to consider a rule. He questioned how the majority’s proposal would apply outside government service.",
+      "evidence": [
+        "The guiding principle behind the phrasing of the \"Rules\" is that the words mean exactly what they say-that there is no concealed, hidden, or obscure \"intent.\"",
+        "In my opinion the \"Conclusion\" of the report should be, \"The Board believes that the men in question have not violated the Canons or Rules as they currently exist.\""
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether the engineers needed to wait until a particular time to form their corporation."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
