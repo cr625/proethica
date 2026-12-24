@@ -2,7 +2,7 @@
   "case_id": "78",
   "ber": "17-3",
   "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
-  "questions_sha256": "444a8136fc43b54d8822b0178b255d65d535dc221719c0744357f7e5deb1c1fe",
+  "questions_sha256": "c1d348f8e95899898426ac785a838fc7fa80f6ddf6d5a74f073a33e3de1422b2",
   "conclusion_sha256": "a0b924b2d5df0f64df3f5e48dbe436fe6ae02368d0b41b2d1903188280c782d8",
   "opening": "An insurer asks Engineer A, a professional engineer and registered architect, to examine a beam after an arson fire in a house under construction. The contractor has decided the beam can be reused.",
   "participants": [
@@ -51,7 +51,7 @@
   "arguments": {
     "evidence": {
       "title": "Distinguishing a finding from a risk",
-      "attribution": "ProEthica’s interpretation",
+      "attribution": "ProEthica's interpretation",
       "claim": "The calculations support a finding about one beam and a warning about the possibility of a wider defect.",
       "grounds": "Engineer A calculated the loads on the beam in the house under investigation and recognized the same house design elsewhere in the subdivision.",
       "warrant": "A repeated design gives reason to investigate a common defect. Evidence about the member installed in one house cannot establish the condition of each other house.",
@@ -61,11 +61,33 @@
         "Possible risk to other homes",
         "Subdivision_Identical_Design_Risk"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "Engineer A measures the tributary area of roof, floor, and wall bearing on the beam and runs a series of structural calculations.Following his review, Engineer A determines that the beam was seriously under-designed. Engineer A observes that since the house was a tract home, there are other identical designs in the subdivision. Engineer A writes his report and identifies the design defect, and expresses his larger concern regarding the possibility that an inadequate structural member was used in other houses in the subdivision.",
+        "This Board agrees and believes that the facts and circumstances in the present case fall somewhere between those outlined in BER Cases 00-5 and 07-10, and would require Engineer A to take steps beyond merely submitting a written report to the insurance company. Although a threat isn’t imminent, since this matter had the potential to affect several other homeowners in the subdivision, Engineer A should have explored additional steps, including contacting local building officials, as well as the local homeowners or community civic association, to advise them of his findings."
+      ],
+      "related_entities": [
+        [
+          "Under-Designed Beam Finding",
+          "Under-Designed_Beam_Finding"
+        ],
+        [
+          "Engineer A Forensic Investigation",
+          "Engineer_A_Forensic_Investigation"
+        ],
+        [
+          "Engineer A Structural Analysis",
+          "Engineer_A_Structural_Analysis"
+        ],
+        [
+          "Engineer A Client Defect Reporting Duty",
+          "Engineer_A_Client_Defect_Reporting_Duty"
+        ]
+      ]
     },
     "advice": {
       "title": "The limits of licensing advice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The NSPE Board of Ethical Review concluded that the report to the insurer alone fell short of the ethical duty.",
       "grounds": "The state licensing board considered the written notice sufficient. The potential risk extended to several households outside the insurance assignment.",
       "warrant": "The standard for professional discipline can leave a further ethical responsibility to protect people at risk.",
@@ -80,14 +102,35 @@
       ],
       "related_entities": [
         [
-          "The state licensing board’s finding",
+          "State Board’s Finding on Notice to the Insurer",
           "Board_Finding_of_Fulfilled_Obligation"
+        ],
+        [
+          "State Board of Professional Engineers",
+          "State_Board_of_Professional_Engineers"
+        ],
+        [
+          "Higher Ethical Threshold for Engineer A",
+          "Higher_Ethical_Threshold_for_Engineer_A"
+        ],
+        [
+          "Engineer A Legal Minimum Ceiling",
+          "Engineer_A_Legal_Minimum_Ceiling"
+        ],
+        [
+          "Engineer A Public Safety Duty",
+          "Engineer_A_Public_Safety_Duty"
         ]
+      ],
+      "evidence": [
+        "Engineer A, still concerned with his obligation to the public beyond just informing the insurance company, calls the State Board of Professional Engineers, apprises them of the situation, and asks what more could and should be done about the situation. The Board’s response is that Engineer A fulfilled his professional obligation by notifying the insurance company, in writing, of the defect.",
+        "Drawing from the Board’s discussion in BER Case Nos. 00-5 and 07-10, this Board is of the view that while the State Board of Professional Engineers determined that “Engineer A had fulfilled his professional obligation by notifying the insurance company, in writing, of the defect,” under the NSPE Code of Ethics, Engineer A had an obligation to go further. A state engineering licensure board, while an important guidepost in determining appropriate conduct, establishes the legal minimum standards of practice under which an individual may be subject to disciplinary action for failing to fulfill the appropriate requirements. However, the NSPE Code of Ethics establishes a higher threshold of ethical conduct.",
+        "Contrary to the advice of the State Board of Professional Engineers, Engineer A did not fulfill his ethical obligations under the NSPE Code of Ethics by only providing the report to the insurance company that retained him. Engineer A had a responsibility to take additional steps beyond merely submitting a written report to the insurance company, including contacting local building officials, individual homeowners, and the local homeowners or community civic association to advise them of his findings."
       ]
     },
     "notice": {
       "title": "Who else needed to know",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should also have advised local building officials, individual homeowners and the local homeowners or community civic association.",
       "grounds": "The confirmed defect involved a house design used elsewhere in the subdivision. The Board saw no imminent threat.",
       "warrant": "The number of potentially affected households can justify notice even without imminent danger. Those who live in the homes and those who can address the risk need the findings.",
@@ -99,12 +142,48 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "This Board agrees and believes that the facts and circumstances in the present case fall somewhere between those outlined in BER Cases 00-5 and 07-10, and would require Engineer A to take steps beyond merely submitting a written report to the insurance company. Although a threat isn’t imminent, since this matter had the potential to affect several other homeowners in the subdivision, Engineer A should have explored additional steps, including contacting local building officials, as well as the local homeowners or community civic association, to advise them of his findings.",
+        "Contrary to the advice of the State Board of Professional Engineers, Engineer A did not fulfill his ethical obligations under the NSPE Code of Ethics by only providing the report to the insurance company that retained him. Engineer A had a responsibility to take additional steps beyond merely submitting a written report to the insurance company, including contacting local building officials, individual homeowners, and the local homeowners or community civic association to advise them of his findings."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Building Officials Advisory Duty",
+          "Engineer_A_Building_Officials_Advisory_Duty"
+        ],
+        [
+          "Subdivision Homeowners",
+          "Subdivision_Homeowners"
+        ],
+        [
+          "Community Civic Association",
+          "Community_Civic_Association"
+        ],
+        [
+          "Local Building Officials",
+          "Local_Building_Officials"
+        ],
+        [
+          "BER Case No. 00-5",
+          "BER_Case_No._00-5"
+        ],
+        [
+          "BER Case 07-10",
+          "BER_Case_07-10"
+        ],
+        [
+          "Corrective Action Reach in Present Case",
+          "Corrective_Action_Reach_in_Present_Case"
+        ],
+        [
+          "Engineer A Corrective Action Threshold Judgment",
+          "Engineer_A_Corrective_Action_Threshold_Judgment"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether to share any part of the report itself when communicating the findings.",
-    "DP4": "Whether Engineer A should recommend inspections of other houses."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

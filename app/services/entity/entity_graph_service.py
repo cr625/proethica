@@ -62,7 +62,7 @@ _GRAPH_EDGE_NS = (
 
 
 def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_node: dict, entities=()) -> int:
-    """Edges (and Agent nodes) from the committed case graph.
+    """Edges, parties and duties from the committed case graph.
 
     The temp-JSON 'relationships' arrays are a legacy format the
     fresh-architecture extraction rarely populates: on their own they leave
@@ -77,7 +77,7 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     Raises FileNotFoundError when the case has no committed TTL (caller treats
     that as the uncommitted-case state and keeps JSON-derived edges only).
     """
-    from rdflib import RDF, RDFS, SKOS, URIRef
+    from rdflib import Namespace, RDF, RDFS, SKOS, URIRef
     from app.services.entity.committed_case_graph import load_case_graph
     g = load_case_graph(case_id)
 
@@ -113,6 +113,41 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         })
         label_to_node.setdefault(key, node_id)
         label_to_node.setdefault(key.replace(' ', '_'), node_id)
+
+    # A reviewed duty can originate in OntServe, without an extraction row.
+    # Include the duty and its stated exceptions. Use the case URI throughout
+    # so another party's similarly named duty cannot inherit these edges.
+    core = Namespace("http://proethica.org/ontology/core#")
+    case_prefix = f"http://proethica.org/ontology/case/{case_id}#"
+    committed_nodes = {}
+
+    def add_committed(term, category, color, phase):
+        uri = str(term)
+        if uri in existing_uris or not uri.startswith(case_prefix):
+            return False
+        label = g.value(term, RDFS.label)
+        definition = g.value(term, SKOS.definition) or g.value(term, RDFS.comment)
+        if not label or not definition:
+            return False
+        existing_uris.add(uri)
+        key = f"{category}_committed_{uri[len(case_prefix):]}"
+        committed_nodes[uri] = key
+        nodes.append({
+            'id': key, 'db_id': 0, 'type': category, 'entity_type': category.title(),
+            'label': str(label), 'definition': str(definition), 'pass': phase,
+            'section': 'committed', 'color': color, 'is_published': True,
+            'is_selected': False, 'agent': None, 'temporal_marker': None,
+            'entity_uri': uri,
+        })
+        return True
+
+    for duty in g.subjects(RDF.type, core.Obligation):
+        if not any(str(party).startswith(case_prefix) for party in g.objects(duty, core.obligatedParty)):
+            continue
+        if add_committed(duty, 'obligations', '#ef4444', 2):
+            for condition in g.objects(duty, core.defeasibleUnder):
+                if (condition, RDF.type, core.State) in g:
+                    add_committed(condition, 'states', '#8b5cf6', 1)
 
     # Distinct individuals may have the same title. A single individual
     # can also appear in two categories, e.g. a state and a capability.
@@ -158,9 +193,13 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     }
 
     def endpoints(term, label, kind, provision=None):
+        if str(term) in committed_nodes:
+            return [committed_nodes[str(term)]]
         key = str(label).lower()
         by_uri = by_label.get(key, {})
         candidates = by_uri.get(str(term), [])
+        if not candidates and any(uri in committed_nodes for uri in by_uri):
+            return []
         if len(by_uri) > 1 and not candidates:
             return []
         if len(candidates) == 1:

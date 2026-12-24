@@ -2,7 +2,7 @@
   "case_id": "87",
   "ber": "18-9",
   "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
-  "questions_sha256": "c02726a17e4aebd7b6f90f528c86c38abcfae86b363ef2e3d70fa20702d9c43d",
+  "questions_sha256": "511984eef364fffc9267efef5d4544e33dcbd59590245a1d61920ea38cdd40a7",
   "conclusion_sha256": "7351df3687bd53cd4dedfe07ddca2ec288b9522a179dac76d0f0a8cd16342881",
   "opening": "A developer identified as Client A hires Engineer A to model coastal conditions and assess the risks of climate change and rising seas for a housing project. The area has no building code.",
   "participants": [
@@ -38,9 +38,9 @@
   "arguments": {
     "discuss": {
       "title": "Continuing discussions with the client",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should continue explaining the danger to future residents and the public and the potential for substantial property and environmental damage.",
-      "grounds": "The modeling led Engineer A to see a risk even at lower projections of future surge. The owner objected to the expense.",
+      "grounds": "A judged that even lower projections posed a risk. The Board presumed that judgment was reasonable and made in good faith. The owner objected to the added cost.",
       "warrant": "Cost matters to the client, but the apparent risk to life and property warrants further efforts to make the consequences clear.",
       "backing": "Section II.1 gives public safety priority. Section III.1.b requires advice to the client when the engineer believes a project will fail.",
       "reference": "provisions",
@@ -51,11 +51,46 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board assumes a reasonable professional assessment made in good faith."
+      "qualifier": "The Board assumes a reasonable professional assessment made in good faith.",
+      "evidence": [
+        "Engineer A is an engineer in private practice. Engineer A is retained by Client A, a developer, to perform hydrodynamic modeling and coastal risk assessment in connection with potential climate change and sea level rise for a residential development project near a coastal area. The geographic area in which Client A is planning to build the project currently has no building code in place. Based on newly released information as well as a recently developed algorithm that includes newly identified historic weather data, Engineer A believes the residential development project should be built to a 100-year projected storm surge elevation, due to public safety risks even at lower projections of future surge level rise. Because of the increased cost, Owner refuses to agree that the residential development project be built to a 100-year projection storm surge elevation.",
+        "Turning to the facts in the present case, as a licensed professional engineer who must exercise professional judgment based upon technical competence, Engineer A has determined, based on historical weather patterns and data, that the residential development project should be built to a 100-year projected storm surge elevation. The BER must presume that Engineer A’s determination is based upon a reasonable and good faith belief that a less stringent standard would place future residents, as well as the general public, at risk and have the potential to cause significant property and environmental damage. The facts suggest that Engineer A’s determination is based upon technical information—including newly released information as well as a recently developed algorithm that includes newly identified historic weather data.",
+        "While the desire of the developer to reduce costs is understandable and a legitimate consideration, when weighed against the apparent substantial risk to life and property, the latter consideration should prevail. Engineer A should continue to pursue discussions with Client A to convince Client A of the danger in which future residents, as well as the general public, could be placed, and the potential for significant property and environmental damage. If Client A refuses to agree with Engineer A’s design standard, Engineer A should withdraw from the project. Engineer A should also consider contacting local government officials to advocate for the implementation of appropriate and updated region-wide building codes in all jurisdictions for the geographical area where or near where the residential development project is being built."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Storm Surge Finding",
+          "Engineer_A_Storm_Surge_Finding"
+        ],
+        [
+          "Presumed Good Faith Determination",
+          "Presumed_Good_Faith_Determination"
+        ],
+        [
+          "Property And Environmental Damage Exposure",
+          "Property_And_Environmental_Damage_Exposure"
+        ],
+        [
+          "Client Loyalty Balanced Against Safety",
+          "Client_Loyalty_Balanced_Against_Safety"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ],
+        [
+          "Engineer A Public Safety Duty",
+          "Engineer_A_Public_Safety_Duty"
+        ],
+        [
+          "Historic Weather Data and Algorithm",
+          "Historic_Weather_Data_and_Algorithm"
+        ]
+      ]
     },
     "withdraw": {
       "title": "If the client continues to refuse",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should withdraw if Client A still refuses the recommended standard after further discussion.",
       "grounds": "Engineer A considers the proposed elevation necessary for safety. The initial objection concerns cost.",
       "warrant": "Continuing under a standard the engineer reasonably considers unsafe would place the client’s cost preference above public protection even in the absence of a local code.",
@@ -65,11 +100,33 @@
         "Withdrawal if refusal persists",
         "Engineer_A_Conditional_Withdrawal_Duty"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "While the desire of the developer to reduce costs is understandable and a legitimate consideration, when weighed against the apparent substantial risk to life and property, the latter consideration should prevail. Engineer A should continue to pursue discussions with Client A to convince Client A of the danger in which future residents, as well as the general public, could be placed, and the potential for significant property and environmental damage. If Client A refuses to agree with Engineer A’s design standard, Engineer A should withdraw from the project. Engineer A should also consider contacting local government officials to advocate for the implementation of appropriate and updated region-wide building codes in all jurisdictions for the geographical area where or near where the residential development project is being built.",
+        "Engineer A should continue to pursue discussions with Client A to convince Client A of the danger in which future residents, as well as the general public, could be placed, and the potential for significant property and environmental damage. If Client A refuses to agree with Engineer A’s design standard, Engineer A should withdraw from the project."
+      ],
+      "related_entities": [
+        [
+          "Owner Cost Based Refusal",
+          "Owner_Cost_Based_Refusal"
+        ],
+        [
+          "Engineer A Cost Over Safety Limit",
+          "Engineer_A_Cost_Over_Safety_Limit"
+        ],
+        [
+          "Engineer A Withdrawal Judgment",
+          "Engineer_A_Withdrawal_Judgment"
+        ],
+        [
+          "Public Welfare in Storm Surge Design",
+          "Public_Welfare_in_Storm_Surge_Design"
+        ]
+      ]
     },
     "codes": {
       "title": "Regional building codes",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board suggests considering contact with local officials to advocate for appropriate, updated codes across the region.",
       "grounds": "The project area has no building code, and the engineer’s analysis identifies a coastal hazard.",
       "warrant": "A regional approach could give neighboring jurisdictions a consistent way to address similar risks in future construction.",
@@ -82,14 +139,28 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board prescribes no regional elevation and leaves contact with officials to the engineer’s judgment."
+      "note": "The Board suggests regional advocacy in the discussion. It sets no regional elevation and requires no report about this project to local officials.",
+      "evidence": [
+        "As the BER has noted on several occasions, engineers play an essential role in society by taking steps and actions to ensure that products, systems, facilities, structures, and the land surrounding them are reasonably safe. Sometimes engineers are placed in situations in which they must balance their obligations to their employer or client with their obligations to protect the public health and safety. NSPE Code Section III.2.d. places some additional responsibilities on engineers for the protection of the environment.",
+        "Engineer A should also consider contacting local government officials to advocate for the implementation of appropriate and updated region-wide building codes in all jurisdictions for the geographical area where or near where the residential development project is being built."
+      ],
+      "related_entities": [
+        [
+          "No Building Code In Project Area",
+          "No_Building_Code_In_Project_Area"
+        ],
+        [
+          "Local Government Officials",
+          "Local_Government_Officials"
+        ],
+        [
+          "Environmental Protection in Coastal Development",
+          "Environmental_Protection_in_Coastal_Development"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether to warn local officials or a successor engineer about this project after withdrawal.",
-    "DP4": "Whether the model would require independent validation.",
-    "DP5": "How a lower local code minimum would affect the decision if one existed.",
-    "DP6": "Whether to notify environmental regulators about the proposed development."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

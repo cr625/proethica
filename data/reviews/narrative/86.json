@@ -39,7 +39,7 @@
   "arguments": {
     "contact": {
       "title": "The first conversation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should ask what the client has done, explain the violation and urge prompt correction or a variance from the proper authorities.",
       "grounds": "Engineer A observed unpermitted fill on wetlands already familiar from professional work at the site.",
       "warrant": "A violation directly observed within the engineer’s expertise gives a basis for action even after the assignment ends. Contacting the client gives the owner an opportunity to address it promptly.",
@@ -52,11 +52,38 @@
       "analyses": [
         "DP1",
         "DP2"
+      ],
+      "evidence": [
+        "Engineer A is an environmental engineer. Engineer A performs wetland delineation services on the client’s wetland site. A few months after Engineer A completes the services, he drives by his client’s property and notices that the client has installed a substantial amount of fill material on more than ½ an acre across a portion of the wetlands without any permits, variances, or permissions. The installation of the fill material is a substantial violation of the federal and state laws and regulations.",
+        "In contrast, the facts in the present case indicate a violation of the federal and state laws and regulations. Engineer A’s actions appear to be obvious—contact the client and inquire directly about the actions the client has taken and point out the violations of the law and that immediate steps need to be taken to remedy the violation. If the client indicates that those steps will be taken, the engineer should monitor the situation until the engineer is sufficiently satisfied that the situation has been remedied. In this connection, the engineer should advise that the all remedial actions should be in full compliance with all applicable environmental laws and regulations, which may include the review of a licensed engineer. If appropriate steps are not taken by the client, the engineer would have an obligation to bring this matter to the attention of the appropriate authorities.",
+        "Engineer A should contact the client and inquire about the actions the client has taken and point out the action is a violation of the law and that steps need to be take to remedy the violation or obtain a variance from the proper authorities. In this connection, the engineer should advise that the remedial actions should be in full compliance with all applicable environmental laws and regulations, which may include the review of a licensed engineer. If appropriate steps are not taken by the client, Engineer A has an obligation to bring this matter to the attention of the appropriate authorities."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Fill Discovery",
+          "Engineer_A_Fill_Discovery"
+        ],
+        [
+          "Unpermitted Wetland Fill Violation",
+          "Unpermitted_Wetland_Fill_Violation"
+        ],
+        [
+          "Public Welfare in Wetland Violation",
+          "Public_Welfare_in_Wetland_Violation"
+        ],
+        [
+          "Loyalty to Client in Wetland Case",
+          "Loyalty_to_Client_in_Wetland_Case"
+        ],
+        [
+          "BER Case 97-13",
+          "BER_Case_97-13"
+        ]
       ]
     },
     "compliance": {
       "title": "Requirements for a remedy",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should advise the client to comply fully with applicable environmental requirements in undertaking any remedy.",
       "grounds": "The fill violated federal and state requirements and lacked authorization.",
       "warrant": "A proposed correction can address the violation only if it meets the requirements governing work in the wetlands.",
@@ -67,12 +94,26 @@
         "Engineer_A_Compliance_Advisory_Duty"
       ],
       "analyses": [],
-      "qualifier": "The remedy may require review by a licensed engineer."
+      "qualifier": "The remedy may require review by a licensed engineer.",
+      "evidence": [
+        "In this connection, the engineer should advise that the all remedial actions should be in full compliance with all applicable environmental laws and regulations, which may include the review of a licensed engineer.",
+        "Engineer A should contact the client and inquire about the actions the client has taken and point out the action is a violation of the law and that steps need to be take to remedy the violation or obtain a variance from the proper authorities. In this connection, the engineer should advise that the remedial actions should be in full compliance with all applicable environmental laws and regulations, which may include the review of a licensed engineer. If appropriate steps are not taken by the client, Engineer A has an obligation to bring this matter to the attention of the appropriate authorities."
+      ],
+      "related_entities": [
+        [
+          "Client Unpermitted Wetland Fill Prohibition",
+          "Client_Unpermitted_Wetland_Fill_Prohibition"
+        ],
+        [
+          "Engineer A Regulatory Violation Assessment",
+          "Engineer_A_Regulatory_Violation_Assessment"
+        ]
+      ]
     },
     "monitor": {
       "title": "If the client promises corrective action",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "Engineer A should monitor the situation until satisfied that the client has remedied the violation.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "If the client promises corrective action, Engineer A should monitor the site until satisfied that the client has remedied the violation.",
       "grounds": "The fill is already in place. The Board considers what should follow an assurance from the client.",
       "warrant": "A promise gives the engineer a reason to check the result because the existing condition can persist after the client agrees to act.",
       "backing": "The Board applies the public welfare duty in Canon I.1 and draws on the follow-up described in Case 97-13.",
@@ -83,11 +124,28 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "If the client indicates that those steps will be taken, the engineer should monitor the situation until the engineer is sufficiently satisfied that the situation has been remedied."
+      ],
+      "related_entities": [
+        [
+          "Conditional Remediation Monitoring Window",
+          "Conditional_Remediation_Monitoring_Window"
+        ],
+        [
+          "Corrective Action Monitoring in Remediation",
+          "Corrective_Action_Monitoring_in_Remediation"
+        ],
+        [
+          "Engineer A Remediation Monitoring",
+          "Engineer_A_Remediation_Monitoring"
+        ]
       ]
     },
     "report": {
       "title": "When notice to authorities becomes obligatory",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must alert the appropriate authorities if the client fails to take appropriate steps.",
       "grounds": "Engineer A saw the fill directly. The account describes no confidential disclosure by the client about the fill.",
       "warrant": "If the client fails to act, leaving the matter with the client would allow a substantial violation to persist. Direct observation also removes the concern about revealing a client confidence that arose in Case 89-7.",
@@ -99,9 +157,41 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "In BER Case No. 89-7, for example, the facts revealed that the client had confided in the engineer and may have relied upon the engineer to maintain the information in confidence.",
+        "If appropriate steps are not taken by the client, the engineer would have an obligation to bring this matter to the attention of the appropriate authorities.",
+        "Engineer A should contact the client and inquire about the actions the client has taken and point out the action is a violation of the law and that steps need to be take to remedy the violation or obtain a variance from the proper authorities. In this connection, the engineer should advise that the remedial actions should be in full compliance with all applicable environmental laws and regulations, which may include the review of a licensed engineer. If appropriate steps are not taken by the client, Engineer A has an obligation to bring this matter to the attention of the appropriate authorities."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Faithful Agent Duty to Client",
+          "Engineer_A_Faithful_Agent_Duty_to_Client"
+        ],
+        [
+          "Client Remediation Failure",
+          "Client_Remediation_Failure"
+        ],
+        [
+          "Engineer A Client Nondisclosure Boundary",
+          "Engineer_A_Client_Nondisclosure_Boundary"
+        ],
+        [
+          "BER Case 89-7",
+          "BER_Case_89-7"
+        ],
+        [
+          "Appropriate Authorities",
+          "Appropriate_Authorities"
+        ],
+        [
+          "Engineer A Violation Recognition",
+          "Engineer_A_Violation_Recognition"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

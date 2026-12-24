@@ -2,7 +2,7 @@
   "case_id": "88",
   "ber": "21-2",
   "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
-  "questions_sha256": "9d044062ab87184e6a8588a2ce5df093e1a8e689a0735f54dace3ee114792c8d",
+  "questions_sha256": "94ea3de1ad2abd95a57706a191207a9da9a866f2e3329cf7d615370fc974fefc",
   "conclusion_sha256": "812fa95ec2d154135703504707ddf404b79327fcb4dd5576c7e009ed986480d8",
   "opening": "Client B proposes a health care facility reached by a road across a tidal salt marsh. Engineer A will design the road improvements and handle local permitting. Replacing a small culvert with a bridge would let more water pass through the crossing.",
   "participants": [
@@ -27,7 +27,7 @@
       "title": "Flooding beyond the design storm",
       "context": "Local rules use a 25-year freshwater storm and assume past weather patterns will continue. Drawing on hydraulic methods presented at a conference, Engineer A believes the project could make some upstream homes uninhabitable a decade or more earlier than otherwise expected.",
       "decision": "Engineer A must decide whether to seek a specialist assessment of the combined effects of sea level rise and the larger crossing.",
-      "outcome": "Engineer A proposes a detailed study of possible flood damage to a neighborhood of 20 homes during future high tides and storm surges.",
+      "outcome": "Engineer A proposes that a specialized subconsultant study possible flood damage to a neighborhood of 20 homes during future high tides and storm surges. The facts give no indication that the specialist was retained.",
       "arguments": [
         "future"
       ]
@@ -47,7 +47,7 @@
   "arguments": {
     "future": {
       "title": "Assessing future conditions",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must consider potential effects of changing weather and climate on public welfare even when the applicable rules omit them.",
       "grounds": "The existing requirements rely on historical conditions. Engineer A sees a risk that the change in tidal flow could accelerate damage to upstream homes.",
       "warrant": "A design based on past conditions can miss significant future hazards. Recognizing when specialist evaluation is warranted requires an understanding of the problem even if another engineer performs the modeling.",
@@ -63,14 +63,43 @@
       "qualifier": "The discussion focuses on reasonably likely and significant effects. The Board considers Engineer A qualified to recognize the need for further analysis.",
       "related_entities": [
         [
-          "Recognizing the need for specialist analysis",
+          "25-Year Storm Design Requirement",
+          "25-Year_Storm_Design_Requirement"
+        ],
+        [
+          "Outdated Climate Design Standards",
+          "Outdated_Climate_Design_Standards"
+        ],
+        [
+          "Unquantified Upstream Flood Risk Awareness",
+          "Unquantified_Upstream_Flood_Risk_Awareness"
+        ],
+        [
+          "Engineer A Sufficient Understanding Duty",
           "Engineer_A_Sufficient_Understanding_Duty"
+        ],
+        [
+          "Engineer A Interdisciplinary Understanding",
+          "Engineer_A_Interdisciplinary_Understanding"
+        ],
+        [
+          "Engineer A Evaluation Threshold Judgment",
+          "Engineer_A_Evaluation_Threshold_Judgment"
+        ],
+        [
+          "Engineer A Legal Ceiling Prohibition",
+          "Engineer_A_Legal_Ceiling_Prohibition"
         ]
+      ],
+      "evidence": [
+        "Local development regulations require designing for a 25-year fresh-water storm, and assume that future weather conditions will be consistent with updated historical data. The local development regulations and national design codes and standards have not yet been updated to reflect changing conditions and weather patterns, including effects of sea level rise and changes in precipitation intensities and recurrence intervals effected by on-going climate change.",
+        "Turning to the current case, Engineer A does have an ethical obligation to address the impacts of the project on public health, safety, and welfare regardless of whether or not that is required by applicable law. The BER believes that Engineer A has an obligation to consider climate and weather changes in the future with respect to potential impacts on public health, safety, and welfare, where such impacts are reasonably likely and significant.",
+        "Engineer A need not necessarily be a modelling expert. However, Engineer A needs to have sufficient understanding of hydrology, hydraulics, and coastal modeling to form a reasonable judgment that there is sufficient potential for flooding of other properties to merit a detailed, complex evaluation of future conditions. Based on the facts in this case, it is clear that Engineer A has such an understanding of the broad project issues."
       ]
     },
     "client": {
       "title": "Discussion with the developer",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should discuss evaluation, disclosure, ways to reduce the impacts and the risk to Client B of going ahead without the study.",
       "grounds": "Client B would wait for a regulatory request. Engineer A anticipates questions at public hearings about the extent of flooding.",
       "warrant": "A decision about the expense of the study depends on understanding the potential harm, possible alternatives and the consequences of leaving the uncertainty unresolved.",
@@ -82,11 +111,33 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer A proposes a complex and costly hydrologic and hydraulic analysis by a specialized subconsultant to predict the extent to which sea level rise and the increased hydraulic capacity of the tidal crossing will result in flood damage to a neighborhood of twenty upstream homes during future high tides and storm surges, anticipating this to be a difficult question to answer in the project’s public hearings. Client B directs Engineer A to proceed without the costly analysis unless and until such an analysis is requested by the applicable regulatory authorities.",
+        "However, with the facts as presented, Engineer A should engage Client B in discussions about the need for the detailed evaluation and disclosure of the potential impacts on the public and alternatives for the project to mitigate those impacts, and the potential risk to Client B of not evaluating the potential impacts."
+      ],
+      "related_entities": [
+        [
+          "Directive To Proceed Without Analysis",
+          "Directive_To_Proceed_Without_Analysis"
+        ],
+        [
+          "Engineer A Risk Disclosure",
+          "Engineer_A_Risk_Disclosure"
+        ],
+        [
+          "Disclosure of Potential Impacts to Client",
+          "Disclosure_of_Potential_Impacts_to_Client"
+        ],
+        [
+          "Client B’s Condition for the Flood Analysis",
+          "Engineer_A_Flood_Analysis_Suppression"
+        ]
       ]
     },
     "report": {
       "title": "A report for regulators and the public",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "If Engineer A is reasonably certain of adverse impacts on public welfare and Client B denies the necessary evaluation, Engineer A should include the concern in an engineering report for regulators and the public.",
       "grounds": "Engineer A identified a risk to upstream homes. Client B directed the engineer to defer the study unless regulators requested it.",
       "warrant": "A technically supported concern can inform the public review even when the precise extent of damage remains uncertain.",
@@ -99,11 +150,33 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The discussion advises proposing the report to Client B if further discussion fails to secure agreement on evaluation."
+      "note": "The discussion advises proposing the report to Client B if further discussion fails to secure agreement on evaluation.",
+      "evidence": [
+        "If Client B remains unconvinced, Engineer A should propose to Client B that engineer a provides the potential concern that may necessitate more detailed evaluation in an engineering report for consideration by regulatory agencies and the public.",
+        "Engineer A has an obligation to consider potential impacts on public health, safety, and welfare, regardless of whether that is required by applicable law, including changing weather patterns and climate. If Engineer A is reasonably certain that the project will result in adverse impacts to public health, safety, and welfare, and if the Client B denies the requisite evaluation, Engineer A should include the concern regarding potential adverse public health, safety, and welfare impacts in an engineering report for consideration by regulatory agencies and the public."
+      ],
+      "related_entities": [
+        [
+          "Upstream Homes Flood Exposure",
+          "Upstream_Homes_Flood_Exposure"
+        ],
+        [
+          "Applicable Regulatory Authorities",
+          "Applicable_Regulatory_Authorities"
+        ],
+        [
+          "Upstream Homeowners Affected Public",
+          "Upstream_Homeowners_Affected_Public"
+        ],
+        [
+          "Climate Impact Evaluation Gray Area",
+          "Climate_Impact_Evaluation_Gray_Area"
+        ]
+      ]
     },
     "withdrawal": {
       "title": "If the client rejects both courses",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should withdraw if Client B rejects both detailed evaluation and inclusion of the concern in the report.",
       "grounds": "The client has resisted the detailed study. The facts give no response to the alternative of disclosure.",
       "warrant": "Refusal of both courses would leave the engineer proceeding without either assessing the potential harm in detail or bringing it to public attention.",
@@ -116,11 +189,29 @@
       "analyses": [
         "DP5"
       ],
-      "rebuttal": "If Engineer A could reasonably judge significant harm unlikely, the Board allows that work might proceed with written and public statements explaining the need for further study to confirm that judgment."
+      "rebuttal": "If Engineer A could reasonably judge significant harm unlikely, the Board allows that work might proceed with written and public statements explaining the need for further study to confirm that judgment.",
+      "note": "The Board discusses withdrawal after describing the alternative of a report. The conclusion states the conditions for including the concern in that report.",
+      "evidence": [
+        "The BER concluded that Engineer A should continue to attempt to convince the owner of the potential for damage to future residents and the public, and, failing agreement on Engineer A’s proposed design standard, Engineer A should withdraw from the project.",
+        "Failing agreement by Client B to t either of these courses of action the BER believes that Engineer A should withdraw from the project."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Proceeding Without Evaluation Limit",
+          "Engineer_A_Proceeding_Without_Evaluation_Limit"
+        ],
+        [
+          "Engineer A Public Safety Duty Beyond Law",
+          "Engineer_A_Public_Safety_Duty_Beyond_Law"
+        ],
+        [
+          "Public Welfare Paramount Beyond Law",
+          "Public_Welfare_Paramount_Beyond_Law"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether Engineer A should also contact upstream homeowners individually."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

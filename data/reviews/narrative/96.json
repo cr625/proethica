@@ -2,7 +2,7 @@
   "case_id": "96",
   "ber": "18-10",
   "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
-  "questions_sha256": "1e8e8f037811a02a5c803265be200083dc57230f9c585d15cc49f93f3a5f65e8",
+  "questions_sha256": "71d9f94155afe53cc07528dc0d6ce9737cab3149bbc4feed3aea34c8fdc5dede",
   "conclusion_sha256": "9c452e95ada6e481132299125728312ecb398c45d47e26c3c6f86b8b71c3553a",
   "opening": "A state agency retains ABC Engineering for an independent review of a road project. Engineer A, the firm’s owner, leads the review. The work consists of clarifications and refinements to existing construction plans and specifications. The project has no confidentiality agreement.",
   "participants": [
@@ -41,10 +41,10 @@
   "arguments": {
     "venture": {
       "title": "Conditions for participation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A and ABC could join the venture and submit a proposal with agency approval and compliance with state laws and regulations.",
-      "grounds": "The firm completed a limited review before the solicitation. The facts assign Engineer A no part in selecting the successful bidder.",
-      "warrant": "The earlier review and the proposed work occur at different stages. The record gives no indication that Engineer A would be reviewing a competing proposal or judging the firm’s own work for the agency.",
+      "grounds": "ABC completed a limited review. The agency issued its request about a year later. The Board recognized a possible advantage from access to nonpublic information.",
+      "warrant": "A completed review differs from the simultaneous service to opposing interests in Case 94-5. The facts give A and ABC no part in choosing the contractor. This distinction helps explain why a possible advantage alone did not settle the conflict question.",
       "backing": "Sections II.4.a and II.4.d address potential conflicts and participation in public decisions affecting one’s own firm. Section III.4.a addresses consent when specialized knowledge leads to further work.",
       "reference": "provisions",
       "duty": [
@@ -55,14 +55,49 @@
         "DP1"
       ],
       "note": "The Board cautions that state rules on conflicts may differ.",
-      "rebuttal": "The Board recognizes a possible advantage from access to nonpublic information. It still finds no conflict under the stated conditions."
+      "rebuttal": "The Board recognizes a possible advantage from access to nonpublic information. It still finds no conflict under the stated conditions.",
+      "evidence": [
+        "Engineer A is a professional engineer and owner of ABC Engineering. ABC Engineering is retained by a state agency to participate in an independent external peer review of the design of a major state-funded transportation project. No confidentiality agreement exists on the project. Engineer A is assigned to serve as the lead engineer on the independent external review of the design of the major road transportation project prepared by the agency. The peer review is limited in scope and focused on clarifications and refinements of existing construction plans and specifications, which are ultimately incorporated into a Request for Proposal soliciting proposals for design-build services to complete the major transportation project. Approximately one-year after ABC Engineering completes the peer review, the state agency issues an RFP soliciting proposals for design-build services to complete the major road transportation project. XYZ Construction invites ABC Engineering to participate in a design-build joint venture and submit a proposal for the major road transportation project.",
+        "Turning to the facts, the access to confidential, nonpublic information could provide Engineer A with some advantages. However, the BER does not believe Engineer A and ABC Engineering’s participation with XYZ Construction in the design-build joint venture raises a conflict of interest. The Board notes that state laws may vary regarding whether this situation constitutes a conflict of interest.",
+        "It would not be unethical for Engineer A and his firm ABC Engineering to participate in a design-build joint venture and submit a proposal for the major road transportation project, as long as the state agency approves and the work complies with state laws and regulations."
+      ],
+      "related_entities": [
+        [
+          "Limited Scope Peer Review",
+          "Limited_Scope_Peer_Review"
+        ],
+        [
+          "Pending Joint Venture Invitation",
+          "Pending_Joint_Venture_Invitation"
+        ],
+        [
+          "Possible Advantage from Nonpublic Information",
+          "Confidential_Information_Advantage"
+        ],
+        [
+          "No Confidentiality Agreement On Project",
+          "No_Confidentiality_Agreement_On_Project"
+        ],
+        [
+          "ABC Engineering Faithful Agent Duty",
+          "ABC_Engineering_Faithful_Agent_Duty"
+        ],
+        [
+          "Engineer A Peer Review Objectivity Duty",
+          "Engineer_A_Peer_Review_Objectivity_Duty"
+        ],
+        [
+          "Varying State Law On Conflict",
+          "Varying_State_Law_On_Conflict"
+        ],
+        [
+          "BER Case 94-5",
+          "BER_Case_94-5"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "What procedure the firm should use to obtain the agency’s approval.",
-    "DP3": "Which information from the review Engineer A could use in a proposal.",
-    "DP4": "Whether the earlier review qualifies as public service under II.4.d and whose consent III.4.a would require.",
-    "DP5": "Whether an invitation before the solicitation would have changed the result."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

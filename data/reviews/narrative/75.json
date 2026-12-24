@@ -2,7 +2,7 @@
   "case_id": "75",
   "ber": "14-8",
   "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
-  "questions_sha256": "33b0dc07efe70aeefef8c58b732075f0270e81472f7896fcb690f4f27cb71bd6",
+  "questions_sha256": "cfc6289ef550fce118b8d2b09ecd02eead9791ff877f67833056e7b3f88a58e8",
   "conclusion_sha256": "571092c8bc48d24998abb1721f5a5e3415fb96c7f51aaac6f7493749afdf88d3",
   "opening": "Engineer A helps a private firm analyze a client’s water rights and stamps the report with another employee. The analysis quantifies the water and sets out terms for future use, subject to court approval. After the engineering phase, Engineer A leaves the firm to work for the State, an objector in the same proceeding.",
   "participants": [
@@ -43,7 +43,7 @@
   "arguments": {
     "isolation": {
       "title": "Keeping the assignments separate",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should remain outside the State’s case. The State should respect the continuing obligations to the former firm and its client by assigning other duties.",
       "grounds": "Engineer A helped produce the very analysis to which the new employer objects.",
       "warrant": "Participation on both sides of the same proceeding could cast doubt on the engineer’s judgment and compromise the interests of all three parties.",
@@ -57,11 +57,42 @@
         "DP1",
         "DP2"
       ],
-      "qualifier": "The Board specifically requires prior consent from both the former employer and the client for participation on behalf of the State. It doubts either would agree."
+      "qualifier": "The Board specifically requires prior consent from both the former employer and the client for participation on behalf of the State. It doubts either would agree.",
+      "evidence": [
+        "Engineer A worked on the project through step No. 2 and resigned from the firm to work for the State, who is an objector in this specific analysis (the State is typically an objector in most cases).Engineer A feels that he can and should support the work he performed and which was included in the stamped report, but he is concerned about the remaining steps in the court process. In his current employment, he has been isolated from the State’s case in the matter, and his current position does not include opposing this or other cases.",
+        "Engineer A should be assigned other duties by the state, remain isolated from the State's water rights case involving Engineer A's former employer and its client—and the state should recognize and respect Engineer A's ethical obligations in this matter. Any involvement by Engineer A in the state's case could potentially compromise the interests of all parties—the former employer, the private client, and the state—as Engineer A's dual role and his professional opinion/judgment—as an employee of the private firm and now as a state employee—could be called into question—by one of the parties, the public, the media, etc.",
+        "Engineer A clearly has an ongoing duty to honor his obligations both to his former employer and the private client. Engineer A should be assigned other duties by the state remain isolated from the State's water rights case involving Engineer A's former employer and its client—and the state should recognize and respect Engineer A's ethical obligations in this matter."
+      ],
+      "related_entities": [
+        [
+          "Objector Employment Conflict Condition",
+          "Objector_Employment_Conflict_Condition"
+        ],
+        [
+          "Isolation From State Case",
+          "Isolation_From_State_Case"
+        ],
+        [
+          "State Case Involvement Compromise Risk",
+          "State_Case_Involvement_Compromise_Risk"
+        ],
+        [
+          "State Employer",
+          "State_Employer"
+        ],
+        [
+          "Engineer A Consent Before Participation Duty",
+          "Engineer_A_Consent_Before_Participation_Duty"
+        ],
+        [
+          "BER Case No. 98-4",
+          "BER_Case_No._98-4"
+        ]
+      ]
     },
     "disclosure": {
       "title": "Protecting information from the earlier work",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A needs consent from the former firm and the client before disclosing their confidential information in this matter.",
       "grounds": "Engineer A acquired knowledge of the application through the private engagement.",
       "warrant": "A change of employment leaves the earlier obligation of confidentiality in force. Disclosing a conflict does not confer authority to share protected information.",
@@ -73,13 +104,35 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Turning to the facts in the case Engineer A clearly has an ongoing duty to honor his obligations both to his former employer and the private client. Engineer A cannot disclose, participate or represent the state's interest in connection with this proceeding unless Engineer A first obtains the permission/consent of Engineer A's former private firm employer and also the client. In light of the facts and circumstances, it is doubtful that such permission/consent would be granted by either party. By refraining from becoming involved in this matter for the state, Engineer A is not \"representing the client\" (as the facts suggest) or providing any services to the client. Engineer A is merely remaining silent.",
+        "The NSPE Code of Ethics (and the codes of other engineering societies) make it clear that \"Engineers shall not disclose, without consent, confidential information concerning the business affairs or technical processes of any present or former client or employer, or public body on which they serve.\" The Code also states that \"Engineers shall not, without the consent of all interested parties, participate in or represent an adversary interest in connection with a specific project or proceeding in which the engineer has gained particular specialized knowledge on behalf of a former client or employer.\""
+      ],
+      "related_entities": [
+        [
+          "Engineer A Confidential Information Disclosure Ban",
+          "Engineer_A_Confidential_Information_Disclosure_Ban"
+        ],
+        [
+          "Consent of the Firm and Client Required",
+          "Missing_Consent_Of_Former_Parties"
+        ],
+        [
+          "Conflict Disclosure and Consent in State Case",
+          "Conflict_Disclosure_and_Consent_in_State_Case"
+        ],
+        [
+          "Engineer A Confidentiality Judgment",
+          "Engineer_A_Confidentiality_Judgment"
+        ]
       ]
     },
     "silence": {
       "title": "The effect of remaining silent",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Staying out of the State’s case does not make Engineer A a representative of the private client.",
-      "grounds": "Engineer A wants to support the work already stamped and has remained separate from the State’s opposition.",
+      "grounds": "A wanted to stand behind the stamped work and remained outside the State’s objection. The other employee also stamped the report.",
       "warrant": "An engineer can honor an existing duty by declining involvement without providing any new service to the applicant.",
       "backing": "The Board distinguishes the continuing duties under II.4 and III.4.b from undertaking representation.",
       "reference": "provisions",
@@ -87,13 +140,32 @@
         "Continuing loyalty",
         "Loyalty_to_Former_Employer_and_Client"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "evidence": [
+        "Engineer A feels that he can and should support the work he performed and which was included in the stamped report, but he is concerned about the remaining steps in the court process. In his current employment, he has been isolated from the State’s case in the matter, and his current position does not include opposing this or other cases.",
+        "By refraining from becoming involved in this matter for the state, Engineer A is not \"representing the client\" (as the facts suggest) or providing any services to the client. Engineer A is merely remaining silent."
+      ],
+      "related_entities": [
+        [
+          "Belief In Supporting Stamped Work",
+          "Belief_In_Supporting_Stamped_Work"
+        ],
+        [
+          "Engineer A Former Employer Loyalty Duty",
+          "Engineer_A_Former_Employer_Loyalty_Duty"
+        ],
+        [
+          "Stamped Final Report Condition",
+          "Stamped_Final_Report_Condition"
+        ],
+        [
+          "Other Firm Employee Who Stamped the Report",
+          "Second_Stamping_Engineer"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP5": "Who will defend the analysis for the private firm, including any role for the other employee who stamped it."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

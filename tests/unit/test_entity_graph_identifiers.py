@@ -282,3 +282,37 @@ def test_joint_decision_requires_both_sources_for_each_party(monkeypatch):
         ('decision', 'decided_by', 'agent_Agent_Firm_B'),
         ('decision', 'decided_by', 'agent_Agent_Firm_C'),
     }
+
+
+def test_committed_duty_and_condition_without_working_rows(monkeypatch):
+    from rdflib import RDF, SKOS
+
+    graph = Graph()
+    case = Namespace('http://proethica.org/ontology/case/86#')
+    core = Namespace('http://proethica.org/ontology/core#')
+    other = Namespace('http://proethica.org/ontology/case/100#')
+    for subject in (case.Loyalty, case.Report, other.Loyalty):
+        graph.add((subject, RDF.type, core.Obligation))
+        graph.add((subject, core.obligatedParty, case.A))
+        graph.add((subject, RDFS.label, Literal('Duty')))
+        graph.add((subject, SKOS.definition, Literal('Protect client information')))
+    graph.add((case.A, RDF.type, core.Agent))
+    graph.add((case.A, RDFS.label, Literal('Engineer A')))
+    graph.add((case.Loyalty, core.defeasibleUnder, case.NoRemedy))
+    graph.add((case.NoRemedy, RDF.type, core.State))
+    graph.add((case.NoRemedy, RDFS.label, Literal('No corrective action')))
+    graph.add((case.NoRemedy, RDFS.comment, Literal('If the client fails to act')))
+    graph.add((case.NoRemedy, core.activatesObligation, case.Report))
+    graph.add((case.Report, core.prevailsOver, case.Loyalty))
+    nodes = [dict(id='report', db_id=1, type='obligations', label='Duty', entity_uri=str(case.Report))]
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    edges = []
+    _add_committed_graph_edges(86, nodes, edges, {'duty': 'report'})
+    ids = {node['entity_uri']: node['id'] for node in nodes}
+    assert len(nodes) == len(ids) == 4
+    duty, condition, party = (ids[str(u)] for u in (case.Loyalty, case.NoRemedy, case.A))
+    assert {(e['source'], e['target'], e['type']) for e in edges} == {
+        ('report', party, 'obligatedParty'), (duty, party, 'obligatedParty'),
+        ('report', duty, 'prevailsOver'), (duty, condition, 'defeasibleUnder'),
+        (condition, 'report', 'activatesObligation'),
+    }

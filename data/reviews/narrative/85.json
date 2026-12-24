@@ -60,7 +60,7 @@
   "arguments": {
     "design": {
       "title": "Submitting the incomplete design",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s knowing submission of incomplete documents unethical.",
       "grounds": "The agency contracted for a complete design. Engineer A left out substantial detail without disclosing the omissions.",
       "warrant": "The agency needed a complete basis for soliciting bids. A deadline cannot transfer unfinished design duties to a contractor.",
@@ -76,14 +76,39 @@
       "qualifier": "The Board distinguishes contracts that expressly delegate part of the design.",
       "related_entities": [
         [
-          "Disclosure of missing design details",
+          "Complete Design Delivery Requirement",
+          "Complete_Design_Delivery_Requirement"
+        ],
+        [
+          "Incomplete Dam Design Documents",
+          "Incomplete_Dam_Design_Documents"
+        ],
+        [
+          "Engineer A Incompleteness Awareness",
+          "Engineer_A_Incompleteness_Awareness"
+        ],
+        [
+          "Engineer A Incompleteness Disclosure Duty",
           "Engineer_A_Incompleteness_Disclosure_Duty"
+        ],
+        [
+          "Schedule Pressure on Dam Design Delivery",
+          "Schedule_Pressure_on_Dam_Design_Delivery"
+        ],
+        [
+          "Dam Design Drawings and Specifications",
+          "Dam_Design_Drawings_and_Specifications"
         ]
+      ],
+      "evidence": [
+        "Engineer A generally agrees with Hi-Lo’s characterization, but in his defense responds that he felt pressured to deliver the drawings and specifications on a specified date, but did not inform anyone as to their incompleteness.",
+        "It is clear that Engineer A had an obligation to provide a complete set of design drawings and specifications on the project in which Engineer A was engaged. Unlike what is required on some projects (e.g., design/build or construction contracts with specific design delegation clauses or provisions) where the engineer is expected to only design a certain percentage of the project prior to the selection of the contractor, here, Engineer A was fully required to provide the complete design on the project. Engineer A’s bold assertion that the work was incomplete, but that this was due to time pressures and his expectation that Federal funds would be awarded to complete the work is wholly unconvincing. Engineer A was selected for his expertise, which presumably included Engineer A’s ability to fully perform the work based on project time parameters. Engineer A’s comment about Federal funds borders on fraud and misrepresentation and is a clear violation of the NSPE Code.",
+        "It was not ethical for Engineer A to submit drawings and specifications for review and approval that he knew were incomplete."
       ]
     },
     "funding": {
       "title": "Reliance on federal funds",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board rejected Engineer A’s reliance on federal money and found the comment about funding a Code violation.",
       "grounds": "Engineer A expected federal funds to cover increased costs. The facts identify no commitment to pay for the missing work.",
       "warrant": "Expecting another public body to absorb added costs provides no basis for presenting incomplete work as ready for bidding.",
@@ -96,11 +121,33 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board describes the comment as bordering on fraud and misrepresentation. It makes no finding of fraud."
+      "note": "The Board describes the comment as bordering on fraud and misrepresentation. It makes no finding of fraud.",
+      "evidence": [
+        "While much of the information was missing from the drawings and specifications, Engineer A was confident that sufficient federal funds (and not local funding) would cover any potential increased costs.",
+        "Engineer A’s bold assertion that the work was incomplete, but that this was due to time pressures and his expectation that Federal funds would be awarded to complete the work is wholly unconvincing. Engineer A was selected for his expertise, which presumably included Engineer A’s ability to fully perform the work based on project time parameters. Engineer A’s comment about Federal funds borders on fraud and misrepresentation and is a clear violation of the NSPE Code."
+      ],
+      "related_entities": [
+        [
+          "Federal Funding Coverage Assumption",
+          "Federal_Funding_Coverage_Assumption"
+        ],
+        [
+          "Engineer A Federal Funds Misrepresentation",
+          "Engineer_A_Federal_Funds_Misrepresentation"
+        ],
+        [
+          "Public Fund Expenditure Claim",
+          "Public_Fund_Expenditure_Claim"
+        ],
+        [
+          "BER Case No. 82-5",
+          "BER_Case_No._82-5"
+        ]
+      ]
     },
     "approval": {
       "title": "Federal approval",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer B’s approval of the incomplete drawings unethical.",
       "grounds": "The federal reviewer approved documents that lacked substantial design details. The local agency could not evaluate them itself.",
       "warrant": "Approval for bidding requires competent review of whether the design is ready. A reviewer unable to perform that assessment should alert a supervisor so a qualified engineer can take over.",
@@ -116,14 +163,38 @@
       "note": "The Board leaves Engineer B’s actual level of competence open.",
       "related_entities": [
         [
-          "When to seek another reviewer",
+          "Engineer B Possible Competence Gap",
+          "Engineer_B_Possible_Competence_Gap"
+        ],
+        [
+          "Engineer B Design Review",
+          "Engineer_B_Design_Review"
+        ],
+        [
+          "Engineer B Competence Referral Duty",
           "Engineer_B_Competence_Referral_Duty"
+        ],
+        [
+          "Engineer B Competence Self-Assessment",
+          "Engineer_B_Competence_Self-Assessment"
+        ],
+        [
+          "Competence in Federal Agency Review",
+          "Competence_in_Federal_Agency_Review"
+        ],
+        [
+          "Agency Review Capacity Shortage",
+          "Agency_Review_Capacity_Shortage"
         ]
+      ],
+      "evidence": [
+        "Engineer B’s approval of Engineer A’s incomplete plans is troubling, although we do not know all of the facts and circumstances relating to the decision to approve. Engineers have an obligation to perform services within their area of competence. If Engineer B was not able to perform the necessary reviews of Engineer A’s work, Engineer B should have provided this information to a supervisor who would have assigned an appropriate engineer to perform the review. Not possessing adequate competency to perform a task is not in and of itself a violation of the NSPE Code, but the failure to recognize the lack of competency and take appropriate action to address the situation is a violation of the NSPE Code.",
+        "It was not ethical for Engineer B to approve a set of incomplete drawings on behalf of the Federal government for competitive bidding."
       ]
     },
     "bid": {
       "title": "Responsibility for the low bid",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer C’s bid unethical and said it should have accounted for the additional services required.",
       "grounds": "Engineer C submitted the low bid and later identified major changes needed to make construction possible.",
       "warrant": "A bidder with engineering expertise can evaluate what completion requires and seek clarification. An informed bid should reflect the additional work so the owner can assess the cost.",
@@ -136,9 +207,36 @@
       "analyses": [
         "DP4"
       ],
-      "qualifier": "The Board presumes that Engineer C had an opportunity to review the documents and knew of their deficiencies."
+      "qualifier": "The Board presumes that Engineer C had an opportunity to review the documents and knew of their deficiencies.",
+      "evidence": [
+        "Finally, the Board believes that Engineer C’s actions in bidding on an “unbuildable” contract is also very troubling. Presumably, Engineer C had an opportunity to review the bidding documents which included appropriate engineering drawings, plans, and specifications. From such a review, Engineer C should have had a sense of what would be necessary to complete the project. If the engineering documents were incomplete or inadequate, then Engineer C’s bid should have reflected that fact and contained appropriate bid items for additional services required to complete the work for the benefit of the owner. In addition, Engineer C could have requested further clarification from the owner or Engineer A in order to better understand the engineering drawings. As an engineer and a contractor presumably, Engineer C had the necessary background and experience to carefully evaluate the engineering drawings as well as other aspects of the work in order to make an informed decision as to whether to bid on the project. Engineer C had no one to fault but himself for the problems Engineer C encountered in attempting to build the project. Engineer C submitted the low bid on the project, presumably knowing inadequacies of the documents as well as the obvious risks involved.",
+        "It was not ethical for Engineer C, owner of the Hi-Lo Construction firm, to submit a bid on a construction contract that he later characterized as “unbuildable” without major changes."
+      ],
+      "related_entities": [
+        [
+          "Engineer C Bid Evaluation Competence",
+          "Engineer_C_Bid_Evaluation_Competence"
+        ],
+        [
+          "Board’s Inference About C’s Knowledge",
+          "Engineer_C_Knowledge_Of_Inadequacies"
+        ],
+        [
+          "Engineer C Bid Document Access",
+          "Engineer_C_Bid_Document_Access"
+        ],
+        [
+          "Engineer C Bid Document Evaluation",
+          "Engineer_C_Bid_Document_Evaluation"
+        ],
+        [
+          "Engineer C Constructability Assessment",
+          "Engineer_C_Constructability_Assessment"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "76",
   "ber": "20-4",
   "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
-  "questions_sha256": "d053041e76921834f72c7875fe2575057d993566d5032fcf9900cf2d44ff59f5",
+  "questions_sha256": "a128d8c65d1edeffe312cbad6599fb4a5f6fc3cf3ec7ddb9ee6140dda10ed979",
   "conclusion_sha256": "2726a719fac7d622a8d61d7590fd7cc6a186c9166aa53044379f4777998f576d",
   "opening": "The Metropolitan Water Commission wants to cut costs and lower water rates by switching from purchased reservoir water to a local river. In a report to Engineer A, the chief engineer, consultant Engineer B recommends substantial investment and three years to evaluate water quality, design treatment improvements and build them. Without sufficient corrosion control, old service pipes could release lead above drinking water standards.",
   "participants": [
@@ -44,7 +44,7 @@
   "arguments": {
     "commission": {
       "title": "Formal advice to the commission",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Both engineers should formally explain the danger to the commission and state their belief that the project will fail to protect the public.",
       "grounds": "The commission voted to proceed before the recommended corrosion controls would be in place.",
       "warrant": "If success requires protecting residents from unsafe exposure, the timing of the switch threatens the project’s success even if it lowers costs.",
@@ -59,14 +59,35 @@
       ],
       "related_entities": [
         [
-          "Engineer B’s duty to advise the commission",
+          "Engineer B Project Failure Advisement Duty",
           "Engineer_B_Project_Failure_Advisement_Duty"
+        ],
+        [
+          "Project Unsuccessful Belief",
+          "Project_Unsuccessful_Belief"
+        ],
+        [
+          "Transparency in Advising MWC of Project Failure",
+          "Transparency_in_Advising_MWC_of_Project_Failure"
+        ],
+        [
+          "Engineer B Treatment Needs Finding",
+          "Engineer_B_Treatment_Needs_Finding"
+        ],
+        [
+          "Engineer B Water Treatment Report",
+          "Engineer_B_Water_Treatment_Report"
         ]
+      ],
+      "evidence": [
+        "As stated in the previous cases, the need to hold paramount the safety, health, and welfare of the public is well established. The remaining referenced Code sections provide a step-by-step path forward in this case for Engineer A and Engineer B with Section II.1. in mind. It is important to note that Engineers A and B have presented the findings and recommendations jointly and, as such, their actions should be in concert, although not identical.",
+        "Additionally, if project success is defined as “the public will not be endangered at all,” then Engineers A and B should advise their client that they believe the project will not be successful. Again, as with the state regulatory agency, this advisement should proceed in a formal manner.",
+        "In fulfillment of their ethical obligations under the Code, Engineers A and B should formally communicate their concerns to the MWC, including that they believe the project will not be successful. Both Engineers A and B have ethical obligations to notify the MWC and other appropriate authorities that prematurely changing the water source puts the public health and safety at risk. Furthermore, Engineers A and B have independent obligations to formally and in writing report their concerns to the state regulatory agency. While they may provide a joint and cooperative report, each has an independent obligation. Neither the consent nor opposition of the client is a factor in their fulfillment of this obligation."
       ]
     },
     "state": {
       "title": "Independent duties to report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Both engineers must notify the appropriate authorities. Each must report formally in writing to the state regulatory agency. They may submit a joint report.",
       "grounds": "The commission overruled the professional judgment of both its chief engineer and its consultant on a serious health risk.",
       "warrant": "The obligation arises from each engineer’s knowledge and judgment. Coordinating their response allows both to meet that obligation without shifting responsibility to the other.",
@@ -77,19 +98,42 @@
         "Engineer_A_Regulatory_Notification_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
       ],
       "related_entities": [
         [
-          "Engineer B’s reporting duty",
+          "Engineer B Regulatory Notification Duty",
           "Engineer_B_Regulatory_Notification_Duty"
+        ],
+        [
+          "MWC Overrules Delay Recommendation",
+          "MWC_Overrules_Delay_Recommendation"
+        ],
+        [
+          "Lead Leaching Risk From Source Change",
+          "Lead_Leaching_Risk_From_Source_Change"
+        ],
+        [
+          "Informal Agency Contact",
+          "Informal_Agency_Contact"
+        ],
+        [
+          "Engineer A Formal Disclosure",
+          "Engineer_A_Formal_Disclosure"
+        ],
+        [
+          "Engineer B Formal Disclosure",
+          "Engineer_B_Formal_Disclosure"
         ]
+      ],
+      "evidence": [
+        "The engineering judgments of Engineer A and Engineer B were overruled by the MWC. If Engineers A and B believe life or property is endangered, Section II.1.a. provides that not only shall the employer or client be notified, but also all other appropriate authorities. It appears that the state regulatory agency has been contacted; however, there should be a formal presentation of the facts, findings, and recommendations. This action may also address Section II.1.c. As Engineers A and B are required to hold paramount the safety, health, and welfare of the public, and as this duty is a fundamental canon of the NSPE Code of Ethics, the consent of the MWC is not required.",
+        "In fulfillment of their ethical obligations under the Code, Engineers A and B should formally communicate their concerns to the MWC, including that they believe the project will not be successful. Both Engineers A and B have ethical obligations to notify the MWC and other appropriate authorities that prematurely changing the water source puts the public health and safety at risk. Furthermore, Engineers A and B have independent obligations to formally and in writing report their concerns to the state regulatory agency. While they may provide a joint and cooperative report, each has an independent obligation. Neither the consent nor opposition of the client is a factor in their fulfillment of this obligation."
       ]
     },
     "consent": {
       "title": "Reporting without permission",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Both engineers must report to the state regardless of the commission’s position on disclosure.",
       "grounds": "The commission rejected the proposed delay. The opinion records no position on releasing information.",
       "warrant": "A client or employer cannot prevent a disclosure that the Code requires to protect the public.",
@@ -104,14 +148,22 @@
       ],
       "related_entities": [
         [
-          "Engineer B’s duty to report without waiting for consent",
+          "Engineer B Reporting Without MWC Consent",
           "Engineer_B_No_MWC_Consent_Gate"
+        ],
+        [
+          "Public Welfare Paramount in Water Source Change",
+          "Public_Welfare_Paramount_in_Water_Source_Change"
         ]
+      ],
+      "evidence": [
+        "As Engineers A and B are required to hold paramount the safety, health, and welfare of the public, and as this duty is a fundamental canon of the NSPE Code of Ethics, the consent of the MWC is not required.",
+        "Neither the consent nor opposition of the client is a factor in their fulfillment of this obligation."
       ]
     },
     "further": {
       "title": "If the plans remain unchanged",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Both engineers must pursue the matter further if the formal presentations fail to change the plans.",
       "grounds": "The proposed timing poses a serious risk of excessive lead exposure.",
       "warrant": "Formal notice can fulfill the reporting duty while leaving a grave danger unresolved. The duty to protect the public still applies.",
@@ -121,18 +173,33 @@
         "Engineer A’s duty to pursue the matter further",
         "Engineer_A_Further_Pursuit_Duty"
       ],
-      "analyses": [
-        "DP4"
-      ],
-      "note": "The Board does not decide whether Engineer A should resign or prescribe the next action.",
+      "analyses": [],
+      "note": "The Board leaves the form of further action open.",
       "related_entities": [
         [
-          "Engineer B’s duty to pursue the matter further",
+          "Engineer B Further Pursuit Duty",
           "Engineer_B_Further_Pursuit_Duty"
+        ],
+        [
+          "BER Case No. 19-10",
+          "BER_Case_No._19-10"
+        ],
+        [
+          "Engineer A Further Pursuit",
+          "Engineer_A_Further_Pursuit"
+        ],
+        [
+          "Engineer B Further Pursuit",
+          "Engineer_B_Further_Pursuit"
         ]
+      ],
+      "evidence": [
+        "The formal presentations satisfy Engineer A’s and Engineer B’s duty to report. However, in the event that these formal presentations fail to sway the MWC to change its plans, given the gravity of the danger to public health and safety, Engineers A and B have an obligation to further pursue the matter.",
+        "More recently, in BER Case No. 19-10 Engineer A was hired by Client B to provide a building investigation after a fire. Engineer A determined that the building was unstable. Additionally, Engineer A determined that recent structural changes to the building, which was issued a certificate of occupancy by a county building official, might have caused new structural problems. In its conclusion, the Board of Ethical Review wrote, “Engineer A had an obligation to continue to pursue a resolution of the matter by working with Client B and in contacting in writing the supervisor of the county official, the fire marshal, or any other agency with jurisdiction, advising them of the structural deficiencies.”"
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

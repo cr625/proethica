@@ -2,7 +2,7 @@
   "case_id": "74",
   "ber": "02-5",
   "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
-  "questions_sha256": "fc7dbf0fa469705a79fa20404de917e2d80e370f3cab3e7c7e82cfba2c75a7f1",
+  "questions_sha256": "8449a39deec75cb29f456248b2508dcf4feff6e29314832a0adce0af0539691c",
   "conclusion_sha256": "4a8e6d2dfdbe0b4d5d70aff2a14f51786c6ec86206659522d8deb3c38ae68f6e",
   "opening": "Engineer A designs the structural system for a building in a region subject to severe weather. Engineer A has experience in the area and generally tries to keep up with changes in structural design.",
   "participants": [
@@ -28,9 +28,9 @@
   "arguments": {
     "current": {
       "title": "Keeping up with design practice",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A had a duty to follow developments in structural design and adopt new methods when appropriate.",
-      "grounds": "Engineer A generally followed design trends but missed the recent publications.",
+      "grounds": "A generally tried to keep up with structural design but had missed publications on severe weather in the region.",
       "warrant": "Competence requires continuing attention to new knowledge. The time needed to test a method and establish its place in practice affects what an engineer can reasonably be expected to know.",
       "backing": "Sections II.2 and II.2.a require competence in the specific work. The Board connects those requirements to continuing education.",
       "reference": "provisions",
@@ -41,11 +41,33 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board recognizes that some risks to public safety can require use of the latest methods."
+      "qualifier": "The Board recognizes that some risks to public safety can require use of the latest methods.",
+      "evidence": [
+        "While Engineer A generally attempts to stay current on changing structural design trends, Engineer A was not familiar with this recent technical literature.",
+        "An engineer certainly has a duty to seek to stay current on design trends and technology, and as suggested in BER Case 98-8, seek appropriate education and training before undertaking new and different tasks. In addition, it is critical for engineers practicing in a specific area to maintain current knowledge about new practice developments and incorporate those methods, as appropriate, into their professional practice. However, necessary questions to ask are how far it is necessary for an engineer to go in order to remain current? What is the definition of “current?” Would this require knowledge of each and every recent practice development, design parameter, etc.?"
+      ],
+      "related_entities": [
+        [
+          "Engineer A Standards Currency Duty",
+          "Engineer_A_Standards_Currency_Duty"
+        ],
+        [
+          "Engineer A Standards Currency Practice",
+          "Engineer_A_Standards_Currency_Practice"
+        ],
+        [
+          "Engineer A Currency Duty Limit",
+          "Engineer_A_Currency_Duty_Limit"
+        ],
+        [
+          "Staying Current With Severe Weather Standards",
+          "Staying_Current_With_Severe_Weather_Standards"
+        ]
+      ]
     },
     "standards": {
       "title": "The status of the new parameters",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no ethical violation in Engineer A’s failure to use the newly published parameters in this case.",
       "grounds": "The record showed recent publication and local design experience. It did not establish that the parameters had become applicable standards.",
       "warrant": "Publication alone cannot establish whether a method has passed into generally accepted practice at the time of design.",
@@ -58,28 +80,71 @@
       "analyses": [
         "DP2"
       ],
-      "rebuttal": "The Board says it might have reached a different result if the new parameters had constituted applicable standards."
+      "rebuttal": "The Board says it might have reached a different result if the new parameters had constituted applicable standards.",
+      "evidence": [
+        "While the Board recognizes that in some situations, it may be necessary for an engineer to follow the most recent practice developments and design parameters in order to protect the public health, safety, and welfare, we do not believe that the facts in this case would reach that threshold. It is the Board’s view that in order for an engineer to be found unethical for a design failure, the engineer must demonstrate some level of moral culpability. In other words, there must be some demonstration that the engineer was acting in an intentional, reckless, or malicious manner. For example, it the engineer was reckless or refused to take appropriate action, the Board could conclude that the engineer acted in an unethical manner. However, the mere fact that an engineer did not follow the most recent literature and the professional practice resulted in some harm is insufficient, in the Board’s view, to find the engineer to be deemed unethical. Under the facts presented, the Board is of the view that Engineer A’s actions were within the basic standards of the profession of engineering, as well as most professions and the Board cannot conclude that Engineer A acted unethically. The Board believes that the definition of what is “current” must be reasonable as engineers cannot be expected to incorporate each and every new and innovative technique or parameter that has not been fully tested or peer reviewed. Following a reasonable period of time, innovative techniques and parameters may be incorporated into generally accepted practice and at such time, once well defined, and as part of the body of technical knowledge, such techniques become standards that should be followed.",
+        "The Board would note that the facts and circumstances in this case do not indicate that the severe weather design parameters and methods constituted “standards.” Had those parameters and methods constituted “standards,” this Board may have reached another result. (See NSPE Code Section II.1.b.).",
+        "It was not unethical for Engineer A to fail to follow the most recent design parameters for structural design in severe weather areas published in the most recent technical literature."
+      ],
+      "related_entities": [
+        [
+          "Publication of New Severe Weather Methods",
+          "New_Severe_Weather_Standards_Published"
+        ],
+        [
+          "Engineer A Structural Design Competence Duty",
+          "Engineer_A_Structural_Design_Competence_Duty"
+        ],
+        [
+          "Engineer A Structural Design Competence",
+          "Engineer_A_Structural_Design_Competence"
+        ],
+        [
+          "Public Welfare Currency Threshold",
+          "Public_Welfare_Currency_Threshold"
+        ],
+        [
+          "Engineer A Standards Threshold Distinction",
+          "Engineer_A_Standards_Threshold_Distinction"
+        ]
+      ]
     },
     "failure": {
       "title": "What the damage establishes",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board considered the preventable failure insufficient by itself to establish unethical conduct.",
       "grounds": "The newer design would have prevented the damage. Engineer A believed the chosen principles were sound and did not know of the new methods.",
       "warrant": "Evidence of what would have prevented the damage does not show that the engineer intentionally disregarded a risk or acted recklessly or maliciously.",
-      "backing": "The Board distinguishes personal responsibility under III.8 from the evidence of moral culpability it requires for an ethical finding in this case.",
+      "backing": "Section III.8 requires personal responsibility. In this case the Board required evidence of intentional, reckless or malicious conduct to find an ethical violation.",
       "reference": "provisions",
       "duty": [
         "Culpability for design failure",
         "Moral_Culpability_for_Design_Failure"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "note": "The Board distinguishes legal negligence from ethical misconduct and makes no negligence finding.",
+      "evidence": [
+        "Within one year following construction, severe weather conditions cause significant structural damage to the building. It is determined that had Engineer A followed the severe weather design parameters, the structural failure would not have occurred.",
+        "Ethical impropriety involves more than the fact that an engineer designed a facility that fails. In fact, an engineer may design a facility that fails and that alone does not mean that the engineer is negligent—much less unethical. But even where an engineer is found negligent, should that necessarily mean that the engineer was acting in an unethical manner? Clearly, there is a distinction between ethical issues and legal issues.",
+        "It is the Board’s view that in order for an engineer to be found unethical for a design failure, the engineer must demonstrate some level of moral culpability. In other words, there must be some demonstration that the engineer was acting in an intentional, reckless, or malicious manner."
       ],
-      "note": "The Board distinguishes legal negligence from ethical misconduct and makes no negligence finding."
+      "related_entities": [
+        [
+          "Finding About Prevention of the Failure",
+          "Post_Failure_Design_Error_Determination"
+        ],
+        [
+          "No Moral Culpability Finding",
+          "No_Moral_Culpability_Finding"
+        ],
+        [
+          "Engineer A Competence Duty",
+          "Engineer_A_Competence_Duty"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should have conducted a final search of the literature before completing the design."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

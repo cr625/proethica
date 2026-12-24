@@ -2,7 +2,7 @@
   "case_id": "93",
   "ber": "09-10",
   "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
-  "questions_sha256": "45a760dab7023506ad23c19a0ed5140fb014ac0345cc049b4cb52a01b0b47fe1",
+  "questions_sha256": "086d27e5e383a67fc253c9ebac559c0ae4627611818b2e14bf2a7bdf318b1602",
   "conclusion_sha256": "5efc9a540d15cdd7115513535b21895d04bb7ea36783b407e8ca3e39f47833b4",
   "opening": "Engineer A owns ABC Engineering in State P. A former client of that firm, Client L, hires Engineer X for a project in State P. Engineer X owns XYZ Engineering in State Q.",
   "participants": [
@@ -42,7 +42,7 @@
   "arguments": {
     "clarify": {
       "title": "Seeking an explanation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should first contact Engineer X for clarification despite the competition between the firms.",
       "grounds": "Engineer A knows that the firm lacks a current certificate. The circumstances give no indication of imminent public danger.",
       "warrant": "The missing certificate could reflect an oversight. Speaking directly to a colleague offers an opportunity to resolve it before drawing conclusions about misconduct.",
@@ -56,11 +56,48 @@
         "DP1",
         "DP3"
       ],
-      "rebuttal": "The Board identifies imminent public danger as a reason for immediate reporting."
+      "rebuttal": "The Board identifies imminent public danger as a reason for immediate reporting.",
+      "evidence": [
+        "Engineer A is the owner of ABC Engineering in State P. Engineer X is the owner of XYZ Engineering in State Q. Engineer X is retained to provide engineering services for Client L located in State P for a project in State P. Client L is a former client of Engineer A’s firm. Engineer A learns that XYZ Engineering does not have a current certificate of authority to practice engineering in State P.",
+        "While it is true that most state engineering licensure boards impose an obligation upon engineers to report violations of state engineering licensure laws or regulations to the state board, this duty does not require the engineer to do so immediately (unless there is an imminent public danger) or to refrain from taking steps to resolve what might otherwise be an oversight or misunderstanding by a professional colleague.",
+        "As illustrated in BER Case 96-8, when an engineer becomes aware of a violation of the state engineering licensure law, the engineer’s first ethical obligation may be to refrain from jumping to conclusions. Instead, a more prudent approach—both from an ethical and a collegial perspective—would be to communicate with the potentially offending engineer to obtain clarification regarding the matter in question.",
+        "In the present case, part of the discussion between Engineer A and Engineer X would presumably include an explanation by Engineer A of the reasons for the certificate of authority requirement (e.g., identifying the professional engineers present in the state and their licensure status, office location(s), engineers in responsible charge) and that the failure by Engineer X to obtain the certificate of authority would impair Engineer X and his firm in their efforts to seek redress in the courts of State P, and might result in XYZ’s inability to enforce its contracts and obtain payment for engineering services. Assuming Engineer X is a reasonable and prudent individual, we believe Engineer A’s counsel to Engineer X would be all that would be necessary to convince Engineer X to take all appropriate steps to obtain the certificate of authority.",
+        "Inadvertent and unintentional violations of laws and regulations are not uncommon, and potential violators should first be advised of the potential violation especially when a professional colleague, albeit a competitor, becomes aware of the potential infraction. At some point down the road of professional practice, Engineer A may find himself in a similar circumstance and one can only suspect that Engineer A would value and appreciate a professional colleague steering him in the right direction."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Knowledge Of Deficiency",
+          "Engineer_A_Knowledge_Of_Deficiency"
+        ],
+        [
+          "Client L Former Client Status",
+          "Client_L_Former_Client_Status"
+        ],
+        [
+          "XYZ Possible Inadvertent Violation",
+          "XYZ_Possible_Inadvertent_Violation"
+        ],
+        [
+          "Engineer A Collegial Engagement Duty",
+          "Engineer_A_Collegial_Engagement_Duty"
+        ],
+        [
+          "Collegial Counseling of Engineer X",
+          "Collegial_Counseling_of_Engineer_X"
+        ],
+        [
+          "BER Case 96-8",
+          "BER_Case_96-8"
+        ],
+        [
+          "Engineer A Premature Conclusion Prohibition",
+          "Engineer_A_Premature_Conclusion_Prohibition"
+        ]
+      ]
     },
     "report": {
       "title": "Possible referral to the licensing board",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A may have to report the matter to the state engineering licensure board if Engineer X’s explanation is unsatisfactory.",
       "grounds": "The firm has no current certificate in the state where the work will take place.",
       "warrant": "Allowing time to clarify an apparent violation leaves a possible reporting duty if the concern remains unresolved.",
@@ -72,11 +109,40 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "While it is true that most state engineering licensure boards impose an obligation upon engineers to report violations of state engineering licensure laws or regulations to the state board, this duty does not require the engineer to do so immediately (unless there is an imminent public danger) or to refrain from taking steps to resolve what might otherwise be an oversight or misunderstanding by a professional colleague.",
+        "Engineer A should communicate with Engineer X to obtain clarification regarding the matter in question. If Engineer A is not sufficiently satisfied with Engineer X’s explanation, Engineer A may be required to report this matter to the state engineering licensure board."
+      ],
+      "related_entities": [
+        [
+          "XYZ Missing State P Authority",
+          "XYZ_Missing_State_P_Authority"
+        ],
+        [
+          "XYZ Engineering Certificate of Authority Duty",
+          "XYZ_Engineering_Certificate_of_Authority_Duty"
+        ],
+        [
+          "Licensure Compliance in State P",
+          "Licensure_Compliance_in_State_P"
+        ],
+        [
+          "Engineer A Reporting Timing Limit",
+          "Engineer_A_Reporting_Timing_Limit"
+        ],
+        [
+          "XYZ Contract Enforcement Exposure",
+          "XYZ_Contract_Enforcement_Exposure"
+        ],
+        [
+          "Engineer A Violation Reporting",
+          "Engineer_A_Violation_Reporting"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether Engineer A should also tell former client L about the missing certificate."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
