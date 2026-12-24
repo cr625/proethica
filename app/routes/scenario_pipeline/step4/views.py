@@ -632,14 +632,19 @@ def register_view_routes(bp):
             local_reader = (current_app.config.get('ENVIRONMENT') == 'development'
                             or os.environ.get('PROETHICA_NARRATIVE_PREVIEW') == '1')
             decisions = synth_views.get('decisions', {}).get('decisions', [])
-            if not validation_study_mode and (context['print_mode'] or not local_reader):
-                context['perspective'] = reviewed_perspective(case_id, decisions)
-            elif not validation_study_mode and reader in (None, 'combined'):
+            if not validation_study_mode:
                 review = narrative_context(case_id, (case.doc_metadata or {}).get('case_number'), decisions)
-                context['trial'] = narrative_preview(
+                trial = narrative_preview(
                     review, (synth_views.get('narrative') or {}).get('board_deliberation'),
-                    include_draft=reader == 'combined',
+                    include_draft=local_reader and reader == 'combined' and not context['print_mode'],
                 )
+                # Version 2 replaces the earlier cards, including their saved bookmarks.
+                if trial and trial.get('reader_version') == 2:
+                    context['trial'] = trial
+                elif context['print_mode'] or not local_reader:
+                    context['perspective'] = reviewed_perspective(case_id, decisions)
+                elif reader in (None, 'combined'):
+                    context['trial'] = trial
 
             return render_template('scenario_pipeline/step4_review.html', **context)
 

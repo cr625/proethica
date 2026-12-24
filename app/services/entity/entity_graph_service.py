@@ -113,19 +113,24 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     # can also appear in two categories, e.g. a state and a capability.
     # Preserve both views and use the relationship to choose its endpoint.
     by_label = {}
-    constraint_endpoints = {}
+    typed_endpoints = {}
     for node in nodes:
         if node.get('entity_uri'):
             by_uri = by_label.setdefault(node['label'].lower(), {})
             by_uri.setdefault(node['entity_uri'], []).append(node)
-            if node.get('type') in ('canonical_decision_point', 'constraints'):
+            if node.get('type') in ('canonical_decision_point', 'constraints', 'agents'):
                 key = (node['type'], node['entity_uri'])
-                constraint_endpoints.setdefault(key, []).append(node['id'])
+                typed_endpoints.setdefault(key, []).append(node['id'])
 
     # The committed graph has one appliesTo triple per individual. The
     # original provision can cite one or both of its categories.
     references = {}
+    decision_agents = {}
     for entity in entities:
+        if entity.extraction_type == 'canonical_decision_point' and isinstance(entity.rdf_json_ld, dict):
+            agents = entity.rdf_json_ld.get('decision_maker_uris')
+            if isinstance(agents, list) and all(isinstance(uri, str) for uri in agents):
+                decision_agents[entity.entity_uri] = set(agents)
         if entity.extraction_type != 'code_provision_reference':
             continue
         data = entity.rdf_json_ld
@@ -196,12 +201,20 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         ps = str(p)
         if not ps.startswith(_GRAPH_EDGE_NS) or not isinstance(o, URIRef):
             continue
+        if ps == 'http://proethica.org/ontology/cases#decidedByAgent' and str(s) in decision_agents:
+            # A joint display label cannot identify either individual. Require
+            # agreement between the decision record and the committed triples.
+            sources = typed_endpoints.get(('canonical_decision_point', str(s)), ())
+            targets = typed_endpoints.get(('agents', str(o)), ())
+            if len(sources) == len(targets) == 1 and str(o) in decision_agents[str(s)]:
+                add_edge(sources[0], targets[0], 'decided_by')
+            continue
         if ps == 'http://proethica.org/ontology/cases#involvesConstraint':
             # The ontology labels a decision "DP3" while the reader uses its
             # reviewed title. Match the two case URIs and preserve any focus
             # edge that already displays the same constraint.
-            sources = constraint_endpoints.get(('canonical_decision_point', str(s)), ())
-            targets = constraint_endpoints.get(('constraints', str(o)), ())
+            sources = typed_endpoints.get(('canonical_decision_point', str(s)), ())
+            targets = typed_endpoints.get(('constraints', str(o)), ())
             if len(sources) == len(targets) == 1:
                 sid, tid = sources[0], targets[0]
                 if (sid, tid, 'focuses_on') not in existing and (sid, tid, 'involvesConstraint') not in existing:
@@ -315,7 +328,8 @@ def _add_analysis_product_edges(case_id: int, entities: list, edges: list, label
             add(sid, rdf.get('aligned_conclusion_uri'), 'aligned_with')
             for target in focus_targets(rdf):
                 add_target(sid, target, 'focuses_on')
-            add(sid, rdf.get('role_label'), 'decided_by')
+            if not rdf.get('decision_maker_uris'):
+                add(sid, rdf.get('role_label'), 'decided_by')
             for a in rdf.get('involved_action_uris') or []:
                 add(sid, a, 'involves')
         elif e.extraction_type == 'causal_normative_link':

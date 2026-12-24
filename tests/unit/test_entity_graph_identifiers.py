@@ -226,3 +226,29 @@ def test_constraint_skips_missing_ambiguous_and_mistyped_targets(monkeypatch):
     edges = []
     assert _add_committed_graph_edges(9, nodes, edges, {'dp4': 'dp', 'limit': 'c1'}) == 0
     assert not edges
+
+
+def test_joint_decision_requires_both_sources_for_each_party(monkeypatch):
+    from types import SimpleNamespace
+    from rdflib import RDF
+
+    graph = Graph()
+    case = Namespace('http://proethica.org/ontology/case/118#')
+    core = Namespace('http://proethica.org/ontology/core#')
+    cases = Namespace('http://proethica.org/ontology/cases#')
+    for who in (case.Agent_Firm_A, case.Agent_Firm_B, case.Agent_Firm_C, case.Agency):
+        graph.add((who, RDF.type, core.Agent))
+        if who != case.Agency:
+            graph.add((case.DP2, cases.decidedByAgent, who))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [dict(id='decision', type='canonical_decision_point',
+                  label='Protest and Hearing Request', entity_uri=str(case.DP2))]
+    record = SimpleNamespace(extraction_type='canonical_decision_point', entity_uri=str(case.DP2),
+                             rdf_json_ld={'decision_maker_uris': [
+                                 str(case.Agent_Firm_B), str(case.Agent_Firm_C), str(case.Agency)]})
+    edges = []
+    _add_committed_graph_edges(118, nodes, edges, {}, [record])
+    assert {(e['source'], e['type'], e['target']) for e in edges} == {
+        ('decision', 'decided_by', 'agent_Agent_Firm_B'),
+        ('decision', 'decided_by', 'agent_Agent_Firm_C'),
+    }

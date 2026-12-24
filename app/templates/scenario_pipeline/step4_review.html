@@ -107,8 +107,8 @@
         </button>
     </li>
     <li class="nav-item" role="presentation">
-        <button class="nav-link" id="decision-points-tab" data-bs-toggle="tab" data-bs-target="#decisionpoints" type="button"{% if trial %} title="Ethical reasoning and Toulmin arguments" data-view-title="Reasoning"{% endif %}>
-            {% if trial %}<i class="bi bi-diagram-2"></i> Reasoning <span class="badge">{{ trial.arguments|length }}</span>
+        <button class="nav-link" id="decision-points-tab" data-bs-toggle="tab" data-bs-target="#decisionpoints" type="button"{% if trial %} title="Ethical reasoning and Toulmin arguments" data-view-title="{{ 'Ethical Arguments' if trial.reader_version == 2 else 'Reasoning' }}"{% endif %}>
+            {% if trial %}<i class="bi bi-diagram-2"></i> {{ 'Ethical Arguments' if trial.reader_version == 2 else 'Reasoning' }} <span class="badge">{{ trial.arguments|length }}</span>
             {% else %}<i class="bi bi-signpost-split"></i> Decisions <span class="badge">{{ perspective.decisions|length if perspective else synth_views.decisions.count }}</span>{% endif %}
         </button>
     </li>

@@ -16,7 +16,7 @@
                 <p class="mb-2">{{ moment.context }}</p>
                 <p class="mb-2"><strong>{{ moment.decision }}</strong> {{ moment.outcome }}</p>
                 <nav class="d-flex flex-wrap align-items-baseline gap-2 column-gap-3 small mb-1" aria-label="Analysis for decision {{ loop.index }}">
-                    <span class="text-muted fw-semibold"><i class="bi bi-diagram-2"></i> Reasoning</span>
+                    <span class="text-muted fw-semibold"><i class="bi bi-diagram-2"></i> {{ 'Ethical Arguments' if trial.reader_version == 2 else 'Reasoning' }}</span>
                     {% for key in moment.arguments + moment.get('related_arguments', []) %}
                     <a href="#reasoning/{{ key }}">{{ trial.arguments[key].title }}</a>
                     {% endfor %}

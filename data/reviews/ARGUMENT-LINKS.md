@@ -23,7 +23,7 @@ For each material assertion, retain the case, subject, relationship, object, sup
 
 ## Follow the reader's path
 
-1. Open each decision, its arguments and all return links in the anonymous reader. Check the people and organizations, primary and additional ontology links, original cards and any displayed open issues. Confirm that the link label, destination and case agree.
+1. Open each decision, its arguments and all return links in the anonymous reader. Check the people and organizations, primary and additional ontology links, older bookmarks and any displayed open issues. Confirm that the link label, destination and case agree.
 2. Read the individual, class definition, source evidence and relevant notes in OntServe. Follow outgoing relationships and incoming references through the supporting records, including earlier decisions and any linked questions, conclusions and provenance. Check the same assertion in ProEthica's saved response, graph and other visible views. Compare the committed OntServe record with the working record where they differ. Record a discrepancy once and refer back to it.
 3. Check each branch until its supporting passage, an explicit limit or a contradiction is identified. Reuse an inspected record within the case, checking its relevance to each new claim. Cover separate claims, even when they share a destination. Check references to a precedent against the speaker's use of it. Confirm that shared review activities return the reader to the right case.
 4. Reread the argument without the labels. What is the strongest contrary passage? What changes if a premise is removed? Does the text still justify the result? Preserve disagreement, uncertainty and the distinction between permission and duty. Reserve an open issue for a question the opinion actually raises and leaves unresolved.
@@ -40,7 +40,13 @@ Extract the actor list, conduct, conditions, speaker and evidence before selecti
 
 Run the same checks on candidate links before committing them and again on the rendered result. Flag missing parties, inconsistent references and unsupported inferences for source review. A difference in participant lists is a question for the reviewer. Automatically copying a duty to all participants could create another error.
 
-In Case 76, A and B jointly recommended a delay. Separate public safety duties account for both engineers. In Case 118, B and C jointly protested. The linked duty names B, although the Board discusses both firms. Check why C is missing and preserve the conditional force of former Section 12. The Board held that the protest was permissible. It did not require a hearing.
+In Case 76, A and B jointly recommended a delay. Separate public safety duties account for both engineers. In Case 118, B and C jointly protested. The earlier extraction named B alone on the duty. Both firms now appear on the decision and the conditional reporting duty under former Section 12. The Board held that the protest was permissible. It did not require a hearing.
+
+## Reconcile an earlier decision with the opinion
+
+If the Board uses an assumption to justify a conclusion, include it in the analysis of that conclusion. In Case 118, the assumed motive qualifies the protest. The Board never asked the agency to conduct another price review. Preserve the limits the Board actually identified beside the relevant claims and quote the passages.
+
+Correct the active decision and narrative records, including the timeline, and the corresponding case graph and entity index. Compare the evidence file for the Board answers with both the displayed facts and the principles on the resolution pages. Verify the decision makers against the parties in the graph. Check both graph views, fact anchors and class destinations for stale material. Keep prior versions and administrative review notes outside the case reader.
 
 ## Record the review
 

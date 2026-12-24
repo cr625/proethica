@@ -156,3 +156,23 @@ def test_reviewed_decisions_group_without_losing_arguments(tmp_path, monkeypatch
     assert not service.reviewed_perspective(7, original)
     path.write_text('{')
     assert not service.reviewed_perspective(7, original)
+
+
+def test_source_reviewed_arguments_replace_earlier_cards_and_keep_limits_with_claims():
+    app = Flask('app')
+    example = service._DIRECTORY.parent / 'narrative' / '118.json'
+    trial = json.loads(example.read_text())
+    assert trial['reader_version'] == 2
+    assert not trial['open_issues']
+    assert {key for a in trial['arguments'].values() for key in a['analyses']} == {'DP1', 'DP2'}
+    with app.test_request_context('/case/118?reader=original'):
+        page = render_template('scenario_pipeline/_reasoning_preview.html',
+                               case={'id': 118}, trial=trial, ontserve_web_url='https://example.org')
+    soup = BeautifulSoup(page, 'html.parser')
+    assert 'Ethical Arguments' in soup.h2.text
+    assert not soup.select('a[href*="reader=original"], .case-open')
+    for key, arg in trial['arguments'].items():
+        card = soup.find(id='argument-' + key)
+        assert card.aside.blockquote.text == arg['reservation']['passage']
+        assert card.aside.p.text == arg['reservation']['text']
+        assert [quote.text for quote in card.select('details.mb-2 blockquote')] == arg['evidence']

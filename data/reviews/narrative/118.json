@@ -2,7 +2,7 @@
   "case_id": "118",
   "ber": "80-1",
   "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
-  "questions_sha256": "ceca1996b186a87de368b100efc045b50a50e426e07915aec31967ee3f77daa0",
+  "questions_sha256": "113d9c4d055d877f81b83eeb3d04e7d1e618264f76a87a716b18500ab8808253",
   "conclusion_sha256": "705bdda1a65924ad66780b4efd8e9c79f0a1c7457bc15752dbe4b14bd8efa588",
   "opening": "A state agency seeks a designer for a highway bridge. After reviewing qualifications, it shortlists Firms A, B and C. All three attend a meeting on the scope of work. Price will influence the selection, but the agency need not choose the lowest proposal.",
   "participants": [
@@ -40,8 +40,8 @@
     {
       "title": "A challenge to the proposed award",
       "context": "Firms B and C question whether the low fee can support adequate design. They foresee higher construction and maintenance costs and possible danger to the public.",
-      "decision": "Their principals must decide whether to protest the proposed award and request a public hearing.",
-      "outcome": "Both firms protest to the agency and call for a hearing. A principal of Firm A challenges the ethics of the protest. The other principals challenge the ethics of the proposal.",
+      "decision": "The principals of Firms B and C must decide whether to protest the proposed award and request a public hearing.",
+      "outcome": "Representatives of both firms protest to the agency and ask for a hearing. A principal of Firm A questions their conduct. The principals of B and C challenge the ethics of the fee proposal.",
       "arguments": [
         "protest"
       ]
@@ -50,11 +50,11 @@
   "arguments": {
     "fee": {
       "title": "The low fee",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found no ethical violation in submitting Firm A’s proposal.",
-      "grounds": "Firm A offered substantially less than its competitors. The Board had no technical analysis establishing what the bridge design would require.",
-      "warrant": "A firm can accept a loss or support work from other revenue. Differences in price alone cannot establish that the engineer will provide inadequate service.",
-      "backing": "Sections II.2 and II.2.a require competence in the work undertaken. The Board applies that obligation to the service the firm can deliver.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found no ethical violation in the decision by the principals of Firm A to submit a $50,000 proposal.",
+      "grounds": "The agency shortlisted three firms. Firm A proposed $50,000, Firm B $120,000 and Firm C $200,000. The Board assumed all three firms understood the work.",
+      "warrant": "A firm may accept a loss or use earnings from other work to cover its costs. A price difference alone cannot establish that a firm would compromise the design.",
+      "backing": "Sections II.2 and II.2.a require engineers to undertake work within their competence. The Board applied this standard to the services a firm could offer at the proposed fee.",
       "reference": "provisions",
       "duty": [
         "Competent service at a reduced fee",
@@ -63,29 +63,65 @@
       "analyses": [
         "DP1"
       ],
-      "rebuttal": "Reducing a fee to the point of providing incompetent and dangerous service would be unethical. The Board assessed none of the prices for technical adequacy."
+      "rebuttal": "Cutting the fee so far that the firm would provide incompetent and dangerous service would be unethical.",
+      "related_entities": [
+        [
+          "Public safety in fee proposals",
+          "Public_Safety_in_Fee_Proposals"
+        ],
+        [
+          "Limits on fee reductions",
+          "Firm_A_Fee_Cutting_Boundary"
+        ]
+      ],
+      "evidence": [
+        "We observe that Firm A's bid was $70,000 less than the bid of Firm B, and that Firm B's was $80,000 less than the bid of Firm C. These facts, in and of themselves and in the abstract, give rise to no inference of unethical activity.",
+        "It is not necessarily unethical for an engineer to lose money on an engagement or to subsidize an engagement by applying to its profits made on other work. However, it would be unethical for an engineer to cut fees to such an extent as would lead to the rendition of incompetent and dangerous service."
+      ],
+      "reservation": {
+        "text": "The Board lacked a technical analysis of the bridge design requirements. It left open whether any of the three proposals met professional standards.",
+        "passage": "This board has not been presented with technical analysis of the engineering requirements for the facility at issue, and expresses no view as to whether any or all of the bids are consistent with professional standards."
+      }
     },
     "protest": {
       "title": "The protest and request for a hearing",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found the protest and hearing request ethical on the assumption that Firms B and C acted from genuine concern for public safety.",
-      "grounds": "The firms raised a possible safety problem with the agency responsible for the award.",
-      "warrant": "A competitor who knows the project requirements can recognize a serious risk and bring it to the authority capable of acting. The Board distinguished this purpose from injuring a rival for personal advantage.",
-      "backing": "Former section 12 addressed improper injury to another engineer and reporting suspected misconduct to the proper authority.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found no ethical violation in the protest by Firms B and C or their request for a public hearing. It assumed both firms acted out of genuine concern for public safety.",
+      "grounds": "When the agency announced its intention to award the contract to Firm A, B and C warned the agency that the low fee could lead to inadequate design, higher costs and a risk to the public.",
+      "warrant": "A competing firm familiar with the project can recognize a possible danger and alert the agency responsible for the award. The purpose of the protest matters in deciding whether it was proper.",
+      "backing": "Under former Section 12, engineers who believed a proposal endangered the public could report it to the proper authority and might have a duty to do so.",
       "reference": "provisions",
       "duty": [
-        "Public welfare in the protest",
-        "Public_Welfare_in_Bid_Protest"
+        "Reporting danger to the proper authority",
+        "Reporting_Danger_to_Proper_Authority"
       ],
       "analyses": [
-        "DP2",
-        "DP4"
+        "DP2"
       ],
-      "note": "The Board leaves open whether the protesting firms could receive the assignment if the proposed award fell through."
+      "qualifier": "The Board permitted the request for a hearing. It did not require a hearing.",
+      "rebuttal": "Former Section 12 prohibited attempts to injure a competitor to advance the protesting firms' own interests.",
+      "related_entities": [
+        [
+          "Conditional duty of Firms B and C",
+          "Firms_B_and_C_Conditional_Reporting_Duty"
+        ],
+        [
+          "Injury to a competitor",
+          "Firms_B_and_C_Competitor_Injury_Prohibition"
+        ]
+      ],
+      "evidence": [
+        "Section 12 of the code makes it clear that Firms B and C are not permitted to attempt to injure the interests of Firm A for the purpose of advancing the interests of Firms B and C.",
+        "Section 12 also dictates, however, that Firms B and C are permitted, or required, to present information to the responsible government agency (i.e., \"the proper authority\") if Firms B and C believe that Firm A's action endangers public health and safety.",
+        "We further assume for the same purpose that the conduct of Firms B and C in protesting Firm A's bid was motivated by a sincere and genuine desire to protect the public safety and health, and not for the purpose of self-aggrandizement."
+      ],
+      "reservation": {
+        "text": "The Board left open whether the agency could properly select Firm B or Firm C for the same assignment if it cancelled the award to Firm A.",
+        "passage": "We leave for another day and time the question whether in circumstances such as those presented Firms B and C could properly be selected for the same assignment if the award to Firm A was cancelled."
+      }
     }
   },
-  "open_issues": {
-    "DP3": "Whether the agency should make a separate assessment of the proposed fee before awarding the contract."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

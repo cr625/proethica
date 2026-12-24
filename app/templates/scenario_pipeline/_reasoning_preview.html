@@ -9,10 +9,12 @@
 ] %}
 <article class="card case-reading" aria-labelledby="reasoning-heading">
     <header class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <h2 class="h5 mb-0" id="reasoning-heading"><i class="bi bi-diagram-2"></i> Ethical Reasoning
+        <h2 class="h5 mb-0" id="reasoning-heading"><i class="bi bi-diagram-2"></i> {{ 'Ethical Arguments' if trial.reader_version == 2 else 'Ethical Reasoning' }}
             <span class="text-nowrap">({{ trial.arguments|length }} argument{{ 's' if trial.arguments|length != 1 }})</span></h2>
+        {% if trial.reader_version != 2 %}
         <a class="btn btn-sm btn-outline-secondary" href="{{ request.path }}?reader=original#decision-points">
             <i class="bi bi-signpost-split"></i> Original Decision Cards</a>
+        {% endif %}
     </header>
     <div class="card-body synthview">
         {% for moment in trial.moments %}
@@ -52,6 +54,14 @@
                             </div>
                             {% endfor %}
                         </dl>
+                        {% if argument.evidence %}
+                        <details class="mb-2">
+                            <summary class="small text-primary">Read the Evidence for This Claim</summary>
+                            {% for passage in argument.evidence %}
+                            <blockquote class="small border-start border-3 ps-3 mt-2 mb-1">{{ passage }}</blockquote>
+                            {% endfor %}
+                        </details>
+                        {% endif %}
                         {% if argument.note %}<p class="small mb-2"><i class="bi bi-info-circle me-1"></i> {{ argument.note }}</p>{% endif %}
                         <div class="d-flex flex-wrap gap-2 column-gap-3">
                             {% for label, fragment in [argument.duty] + argument.get('related_entities', []) %}
@@ -61,6 +71,16 @@
                         </div>
                     </div>
                 </details>
+                {% if argument.reservation %}
+                <aside class="border-start border-3 border-secondary bg-light mt-2 mb-1 py-2 px-3">
+                    <strong>What the Board Left Open</strong>
+                    <p class="mb-0">{{ argument.reservation.text }}</p>
+                    <details>
+                        <summary class="small text-primary mt-1">Read the Board's Discussion</summary>
+                        <blockquote class="mb-0 mt-1 small">{{ argument.reservation.passage }}</blockquote>
+                    </details>
+                </aside>
+                {% endif %}
             </div>
         </section>
         {% endfor %}
