@@ -2,7 +2,7 @@
   "case_id": "9",
   "ber": "23-4",
   "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
-  "questions_sha256": "dfc6ed6dc0b3243e940c7425e84f07dc9048bdb6910fc60646da4b72e356a473",
+  "questions_sha256": "6c10f7e173c789012b777a7c7d54195a2fd0185944e32a0e34dd0532a6523b98",
   "conclusion_sha256": "c6260418a7ac9dcc0d894528062eac23d8ae774e833af20d2acaba54df9b50cb",
   "opening": "Engineer T, a senior structural engineer at XYZ Consulting Engineers, has responsible charge of major modifications to an existing building. The work involves new structural connections on an upper floor.",
   "participants": [
@@ -44,6 +44,9 @@
       "outcome": "Engineer T raises the concern with Engineer B. After considering the scope, the drawings and the contractor’s role, both conclude that the circumstances do not warrant acknowledging an error.",
       "arguments": [
         "acknowledgment"
+      ],
+      "related_arguments": [
+        "practice"
       ]
     },
     {
@@ -59,7 +62,7 @@
   "arguments": {
     "practice": {
       "title": "Evaluating the design in light of the accident",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineers T and B could ethically conclude that the design met the standard of care and contained no design error.",
       "grounds": "Engineer T identified the access constraint in the drawings. The contractor raised no concerns. Engineer T recognized the safer option after the injury.",
       "warrant": "A safer alternative identified in hindsight does not by itself show a departure from accepted practice. The Board accepted reliance on the contractor for construction safety under these circumstances.",
@@ -73,11 +76,38 @@
         "DP1",
         "DP4"
       ],
-      "note": "The Board also endorses seeking construction safety expertise and comparing alternatives early in design."
+      "note": "The Board also endorses seeking construction safety expertise and comparing alternatives early in design.",
+      "evidence": [
+        "Collectively, the prior BER Cases reveal several principles to guide the engineer relative to the ethics of the situation. First, the engineer must hold paramount the safety, health, and welfare of the public. Second, engineers must be competent in their areas of service. Third, engineers must be honest, and issue public statements only in an objective and truthful manner. Fourth, the engineer must acknowledge their errors and not distort or alter the facts. These ethical obligations are required, and non-negotiable. So it is within this context that the engineer must determine how best to satisfy their obligations. The facts of the present case do not raise concerns about Engineer T’s competence in performing structural engineering design work. Further, Engineer T’s structural modification approach appears to have been straightforward, professionally designed, and properly presented in the construction documents. Not only this, but the design specifically mentions that the new structural connections were located in such a way that access was limited. These points demonstrate proper awareness and consideration of public safety, health, and welfare. When the design was completed, the facts imply Engineer T relied on the contractor to provide for worker safety during construction, and formally transferred this risk and responsibility via standard contractual language. Further, the facts indicate the contractor accepted the construction risk and responsibility without any question. On this basis, the facts do not suggest Engineer T made a design error. As with Engineer A in Case 97-13, the fact that Engineer T (this present case) noticed after the accident that an alternative design approach could have prevented the worker injury does not mean that Engineer T was required to report this as an error.",
+        "But was this an “error?” Did Engineer T and/or Engineer B deviate from ethical engineering practice under the facts? The BER affirms the “ethical high road” of considering more than one design approach, and certainly the BER would agree with seeking critical input from construction safety professionals. But as in Case 02-5, the BER does not view Engineer T’s design as unethical. While the construction accident and worker injury are tragic outcomes, because Engineer T’s design approach represented professional practice consistent with the standard of care, the BER sees this more as a missed opportunity than an ethical lapse and concludes that no “error” was made in design.",
+        "It was ethical for Engineer T and Engineer B to conclude no error had been made in design, based on review and analysis of the facts from both from a legal/contractual perspective and from an ethical perspective. Engineer T’s design approach represented professional practice consistent with the standard of care."
+      ],
+      "related_entities": [
+        [
+          "Design Meets Standard of Care",
+          "Design_Meets_Standard_of_Care"
+        ],
+        [
+          "Worker Safety Risk Transfer to Contractor",
+          "Worker_Safety_Risk_Transfer_to_Contractor"
+        ],
+        [
+          "BER Case 02-5",
+          "BER_Case_02-5"
+        ],
+        [
+          "Required Versus Above and Beyond Tension",
+          "Required_Versus_Above_and_Beyond_Tension"
+        ]
+      ],
+      "reservation": {
+        "passage": "But the question remains – similar to Case 21-2 and Case 02-5 – whether Engineer T did all that could have been done for worker safety? After all, the solution approach Engineer T followed for this project did include an unusual and challenging construction aspect. Was it enough simply to call attention to this and shift safety responsibility to the contractor? Case 21-2 suggests it would have been ethically appropriate (an opportunity, not an obligation) for Engineer T to identify not just the straightforward design alternative, but also the more involved structural modification concept, to identify and discuss the benefits and drawbacks of both options, and to place these matters before the client and other members of the design team, possibly including the contractor, early in the process. Another option would have been for Engineer T to request a constructability review, or an independent construction safety review, or to inquire whether the contractor’s construction safety plan had flagged the heightened safety risk. If so, perhaps the issue would have been raised and alternatives might have been addressed. But Engineer T did not actively seek this input, and perhaps that is why Engineer T “felt some personal responsibility for the accident.”",
+        "text": "The Board favored an early comparison of alternatives and consultation with safety specialists. It treated those steps as opportunities."
+      }
     },
     "acknowledgment": {
       "title": "Acknowledging an error and sharing a lesson",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer T had no error to acknowledge after the accident. The Board encouraged sharing what the alternative design might have prevented.",
       "grounds": "The alternative would have given workers a more stable position. The Board found the original design consistent with professional practice.",
       "warrant": "The duty to acknowledge an error depends on a finding of error. An engineer can still take responsibility for learning from a missed opportunity to improve safety.",
@@ -89,11 +119,26 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Was it ethical for Engineer T not to acknowledge an error after the accident occurred? The facts of this case and especially the discussion between Engineer T and Engineer B, as well as the legal/contractual perspective and ethical considerations outlined above, provide a rationale as to why Engineer T’s design was not an “error.” Because there was no error, Engineer T was not ethically obligated to acknowledge an error after the accident occurred. However, the BER believes this project was a missed opportunity for Engineer T to more fully and carefully hold paramount the public safety, health, and welfare.",
+        "The BER believes Engineer T should state that while no error was made, based on hindsight, other ways to approach the project existed which may have prevented the accident and worker injury. The view is consistent with ethics provisions that require engineers to be objective and truthful in professional reports, statements, or testimony; that engineers include all relevant and pertinent information, that they not distort or alter the facts, and avoid the use of statements containing a material misrepresentation of fact or omitting a material fact; and that they accept personal responsibility for their professional activities. Such conversation will not only allow Engineer T’s firm and others to benefit from lessons learned through this very difficult experience but will also promote continued professional development relative to projects of this type.",
+        "It was ethical for Engineer T not to acknowledge an error after the accident occurred because there was no error.  However, based on hindsight, other ways to approach the project may have prevented the accident and worker injury, and this was a missed opportunity to hold paramount the public safety, health, and welfare. Engineer T is encouraged to share this hard “lesson learned” as part of continued professional development."
+      ],
+      "related_entities": [
+        [
+          "Engineer T Post-Accident Realization",
+          "Engineer_T_Post-Accident_Realization"
+        ],
+        [
+          "Engineer T Personal Responsibility Duty",
+          "Engineer_T_Personal_Responsibility_Duty"
+        ]
       ]
     },
     "testimony": {
       "title": "Giving a truthful account in the deposition",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer T should answer questions about alternatives and safety candidly and should refrain from calling the original design an error.",
       "grounds": "Engineer T knew of a potentially safer design and answered the questions factually. The Board found no error in the original design.",
       "warrant": "Truthful testimony distinguishes what the engineer learned after the injury from what the earlier professional standard required. The absence of a direct question does not determine whether an error occurred.",
@@ -104,11 +149,30 @@
         "Engineer_T_Truthful_Deposition_Duty"
       ],
       "analyses": [
-        "DP3",
-        "DP5"
+        "DP3"
+      ],
+      "evidence": [
+        "In the deposition, Engineer T responded factually to all questions regarding the design and the design process. Engineer T was not asked if an error had been made and did not offer an acknowledgement of a possible error.",
+        "Was it ethical for Engineer T not to acknowledge an error during the deposition? Again, using the same analysis presented above, the BER concludes that Engineer T’s design was not an “error.” Because there was no error, Engineer T was not ethically obligated to acknowledge an error during the deposition. Engineer T should respond clearly and honestly when questioned about the project, including T’s views on alternative design approaches vis-à-vis the public safety, health, and welfare, but should not characterize the work as a design error.",
+        "It was ethical for Engineer T to refrain from acknowledging an error during the deposition because there was no error.  Engineer T should respond clearly and honestly when questioned about the project, including views on alternative design approaches vis-à-vis the public safety, health, and welfare, but should not characterize the work as a design error."
+      ],
+      "related_entities": [
+        [
+          "Engineer T Error Characterization Limit",
+          "Engineer_T_Error_Characterization_Limit"
+        ],
+        [
+          "Engineer T Error Characterization Boundary",
+          "Engineer_T_Error_Characterization_Boundary"
+        ],
+        [
+          "Engineer T Truthful Testimony Duty",
+          "Engineer_T_Truthful_Testimony_Duty"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

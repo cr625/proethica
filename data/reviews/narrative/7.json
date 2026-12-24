@@ -2,7 +2,7 @@
   "case_id": "7",
   "ber": "24-2",
   "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
-  "questions_sha256": "3cc8cfd54d4c386a731cc3c74e7bc47529f31337be732c9f41d8c930e6c3dd14",
+  "questions_sha256": "505d081c04a631dd254d76ebbaeb9c390aacc65599a6bb49095741614664259e",
   "conclusion_sha256": "ac2928200d4f64b55a514ab01330121a1143dde288e9a537302dbc68e5ca085c",
   "opening": "Client W retains Engineer A, an experienced environmental engineer, to prepare a report on an emerging contaminant and design modifications to groundwater infrastructure at the same site. Engineer A has monitored the site for over a year. Engineer B, the supervisor who helped refine earlier reports, has retired.",
   "participants": [
@@ -69,7 +69,7 @@
   "arguments": {
     "permission": {
       "title": "Permission to share private information",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A needed Client W’s prior consent to share private information through this interface.",
       "grounds": "The Board treats the upload in this case as making private information from Client W public. It concludes that Engineer A lacked permission.",
       "warrant": "The client’s authority over disclosure applies when the engineer transmits the information. A later accuracy check cannot supply that consent.",
@@ -82,11 +82,25 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board’s assessment concerns the interface described in this case. It does not establish how every AI system handles data."
+      "note": "The Board’s assessment concerns the interface described in this case. It does not establish how every AI system handles data.",
+      "evidence": [
+        "Per Code section II.1.c, confidential information can only be shared with prior consent of the Client. While careful review and checking of AI-generated content was consistent for ethical use, this does not end the inquiry into Engineer A’s actions. When Engineer A uploaded Client W’s information into the AI open-source interface, this was tantamount to placing the Client’s private information in the public domain. The facts here do not indicate Engineer A obtained permission from Client W to use the private information in the public domain. Similarly, the facts do not indicate the AI-generated report included citations of pertinent documents of technical authority. Per Code section III.9, engineers are required to “give credit for engineering work to those to whom credit is due,” so Engineer A’s ethical use of the AI software would need to include appropriate citations. Absent this professional level of care, diligence, and documentation, Engineer A’s use of the AI language processing software would be less than ethical.",
+        "Engineer A's use of AI in report writing was partly ethical, and partly unethical. Engineer A was competent and did thoroughly review and verify the AI-generated content, ensuring accuracy and compliance with professional standards. However, Engineer A did not obtain client permission to disclose private information, nor did Engineer A document required technical citations. Ethical use of AI to create the report text must satisfy all pertinent requirements."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Client Data Confidentiality",
+          "Engineer_A_Client_Data_Confidentiality"
+        ],
+        [
+          "Client W Data Public Domain Exposure",
+          "Client_W_Data_Public_Domain_Exposure"
+        ]
+      ]
     },
     "verification": {
       "title": "Why the Board credited the report review",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A exercised adequate technical control over the report text. The Board’s overall finding on the report was mixed.",
       "grounds": "Engineer A had relevant expertise, checked the facts against professional sources, investigated possible copying and revised the text.",
       "warrant": "A competent engineer can take responsibility for a draft by checking its substance and exercising independent judgment over the final text. Confidentiality and credit require separate steps.",
@@ -96,13 +110,34 @@
         "Report review",
         "Engineer_A_Report_Review_Duty"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "evidence": [
+        "Fundamental Canon I.2 states that engineers “perform services only in areas of their competence” and Code section II.2.a states that engineers must “undertake assignments only when qualified by education or experience in the specific technical fields involved.” Here, Engineer A, as an experienced environmental engineer, was competent to analyze groundwater monitoring data and assess contaminant risks. Because Engineer A performed a thorough review, cross-checked key facts against professional sources, and made adjustments to the text, the final document remained under Engineer A’s direction and control, as required by Code section II.2.b, “[e]ngineers shall not affix their signatures to any plans or documents . . . not prepared under their direction and control.”",
+        "Further, the use of AI to assist with writing does not inherently constitute deception. Engineer A did not misrepresent their qualifications or technical expertise, nor did the AI-generated text contain inaccuracies. Fundamental Canon I.5 requires an Engineer to “avoid deceptive acts,” which was not violated here. Finally, Engineer A performed a thorough review and cross-checked the work on the report, much like Engineer A would have likely done if the report had been initially drafted by an engineer intern or other support staff.",
+        "Engineer A's use of AI in report writing was partly ethical, and partly unethical. Engineer A was competent and did thoroughly review and verify the AI-generated content, ensuring accuracy and compliance with professional standards. However, Engineer A did not obtain client permission to disclose private information, nor did Engineer A document required technical citations. Ethical use of AI to create the report text must satisfy all pertinent requirements."
+      ],
+      "related_entities": [
+        [
+          "Competence in AI-Assisted Environmental Work",
+          "Competence_in_AI-Assisted_Environmental_Work"
+        ],
+        [
+          "Engineer A Report Review Judgment",
+          "Engineer_A_Report_Review_Judgment"
+        ],
+        [
+          "Engineer A Report Direction Control",
+          "Engineer_A_Report_Direction_Control"
+        ],
+        [
+          "BER Case 90-6",
+          "BER_Case_90-6"
+        ]
       ]
     },
     "citations": {
       "title": "Giving credit for technical sources",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A failed to document the required technical citations.",
       "grounds": "Engineer A consulted professional literature to check facts. The Board found that the report lacked the necessary citations.",
       "warrant": "Checking accuracy establishes whether a statement is reliable. A citation identifies the technical work on which the statement relies.",
@@ -114,11 +149,25 @@
       ],
       "analyses": [
         "DP6"
+      ],
+      "evidence": [
+        "Per Code section II.1.c, confidential information can only be shared with prior consent of the Client. While careful review and checking of AI-generated content was consistent for ethical use, this does not end the inquiry into Engineer A’s actions. When Engineer A uploaded Client W’s information into the AI open-source interface, this was tantamount to placing the Client’s private information in the public domain. The facts here do not indicate Engineer A obtained permission from Client W to use the private information in the public domain. Similarly, the facts do not indicate the AI-generated report included citations of pertinent documents of technical authority. Per Code section III.9, engineers are required to “give credit for engineering work to those to whom credit is due,” so Engineer A’s ethical use of the AI software would need to include appropriate citations. Absent this professional level of care, diligence, and documentation, Engineer A’s use of the AI language processing software would be less than ethical.",
+        "Engineer A's use of AI in report writing was partly ethical, and partly unethical. Engineer A was competent and did thoroughly review and verify the AI-generated content, ensuring accuracy and compliance with professional standards. However, Engineer A did not obtain client permission to disclose private information, nor did Engineer A document required technical citations. Ethical use of AI to create the report text must satisfy all pertinent requirements."
+      ],
+      "related_entities": [
+        [
+          "Technical Authority Citation Omission",
+          "Technical_Authority_Citation_Omission"
+        ],
+        [
+          "Credit Attribution in AI Report",
+          "Credit_Attribution_in_AI_Report"
+        ]
       ]
     },
     "design": {
       "title": "Responsible charge of the design",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s use of the drafting tool unethical because Engineer A failed to maintain responsible charge over the design.",
       "grounds": "Engineer A made site adjustments after a cursory review. Dimensional errors and omissions affecting safety reached Client W.",
       "warrant": "Responsible charge requires directing the work, setting constraints and challenging proposed solutions throughout design. Reviewing finished drawings alone cannot establish that involvement.",
@@ -129,14 +178,41 @@
         "Engineer_A_Responsible_Charge_QA_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
       ],
-      "note": "The Board accepts Engineer A’s technical competence and the use of drafting tools in principle."
+      "note": "The Board accepts Engineer A’s technical competence and the use of drafting tools in principle.",
+      "evidence": [
+        "To begin, it is the BER’s view that under the facts, unlike the situation of BER Case 98-3 , Engineer A is not incompetent. The facts specifically note Engineer A has “several years of experience” and “strong technical expertise.” But the facts also note Engineer A appears to be operating in a compromised manner – namely, without the help of Engineer B – such that Engineer A relied on the AI-generated plans and specifications without proper oversight.",
+        "Code section II.2.b states that, “[e]ngineers shall not affix their signatures to any plans or documents dealing with subject matter in which they lack competence, nor to any plan or document not prepared under their direction and control.” By relying on AI-assisted tools without a comprehensive verification process of its output, Engineer A risked violating this requirement. Furthermore, failure to detect misaligned dimensions and omitted safety features further indicates that Engineer A did not exercise sufficient diligence. The errors in the AI-generated design documents could have led to regulatory noncompliance and safety hazards, conflicting with the Fundamental Canon I.1, “hold paramount the safety, health, and welfare of the public”.",
+        "Engineer A’s oversight of engineering plans was inadequate, raising ethical concerns. AI-generated technical work requires at least the same level of scrutiny as human-created work. Engineer A did not maintain responsible charge in violation of licensure law which violates Code section III.8.a. NSPE defines “Responsible Charge” in NSPE Position Statement No. 10-1778 as “being actively engaged in the engineering process, from conception to completion. Engineering decisions must be personally made by the professional engineer or by others over which the professional engineer provides supervisory direction and control authority. Reviewing drawings or documents after preparation without involvement in the design and development process does not satisfy the definition of Responsible Charge.”",
+        "The use of AI-assisted drafting tools by Engineer A was not unethical per se. However, Engineer A’s misuse of the tool, by failing to maintain Responsible Charge over the AI tool and its output before sealing the document and providing it to Client W, was unethical."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Design Review Duty",
+          "Engineer_A_Design_Review_Duty"
+        ],
+        [
+          "Cursory Review of AI Plans",
+          "Cursory_Review_of_AI_Plans"
+        ],
+        [
+          "AI Design Error Safety Hazard",
+          "AI_Design_Error_Safety_Hazard"
+        ],
+        [
+          "NSPE Position Statement No. 10-1778",
+          "NSPE_Position_Statement_No._10-1778"
+        ],
+        [
+          "BER Case 98-3",
+          "BER_Case_98-3"
+        ]
+      ]
     },
     "disclosure": {
       "title": "Telling Client W about AI use",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no general obligation to disclose AI use to Client W unless the contract required disclosure.",
       "grounds": "The software contributed substantially to both drafts. Client W noticed uneven prose and errors in the design.",
       "warrant": "Explaining a substantial contribution can help the client understand how the work was prepared. That reason for transparency does not itself create a contractual requirement.",
@@ -149,9 +225,29 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The case gives no disclosure term from the contract. The obligation to obtain permission before sharing private information remains separate."
+      "note": "The case gives no disclosure term from the contract. The obligation to obtain permission before sharing private information remains separate.",
+      "evidence": [
+        "While Engineer A reviewed the content, the lack of disclosure raises concerns about transparency. BER Case 98-3 emphasized that engineers must acknowledge significant contributions by others. AI, while not a human contributor, fundamentally shaped the report and design documents, warranting disclosure under Code section III.9, “[e]ngineers shall give credit for engineering work to those to whom credit is due, and will recognize the proprietary interests of others.”",
+        "There are currently no universal guidelines mandating AI disclosure in engineering work, but best practices suggest informing clients when AI substantially contributes to a work product. Given that Client W identified issues in the engineering design and questioned inconsistencies in the report, proactive disclosure could have prevented misunderstandings and strengthened trust.",
+        "Similar to other software used in the design or detailing process, Engineer A has no professional or ethical obligation to disclose AI use to Client W (unless such disclosure is required under Engineer A’s contract with Client W). However, at the time of the BER’s review of this case there is no universal guideline mandating AI disclosure in engineering work. Ethical principles favor transparency when AI plays a substantial role in generating work products. To uphold ethical standards, engineers integrating AI into their practice should adopt rigorous verification processes and consider disclosing AI involvement when it plays a significant role in the final product."
+      ],
+      "related_entities": [
+        [
+          "Engineer A AI Citation Duty",
+          "Engineer_A_AI_Citation_Duty"
+        ],
+        [
+          "Absent AI Disclosure Guidelines",
+          "Absent_AI_Disclosure_Guidelines"
+        ]
+      ],
+      "reservation": {
+        "passage": "While Engineer A reviewed the content, the lack of disclosure raises concerns about transparency. BER Case 98-3 emphasized that engineers must acknowledge significant contributions by others. AI, while not a human contributor, fundamentally shaped the report and design documents, warranting disclosure under Code section III.9, “[e]ngineers shall give credit for engineering work to those to whom credit is due, and will recognize the proprietary interests of others.”",
+        "text": "The discussion invokes III.9 in favor of disclosure. The conclusion distinguishes that recommendation from a requirement in the contract."
+      }
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

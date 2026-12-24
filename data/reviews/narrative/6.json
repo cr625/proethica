@@ -2,7 +2,7 @@
   "case_id": "6",
   "ber": "24-3",
   "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
-  "questions_sha256": "1bc514f594801d4cd0cac33a7ac19651c972ef2ee75b167db50ccca5988e4971",
+  "questions_sha256": "7a9fce29d31775971a1baab3b8220345fed1ecc397acfea18f6252011fe73589",
   "conclusion_sha256": "2a6911df4f890d4320ec1db3f03f75731b4405d6ad2880b4a339f4e378439cd1",
   "opening": "Engineer A has just joined City D as Assistant City Engineer. Engineer B, who owns a local civil engineering firm, suspects that the City awards all its traffic and civil engineering work to two firms without requesting qualifications. The two engineers have no prior relationship.",
   "participants": [
@@ -65,7 +65,7 @@
   "arguments": {
     "report": {
       "title": "Reporting a suspected violation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B had an ethical obligation to report the suspected violations and acted ethically in approaching Engineer A.",
       "grounds": "Engineer B believed the City had bypassed statutory requirements. Engineer A was in a position to check the records.",
       "warrant": "An engineer can have a duty to report suspected misconduct before the allegations have been verified. An official who can investigate offers a way to resolve concerns locally.",
@@ -78,11 +78,26 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board accepts this choice of recipient without making it the only proper one."
+      "note": "The Board accepts this choice of recipient without making it the only proper one.",
+      "evidence": [
+        "Turning to the first question for consideration, the facts establish that whereas City D’s hiring of Firm X complied with procurement law, City D’s two recent contract awards to Firm Z appear to have violated the procurement law. For this reason, the City D Engineer and those engineers employed by Firm Z are in violation of the procurement law, and also Code section III.8.a. Accordingly, Engineer B has an obligation, per Code section II.1.f, to report “any alleged violation of this Code,” and B has done so. Engineer B’s actions are consistent with the BER’s analysis of past cases.",
+        "It is reasonable to question whether Engineer A is “the proper authority” – e.g., is there another more appropriate group or individual B should have contacted? Resolving issues at the lowest possible level is often an effective way to solve problems. In this case, Engineer A was able to establish there were no issues with Firm X or with three of the five contracts Firm Z had with the City. Engineer A can in good faith report to Engineer B that there are no issues with Firm X and can also point out other avenues for Engineer B to raise concerns, for example, the state licensing agency or the City Attorney.",
+        "It was not only ethical for Engineer B to complain to Engineer A, it was ethically required that Engineer B report his belief that statutory obligations were not being followed."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Exclusionary Practice Recognition",
+          "Engineer_B_Exclusionary_Practice_Recognition"
+        ],
+        [
+          "BER Case 80-1",
+          "BER_Case_80-1"
+        ]
+      ]
     },
     "investigation": {
       "title": "Checking the complaint against the records",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A acted ethically in investigating the awards.",
       "grounds": "The investigation distinguished the two irregular awards from the other contracts and helped Engineer A learn the City’s procedures.",
       "warrant": "Checking the records protects the City from both unfounded accusations and continued reliance on an improper practice.",
@@ -94,13 +109,31 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "The second question asks about Engineer A’s investigation. Engineer A was made aware of potential unlawful practices, so A has an obligation to not aid or abet the unlawful practice of engineering. Engineer A also has an obligation to the City to act as a faithful agent or trustee. Reviewing contracting procedures and notifying relevant parties about potential violations of established procedures is consistent with these Code of Ethics requirements.",
+        "It was ethical for Engineer A to investigate City D’s contracting practices, both as a part of A’s own familiarization process and to follow up on Engineer B’s complaints."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Fact Gathering Diligence",
+          "Engineer_A_Fact_Gathering_Diligence"
+        ],
+        [
+          "Engineer A Aid Abet Prohibition",
+          "Engineer_A_Aid_Abet_Prohibition"
+        ],
+        [
+          "Loyalty as Faithful Agent to City D",
+          "Loyalty_as_Faithful_Agent_to_City_D"
+        ]
       ]
     },
     "awards": {
       "title": "Responsibility for the two awards",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board found that the City Engineer and the engineers employed by Firm Z violated the procurement requirements.",
-      "grounds": "The awards exceeded the threshold for competition and Council authorization. Neither step occurred.",
+      "grounds": "The City Engineer alone approved the two most recent contracts with Firm Z. Each amount required a request for qualifications and Council authorization.",
       "warrant": "Procurement rules incorporated into registration law bind licensed engineers on both sides of the transaction. Past satisfactory work supplies no exemption.",
       "backing": "NSPE Code III.8.a requires compliance with state registration laws.",
       "reference": "provisions",
@@ -108,15 +141,33 @@
         "Registration law duty of Firm Z’s engineers",
         "Firm_Z_Engineers_Registration_Law_Duty"
       ],
-      "analyses": [
-        "DP4",
-        "DP5"
+      "analyses": [],
+      "note": "The Board does not say what Firm Z’s engineers knew or specify whether they should have declined the work.",
+      "evidence": [
+        "Turning to the first question for consideration, the facts establish that whereas City D’s hiring of Firm X complied with procurement law, City D’s two recent contract awards to Firm Z appear to have violated the procurement law. For this reason, the City D Engineer and those engineers employed by Firm Z are in violation of the procurement law, and also Code section III.8.a. Accordingly, Engineer B has an obligation, per Code section II.1.f, to report “any alleged violation of this Code,” and B has done so. Engineer B’s actions are consistent with the BER’s analysis of past cases."
       ],
-      "note": "The Board does not say what Firm Z’s engineers knew or specify whether they should have declined the work."
+      "related_entities": [
+        [
+          "City Engineer QBS Compliance Duty",
+          "City_Engineer_QBS_Compliance_Duty"
+        ],
+        [
+          "City D Engineer Registration Law Duty",
+          "City_D_Engineer_Registration_Law_Duty"
+        ],
+        [
+          "Firm Z Contracts RFQ Noncompliance",
+          "Firm_Z_Contracts_RFQ_Noncompliance"
+        ],
+        [
+          "BER Case 08-8",
+          "BER_Case_08-8"
+        ]
+      ]
     },
     "response": {
       "title": "Further action after the refusal",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must take further action to address the two awards.",
       "grounds": "The City Engineer acknowledges the irregularities and plans to leave the arrangement in place.",
       "warrant": "Once the initial notification fails, serving the City’s interest in lawful procurement requires pursuing a remedy beyond that conversation.",
@@ -129,9 +180,29 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board favors verifying the facts and using City channels. It suggests consulting the City Manager or City Attorney. Engineers A and B and the City Engineer must each consider whether to report to the state licensure board."
+      "note": "The Board favors verifying the facts and using City channels. It suggests consulting the City Manager or City Attorney. Engineers A and B and the City Engineer must each consider whether to report to the state licensure board.",
+      "evidence": [
+        "The third question asks what steps must Engineer A take given the City D Engineer’s refusal to address the contract arrangement with Firm Z. The BER holds that per Code sections II.1.e, II.1.f, and III.8.a, appropriate action must be taken. Such action should proceed advisedly, carefully, and sensitively, with a view to complying with the law and Code sections I.4, I.6, III.6, III.7, while simultaneously promoting the interests of all stakeholders to the extent possible.",
+        "Ideally, Engineer A should proceed within the City’s approved channels of communication. Engineer D’s authority should be respected, and all facts must be carefully checked and verified. It may be prudent to solicit input from other stakeholders such as the City Manager, the City Attorney, and other engineers who are knowledgeable of the situation. It is in City D’s interest – legally, ethically, and politically – to procure its consultant services in accordance with the laws of the state where its engineers are licensed. Within this context, Engineer A will hopefully be able to influence responsible parties to follow a legal, ethical, and mutually acceptable solution. Engineer A, Engineer B, and City D’s Engineer must also consider any obligations they may have to report to the state licensure board.",
+        "Since the City D Engineer indicated they have no plans to change the contract arrangement with Firm Z, Engineer A is obligated to take appropriate action."
+      ],
+      "related_entities": [
+        [
+          "City Engineer Refusal Firm Z Contracts",
+          "City_Engineer_Refusal_Firm_Z_Contracts"
+        ],
+        [
+          "Engineer A Licensure Board Reporting Consideration",
+          "Engineer_A_Licensure_Board_Reporting_Consideration"
+        ],
+        [
+          "Engineer A Stakeholder Consultation",
+          "Engineer_A_Stakeholder_Consultation"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

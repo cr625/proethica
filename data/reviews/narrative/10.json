@@ -2,7 +2,7 @@
   "case_id": "10",
   "ber": "23-3",
   "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
-  "questions_sha256": "32c2c4ee75d79fb21efb26d048aa8853cc1f743ebd276583d3941d84dcd5d7fd",
+  "questions_sha256": "c380f7b578c7f0775e3d5f2066fd01a9a9d520b2d20f0cfa480cf805627d290b",
   "conclusion_sha256": "32227c6682ea76433cce53f9881a18250ec2e25bd00428df05224b58a24c34b1",
   "opening": "As City Engineer in a growing municipality, Engineer D works with engineering firms and contractors on contract negotiations, awards and major project issues. Firm AE&R has completed many City projects during Engineer D’s tenure.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "employment": {
       "title": "Accepting the position",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer D could ethically accept employment with AE&R on the facts given.",
       "grounds": "The City imposes no contractual waiting period. The Board assumes no improper inducement because the facts give no indication of one.",
       "warrant": "The freedom to change employers extends to a former employer’s consultants when the transition itself violates no applicable restriction. A specific assignment may still create a conflict.",
@@ -58,11 +58,34 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "We now turn to the present case, the situation of Engineer D who resigned the position as City Engineer in a mid-sized municipality, and shortly thereafter accepted the position of “associate” at Firm AE&R, a consultant with whom Engineer D would have regularly interacted during tenure with the City. The facts of the case specifically note Engineer A's employment contract with the City did not include a revolving door prohibition such as Engineer P faced in Case 15-8. Thus, on the face of the matter, it would seem there is no legal barrier to Engineer A accepting employment with Firm AE&R. Case 58-1 and other cases since then support the engineer’s right of employment. But that does not mean such employment would exempt Engineer A from the ethical requirements and obligations of the NSPE Code of Ethics.",
+        "What are some of these ethical requirements and obligations? Among the most obvious are Code Sections II.4.c and III.6 which prohibit engineers from advancing their professional careers by any improper or questionable method. Likewise, Code Section II.5.b would prohibit the principals of Firm AE&R from inducing Engineer A to join the firm as a way of influencing the awarding of city contracts for improper reasons not related to Engineer A’s qualifications and experience.  The facts of the case are silent on these matters, and the Board takes this to mean no violation occurred.",
+        "Inasmuch as no “revolving door” contractual (i.e., legal) prohibition exists to private employment, it would be ethical for Engineer D to accept employment with firm AE&R.  This finding is consistent with a long history of NSPE cases; engineers are free to move and work where they would like."
+      ],
+      "related_entities": [
+        [
+          "Absent Revolving Door Provisions",
+          "Absent_Revolving_Door_Provisions"
+        ],
+        [
+          "Firm AE&R Principals Inducement Prohibition",
+          "Firm_AER_Principals_Inducement_Prohibition"
+        ],
+        [
+          "BER Case 58-1",
+          "BER_Case_58-1"
+        ],
+        [
+          "BER Case 15-8",
+          "BER_Case_15-8"
+        ]
       ]
     },
     "participation": {
       "title": "When disclosure and consent may suffice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer D’s immediate involvement depends on the assignment. Disclosure and consent may permit work on an ongoing project or negotiation of a change order.",
       "grounds": "Engineer D previously participated in City awards and project reviews. The new firm plans to pursue City contracts.",
       "warrant": "The City needs enough information to assess divided loyalties, fairness and procurement requirements. Its considered consent can resolve some conflicts, but acceptance is never automatic.",
@@ -75,11 +98,38 @@
       "analyses": [
         "DP2"
       ],
-      "rebuttal": "If a solicitation raises concerns about undue influence that disclosure cannot resolve, the Board suggests voluntarily stepping aside for an agreed period. One year is an example."
+      "rebuttal": "If a solicitation raises concerns about undue influence that disclosure cannot resolve, the Board suggests voluntarily stepping aside for an agreed period. One year is an example.",
+      "evidence": [
+        "Though revolving door prohibitions are not specifically in effect, the spirit of such provisions can guide multiple aspects of Engineer D’s employment activities. For example, the BER believes Engineer D’s prior responsibilities with the City for projects currently under contract by D’s new employer would raise concerns about objectivity and fairness if Firm AE&R directly placed Engineer D in responsible charge of those projects as a consultant. In this situation, disclosure by Engineer D and acceptance by the City may cure the matter. Alternatively, Engineer D can follow the recommendations in Case 14-8 and remain isolated from former projects until those contracts lapse.",
+        "Past BER cases affirm that full disclosure by the engineer (i.e., Engineer D) coupled with careful and thoughtful acceptance by the client (i.e., the City) can be sufficient to cure “known or potential conflicts of interest that could influence or appear to influence the engineer’s judgment or the quality of their services” (II.4.a). In evaluating disclosed information, important factors include avoiding divided interests by the engineer, advancing the best interests of the client, and complying with procurement requirements. While approval through disclosure is not automatic, ample precedent has shown that within many contexts the parties directly involved are in the best position to serve the public interest by providing the most competent engineering services available.",
+        "As to whether it would be ethical for Engineer D to be immediately, directly involved with AE&R's projects with the City, the answer is mixed as multiple considerations and details will affect the outcome. For example, participation in ongoing projects for which Engineer D has particular specialized knowledge may be ethical with disclosure and consent. Likewise, situations such as negotiating change orders (potential conflict of interest) might also be cured by disclosure and consent. However, for complex situations (e.g., perception of influence relative to solicitation of a contract) or prohibitive situations (e.g., divulging confidential information) a voluntary embargo by Engineer D for a specified period of time may be efficacious. In positive ways, such practices facilitate conduct which is honorable, responsible, ethical and lawful so as to enhance the honor, reputation and usefulness of the engineering profession."
+      ],
+      "related_entities": [
+        [
+          "Prior Project Responsible Charge Conflict",
+          "Prior_Project_Responsible_Charge_Conflict"
+        ],
+        [
+          "Conflict Disclosure Cure Engineer D",
+          "Conflict_Disclosure_Cure_Engineer_D"
+        ],
+        [
+          "Engineer D Insider Advantage Trading Limit",
+          "Engineer_D_Insider_Advantage_Trading_Limit"
+        ],
+        [
+          "BER Case 14-8",
+          "BER_Case_14-8"
+        ]
+      ],
+      "reservation": {
+        "passage": "What about marginal situations, or conditions where a known or potential conflict would be prohibitive or too complex to set aside? Here, as was done in Case 15-8, an embargo or \"cooling off\" period, often one-year duration, can ameliorate such concerns. That is, as appropriate and prudent, Engineer D could voluntarily abstain from participation in procurement matters before the City, or before any other agency for which the City is or was the approving authority, for an agreed period of say, one year after she leaves the public job.",
+        "text": "The Board suggests a voluntary pause in procurement matters when a conflict would be difficult to resolve. One year is an example."
+      }
     },
     "confidentiality": {
       "title": "Protecting information after leaving public service",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer D must continue to protect the City’s confidential information.",
       "grounds": "The change of employers brings Engineer D’s knowledge of City business into a new professional setting.",
       "warrant": "An engineer entrusted with confidential information remains accountable for its use after leaving a public position. The passage of a waiting period alone supplies no consent to disclose it.",
@@ -90,12 +140,24 @@
         "Engineer_D_Post-Employment_Confidentiality"
       ],
       "analyses": [],
-      "note": "The case describes no actual disclosure of confidential information."
+      "note": "The case describes no actual disclosure of confidential information.",
+      "evidence": [
+        "Confidentiality is another ethical obligation that continues after one severs employment (Code Section III.4). Engineer D should not use or disclose confidential information acquired during the course of or by reason of duties or employment with the City. That is, Engineer D should not be allowed to breach confidentiality for personal gain.",
+        "As to whether it would be ethical for Engineer D to be immediately, directly involved with AE&R's projects with the City, the answer is mixed as multiple considerations and details will affect the outcome. For example, participation in ongoing projects for which Engineer D has particular specialized knowledge may be ethical with disclosure and consent. Likewise, situations such as negotiating change orders (potential conflict of interest) might also be cured by disclosure and consent. However, for complex situations (e.g., perception of influence relative to solicitation of a contract) or prohibitive situations (e.g., divulging confidential information) a voluntary embargo by Engineer D for a specified period of time may be efficacious. In positive ways, such practices facilitate conduct which is honorable, responsible, ethical and lawful so as to enhance the honor, reputation and usefulness of the engineering profession."
+      ],
+      "related_entities": [
+        [
+          "Engineer D Confidential Information Use Bar",
+          "Engineer_D_Confidential_Information_Use_Bar"
+        ],
+        [
+          "Post-Employment Confidentiality Engineer D",
+          "Post-Employment_Confidentiality_Engineer_D"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether the City should add a waiting period to its employment contracts.",
-    "DP4": "Whether AE&R should have delayed announcing the appointment."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

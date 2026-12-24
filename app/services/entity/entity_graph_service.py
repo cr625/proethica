@@ -13,6 +13,7 @@ import logging
 import re
 import uuid
 from datetime import datetime
+from itertools import chain
 from typing import Dict, List, Tuple
 
 from app.models import Document, TemporaryRDFStorage, ExtractionPrompt, db
@@ -76,19 +77,23 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     Raises FileNotFoundError when the case has no committed TTL (caller treats
     that as the uncommitted-case state and keeps JSON-derived edges only).
     """
-    from rdflib import RDF, RDFS, URIRef
+    from rdflib import RDF, RDFS, SKOS, URIRef
     from app.services.entity.committed_case_graph import load_case_graph
     g = load_case_graph(case_id)
 
     core_agent = URIRef("http://proethica.org/ontology/core#Agent")
+    # PublicInterest is a subclass of Agent. The case graph may assert
+    # only that narrower type for the party owed a duty of protection.
+    public = URIRef("http://proethica.org/ontology/intermediate#PublicInterest")
     existing_uris = {n.get('entity_uri') for n in nodes}
-    for s in g.subjects(RDF.type, core_agent):
+    for s in chain(g.subjects(RDF.type, core_agent), g.subjects(RDF.type, public)):
+        if str(s) in existing_uris:
+            continue
+        existing_uris.add(str(s))
+        definition = g.value(s, SKOS.definition) if (s, RDF.type, public) in g else None
         lbl = g.value(s, RDFS.label)
         label = str(lbl) if lbl else str(s).rsplit('#', 1)[-1].replace('_', ' ')
         key = label.lower()
-        # A party and the role it holds may have identical display names.
-        if str(s) in existing_uris:
-            continue
         node_id = f"agent_{str(s).rsplit('#', 1)[-1]}"
         nodes.append({
             'id': node_id,
@@ -96,7 +101,7 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
             'type': 'agents',
             'entity_type': 'Agent',
             'label': label,
-            'definition': 'Case party (committed graph)',
+            'definition': str(definition) if definition else 'Case party (committed graph)',
             'pass': 1,
             'section': 'committed',
             'color': '#f59e0b',

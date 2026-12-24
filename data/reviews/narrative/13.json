@@ -2,7 +2,7 @@
   "case_id": "13",
   "ber": "22-10",
   "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
-  "questions_sha256": "0a39dcacbe5e2b4c22eb5742f59a8970bbcf181c0cb71ee36e443f5432f5436e",
+  "questions_sha256": "5ea9028c01c24bd920ca2f8d26a17cb9c9ee85cce171f5e70356a0c5c46d6d8e",
   "conclusion_sha256": "119eadc1b59bb015de5881f2a030fd59a4fa4c553fc5b6d39e81f8b241ffafbe",
   "opening": "Engineer Jaylani is a principal at Cutting Edge Engineering. The firm has a contract for mechanical, electrical and plumbing work at a new resort in the semi-arid southwestern United States. The golf course will need irrigation.",
   "participants": [
@@ -59,7 +59,7 @@
   "arguments": {
     "acceptance": {
       "title": "Accepting the irrigation work",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer Jaylani could ethically accept the design task.",
       "grounds": "The landscape architect specified the system. The Board inferred that no local rule prevented its installation.",
       "warrant": "Encouraging engineers to promote sustainability leaves the client room to choose among permissible designs. The choice of a traditional system alone establishes no ethical violation.",
@@ -71,11 +71,30 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Turning to the present case, the project’s landscape architect specified installing an irrigation system and Cutting Edge accepted work with that specification in mind. Further, Engineer Intern Wasser was assigned a design task to include provisions for a “traditional” irrigation system. Cutting Edge (and Wasser) should follow through with the task they agreed to perform.",
+        "Based on the facts of the case, the community has no zoning rules, building code provisions, or other restrictions to prevent installation of an irrigation system. For this reason, the BER infers that Cutting Edge providing provisions for a traditional lawn sprinkler system would be technically and legally permissible, and not unethical. Specific to sustainability principles, such a project would lie within the space of “client choice,” similar to how a client might choose (or not) to design and construct its project per green building options that result in LEED certification. This interpretation is fully consistent with NSPE Code Section III.2.d where engineers are encouraged to adhere to the principles of sustainable development. The facts do not support an engineer’s required adherence to a supreme sustainable development ethic.",
+        "It was ethical for Engineer Jaylani to accept the irrigation system design task."
+      ],
+      "related_entities": [
+        [
+          "No Irrigation Restrictions in Community",
+          "No_Irrigation_Restrictions_in_Community"
+        ],
+        [
+          "Encouraged Not Required Sustainability Adherence",
+          "Encouraged_Not_Required_Sustainability_Adherence"
+        ],
+        [
+          "Cutting Edge Faithful Agent Duty",
+          "Cutting_Edge_Faithful_Agent_Duty"
+        ]
       ]
     },
     "refusal": {
       "title": "Wasser’s grounds for dissent",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board regarded Wasser’s refusal as ethically permissible on grounds of personal conviction, though extreme.",
       "grounds": "Wasser cited a study about groundwater depletion and explained the objection to Jaylani in writing.",
       "warrant": "An engineer may dissent on principle even when the assignment is ethically permissible. The evidence gave Wasser a reason to object without establishing a duty to refuse.",
@@ -88,11 +107,33 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board thought the refusal likely cost Wasser the job. The facts record no dismissal."
+      "note": "The Board thought the refusal likely cost Wasser the job. The facts record no dismissal.",
+      "evidence": [
+        "What about Engineer Intern Wasser’s refusal to perform the irrigation system design task? Wasser has an ethical obligation to act as a faithful agent to his employer, while simultaneously upholding the Code’s ethical encouragement to adhere to sustainability principles. Previous discussion showed that the Code of Ethics provision to act as a faithful agent is mandatory (engineer shall act …), but adherence to sustainable development is “encouraged.” As a matter of personal conviction, Wasser can dissent and not perform the task (i.e., dissent is ethically permissible), but if Cutting Edge’s position does not align with Wasser’s view, this would create significant career issues for Wasser. Further, as noted above, broader social, economic and political considerations relative to sustainable development indicate that design and construction of a traditional lawn irrigation system is not unethical, so refusal to perform the design cannot be viewed as ethically obligatory.",
+        "As a matter of personal conviction, it was ethically permissible, but extreme, for Engineer Intern Wasser to refuse the task of design development for the proposed irrigation system. Performing the design task would not have been manifestly unethical, and refusal likely cost Wasser his job."
+      ],
+      "related_entities": [
+        [
+          "Water Table Depletion Risk",
+          "Water_Table_Depletion_Risk"
+        ],
+        [
+          "Wasser Faithful Agent Duty",
+          "Wasser_Faithful_Agent_Duty"
+        ],
+        [
+          "Wasser Career Jeopardy From Dissent",
+          "Wasser_Career_Jeopardy_From_Dissent"
+        ],
+        [
+          "UN Sustainable Development Goals",
+          "UN_Sustainable_Development_Goals"
+        ]
+      ]
     },
     "alternatives": {
       "title": "Serving the client through alternatives",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board recommends offering the client sustainable alternatives to traditional irrigation.",
       "grounds": "The water study gives the firm a specific concern to address. The Board suggests exploring rainwater harvesting and reuse.",
       "warrant": "Comparing feasible alternatives gives the client a way to consider water conservation while the firm carries out its assignment.",
@@ -105,11 +146,37 @@
       "analyses": [
         "DP4"
       ],
-      "qualifier": "If the client insists on a lawful traditional system, the discussion says the firm and Wasser should complete the assigned work."
+      "qualifier": "If the client insists on a lawful traditional system, the discussion says the firm and Wasser should complete the assigned work.",
+      "evidence": [
+        "But is a traditional lawn irrigation system the “best” solution for this project? Can sustainability principles improve the project and enhance outcomes? The Board believes Engineer Intern Wasser could be in a unique position to meaningfully serve the client – and his company. By introducing and offering sustainable alternatives to a traditional lawn irrigation system, Wasser and Cutting Edge can harmonize code provisions I.4 and III.2.d. One approach might be “green” options that intelligently and cost-effectively achieve sustainability goals through such tools as natural resource conservation, integrated water management, and stormwater management. Perhaps the project is a suitable candidate for rainwater harvesting and reuse? The point is, given Wasser’s education, knowledge and passionate beliefs about sustainable development, he seems more likely to fulfill his ethical obligations and aspirations – not by refusing the task, but by performing the task with technical expertise, mature leadership and dedicated service to the client’s needs. Cutting Edge and Wasser can act as faithful trustees by sharing with the client sustainable options for irrigation. Should the client refuse and insist upon the traditional irrigation system – which is not illegal, Cutting Edge and Wasser must act as the client’s agent and complete the task they accepted and were assigned.",
+        "As was noted, engineers shall act for each employer or client as faithful agents or trustees, but are encouraged to adhere to the principles of sustainable devopment. It is not enough to simply look at the situation and conclude an engineer’s obligation to the client/ employer takes precedence over the sustainable development principles. This case helps to illustrate that endeavoring to integrate all code of ethics provisions when developing a solution is critical. Suggesting sustainable options for an irrigation system as a means to resolving the ethical tension presented in this case is a path the BER endorses. Furthermore, suggesting sustainable options will inform the client; refusing to perform the task, or quitting, will not.",
+        "Under the facts, traditional lawn irrigation system design is an ethical expression of engineering work. In awareness of sustainability principles, Engineer Jaylani’s firm is in a position to better serve its clients and the public by introducing and offering “green” irrigation alternatives."
+      ],
+      "related_entities": [
+        [
+          "Cutting Edge Contract Follow-Through Duty",
+          "Cutting_Edge_Contract_Follow-Through_Duty"
+        ],
+        [
+          "Wasser Sustainable Options Advisory",
+          "Wasser_Sustainable_Options_Advisory"
+        ],
+        [
+          "Cutting Edge Sustainable Options Advisory",
+          "Cutting_Edge_Sustainable_Options_Advisory"
+        ],
+        [
+          "Integrating Code Provisions in Resolution",
+          "Integrating_Code_Provisions_in_Resolution"
+        ]
+      ],
+      "reservation": {
+        "passage": "Should the client refuse and insist upon the traditional irrigation system – which is not illegal, Cutting Edge and Wasser must act as the client’s agent and complete the task they accepted and were assigned.",
+        "text": "If the client insisted on a lawful traditional system, the Board expected both the firm and Wasser to complete the assignment. The facts give no client response."
+      }
     }
   },
-  "open_issues": {
-    "DP3": "How the firm should review Wasser’s memorandum internally."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

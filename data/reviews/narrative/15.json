@@ -2,7 +2,7 @@
   "case_id": "15",
   "ber": "22-8",
   "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
-  "questions_sha256": "0f5330104e92a5f3ea53a70b8daa81197e9062b1267fff7c057fb1740cf52b72",
+  "questions_sha256": "6af33fcd8eafa54bc43223c93cc71f2ed63f00feb43cbc2fbcda6d176d6d9355",
   "conclusion_sha256": "eb2d176187826e9a31532c159cfe9929ed7b21b1661026b3e8af96083d6e15b7",
   "opening": "An owner plans two mirror-image towers two years apart. During construction of the first tower, several significant errors come to light in the work of Engineer A. The owner retains Engineer B to review the plans and design for the second tower.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "notice": {
       "title": "Who must know about the review",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B must know that Engineer A has received notice or that Engineer A’s connection with the project has ended.",
       "grounds": "Both engineers are working for the same owner. The owner initially requested secrecy and later agreed to give notice.",
       "warrant": "An engineer who remains connected to the work must know of the review. A promise of future notice alone gives the reviewer no assurance that the designer knows.",
@@ -59,11 +59,29 @@
       "analyses": [
         "DP1"
       ],
-      "note": "Engineer B need not give notice personally."
+      "note": "Engineer B need not give notice personally.",
+      "evidence": [
+        "In the present case, Professional Obligation III.7.a. is very clear: “Engineers in private practice shall not review the work of another engineer for the same client, except with the knowledge of such engineer, or unless the connection of such engineer with the work has been terminated.” Accordingly, Engineer B was completely correct in declining an assignment to conduct a peer review of Engineer A’s work subject to an instruction not to disclose the peer review to Engineer A. Owner reluctantly agreed to advise Engineer A of the planned peer review. [93-3 discussed a situation in which the Owner refused to advise the engineer of the planned peer review.] While Professional Obligation III.7.a. does not require the consent of the engineer whose work is being reviewed, it will likely be a fruitless exercise to attempt to conduct a peer review without Engineer A’s cooperation.) If Engineer A refused to consent and cooperate, Owner would be then face with three options: to move forward with the peer review conducted under difficult and limiting circumstances, to move forward without the peer review . . . or to move forward without Engineer A.",
+        "Engineer B is ethically required to make certain that Engineer A is advised of the planned peer review. It is not necessary for Engineer B to provide that notice personally, but Engineer B must know either that Engineer A has been advised or that Engineer A has been terminated from the project."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Review Awareness",
+          "Engineer_A_Review_Awareness"
+        ],
+        [
+          "Engineer B Covert Peer Review Prohibition",
+          "Engineer_B_Covert_Peer_Review_Prohibition"
+        ],
+        [
+          "93-3",
+          "93-3"
+        ]
+      ]
     },
     "consent": {
       "title": "Whether the designer can veto the review",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Neither the owner nor Engineer B needs Engineer A’s consent.",
       "grounds": "Engineer A learned of the review and withheld consent.",
       "warrant": "Knowledge and approval are distinct. The designer can know about a review while disagreeing with it.",
@@ -75,12 +93,26 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "In the present case, Professional Obligation III.7.a. is very clear: “Engineers in private practice shall not review the work of another engineer for the same client, except with the knowledge of such engineer, or unless the connection of such engineer with the work has been terminated.” Accordingly, Engineer B was completely correct in declining an assignment to conduct a peer review of Engineer A’s work subject to an instruction not to disclose the peer review to Engineer A. Owner reluctantly agreed to advise Engineer A of the planned peer review. [93-3 discussed a situation in which the Owner refused to advise the engineer of the planned peer review.] While Professional Obligation III.7.a. does not require the consent of the engineer whose work is being reviewed, it will likely be a fruitless exercise to attempt to conduct a peer review without Engineer A’s cooperation.) If Engineer A refused to consent and cooperate, Owner would be then face with three options: to move forward with the peer review conducted under difficult and limiting circumstances, to move forward without the peer review . . . or to move forward without Engineer A.",
+        "Owner and Engineer B are not required to obtain Engineer A’s consent to the peer review, merely to assure that Engineer A has been informed of the peer review. Especially in the face of known design defects in the first tower, Engineer A may not ethically object to the peer review."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Refused Consent",
+          "Engineer_A_Refused_Consent"
+        ],
+        [
+          "Peer Review Cooperation Dependency",
+          "Peer_Review_Cooperation_Dependency"
+        ]
       ]
     },
     "cooperation": {
       "title": "Why cooperation matters",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found that refusing to cooperate with Engineer B would be unethical.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board said A could not ethically object to the review and should cooperate fully with B.",
       "grounds": "Significant errors emerged in the first tower. The second tower mirrors the first.",
       "warrant": "Participation gives the original designer a chance to explain the design and help identify any errors before construction. The known defects make that opportunity particularly important for public safety.",
       "backing": "The Board applies the duties to protect the public, serve the client and acknowledge errors under I.1, I.4 and III.1.a.",
@@ -91,12 +123,32 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Under the facts, the Board concludes that it would be unethical for Engineer A to fail to cooperate. Engineers must take responsibility for their actions, must acknowledge their errors, must act in the best interests of their clients, and must at all times hold paramount the health, welfare, and safety of the public. Each of those requirements strongly indicates that Engineer A should participate fully and cooperatively in Engineer B’s peer review. The known design defects in the first tower simply makes each of those requirements more urgent.",
+        "Owner and Engineer B are not required to obtain Engineer A’s consent to the peer review, merely to assure that Engineer A has been informed of the peer review. Especially in the face of known design defects in the first tower, Engineer A may not ethically object to the peer review."
+      ],
+      "related_entities": [
+        [
+          "Defective Tower Design Plans",
+          "Defective_Tower_Design_Plans"
+        ],
+        [
+          "Engineer A Error Acknowledgment Duty",
+          "Engineer_A_Error_Acknowledgment_Duty"
+        ],
+        [
+          "Engineer A Client Best Interest Duty",
+          "Engineer_A_Client_Best_Interest_Duty"
+        ],
+        [
+          "Engineer A Public Safety Duty",
+          "Engineer_A_Public_Safety_Duty"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should conduct a separate check before Engineer B finishes the review.",
-    "DP5": "Who should receive any findings from the review."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

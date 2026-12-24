@@ -2,7 +2,7 @@
   "case_id": "8",
   "ber": "24-1",
   "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
-  "questions_sha256": "04e7b01ca64eb4e3f658879ae4f1074fe41c5cc9259a4058b7bb4c40424abc1a",
+  "questions_sha256": "c2be4bd1441bda7891b476c7732e6421ef41d4b814a044cbc7c5147287a2d99a",
   "conclusion_sha256": "dc6b9e8c47c90f2027bdada84ae469507f3cfc83127e18d2e36b713193e3b26a",
   "opening": "Client X hires Engineer L to design a stormwater management system for a large residential and commercial development. A nearby community relies on the watershed for drinking water. Engineer L’s assignment includes protecting that water source from runoff.",
   "participants": [
@@ -54,7 +54,7 @@
   "arguments": {
     "suspension": {
       "title": "What Engineer L knew at suspension",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer L could ethically stop work without first raising the preliminary concern.",
       "grounds": "The client requested a suspension in good faith before Engineer L had enough information to assess the risk.",
       "warrant": "An engineer can honor a client’s request to stop when the engineer has no evidence of a risk that requires action. Here, the preliminary concern lacked a factual basis sufficient to require disclosure.",
@@ -67,11 +67,33 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board says disclosure at that point might still have been prudent."
+      "note": "The Board says disclosure at that point might still have been prudent.",
+      "evidence": [
+        "In contrast to these prior cases, the present case states that Engineer L is concerned about increased risk over time, but has not developed their work to a point where they can assess risks of potential stormwater runoff resulting from the new development. Thus, Engineer L’s “concern” does not rise to the technical or moral level of “fact,” and per Code section II.3.b, engineers may express publicly technical opinions that are founded upon knowledge of the facts. Beyond the fact limitation, under Fundamental Canon I.4, Engineer L has an affirmative obligation to act as the client’s faithful agent or trustee. When asked in good faith to stop the design work, in the absence of facts to the contrary, there is no reason for Engineer L not to respect the client’s request. The BER’s view is that, while it might be prudent for Engineer L to inform Client X of their concerns, such disclosure is not required under the Code.",
+        "It was not unethical for Engineer L to cease work when requested by Client X, without voicing concern about unquantified increased risk. Later, Engineer L did comply with Code provisions that require engineers to notify their employers or clients if a project will not be successful."
+      ],
+      "related_entities": [
+        [
+          "Unquantified Runoff Risk Awareness",
+          "Unquantified_Runoff_Risk_Awareness"
+        ],
+        [
+          "Loyalty to Client X",
+          "Loyalty_to_Client_X"
+        ],
+        [
+          "BER Case 07-6",
+          "BER_Case_07-6"
+        ]
+      ],
+      "reservation": {
+        "passage": "In contrast to these prior cases, the present case states that Engineer L is concerned about increased risk over time, but has not developed their work to a point where they can assess risks of potential stormwater runoff resulting from the new development. Thus, Engineer L’s “concern” does not rise to the technical or moral level of “fact,” and per Code section II.3.b, engineers may express publicly technical opinions that are founded upon knowledge of the facts. Beyond the fact limitation, under Fundamental Canon I.4, Engineer L has an affirmative obligation to act as the client’s faithful agent or trustee. When asked in good faith to stop the design work, in the absence of facts to the contrary, there is no reason for Engineer L not to respect the client’s request. The BER’s view is that, while it might be prudent for Engineer L to inform Client X of their concerns, such disclosure is not required under the Code.",
+        "text": "The Board regarded an early warning as potentially prudent. L had yet to assess the risk."
+      }
     },
     "warning": {
       "title": "Why the later warning mattered",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer L fulfilled the duty to advise Client X of the risk after the additional studies.",
       "grounds": "The studies identified a risk to the community’s water supply. Engineer L communicated that risk and recommended protective measures.",
       "warrant": "Protection of the water supply was part of the project’s purpose. Evidence that the design could fail in that respect mattered to the client’s decision even before a formal report.",
@@ -82,11 +104,34 @@
         "Engineer_L_Unsuccessful_Project_Advisory_Duty"
       ],
       "analyses": [],
-      "note": "The facts describe a qualitative estimate. The conclusion uses the term “quantified.” The opinion gives no numerical estimate."
+      "note": "The facts describe a qualitative estimate. The conclusion uses the term “quantified.” The opinion gives no numerical estimate.",
+      "evidence": [
+        "Turning to the second part of the case, Engineer L is later asked to resume design, and during this phase of the project, additional studies identify a potential risk that heavy rainfall could lead to stormwater runoff from the development reaching the nearby watershed. Although it does not appear Engineer L has completed a professional report per se, Engineer L’s identification of runoff risk is now “fact.” Consistent with Code sections I.4, II.3.a, II.3.b, III.1.b, and III.3.a, Engineer L notified Client X of this risk.",
+        "BER Case 84-5 noted that, “section III.1.b. clearly requires the engineer to inform a client when the engineer believes that a project will not be successful. The term ‘successful’ includes not merely the structural and economic success of a project but also the success of the project from a safety standpoint. It is clear from the facts that Engineer A did notify the client of the need to hire a full-time, on-site project representative for the construction phase of the project. Therefore, Engineer A did act in accordance with Code section III.1.b.”",
+        "It was not unethical for Engineer L to cease work when requested by Client X, without voicing concern about unquantified increased risk. Later, Engineer L did comply with Code provisions that require engineers to notify their employers or clients if a project will not be successful."
+      ],
+      "related_entities": [
+        [
+          "Confirmed Runoff Risk Finding",
+          "Confirmed_Runoff_Risk_Finding"
+        ],
+        [
+          "Engineer L Risk Assessment",
+          "Engineer_L_Risk_Assessment"
+        ],
+        [
+          "Engineer L Risk Disclosure Duty",
+          "Engineer_L_Risk_Disclosure_Duty"
+        ],
+        [
+          "Transparency of Risk to Client",
+          "Transparency_of_Risk_to_Client"
+        ]
+      ]
     },
     "continuation": {
       "title": "Why warning the client was insufficient",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer L could not ethically continue while Client X refused the protective measures.",
       "grounds": "Client X knew of the identified risk to drinking water and wanted to defer safeguards for financial reasons.",
       "warrant": "Continuing on those terms would give the client’s budget priority over the public’s water supply. Giving notice fulfills the advisory duty but leaves the public welfare obligation in force.",
@@ -98,11 +143,33 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "The problematic behavior in BER Case 84-5 was that, when cost concerns were raised by the client, Engineer A “abandoned the ethical duty [to the public] and proceeded to work on the project.” The BER, in discussing BER Case 84-5,felt that “Engineer A acted in a manner that suggests the primary obligation was not the public, but the client’s economic concerns. For that reason, Engineer A was in violation of Code section II.1.a.” We note a direct parallel between the 1984 case and the facts under consideration.",
+        "In summary, consistent with BER case precedent and the facts of the instant case, Engineer L cannot ethically acquiesce to Client X’s insistence to continue work on the project when Client X refuses to invest in the protective measures identified by Engineer L.",
+        "It would not be ethical for Engineer L to continue working on Client X’s project when Client X refuses to invest in the protective measures identified by Engineer L. Continuing to work on the project after concerns about runoff were quantified would in effect mean Engineer L was placing the clients’ financial interest above the engineer’s paramount obligation to the public health, safety, and welfare. This, the engineer cannot ethically do."
+      ],
+      "related_entities": [
+        [
+          "Engineer L Acquiescence Prohibition",
+          "Engineer_L_Acquiescence_Prohibition"
+        ],
+        [
+          "Public Welfare in Stormwater Design",
+          "Public_Welfare_in_Stormwater_Design"
+        ],
+        [
+          "BER Case 84-5",
+          "BER_Case_84-5"
+        ],
+        [
+          "Community Affected Public",
+          "Community_Affected_Public"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP5": "Whether Engineer L had a duty to monitor the watershed during the suspension."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

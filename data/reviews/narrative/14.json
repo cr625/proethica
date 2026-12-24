@@ -47,7 +47,7 @@
   "arguments": {
     "scope": {
       "title": "The missing alternatives",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should have covered all four available methods or referred the Administrator to sources that did.",
       "grounds": "The memorandum omitted two approved methods, including one under which Engineer A could provide services.",
       "warrant": "An administrator who receives a shortlist without the basis for excluding the other methods cannot assess whether the recommendation reflects the project requirements.",
@@ -59,11 +59,33 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Under the proposed funding source, there are four approved project delivery methods: Design-Bid-Build, Construction-Management-at-Risk, Fixed-Price-Design-Build, and Progressive-Design-Build. Additionally, if Construction Manager at Risk is selected by the owner, City B, the funding agency requires the Construction Manager at Risk firm and the Engineer of Record be two distinct entities.",
+        "It was unethical for Engineer A to leave out relevant and pertinent information from the analysis/ recommendation. Engineer A should have included evaluation of all available delivery methods rather than including only two, including one that A’s firm could provide. Engineer A could also have referred City Administrator to 3rd-party resources."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Summary Memo",
+          "Engineer_A_Summary_Memo"
+        ],
+        [
+          "City B Approved Delivery Methods Limit",
+          "City_B_Approved_Delivery_Methods_Limit"
+        ],
+        [
+          "BER Case 95-5",
+          "BER_Case_95-5"
+        ],
+        [
+          "BER Case 99-8",
+          "BER_Case_99-8"
+        ]
       ]
     },
     "services": {
       "title": "Responding without donating engineering services",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board saw two acceptable responses to the informal request. Engineer A could refer the Administrator to complete resources or compile a full comparison from properly credited sources.",
       "grounds": "Engineer A had no City contract and supplied a partial professional evaluation that favored a method the firm could deliver.",
       "warrant": "Sharing existing information can answer the request without offering engineering services of value in pursuit of work. The Board criticized the free service as well as the incomplete advice.",
@@ -76,14 +98,31 @@
       "analyses": [
         "DP4"
       ],
-      "note": "The Board could not establish whether the Administrator knowingly sought a donation of services."
+      "note": "The Board could not establish whether the Administrator knowingly sought a donation of services.",
+      "evidence": [
+        "In the present case, City Administrator solicited services from Engineer A. It is not clear whether City Administrator knowingly solicited a donation of services. Engineer A had several options. Engineer A could have referred City Administrator to resources (whether library, free, or subscription) that provided complete analyses of the various methodologies. That would be a completely ethical informal response to an informal solicitation, involving no provision of engineering services. Alternatively, Engineer A could have provided a complete analysis of the four methodologies, with all the pros and cons by compiling properly referenced resources from others, involving no provision of engineering services and thus not unethical. However, by providing only a partial, comparative engineering evaluation with no analysis and a recommendation to Engineer A’s benefit, the conduct constituted both incomplete and self-serving information (as in 95-5 and 99-8) and the extension of free services. Both aspects of the conduct were unethical in the view of the BER."
+      ],
+      "related_entities": [
+        [
+          "No Contract With City B",
+          "No_Contract_With_City_B"
+        ],
+        [
+          "City Administrator Solicitation Intent Unclear",
+          "City_Administrator_Solicitation_Intent_Unclear"
+        ],
+        [
+          "Engineer A Free Services Prohibition",
+          "Engineer_A_Free_Services_Prohibition"
+        ]
+      ]
     },
     "recommendation": {
       "title": "Recommending a method the firm could deliver",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A could recommend progressive design-build on objective grounds. The actual recommendation was unethical.",
       "grounds": "The memorandum gave no reasons for preferring this method over all the available and appropriate alternatives.",
-      "warrant": "An engineer who stands to benefit can still offer sound advice if the client can examine valid reasons for that preference against the other choices.",
+      "warrant": "A professional recommendation can benefit the engineer if the recipient can examine the reasons for preferring that method to the alternatives.",
       "backing": "Section II.3.a requires objectivity and truthfulness in professional statements.",
       "reference": "provisions",
       "duty": [
@@ -92,11 +131,28 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "It was ethical for Engineer A to recommend progressive design build is the best choice, as long as reasons are objective, described, valid, and compared against all available and appropriate delivery methods. Unfortunately, Engineer A did not provide objective support for the recommendation. Consequently, Engineer A’s conduct was unethical."
+      ],
+      "related_entities": [
+        [
+          "Objectivity of Delivery Method Recommendation",
+          "Objectivity_of_Delivery_Method_Recommendation"
+        ],
+        [
+          "Engineer A Construction Services",
+          "Engineer_A_Construction_Services"
+        ],
+        [
+          "Engineer A Complete Information Duty",
+          "Engineer_A_Complete_Information_Duty"
+        ]
       ]
     },
     "marketing": {
       "title": "Including qualifications and references",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it permissible to include the marketing materials.",
       "grounds": "The attachments described prior projects and provided references for the firm.",
       "warrant": "Evidence of a firm’s experience serves a different purpose from evidence that a delivery method suits the project. The Board assessed the two separately.",
@@ -108,9 +164,24 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Accompanying the recommendation, Engineer A provided a summary of the firm’s experience with Progressive-Design-Build projects and references from past projects",
+        "It was not unethical to include marketing materials that display Engineer A’s firm’s qualifications."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Construction Services",
+          "Engineer_A_Construction_Services"
+        ],
+        [
+          "Free Services Extended To City",
+          "Free_Services_Extended_To_City"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

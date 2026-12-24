@@ -107,6 +107,36 @@ def test_party_and_role_can_have_the_same_title(monkeypatch):
     assert len(nodes) == 2
 
 
+@pytest.mark.parametrize('also_agent', [False, True])
+def test_public_is_the_party_owed_protection(monkeypatch, also_agent):
+    from rdflib import RDF, SKOS
+
+    case = Namespace('http://proethica.org/ontology/case/8#')
+    core = Namespace('http://proethica.org/ontology/core#')
+    intermediate = Namespace('http://proethica.org/ontology/intermediate#')
+    graph = Graph()
+    graph.add((case.Community, RDF.type, intermediate.PublicInterest))
+    if also_agent:
+        graph.add((case.Community, RDF.type, core.Agent))
+    graph.add((case.Community, SKOS.definition, Literal('Residents who rely on the watershed.')))
+    graph.add((case.Community, core.hasRole, case.AffectedPublic))
+    graph.add((case.EngineerRole, intermediate.owesDutyToward, case.Community))
+    for uri, label in [(case.Community, 'Community'), (case.AffectedPublic, 'Affected public'),
+                       (case.EngineerRole, 'Public responsibility')]:
+        graph.add((uri, RDFS.label, Literal(label)))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [dict(id='role', label='Affected public', entity_uri=str(case.AffectedPublic)),
+             dict(id='engineer', label='Public responsibility', entity_uri=str(case.EngineerRole))]
+    edges = []
+    assert _add_committed_graph_edges(8, nodes, edges, {}) == 2
+    assert len(nodes) == 3
+    assert nodes[-1]['definition'] == 'Residents who rely on the watershed.'
+    assert {(e['source'], e['type'], e['target']) for e in edges} == {
+        ('engineer', 'owesDutyToward', 'agent_Community'),
+        ('agent_Community', 'hasRole', 'role'),
+    }
+
+
 @pytest.mark.parametrize('reverse', [False, True])
 def test_resource_uri_takes_priority_over_same_title_citation(monkeypatch, reverse):
     case = Namespace('http://proethica.org/ontology/case/8#')
