@@ -2,7 +2,7 @@
   "case_id": "103",
   "ber": "63-5",
   "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
-  "questions_sha256": "124efd01079c8a92cc4b11342249af414cc51ce552b08df652ae78a62c4e5fdf",
+  "questions_sha256": "29e6b7357baa79dfb6bfa5ba70bbcafaf178c1f2bc34d419543598f7f9e42732",
   "conclusion_sha256": "0b694d944f30075548f12e6f96504a5b6cff06d9e09fca5f946282c083eb80b6",
   "opening": "A small community retains a professional engineer in private practice as its part-time city engineer. The monthly retainer covers advice to the council, project recommendations and approval of plans. The council can also commission plans and specifications from the engineer for a separate fee.",
   "participants": [
@@ -33,7 +33,7 @@
   "arguments": {
     "advice": {
       "title": "Protecting the independence of the advice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The engineer must take particular care to keep the prospect of a design fee from influencing the recommendation.",
       "grounds": "The council depends on the engineer’s assessment. The engineer could benefit financially from approval.",
       "warrant": "An incentive to recommend approval can arise even when the engineer serves a single client. The council needs a candid assessment of the project’s prospects.",
@@ -46,11 +46,28 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board found no evidence that the possibility of a fee actually influenced the advice."
+      "evidence": [
+        "Rule 13 is binding in this case and the engineer has a duty because of his dual capacity to avoid prejudicing his advice to the city on the project under consideration because its approval by the city council may lead to his securing a commission for that project.",
+        "It is not unethical for an engineer retained by a community on a part-time basis as a city engineer to prepare plans and specifications for a project for the same community, but in so acting the engineer must be scrupulously careful that his advice is not influenced by his secondary interest as the engineer likely to be retained for the design of the project."
+      ],
+      "related_entities": [
+        [
+          "Possibility of a design fee",
+          "Prospective_Commission_Incentive"
+        ],
+        [
+          "When Rule 13 applies",
+          "Rule_13_Binding_Condition"
+        ]
+      ],
+      "reservation": {
+        "passage": "There is no ground to believe that such improper conduct is present, but we would caution that an engineer in these circumstances should be doubly careful in studying and recommending approval of a project for which the city council must look to him for guidance.",
+        "text": "The prospect of a commission calls for care. The Board found no reason to believe the engineer had given biased advice."
+      }
     },
     "design": {
       "title": "Two assignments for one client",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board permitted the consultant to prepare the design for the same city subject to the duty to give impartial advice.",
       "grounds": "The city retains the engineer as a consultant, consents to the arrangement and pays for both services.",
       "warrant": "Both assignments serve the same client. A second fee from that client creates no competing obligation to a different party.",
@@ -63,27 +80,53 @@
       "analyses": [
         "DP1",
         "DP4"
+      ],
+      "evidence": [
+        "The distinguishing fact in the instant case is that the engineer has only one client, and he is, therefore, not subject to the same pressures to temper his service to one client in order to satisfy the other.",
+        "Canon 15 is not a bar to this type of arrangement because there is only one interested party (client) and that party has given its consent. Canon 27 is not an impediment because it refers to a \"salaried\" position, whereas in this situation the engineer is retained on a part-time basis by the city as a consultant rather than as a salaried employee. Rule 17 deals only with situations in which the engineer is employed by more than one party."
+      ],
+      "related_entities": [
+        [
+          "One paying client and its consent",
+          "Client_Consent_to_Dual_Capacity"
+        ],
+        [
+          "Possible design assignment",
+          "City_Engineer_Project_Design_Engineer"
+        ],
+        [
+          "Opposing interests in Case 62-7",
+          "Case_No._62-7"
+        ]
       ]
     },
     "review": {
       "title": "Review of the engineer’s own plans",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board found no requirement in the Canons or Rules for a separate engineer to review the plans in this arrangement.",
       "grounds": "Approving plans was among the usual city duties. The Board understood the city to have waived review by its own engineer.",
       "warrant": "A client’s right to seek a separate review leaves the decision with the client when no professional rule makes the review mandatory.",
       "backing": "The Board distinguishes the city’s right of review from its consent to the two roles under Canon 15.",
       "reference": "provisions",
       "duty": [
-        "Review of the engineer’s own plans",
+        "The city’s right to review",
         "Self-Review_of_Own_Plans"
       ],
       "analyses": [
         "DP2"
+      ],
+      "related_entities": [
+        [
+          "Usual responsibilities for plans",
+          "City_Engineer_Advisory_Service_Duty"
+        ]
+      ],
+      "evidence": [
+        "There is no requirement in either the Canons or Rules that an engineer's plans for a client must be reviewed by an engineer employed or retained by the client. The client has such a right of review by its own engineer, but it may waive its right, as it has obviously done in this case."
       ]
     }
   },
-  "open_issues": {
-    "DP5": "How the city and the engineer should document consent to the two roles."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "157",
   "ber": "82-5",
   "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
-  "questions_sha256": "2550aa1f71f91bfe80d7c479046080e00b1457435653725ecdeabd5b3a0e71f0",
+  "questions_sha256": "bb120560ea1e65ac4d84203ac8c569659b6f4218dda5b654a0c284e0d0f2bdaf",
   "conclusion_sha256": "cd424eec0d01c6c6c53eb9ba964e9b4c9430bcc18cd9ae1c7ce6d750692edbfe",
   "opening": "Engineer A reviews subcontractors’ plans for a company with substantial defense work. In memoranda to management, Engineer A urges rejection and correction of submissions believed to be deficient, including a redesign to address alleged excessive cost and delay.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "right": {
       "title": "Freedom to pursue the concern",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board recognizes Engineer A’s ethical right to press for change or report the concern as a matter of conscience.",
       "grounds": "The dispute involves possible waste of defense funds and has continued despite management’s rejection and employment consequences.",
       "warrant": "Substantial public expenditures implicate public welfare. Management’s refusal alone cannot settle whether an engineer should continue raising that concern.",
@@ -45,11 +45,29 @@
       "analyses": [
         "DP1",
         "DP3"
+      ],
+      "evidence": [
+        "We could dismiss the case on the narrow ground that the Code does not apply to a claim not involving public health or safety, but we think that is too narrow a reading of the ethical duties of engineers engaged in activities having a substantial impact on defense expenditures or other substantial public expenditures that relate to \"welfare\" as set forth in Section III.2.b.",
+        "Engineer A does not have an ethical obligation to continue his effort to secure a change in the policy of his employer under these circumstances, or to report his concerns to proper authority, but has an ethical right to do so as a matter of personal conscience."
+      ],
+      "related_entities": [
+        [
+          "A’s claim about defense spending",
+          "Unjustified_Public_Expenditure_Claim"
+        ],
+        [
+          "Risk of losing employment",
+          "Engineer_A_Probation_Jeopardy"
+        ],
+        [
+          "Business judgment in Case 61-10",
+          "BER_Case_61-10"
+        ]
       ]
     },
     "duty": {
       "title": "Limits of the obligation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no ethical obligation to pursue either course here.",
       "grounds": "Engineer A challenges cost, delay and the adequacy of plans without alleging danger to health or safety.",
       "warrant": "A public interest in spending alone does not establish the kind of danger that the Board identifies as grounds for compulsory reporting and withdrawal.",
@@ -61,12 +79,24 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "The Code only requires that the engineer withdraw from a project and report to proper authorities when the circumstances involve endangerment of the public health, safety, and welfare.",
+        "Engineer A does not have an ethical obligation to continue his effort to secure a change in the policy of his employer under these circumstances, or to report his concerns to proper authority, but has an ethical right to do so as a matter of personal conscience."
+      ],
+      "related_entities": [
+        [
+          "No allegation of danger",
+          "Absent_Public_Safety_Danger_Finding"
+        ],
+        [
+          "When withdrawal and reporting become compulsory",
+          "Engineer_A_Withdrawal_Duty_Scope"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A should withhold a certification.",
-    "DP5": "Whether management acted properly in placing Engineer A on probation."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

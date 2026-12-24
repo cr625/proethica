@@ -2,7 +2,7 @@
   "case_id": "165",
   "ber": "16-5",
   "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
-  "questions_sha256": "51cf9c9c2fe2bcf70d4b9d5f030d786f839ba49debf0e5ea3eb65ebc1e4e0ef2",
+  "questions_sha256": "1c272f93489c5735df620ae71a87709ce01273eb94125f15a8e5da16c4dd79d8",
   "conclusion_sha256": "016d3dbea41c5f68fd05cd2f9515df76b64ce23d505c702f7e117bed1d64fb71",
   "opening": "An automobile manufacturer is considering an autonomous vehicle operating system. Engineer A, a consultant to the manufacturer, joins a team asked to recommend how the system should respond to potential risks.",
   "participants": [
@@ -42,7 +42,7 @@
   "arguments": {
     "harm": {
       "title": "The aim of the recommendation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must state that the prime obligation is to minimize harm so as to affect the fewest people.",
       "grounds": "Both passengers and people outside the vehicle face possible injury in the example.",
       "warrant": "The public whose safety matters includes everyone exposed to the vehicle’s operation. Passenger safety alone leaves out others at risk.",
@@ -55,11 +55,24 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The opinion specifies no maneuver or formula for weighing injury severity against the number of people affected."
+      "note": "The opinion specifies no maneuver or formula for weighing injury severity against the number of people affected.",
+      "evidence": [
+        "That being said, to address the specific question posed in the case, Engineer A has an obligation to state that the prime ethical obligation of the vehicle operation is to minimize harm to affect the least number of persons."
+      ],
+      "related_entities": [
+        [
+          "Possible injuries in the example",
+          "Unavoidable_Crash_Harm_Exposure"
+        ],
+        [
+          "Whose safety counts",
+          "Engineer_A_Paramount_Safety_Duty"
+        ]
+      ]
     },
     "team": {
       "title": "Full participation",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must participate actively and state all safety concerns clearly and unambiguously.",
       "grounds": "The manufacturer seeks the team’s assessment before adopting the system.",
       "warrant": "The team can evaluate the risks an engineer identifies only if those concerns reach the other members in a usable form.",
@@ -71,11 +84,24 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Similarly, in the present case, Engineer A has a responsibility to fully and actively participate as a member of the engineering risk management team, clearly and unambiguously express any and all concerns he has regarding the safety of the proposed autonomous vehicle operation system,"
+      ],
+      "related_entities": [
+        [
+          "Communicating safety concerns",
+          "Engineer_A_Safety_Concern_Expression_Duty"
+        ],
+        [
+          "A’s consulting role",
+          "Engineer_A_Consultant_Engineer"
+        ]
       ]
     },
     "mitigation": {
       "title": "Additional technical options",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must explore further ways to reduce the identified risks.",
       "grounds": "The options in the example both carry a risk of serious injury.",
       "warrant": "A duty to reduce harm requires examining whether other technical choices could reduce the danger presented by the initial alternatives.",
@@ -87,11 +113,24 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "and explore additional potential technical options that could mitigate the risks identified in the proposed autonomous vehicle operating system. In light of the fact that engineers should strive to seek to do no harm in the performance of their professional services, if necessary, Engineer A should propose that further study be undertaken by the company before the autonomous vehicle operating system is utilized.\n\nConclusion\n\nEngineer A has a responsibility to fully and actively participate as a member of the engineering risk management team, clearly and unambiguously express any and all concerns he has regarding the safety of the proposed autonomous vehicle operation system, and explore additional potential technical options that could mitigate the risks identified in the proposed system."
+      ],
+      "related_entities": [
+        [
+          "Comparing technical alternatives",
+          "Engineer_A_Risk_Mitigation_Exploration"
+        ],
+        [
+          "Avoiding harm",
+          "Do_No_Harm_in_Autonomous_Vehicle_Case"
+        ]
       ]
     },
     "study": {
       "title": "Further study before use",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should propose further study by the company before use if necessary.",
       "grounds": "The operating system is under consideration and its potential effects include severe harm.",
       "warrant": "Where the team needs more evidence to assess the danger, additional study can inform the decision before the public is exposed.",
@@ -101,13 +140,23 @@
         "Proposing further study",
         "Engineer_A_Further_Study_Proposal_Duty"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "In light of the fact that engineers should strive to do no harm in the performance of their professional services, if necessary, Engineer A should propose that further study be undertaken by the company before the autonomous vehicle operating system is utilized."
+      ],
+      "related_entities": [
+        [
+          "Time for study before use",
+          "Pre-Utilization_Study_Window"
+        ],
+        [
+          "Additional testing in Case 96-4",
+          "BER_Case_96-4"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "What notice prospective passengers or purchasers should receive.",
-    "DP5": "How to respond if the company rejects a safety recommendation.",
-    "DP6": "Who would have final responsibility for an adopted design."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

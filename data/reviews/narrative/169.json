@@ -2,7 +2,7 @@
   "case_id": "169",
   "ber": "79-7",
   "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
-  "questions_sha256": "45eed2962a1e923c69433c9c38efaa0a49ffbaea2d65295d2af6e3b969bcdf2c",
+  "questions_sha256": "269506102fdfc53a4e0d37bb7f11f419c598350eb704fbbaa1f71968bea23d3c",
   "conclusion_sha256": "857649c2ef197a17f4bc45705d8ebfbb4866394c2aab232d4c928ced248d2859",
   "opening": "Engineer A provided mechanical and electrical engineering services for a housing project. About seven years after occupancy, the property changes hands. The new owner wants an inspection and raises concerns about the wiring.",
   "participants": [
@@ -45,7 +45,7 @@
   "arguments": {
     "review": {
       "title": "Accepting the assignment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no ethical violation in accepting the inspection.",
       "grounds": "Engineer A knew of the inspection and had ended work on the project years earlier.",
       "warrant": "A review can proceed when the original engineer knows of it or the connection with the work has ended. Knowledge allows the original designer to explain technical choices.",
@@ -57,30 +57,62 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "In this particular set of facts, it is apparent that Engineer A knew that Engineer B had been retained to make an engineer's inspection of the facility and that the resulting evaluation would necessarily entail a review of the original designs.",
+        "Also, it is equally clear that the connection of Engineer A with the project had been terminated some years earlier. We do not need at this point, therefore, to consider whether the work of Engineer B was for the same client."
+      ],
+      "related_entities": [
+        [
+          "A’s knowledge of the review",
+          "Engineer_A_Aware_Of_Review"
+        ],
+        [
+          "End of A’s engagement",
+          "Engineer_A_Post_Engagement_Phase"
+        ]
       ]
     },
     "report": {
       "title": "Delivering the report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no ethical violation in rendering Engineer B’s report.",
       "grounds": "Engineer B recommended equipment changes. The Board found no showing of an intent to harm Engineer A’s professional standing.",
       "warrant": "An independent review must be able to identify a possible design deficiency to serve the owner. Criticism alone establishes no improper purpose.",
       "backing": "Former Section 12 addressed injurious or indiscriminate criticism of other engineers.",
       "reference": "provisions",
       "duty": [
-        "Professional dignity in review",
-        "Professional_Dignity_in_Design_Review"
+        "Limit on criticism of another engineer",
+        "Engineer_B_Review_Criticism_Limit"
       ],
       "analyses": [
         "DP2"
       ],
-      "note": "The Board declined to decide the state registration issue."
+      "related_entities": [
+        [
+          "What B reported",
+          "Engineer_B_Inspection_Report"
+        ],
+        [
+          "No evidence of intent to injure A",
+          "No_Injurious_Intent_Shown"
+        ],
+        [
+          "Reputation and legitimate review",
+          "Professional_Dignity_in_Design_Review"
+        ]
+      ],
+      "evidence": [
+        "On the basis of the information submitted to us, there is no showing that Engineer B had undertaken his review and subsequent report with the intent to injure the professional reputation or practice of Engineer A. The fact that Engineer B concluded that some changes were needed in the equipment originally specified cannot alone constitute the kind of actions barred by 12.",
+        "Engineer B was not unethical in taking the assignment and in rendering the report to the owner."
+      ],
+      "reservation": {
+        "passage": "Before turning to a discussion of the ethical principles involved in this situation, we must make it as clear as possible that it is not our function to give gratuitous advice to a state registration board, or to pass judgment on this case as related to the question of whether Engineer B had engaged in activity which might or might not constitute a violation of the state registration law.",
+        "text": "The Board limited its decision to professional ethics. It left any question of registration law to the state board."
+      }
     }
   },
-  "open_issues": {
-    "DP3": "How Engineer A should respond to the report.",
-    "DP4": "How the original engineer should participate in any further study of plumbing and heating.",
-    "DP5": "Whether Engineer B’s technical assessment of equipment size was correct."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

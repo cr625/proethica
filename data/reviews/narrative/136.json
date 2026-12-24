@@ -37,7 +37,7 @@
   "arguments": {
     "notice": {
       "title": "Immediate warning to both groups",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to withhold direct notice from the tenants and public authorities. Both needed immediate warning.",
       "grounds": "Engineer A believed the defects threatened the occupants immediately and reported them only to the attorney.",
       "warrant": "The danger determines the urgency and reach of the warning even when the tenants sued over other problems. Occupants need to protect themselves and authorities need to be able to act.",
@@ -51,27 +51,64 @@
         "DP2",
         "DP3",
         "DP5"
+      ],
+      "evidence": [
+        "It appears that Engineer A, having become aware of the imminent danger to the structure, had an obligation to make absolutely certain that the tenants and public authorities were made immediately aware of the dangers that existed.",
+        "It was unethical for Engineer A to not report the information directly to the tenants and public authorities."
+      ],
+      "related_entities": [
+        [
+          "A’s assessment of the danger",
+          "Engineer_A_Immediate_Threat_Finding"
+        ],
+        [
+          "Tenants at risk",
+          "Tenants_Apartment_Building_Occupants"
+        ],
+        [
+          "Public authorities entitled to notice",
+          "Public_Authorities_Notified_Parties"
+        ]
       ]
     },
     "confidence": {
       "title": "The attorney’s instruction",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board held that Engineer A had an ethical duty to disclose the danger despite the client’s instruction.",
       "grounds": "The attorney was Engineer A’s client and invoked confidentiality after learning of the immediate hazard.",
       "warrant": "When the Code requires a safety warning, waiting for the client’s consent would defeat the protection the warning provides.",
       "backing": "Section II.1.c permits disclosure authorized by the Code. The Board distinguishes the ordinary home inspection in Case 82-2.",
       "reference": "provisions",
       "duty": [
-        "Safety and confidentiality",
-        "Engineer_A_Safety_Disclosure_Override_Duty"
+        "Client consent to disclose findings",
+        "Engineer_A_Confidentiality_Duty"
       ],
       "analyses": [
         "DP1",
         "DP4"
       ],
-      "qualifier": "The Board suggests state rules might also require action. It leaves that legal issue open."
+      "qualifier": "The Board suggests state rules might also require action. It leaves that legal issue open.",
+      "related_entities": [
+        [
+          "When the exception applies",
+          "Safety_Endangerment_Confidentiality_Release"
+        ],
+        [
+          "Duty to disclose the danger",
+          "Engineer_A_Safety_Disclosure_Override_Duty"
+        ]
+      ],
+      "evidence": [
+        "Engineers shall not reveal facts, data, or information without the prior consent of the client or employer except as authorized or required by law or this Code.",
+        "We believe that in cases where the public health and safety is endangered, engineers not only have the right but also the ethical responsibility to reveal such facts to the proper persons."
+      ],
+      "reservation": {
+        "passage": "We also believe that state board rules of professional conduct might require such action by professional engineers.",
+        "text": "The Board said state rules might also require disclosure. It based the ethical duty on the Code."
+      }
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

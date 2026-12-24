@@ -2,7 +2,7 @@
   "case_id": "72",
   "ber": "76-4",
   "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
-  "questions_sha256": "59e13ffda77135d2ef454610cfedb2d249f9689be550baf546c03825f431417f",
+  "questions_sha256": "a4d13e45e029a8386807485e5c6a41f9c8a0bed69c227c3beb1442ea8ed9b033",
   "conclusion_sha256": "eb635b225b0a045e7bf66ef485b395cc63ce64b1cf50565ae3eeaa8dd0f72ad6",
   "opening": "The State Pollution Control Authority gives XYZ Corporation 60 days to apply for a permit to discharge manufacturing waste. XYZ hires Engineer Doe to study the receiving water and prepare a report in support of its position that the water will meet the minimum standard.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "advice": {
       "title": "The advice to XYZ",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board regarded the oral warning as sufficient to meet Doe’s duty to advise XYZ.",
       "grounds": "Doe told XYZ what the study showed before the company terminated the contract.",
       "warrant": "Directly informing the client of the adverse findings gave it the information needed to reconsider its position.",
@@ -59,11 +59,27 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board assumes the contract allowed termination. The instruction to withhold a written report takes on significance in light of the hearing."
+      "evidence": [
+        "In this spirit Engineer Doe has advised the XYZ Corporation that the results of his studies indicate that the established standards will in his opinion be violated. His verbal advice to the corporation would seem to meet the letter and spirit of §§1 and 1(c)."
+      ],
+      "related_entities": [
+        [
+          "Doe’s finding about water quality",
+          "Doe_Adverse_Discharge_Finding"
+        ],
+        [
+          "What XYZ knew",
+          "XYZ_Awareness_Of_Findings"
+        ]
+      ],
+      "reservation": {
+        "passage": "The termination of Doe’s contract with full payment for services rendered is a business decision which we will presume is permitted by the terms of the engineering services contract between Doe and his client.",
+        "text": "The Board presumed the contract permitted termination. It considered the instruction to omit a written report together with XYZ’s later presentation."
+      }
     },
     "hearing": {
       "title": "When the reporting duty arose",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Doe had to report the findings to the authority upon learning of the hearing.",
       "grounds": "XYZ had requested no written report and presented data supporting compliance despite Doe’s contrary assessment.",
       "warrant": "The Board presumes a violation would threaten public health and safety. Once the authority was considering contrary evidence, silence would leave that threat unaddressed.",
@@ -75,11 +91,29 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "The client’s action instructing Doe to not render a written report when coupled with XYZ’s testimony at the hearing raises the question of Doe’s obligation under §2(c). We interpret the language in the context of the facts to mean that it would now be \"unprofessional conduct\" for Doe to not take further action to protect the public interest.",
+        "Doe has an ethical obligation to report his findings to the authority upon learning of the hearing."
+      ],
+      "related_entities": [
+        [
+          "Instruction about the written report",
+          "No_Written_Report_Directive"
+        ],
+        [
+          "Data XYZ presented",
+          "XYZ_Public_Hearing_Data"
+        ],
+        [
+          "When Doe learned of the hearing",
+          "Doe_Awareness_Of_Hearing"
+        ]
       ]
     },
     "confidence": {
       "title": "The limits of confidentiality",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Confidentiality did not prevent Doe from reporting the danger.",
       "grounds": "Doe’s findings concerned the expected quality of the water receiving the waste.",
       "warrant": "The authority could learn of the apparent danger without disclosure of the company’s technical processes or business affairs.",
@@ -91,11 +125,23 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Section 7 of the code does not give us pause because the action of the engineer in advising proper authority of the apparent danger to the public interest will not in this case be disclosing the technical processes or business affairs of the client."
+      ],
+      "related_entities": [
+        [
+          "Scope of former Section 7",
+          "Engineer_Doe_Client_Confidentiality_Boundary"
+        ],
+        [
+          "Information Doe could report",
+          "Doe_Disclosure_Not_Confidential"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "What information XYZ itself had to present at the hearing."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

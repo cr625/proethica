@@ -2,7 +2,7 @@
   "case_id": "114",
   "ber": "63-6",
   "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
-  "questions_sha256": "f6c4e157097b42db04644b628f383a910b58640387227882b97860e99f754982",
+  "questions_sha256": "92dbf89987dffab47fc6685b85acddd9b3aa2c44fba5662358aef619417526eb",
   "conclusion_sha256": "79fbf4676e7d490f73e43de99db76f4a69f640f08f3d387af5aff71e523ebf5a",
   "opening": "After years of debate over water supply, flood control and electricity generation, a state legislative committee holds hearings. Engineers representing the state power commission and a private power company testify about different ways to meet the same needs.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "opinion": {
       "title": "Different conclusions from engineering studies",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Both witnesses could present informed, honestly held opinions even though their recommendations conflicted.",
       "grounds": "Each engineer supported a different design with extensive data for the same public objectives.",
       "warrant": "Engineers may interpret physical evidence differently and have to estimate uncertain costs and future needs. More than one design can rest on sound engineering principles.",
@@ -50,11 +50,29 @@
       "analyses": [
         "DP1",
         "DP2"
+      ],
+      "evidence": [
+        "Each engineering witness submits voluminous engineering data in support of his position, and freely criticizes the analysis and findings of the other.",
+        "There may also be honest differences of opinion among equally qualified engineers on the interpretation of the known physical facts."
+      ],
+      "related_entities": [
+        [
+          "Studies supporting low dams",
+          "State_Commission_Low_Dam_Studies"
+        ],
+        [
+          "Analysis supporting one high dam",
+          "Power_Company_High_Dam_Analysis"
+        ],
+        [
+          "Estimates that require judgment",
+          "Dam_Opinions_On_Indeterminate_Estimates"
+        ]
       ]
     },
     "criticism": {
       "title": "Public criticism of the competing analysis",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Either witness could criticize the other’s analysis in the public interest with professional restraint.",
       "grounds": "The committee sought advice on competing proposals, and each witness challenged the other’s conclusions.",
       "warrant": "Comparing how the witnesses apply engineering data helps the committee assess the proposals. Personal attacks would add nothing to that comparison.",
@@ -67,11 +85,24 @@
       "analyses": [
         "DP3",
         "DP4"
+      ],
+      "evidence": [
+        "We take this language to mean that in offering public criticism of the work of another engineer, the engineering witness will avoid personalities and abuse, and will base his criticism on the engineering conclusions or application of engineering data by offering alternative conclusions or analyses.",
+        "It is not unethical for engineers to offer conflicting opinions on the application of engineering principles, or to criticize the work of another engineer, at hearings on an engineering project, in the interest of the public, provided such criticism is offered on a high level of professional deportment."
+      ],
+      "related_entities": [
+        [
+          "Restraint by the commission’s witness",
+          "State_Commission_Engineer_Due_Restraint_Duty"
+        ],
+        [
+          "Restraint by the company’s witness",
+          "Private_Power_Company_Engineer_Due_Restraint_Duty"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP5": "Whether the company engineer should make a separate statement about the company’s interests."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

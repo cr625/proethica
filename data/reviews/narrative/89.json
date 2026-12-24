@@ -2,7 +2,7 @@
   "case_id": "89",
   "ber": "84-5",
   "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
-  "questions_sha256": "786a0e843f3074a067e4ca23f2f875dcb610348b5c86fa0d7e9876ae60009c68",
+  "questions_sha256": "7eb7f533d843144ab84abbf67ceeb3b57ac2218298df4a131798601a78b9616b",
   "conclusion_sha256": "091e256175a0a0f2b61d783a3800abe91a3ac220ece2ea1f9a94f8400ee38ab0",
   "opening": "A client hires Engineer A to provide complete engineering services for a project. Engineer A sees a potential danger in carrying out the design during construction.",
   "participants": [
@@ -40,7 +40,7 @@
   "arguments": {
     "warning": {
       "title": "The initial recommendation",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board found that Engineer A fulfilled the duty to advise the client about the safety concern.",
       "grounds": "Engineer A identified a potential construction danger and recommended a specific safeguard.",
       "warrant": "Project success includes safe construction. Recommending the protection judged necessary gave the client notice of what safe performance required.",
@@ -52,11 +52,25 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "The term \"successful\" includes not merely the structural and economic success of a project but also the success of the project from a safety standpoint.",
+        "It is clear from the facts that Engineer A did notify the client of the need to hire a full-time, on-site project representative for the construction phase of the project. Therefore, Engineer A did act in accordance with Section III.1.b."
+      ],
+      "related_entities": [
+        [
+          "Potential danger during construction",
+          "Construction_Phase_Danger"
+        ],
+        [
+          "What A told the client",
+          "Client_Safeguard_Notification"
+        ]
       ]
     },
     "continue": {
       "title": "Continuing without the safeguard",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to proceed. Engineer A should have insisted on the representative or refused to continue.",
       "grounds": "Engineer A considered the representative necessary for safety and went ahead when the client objected to the cost.",
       "warrant": "A financial objection leaves the engineer’s assessment of danger unresolved. Proceeding under those conditions gives the client’s economic interest priority over public protection.",
@@ -70,17 +84,31 @@
         "DP1",
         "DP3"
       ],
-      "note": "The Board considers the possibility that state rules impose no specific requirement here. It makes no determination about those rules.",
       "related_entities": [
         [
-          "Uncertainty about state registration rules",
-          "Board_Rules_Requirement_Gap"
+          "The client’s objection to the cost",
+          "Client_Cost_Refusal_Of_Representative"
+        ],
+        [
+          "Public safety and the cost objection",
+          "Public_Safety_Over_Client_Cost"
+        ],
+        [
+          "Limit on continuing the work",
+          "Engineer_A_Continued_Work_Prohibition"
         ]
-      ]
+      ],
+      "evidence": [
+        "If Engineer A's ethical concerns were real, which we presume they were, Engineer A should have insisted that the client hire the on-site project representative or refuse to continue to work on the project.",
+        "It was unethical for Engineer A to proceed with work on the project knowing that the client would not agree to hire a full-time, on-site project representative."
+      ],
+      "reservation": {
+        "passage": "It may very well be that the state engineering registration board's rules of professional conduct may not specifically require Engineer A to make the determination that was made",
+        "text": "The Board leaves open whether state rules specifically required A to make that determination. Its judgment rests on the Code."
+      }
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A should also notify a public authority of the client’s refusal."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

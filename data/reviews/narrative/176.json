@@ -2,7 +2,7 @@
   "case_id": "176",
   "ber": "93-4",
   "source_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
-  "questions_sha256": "285dae8cb56ad0e5791006455783e02647db68dbb7041990af94eb3b6b9fd52d",
+  "questions_sha256": "105e3bf19e9b9414e1543d26919780bcfcc171011d085c820721e4cd6e07c11a",
   "conclusion_sha256": "cb771bb439decd9294cc6a3d6ae700d39ecd571c795579a455cc03ac4e380215",
   "opening": "The owner retains Engineer A for design and construction services. Their contract makes Engineer A the initial interpreter of the contract documents and judge of the work’s acceptability. During construction the owner and general contractor disagree over a concrete pour.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "finding": {
       "title": "Following the professional findings",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that ruling for the owner against Engineer A’s considered findings would have been unethical.",
       "grounds": "The contractor complied with the changes the owner approved.",
       "warrant": "An objective determination must reflect the agreed requirements and the work performed. The client’s preference cannot alter that evidence.",
@@ -49,11 +49,29 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Following his review, Engineer A agrees with the Contractor's position, noting that the Owner had approved certain changes in the work and that the Contractor complied with those changes.",
+        "It would be unethical for Engineer A to have found in the Owner's favor, contrary to his considered professional findings in this matter."
+      ],
+      "related_entities": [
+        [
+          "Finding in favor of the contractor",
+          "Review_Finding_Favoring_Contractor"
+        ],
+        [
+          "Limit on favoring the owner",
+          "Engineer_A_Loyalty_Outer_Limit"
+        ],
+        [
+          "Bias in Case 85-5",
+          "BER_Case_85-5"
+        ]
       ]
     },
     "loyalty": {
       "title": "Loyalty through impartiality",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A fulfilled the duty of loyalty by acting impartially in the assigned role.",
       "grounds": "The contract expressly gave Engineer A the initial decision, and both parties sought the review.",
       "warrant": "A candid interpretation provides the service the owner commissioned, helps resolve the dispute promptly and avoids the appearance of collusion.",
@@ -61,17 +79,29 @@
       "reference": "provisions",
       "duty": [
         "Loyalty to the owner",
-        "Loyalty_to_Owner_via_Impartiality"
+        "Engineer_A_Loyalty_Duty_to_Owner"
       ],
       "analyses": [
         "DP1",
         "DP3"
+      ],
+      "related_entities": [
+        [
+          "Terms of A’s engagement",
+          "Engineer_A_Owner_Contract"
+        ],
+        [
+          "Why impartiality served the owner",
+          "Loyalty_to_Owner_via_Impartiality"
+        ]
+      ],
+      "evidence": [
+        "We believe Engineer A owed a general duty of loyalty to the Owner and we also believe that in acting impartially under the terms of the contract, Engineer A fulfilled that ethical obligation to the Owner.",
+        "Engineer A's action provided the Owner with a candid and straightforward interpretation of the issues involved in the claim, expedited the claim and avoided further delays and a potential for further misunderstandings between the parties."
       ]
     }
   },
-  "open_issues": {
-    "DP4": "Who would judge the work under a design contract without this provision.",
-    "DP5": "Whether a separate explanation of the provision was needed before signing."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

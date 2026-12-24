@@ -29,6 +29,49 @@ In Case 143 the county engineer ordinarily submitted plans with a recommendation
 
 Compare each pair of related concepts. In Case 117 fairness explains why the city should give eligible firms an opportunity to compete. The Board’s assumption about procurement procedures limits the conclusion. Each link should tell the reader which idea it supports. When the opinion supports only a broader class, use that class and retain the specific facts in the case description. Check what other cases use before changing any shared definition.
 
+## Checklist for changes to the role hierarchy
+
+Use one record for each proposed change to a shared class and a short entry for each affected case. Give each check a status of Pending, Verified, Open or Inapplicable and a reference to the evidence. For an open item, identify the next action. For an inapplicable item, give the reason. Keep this record with the review files. Readers should see the case and its evidence.
+
+Start a record with these fields. Use one row per affected assertion and keep the full comparison in a separate file.
+
+| Class and proposed change | Case and individual | Opinion passage and speaker | Consequence for the graph and reader | Status and evidence | Next action |
+| --- | --- | --- | --- | --- | --- |
+| Inspector Engineer under Regulatory Authority | 111, Engineer A | Facts, paragraph 1. The insurer hired A’s firm. | The parent implies statutory oversight. The facts establish a private inspection. | Open. Compare both asserted parents with the authority described in the opinion. | Check the other inspection roles before changing the class. |
+
+### Before editing a shared class
+
+- [ ] **State the inference.** Write the class URI, current parents and proposed parents. Express the consequence in a sentence about a person or organization. Could someone hold this role without having the authority, qualifications or duties of each parent? One counterexample calls the shared inference into question.
+- [ ] **Verify the versions.** Compare the active OntServe ontology, the shared vocabulary files, the entity index and the class page. Inspect every asserted parent and its ancestors. A single indexed parent can hide a second path. Record which ontologies the validator loads and compare the declarations in each case.
+- [ ] **Find affected cases.** Search the collection for the class and all its descendants. Include individuals with several types, earlier class names, local declarations and cases that passed validation. Record the case, individual, bearer, evidence, incoming and outgoing relationships, linked arguments and other views that use the record.
+- [ ] **Read each opinion first.** For each party, record the source passage, speaker, time and capacity. Distinguish occupation, institution, client relationship, public responsibility and participation in a proceeding. Check whether the text establishes authority to act, a duty to act, actual conduct or only a possibility.
+- [ ] **Choose where to correct the error.** A mistaken assignment belongs in the case. An implication that fails for legitimate members of the class warrants a shared correction. A warning about an accurate classification may instead call for a change to the SHACL shape. Explain what would happen to other cases under each proposed correction.
+
+For example, Case 111 identifies a licensed engineer inspecting homes for an insurer. Which passage would authorize that engineer to regulate someone else’s work? Test the same parent against inspectors who work for a public body. Check each person’s authority separately.
+
+### Before and after a change
+
+- [ ] **Save the baseline.** Record the opinion, Board text, reader, shared vocabulary, case graph and database versions. Save a restore point, the current warnings, the graph nodes and edges, and the public views. Keep a separate record of the proposed changes.
+- [ ] **Test the inference in isolation.** Compare asserted and inferred types and the duties and relationships that follow. Check for another path to a removed parent, lost legitimate roles, conflicting types, missing references and newly implied duties. Run Pellet and SHACL without automatic repair. Explain each change in the results.
+- [ ] **Trace each decision.** Follow the party through the actions, events and states to the relevant obligations, principles, constraints, capabilities and resources. Check the claim, grounds, warrant, backing and any limits against the opinion. Keep all supported arguments. State what the inference contributes to the explanation.
+- [ ] **Reconcile the records.** Compare ProEthica’s working records, saved decision and narrative responses, OntServe’s current case graph, index, evidence and shared class definitions. Check labels, definitions, notes and passages. Follow every changed relationship in both directions. Compare the decision maker in the opinion with the agent URI in both saved responses, the canonical decision, the OntServe relationship and both graph views. Check each party to a joint decision. A matching label alone cannot establish identity. Rehearse the write and rollback before applying it in development.
+
+### What readers see
+
+| View | Evidence to check |
+| --- | --- |
+| Entities | Compare both graph views by node and by relationship. Check the party, role, description, direction and destination of every changed edge. |
+| Flow and Q&C | Compare Board questions, answers, attribution, links and counts with the baseline and the opinion. Check for retired questions. |
+| Provisions and Precedents | Verify which rule applied to which party at that time. Separate the facts and rules of earlier opinions. |
+| Timeline | Distinguish events that occurred from hypothetical outcomes and prescribed acts. Check the actor, order and any compliance finding. |
+| Narrative and Ethical Arguments | Follow every decision to its arguments and back on desktop and phone. Inspect the linked individuals, their supporting passages and the reasoning. Test the anonymous reader, print view and earlier bookmarks. |
+| OntServe | Open the individual and each relevant class. Compare the hierarchy, evidence, related individuals, backlinks and downloadable graph. Check scope and editor notes for useful distinctions. |
+
+### Closing the review
+
+- [ ] **Read the explanation again.** Would a reader following the links infer anything stronger than the opinion supports? Check for a missing party, an assumption presented as fact, a duplicated finding, or a rule presented as a Board decision. Reopen any affected case whose explanation has changed.
+- [ ] **Record the result.** Save the differences and verification results separately from the short case record. Record residual warnings and their disposition. A batch can pass its case checks while a shared class remains under review. Keep those statuses separate. Record the local development commit, verified backup and next case.
+
 ## Follow the reader's path
 
 1. Open each decision, its arguments and all return links in the anonymous reader. Check the people and organizations, primary and additional ontology links, older bookmarks and any displayed open issues. Confirm that the link label, destination and case agree.
