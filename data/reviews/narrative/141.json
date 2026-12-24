@@ -2,7 +2,7 @@
   "case_id": "141",
   "ber": "10-8",
   "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
-  "questions_sha256": "b77221deb2aaf4d6662c724fe768de1f130f4e78bec172c683c9064e1ddcfdfa",
+  "questions_sha256": "0239ae65c3ff83c63c872e9131c24259e3144217e6d392eb1403cfe64b926db0",
   "conclusion_sha256": "9c2d4c2e440a5ad78fb96474d1b6c48994ed02cb1ce663458c0b96a79e4f99b3",
   "opening": "A state agency invites firms to submit qualifications for a public engineering project. Engineer A responds. Engineer B intends to compete for the same work.",
   "participants": [
@@ -46,11 +46,11 @@
   "arguments": {
     "caution": {
       "title": "Sensitive information",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board cautions submitting engineers to consider omitting confidential or proprietary information.",
       "grounds": "The agency supplied one firm’s submission to a competitor.",
       "warrant": "A public submission may place sensitive business information within reach of others through ordinary disclosure procedures.",
-      "backing": "The Board links the possibility of disclosure under the applicable rules to the need to protect legitimate interests under II.4.",
+      "backing": "The Board bases its caution on the possibility of public disclosure under the applicable rules. It does not identify any confidential material in A’s submission.",
       "reference": "provisions",
       "duty": [
         "Confidentiality in public submissions",
@@ -58,12 +58,26 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "In response to a public request for qualifications (RFQ), Engineer A submits his firm’s engineering qualifications to a state agency for a public project using the state’s public procurement procedures. Prior to the interview process, Engineer B, a competitor of Engineer A, whose firm also intends to respond to the same RFQ, submits a state Freedom of Information Act (FOIA) request in order to obtain a copy of the qualifications information Engineer A submitted to the state. The state provides the information to Engineer B. Thereafter, Engineer B submits his firm’s engineering qualifications to the state agency for the same public project.",
+        "In passing, the Board would caution engineers that in situations such as the one represented by the facts of this case, an engineer may wish to avoid including any confidential or proprietary information in this type of submission to a public agency since such information could be subject to public disclosure under applicable laws and regulations."
+      ],
+      "related_entities": [
+        [
+          "Potential exposure of confidential information",
+          "Confidential_Information_Public_Submission_Risk"
+        ],
+        [
+          "The qualifications A submitted",
+          "Engineer_A_Qualifications_Submission"
+        ]
       ]
     },
     "request": {
       "title": "Access under the state procedures",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found Engineer B’s request ethical under the state’s procedures.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found B’s request ethical under the state’s procedures and advised B to submit the firm’s own qualifications first.",
       "grounds": "The state provided the qualifications through its public records process. The Board saw apparent compliance apart from its concern about timing.",
       "warrant": "Public scrutiny of qualifications can help expose misleading representations and protect the public interest in selecting qualified engineers.",
       "backing": "The Board considers open competition alongside II.4 on faithful service and II.5 on deceptive acts.",
@@ -74,27 +88,54 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Was it ethical for Engineer B to make the FOIA request in connection with the state’s procurement of engineering services?",
+        "In the context of the present case, the Board must assume that the referenced public procurement system was designed to advance the public interest in obtaining the most qualified engineering services and that the laws and regulations pertaining to that system were put into place to achieve that result. In this situation, overlooking the timing of Engineer B’s request, which is of concern to the Board, Engineer B appears to have been acting in a manner consistent with those laws and regulations, and the Board is not in a position to second guess or otherwise determine the appropriateness of those rules and regulations. Moreover, in view of the fact that the public procurement process is intended to be free and open in order to, among other considerations, avoid misrepresentations by parties including consultants, a review of a party’s representations provides the public with some degree of protection that misleading or deceptive representations are not made that could undermine the public interest.",
+        "It was ethical for Engineer B to make the FOIA request in connection with the state’s procurement of engineering services, pursuant to the State’s RFQ procedures."
+      ],
+      "related_entities": [
+        [
+          "The state’s procurement procedures",
+          "Public_Procurement_Procedures_In_Force"
+        ],
+        [
+          "Scrutiny of competing claims",
+          "Honesty_in_Procurement_Representations"
+        ]
       ]
     },
     "timing": {
       "title": "Submitting before requesting",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B should have waited until after the firm submitted its own qualifications.",
       "grounds": "Engineer B obtained a competitor’s submission while the firm still had its own response to prepare or submit.",
       "warrant": "Obtaining that access first could create an appearance of unfair advantage even when the procedure allows the request.",
-      "backing": "The Board applies the principle of free and open competition and the concern for fair dealing reflected in II.4.",
+      "backing": "The Board expressly qualifies its approval of the request by explaining how B could have avoided the appearance of impropriety.",
       "reference": "provisions",
       "duty": [
         "Fair competition",
         "Free_and_Open_Competition_in_Procurement"
       ],
       "analyses": [],
-      "note": "The opinion reports no copying or other use of the information."
+      "note": "The opinion reports no copying or other use of the information.",
+      "evidence": [
+        "In response to a public request for qualifications (RFQ), Engineer A submits his firm’s engineering qualifications to a state agency for a public project using the state’s public procurement procedures. Prior to the interview process, Engineer B, a competitor of Engineer A, whose firm also intends to respond to the same RFQ, submits a state Freedom of Information Act (FOIA) request in order to obtain a copy of the qualifications information Engineer A submitted to the state. The state provides the information to Engineer B. Thereafter, Engineer B submits his firm’s engineering qualifications to the state agency for the same public project.",
+        "It was ethical for Engineer B to make the FOIA request in connection with the state’s procurement of engineering services, pursuant to the State’s RFQ procedures. However, in order to avoid any appearance of impropriety, Engineer B should have made the FOIA request subsequent to Engineer B’s firm’s submitting its RFQ."
+      ],
+      "related_entities": [
+        [
+          "What B obtained before submitting",
+          "Competitor_Holds_Rival_Qualifications"
+        ],
+        [
+          "B as a competitor",
+          "Engineer_B_Competitor"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether the state should change its access rules.",
-    "DP4": "How soon the agency had to release the submission."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

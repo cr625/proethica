@@ -2,7 +2,7 @@
   "case_id": "4",
   "ber": "24-5",
   "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
-  "questions_sha256": "cce7f8ea9a3379a5b9e36dc843a6722dd4d6a568386db92c5684b8021c5efee3",
+  "questions_sha256": "6ab09ad919e3a9fd82fb54187d56d8858ceccb1da5b448259da8de71cdfecefc",
   "conclusion_sha256": "b78192c84d3bb5ad893e32fa4d59811baf8eca1653d3237d13d2358c820e2979",
   "opening": "The City hires Engineer K to design flood protection for a growing urban area. A concrete floodwall would protect the area quickly at a lower initial cost. If the City later needed more capacity, it would have to replace the wall. Restored wetlands and other natural controls would cost more initially and take years to mature, but the City could expand them.",
   "participants": [
@@ -51,7 +51,7 @@
   "arguments": {
     "mitigation": {
       "title": "Reducing the risk to the neighborhood",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer K and the design team should explore ways to reduce the risk to residents.",
       "grounds": "The floodwall could divert water toward one neighborhood during a rare flood.",
       "warrant": "When a design transfers a foreseeable risk to one community, protecting the public calls for considering ways to reduce that risk within the design.",
@@ -64,11 +64,30 @@
       "analyses": [
         "DP5"
       ],
-      "note": "The Board suggests combining the wall with natural controls. It leaves the choice of measures open."
+      "note": "The Board suggests combining the wall with natural controls. It leaves the choice of measures open.",
+      "evidence": [
+        "Engineer K discovers that the Traditional Approach could disproportionately impact a nearby underserved community by diverting floodwaters to their neighborhood under low-probability but high-volume conditions—particularly if the design capacity of the Traditional Approach is breached.",
+        "The BER next turns to how Engineer K should address disproportionate impact. BER Case 15-12 discusses the tradeoffs involved with routing a highway. Certainly, highway routing concerns and disparate impact have been discussed at depth in the media, and there are several additional BER cases that discuss highway routing (BER Cases 65-9 and 73-9). The take aways from these cases are there is not necessarily one correct answer, and that engineers should be creative when looking at solutions. In BER Case 15-12, the engineer was encouraged to think beyond the binary of tearing down the farmhouse or finding another highway route — could the farmhouse be relocated?",
+        "This type of creative thinking is incumbent on Engineer K and their team when considering the impact of floodwaters on the underserved community. For example, analysis of whether some combination of the traditional approach (with a quick solution to the flooding problems) be used with sustainable provisions in the underserved community to mitigate the risk if a portion of the traditional system does not work."
+      ],
+      "related_entities": [
+        [
+          "Risk to the neighborhood",
+          "Underserved_Community_Diversion_Risk"
+        ],
+        [
+          "The alternative considered in 15-12",
+          "BER_Case_15-12"
+        ],
+        [
+          "Fair treatment of residents",
+          "Dignity_and_Fairness_to_Underserved_Community"
+        ]
+      ]
     },
     "disclosure": {
       "title": "Presenting both designs",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer K should present both approaches if Engineer K considers both viable.",
       "grounds": "Both designs could work. Their cost, timing, capacity and effects on residents differ.",
       "warrant": "The City needs the advantages and disadvantages of each viable approach to make an informed choice. An engineer’s preference cannot substitute for that comparison.",
@@ -81,11 +100,30 @@
       "analyses": [
         "DP1"
       ],
-      "note": "Engineer K may recommend the approach that best serves the City’s needs."
+      "note": "Engineer K may recommend the approach that best serves the City’s needs.",
+      "evidence": [
+        "During the initial design phase, Engineer K identifies two potential approaches, both of which could be successfully designed and implemented:",
+        "The BER have referenced multiple Code citations, and there are others that could be added to the list. Generally, Engineer K should use all of their knowledge and ability to study the problem, develop solutions, and recommend to the City the option (or options) they believe are best. Engineer K has identified two options for the City to consider—the traditional approach and the sustainable approach. Each should be presented completely, and the advantages and disadvantages of each should be included.",
+        "Engineer K should present both approaches to the City if Engineer K believes both are viable solutions."
+      ],
+      "related_entities": [
+        [
+          "Completeness of the report",
+          "Engineer_K_Complete_Reporting_Duty"
+        ],
+        [
+          "Why K could recommend green infrastructure",
+          "Sustainable_Development_Adherence_Encouragement"
+        ],
+        [
+          "What disclosure required in 21-7",
+          "BER_Case_21-7"
+        ]
+      ]
     },
     "contract": {
       "title": "Responsibility after approval",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer K must continue designing the floodwall under the contract.",
       "grounds": "City officials heard both proposals and the warning about diverted water before choosing the floodwall.",
       "warrant": "The City entrusted Engineer K with developing alternatives. Once accountable officials selected a viable approach, the contract called for Engineer K to carry out that choice.",
@@ -96,13 +134,31 @@
         "Engineer_K_Faithful_Agent_Duty"
       ],
       "analyses": [
-        "DP3",
         "DP4"
+      ],
+      "evidence": [
+        "If the City hires Engineer K and tells them what to do, then Engineer K is acting as the City’s agent—Engineer K should do what the city instructs them to do.",
+        "If the City hires Engineer K and gives them discretion in how to complete a task, Engineer K is acting as a trustee — the City trusts that Engineer K will do the job as if they were doing it themselves.",
+        "Ultimately, Engineer K will present the design alternatives to the City decision makers so they can make a choice. Once the decision is made, Engineer K should act as a faithful agent and follow the decision made by City officials. These officials serve at the will of the people and are ultimately accountable to the people for their decisions. Engineer K should respect that accountability and not be motivated by self-interest in a sustainable solution if the City decides against it. In fact, an effort to influence the award of a contract by a public authority would be a violation of Code section II.5.b.",
+        "Because Engineer K has entered into a contract to design the new flood water control system, Engineer K has an ethical obligation to act as a faithful agent or trustee. Engineer K is ethically obligated to fulfill their contractual obligations to the City and continue to design the Traditional Approach as approved by the City."
+      ],
+      "related_entities": [
+        [
+          "Who chooses the design",
+          "Engineer_K_Decision_Deference_Duty"
+        ],
+        [
+          "K continues work",
+          "Implementation_Continuation"
+        ],
+        [
+          "What officials knew before deciding",
+          "Full_Disclosure_To_City"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer K should press officials to reconsider mitigation after approval."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

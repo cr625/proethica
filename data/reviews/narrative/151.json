@@ -2,7 +2,7 @@
   "case_id": "151",
   "ber": "75-5",
   "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
-  "questions_sha256": "1d7554d76ee136cdfe31255c6b5e1f230fced933b596c767a3d2c9d08b806a9a",
+  "questions_sha256": "516fecd9b63644cd40b15eef5c113fef12dff9f37d2cb63ed3e9de06dbd7668b",
   "conclusion_sha256": "376cae8ff5fa9e0e17a4e0314afd0a13a069ad99e32538100f8e964445f993ef",
   "opening": "Two independent examples put the scope of professional discipline before the Board. Both concern personal conduct outside the performance of engineering services.",
   "participants": [
@@ -26,7 +26,7 @@
     {
       "title": "Deciding the scope of discipline",
       "context": "In Example 1, Engineer A pleads guilty to first-degree theft and receives a short jail term, five years of supervised probation and an order to make restitution. While employed as an engineer during probation, Engineer A writes and cashes fraudulent checks. In Example 2, Engineer B is convicted of filing fraudulent income tax returns. Newspapers identify Engineer B as an engineer.",
-      "decision": "A professional society must decide whether the conduct in each example warrants attention under its Code even though it occurred outside engineering practice.",
+      "decision": "The Board must decide whether the Code reaches the conduct in both examples even though it occurred outside engineering practice.",
       "outcome": "The case records the criminal proceedings. It reports no separate judgment on the checks or professional sanction in either example.",
       "arguments": [
         "checks",
@@ -38,7 +38,7 @@
   "arguments": {
     "checks": {
       "title": "Theft and fraudulent checks",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the personal misconduct in the first example a violation of the Code.",
       "grounds": "Engineer A pleaded guilty to theft and later wrote and cashed fraudulent checks while on probation.",
       "warrant": "Serious dishonesty outside an assignment can undermine public confidence in the integrity expected of engineers.",
@@ -49,14 +49,33 @@
         "Engineer_A_Honor_Upholding_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP4"
+        "DP1"
+      ],
+      "evidence": [
+        "Example 1—Engineer A was charged with the criminal offense of theft in the first degree and pleaded guilty. He was sentenced to a short jail term and five years of supervised probation and to make restitution. During his period of probation he was employed as an engineer by another firm and while so employed he engaged in the writing and cashing of fraudulent checks.",
+        "It would be incongruous if these kinds of moral imperatives were construed so as to ignore the type of personal behavior which is bound to bring disrepute to the entire profession for the acts of a few without any attempt to impose whatever corrective action is possible so that the public may know that the profession recognizes its obligations to justify public confidence in the profession.",
+        "Section 3—\"The Engineer will avoid all conduct or practice likely to discredit or unfavorably reflect upon the dignity or honor of the profession.\"",
+        "Personal misconduct of the types described is a violation of the Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "A’s plea concerning theft",
+          "Guilty_Plea"
+        ],
+        [
+          "The later conduct during probation",
+          "Fraudulent_Check_Scheme"
+        ],
+        [
+          "Public confidence in engineers",
+          "Public_Confidence_in_the_Profession"
+        ]
       ]
     },
     "tax": {
       "title": "Fraudulent returns",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board included Engineer B’s conduct in the same finding.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found that B’s filing of fraudulent tax returns violated the Code.",
       "grounds": "Engineer B was convicted of filing fraudulent income tax returns and publicly identified as an engineer.",
       "warrant": "Proven fraud can call professional trustworthiness into question even when no engineering service is involved.",
       "backing": "The Board applies former Section 3 on conduct likely to discredit the profession. The opinion notes that Sections 1 and 3 no longer exist.",
@@ -65,15 +84,29 @@
         "Professional honor",
         "Engineer_B_Honor_Upholding_Duty"
       ],
-      "analyses": [
-        "DP2"
+      "analyses": [],
+      "evidence": [
+        "Example 2—Engineer B was charged with, tried and convicted of the offense of filing fraudulent income tax returns to the Internal Revenue Service. The newspaper accounts of the case noted that he was an engineer.",
+        "We are therefore of the view, and are now prepared to state, that personal misconduct of the kind indicated in this case is subject to the Code of Ethics and may be dealt with accordingly under the code in addition to whatever action may be appropriate by legal authorities.",
+        "Section 3—\"The Engineer will avoid all conduct or practice likely to discredit or unfavorably reflect upon the dignity or honor of the profession.\"",
+        "Personal misconduct of the types described is a violation of the Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "B’s conviction",
+          "Engineer_B_Tax_Fraud_Conviction"
+        ],
+        [
+          "How the press identified B",
+          "Engineer_B_Newspaper_Identification"
+        ]
       ]
     },
     "limits": {
       "title": "Limits on discipline",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Professional societies may consider official findings of serious misconduct and should exercise restraint.",
-      "grounds": "The examples involve a guilty plea and a conviction. Only the second mentions press coverage.",
+      "grounds": "The examples involve a guilty plea to theft and a conviction for filing fraudulent tax returns. The Board reports no separate judgment on A’s later checks.",
       "warrant": "Official findings give a society a basis for protecting public confidence while respecting the limits of its authority over private life.",
       "backing": "The Board draws on the purpose of the Code and distinguishes the issues reserved in Cases 62-14 and 68-7.",
       "reference": "precedents",
@@ -81,14 +114,30 @@
         "Judgment in professional discipline",
         "NSPE_Society_Judicious_Discipline_Duty"
       ],
-      "analyses": [
-        "DP3"
+      "analyses": [],
+      "qualifier": "The opinion leaves any disciplinary response to the society’s judgment. It specifies no sanction.",
+      "evidence": [
+        "We do not consider at this time whether this application would hold if the violation pertained to conduct not related to engineering practice.\"",
+        "This concept is recognized in the laws governing professionals. The state engineering registration laws similarly follow these precepts in authorizing the state registration board to discipline a registrant upon conviction for any felony or any crime involving moral turpitude. This broad authority, including suspension or revocation of license, is intended to go beyond transgressions related to the practice of engineering because another part of the state board authority provides for reprimand, suspension or revocation of license for \"misconduct in the practice of his profession.\"",
+        "Needless to say, professional societies with disciplinary authority must be careful and judicious in dealing with personal activity unrelated to professional services and must not unde take to control or decide purely personal habits or conduct or individuals. But when the conduct has been determined by proper legal authority to be beyond the pale of activity sanctioned by society the professional society may take note of such official findings and act accordingly to protect the good name of the profession."
       ],
-      "qualifier": "The Board cautions against regulating purely personal habits and sets no requirement for publicity."
+      "related_entities": [
+        [
+          "Limits on the society’s authority",
+          "NSPE_Society_Personal_Conduct_Control_Limit"
+        ],
+        [
+          "The analogy to state registration laws",
+          "Registration_Board_Discipline_Authority"
+        ],
+        [
+          "What Case 68-7 left open",
+          "Case_No._68-7"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP5": "What professional penalties, if any, each engineer should receive."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

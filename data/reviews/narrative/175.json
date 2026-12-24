@@ -2,7 +2,7 @@
   "case_id": "175",
   "ber": "92-4",
   "source_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
-  "questions_sha256": "e8b4ced0402f8d67d1ba6ebb8605ff9be68f8e02e6787d10b04bb12db73b9bcc",
+  "questions_sha256": "09c92bb8bb48f0e763bd7b877acba6169773f9910f27f8d97bf7d59d7c2796fa",
   "conclusion_sha256": "6d03de73b28d3965df46b76332d103945c4f59634932e6ff1ea7deb5d36b3103",
   "opening": "Engineer A, an environmental engineer for the state, is assigned a construction permit for a power plant at a manufacturing facility. A superior urges quick action and believes the proposed boiler process will remove 90 percent of the sulfur dioxide and satisfy the rules. Engineer A believes external scrubbers are necessary.",
   "participants": [
@@ -52,8 +52,8 @@
   "arguments": {
     "guidance": {
       "title": "Consulting the registration board",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board of Ethical Review considered the inquiry appropriate.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The Board of Ethical Review considered it appropriate for A to seek advice from the registration board.",
       "grounds": "Engineer A sought advice about the possible consequences of approving a permit believed to violate environmental rules.",
       "warrant": "Consulting the body responsible for licensure can clarify professional responsibilities when a superior disputes a safety judgment.",
       "backing": "The Board treats the inquiry as consistent with II.1.a on raising concerns when judgment is overruled.",
@@ -62,11 +62,25 @@
         "Accountability under pressure",
         "Engineer_A_Accountability_Under_Pressure"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "Engineer A contacts the state engineering registration board and is informed, based upon the limited information provided to the board that suspension or revocation of his engineering license was a possibility if he prepared a permit that violated environmental regulations.",
+        "Under the facts, Engineer A affirmatively sought the opinion of the state as to whether his approval of the permit could violate the state engineering registration law. We believe Engineer A's actions in this regard constitute appropriate conduct and actions are consistent with Section II.1.a. of the Code."
+      ],
+      "related_entities": [
+        [
+          "What the registration board said",
+          "State_Engineering_Registration_Board"
+        ],
+        [
+          "A’s inquiry",
+          "Registration_Board_Consultation"
+        ]
+      ]
     },
     "permit": {
       "title": "Issuance and refusal",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the refusal ethical and said issuing the permit would have been unethical.",
       "grounds": "Engineer A considered the proposed controls inadequate despite the superior’s contrary assessment.",
       "warrant": "An engineer who believes a design fails applicable safety requirements cannot justify approving it on the strength of a superior’s assurance.",
@@ -79,11 +93,31 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board gives no independent determination of the boiler’s performance."
+      "note": "The Board gives no independent determination of the boiler’s performance.",
+      "evidence": [
+        "Engineer A believes the plans as drafted are inadequate to meet the regulation requirements and that outside scrubbers to reduce sulphur dioxide emissions are necessary and without them the issuance of the permit would violate certain air pollution standards as mandated under the 1990 Clear Air Act. His superior believes that plans which involve limestone mixed with coal in a fluidized boiler process would remove 90% of the sulphur dioxide will meet the regulatory requirements.",
+        "Engineer A refused to issue the permit and submitted his findings to his superior. The department authorized the issuance of the permit.",
+        "However, we believe it would not have been ethical for Engineer A to withdraw from further work on the project because Engineer A had an obligation to stand by his position consistent with his obligation to protect the public, health, safety and welfare and refuse to issue the permit. Engineers have an essential role as technically-qualified professionals to \"stick to their guns\" and represent the public interest under the circumstances where they believe the public health and safety is at stake.",
+        "It would not have been ethical for Engineer A to withdraw from further work on the project. It would not have been ethical for Engineer A to issue the permit. It was ethical for Engineer A to refuse to issue the permit."
+      ],
+      "related_entities": [
+        [
+          "The disputed emission controls",
+          "Scrubber_Compliance_Disagreement"
+        ],
+        [
+          "A’s refusal",
+          "Permit_Issuance_Refusal"
+        ],
+        [
+          "The department’s later action",
+          "Permit_Authorization"
+        ]
+      ]
     },
     "withdrawal": {
       "title": "Continuing responsibility",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board expressly found that withdrawing from further work would have been unethical.",
       "grounds": "Engineer A saw a public health issue and had documented the grounds for refusal.",
       "warrant": "The Board reasoned that an engineer in this public role should stand by the technical judgment when public safety is at stake.",
@@ -96,27 +130,57 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The final sentence of the discussion describes disassociation as avoiding professional compromise. That language is in tension with the explicit conclusion on withdrawal."
+      "evidence": [
+        "However, we believe it would not have been ethical for Engineer A to withdraw from further work on the project because Engineer A had an obligation to stand by his position consistent with his obligation to protect the public, health, safety and welfare and refuse to issue the permit. Engineers have an essential role as technically-qualified professionals to \"stick to their guns\" and represent the public interest under the circumstances where they believe the public health and safety is at stake.",
+        "It would not have been ethical for Engineer A to withdraw from further work on the project."
+      ],
+      "related_entities": [
+        [
+          "The limit on withdrawal",
+          "Engineer_A_Withdrawal_Prohibition"
+        ],
+        [
+          "Why the spending dispute in 82-5 differed",
+          "BER_Case_82-5"
+        ]
+      ],
+      "reservation": {
+        "passage": "This case involves a question of public health and welfare and Engineer A's decision to disassociate himself from further work on this project avoids having Engineer A being placed in a professionally compromising situation.",
+        "text": "The discussion ends by describing disassociation as a way to avoid professional compromise. The Board expressly rejects withdrawal both earlier in the discussion and in its conclusion. The facts record refusal and submission of findings."
+      }
     },
     "notice": {
       "title": "Further contact with authorities",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board saw no need for another notice on these facts.",
       "grounds": "State officials already knew of the issue and had opened an investigation.",
       "warrant": "The purpose of alerting responsible authorities had been met. Another notice would convey no new warning.",
       "backing": "The Board contrasts the hidden problem in Case 88-6 when explaining the scope of II.1.a.",
       "reference": "precedents",
       "duty": [
-        "Reporting safety concerns",
-        "Engineer_A_Findings_Reporting_Duty"
+        "Why another notice was unnecessary",
+        "Engineer_A_Redundant_Reporting_Limit"
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "The case had received widespread publicity in the news media and is currently being investigated by state authorities.",
+        "Turning to the facts of this case, we believe the situation involved in this case is in many ways similar to the situation involved in BER Case 88-6. This, unlike BER Case 82-5 did not involve a matter of personal conscience, but rather a matter which had a direct impact upon the public health and safety. Yet unlike the circumstances involved in BER Case 88-6 where the issues were hidden from public note, here, the case involves facts which have received coverage in the media. In view of this fact, we do not believe it is incumbent upon Engineer A to bring this issue to the attention of the \"proper authorities\". As we see it, such officials are already aware of the situation and have begun an investigation. The reason for our position in BER Case 88-6 was that the engineer's failure to bring the problems to the attention of the \"proper authorities\" made it more probable that danger would ultimately result to the public health, safety and welfare. Here, the circumstances are presumably already known to appropriate public officials. To bring the matter to their attention is a useless act."
+      ],
+      "related_entities": [
+        [
+          "The investigation in progress",
+          "State_Authorities_Investigation"
+        ],
+        [
+          "The hidden danger in 88-6",
+          "BER_Case_88-6"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How to judge the superior’s instruction separately."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

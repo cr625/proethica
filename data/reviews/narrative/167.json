@@ -2,7 +2,7 @@
   "case_id": "167",
   "ber": "76-6",
   "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
-  "questions_sha256": "61b5337a57da60578b398ef4a612a28ace4e2b53ea94b3a77f2efa54aeb382f4",
+  "questions_sha256": "d34e219ed2f5bbc4de5016cb50107b08b7768cefb3f3b0222a193a8344f80b6e",
   "conclusion_sha256": "286adbc25017abc9f6dd326b309a5094612d7942d14c3b4c44cc95ccefd2c1bc",
   "opening": "Richard Roe heads an engineering firm negotiating its first contract in a particular foreign country. A senior government official tells Roe that successful firms customarily give personal gifts to the officials who can award contracts and that local law permits the practice.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "gifts": {
       "title": "Gifts tied to the award",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Roe to accept the contract and make the gifts as described.",
       "grounds": "The proposed recipients controlled awards. The official tied cooperation and future work to giving them personal gifts.",
       "warrant": "The stated consequences make the gifts consideration for securing work, even without a written term or a specified amount.",
@@ -43,31 +43,65 @@
         "Independent_Judgment_Free_of_Gifts"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
       ],
-      "note": "The Board inferred that the gifts would be substantial."
+      "note": "The Board inferred that the gifts would be substantial.",
+      "evidence": [
+        "On its face, the code is clear and direct to the point. There is no question under the factual situation that the gifts are a direct consideration for securing the work, and there is here no pretense about the intention of the foreign government officials.",
+        "In the case before us we are not told the amount of proposed gifts, but we take it in context that they would be substantial. Accordingly, they would clearly be a violation of the code if offered in the United State.",
+        "Code of Ethics--Section 11b--\"He will not pay, or offer to pay, either directly or indirectly, and commission, political contribution, or a gift, or other consideration in order to secure work, exclusive of securing salaried positions through employment agencies.\"",
+        "It would unethical for Roe to accept the contract and make the gifts as described."
+      ],
+      "related_entities": [
+        [
+          "What former Section 11b forbade",
+          "Roe_Foreign_Official_Gift_Prohibition"
+        ],
+        [
+          "The unwritten condition",
+          "Gift_Condition_Kept_Off_Contract"
+        ],
+        [
+          "Courtesies and inducements in 60-9",
+          "Case_60-9"
+        ]
+      ]
     },
     "pressure": {
       "title": "Local custom and commercial pressure",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board applied the same prohibition abroad and held that Roe could decline the arrangement.",
       "grounds": "The official described local acceptance, competitors’ compliance and the risk of losing business.",
       "warrant": "An exception for competitive pressure would let the practices of competitors determine the standard of professional integrity.",
-      "backing": "The Board invokes service before profit and cites the rescinded exception for foreign tenders as an analogy.",
+      "backing": "The Board invokes service before profit. It draws an analogy to the rescinded provision on foreign tenders. That provision concerned bidding and gave no permission to make gifts.",
       "reference": "provisions",
       "duty": [
         "Ethical standards for foreign work",
         "Uniform_Ethics_for_Foreign_Work"
       ],
-      "analyses": [
-        "DP2",
-        "DP3"
+      "analyses": [],
+      "evidence": [
+        "Roe is further advised that while the condition is not to be included in the contract, his failure to make the gifts will result in no further work being awarded to the firm and to expect poor cooperation in performing the first contract. He is further told that other firms have adhered to the local practice in regard to such gifts.",
+        "Even though the practice may be legal and accepted in the foreign country, and even though some might argue o pragmatic grounds that United State commercial companies should \"go along\" to protect the jobs of employees in this country, we cannot accept it for professional services. No amount of rationalization or explanation will change the public reaction that the profession's claim of placing service before profit has been compromised by a practice which is repugnant to the basic principles of ethical behavior under the laws and customs of this country. Even if the \"go along\" philosophy is accepted as an exception only for foreign work, the result must be a \"chipping away\" of ethical standards, leading to contention that such conduct should also be accepted in the United States when and if it is argued that such is the local or area practice.",
+        "This approach is not dissimilar to the arguments advanced by those who have so recently been revealed as offering financial payments to public officials to influence the award of contracts for architect-engineer services. The rationale was \"We had no choice. Others were doing it, and if we did not we would not be considered.\" The short answer is that there is a choice--the choice of declining to be drawn into a seamy procedure for self-gain."
+      ],
+      "related_entities": [
+        [
+          "Consequences the official described",
+          "Retaliation_Risk_For_Withholding_Gifts"
+        ],
+        [
+          "Application of the Code abroad",
+          "Roe_Foreign_Work_Code_Compliance_Duty"
+        ],
+        [
+          "The directors’ separate decision on tenders",
+          "NSPE_Board_of_Directors"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How Roe should conduct any further negotiations over contract language."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

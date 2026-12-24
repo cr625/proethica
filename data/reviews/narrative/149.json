@@ -2,7 +2,7 @@
   "case_id": "149",
   "ber": "92-6",
   "source_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
-  "questions_sha256": "e4ef2fb854f1a8efe4187eb4bc2e33afda32d285007d26b0aa07704399893b8a",
+  "questions_sha256": "adb986ba3228bd0f6322c6886df3eb217fbe60b7b29627244cdbfadffbd5c1e8",
   "conclusion_sha256": "e5ba85a5345c30081c48c0f69465cde7d536c1e3a3af0ebd99b1bdab8730a6a2",
   "opening": "Engineer B directs Technician A to sample drums on a client’s property. Based on experience, Technician A thinks analysis would probably classify the contents as hazardous waste and asks what to do with the samples.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "business": {
       "title": "The client relationship",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board rejected the limited response and saw preserving business relations as Engineer B’s apparent priority.",
       "grounds": "Engineer B referred to the other business. The Board found no promise of confidentiality.",
       "warrant": "Avoiding a difficult conversation could endanger workers and the public and harm the client’s own long-term interests.",
@@ -58,11 +58,29 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Technician A is then told by Engineer B that since the client does other business with the firm, Engineer B will tell the client where the drums are located but do nothing else.",
+        "Unlike the facts in the earlier cases, Engineer B made no oral or written promise to maintain the client's confidentiality. Instead, Engineer B consciously and affirmatively took actions that could cause serious environmental danger to workers and the public, and also a violation of various environmental laws and regulations. Under the facts, it appears that Engineer B's primary concern was not so much maintaining the client's confidentiality as it was in maintaining good business relations with a client. In addition, it appears that as in all cases which involve potential violations of the law, Engineer B's actions may have had the effect of seriously damaging the long-term interests and reputation of the client."
+      ],
+      "related_entities": [
+        [
+          "B’s apparent motive",
+          "Client_Business_Relationship_Conflict"
+        ],
+        [
+          "Absence of a confidentiality promise",
+          "No_Confidentiality_Promise_by_Engineer_B"
+        ],
+        [
+          "Risk to the client",
+          "Client_Long-Term_Interest_Damage_Risk"
+        ]
       ]
     },
     "warning": {
       "title": "A direct warning",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to give only the limited notice. Engineer B should have explicitly identified the suspected hazard.",
       "grounds": "Technician A thought a hazardous classification likely. Engineer B described the material as questionable.",
       "warrant": "Even a strong hint leaves the client to infer a material risk that bears directly on how the drums should be handled.",
@@ -73,30 +91,61 @@
         "Engineer_B_Drum_Hazard_Disclosure_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2"
+        "DP1"
+      ],
+      "evidence": [
+        "Thereafter, Engineer B informs the client of the presence of drums containing \"questionable material\" and suggests that they be removed.",
+        "In this regard, we would also note that under the facts it appears that the manner in which Engineer B communicated the presence of the drums on the property must have suggested to the client that there was a high likelihood that the drums contained hazardous materials. We believe that this subterfuge is wholly inconsistent with the spirit and intent of the Code of Ethics because it makes the engineer an accomplice to what may amount to an unlawful action.",
+        "It was unethical for Engineer B to merely inform the client of the presence of the drums. It was unethical for Engineer B to fail to advise his client that he suspected hazardous material and provide a recommendation concerning removal and disposal in accordance with federal, state and local laws."
+      ],
+      "related_entities": [
+        [
+          "Suspicion based on the sampling",
+          "Suspected_Hazardous_Drum_Contents"
+        ],
+        [
+          "What B told the client",
+          "Partial_Client_Disclosure"
+        ],
+        [
+          "The standard of candor",
+          "Honesty_against_Subterfuge"
+        ]
       ]
     },
     "analysis": {
       "title": "Advice on removal and disposal",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "Engineer B should have advised the client on removal and disposal under applicable federal, state and local requirements.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "B should have recommended analysis and advised the client on removal and disposal under applicable federal, state and local requirements.",
       "grounds": "Engineer B suggested removal without the recommended guidance. The discussion calls for analysis of the contents.",
       "warrant": "The classification bears on the precautions and requirements for disposal. A recommendation to remove the drums alone leaves that question unanswered.",
       "backing": "The Board applies the public safety duties in I.1 and II.1 to the advice given before removal.",
       "reference": "provisions",
       "duty": [
-        "Advice about hazardous waste",
-        "Engineer_B_Hazardous_Waste_Notification_Duty"
+        "Advice B owed the client",
+        "Engineer_B_Drum_Hazard_Disclosure_Duty"
       ],
       "analyses": [
         "DP3"
       ],
-      "qualifier": "If analysis confirms the hazard, the Board places responsibility for proper disposal on the client."
+      "qualifier": "If analysis confirms the hazard, the Board places responsibility for proper disposal on the client.",
+      "evidence": [
+        "Clearly, Engineer B's responsibility under the facts was to bring the matter of the drums possibly containing hazardous material to the attention of the client with a recommendation that the material be analyzed. To do less would be unethical. If analysis demonstrates that the material is indeed hazardous, the client would have the obligation of disposing of the material in accordance with applicable federal state and local laws.",
+        "It was unethical for Engineer B to merely inform the client of the presence of the drums. It was unethical for Engineer B to fail to advise his client that he suspected hazardous material and provide a recommendation concerning removal and disposal in accordance with federal, state and local laws."
+      ],
+      "related_entities": [
+        [
+          "The client’s conditional responsibility",
+          "Client_Hazardous_Material_Disposal_Duty"
+        ],
+        [
+          "What A knew about handling hazardous waste",
+          "Legal_Handling_Requirement_Knowledge"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP5": "How Technician A should respond to the instruction to document the samples."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

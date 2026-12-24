@@ -2,7 +2,7 @@
   "case_id": "5",
   "ber": "24-4",
   "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
-  "questions_sha256": "2bb5e90c48c7de9ab9c17d8ae0486227a3672ee86afea8b144105606fb4aaad6",
+  "questions_sha256": "213d63445f7645f68b5f1d71242f7e600e7ef41460ddab3b1917b09bc2736496",
   "conclusion_sha256": "9274d6997f14a582d2706cce344f8292344468a8e083dda98fda018f47f4cc54",
   "opening": "The City hires Engineer M to lead a highway upgrade through Community P, a historically underserved neighborhood. The City requires public input. Engineer M’s firm partners with Firm DBA, whose communications department organizes the meetings in Community Q, along an alternate route.",
   "participants": [
@@ -35,16 +35,16 @@
   "moments": [
     {
       "title": "Limited participation from Community P",
-      "context": "The meeting times and locations make attendance difficult for residents of Community P. Firm DBA provides no way to submit written comments and holds no virtual meetings. Few residents attend. Those who do raise concerns about displacement and disruption to local businesses.",
-      "decision": "Engineer M must decide whether to question the arrangements with Firm DBA.",
-      "outcome": "Engineer M raises concerns. Firm DBA cites past practice and says City leaders instructed the firm to conduct the meetings this way.",
+      "context": "Firm DBA holds the meetings in Community Q, along the alternate route. The times and locations make attendance difficult for Community P residents. They cannot submit written comments or attend online. The few who attend raise concerns about displacement and local businesses. Engineer M objects to the arrangements. DBA cites past practice and says City leaders gave specific instructions.",
+      "decision": "Many comments favor the route through Community P. Firm DBA must decide what those comments and the limited opposition establish about support among Community P residents.",
+      "outcome": "Firm DBA reports that Community P supports the project. It omits the meeting times and locations and the lack of a way to submit written comments.",
       "arguments": [
         "responsibility"
       ]
     },
     {
       "title": "A claim of community support",
-      "context": "Many comments favor routing the highway through Community P instead of Community Q. Firm DBA reports that Community P supports the project, citing favorable comments and little opposition. The report omits where and when the meetings took place and that residents could not submit written comments.",
+      "context": "Engineer M has already questioned the meeting arrangements. The report now treats the lack of significant opposition as evidence of support despite the barriers to participation.",
       "decision": "Engineer M must decide whether to challenge the report and whom to approach if Firm DBA resists correction.",
       "outcome": "The facts end with the report. The Board describes how Engineer M should proceed.",
       "arguments": [
@@ -56,10 +56,10 @@
   "arguments": {
     "responsibility": {
       "title": "Responsibility for public outreach",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The NSPE Code applies to the public outreach work of Firm DBA.",
-      "grounds": "Licensed professional engineers hold ownership positions and supervise every department, including the one conducting outreach.",
-      "warrant": "The engineers responsible for the firm’s conduct retain their obligations to the public when supervising communications work.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Code applied to Firm DBA’s outreach. DBA acted unethically when it reported that Community P supported the project.",
+      "grounds": "Licensed engineers held ownership positions and supervised every department. DBA claimed community support without disclosing the barriers residents faced in taking part.",
+      "warrant": "Engineers retain their duty to the public when they supervise communications work. That duty requires an honest account of whose views the report represents.",
       "backing": "The Board applies the public welfare duty in Canon I.1 and the professional conduct requirements of the Code’s preamble.",
       "reference": "provisions",
       "duty": [
@@ -67,14 +67,34 @@
         "Firm_DBA_Code_Adherence_Duty"
       ],
       "analyses": [
-        "DP5"
+        "DP1"
       ],
-      "note": "The Board leaves any obligations under a public relations code to others."
+      "note": "The Board leaves any obligations under a public relations code to others.",
+      "evidence": [
+        "Firm DBA has licensed professional engineers in charge or in supervisory roles of all departments in the firm as well as in Firm DBA ownership.",
+        "The overriding issue for the Board of Ethical Review (BER) to consider in this case is that of the actions of Firm DBA. The ethical requirements of Firm DBA must be clarified before establishing what actions are required by Engineer M. As stated, Firm DBA provided a report that omitted details about where the sessions were held and at what time of day the sessions were held, including not identifying that written comments were not accepted. Additionally, Firm DBA’s report claimed Community P supported the project, without any evidence to support that claim. These actions likely violated the NSPE Code of Ethics ( Code) regarding issuing statements in an objective and truthful manner, deceptive acts, misrepresentation of fact, and omitting a material fact",
+        "However, the Code has been revised since that time. The most fundamental and primary Canon of the Code is to hold paramount the safety, health, and welfare of the public. The facts in this case state that Firm DBA has licensed professional engineers in charge or in supervisory roles of all departments in the firm as well as ownership. It would be difficult to believe that through their duties as licensed professional engineers, the Code would be irrelevant to the Firm’s business dealings simply because the services being provided were not engineering from a design, calculation, or engineering judgment perspective but were confined to communication and public relation services. The Preamble of the Code of states that professional behavior requires adherence to the highest principles of ethical conduct. Therefore, the Code applies to Firm DBA.",
+        "The actions of Firm DBA are not ethical under the Code as the services provided were under the supervision and ownership of licensed professional engineers."
+      ],
+      "related_entities": [
+        [
+          "The engineers responsible for outreach",
+          "Firm_DBA_Principal_Engineers"
+        ],
+        [
+          "Responsibility for oversight",
+          "Firm_DBA_Principals_Ethical_Practice_Duty"
+        ],
+        [
+          "The earlier rule in 60-3",
+          "BER_Case_60-3"
+        ]
+      ]
     },
     "challenge": {
       "title": "What the comments establish",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "Firm DBA acted unethically in claiming Community P’s support. Engineer M should challenge the report.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Engineer M should challenge the validity of Firm DBA’s report.",
       "grounds": "Few residents of Community P participated. The report omitted the barriers to participation, and the favorable comments concerned the choice of route.",
       "warrant": "When the process limits who can respond, little opposition provides weak evidence of consent. Readers need to know whose views the comments represent.",
       "backing": "NSPE Code II.3.a requires relevant information in reports. III.3.a prohibits material misrepresentations and omissions.",
@@ -84,14 +104,29 @@
         "Firm_DBA_Complete_Report_Duty"
       ],
       "analyses": [
-        "DP1",
         "DP2"
+      ],
+      "evidence": [
+        "Few Community P members participate, and those who do express concerns about the project’s potential to displace residents and disrupt local businesses. Many comments are received that support the upgrade through the historically underserved, underrepresented, and overburdened neighborhood (Community P) and not through Community Q.",
+        "The overriding issue for the Board of Ethical Review (BER) to consider in this case is that of the actions of Firm DBA. The ethical requirements of Firm DBA must be clarified before establishing what actions are required by Engineer M. As stated, Firm DBA provided a report that omitted details about where the sessions were held and at what time of day the sessions were held, including not identifying that written comments were not accepted. Additionally, Firm DBA’s report claimed Community P supported the project, without any evidence to support that claim. These actions likely violated the NSPE Code of Ethics ( Code) regarding issuing statements in an objective and truthful manner, deceptive acts, misrepresentation of fact, and omitting a material fact",
+        "In BER Case 21-7, the question put to the BER was as follows: should an Engineer include information about the utility generation mix and rolling blackouts in the report to an organization? The BER found that as a registered professional, that Engineer was obliged to include relevant and pertinent information in a report to the organization. A report that does not contain relevant information will not help stakeholders make an informed decision and does not protect public safety, health, and welfare. Likewise, in this case, pertinent information was missing from the report.",
+        "Engineer M should challenge the validity of Firm DBA’s report as Firm DBA did not abide by the Code in a number of instances."
+      ],
+      "related_entities": [
+        [
+          "What the report left out",
+          "Carefully_Framed_Engagement_Report_Omissions"
+        ],
+        [
+          "What a report had to include in 21-7",
+          "BER_Case_21-7"
+        ]
       ]
     },
     "correction": {
       "title": "When to involve the City and the licensure board",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "Engineer M should immediately seek corrections with Firm DBA and its responsible engineers. If they cannot agree, Engineer M should discuss the ethical obligations with the City.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Engineer M should immediately seek corrections with DBA and its responsible engineers. If they cannot agree, M should confer with the City. DBA should know about that meeting and may attend.",
       "grounds": "Engineer M’s earlier objections concerned the meetings. The misleading claim appeared in the subsequent report.",
       "warrant": "The responsible engineers can correct the report directly. If that effort fails, the client needs to know why the report cannot support its claim.",
       "backing": "The Board draws on case 09-10, where an engineer should first seek clarification and might then need to report the matter.",
@@ -104,12 +139,29 @@
         "DP3"
       ],
       "qualifier": "If the City takes no action, Engineer M must consider whether to report Firm DBA to the state engineering licensure board.",
-      "note": "The Board also calls for Engineer M to consider continued involvement under II.1.d."
+      "note": "The Board also calls for Engineer M to consider continued involvement under II.1.d.",
+      "evidence": [
+        "As to a course of action, the BER recommends Engineer M to confer immediately with Firm DBA. Engineer M should state their objections with Firm DBA and express all ethical obligations under the Code. The licensed professional engineers of Firm DBA, because of their supervisory and ownership roles, should be involved in these discussions as they have the ultimate responsibility to see that ethical practices are followed.",
+        "Should Firm DBA choose not to correct the discrepancies, Engineer M would need to also confer with the City (with the knowledge and potential presence of Firm DBA) and have a discussion of the ethical obligations of all involved. After this meeting, if the City decided to do nothing, Engineer M must decide whether to report Firm DBA’s actions to the state’s engineering licensure board. Although seemingly extreme, reporting Firm DBA to the state’s engineering licensure board may be necessary to prevent similar situations from happening in the future.",
+        "Engineer M should first confer with Firm DBA to correct all discrepancies in the report. If no agreement can be made going forward, Engineer M should confer with the City to outline the ethical obligations. Engineer M should also consider any obligations they may have to report to the state licensure board."
+      ],
+      "related_entities": [
+        [
+          "When to involve the City",
+          "Engineer_M_Escalation_to_City_Duty"
+        ],
+        [
+          "Clarification in 09-10",
+          "BER_Case_09-10"
+        ],
+        [
+          "The limit on continued association",
+          "Engineer_M_Dishonest_Association_Prohibition"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether Engineer M should ultimately withdraw from the project.",
-    "DP6": "Whether Engineer M should separately document the instructions Firm DBA attributed to the City."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

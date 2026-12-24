@@ -2,7 +2,7 @@
   "case_id": "144",
   "ber": "02-8",
   "source_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
-  "questions_sha256": "38612050bd945c2b8e993c75ce6bc6dd453727cad0c3130ac7a5226a6a753930",
+  "questions_sha256": "75b8764f5538dfdbe8dcba7feed60df3743c3d804146213c3d0a66e905d27c5c",
   "conclusion_sha256": "c7df20904167142bd04427ff9974069eb4a437dfd45d33c457d46bf1257a795d",
   "opening": "Engineer A reviews traffic signal contracts and plans for the state transportation department. Municipalities submit work for review. The department also funds municipal airport improvements through grants and supplies federal selection guidelines. Municipalities select and hire their own airport consultants.",
   "participants": [
@@ -37,8 +37,8 @@
   "arguments": {
     "dual": {
       "title": "Seeking airport contracts while in state service",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found the proposed combination unethical.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found it unethical for A to seek airport contracts for the firm while continuing to review state highway work.",
       "grounds": "Engineer A could deal with the same municipalities in both roles. Highway access and airport operations can affect each other even though municipalities choose the consultants.",
       "warrant": "Private solicitation can compromise public judgment or appear to do so when the engineer evaluates related work from the same parties.",
       "backing": "Sections II.4 and II.4.a address loyalty and actual or apparent conflicts. The Board distinguishes the employment arrangement in Case 97-1.",
@@ -48,15 +48,35 @@
         "Engineer_A_Faithful_Agent_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2",
-        "DP4"
+        "DP1"
       ],
-      "rebuttal": "The Board reaches the same result even assuming both employers know of the arrangement and neither objects."
+      "evidence": [
+        "The State DOT does not contract directly with consultants hired by the municipalities for their airport improvements, nor is the state involved in the selection of airport consultants other than to provide FAA guidelines with respect to consultant qualifications-based selection procedures.",
+        "Turning to the facts in the present case, the Board can easily foresee the potential for a conflict of interest for Engineer A in his relations with municipality’s work as a state highway employee and in his relations with the same municipalities as a representative for the consulting firm working on municipal airports.  While the scope of his responsibilities (state highways vs. airports) are clearly different, there may be situations and circumstances where his role in one or another area could be compromised.  Highways link to airports and decisions in one sphere could have an impact on decisions in another sphere.  For example, there are airport and highway hubs that are inextricably linked and the traffic and airport issues are often closely related.  Moreover, there are clear ethical appearance issues that would presumably need to be addressed.  While as we noted in Case 97-1, with regard to Engineer A’s dual role as an governmental employee and a private employee, assuming both the state governmental agency and the engineering firm are aware of Engineer A’s activities as a dual employee and do not object to these activities, the Board believes based upon the engineer’s obligation to serve as faithful agent and trustee that there is a violation of the NSPE Code of Ethics under the facts and circumstances presented here.",
+        "It would be unethical for Engineer A to serve on a part-time basis in seeking contracts with municipalities for design work associated with the airport improvements (master plans, runway extensions, etc.) while continuing to work as an employee with the State DOT."
+      ],
+      "related_entities": [
+        [
+          "How the two roles could conflict",
+          "Engineer_A_Dual_Role_Conflict"
+        ],
+        [
+          "The department’s role in airport grants",
+          "State_DOT_Airport_Grant_Agency"
+        ],
+        [
+          "The different circumstances in 97-1",
+          "Case_97-1"
+        ]
+      ],
+      "reservation": {
+        "passage": "While as we noted in Case 97-1, with regard to Engineer A’s dual role as an governmental employee and a private employee, assuming both the state governmental agency and the engineering firm are aware of Engineer A’s activities as a dual employee and do not object to these activities, the Board believes based upon the engineer’s obligation to serve as faithful agent and trustee that there is a violation of the NSPE Code of Ethics under the facts and circumstances presented here.",
+        "text": "Even if the department and the firm knew about the arrangement and neither objected, the conflict would remain."
+      }
     },
     "caution": {
       "title": "Additional precautions in outside work",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board also cautions Engineer A to follow government procedures, consider liability and avoid using public resources for private work.",
       "grounds": "The proposed assignment would run alongside continuing state employment.",
       "warrant": "Private work can affect a public employer’s interests through demands on resources and exposure to liability.",
@@ -66,14 +86,25 @@
         "Government procedures",
         "Engineer_A_Government_Procedures_Compliance"
       ],
-      "analyses": [
-        "DP5"
+      "analyses": [],
+      "note": "The record gives no instance of resource misuse. These precautions would leave the municipal conflict unresolved.",
+      "evidence": [
+        "Among the more significant considerations in this area are the extent to which such practice may constitute a conflict of interest, whether the individual is using the materials, equipment, and resources of the individual’s full-time employer in pursuing and performing part-time work, and whether such practices are consistent with the policies and procedures of the employer.",
+        "The Board must also caution Engineer A to be mindful of the issues raised earlier relating to the need to carefully follow all applicable government procedures and policies, liability concerns, and the avoiding the use of public resources in the performance of private work."
       ],
-      "note": "The record gives no instance of resource misuse. These precautions would leave the municipal conflict unresolved."
+      "related_entities": [
+        [
+          "Limits on public resources",
+          "Engineer_A_Public_Resource_Use_Limit"
+        ],
+        [
+          "A’s public employer",
+          "State_DOT_Employer"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether changing the state review assignment could make another arrangement acceptable."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "161",
   "ber": "71-2",
   "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
-  "questions_sha256": "157e1cb8961c2332838c811ea784c2c05e1258d3b244e91e8158cc8270daf1b0",
+  "questions_sha256": "627f1609b67032efe71bbb23980f4bebd60de3bab9cf3594563739fa9b7cde6e",
   "conclusion_sha256": "eb72cf86d8c2b67452f59ac1ed1f441524a17fbd646e3915cbc17061a38b3216",
   "opening": "A government agency invites 15 engineering firms to describe their interest and capabilities for a highly specialized project. Eight respond. The firm of Engineer X, a recognized expert capable of performing the entire assignment, was outside the original group.",
   "participants": [
@@ -32,7 +32,7 @@
       "title": "Offering to lead the work",
       "context": "Firms A and B have each arranged to use Engineer X. Each firm’s own services would be nominal.",
       "decision": "The engineers at each firm must decide whether to seek the prime contract or recommend direct contact with Engineer X.",
-      "outcome": "Both firms offer to serve as prime and identify Engineer X as the source of the specialized expertise.",
+      "outcome": "Each firm separately offers to serve as prime and identifies Engineer X as the source of the specialized expertise.",
       "arguments": [
         "prime"
       ]
@@ -59,9 +59,9 @@
   "arguments": {
     "prime": {
       "title": "The offers by Firms A and B",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found both offers unethical. The responsible engineers should have recommended direct contact with Engineer X.",
-      "grounds": "Engineer X would supply the entire technical contribution. The firms would provide little beyond contract administration.",
+      "grounds": "Each firm separately offered to serve as prime. X would supply all the technical expertise. Each firm would do little beyond negotiating and administering the contract.",
       "warrant": "A prime professional should contribute substantial services. Merely arranging access to the only technical contributor amounts to brokerage.",
       "backing": "The Board interprets former Section 6 on qualifications and specialist assistance together and applies it to the individuals directing each firm.",
       "reference": "provisions",
@@ -70,19 +70,39 @@
         "Competence_in_Prime_Contract_Acceptance"
       ],
       "analyses": [
-        "DP1",
-        "DP2",
-        "DP3"
+        "DP1"
       ],
-      "rebuttal": "Using a specialist would be appropriate with a substantial contribution from the prime. Location and local knowledge could count toward that contribution."
+      "evidence": [
+        "Although this note refers to corporations rather than government agencies or firms, its premise applies to all forms of organizations, including governmental agencies and consulting firms. We therefore treat the case before us as involving actions of engineers in the governmental agency and consulting firms in situations in which the engineer(s) had the power of decision or effective recommendation as to the procedure followed.",
+        "The second clause of Section 6 recognizes the propriety and value of the prime professional or client retaining the services of experts and specialists in the interest of the project. We read this procedure in the context of the full Section 6, however, and conclude that in totality Section 6 contemplates that a prime professional engineer will be expected to retain or recommend the retention of experts and specialists in situations in which the prime professional engineer is performing substantial services of a project. On that basis we believe that Firms A and B should not have offered to undertake the prime contract if their only substantive service would be to arrange for the services of Engineer X. Their ethical position in that event was to recommend to the agency that it directly contact Engineer X as the better qualified engineer for the services required.",
+        "It was not ethical for Firm A or Firm B to offer its services as the prime professional under the stated circumstances. It was consistent with the Code of Ethics for the agency to contact Engineer X as the proposed prime professional directly rather than through Firms A or B. It would be ethical for Engineer X or his firm to accept the contract under the stated circumstances."
+      ],
+      "related_entities": [
+        [
+          "What each prime would have to contribute",
+          "Firm_A_Prime_Contract_Competence_Duty"
+        ],
+        [
+          "The referral each firm should have made",
+          "Firm_A_Referral_Duty_to_Agency"
+        ],
+        [
+          "Who is responsible for each proposal",
+          "Code_Applicability_To_Case_Engineers"
+        ]
+      ],
+      "reservation": {
+        "passage": "If Firms A and B had proposed to provide a substantial portion of the work through their own capabilities, they acted quite appropriately in making arrangements with Engineer X to provide his expertise and proposing this mode of service to the client. In defining the word \"substantial,\" consideration should be given to benefits to the client due to geographic locations, familiarity with local conditions, and other pertinent factors.",
+        "text": "A firm contributing substantial services could properly retain a specialist. The Board counted local knowledge and location among possible benefits to the client."
+      }
     },
     "agency": {
       "title": "Direct contact by the agency",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board approved approaching Engineer X directly.",
       "grounds": "Two respondents identified the same qualified specialist. The agency had made no commitment to either respondent.",
       "warrant": "An invitation to express interest gives no entitlement to the work. A referral alone creates no obligation to use an intermediary.",
-      "backing": "The Board applies the Code to the engineers who decide or effectively recommend the agency’s course. Participation in the initial inquiry gave neither firm a commitment under former Section 11(a).",
+      "backing": "The Board applies the Code to the engineers directing the agency’s selection. Inviting expressions of interest did not commit the agency to choosing a respondent.",
       "reference": "provisions",
       "duty": [
         "Responsibility for agency decisions",
@@ -90,11 +110,25 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Although this note refers to corporations rather than government agencies or firms, its premise applies to all forms of organizations, including governmental agencies and consulting firms. We therefore treat the case before us as involving actions of engineers in the governmental agency and consulting firms in situations in which the engineer(s) had the power of decision or effective recommendation as to the procedure followed.",
+        "Turning to the action of the agency itself, we perceive no reason why it should not make direct contact with Engineer X once having learned from two separate sources that he was a highly qualified specialist of the type required. The mere fact that some eight firms had responded to the invitation for an expression of interest and qualification did not bind the agency to select one of those firms for the contract. Nor did the fact that Firms A and B supplied the information as to the special qualifications of Engineer X impose any duty on the agency to award the contract to Firms A and B when it was apparent that neither would contribute very much, if anything, to the project."
+      ],
+      "related_entities": [
+        [
+          "No commitment to either firm",
+          "No_Retention_Commitment_To_Firms"
+        ],
+        [
+          "Accountability for organizational decisions",
+          "NSPE_Board_of_Directors_1971_Directive"
+        ]
       ]
     },
     "accept": {
       "title": "Possible acceptance by Engineer X",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer X or the firm could ethically accept a direct contract on these facts.",
       "grounds": "The work was wholly within the specialist’s expertise, and neither competing firm had secured a commitment.",
       "warrant": "A direct engagement cannot displace a selected engineer where the client has taken no definite step toward retaining one.",
@@ -107,9 +141,33 @@
       "analyses": [
         "DP5"
       ],
-      "qualifier": "The Board also advises Engineer X to consider whether acceptance would violate any arrangement with either firm."
+      "qualifier": "The Board also advises Engineer X to consider whether acceptance would violate any arrangement with either firm.",
+      "evidence": [
+        "We find no grounds in the code which would prevent Engineer X and his firm from accepting the contract on a direct basis if so desired by the client and the firm. Section 11 (a), which prohibits one engineer from supplanting another, is no bar unless it be shown that \"definite steps\" have been taken by the client to retain another engineer. As we have stated previously, the mandate of Section 11 (a) does not come into play unless \". . . the engineer has been informed by the client that he has been selected to negotiate an agreement for a specific project,\" (Case 62-10) or that it be shown that\". . . the client specifically intended to retain the engineer for the . . . work\" (Case 62-18). Under this reading we find that neither Firm A nor Firm B had any commitment or expectation of being awarded the contract at the time the agency contacted Engineer X.",
+        "We might note, however, that Engineer X should consider carefully whether his accepting the contract independently would violate any arrangement he might have had with Firms A or B.",
+        "It would be ethical for Engineer X or his firm to accept the contract under the stated circumstances."
+      ],
+      "related_entities": [
+        [
+          "X’s technical qualifications",
+          "Engineer_X_Complete_Expertise"
+        ],
+        [
+          "The existing arrangements",
+          "Engineer_X_Arrangement_Uncertainty"
+        ],
+        [
+          "Selection for negotiations in 62-10",
+          "Case_62-10"
+        ],
+        [
+          "Specific intent to retain in 62-18",
+          "Case_62-18"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

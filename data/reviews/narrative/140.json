@@ -2,7 +2,7 @@
   "case_id": "140",
   "ber": "12-11",
   "source_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
-  "questions_sha256": "a668efb922f778bfaf1791876d637d1dc6ab7c3c019b8a9a47253c9258b5fdb3",
+  "questions_sha256": "ceeba034f3bbf86f3d5370c74d24b2ab40d37eb87fd1d1d1eb620e38728885d4",
   "conclusion_sha256": "01d444529182f8761112a5de8874435b6789e9e8aa2a6b6638462e21f60984b7",
   "opening": "The state transportation department hires OPQ Construction to inspect and repair ramps. Engineer A’s supervisor assigns the scaffolding design for a cloverleaf ramp with limited overhead and side clearance. The parkway prohibits commercial vehicles.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "notice": {
       "title": "Immediate verbal notice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should tell the immediate supervisor about the danger at once and follow up in writing if necessary.",
       "grounds": "The ramp has restricted clearance. Engineer A has seen drivers disregard the commercial traffic ban.",
       "warrant": "A prohibition alone cannot establish safe clearance when violations are foreseeable. Early notice allows the contractor to protect workers before exposure.",
@@ -48,14 +48,32 @@
         "Engineer_A_Supervisor_Notification_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP4"
+        "DP1"
+      ],
+      "evidence": [
+        "From his personal experience driving on the parkway to and from work, Engineer A has observed commercial vehicles illegally driving on the parkway. Engineer A is concerned that the safety of inspection and construction employees (as well as others) could be endangered if one of these commercial vehicles passes by the proposed inspection and construction scaffolding.",
+        "The facts and circumstances of the present case are somewhat different in several respects than the situation involved in BER Case No. 00-5. First, the danger involved, while possibly significant, is not nearly as imminent or widespread as the potential bridge collapse involved in BER Case No. 00-5. In addition, in Case 00-5, as an employee of the local government, Engineer A had a specific responsibility for the bridge in question and was compelled both as a professional engineer but also as a public employee to take appropriate measures to address the issue. Finally, in Case 00-5, the circumstances dictated a “full-bore” campaign to bring this matter to the attention of public officials in positions of authority who could take immediate steps to address the situation. In the present case, the limited nature of the danger does not appear to require this level of response.",
+        "Engineer A should immediately notify verbally (and in writing if necessary) Engineer A’s immediate supervisor at OPQ Construction of the safety hazards to employees (and others) due to commercial vehicles passing by while inspection and repair is being performed on the ramps."
+      ],
+      "related_entities": [
+        [
+          "Risk to workers and others",
+          "Scaffolding_Worker_Endangerment_Risk"
+        ],
+        [
+          "Why the bridge case called for a wider response",
+          "BER_Case_No._00-5"
+        ],
+        [
+          "Limits on A’s response",
+          "Engineer_A_Escalation_Scope_Limit"
+        ]
       ]
     },
     "coordination": {
       "title": "Possible coordination by OPQ",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board expects the supervisor or another responsible person at OPQ will probably need to advise transportation officials and involve law enforcement as necessary.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The Board thought that the supervisor or another responsible person at OPQ would probably need to advise transportation officials and, if necessary, law enforcement.",
       "grounds": "OPQ is working on a state project where traffic could affect the safety of the installation.",
       "warrant": "Measures affecting traffic may require coordination beyond the design team. The choice of protection can change the design itself.",
       "backing": "The Board applies the safety principle in II.1 to measures considered before design and assembly.",
@@ -64,15 +82,25 @@
         "Coordination with officials",
         "OPQ_Construction_Authority_Advisement_Duty"
       ],
-      "analyses": [
-        "DP2",
-        "DP5"
+      "analyses": [],
+      "note": "Examples include increased enforcement, closing affected exits or accommodating commercial vehicles in the design. The Board selects no single measure.",
+      "evidence": [
+        "It is probable that state department of transportation officials (and law enforcement officials as necessary) will also need to be advised of the situation by either Engineer A’s supervisor or some other appropriate responsible party within OPQ Construction so that appropriate corrective action can be considered and implemented prior to the design and assembly of the inspection and construction scaffolding by Engineer A and OPQ Construction.",
+        "This might include heightened law enforcement on the parkway and ramps, closing down traffic on the affected exits, a design accommodating commercial vehicles, or some other method for the protection of the inspection and construction employees as well as others."
       ],
-      "note": "Examples include increased enforcement, closing affected exits or accommodating commercial vehicles in the design. The Board selects no single measure."
+      "related_entities": [
+        [
+          "OPQ’s assignment",
+          "OPQ_Construction_Contractor"
+        ],
+        [
+          "Possible precautions",
+          "Scaffolding_Corrective_Options_Availability"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A could seal a particular scaffolding design."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
