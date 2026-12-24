@@ -2,6 +2,16 @@
 
 A reader who follows a link should find support for the claim, its reasoning or a stated limit. Review one opinion at a time. Apply the same test to each relationship. The opinion determines which relationships exist.
 
+## Before each batch
+
+Refresh the case register and read the open follow-ups, the component notes for the proposed cases and any changes since the last run. Do this when resuming work and when moving straight from one batch to the next. Check whether an earlier finding still applies to the current records.
+
+* Fix a shared issue first if it could change the evidence, invalidate the checks or force repeated edits. Identify every affected case, including those already reviewed. Recheck those cases after a shared change.
+* Keep questions about a particular actor, duty or event with that opinion. Flag any record that a rebuild could lose before changing it.
+* Leave unrelated work in the queue with a reason and a point for revisiting it.
+
+Record the priorities once in the batch notes and update the tracker. If nothing needs fixing first, say so and continue. Revisit the priorities if a new finding affects other cases.
+
 ## Start with the opinion
 
 Read the original facts, questions, discussion, conclusions, dissent and subsequent action before opening the stored analysis. Identify the speaker, the actor, the conduct, who was affected, what was known at the time and the degree of obligation. Separate reported conduct from allegations, assumptions, recommendations and examples from other cases. Record a first reading.
