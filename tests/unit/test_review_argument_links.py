@@ -111,3 +111,35 @@ def test_review_requires_a_reason_for_repeated_descriptions():
     assert review_status(row, record) == "Verified"
     row["class_evidence"]["undefined"] = ["Obligation"]
     assert review_status(row, record) == "Open"
+
+
+def test_shared_role_changes_reopen_dependent_cases(tmp_path):
+    graph = Graph()
+    graph.add((C.A, CORE.hasRole, C.Inspection))
+    graph.add((C.Inspection, RDF.type, CORE.Role))
+    graph.add((C.Inspection, RDF.type, C.LocalInspector))
+    graph.add((C.LocalInspector, RDFS.subClassOf, C.Inspector))
+    graph.serialize(tmp_path / "proethica-case-118.ttl", format="turtle")
+    reader = tmp_path / "118.json"
+    reader.write_text(json.dumps(dict(case_id=118, ber="test", source_sha256="source",
+                                      participants=[], arguments={}, moments=[])))
+    shared = Graph()
+    shared.add((C.Inspector, RDFS.subClassOf, CORE.Role))
+    shared.add((C.Inspector, RDFS.subClassOf, C.Cycle))
+    shared.add((C.Cycle, RDFS.subClassOf, C.Inspector))
+
+    def current():
+        return inventory(reader, tmp_path, shared)
+
+    row = current()
+    record = dict(case="118", versions=row["versions"], verified=True, open=[],
+                  evidence={}, relationships="Checked", reader="Checked", judgment="Checked",
+                  class_review="Inspection does not confer enforcement powers.")
+    assert review_status(row, record) == "Verified"
+    shared.add((C.Other, RDFS.subClassOf, C.Regulator))
+    assert review_status(current(), record) == "Verified"
+    shared.add((C.Inspector, RDFS.subClassOf, C.Regulator))
+    assert review_status(current(), record) == "Recheck"
+    shared.remove((C.Inspector, RDFS.subClassOf, C.Regulator))
+    shared.add((C.Inspector, SKOS.scopeNote, Literal("Check the statutory appointment.")))
+    assert review_status(current(), record) == "Recheck"

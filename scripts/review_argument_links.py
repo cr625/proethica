@@ -92,6 +92,36 @@ def class_evidence(graph, case, links, vocabulary):
     }
 
 
+def role_hierarchy(graph, vocabulary):
+    """Collect named role paths, including those reached through a case agent.
+
+    The case fingerprint covers local assertions. A shared parent can change
+    without changing a case file or any directly linked class.
+    """
+    roles = set(graph.subjects(RDF.type, CORE.Role)) | set(graph.objects(None, CORE.hasRole))
+    pending = {kind for role in roles for kind in graph.objects(role, RDF.type)
+               if isinstance(kind, URIRef) and kind != OWL.NamedIndividual}
+    result = {}
+    while pending:
+        term = pending.pop()
+        if str(term) in result:
+            continue
+        parents = {parent for source in (graph, vocabulary)
+                   for parent in source.objects(term, RDFS.subClassOf)
+                   if isinstance(parent, URIRef)}
+        result[str(term)] = {
+            "parents": sorted(map(str, parents)),
+            "text": {
+                str(predicate): sorted(str(value) for value in vocabulary.objects(term, predicate))
+                for predicate in (RDFS.label, RDFS.comment, SKOS.definition, SKOS.scopeNote,
+                                  SKOS.editorialNote)
+                if (term, predicate, None) in vocabulary
+            },
+        }
+        pending.update(parents)
+    return result
+
+
 def inventory(reader_file, ontology_dir, vocabulary=None):
     reader = reader_file.read_bytes()
     data = json.loads(reader)
@@ -116,12 +146,15 @@ def inventory(reader_file, ontology_dir, vocabulary=None):
     if vocabulary is None:
         vocabulary = shared_classes(ontology_dir)
     evidence = class_evidence(graph, case, links, vocabulary)
+    evidence["role_hierarchy"] = role_hierarchy(graph, vocabulary)
     definitions = json.dumps(evidence["classes"], sort_keys=True).encode()
+    roles = json.dumps(evidence["role_hierarchy"], sort_keys=True).encode()
     return {
         "class_evidence": evidence,
         "case": key, "ber": data["ber"],
         "versions": {
             "classes": hashlib.sha256(definitions).hexdigest(),
+            "roles": hashlib.sha256(roles).hexdigest(),
             "source": data["source_sha256"],
             "reader": hashlib.sha256(reader).hexdigest(),
             "graph": hashlib.sha256(ttl).hexdigest(),
