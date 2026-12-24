@@ -1,0 +1,51 @@
+# Reviewing the evidence behind ethical arguments
+
+A reader who follows a link should find support for the claim, its reasoning or a stated limit. Review one opinion at a time. Apply the same test to each relationship. The opinion determines which relationships exist.
+
+## Start with the opinion
+
+Read the original facts, questions, discussion, conclusions, dissent and subsequent action before opening the stored analysis. Identify the speaker, the actor, the conduct, who was affected, what was known at the time and the degree of obligation. Separate reported conduct from allegations, assumptions, recommendations and examples from other cases. Record a first reading.
+
+Use the nine components in both directions. From each action, event or state, trace the affected parties, roles and possible obligations. From each obligation, principle or constraint, identify the responsible party, conditions, capabilities, resources and expected response. Look in the text for omissions and passages the graph missed. Preserve empty categories when the evidence ends.
+
+## Apply the same questions to each relationship
+
+| Relationship | Evidence to look for | What to check |
+| --- | --- | --- |
+| Actor and role | Who acted and in what capacity at that time? | Distinguish the firm, its principals, its client and the reviewing body. Check each participant in joint conduct. |
+| Action and obligation | What did the actor do, and what did that actor owe? | Trace all duties linked to the action. A duty may be shared, separate for each actor or specific to just one participant. Explain any difference. |
+| State and obligation | Which fact makes the duty apply? | Distinguish a trigger from a motive, the occasion for acting or a later finding. Check exceptions and timing. |
+| Obligation and principle | Why does this standard apply to this actor? | A principle invoked by an objector may explain the objection. Check separately what grounds the other party's duty. |
+| Claim and evidence | Which passage supports this use of the linked entity? | Distinguish facts, reasons, backing and qualifications. Identify the speaker. Explain any inference made by ProEthica. |
+| Decision and argument | Does the argument address the decision as described? | Check all applicable decisions and both directions of navigation. Preserve the version the reader selected. |
+
+For each material assertion, retain the case, subject, relationship, object, supporting passage and speaker. Record any condition and whether the link is explicit, inferred or unresolved. Two supported entities can still have an unsupported relationship. A link inferred from the Board's conclusion cannot independently justify that conclusion.
+
+## Follow the reader's path
+
+1. Open each decision, its arguments and all return links in the anonymous reader. Check the people and organizations, primary and additional ontology links, original cards and any displayed open issues. Confirm that the link label, destination and case agree.
+2. Read the individual, class definition, source evidence and relevant notes in OntServe. Follow outgoing relationships and incoming references through the supporting records, including earlier decisions and any linked questions, conclusions and provenance. Check the same assertion in ProEthica's saved response, graph and other visible views. Compare the committed OntServe record with the working record where they differ. Record a discrepancy once and refer back to it.
+3. Check each branch until its supporting passage, an explicit limit or a contradiction is identified. Reuse an inspected record within the case, checking its relevance to each new claim. Cover separate claims, even when they share a destination. Check references to a precedent against the speaker's use of it. Confirm that shared review activities return the reader to the right case.
+4. Reread the argument without the labels. What is the strongest contrary passage? What changes if a premise is removed? Does the text still justify the result? Preserve disagreement, uncertainty and the distinction between permission and duty. Reserve an open issue for a question the opinion actually raises and leaves unresolved.
+
+## Decide whether the case is ready
+
+Keep a supported argument when a link fails. Correct the record that introduced the error, or remove an unsupported link while preserving the evidence for the claim. If an entity is missing, record the gap. Never substitute a nearby concept to fill a slot. Recheck dependent views and the return path after a correction.
+
+**Leave the case open while any reader path gives a misleading account of the opinion.** A successful request, a valid graph or a previously reviewed card cannot settle that question. Record the affected claim, path, source passage and disposition. Before closing a case, confirm the revised text, links, graph, attribution and case context in the reader. Recheck affected cases after a change to a shared class or link resolver.
+
+## Use in later extractions
+
+Extract the actor list, conduct, conditions, speaker and evidence before selecting relationship targets. Resolve the named parties against the case roster. Ask separately which parties bear each duty. Preserve the distinction between one shared duty and several duties with different scopes. If the extraction format accepts one actor per record, retain each supported actor and check the complete set after linking.
+
+Run the same checks on candidate links before committing them and again on the rendered result. Flag missing parties, inconsistent references and unsupported inferences for source review. A difference in participant lists is a question for the reviewer. Automatically copying a duty to all participants could create another error.
+
+In Case 76, A and B jointly recommended a delay. Separate public safety duties account for both engineers. In Case 118, B and C jointly protested. The linked duty names B, although the Board discusses both firms. Check why C is missing and preserve the conditional force of former Section 12. The Board held that the protest was permissible. It did not require a hearing.
+
+## Record the review
+
+From the ProEthica root, run `python scripts/review_argument_links.py 118` for one case. Supply several case numbers for a batch or omit them for the collection. Use `--ontology-dir` to select a different directory of case ontologies. The command reads the saved reader records and case graphs. It inventories paths, checks for missing entity targets and groups explicit fulfillment and violation links by joint action. A null value for `outside_linked_duties` means the action has neither kind of link. An empty list means the combined links account for all performers. Neither result establishes that the duties are correct.
+
+Store one short review per case outside the reader data. Use the case number as the JSON filename. Copy `case` and `versions` from the inventory. Record a passage and finding under `evidence` for each argument key. Summarize the relationship review in `relationships`, the navigation and display checks in `reader` and the final assessment in `judgment`. For a flagged action, explain the party difference in `actor_review` under its action identifier. List outstanding corrections in `open`. Set `verified` to true only after reading the evidence and checking the corrected destinations.
+
+Run the command with `--records DIRECTORY --require-verified` before closing a case or batch. It returns a failure for unresolved work, missing evidence, missing destinations or a change to the reader or case graph since review. It checks the record of the review. The reviewer must still compare the actual opinion with the displayed pages, including shared definitions and routing that can change independently of the case files.
