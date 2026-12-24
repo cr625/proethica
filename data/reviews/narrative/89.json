@@ -70,7 +70,13 @@
         "DP1",
         "DP3"
       ],
-      "note": "The Board considers the possibility that state rules impose no specific requirement here. It makes no determination about those rules."
+      "note": "The Board considers the possibility that state rules impose no specific requirement here. It makes no determination about those rules.",
+      "related_entities": [
+        [
+          "Uncertainty about state registration rules",
+          "Board_Rules_Requirement_Gap"
+        ]
+      ]
     }
   },
   "open_issues": {

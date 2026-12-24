@@ -30,6 +30,9 @@
       "outcome": "The engineers form a citizens committee. Engineer A makes public statements, writes to newspapers and appears before legislative bodies without identifying any company’s products.",
       "arguments": [
         "advocacy"
+      ],
+      "related_arguments": [
+        "limits"
       ]
     },
     {
@@ -87,8 +90,8 @@
       "backing": "The Board explains that the Code in this opinion applied to individual engineers and had no authority over companies.",
       "reference": "provisions",
       "duty": [
-        "Employer loyalty and the warning",
-        "Employer_Loyalty_in_Advocacy_Warning"
+        "Who the Code covers",
+        "Code_Inapplicability_To_Companies"
       ],
       "analyses": [
         "DP4"

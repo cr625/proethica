@@ -12,6 +12,34 @@ from typing import Any, Dict, List
 
 from app.models import Document, TemporaryRDFStorage
 from app.models.document_section import DocumentSection
+from app.services.entity.temporal_labels import temporal_labels
+
+
+def _provision_mapper(rows):
+    """Match a provision's original label and type to a reviewed title in this case."""
+    titles = temporal_labels(rows)
+    kinds = {'proeth:Action': 'action', 'proeth:Event': 'event'}
+    reviewed = {}
+    for row in rows:
+        if row.extraction_type != 'temporal_dynamics_enhanced' or row.entity_label not in titles:
+            continue
+        rdf_type = row.rdf_json_ld.get('@type')
+        kind = kinds.get(rdf_type) if isinstance(rdf_type, str) else None
+        if kind:
+            reviewed[kind, row.entity_label] = titles[row.entity_label]
+
+    def for_display(mapping):
+        if not isinstance(mapping, dict):
+            return mapping
+        kind = mapping.get('entity_type') or ''
+        label = mapping.get('entity_label')
+        if not isinstance(kind, str) or not isinstance(label, str):
+            return mapping
+        title = reviewed.get((kind.lower(), label))
+        # Preserve the extraction and its lookup label, including in the study API.
+        return dict(mapping, display_label=title) if title else mapping
+
+    return for_display
 
 
 class SourceViewsMixin:
@@ -27,12 +55,16 @@ class SourceViewsMixin:
         - Relevant case excerpts
         - Entity connections (appliesTo relationships)
         """
-        provisions = self._published_filter(TemporaryRDFStorage.query.filter_by(
-            case_id=case_id,
-            extraction_type='code_provision_reference'
+        rows = self._published_filter(TemporaryRDFStorage.query.filter(
+            TemporaryRDFStorage.case_id == case_id,
+            TemporaryRDFStorage.extraction_type.in_(
+                ('code_provision_reference', 'temporal_dynamics_enhanced')
+            )
         )).order_by(
             TemporaryRDFStorage.entity_label
         ).all()
+        provisions = [row for row in rows if row.extraction_type == 'code_provision_reference']
+        for_display = _provision_mapper(rows)
 
         # Pick a small set of "most concrete" mappings per provision. The
         # full applies_to list runs 8-37 entries spanning all nine entity
@@ -90,7 +122,7 @@ class SourceViewsMixin:
         seen_codes = set()
         for prov in provisions:
             rdf_data = prov.rdf_json_ld or {}
-            applies_to = rdf_data.get('appliesTo', []) or []
+            applies_to = [for_display(item) for item in (rdf_data.get('appliesTo') or [])]
             code = normalize_provision_code(prov.entity_label)
             if code:
                 seen_codes.add(code)

@@ -60,7 +60,13 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The discussion focuses on reasonably likely and significant effects. The Board considers Engineer A qualified to recognize the need for further analysis."
+      "qualifier": "The discussion focuses on reasonably likely and significant effects. The Board considers Engineer A qualified to recognize the need for further analysis.",
+      "related_entities": [
+        [
+          "Recognizing the need for specialist analysis",
+          "Engineer_A_Sufficient_Understanding_Duty"
+        ]
+      ]
     },
     "client": {
       "title": "Discussion with the developer",
@@ -87,7 +93,7 @@
       "backing": "Section II.3.a requires relevant information in professional reports. Canon I.1 gives public welfare priority.",
       "reference": "provisions",
       "duty": [
-        "Proposing disclosure in the report",
+        "When to report the potential harm",
         "Engineer_A_Regulatory_Report_Proposal_Duty"
       ],
       "analyses": [

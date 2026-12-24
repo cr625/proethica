@@ -73,7 +73,13 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board distinguishes contracts that expressly delegate part of the design."
+      "qualifier": "The Board distinguishes contracts that expressly delegate part of the design.",
+      "related_entities": [
+        [
+          "Disclosure of missing design details",
+          "Engineer_A_Incompleteness_Disclosure_Duty"
+        ]
+      ]
     },
     "funding": {
       "title": "Reliance on federal funds",
@@ -107,7 +113,13 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board leaves Engineer B’s actual level of competence open."
+      "note": "The Board leaves Engineer B’s actual level of competence open.",
+      "related_entities": [
+        [
+          "When to seek another reviewer",
+          "Engineer_B_Competence_Referral_Duty"
+        ]
+      ]
     },
     "bid": {
       "title": "Responsibility for the low bid",

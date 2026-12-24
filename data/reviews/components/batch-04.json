@@ -1,0 +1,533 @@
+{
+ "78": {
+  "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+  "source_lines": [
+   5,
+   9,
+   49,
+   51,
+   53,
+   55,
+   57,
+   59,
+   61,
+   65
+  ],
+  "ontology_sha256": "cbe1fdc45c80f1cb8f6c732af730ef38eafbacbe1edb6aef52bffdb17c844745",
+  "published_components": 54,
+  "published_class_rows": 33,
+  "unselected_graph_rows": [
+   114018,
+   114026,
+   114059,
+   114060
+  ],
+  "linked_beyond_type": [],
+  "finding": "The calculations established one defect. Identical designs raised a possibility elsewhere. The state licensing board accepted the report to the insurer. The NSPE Board required further notice despite the absence of an imminent threat.",
+  "review": "Keep the licensing advice separate from the NSPE conclusion. A called the state board but the case records no contacts with building officials or homeowners.",
+  "links": "Decision 1 distinguishes the finding from the wider risk. Decision 2 covers both the limit of the licensing advice and the duty to warn. The opinion leaves circulation of the report and a recommendation for inspections open.",
+  "follow_up": {
+   "114016": "Check the two references to 00-5 at 114016 and 118303 for shared dependencies before consolidation.",
+   "114018": "Review the unselected adjudicator, precedent state and two Board capabilities with the institutional roles."
+  },
+  "notes": [],
+  "applied": "Removed the inference that A was retained to testify. Linked the risk to subdivision homeowners. Identified the state board in the finding, determination and response. Preserved the need for judgment without attributing the Board’s judgment to A. Linked the first decision to the risk to other households and the second to the state board’s finding.",
+  "changed_rows": [
+   113992,
+   114007,
+   114011,
+   114058,
+   114071,
+   114076,
+   114097
+  ],
+  "verified": {
+   "version": 17,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 4,
+   "role_warnings": 1,
+   "decision_argument_links": 3
+  }
+ },
+ "79": {
+  "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   39,
+   47,
+   49,
+   51,
+   53,
+   55,
+   57,
+   59,
+   63
+  ],
+  "ontology_sha256": "c40f2319d2d080f1934d96770bb48215dffaecc091f64867d1485e9be5c44358",
+  "published_components": 51,
+  "published_class_rows": 32,
+  "unselected_graph_rows": [
+   108601,
+   108607,
+   108617,
+   108642
+  ],
+  "linked_beyond_type": [],
+  "finding": "The chairman authorized hiring after A agreed to support an exception. The opinion records no enactment or actual hiring. The Board also ruled on inadequate reports without identifying one that A signed.",
+  "review": "A was responsible for final reports. The Board’s conclusion about signing inadequate reports does not establish that A signed a particular one.",
+  "links": "Decision 1 concerns approval of inspection reports. Decision 2 concerns the proposed exception, the warning to the chairman and the duty to insist on a remedy. Keep the chairman’s independent policy choice open.",
+  "follow_up": {
+   "108586": "Check whether the tension between inspection quality and cost, and the proposed bargain at 108587, meet the conflict of interest definition.",
+   "108617": "Compare the unselected sign-off duty with the published constraint at 117898. Preserve the latter.",
+   "108643": "A raised the shortage. Review how much that establishes about the distinct capabilities for warning and sustained advocacy at 108643 and 108644.",
+   "108576": "The chairman acted in a public office. Compare the local CityCouncilOfficial class with GovernmentOfficialRole. The occupational check does not recognize the local class."
+  },
+  "notes": [],
+  "applied": "Linked approval and the proposed exception to their specific constraints and the warning to both duties. Attributed the analysis of the tradeoff to the Board. Included the public in the risk to code enforcement. Identified five events from cited opinions.",
+  "changed_rows": [
+   108608,
+   108633,
+   108637,
+   108641,
+   108657,
+   108658,
+   108659,
+   108660,
+   108661,
+   117897,
+   117898
+  ],
+  "verified": {
+   "version": 19,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 4,
+   "role_warnings": 3,
+   "decision_argument_links": 3
+  }
+ },
+ "82": {
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "source_lines": [
+   5,
+   9,
+   13,
+   15,
+   17,
+   19,
+   21,
+   23,
+   25,
+   29,
+   31,
+   33,
+   37
+  ],
+  "ontology_sha256": "51e6489077a0f294ca56af729d9ff5b5a084d5282bfd8a564b9e5f31d30de072",
+  "published_components": 35,
+  "published_class_rows": 19,
+  "unselected_graph_rows": [
+   101444
+  ],
+  "linked_beyond_type": [],
+  "finding": "The Board assumed good faith and left product quality open. It accepted A’s general advocacy and found that B’s threat violated the Code. XYZ gave no separate statement and no dismissal is reported.",
+  "review": "The Board treated civic service under former Section 2(b) as consistent with the campaign. The individual engineers were subject to the Code.",
+  "links": "The Board explained why the Code could leave A exposed to employer action despite the finding against B. Both decisions now link to this limit on the Code’s reach.",
+  "follow_up": {
+   "101466": "A’s opinion and the emergence of concern at 101467 overlap. Review their classification as external events alongside the chronology.",
+   "101429": "Compare the two references to 61-10 at 101429 and 118307 before consolidation."
+  },
+  "notes": [],
+  "applied": "Linked both decisions to the limits of the Code. Removed the unsupported attribution of the Board’s employment risk assessment to A.",
+  "changed_rows": [
+   101436,
+   101461
+  ],
+  "verified": {
+   "version": 23,
+   "board_conclusions": 2,
+   "reader_arguments": 3,
+   "original_arguments": 4,
+   "role_warnings": 2,
+   "decision_argument_links": 4
+  }
+ },
+ "83": {
+  "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+  "source_lines": [
+   5,
+   9,
+   31,
+   41,
+   51,
+   59,
+   65,
+   67,
+   69,
+   75,
+   77,
+   79,
+   81,
+   83,
+   87
+  ],
+  "ontology_sha256": "a6de711a3300dc2593b37e9b1be825a5fc293f32aa6c7299dc801fbbbb12b410",
+  "published_components": 46,
+  "published_class_rows": 33,
+  "unselected_graph_rows": [
+   110914,
+   110932,
+   110968,
+   110969,
+   110977
+  ],
+  "linked_beyond_type": [
+   110977
+  ],
+  "finding": "A told the developer about the possible threat. The written report omitted it. The Board required inclusion and notice of inclusion. The opinion reports no submission, regulatory decision or client request for secrecy.",
+  "review": "The Board’s retrospective determination has an existing graph connection. It adds no decision for A. Preserve the initial conversation and the separate duty of notice.",
+  "links": "The single decision covers the evidence for inclusion, the limits of confidentiality and notice to the client. Keep the hypothetical request for omission separate. The Board distinguished the biologist’s assessment from speculation in 97-13.",
+  "follow_up": {
+   "110942": "Check overlap with 110962. Preserve the decision links and distinct supporting principles.",
+   "110914": "Review the Board role, first impression state and Board capabilities with the institutional roles."
+  },
+  "notes": [],
+  "applied": "Attributed the completeness test to the Board. Removed links implying that a finding in this case guided the earlier Code revisions. Identified the bridge and fill events by their cited case numbers.",
+  "changed_rows": [
+   110939,
+   110975,
+   110976,
+   110978,
+   110979,
+   110980,
+   110981
+  ],
+  "verified": {
+   "version": 16,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 5,
+   "role_warnings": 3,
+   "decision_argument_links": 3
+  }
+ },
+ "84": {
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "source_lines": [
+   5,
+   9,
+   23,
+   31,
+   57,
+   65,
+   73,
+   75,
+   77,
+   79,
+   81,
+   83,
+   85,
+   89
+  ],
+  "ontology_sha256": "6178084c8515d3c622b5fb0a732e0ce161fc3bc1cb13cd193d53e38ac338bd58",
+  "published_components": 53,
+  "published_class_rows": 35,
+  "unselected_graph_rows": [
+   105238,
+   105254,
+   105291,
+   105292
+  ],
+  "linked_beyond_type": [],
+  "finding": "A found the structure sound. The seller disclosed the other violations in confidence. A warned the seller. The Board required notice to the appropriate authorities and did not direct release of the structural report.",
+  "review": "The opinion applies the rule about a judgment being overruled. The facts record no explicit rejection of A’s warning.",
+  "links": "One decision concerns notification despite confidentiality. Link the reporting duty to the Board’s application of the rule and link the exception to the duty to give safety priority. Preserve the distinction between the seller’s initial plans and a reply to A’s warning.",
+  "follow_up": {
+   "105243": "Compare five cited cases with the overlapping resources at 118308–118311. The joint citation of three opinions has a distinct function.",
+   "105252": "Check whether a conflict between duties meets the definition of a conflict of interest."
+  },
+  "notes": [],
+  "applied": "Classified transmission of confidential information as a result of the seller’s action. Added the Board’s application of the notification rule and the specific limits of confidentiality to the reasoning links.",
+  "changed_rows": [
+   105253,
+   105255,
+   105288,
+   105303
+  ],
+  "verified": {
+   "version": 21,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "original_arguments": 5,
+   "role_warnings": 1,
+   "decision_argument_links": 2
+  }
+ },
+ "85": {
+  "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+  "source_lines": [
+   5,
+   9,
+   23,
+   33,
+   49,
+   59,
+   61,
+   65,
+   67,
+   69,
+   73
+  ],
+  "ontology_sha256": "4c46cbc925a67e869c77203e9492dc2c866efbb003741b5bbb5547d17586491d",
+  "published_components": 58,
+  "published_class_rows": 38,
+  "unselected_graph_rows": [
+   108926,
+   108935
+  ],
+  "linked_beyond_type": [],
+  "finding": "A knew the documents were incomplete. The Board rejected A’s deadline and funding explanations. It found B’s approval unethical while leaving competence open. It presumed C had an opportunity to review the documents and knew of the deficiencies.",
+  "review": "C identified the deficiencies at the conference. The Board inferred earlier knowledge. The opinion reports neither an additional federal grant nor a finding of fraud.",
+  "links": "A’s submission and funding explanation, B’s approval and C’s bid have distinct grounds. Show disclosure alongside complete design. Show referral alongside B’s duty of competence and preserve the qualification on C’s knowledge.",
+  "follow_up": {
+   "108961": "Check the relationship between the ability to review documents and the two duties involving competence. B’s ability to perform the review remains open.",
+   "108939": "Keep the Board’s presumptions visible when reviewing competency and access records at 108942 and 108976."
+  },
+  "notes": [],
+  "applied": "Attributed the rejection of deadline pressure to the Board. Removed unsupported assertions of A’s disclosure ability and B’s review and self-assessment abilities. Distinguished the agency’s procurement steps and conference from automatic events. Added the two associated duties.",
+  "changed_rows": [
+   108946,
+   108949,
+   108959,
+   108961,
+   108971,
+   108975,
+   108987,
+   108989,
+   108990,
+   108991
+  ],
+  "verified": {
+   "version": 15,
+   "board_conclusions": 3,
+   "reader_arguments": 4,
+   "original_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 4
+  }
+ },
+ "86": {
+  "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+  "source_lines": [
+   5,
+   9,
+   31,
+   43,
+   65,
+   67,
+   71,
+   73,
+   77,
+   79,
+   85,
+   87,
+   89,
+   93
+  ],
+  "ontology_sha256": "b8b00279624d4d5049ecfe260ed7d32236b1ae93a326a27eb24fd67a0cc4a7a1",
+  "published_components": 41,
+  "published_class_rows": 22,
+  "unselected_graph_rows": [
+   110253
+  ],
+  "linked_beyond_type": [],
+  "finding": "The record ends when A notices unpermitted fill after completing the assignment. The Board called for prompt contact, compliant remediation or a variance, follow-up on a promise and notification if the client failed to act.",
+  "review": "The unselected reporting entry has only a type connection. Preserve the distinct record linked to decision 4 and the duty’s condition.",
+  "links": "All four arguments address the response to discovery. Monitoring depends on a promise in the discussion. Notice to authorities depends on failure to act. Link notice to the specific published duty at 110270.",
+  "follow_up": {
+   "110272": "The faithful agent duty has no separate working row. Check how to preserve this OntServe individual if the case is rebuilt.",
+   "110287": "Review the overlap between the discovery description and separate prescribed actions in the event sequence."
+  },
+  "notes": [],
+  "applied": "Reconciled the publication flags and two class references. Distinguished the Board’s assessment and required capabilities from demonstrated conduct. Marked proposed responses as conditional or required. Identified the cited cases and the client’s action as the source of the violation. Clarified that loyalty to the client did not preclude the notice required by the Code.",
+  "changed_rows": [
+   110255,
+   110261,
+   110270,
+   110277,
+   110278,
+   110280,
+   110283,
+   110284,
+   110285,
+   110286,
+   110288,
+   110289,
+   110290,
+   110291,
+   110292
+  ],
+  "verified": {
+   "version": 16,
+   "board_conclusions": 1,
+   "reader_arguments": 4,
+   "original_arguments": 4,
+   "role_warnings": 1,
+   "decision_argument_links": 4
+  }
+ },
+ "87": {
+  "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+  "source_lines": [
+   5,
+   9,
+   15,
+   19,
+   35,
+   43,
+   55,
+   57,
+   59,
+   61,
+   63,
+   65
+  ],
+  "ontology_sha256": "23b16743d63c219f2553e60aefe11871e98e3c36020c5bbf08f2b578649f70dd",
+  "published_components": 42,
+  "published_class_rows": 27,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The owner objected to cost. The Board called for continued discussion with Client A and withdrawal if refusal persisted. It suggested considering regional code advocacy. The opinion gives no outcome for these steps.",
+  "review": "The refusal concerned expense. No evidence establishes inability to pay. The 100-year projection was A’s recommendation in an area without a building code.",
+  "links": "One decision covers discussion, conditional withdrawal and optional regional advocacy. Link the last argument to the suggestion about codes. The facts say Owner at the refusal. The discussion identifies the developer’s cost concern.",
+  "follow_up": {
+   "114379": "Check the faithful agent duty that appears only in OntServe. Preserve the Board’s recognition of the developer’s legitimate cost concern."
+  },
+  "notes": [],
+  "applied": "Restored Client A as the developer who retained A. Distinguished the Board’s weighing of interests and advice from actions or capabilities demonstrated by A. Marked withdrawal as conditional and advocacy as a suggestion. Classified the initial refusal as rejection of A’s professional judgment. The opinion establishes no budget limit.",
+  "changed_rows": [
+   114350,
+   114358,
+   114407,
+   114408,
+   114409,
+   114410,
+   114414,
+   114415,
+   114416,
+   118637
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "original_arguments": 6,
+   "role_warnings": 2,
+   "decision_argument_links": 3
+  }
+ },
+ "88": {
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   41,
+   51,
+   69,
+   77,
+   87,
+   89,
+   91,
+   93,
+   95,
+   97,
+   99,
+   101,
+   105
+  ],
+  "ontology_sha256": "845a973d731c9ec8fecbd10b01b5ff174ce6de6c76c336d7b00f840f3c72997d",
+  "published_components": 54,
+  "published_class_rows": 38,
+  "unselected_graph_rows": [
+   115508
+  ],
+  "linked_beyond_type": [],
+  "finding": "The proposed crossing could worsen flooding. The Board found that A could recognize the need for specialist evaluation. It gave separate conditions for reporting and withdrawal. The facts end with B’s instruction.",
+  "review": "The Board found A sufficiently knowledgeable to identify a need for further work. It required no personal mastery of specialist modeling.",
+  "links": "Decision 1 covers changes in climate and sufficient understanding to seek help. Decision 2 covers discussion with B, a report for regulators and the public, and conditional withdrawal. The discussion and formal conclusion use different tests for the report.",
+  "follow_up": {
+   "115538": "A proposed analysis by a specialist. Assess how much this shows about communicating the consequences of declining it.",
+   "115506": "Check whether the pending decision adds information beyond the directive and the open response."
+  },
+  "notes": [],
+  "applied": "Removed the unsupported attribution of the loyalty principle to B. Linked the competence duty to the evaluation argument. Distinguished proposing a report in the discussion from the conditional reporting direction in the conclusion. Clarified the status of three proposed steps.",
+  "changed_rows": [
+   115522,
+   115550,
+   115552,
+   115566,
+   115567,
+   115568,
+   115594,
+   115595,
+   115597,
+   115599,
+   115679
+  ],
+  "verified": {
+   "version": 19,
+   "board_conclusions": 2,
+   "reader_arguments": 4,
+   "original_arguments": 5,
+   "role_warnings": 0,
+   "decision_argument_links": 4
+  }
+ },
+ "89": {
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   31,
+   35
+  ],
+  "ontology_sha256": "1f9b47172523a4edba2097657b044aaecf9e6f94866f6404fefd6d7d39b81575",
+  "published_components": 34,
+  "published_class_rows": 20,
+  "unselected_graph_rows": [
+   104067
+  ],
+  "linked_beyond_type": [],
+  "finding": "A fulfilled the duty to recommend a full-time representative for safe construction. The Board faulted A for proceeding after the client objected to the cost. It left the application of state rules unresolved.",
+  "review": "The graph distinguishes the warning that met the duty of advice from the later decision to continue that violated the safety duties.",
+  "links": "The first decision concerns advice under III.1.b. The second concerns insistence or refusal under II.1.a. Keep the arguments separate and link the second to the qualification about state rules. The Board issued no express direction to contact an authority.",
+  "follow_up": {
+   "104079": "Review overlap between the two duties to advise at 104079 and 104095. Preserve the finding of compliance.",
+   "104106": "Check the distinction between the conditions that raised the duty to insist and the later failure to insist."
+  },
+  "notes": [],
+  "applied": "Distinguished an unresolved question about state rules from an established regulatory gap. Linked the qualification to the second decision. Classified the client’s rejection of A’s safety recommendation under the rule the Board applied in II.1.a.",
+  "changed_rows": [
+   104060,
+   104074,
+   104097,
+   104130
+  ],
+  "verified": {
+   "version": 15,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "original_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 2
+  }
+ }
+}

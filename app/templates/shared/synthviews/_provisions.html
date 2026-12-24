@@ -43,7 +43,7 @@
       <span class="badge onto-type-{{ etype }} provision-mapping-type">{{ etype|title }}</span>
       {% endif %}
       <div class="provision-mapping-content">
-        <div class="provision-mapping-label">{{ entity.entity_label }}</div>
+        <div class="provision-mapping-label">{{ entity.display_label or entity.entity_label }}</div>
         {% if entity.reasoning %}<div class="provision-mapping-reasoning">{{ entity.reasoning }}</div>{% endif %}
       </div>
     </div>
@@ -78,7 +78,7 @@
         <ul class="provision-all-list">
           {% for entity in entities %}
           <li>
-            <span class="provision-all-label">{{ entity.entity_label|default(entity, true) }}</span>
+            <span class="provision-all-label">{{ entity.display_label or entity.entity_label|default(entity, true) }}</span>
             {% if entity is mapping and entity.reasoning %}<div class="provision-all-reasoning">{{ entity.reasoning }}</div>{% endif %}
           </li>
           {% endfor %}

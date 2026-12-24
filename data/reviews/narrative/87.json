@@ -12,6 +12,11 @@
       "Engineer_A_Consultant_Engineer"
     ],
     [
+      "Client A",
+      "Developer who retained Engineer A to assess the coastal risk to the proposed housing project",
+      "Client_A_Developer"
+    ],
+    [
       "Future residents and the public",
       "People potentially exposed to storm surge",
       "Future_Residents_and_General_Public"
@@ -71,8 +76,8 @@
       "backing": "Section II.1 addresses public protection. Section III.2.d encourages sustainable development.",
       "reference": "provisions",
       "duty": [
-        "Coastal public welfare",
-        "Public_Welfare_in_Coastal_Design"
+        "Possible advocacy for regional building codes",
+        "Building_Code_Advocacy"
       ],
       "analyses": [
         "DP3"

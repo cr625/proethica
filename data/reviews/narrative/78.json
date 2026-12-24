@@ -58,8 +58,8 @@
       "backing": "Canon I.1 calls for attention to public safety. The Board bases its assessment of the wider risk on the possibility that other households are affected.",
       "reference": "provisions",
       "duty": [
-        "Public welfare in the beam investigation",
-        "Public_Welfare_in_Beam_Defect_Case"
+        "Possible risk to other homes",
+        "Subdivision_Identical_Design_Risk"
       ],
       "analyses": []
     },
@@ -77,6 +77,12 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "related_entities": [
+        [
+          "The state licensing board’s finding",
+          "Board_Finding_of_Fulfilled_Obligation"
+        ]
       ]
     },
     "notice": {

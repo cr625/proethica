@@ -107,6 +107,11 @@
 .synthview .provision-card .provision-header { display: flex; align-items: baseline; gap: 0.65rem; margin-bottom: 0.35rem; }
 .synthview .provision-card .provision-code { font-weight: 700; font-size: 0.95rem; color: #0d6efd; flex-shrink: 0; }
 .synthview .provision-card .provision-text { color: #1f2937; }
+@media (max-width: 767.98px) {
+    .synthview .provision-card { overflow-wrap: anywhere; }
+    .synthview .provision-card .provision-header { flex-wrap: wrap; row-gap: 0.35rem; }
+    .synthview .provision-card .provision-text { flex-basis: 100%; }
+}
 .synthview .provision-card .provision-excerpt { font-style: italic; color: #6c757d; font-size: 0.85rem; margin-bottom: 0.5rem; padding-left: 0.5rem; border-left: 2px solid #e2e8f0; }
 .synthview .provision-card .provision-mappings { margin-top: 0.6rem; }
 .synthview .provision-card .provision-mappings-label { font-size: 0.78rem; font-weight: 600; color: #495057; margin-bottom: 0.4rem; }

@@ -93,6 +93,44 @@ def test_temporal_label_requires_matching_record_and_identifiers():
         assert temporal_labels([row]) == {}
 
 
+def test_provision_titles_require_the_reviewed_action_or_event_and_preserve_source():
+    from bs4 import BeautifulSoup
+    from flask import Flask, render_template
+    from app.services.validation.synthesis_view_builder.source_views import _provision_mapper
+
+    name = 'Project Withdrawal'
+    title = 'Withdrawal if the client rejects both options'
+    iri = 'case-88#Project_Withdrawal'
+    row = TemporaryRDFStorage(
+        id=8, case_id=88, extraction_type='temporal_dynamics_enhanced', entity_label=name,
+        rdf_json_ld={'@id': iri, '@type': 'proeth:Action'},
+        provenance_metadata={'temporal_label': dict(
+            row=8, case_id=88, original=name, iri=iri, text=title, evidence=['if the client refuses'])})
+    mapping = dict(entity_type='action', entity_label=name, reasoning='The refusal is conditional.')
+    display = _provision_mapper([row])
+    item = display(mapping)
+    assert item == dict(mapping, display_label=title)
+    assert 'display_label' not in mapping and item['entity_label'] == name
+    for other in (dict(mapping, entity_type='state'), dict(mapping, entity_type='event'),
+                  dict(mapping, entity_label='Withdrawal'), name):
+        assert display(other) == other
+    assert _provision_mapper([row, row])(mapping) == mapping
+    row.rdf_json_ld['@type'] = 'proeth:Event'
+    event = dict(mapping, entity_type='Event')
+    assert _provision_mapper([row])(event)['display_label'] == title
+    row.provenance_metadata['temporal_label']['case_id'] = 87
+    assert _provision_mapper([row])(event) == event
+
+    view = dict(provisions=[dict(code_section='II.1.', top_mappings=[item],
+                                 applies_to=[item, dict(mapping, entity_type='state')])])
+    with Flask('app').app_context():
+        html = render_template('shared/synthviews/_provisions.html', view=view)
+    page = BeautifulSoup(html, 'html.parser')
+    assert page.select_one('.provision-mapping-label').text == title
+    assert [a.text for a in page.select('.provision-all-label')] == [title, name]
+    assert page.select_one('.provision-mapping-reasoning').text == mapping['reasoning']
+
+
 def test_evidence_caption_qualifies_event_without_retargeting_passage(monkeypatch):
     from rdflib import Graph, Literal, Namespace, RDF, RDFS, SKOS
     from rdflib.namespace import OWL

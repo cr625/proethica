@@ -50,6 +50,12 @@
       "analyses": [
         "DP1",
         "DP5"
+      ],
+      "related_entities": [
+        [
+          "The Board’s application of the notification rule",
+          "Engineer_A_Judgment_Overruled"
+        ]
       ]
     },
     "confidence": {
@@ -61,13 +67,19 @@
       "backing": "The Board reads III.4 together with II.1.c, which permits disclosures authorized or required by the Code, and II.1.a, which supplies the reporting duty.",
       "reference": "provisions",
       "duty": [
-        "Public welfare and confidentiality",
-        "Public_Welfare_Paramount_over_Confidentiality"
+        "When confidentiality permits disclosure",
+        "Code_Exception_Disclosure_Release"
       ],
       "analyses": [
         "DP4"
       ],
-      "note": "The ruling concerns notice of the violations. It does not require releasing the structural report."
+      "note": "The ruling concerns notice of the violations. It does not require releasing the structural report.",
+      "related_entities": [
+        [
+          "Priority of occupant safety",
+          "Engineer_A_Safety_Precedence_Duty"
+        ]
+      ]
     }
   },
   "open_issues": {

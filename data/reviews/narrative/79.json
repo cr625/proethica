@@ -53,8 +53,8 @@
       "backing": "Section II.1.b limits approval to engineering documents that conform to applicable standards.",
       "reference": "provisions",
       "duty": [
-        "Duty to protect the public",
-        "Engineer_A_Public_Safety_Duty"
+        "Limits on approving inspection reports",
+        "Engineer_A_Reserved_Sign-Off_Limit"
       ],
       "analyses": [
         "DP2"
@@ -69,8 +69,8 @@
       "backing": "Canon I.1 gives public health and safety priority in both decisions.",
       "reference": "provisions",
       "duty": [
-        "Public welfare in code enforcement",
-        "Public_Welfare_in_Code_Enforcement_Dilemma"
+        "The proposed exception to enforcement",
+        "Engineer_A_Grandfathering_Bargain_Prohibition"
       ],
       "analyses": [
         "DP1"
@@ -90,6 +90,12 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "related_entities": [
+        [
+          "Duty to insist on corrective action",
+          "Engineer_A_Corrective_Insistence_Duty"
+        ]
       ]
     }
   },
