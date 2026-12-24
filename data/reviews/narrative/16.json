@@ -74,7 +74,7 @@
   "arguments": {
     "charge": {
       "title": "Competence and control over the design",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B acted unethically by continuing to practice while unable to perform or supervise the work competently.",
       "grounds": "Engineer B could no longer guide the intern or adequately review the work he signed and sealed.",
       "warrant": "A professional seal requires active responsibility for design decisions. Delegation leaves that responsibility with the supervising engineer.",
@@ -87,11 +87,34 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board evaluates the decision to continue practicing under these conditions. The stroke itself raised no ethical violation."
+      "note": "The Board evaluates the decision to continue practicing under these conditions. The stroke itself raised no ethical violation.",
+      "evidence": [
+        "The facts are that Engineer B suffered a stroke and was unable to adequately direct and review engineering designs and drawings being prepared under his signature and seal. While suffering a stroke by itself was not an ethical problem, the fact that Engineer B chose to sign and seal design drawings without proper review while impaired by this stroke was a problem. The BER has not previously examined competence as it relates to mental health; however, the facts in this case make the determination of [non]competence straightforward. Engineer B violated Section II. 2. of the code because he affixed his signature and seal to documents prepared without his direction or control. This also shows Engineer B was practicing in violation of the state licensure law (Section III.8.a).",
+        "The Board further notes that Engineer B’s actions were in violation of NSPE’s Position Statement No. 10-1778: Responsible Charge which states: “The professional engineer in Responsible Charge is actively engaged in the engineering process, from conception to completion. Engineering decisions must be personally made by the professional engineer or by others over which the professional engineer provides supervisory direction and control authority. Reviewing drawings or documents after preparation without involvement in the design and development process does not satisfy the definition of Responsible Charge.”",
+        "It was unethical for Engineer B to continue work in an impaired state in which he could not competently perform engineering design, could not guide and direct his subordinates, or properly review their designs or drawings."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Sealing Engineer",
+          "Engineer_B_Sealing_Engineer"
+        ],
+        [
+          "Intern C Without Supervisory Review",
+          "Intern_C_Without_Supervisory_Review"
+        ],
+        [
+          "Engineer B Sealed Drawing Review Duty",
+          "Engineer_B_Sealed_Drawing_Review_Duty"
+        ],
+        [
+          "Engineer B Competent Practice Duty",
+          "Engineer_B_Competent_Practice_Duty"
+        ]
+      ]
     },
     "participation": {
       "title": "Responsibility of a subordinate",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer Intern C’s knowing participation unethical.",
       "grounds": "The intern knew of Engineer B’s condition and prepared structural work with little effective oversight.",
       "warrant": "An intern who knows that effective supervision is absent cannot rely on a supervisor’s license to excuse helping the practice continue.",
@@ -103,11 +126,30 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "qualifier": "The Board distinguishes ethical responsibility from possible protection under the state practice act.",
+      "evidence": [
+        "The actions of Engineer Intern C should be evaluated as well. Granted, Engineer Intern C is not yet a licensed professional engineer but an intern, and thus is working within the safety net of Engineer B’s guidance and direct supervision. While this might keep Engineer Intern C from legal censure per the State Engineering Practice Act, it does not absolve Engineer Intern C of ethical responsibility. The facts suggest Engineer Intern C, a subordinate of Engineer B, was fully aware of Engineer B’s impaired condition. Further, it appears Engineer Intern C cooperated with Engineer B in their arrangement to continue to deliver engineering design services as soon as it was realized Engineer B was unable to provide guidance, direct supervision or review. A similar ethical violation is discussed in BER Case 15-2, in which an engineering report was revised after the report was signed and sealed inappropriately. The BER determined that the Engineer had an obligation to seek an immediate correction by contacting appropriate authorities, including the state engineering licensure board and other enforcement officials as appropriate. In summary, Engineer Intern C is ethically culpable through violation of Section II.1.e, Section II.1.f, and Section III.8.a of the Code of Ethics.",
+        "Engineer Intern C’s complicity in helping Engineer B to continue work was unethical."
+      ],
+      "related_entities": [
+        [
+          "Engineer Intern C Structural Designer",
+          "Engineer_Intern_C_Structural_Designer"
+        ],
+        [
+          "Intern C Awareness of Impairment",
+          "Intern_C_Awareness_of_Impairment"
+        ],
+        [
+          "Engineer Intern C Reporting Duty",
+          "Engineer_Intern_C_Reporting_Duty"
+        ]
       ]
     },
     "report": {
       "title": "The limits of a private response",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A acted unethically by failing to report Engineer B to the State Board.",
       "grounds": "Engineer A knew of the failure, the wider design defects and the signing arrangement.",
       "warrant": "A redesign addresses one building. The licensing authority needs notice of a practice that can affect other projects, regardless of friendship.",
@@ -119,11 +161,33 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Even though Engineer A was a friend of Engineer B, their friendship was not an ethical justification for Engineer A to ignore or conceal Engineer B’s violations. Code Section III.7, engineers who believe others are guilty of unethical or illegal practice shall present such information to the proper authority for action, unambiguously requires that such violations be reported to the appropriate professional body, in this case the State Board. This determination is also strengthened by Section III.8.a, engineers shall conform with state licensure law.",
+        "It was unethical for Engineer A to not report Engineer B, in spite of the fact that Engineer A and Engineer B were friends."
+      ],
+      "related_entities": [
+        [
+          "Confirmed Structural Design Errors",
+          "Confirmed_Structural_Design_Errors"
+        ],
+        [
+          "Engineer B Licensure Law Violation",
+          "Engineer_B_Licensure_Law_Violation"
+        ],
+        [
+          "Public Welfare in Reporting Violations",
+          "Public_Welfare_in_Reporting_Violations"
+        ],
+        [
+          "Engineer A Violation Concealment Bar",
+          "Engineer_A_Violation_Concealment_Bar"
+        ]
       ]
     },
     "assistance": {
       "title": "Helping Engineer B after reporting",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "After reporting the matter, Engineer A could help identify a temporary arrangement with Engineer B’s approval.",
       "grounds": "Engineer B was the only licensed engineer in the firm and was concerned about keeping it open.",
       "warrant": "Finding qualified coverage could support competent practice while respecting the friendship and the reporting obligation.",
@@ -136,13 +200,27 @@
       "analyses": [
         "DP4"
       ],
-      "note": "Engineer B’s approval concerns the assistance. Engineer A needs no permission to report."
+      "note": "Engineer B’s approval concerns the assistance. Engineer A needs no permission to report.",
+      "evidence": [
+        "That being said, the friendship between Engineer A and Engineer B warrants consideration. Hypothetically, what might an engineer do that would have been both ethical and would also have respected the friendship? Section III.7 of the Code says engineers “shall not attempt to injure, maliciously or falsely, directly or indirectly, the professional reputation, prospects, practice, or employment of other engineers.” By this view and with Engineer B’s knowledge and approval, Engineer A could have privately discussed the matter with proper authorities at the State Board. Working together, the parties might cooperatively identify a practice alternative consistent with ethical and legal engineering consulting work, say, hiring a qualified temporary engineer – possibly Engineer R – until Engineer B was able to return to full duty. Further, under such a scenario, the Board might exercise discretion relative to formal sanction (or not) of Engineer B. Other approaches are also possible. But any of them must begin with the conviction that the ethics code does not permit engineers to turn a blind eye to the unethical practice of engineering.",
+        "Engineer A was obligated to report Engineer B to the proper authority, in this case the State Board. As Engineer B’s friend and with Engineer B’s approval, once the matter was reported to the Board, it would have been permissible for Engineer A to help cooperatively identify a temporary practice management alternative that supported the professional and ethical practice of engineering work in Engineer B’s business, until Engineer B returned to full duty."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Reputation Injury Bar",
+          "Engineer_A_Reputation_Injury_Bar"
+        ],
+        [
+          "Cooperative Practice Alternative Availability",
+          "Cooperative_Practice_Alternative_Availability"
+        ]
+      ]
     },
     "reviewer": {
       "title": "How Engineer R could report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer R also had a duty to report Engineer B to the State Board.",
-      "grounds": "Engineer R identified the defects directly. Engineer A did not report the matter.",
+      "grounds": "R established the technical defects firsthand. The Board inferred that R later learned about B’s condition and the arrangement with C. A made no report.",
       "warrant": "An independent reviewer with direct knowledge retains responsibility for bringing it to the authority even when someone else could report it.",
       "backing": "The Board applies the reporting duty in section II.1.f to Engineer R independently.",
       "reference": "provisions",
@@ -153,9 +231,28 @@
       "analyses": [
         "DP5"
       ],
-      "qualifier": "Had Engineer A reported, that report could have recorded Engineer R’s concurrence. Otherwise Engineer R had to report directly."
+      "qualifier": "Had Engineer A reported, that report could have recorded Engineer R’s concurrence. Otherwise Engineer R had to report directly.",
+      "evidence": [
+        "Finally, what are Engineer R’s ethical obligations? The facts reveal it was Engineer R who technically uncovered the incompetent nature of Engineer B’s design and construction documents. Further, in the aftermath of Engineer R’s discovery, it is reasonable to think Engineer R was informed of Engineer B’s impairment due to a stroke, and also the series of actions by Engineer B and Engineer Intern C that followed. Since Engineer A was the person who got Engineer R involved in the first place, if Engineer A took the lead in reporting the matter, the report could be styled to note Engineer R’s concurrence. Otherwise, Engineer R would be obligated to report Engineer B to the State Board (Section II.1.f).",
+        "Given his direct knowledge of the situation, Engineer R, like Engineer A, was obligated to report Engineer B to the proper authority, in this case the State Board. If Engineer A did the reporting as noted above, Engineer A’s report could be styled to indicate Engineer R’s concurrence."
+      ],
+      "related_entities": [
+        [
+          "Engineer R's Report",
+          "Engineer_Rs_Report"
+        ],
+        [
+          "Confirmed Structural Design Errors",
+          "Confirmed_Structural_Design_Errors"
+        ],
+        [
+          "Board’s Inference About R’s Knowledge",
+          "Engineer_R_Informed_of_Impairment"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

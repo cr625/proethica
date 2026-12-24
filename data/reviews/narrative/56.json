@@ -2,7 +2,7 @@
   "case_id": "56",
   "ber": "22-1",
   "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
-  "questions_sha256": "2ac7f0b2e4f5433567a7863dc97ef7894b4862c527f517d0f46a2e72e00868ef",
+  "questions_sha256": "583db3f79d770682fa93bf2bde40f397075b067ca981e52d2ae10e2ebdb3bc59",
   "conclusion_sha256": "1dfb1f51f08b9eaf35194c6825e6953f6173a4d8e782df8f021d991b74ffc7c9",
   "opening": "Engineer A submits signed and sealed design documents to a state agency. The manager responsible for reviewing them for final approval holds the title “Transportation Engineer.” The case identifies that manager as B.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "authority": {
       "title": "Authority to review the design",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found B’s practice unlawful under the law of the state in this case and therefore unethical.",
       "grounds": "B performed work the state classified as engineering without satisfying the requirements for licensure.",
       "warrant": "An agency title can suggest professional qualifications to the public. Only meeting the applicable licensing requirements establishes authority to practice in these circumstances.",
@@ -58,11 +58,34 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "There are ethical concerns when unqualified individuals engage in the practice of engineering. Performance of engineering services by unqualified individuals is detrimental to public safety and to the integrity of the engineering profession at large. Use of the title, “engineer,” conveys substantial education, examination, and experience, and, in many states, a license to practice. “Engineer” titles used by individuals working for state agencies tends to convey the impression that they are licensed professional engineers, which may cause confusion among the public. Use of creative titles such as “Associate Engineer,” “Building Engineer,” “Forest Practices Engineer” and “Sanitation Engineer” misrepresents qualifications. Unqualified individuals providing these services when they are not under the direct personal supervision of a licensed professional engineer have caused harm to the public health, safety, and welfare.",
+        "BER Case 95-10 considered an engineering firm, ENGCO, that listed key personnel who did not hold engineering degrees with titles including “Engineer” and “Design Engineer.” The case discussion indicated that “Although the industry and governmental agencies sometimes use the term indiscriminently [sic], we in the profession must not.” This case also suggested that most states have in their state licensing act how and when the word “engineer” can be used in a title, usually requiring a college degree and/or meeting licensing requirements, but it went on to point out that when “non-degreed personnel have fulfilled the state requirements to be licensed, they may use the term regardless of their formal education.” It should be noted that in the present case, NSPE Code of Ethics Section II.5.a. is very clear: “Engineers shall not falsify their qualifications or permit misrepresentation of their or their associates’ qualifications. They shall not misrepresent or exaggerate their responsibility in or for the subject matter of prior assignments.” In light of the fact that Engineer A has been directed to revise his “signed and sealed contract documents” based on [non] Engineer B’s review, Engineer A is working in association with B. Per Section II.1.e, Engineer A “shall not aid or abet the unlawful practice of engineering…” and is obligated to report Engineer B’s violation to appropriate professional bodies (Section II.1.f). Professional engineers owe ethical duties to the public that unlicensed individuals merely holding the title of “Engineer” do not owe. Professional engineers are personally and legally responsible for their services and must comply with a professional code of ethics. Allowing unlicensed individuals to hold themselves out as “Engineers” with none of the associated ethical or legal obligations diminishes the profession and endangers the public by posing a significant threat to public health and safety. This clearly undermines both the public’s confidence in the profession and the intent of licensure that professional engineers adhere to minimum standards and technical competence obtained through significant education and practical experience as evidenced by successful completion of a rigorous examination.",
+        "It is unlawful and therefore not ethical for “Transportation Engineer” B to engage in the practice of engineering without having fulfilled the requirements for licensure: adequate education, rigorous examination, and substantial experience."
+      ],
+      "related_entities": [
+        [
+          "State Agency Manager B",
+          "State_Agency_Manager_B"
+        ],
+        [
+          "Agency Staff Qualification Gap",
+          "Agency_Staff_Qualification_Gap"
+        ],
+        [
+          "BER Case 95-10",
+          "BER_Case_95-10"
+        ],
+        [
+          "State Agency Engineer Title Misuse",
+          "State_Agency_Engineer_Title_Misuse"
+        ]
       ]
     },
     "report": {
       "title": "Reporting unlicensed practice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must report B’s unlicensed practice to the appropriate professional bodies.",
       "grounds": "Engineer A learned that the manager who reviewed the sealed designs and directed changes lacked a license.",
       "warrant": "The actual work establishes a violation that Engineer A knows about. A concern about an ambiguous job title alone would leave the nature of the work in doubt.",
@@ -74,11 +97,29 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "BER Case 95-10 considered an engineering firm, ENGCO, that listed key personnel who did not hold engineering degrees with titles including “Engineer” and “Design Engineer.” The case discussion indicated that “Although the industry and governmental agencies sometimes use the term indiscriminently [sic], we in the profession must not.” This case also suggested that most states have in their state licensing act how and when the word “engineer” can be used in a title, usually requiring a college degree and/or meeting licensing requirements, but it went on to point out that when “non-degreed personnel have fulfilled the state requirements to be licensed, they may use the term regardless of their formal education.” It should be noted that in the present case, NSPE Code of Ethics Section II.5.a. is very clear: “Engineers shall not falsify their qualifications or permit misrepresentation of their or their associates’ qualifications. They shall not misrepresent or exaggerate their responsibility in or for the subject matter of prior assignments.” In light of the fact that Engineer A has been directed to revise his “signed and sealed contract documents” based on [non] Engineer B’s review, Engineer A is working in association with B. Per Section II.1.e, Engineer A “shall not aid or abet the unlawful practice of engineering…” and is obligated to report Engineer B’s violation to appropriate professional bodies (Section II.1.f). Professional engineers owe ethical duties to the public that unlicensed individuals merely holding the title of “Engineer” do not owe. Professional engineers are personally and legally responsible for their services and must comply with a professional code of ethics. Allowing unlicensed individuals to hold themselves out as “Engineers” with none of the associated ethical or legal obligations diminishes the profession and endangers the public by posing a significant threat to public health and safety. This clearly undermines both the public’s confidence in the profession and the intent of licensure that professional engineers adhere to minimum standards and technical competence obtained through significant education and practical experience as evidenced by successful completion of a rigorous examination.",
+        "Since “Transportation Engineer” B is practicing engineering (as defined by the state in question), Engineer A has an obligation to report “Transportation Engineer” B for unlicensed practice."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Awareness of Unlicensed Status",
+          "Engineer_A_Awareness_of_Unlicensed_Status"
+        ],
+        [
+          "Public Welfare in Unlicensed Practice",
+          "Public_Welfare_in_Unlicensed_Practice"
+        ],
+        [
+          "Engineer A Violation Reporting",
+          "Engineer_A_Violation_Reporting"
+        ]
       ]
     },
     "association": {
       "title": "Responding to directions from B",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A must avoid assisting B in unlicensed practice.",
       "grounds": "B directed Engineer A to revise documents for which Engineer A had taken professional responsibility.",
       "warrant": "The Board treats that direction as an association in the work. Engineer A therefore has a responsibility to avoid helping B exercise authority that requires a license.",
@@ -88,15 +129,32 @@
         "Professional accountability",
         "Professional_Accountability_of_Licensed_Engineers"
       ],
-      "analyses": [
-        "DP2"
+      "analyses": [],
+      "note": "The Board did not prescribe a procedure for handling later submissions.",
+      "evidence": [
+        "BER Case 95-10 considered an engineering firm, ENGCO, that listed key personnel who did not hold engineering degrees with titles including “Engineer” and “Design Engineer.” The case discussion indicated that “Although the industry and governmental agencies sometimes use the term indiscriminently [sic], we in the profession must not.” This case also suggested that most states have in their state licensing act how and when the word “engineer” can be used in a title, usually requiring a college degree and/or meeting licensing requirements, but it went on to point out that when “non-degreed personnel have fulfilled the state requirements to be licensed, they may use the term regardless of their formal education.” It should be noted that in the present case, NSPE Code of Ethics Section II.5.a. is very clear: “Engineers shall not falsify their qualifications or permit misrepresentation of their or their associates’ qualifications. They shall not misrepresent or exaggerate their responsibility in or for the subject matter of prior assignments.” In light of the fact that Engineer A has been directed to revise his “signed and sealed contract documents” based on [non] Engineer B’s review, Engineer A is working in association with B. Per Section II.1.e, Engineer A “shall not aid or abet the unlawful practice of engineering…” and is obligated to report Engineer B’s violation to appropriate professional bodies (Section II.1.f). Professional engineers owe ethical duties to the public that unlicensed individuals merely holding the title of “Engineer” do not owe. Professional engineers are personally and legally responsible for their services and must comply with a professional code of ethics. Allowing unlicensed individuals to hold themselves out as “Engineers” with none of the associated ethical or legal obligations diminishes the profession and endangers the public by posing a significant threat to public health and safety. This clearly undermines both the public’s confidence in the profession and the intent of licensure that professional engineers adhere to minimum standards and technical competence obtained through significant education and practical experience as evidenced by successful completion of a rigorous examination."
       ],
-      "note": "The Board leaves the procedure for later submissions open."
+      "related_entities": [
+        [
+          "Engineer A Association with B",
+          "Engineer_A_Association_with_B"
+        ],
+        [
+          "Engineer A Aiding Unlawful Practice",
+          "Engineer_A_Aiding_Unlawful_Practice"
+        ],
+        [
+          "Engineer A Associate Qualification Misrepresentation Bar",
+          "Engineer_A_Associate_Qualification_Misrepresentation_Bar"
+        ],
+        [
+          "Engineer A Code Compliance Duty",
+          "Engineer_A_Code_Compliance_Duty"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "What technical checks Engineer A should perform on the proposed changes.",
-    "DP5": "Whether the agency should review the titles of other managers."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

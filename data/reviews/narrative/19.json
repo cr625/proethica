@@ -2,7 +2,7 @@
   "case_id": "19",
   "ber": "22-4",
   "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
-  "questions_sha256": "5f5077c04df223aa2c1120828aef682c8a1e241a5644b8ba22d35b6b9f782b5f",
+  "questions_sha256": "fb1f54db0e385b2ffadfcb360767823336ff3590534b866c25f3aae873e07dba",
   "conclusion_sha256": "39b8cf78d4f895bc3f8dbcb5410593db40084600fa22d5bf6de2e5948104b1d3",
   "opening": "Engineer A designs bridges and culverts for ABC Consultants in State Q and State Z. A competitor, XYZ Engineers, hires Engineer B as a project manager and begins marketing the same services in both states. Engineer B previously directed projects for another firm.",
   "participants": [
@@ -57,7 +57,7 @@
   "arguments": {
     "credit": {
       "title": "Attribution under the NSPE Code",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the proposal practices of Engineer B and XYZ ethically acceptable under the NSPE Code.",
       "grounds": "The proposal distinguished the prior work at the beginning of the section, credited the previous employer and clients and described projects Engineer B had directed.",
       "warrant": "The ethical question is whether readers can distinguish individual experience from the record of the present firm. Here the Board accepted the credit given at the start of the section.",
@@ -70,11 +70,33 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board encourages clearer differentiation and notes that the visibility of the notice matters."
+      "note": "The Board encourages clearer differentiation and notes that the visibility of the notice matters.",
+      "evidence": [
+        "Turning to the current case, XYZ Engineers’ proposal clearly indicated that Engineer B was in responsible charge of certain listed projects while in the previous employment of another firm. That qualifier was not repeated within the specific descriptions of each of those projects. Under the NSPE Code of Ethics, did this constitute “misrepresentation…of qualifications” as referenced in II.5.a? That might be dependent upon how noticeable the “in previous employment” description was in the body of the proposal. With respect to giving credit to proprietary interests as referenced in Professional Obligation III.9, Engineer B’s previous projects were not technically proprietary and Engineer B gave credit to both the previous firm and the clients. The overall ethical question posed in this case is whether or not that credit necessarily needs to be specifically stated in each paragraph where such a project is mentioned. Ethical practice would guide Engineer B to be as clear as possible in the differentiation of the two firms’ project responsibilities.",
+        "The proposal practices of Engineer B and XYZ Engineers were not unethical from the perspective of the NSPE Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "Credit Attribution in Qualifications Statement",
+          "Credit_Attribution_in_Qualifications_Statement"
+        ],
+        [
+          "XYZ Partial Attribution Disclosure",
+          "XYZ_Partial_Attribution_Disclosure"
+        ],
+        [
+          "Clarity in Firm Responsibility Differentiation",
+          "Clarity_in_Firm_Responsibility_Differentiation"
+        ],
+        [
+          "Engineer B Responsible Charge",
+          "Engineer_B_Responsible_Charge"
+        ]
+      ]
     },
     "rules": {
       "title": "Why both sets of rules matter",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should assess the proposal separately under the rules of each licensing jurisdiction.",
       "grounds": "The general reporting requirements are similar, but the provisions governing project credit differ.",
       "warrant": "A duty to report depends on what constitutes misconduct where the work is offered. One national assessment cannot settle both questions.",
@@ -86,11 +108,29 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "note": "The facts switch from Engineer A to “Engineer Q” in two sentences. The questions and conclusions consistently identify Engineer A as the person considering a report.",
+      "evidence": [
+        "A key message from this case is that, when considering reporting the unethical practices of others vis-à-vis state licensure law, engineers need to look to the specific Rules of Professional Conduct of the individual engineering licensing jurisdiction in which the others are practicing since those rules vary by jurisdiction."
+      ],
+      "related_entities": [
+        [
+          "State Rule Specificity Variation",
+          "State_Rule_Specificity_Variation"
+        ],
+        [
+          "Engineer A Rules Review",
+          "Engineer_A_Rules_Review"
+        ],
+        [
+          "Jurisdictional Rules Deference in Reporting",
+          "Jurisdictional_Rules_Deference_in_Reporting"
+        ]
       ]
     },
     "state-q": {
       "title": "The result in State Q",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A had no obligation to report the proposal in State Q.",
       "grounds": "State Q prohibits misrepresentation. The notice identified the earlier work, despite room for improvement in clarity.",
       "warrant": "The Board found the distinctions sufficiently clear to avoid misrepresentation. Without a basis to believe that rule was breached, the reporting requirement did not apply.",
@@ -100,11 +140,25 @@
         "Honesty in qualifications",
         "Honesty_in_Qualifications_Presentation"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "There is an obligation under the NSPE Code of Ethics to report others who “are believed to be guilty” of unethical or illegal practice to the appropriate authority, in this case, the engineering licensing board in the applicable state. With respect to the obligation to report to the engineering licensing board in State Q, the language presented in the case regarding State Q’s Rules appears very similar to the language in the NSPE Code of Ethics. Did Engineer B’s and XYZ Engineers’ presentation “misrepresent facts concerning…past accomplishments”? Based on the information presented in the case, the information probably could have been clearer, but did it rise to “misrepresentation”? The BER concludes that it would not riseto misrepresentation, and that Engineer A did not have an obligation to report to the engineering licensing board in State Q.",
+        "Engineer A does not have an obligation to report Engineer B’s proposal/marketing practices to the engineering licensing board in State Q."
+      ],
+      "related_entities": [
+        [
+          "State Q Licensing Board Rules",
+          "State_Q_Licensing_Board_Rules"
+        ],
+        [
+          "State Q Reporting Obligation Absence",
+          "State_Q_Reporting_Obligation_Absence"
+        ]
+      ]
     },
     "state-z": {
       "title": "The result in State Z",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must report the misconduct of Engineer B and XYZ in writing to the State Z licensing board.",
       "grounds": "State Z requires the former firm and the individual’s specific role beside each project listing. The introductory notice did not fulfill that requirement.",
       "warrant": "A general acknowledgment cannot satisfy a rule specifying both the placement and content of each credit. The Board found misconduct by both the engineer and the firm.",
@@ -116,12 +170,32 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "The situation in State Z is different. State Z’s rules in this regard are very clear, and require that next to the specific project listing, the previous firm be named and that Engineer B’s specific role on that project be clearly described. The presentation by Engineer B and XYZ Engineers did not meet the specifics of this Rule and, accordingly, under that Rule, constituted misconduct on the part of both the individual and the firm. The BER concludes that Engineer A has a clear obligation to report the misconduct to the engineering licensing board in State Z.",
+        "Engineer B’s proposal/marketing practices would constitute professional misconduct per licensure law in State Z, and Engineer A has a clear obligation to report to the engineering licensing board in State Z."
+      ],
+      "related_entities": [
+        [
+          "State Z Licensing Board Rules",
+          "State_Z_Licensing_Board_Rules"
+        ],
+        [
+          "State Z Presentation Misconduct",
+          "State_Z_Presentation_Misconduct"
+        ],
+        [
+          "Engineer B State Z Attribution Duty",
+          "Engineer_B_State_Z_Attribution_Duty"
+        ],
+        [
+          "XYZ Engineers State Z Attribution Duty",
+          "XYZ_Engineers_State_Z_Attribution_Duty"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "Who at XYZ should check the attribution before submitting a proposal.",
-    "DP5": "Whether Engineer A should disclose the competitive relationship in the report."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

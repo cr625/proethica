@@ -51,9 +51,9 @@
   "arguments": {
     "approval": {
       "title": "Approval of an avoidable conflict",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Approving the proposed change would violate Engineer W’s duty to the DOT.",
-      "grounds": "The existing layout demonstrated that the conflict was avoidable. The change would shift $700,000 from Shadyvale to the DOT.",
+      "grounds": "D’s initial layout avoided the water main. Making a conflict appear unavoidable would shift $700,000 of the replacement cost to the DOT. W worked for the DOT and had no contract with Shadyvale.",
       "warrant": "Treating an optional improvement as an unavoidable project cost would misrepresent why the employer should pay. The savings to residents cannot justify that misrepresentation.",
       "backing": "Canons I.4 and I.5 require faithful service to the employer and prohibit deception.",
       "reference": "provisions",
@@ -65,11 +65,35 @@
         "DP3",
         "DP5"
       ],
-      "note": "The Board sees no indication of personal gain and acknowledges that the proposal might be efficient."
+      "note": "The Board sees no indication of personal gain and acknowledges that the proposal might be efficient.",
+      "evidence": [
+        "Engineer Intern D’s adherence to DOT policy (avoiding the old water main) is in accord with the Canon 3 requirements of objectivity and truthfulness. Engineer W’s willingness to overlook DOT policy is inconsistent with Canon 4, the engineer’s obligation to act as faithful agent or trustee of one’s employer and with Canon 5, to avoid deception, which, of course, challenges Canon 6, protecting the honor, reputation, and usefulness of the profession.",
+        "In the present case, clearly Engineer W is a DOT engineer and does not have a contractual relationship with Shadyvale. However, Engineer W’s direction to Engineer Intern D has placed the interests of Shadyvale above the interests of the DOT in violation of the clear policy of the DOT. If Engineer Intern D decides to cooperate with Engineer W, it is likely that no one else would ever know that $700,000 of DOT money had been diverted for the benefit of Shadyvale. All four of Canons 3, 4, 5, and 6 have been attacked.",
+        "The facts of the present case do not indicate Engineer W will personally profit by helping the residents of Shadyvale upgrade their water main. If anything, the facts imply both practical awareness of project efficiencies and a strongly altruistic motivation to do all the good he can do. However, benevolent motives do not make unethical conduct ethical.",
+        "It would not be ethical for Engineer W to sign off on a design altered so that the old water main is impacted by the DOT project. Engineer W would not be acting as a faithful agent of the DOT."
+      ],
+      "related_entities": [
+        [
+          "State DOT Utility Policy",
+          "State_DOT_Utility_Policy"
+        ],
+        [
+          "Engineer W Interest Misalignment",
+          "Engineer_W_Interest_Misalignment"
+        ],
+        [
+          "Engineer W Betterment Funding Boundary",
+          "Engineer_W_Betterment_Funding_Boundary"
+        ],
+        [
+          "Engineer W Benevolent Justification Bar",
+          "Engineer_W_Benevolent_Justification_Bar"
+        ]
+      ]
     },
     "assistance": {
       "title": "Seeking assistance openly",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer W could request a joint meeting or raise the matter with DOT management.",
       "grounds": "The highway project creates an opportunity to coordinate construction with an upgrade the town cannot afford on its own.",
       "warrant": "Open discussion lets the parties consider savings or help with grants while keeping responsibility for costs visible.",
@@ -82,11 +106,32 @@
       "analyses": [
         "DP4"
       ],
-      "qualifier": "The Board offers examples without prescribing a funding arrangement."
+      "qualifier": "The Board offers examples. It does not require a meeting, a grant application or any particular funding outcome.",
+      "evidence": [
+        "In the present case, the Board is not concerned about Engineer W’s competence, his intention, or his motivation; these appear meritorious and praiseworthy. While Engineer W’s direct solution in Shadyvale may well be efficient and optimal, helping the residents of Shadyvale cannot be accomplished at the expense of the truth. The matter is particularly poignant when it is realized how formational the lesson will be to Engineer Intern D, a young engineer about to begin a professional career. Is secretly diverting $700,000 of state DOT funds to benefit an impoverished village the best version of how projects are done? No. Were Engineer W willing to try an open and transparent way, an ethical way, to help the residents of Shadyvale, this Board would offer our support, not our censure. Better approaches are available. For example, Engineer W could request a joint meeting to discuss the situation. Or Engineer W could run this up the chain of command with the State DOT. Perhaps Shadyvale could be allowed to benefit from construction activities the DOT was already undertaking. Perhaps that efficiency would sufficiently decrease the scope of Shadyvale’s work to make it affordable. Perhaps the DOT could assist Shadyvale with grant applications so that Shadyvale would be prepared to take advantage of the on-going DOT work. However, secretly diverting $700,000 of state DOT funds is not an ethical solution."
+      ],
+      "related_entities": [
+        [
+          "Shadyvale Municipality",
+          "Shadyvale_Municipality"
+        ],
+        [
+          "Shadyvale Replacement Cost Unaffordability",
+          "Shadyvale_Replacement_Cost_Unaffordability"
+        ],
+        [
+          "Engineer W Stakeholder Engagement",
+          "Engineer_W_Stakeholder_Engagement"
+        ],
+        [
+          "Engineer W Truthfulness Duty",
+          "Engineer_W_Truthfulness_Duty"
+        ]
+      ]
     },
     "revision": {
       "title": "The intern’s responsibility for the layout",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer Intern D should decline to create the conflict.",
       "grounds": "The intern knew how to avoid the main. Engineer W offered to approve a change that would affect it.",
       "warrant": "A supervisor’s approval does not make the conflict unavoidable. The designer still has to represent the need for utility work truthfully.",
@@ -99,9 +144,34 @@
       "analyses": [
         "DP1",
         "DP2"
+      ],
+      "note": "The Board distinguishes the safety issue in Case 98-5 from the issue of truthfulness here. D’s response remains unknown.",
+      "evidence": [
+        "Engineer Intern D’s adherence to DOT policy (avoiding the old water main) is in accord with the Canon 3 requirements of objectivity and truthfulness. Engineer W’s willingness to overlook DOT policy is inconsistent with Canon 4, the engineer’s obligation to act as faithful agent or trustee of one’s employer and with Canon 5, to avoid deception, which, of course, challenges Canon 6, protecting the honor, reputation, and usefulness of the profession.",
+        "The Board acknowledged that Engineer Charlie might interpret the situation as one involving “trade-offs” in which one must weigh one “public good” (a better building inspection process) against a competing or concurrent ”public good” (a consistent code enforcement process). In such a situation, the engineer could arguably rationalize a decision to compromise, something frequently done in the political arena. However, the Board rejected the logic of compromise for Case 98-5, concluding that Engineer Charlie had a responsibility to make it plain and clear to the chairman that “righting a wrong with another wrong,” increases risk of grave damage to the public health and safety. As regards the present case, clearly the situation with the State DOT and Shadyvale is a political one, but the ethical value directly at risk is not the public safety, health and welfare, but rather, the truth.",
+        "It would not be ethical for Engineer Intern D to accede to Engineer W’s veiled directive to revise the design so that the old water main is impacted by the DOT project."
+      ],
+      "related_entities": [
+        [
+          "Conflict-Avoiding Initial Design Layout",
+          "Conflict-Avoiding_Initial_Design_Layout"
+        ],
+        [
+          "Supervisor Directive To Impact Main",
+          "Supervisor_Directive_To_Impact_Main"
+        ],
+        [
+          "Engineer Intern D Non-Deception Boundary",
+          "Engineer_Intern_D_Non-Deception_Boundary"
+        ],
+        [
+          "Truth at Stake in Shadyvale",
+          "Truth_at_Stake_in_Shadyvale"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

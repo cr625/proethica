@@ -2,7 +2,7 @@
   "case_id": "20",
   "ber": "22-3",
   "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
-  "questions_sha256": "476b22c6f98315d74a87928fb1b796992c60d0e32cb531a3340e5f304b1eca8e",
+  "questions_sha256": "bf36987a79141fa6172b20d51f27feeb6f94065b34e2ac8180278a58fc93f15b",
   "conclusion_sha256": "25acedd51269c6543b6b172926ed049da8ae1e2dc2dd84a0554964f344542e21",
   "opening": "Engineer B is in the last year of a three-year consulting contract with a city identified as Client A. The City Administrator coordinates the work, has questioned several decisions by Engineer B and will play a major part in selecting the next consultant.",
   "participants": [
@@ -37,10 +37,10 @@
   "arguments": {
     "specifics": {
       "title": "The limits of a general answer",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer C could discuss general matters. The Board found the specific answers and criticism unethical.",
       "grounds": "Engineer C had no part in the earlier decisions and stood to gain from criticizing them to an official involved in the next selection.",
-      "warrant": "An opinion sincerely held on partial information may still be inaccurate. Offering that assessment to gain an advantage could unfairly damage a competitor’s professional prospects.",
+      "warrant": "Even sincere criticism may be inaccurate when the speaker lacks relevant facts. Giving that assessment to an official selecting the next consultant could unfairly harm a competitor.",
       "backing": "Section III.6 addresses improper methods of securing work. III.7 prohibits malicious or false injury to another engineer’s professional practice.",
       "reference": "provisions",
       "duty": [
@@ -51,11 +51,39 @@
         "DP1",
         "DP3"
       ],
-      "note": "The Board makes no finding that Engineer C deliberately lied or received the next contract."
+      "note": "The Board makes no finding that Engineer C deliberately lied or received the next contract.",
+      "evidence": [
+        "NSPE Code of Ethics Section III.6 states that Engineers shall not attempt to obtain employment or advancement or professional engagements by untruthfully criticizing other engineers, or by other improper or questionable methods. Engineer C could be truthful, as far as C is aware, in this conversation. However, Engineer C’s statements may not be accurate since C might not know all the circumstances. As such, Engineer C’s conversation with Client A could easily be seen as improper and questionable since, during the conversation with the City Administrator, Engineer C was not fully cognizant of Engineer B’s situation.",
+        "In BER Case 01-1, the BER reviewed a situation where Engineer A left Firm X to start a new Firm Y. Engineer A also contacted another engineer from Firm X, Engineer C, to convince them to join Firm Y. Thereafter, Engineer A contacted clients of Firm X to convince them to contract with the new firm since the old firm would be “hard-pressed” to continue to perform services adequately without Engineers A and C. The BER found that it was not ethical for Engineer A to make such representations as these methods were questionable and improper. Section III.7 states that Engineers shall not attempt to injure, maliciously or falsely, directly or indirectly, the professional reputation, prospects, practice, or employment of other engineers. For this reason, in the present case, using the situation to Engineer C’s advantage could be perceived the same way.",
+        "In the present case, Engineer C has been put in a difficult position by Client A. Engineer C has been asked to evaluate another engineer’s work, which in turn could give Engineer C a significant advantage in securing future work. Two sections of the Code of Ethics provide guidance for Engineer C’s response: 1) Engineers shall not attempt to obtain advancement or professional engagements by untruthfully criticizing other engineers, or by other improper or questionable methods, and 2) Engineers shall not attempt to injure, maliciously or falsely, directly or indirectly, the professional practice of other engineers. Not being fully aware of the circumstances of Engineer B’s decisions could result in Engineer C giving an opinion that is not accurate, even though C feels that the opinion is truthful. Engineer C should have refrained from any criticism. While Engineer C could answer Client A’s questions in a very general sense, C should have avoided commenting on specific issues.",
+        "In answering the City Administrator’s specific questions and by criticizing the work of Engineer B, Engineer C’s action were unethical."
+      ],
+      "related_entities": [
+        [
+          "City Administrator Coordinating Official",
+          "City_Administrator_Coordinating_Official"
+        ],
+        [
+          "Engineer C Pretext Realization",
+          "Engineer_C_Pretext_Realization"
+        ],
+        [
+          "Engineer C Incomplete Circumstance Knowledge",
+          "Engineer_C_Incomplete_Circumstance_Knowledge"
+        ],
+        [
+          "Engineer C Comment Threshold Distinction",
+          "Engineer_C_Comment_Threshold_Distinction"
+        ],
+        [
+          "BER Case 01-1",
+          "BER_Case_01-1"
+        ]
+      ]
     },
     "review": {
       "title": "The continuing contract",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer C should have refrained from reviewing the work under these conditions.",
       "grounds": "Engineer B was still under contract and unaware of the conversation. Engineer C had no contract with the city.",
       "warrant": "A request from the client alone cannot authorize a private review while the original engineer remains engaged and unaware of it.",
@@ -67,11 +95,29 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "note": "The Board distinguished Case 93-3. The reviewing engineer there had a contract with the client and an express instruction about disclosure. C had neither.",
+      "evidence": [
+        "In BER Case 93-3, Engineer A was retained by a major franchiser to provide engineering design services for a chain of stores throughout the United States. After several years, the franchiser decided to terminate its relationship with Engineer A and provided Engineer A of notice of its intent not to renew its contract with Engineer A’s firm. In order to maintain continuity and before the contract expired, the franchiser began discussions with Engineer B and retained Engineer B to provide immediate review of design concerns. Prior to the review, franchiser specifically told Engineer B not to disclose to Engineer A, Engineer B’s relationship with franchiser. Nevertheless, Engineer B notified Engineer A of his relationship with franchiser and the preliminary results of his review. The BER in this case determined that Engineer B’s act of notifying Engineer A of his relationship with franchiser was not consistent with the Code stating that Engineer B had an obligation as “faithful agent and trustee” to not to tell Engineer A of his relationship with the client. Case 93-3 differs from the current case as Engineer C in the present case is not under contract with Client A.",
+        "Further, the Code states engineers in private practice shall not review the work of another engineer for the ame client, except with the knowledge of such engineer, or unless the connection of such engineer with the work has been terminated. In the present case, Engineer B had no knowledge of Client A’s conversation with Engineer C. Additionally, Engineer B is still under contract with Client A; the contract has not been terminated."
+      ],
+      "related_entities": [
+        [
+          "Engineer B City Consultant Engineer",
+          "Engineer_B_City_Consultant_Engineer"
+        ],
+        [
+          "Engineer B Unaware Review Condition",
+          "Engineer_B_Unaware_Review_Condition"
+        ],
+        [
+          "BER Case 93-3",
+          "BER_Case_93-3"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How Engineer C should have explained the limits of a response to the Administrator."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

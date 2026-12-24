@@ -2,7 +2,7 @@
   "case_id": "59",
   "ber": "21-10",
   "source_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
-  "questions_sha256": "5d522cf7b2ca1369a0df9507df8f82c81a5b91b03c774e8b1541be48dbfd5572",
+  "questions_sha256": "a3766fddc3d5e32c983ee2e85bbe3e43c217f2c52ffe785aaddb3402c68bce16",
   "conclusion_sha256": "327bea28bf25c27128d6cfeb9f045f2427465f1ebbdce2dabed740ca4a9a8197",
   "opening": "A city requires sprinklers in homes less than eight feet apart, including those under construction without an occupancy permit. A homeowner hires Engineer A, who has structural and fire protection credentials, to design a retaining wall for the rear yard.",
   "participants": [
@@ -39,7 +39,7 @@
   "arguments": {
     "property": {
       "title": "Risk of property damage",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must advise the homeowner if Engineer A reasonably believes that damage is highly probable and that the likely loss is significant.",
       "grounds": "The exposed pipes could freeze and cause flooding in the home of an existing client.",
       "warrant": "An engineer who recognizes a serious threat to a client’s property has reason to alert the client even when the problem falls outside the design assignment.",
@@ -50,14 +50,31 @@
         "Engineer_A_Sprinkler_Risk_Disclosure_Duty"
       ],
       "analyses": [
-        "DP1",
         "DP4"
       ],
-      "note": "The discussion specifies written notice. The conclusion sets out the conditions that trigger it."
+      "note": "The discussion specifies written notice. The conclusion sets out the conditions that trigger it.",
+      "evidence": [
+        "The BER holds that Engineer A’s duties under Sections 1.4 (faithful agent) and III.1.b (project won’t be successful) require that Engineer A advise the Owner in writing of the risks associated with frozen pipes. Engineer A does not, however, have a duty to investigate or to recommend mitigation alternatives.",
+        "If Engineer A reasonably believes that the probability of property damage is high and that the probable amount of property damage is significant, Engineer A has a duty to advise the Owner/Client of the risk."
+      ],
+      "related_entities": [
+        [
+          "Faithful Agent Duty to Homeowner",
+          "Faithful_Agent_Duty_to_Homeowner"
+        ],
+        [
+          "Freeze Exposed Sprinkler Piping",
+          "Freeze_Exposed_Sprinkler_Piping"
+        ],
+        [
+          "Engineer A Frozen Pipe Risk Assessment",
+          "Engineer_A_Frozen_Pipe_Risk_Assessment"
+        ]
+      ]
     },
     "safety": {
       "title": "Loss of fire protection",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "An imminent threat to safety would independently require a report to the homeowner.",
       "grounds": "Freezing could leave the home without a working sprinkler system.",
       "warrant": "A loss of fire protection can put people in immediate danger even if flooding would cause little property damage.",
@@ -67,12 +84,32 @@
         "Reporting a risk to the homeowner",
         "Engineer_A_Owner_Reporting_Duty"
       ],
-      "analyses": [],
-      "qualifier": "If Engineer A reasonably believes that freezing would disable the system, the Board says Engineer A could reasonably find the danger imminent."
+      "analyses": [
+        "DP1"
+      ],
+      "qualifier": "If Engineer A reasonably believes that freezing would disable the system, the Board says Engineer A could reasonably find the danger imminent.",
+      "evidence": [
+        "Frozen pipes could cause the sprinkler system to become inoperable, posing a potential risk to the public’s health, safety, and welfare, triggering a duty to report the issue to the Owner/Client in writing.",
+        "If Engineer A reasonably believes that frozen pipes would cause the sprinkler system to become inoperable, Engineer A could reasonably conclude that there is an imminent risk to the public’s health, safety, and welfare, triggering a duty to report the issue to the Owner/Client."
+      ],
+      "related_entities": [
+        [
+          "Public Welfare in Frozen Sprinkler Pipes",
+          "Public_Welfare_in_Frozen_Sprinkler_Pipes"
+        ],
+        [
+          "Engineer A Dual Credentials",
+          "Engineer_A_Dual_Credentials"
+        ],
+        [
+          "Engineer A Frozen Pipe Risk Assessment",
+          "Engineer_A_Frozen_Pipe_Risk_Assessment"
+        ]
+      ]
     },
     "scope": {
       "title": "Limits of the assignment",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A has no duty here to investigate the pipes or propose remedies.",
       "grounds": "Engineer A observed the installation while working on a retaining wall and had no assignment to evaluate the sprinkler system.",
       "warrant": "The homeowner can act on a written warning about a risk the engineer reasonably perceives. That warning does not require a separate investigation or a design for corrective work.",
@@ -83,13 +120,29 @@
         "Engineer_A_Written_Risk_Advisory"
       ],
       "analyses": [
-        "DP3",
-        "DP5"
+        "DP3"
+      ],
+      "evidence": [
+        "The BER holds that Engineer A’s duties under Sections 1.4 (faithful agent) and III.1.b (project won’t be successful) require that Engineer A advise the Owner in writing of the risks associated with frozen pipes. Engineer A does not, however, have a duty to investigate or to recommend mitigation alternatives."
+      ],
+      "related_entities": [
+        [
+          "Retaining Wall Engagement Scope",
+          "Retaining_Wall_Engagement_Scope"
+        ],
+        [
+          "Engineer A Written Risk Disclosure",
+          "Engineer_A_Written_Risk_Disclosure"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ]
       ]
     },
     "builder": {
       "title": "Confidentiality toward the builder",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A owes the builder no duty of confidentiality in these circumstances.",
       "grounds": "The homeowner retained Engineer A. The builder installed the pipes.",
       "warrant": "The builder’s role in the installation creates no client or employment relationship between the builder and Engineer A.",
@@ -101,11 +154,27 @@
       ],
       "analyses": [
         "DP6"
+      ],
+      "evidence": [
+        "In the present case, there is no duty of confidentiality to the builder that would place any obligations of Engineer A in tension. That means that the inquiry is solely focused on whether Engineer A has a duty to intervene by notifying the homeowner.Were the circumstances only slightly different and Engineer A observed clearly hazardous conditions such as frayed, sparking wires or a displaced collar on a water heater that is almost certain to be releasing carbon monoxide, then public health, safety, and welfare would clearly be at risk. However, in the present case, the direct risks are the inoperability of the sprinkler system and property damage from flooding resulting from frozen pipes."
+      ],
+      "related_entities": [
+        [
+          "Homeowner Client",
+          "Homeowner_Client"
+        ],
+        [
+          "Builder Contractor",
+          "Builder_Contractor"
+        ],
+        [
+          "BER Case 90-5",
+          "BER_Case_90-5"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A should also contact city officials about the installation."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

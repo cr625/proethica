@@ -2,7 +2,7 @@
   "case_id": "73",
   "ber": "21-7",
   "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
-  "questions_sha256": "b021d6ff59607a8a35eb793886cccdcd62d2cb8a9428622346c9f7fd823a2778",
+  "questions_sha256": "f30df55c813e2b34ea2255fe96f93df60c733162d598e1a1224af5ee00c1d8fe",
   "conclusion_sha256": "5defa61255c4e53d119c1036353d376e79a2a732aa5f039e5d1cd0ac67f587e9",
   "opening": "An organization uses a fossil-fueled cogeneration plant primarily for process heat. The generator also supplies electricity and needs substantial work to stay in service. Stakeholders propose replacing it with solar panels to reduce carbon emissions.",
   "participants": [
@@ -15,6 +15,11 @@
       "Governing board",
       "Decision makers considering the project for the organization",
       "Organization_Board"
+    ],
+    [
+      "Stakeholders",
+      "Propose solar panels to reduce the organization’s carbon footprint",
+      "Stakeholders_Carbon_Footprint"
     ],
     [
       "Utility representative",
@@ -48,7 +53,7 @@
   "arguments": {
     "supply": {
       "title": "Reliability of the utility supply",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must include the utility’s generation mix and the possibility of rolling blackouts in the report.",
       "grounds": "Utility planners anticipate conditions that may require outages to keep generating facilities online. The proposed system could increase reliance on the utility at those times.",
       "warrant": "A choice that changes dependence on outside power requires an assessment of whether that power will be available when needed.",
@@ -60,11 +65,33 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "As a registered professional, Engineer A is obliged to include relevant and pertinent information in a report to the board. A report that does not contain information about the reliability of the utility source will not help them make an informed decision.",
+        "Engineer A has an ethical obligation to include information about the utility generation mix and potential rolling blackouts in a report to the organization’s board. Engineer A’s report should also include information about cost of battery storage and the potential consequences of not having battery storage on system reliability relative to public safety, health, and welfare."
+      ],
+      "related_entities": [
+        [
+          "Utility Rolling Outage Knowledge",
+          "Utility_Rolling_Outage_Knowledge"
+        ],
+        [
+          "Unquantified Grid Stress Awareness",
+          "Unquantified_Grid_Stress_Awareness"
+        ],
+        [
+          "Complete Reporting of Reliability Information",
+          "Complete_Reporting_of_Reliability_Information"
+        ],
+        [
+          "Organization Board",
+          "Organization_Board"
+        ]
       ]
     },
     "storage": {
       "title": "The cost and value of storage",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should give the cost of battery storage and explain how its absence could affect reliability at the facility.",
       "grounds": "The affordable solar option lacks storage. The generator can supply electricity on demand when the facility has met its thermal needs.",
       "warrant": "Two systems can produce the same amount of energy and differ in their ability to supply it at a particular time. The cost of storage matters to a comparison of dependable service.",
@@ -77,11 +104,34 @@
       "analyses": [
         "DP2",
         "DP5"
+      ],
+      "evidence": [
+        "This discussion has so far not addressed the obligation of Engineer A in this case to act as a faithful agent or trustee for the employer. Given the facts presented in this case, the solar generation system without storage will provide energy generation equivalent to the existing fossil-fueled generator at a similar cost; the system also reduces the organization’s carbon footprint. At first glance, this finding in conjunction with the earlier conclusion that system reliability data be included in the report to board may seem to satisfy Engineer A’s obligations. Note that “equivalent” as used to this point in the discussion has not addressed reliability. The proposed solar generation system without storage may produce the same energy that the existing fossil-fueled generator does, but it will not be as reliable. Further, a system without energy storage decreases the reliability of the entire local electric power system. Installing a system without storage may result in rolling blackouts and facility interruptions and thus not be a success. Therefore, Engineer A has an obligation to present this information in a report to the board.",
+        "The board may choose to rebuild/refurbish the fossil-fueled generator because it provides function and reliability at a lower cost than a solar production system with storage.",
+        "Engineer A has an ethical obligation to include information about the utility generation mix and potential rolling blackouts in a report to the organization’s board. Engineer A’s report should also include information about cost of battery storage and the potential consequences of not having battery storage on system reliability relative to public safety, health, and welfare."
+      ],
+      "related_entities": [
+        [
+          "Battery Storage Capital Constraint",
+          "Battery_Storage_Capital_Constraint"
+        ],
+        [
+          "Solar Equivalence Feasibility Finding",
+          "Solar_Equivalence_Feasibility_Finding"
+        ],
+        [
+          "Solar Reliability Deficiency Finding",
+          "Solar_Reliability_Deficiency_Finding"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ]
       ]
     },
     "public": {
       "title": "Risks to other electricity users",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The report should explain how reduced reliability could affect public health, safety and welfare.",
       "grounds": "The existing generator can reduce demand on the grid during extreme weather. Losing that capacity may increase the risk of rolling outages.",
       "warrant": "The effects extend beyond the facility. An outage during extreme weather can endanger people who depend on a controlled indoor environment for medical reasons.",
@@ -94,11 +144,33 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board recognizes the environmental benefit and leaves the choice of generation system to the organization."
+      "note": "The Board recognizes the environmental benefit and leaves the choice of generation system to the organization.",
+      "evidence": [
+        "If the solar production without storage option moves forward, the organization will increase its green footprint and will support a laudable goal of increasing environmentally friendly energy production. But this option may also increase the likelihood of future rolling blackouts. It is not difficult to imagine, for example, the stress placed upon elderly or confined individuals as well as those with medical conditions if they are left without a comfortable environment during an extreme weather event such as California and Texas recently experienced - and which led to rolling blackouts. What guidance can Engineer A rely upon to address a potential conflict between competing public goods?",
+        "Some may argue that continuing to operate a fossil-fueled generator is inconsistent with public health, safety, and welfare, while others will point to the increased reliability of the fossil-fueled generator as a demonstration of greater concern for public welfare. The ethical objective is an informed policy and project decision-making process.",
+        "Engineer A has an ethical obligation to include information about the utility generation mix and potential rolling blackouts in a report to the organization’s board. Engineer A’s report should also include information about cost of battery storage and the potential consequences of not having battery storage on system reliability relative to public safety, health, and welfare."
+      ],
+      "related_entities": [
+        [
+          "Vulnerable Public Members",
+          "Vulnerable_Public_Members"
+        ],
+        [
+          "Competing Public Goods Conflict",
+          "Competing_Public_Goods_Conflict"
+        ],
+        [
+          "Public Welfare in Generation Choice",
+          "Public_Welfare_in_Generation_Choice"
+        ],
+        [
+          "Environmental Stewardship in Solar Option",
+          "Environmental_Stewardship_in_Solar_Option"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether Engineer A should independently estimate the probability of an outage."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

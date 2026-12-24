@@ -2,7 +2,7 @@
   "case_id": "60",
   "ber": "21-9",
   "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
-  "questions_sha256": "781bcc14d8a2d03ae797cf2ccaa52945f872d6e0c4d687ef26cd9ed0386375f8",
+  "questions_sha256": "50b8bccc54d23a6872839400d503bb7051809746b8dad2a300f3b72b4c642d0c",
   "conclusion_sha256": "9d68eb5cbe729378cafdac87b550e6cbf742eaac7c221221894ea876f9ed1c94",
   "opening": "Attorney X seeks a non-engineering expert for a case in State M. Engineer A holds professional engineering licenses in States C, D and E and a board certification in forensic engineering. State M requires engineers who provide expert testimony in its courts to hold a State M license. Engineer A lacks that license.",
   "participants": [
@@ -43,7 +43,7 @@
   "arguments": {
     "expert": {
       "title": "Expertise outside engineering",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A could identify as a consultant without disclosing professional engineer status if qualified independently for the non-engineering work.",
       "grounds": "The attorney requested non-engineering services. Engineer A held engineering licenses elsewhere.",
       "warrant": "An engineer may possess expertise in another field. An opinion based on that independent expertise need not invoke authority to practice engineering in State M.",
@@ -57,13 +57,37 @@
         "DP1",
         "DP2"
       ],
-      "qualifier": "This permission excludes opinions on science or mathematics directly related to Engineer A’s engineering qualifications."
+      "qualifier": "This permission excludes opinions on science or mathematics directly related to Engineer A’s engineering qualifications.",
+      "evidence": [
+        "Turning to the facts of the present situation, there are two questions. First, was it ethical for Engineer A to provide expert services in State M, a state in which Engineer A is not licensed? Second, was it ethical for Engineer A to sign the report as “Consultant A, Board-certified Diplomate in Forensic Engineering.”",
+        "It should be noted that Engineer A was retained to provide non-engineering expert services. So long as Engineer A was qualified as an expert without relying on engineering qualifications (education, experience, and examination), Engineer A is not precluded or restricted by the NSPE Code of Ethics from providing those non-engineering expert services. However, Engineer A was clearly sensitive to the issue of State M licensing, because Engineer A was careful to exclude the P.E. designation from the signature block of the report. Unfortunately, by claiming the credential of Board-certified Diplomate of Forensic Engineering, Engineer A claimed the “E” word, “Engineer.” Furthermore, the most cursory inquiry would show that a Board-certified Diplomate in Forensic Engineering is required to be a licensed Professional Engineer. In accordance with the findings of Case 95-10, incorporating “Engineer” or “Engineering” into one’s title without actually having the credential, is unethical.",
+        "It should be acknowledged that Case 04-11, situation (3) clearly contemplates that engineers who qualify as experts in non-engineering areas may provide those non-engineering services in jurisdictions in which they are not licensed. This presumes that the engineer is not offering opinions about science and/ or mathematics directly related to his/her engineering qualifications.",
+        "Provided that Engineer A qualified as an expert without relying on engineering qualifications, Engineer A’s self-presentation as a consultant-expert without identifying status as a licensed professional engineer was not unethical. However, when Engineer A claimed status as a Board-certified Diplomate in Forensic Engineering, Engineer A’s self-presentation became unethical."
+      ],
+      "related_entities": [
+        [
+          "Non-Engineering Expert Capacity",
+          "Non-Engineering_Expert_Capacity"
+        ],
+        [
+          "Non-Engineering Service Permissibility",
+          "Non-Engineering_Service_Permissibility"
+        ],
+        [
+          "Engineer A Non-Engineering Opinion Scope Limit",
+          "Engineer_A_Non-Engineering_Opinion_Scope_Limit"
+        ],
+        [
+          "BER Case 04-11",
+          "BER_Case_04-11"
+        ]
+      ]
     },
     "title": {
       "title": "Use of the Diplomate credential",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s use of the forensic engineering credential unethical.",
-      "grounds": "Engineer A held the credential and used it in the signature without a State M license.",
+      "grounds": "A held the Diplomate credential and licenses in C, D and E. A omitted P.E. from the signature but retained the reference to forensic engineering. A lacked a State M license.",
       "warrant": "The credential itself invokes professional engineering status. Omitting the P.E. designation leaves that implication intact. The Board therefore treated the signature as unlicensed practice in State M.",
       "backing": "The Board applies the testimony rule described for State M and the principle of accurate professional identification in Case 95-10.",
       "reference": "precedents",
@@ -73,11 +97,38 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "note": "The Board evaluates the signed report. The case does not say that A testified.",
+      "evidence": [
+        "It should be noted that Engineer A was retained to provide non-engineering expert services. So long as Engineer A was qualified as an expert without relying on engineering qualifications (education, experience, and examination), Engineer A is not precluded or restricted by the NSPE Code of Ethics from providing those non-engineering expert services. However, Engineer A was clearly sensitive to the issue of State M licensing, because Engineer A was careful to exclude the P.E. designation from the signature block of the report. Unfortunately, by claiming the credential of Board-certified Diplomate of Forensic Engineering, Engineer A claimed the “E” word, “Engineer.” Furthermore, the most cursory inquiry would show that a Board-certified Diplomate in Forensic Engineering is required to be a licensed Professional Engineer. In accordance with the findings of Case 95-10, incorporating “Engineer” or “Engineering” into one’s title without actually having the credential, is unethical.",
+        "Furthermore, incorporating “Engineer” or “Engineering” into Engineer A’s signature brought Engineer A under the purview of State M’s licensing law, with which Engineer A was not in compliance. That constitutes unlicensed practice, which is both unethical and unlawful.",
+        "Provided that Engineer A qualified as an expert without relying on engineering qualifications, Engineer A’s self-presentation as a consultant-expert without identifying status as a licensed professional engineer was not unethical. However, when Engineer A claimed status as a Board-certified Diplomate in Forensic Engineering, Engineer A’s self-presentation became unethical."
+      ],
+      "related_entities": [
+        [
+          "State M Licensing Law",
+          "State_M_Licensing_Law"
+        ],
+        [
+          "State M Licensing Awareness",
+          "State_M_Licensing_Awareness"
+        ],
+        [
+          "Title Based Unlicensed Practice",
+          "Title_Based_Unlicensed_Practice"
+        ],
+        [
+          "BER Case 95-10",
+          "BER_Case_95-10"
+        ],
+        [
+          "Honesty in Title Credential Claim",
+          "Honesty_in_Title_Credential_Claim"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether Attorney X had a separate responsibility to verify Engineer A’s license."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

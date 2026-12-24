@@ -47,7 +47,7 @@
   "arguments": {
     "access": {
       "title": "Access through the project process",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer D may tell contractors that the drawings exist and should direct requests through the standard project process.",
       "grounds": "The successful contractor had to ask for drawings that the bid documents never mentioned.",
       "warrant": "Drawings can help contractors improve designs. A standard process gives all contractors the same opportunity to obtain them and protects public confidence in the agency.",
@@ -59,11 +59,34 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Acting as a faithful agent or trustee for a client or employer is an obligation for any engineer and is one of the fundamental canons in NSPE’s code of ethics. Engineer D’s efforts to make as-built drawings available for reference appears to be acting in the employer’s best interest. Providing more information about existing conditions should help produce a better design. When D provides as-built drawings after bid openings, is employer information being shared without consent? In addition, if information is shared selectively with contractors before bids are opened; will D’s actions influence the award of a contract?",
+        "Returning to the case at hand, Engineer D seems to be acting without what was termed in case 82-2, an ulterior motive - D’s desire is to make information available to improve designs. Even so, informally sharing as-built information is troubling. Working through informal mechanisms on public projects can give the appearance of impropriety or favoritism. Engineer D can advise that as-built drawings are available, but D should direct subcontractors to request them as part of the standard project process. D should not share documents on their own initiative or without formal permission. Because as-builts are useful and can help improve designs, Engineer D should initiate a process to include as-built drawings, when available, on projects going forward. It would be unethical for D to share as-builts with selected contractors pre-bid.",
+        "It is ethical for Engineer D to make it known that as-built drawings are available; but they should be readily available to contractors as part of the standard project delivery process to assure that all contractors have equal access to the information."
+      ],
+      "related_entities": [
+        [
+          "As-Built Sprinkler System Drawings",
+          "As-Built_Sprinkler_System_Drawings"
+        ],
+        [
+          "Renovation Project Bid Documents",
+          "Renovation_Project_Bid_Documents"
+        ],
+        [
+          "Public Confidence in Formal Mechanisms",
+          "Public_Confidence_in_Formal_Mechanisms"
+        ],
+        [
+          "BER Case 15-7",
+          "BER_Case_15-7"
+        ]
       ]
     },
     "permission": {
       "title": "Authority to release the drawings",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer D should obtain formal permission before releasing the drawings.",
       "grounds": "Engineer D had access to the drawings through work for the state agency.",
       "warrant": "The benefit of sharing information does not establish authority to release it on the employer’s behalf.",
@@ -75,13 +98,32 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "note": "The Board cautions against releasing drawings on D’s own initiative. The facts leave the agency’s permission for the earlier release unstated.",
+      "evidence": [
+        "Case discussion notes there was no transmission of the client’s confidential information by the engineer (presumably the real estate firm could have had the home inspected and gained the same knowledge). The BER states “we read into this case an assumption that Engineer A acted without thought or consideration of any ulterior motive; that he, as a matter of course, considered it right and proper to make his findings known to all interested parties …” The board exonerated the engineer of substantial or deliberate wrongdoing, but determined it was incorrect to not recognize the confidentiality of a client relationship. The engineer acted unethically in submitting a copy of the home inspection report to the real estate agent.",
+        "Returning to the case at hand, Engineer D seems to be acting without what was termed in case 82-2, an ulterior motive - D’s desire is to make information available to improve designs. Even so, informally sharing as-built information is troubling. Working through informal mechanisms on public projects can give the appearance of impropriety or favoritism. Engineer D can advise that as-built drawings are available, but D should direct subcontractors to request them as part of the standard project process. D should not share documents on their own initiative or without formal permission. Because as-builts are useful and can help improve designs, Engineer D should initiate a process to include as-built drawings, when available, on projects going forward. It would be unethical for D to share as-builts with selected contractors pre-bid."
+      ],
+      "related_entities": [
+        [
+          "Engineer D Informal Sharing Prohibition",
+          "Engineer_D_Informal_Sharing_Prohibition"
+        ],
+        [
+          "BER Case 82-2",
+          "BER_Case_82-2"
+        ],
+        [
+          "Engineer D Employer Information Judgment",
+          "Engineer_D_Employer_Information_Judgment"
+        ]
       ]
     },
     "selection": {
       "title": "Selective access before bids are due",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "Giving drawings only to bidders who ask would be unethical.",
-      "grounds": "Contractors familiar with earlier projects knew to request information that the agency had omitted from the bid documents.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "Engineer D must avoid selectively giving drawings to particular contractors before bids are submitted.",
+      "grounds": "Contractors familiar with earlier projects knew to request the drawings before bidding. The facts do not report how D responded.",
       "warrant": "Selective access to information about existing conditions can give the appearance of favoring some bidders in a public competition.",
       "backing": "Section II.5.b addresses apparent influence on a public award. Section III.1 calls for honesty and integrity.",
       "reference": "provisions",
@@ -91,11 +133,33 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Returning to the case at hand, Engineer D seems to be acting without what was termed in case 82-2, an ulterior motive - D’s desire is to make information available to improve designs. Even so, informally sharing as-built information is troubling. Working through informal mechanisms on public projects can give the appearance of impropriety or favoritism. Engineer D can advise that as-built drawings are available, but D should direct subcontractors to request them as part of the standard project process. D should not share documents on their own initiative or without formal permission. Because as-builts are useful and can help improve designs, Engineer D should initiate a process to include as-built drawings, when available, on projects going forward. It would be unethical for D to share as-builts with selected contractors pre-bid.",
+        "It is unethical for Engineer D to share as-built documents selectively pre-bid. D should work to make as-built documents available for all bidders as part of contract documents."
+      ],
+      "related_entities": [
+        [
+          "Sprinkler Contractors Requesting Before Bids",
+          "Sprinkler_Contractors_Requesting_Before_Bids"
+        ],
+        [
+          "Pre-Bid Selective Sharing Award Risk",
+          "Pre-Bid_Selective_Sharing_Award_Risk"
+        ],
+        [
+          "Engineer D Pre-Bid Selective Sharing",
+          "Engineer_D_Pre-Bid_Selective_Sharing"
+        ],
+        [
+          "BER Case 16-3",
+          "BER_Case_16-3"
+        ]
       ]
     },
     "future": {
       "title": "Drawings for future projects",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer D should work to include available drawings in contract documents for all bidders.",
       "grounds": "The same requests arose on successive projects, and the drawings could improve designs.",
       "warrant": "Including the drawings routinely would give bidders the same design information regardless of prior contact with Engineer D.",
@@ -107,9 +171,29 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Returning to the case at hand, Engineer D seems to be acting without what was termed in case 82-2, an ulterior motive - D’s desire is to make information available to improve designs. Even so, informally sharing as-built information is troubling. Working through informal mechanisms on public projects can give the appearance of impropriety or favoritism. Engineer D can advise that as-built drawings are available, but D should direct subcontractors to request them as part of the standard project process. D should not share documents on their own initiative or without formal permission. Because as-builts are useful and can help improve designs, Engineer D should initiate a process to include as-built drawings, when available, on projects going forward. It would be unethical for D to share as-builts with selected contractors pre-bid.",
+        "It is ethical for Engineer D to make it known that as-built drawings are available; but they should be readily available to contractors as part of the standard project delivery process to assure that all contractors have equal access to the information.",
+        "It is unethical for Engineer D to share as-built documents selectively pre-bid. D should work to make as-built documents available for all bidders as part of contract documents."
+      ],
+      "related_entities": [
+        [
+          "Engineer D Process Initiation",
+          "Engineer_D_Process_Initiation"
+        ],
+        [
+          "Fair Procurement in Pre-Bid Requests",
+          "Fair_Procurement_in_Pre-Bid_Requests"
+        ],
+        [
+          "Engineer D Faithful Agent Duty",
+          "Engineer_D_Faithful_Agent_Duty"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

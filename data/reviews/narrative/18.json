@@ -2,7 +2,7 @@
   "case_id": "18",
   "ber": "22-5",
   "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
-  "questions_sha256": "80cb6d36c4a677725c665de8c229a7bb58ed646f1830a8e481d33d1f611155ff",
+  "questions_sha256": "bf39d8b5696dac8c902e556bf9d26c7e244b8e73fdaf9974fcdcfe3cc9554bf6",
   "conclusion_sha256": "078a6731d369f4c5c87204c21d7501b0cb6a96b9ffaaa7b810103188d9c62251",
   "opening": "Engineer B lives in City M and works for ABC Engineers. The Metropolitan Water Commission asks Engineer B to evaluate a proposed switch from remote reservoirs to a local river to reduce costs. City M is a major client of ABC.",
   "participants": [
@@ -56,7 +56,7 @@
   "arguments": {
     "notice": {
       "title": "Reporting the risk beyond the commission",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer B had to bring the unresolved risk to the appropriate authority as well as the client.",
       "grounds": "The commission decided to postpone treatment despite the warning about possible lead exposure.",
       "warrant": "When a client overrules professional judgment in circumstances that put people in danger, the regulator also needs the information to act.",
@@ -68,13 +68,34 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "BER Case 20-4 is directly related to the current case. In Case 20-4, Engineer B, the same Engineer B identified in this current case, was a consulting engineer to the MWC. Engineer B had provided reports and testimony at public meetings to the effect that changes in water treatment were necessary prior to changing the water source in order to protect public health and safety. Despite those recommendations, the MWC decided to make the change in water source, but delay the construction of water treatment improvements. The BER concluded that Engineer B had an ethical obligation to report the risk to public health and safety to the appropriate regulatory authority, regardless of whether the MWC consented to or opposed such a report. The facts of the present case show Engineer B did report the matter to the regulatory authority; namely, the Water Commission (both verbally and in writing) and to the water supply division of the State Department of the Environment (in writing)."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Water Source Report",
+          "Engineer_B_Water_Source_Report"
+        ],
+        [
+          "MWC Overrules Safety Judgment",
+          "MWC_Overrules_Safety_Judgment"
+        ],
+        [
+          "Engineer B Risk Disclosure Duty",
+          "Engineer_B_Risk_Disclosure_Duty"
+        ],
+        [
+          "BER Case 20-4",
+          "BER_Case_20-4"
+        ]
       ]
     },
     "clarity": {
       "title": "Whether the state decision requires another report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B has fulfilled the professional duty if the commission and the regulator received a clear account of the risk.",
-      "grounds": "Both received written information. XYZ questioned how precisely the risk could be assessed. Engineer B and ABC no longer represent the commission.",
+      "grounds": "B warned the commission and the state in writing. XYZ lacked information to predict the severity of the risk. The commission had ended its engagement with B and ABC.",
       "warrant": "A regulator can understand a warning and still reach a different judgment. The outcome alone does not establish that Engineer B failed to communicate the risk.",
       "backing": "Sections II.1 and II.1.a require protection of the public through notice to the appropriate parties.",
       "reference": "provisions",
@@ -86,11 +107,33 @@
         "DP4",
         "DP5"
       ],
-      "qualifier": "Engineer B should check for possible misunderstanding and consider whether another engineer could reasonably interpret the evidence differently."
+      "qualifier": "Engineer B should check for possible misunderstanding and consider whether another engineer could reasonably interpret the evidence differently.",
+      "evidence": [
+        "Turning to the facts of the current case, Engineer B has indeed reported the health and safety risk to the client, and to the “appropriate authority”. Engineer B should carefully assess whether verbal and written reports to the Water Commission and the written report to the water supply division of the Department of the Environment were sufficiently clear so that there was no misunderstanding of the technical documentation. And Engineer B should consider whether the health and safety risk might reasonably be interpreted otherwise by another engineer. Is this a disagreement of professional opinions, or is it a misunderstanding of the facts or the technical considerations? If Engineer B has clearly communicated the public health and safety risks both to the client and the regulatory agency, the BER concludes that Engineer B has fulfilled the Code’s ethical and professional obligations since Engineer B and ABC Engineers are no longer representing the MWC.",
+        "Clear reporting of unresolved public health and safety risks to “appropriate authorities” satisfies Engineer B’s obligation to protect public health, safety and welfare."
+      ],
+      "related_entities": [
+        [
+          "XYZ Consultants Report",
+          "XYZ_Consultants_Report"
+        ],
+        [
+          "Engineer B Report Clarity Uncertainty",
+          "Engineer_B_Report_Clarity_Uncertainty"
+        ],
+        [
+          "Engineer B Report Clarity Assessment",
+          "Engineer_B_Report_Clarity_Assessment"
+        ],
+        [
+          "Engineer B Professional Duty Outer Limit",
+          "Engineer_B_Professional_Duty_Outer_Limit"
+        ]
+      ]
     },
     "citizen": {
       "title": "Further action as a resident",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "After clear notice, Engineer B may decide as a citizen whether to contact officials again or alert the public.",
       "grounds": "Engineer B lives in the affected city. The commission ended the project engagement, but the record leaves employment with ABC unresolved.",
       "warrant": "Voluntary action can affect residents, the former client and the employer. Continuing employment can therefore matter even after the assignment ends.",
@@ -104,11 +147,37 @@
         "DP2"
       ],
       "qualifier": "If Engineer B still works for ABC, the Board advises taking these additional steps with the full knowledge and concurrence of ABC.",
-      "note": "The Board expressly preserves the ability to act as a whistleblower when public health and safety are at risk."
+      "note": "The Board expressly preserves the ability to act as a whistleblower when public health and safety are at risk.",
+      "evidence": [
+        "Whether Engineer B wishes to consider additional alternative courses of action on a personal basis raises other ethical considerations. In the project described in this case, such other actions might include additional communication with the MWC, with other levels of management of the Department of the Environment, communication with other political bodies beyond the MWC, or communication with the public. All of these potential actions beyond Engineer B’s professional obligations would be as a concerned citizen. In considering such actions, Engineer B would need to consider the interests of his employer, ABC Engineers. Any such steps should only be taken with full knowledge and concurrence of the employer, since Engineer B has an ethical obligation to act as a faithful agent of the employer, while recognizing that the obligation to protect public health and safety is paramount in comparison to other ethical obligations. ABC Engineers likely has a need to evaluate both the business impacts and legal liabilities of such additional steps. If Engineer B is no longer employed by ABC Engineers, those considerations may be moot and not a constraint.",
+        "Nothing herein should be construed as a constraint to any engineer functioning as a “Whistleblower” in an event where public health and safety is at risk. The BER concludes that clear notification of public health and safety risk to appropriate authorities satisfies an engineer’s ethical obligation, and that subsequent steps are a personal, rather than a professional choice, and should be taken in consideration of the many stakeholders affected by the matter and the engineer’s continuing ethical obligations where pertinent.",
+        "Any additional steps taken beyond the notification of appropriate authorities are not an obligation of Engineer B but rather a personal choice as a citizen, and should be taken with due consideration of the multiple stakeholders in this matter and the engineer’s many ethical obligations."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Citizen of City M",
+          "Engineer_B_Citizen_of_City_M"
+        ],
+        [
+          "Faithful Agent Duty to ABC Engineers",
+          "Faithful_Agent_Duty_to_ABC_Engineers"
+        ],
+        [
+          "Engineer B Faithful Agent Duty",
+          "Engineer_B_Faithful_Agent_Duty"
+        ],
+        [
+          "Engineer B Employer Concurrence Boundary",
+          "Engineer_B_Employer_Concurrence_Boundary"
+        ],
+        [
+          "Public Welfare Paramount in Lead Risk",
+          "Public_Welfare_Paramount_in_Lead_Risk"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether the business relationship with City M influenced the original report. The facts describe no pressure to soften the warning."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
