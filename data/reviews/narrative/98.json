@@ -2,7 +2,7 @@
   "case_id": "98",
   "ber": "15-7",
   "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
-  "questions_sha256": "30ff4123a94bcd10f54ed4268daaadb279a138923a8c017b66eb3f86fdd87d1d",
+  "questions_sha256": "462aa695747dfbc65cf2cab1f94cb79b7e3c9948cf05ea4ba2da1afb875abca3",
   "conclusion_sha256": "f38f1061b39dafb489dda2238b647c070cd832ba06c65e2a289cd50b68d0b1ac",
   "opening": "A municipality hires Engineering Firm X to design a water treatment facility. Engineer A works on the design and would like advice from Contractor B, a local contractor with whom Engineer A has worked before.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "private": {
       "title": "A private discussion",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that discussing constructability privately with Contractor B or any potential bidder would be unethical.",
       "grounds": "The proposed conversation would give a possible bidder access to the engineer working on the design before the competition.",
       "warrant": "Exclusive access could suggest favoritism and undermine confidence in the municipality’s selection process even if the advice improves the design.",
@@ -50,11 +50,34 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board raises the possibility of illegality without deciding the legal question."
+      "note": "The Board raises the possibility of illegality without deciding the legal question.",
+      "evidence": [
+        "While Engineer A believes that the design documents and the overall project would benefit from discussions with Contractor B, Engineer A is concerned that by discussing technical and other aspects of the project with the contractor, Engineer A may be providing the contractor with an unfair advantage during the public bidding process.",
+        "Rather than consulting solely with Contractor B, Engineer A could have conducted a publically advertised constructability meeting, inviting all interested contractors to provide Engineer A with the input necessary to achieve a better design and construction outcome.",
+        "It is unethical (and perhaps illegal) for Engineer A to privately discuss constructability issues with Contractor B or any contractor who may bid on the water treatment facility construction contract following the design phase."
+      ],
+      "related_entities": [
+        [
+          "Contractor B Unfair Advantage Risk",
+          "Contractor_B_Unfair_Advantage_Risk"
+        ],
+        [
+          "Engineer A Unfair Advantage Recognition",
+          "Engineer_A_Unfair_Advantage_Recognition"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ],
+        [
+          "Engineer A Sole Contractor Consultation Boundary",
+          "Engineer_A_Sole_Contractor_Consultation_Boundary"
+        ]
+      ]
     },
     "alternatives": {
       "title": "Obtaining advice fairly",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A could hold a publicly advertised meeting open to all interested contractors. The Board also suggests considering a consultant.",
       "grounds": "The engineer wants practical construction advice while protecting the integrity of bidding.",
       "warrant": "An open invitation gives contractors the same opportunity to contribute and gives the design team a wider range of experience to draw on.",
@@ -66,13 +89,32 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "Such a process would avoid any appearance of favoritism toward one particular contractor, serve the client’s interests, and gain the benefit of broader input to improve the design and construction process.",
+        "Instead, Engineer A could conduct a publically advertised constructability meeting, inviting all interested contractors to provide Engineer A with the input necessary to achieve a better design and construction outcome. Engineer A may also want to consider hiring a consultant to advise on constructability issues."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Design Benefit Belief",
+          "Engineer_A_Design_Benefit_Belief"
+        ],
+        [
+          "Constructability Meeting Alternative Available",
+          "Constructability_Meeting_Alternative_Available"
+        ],
+        [
+          "BER Case 93-4",
+          "BER_Case_93-4"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether to disclose the earlier work with Contractor B separately to the firm and municipality.",
-    "DP3": "Whether Firm X should adopt a common procedure for other municipal projects.",
-    "DP4": "Whether to give the municipality a separate warning about the risk to fair bidding."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

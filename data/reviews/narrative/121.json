@@ -2,7 +2,7 @@
   "case_id": "121",
   "ber": "98-3",
   "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
-  "questions_sha256": "9feb7c606eec27bf5554dace0f11fc275c13443fa0ddba1083a443cb9adea203",
+  "questions_sha256": "4f21a01f30f52c1d3b2b5f745c6f488c9d810e4a65f152c699417fc5bcb260a9",
   "conclusion_sha256": "e30d57abe3381fb584e465db9bf0b83f0e4a25d75b41879c45216c571fd1d46b",
   "opening": "Engineer A is a chemical engineer with no experience in facilities design or construction. A vendor sends an advertisement for a CD-ROM library of standard designs. It promises faster work and higher profits even for engineers new to a field, using highway design as an example.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "offer": {
       "title": "Competence to offer the services",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s offer of facilities design and construction services unethical on these facts.",
       "grounds": "Engineer A had no experience in this work. The record gives no evidence of relevant preparation beyond obtaining the library.",
       "warrant": "A product’s promised speed or profitability says nothing about the user’s ability to evaluate a design. Engineers need relevant education and experience to exercise the judgment on which public safety depends.",
@@ -43,15 +43,50 @@
         "Engineer_A_Practice_Within_Competence_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP3",
-        "DP4"
+        "DP1"
+      ],
+      "note": "Cases 71-2 and 78-5 address retaining qualified people. This opinion describes no client engagement, specialist or completed design. The highway was the vendor’s example.",
+      "evidence": [
+        "Engineer A orders the CD-ROM and begins to offer facilities design and construction services.",
+        "The issue of whether an engineer possesses the appropriate level of competence to perform specified services is one of most basic professional and ethical issues faced by practitioners (See Code Section II.2.a.). NSPE has been supportive of the concept that a qualified individual engineer, regardless of his or her particular area of technical discipline, should be licensed as a “professional engineer”. However, this position should not be understood to suggest that all engineers are free to practice without restriction in any and all areas within the practice of engineering. Instead, all engineers are implored to exercise careful professional judgment and discretion and practice solely within his or her area(s) of competency.",
+        "It is clear that Engineer A, a chemical engineer, has no apparent substantive background or experience in the area of facilities design and construction. A CD-ROM that permits virtually anyone to “specify, design and cost out” a project clearly is not an appropriate basis upon which an individual can obtain professional competency to perform facilities design and construction services. An individual seeking to obtain an acceptable level of competency in the basic elements of facilities design and construction (e.g., civil, structural, mechanical, electrical engineering) should seek and be able to demonstrate appropriate engineering and related education and experience). Relying on a “how to” CD-ROM appears to show a general disregard for the fundamental role that professional engineers play in protecting the public health and safety and minimizes the high level of knowledge and expertise necessary to perform these critical responsibilities. Professional engineering cannot be reduced to an activity whereby practitioners rely upon computers and technical information instead of time-tested professional experience and engineering judgment.",
+        "It was not ethical for Engineer A to offer facilities design and construction services under the facts presented."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Facilities Design Competence Gap",
+          "Engineer_A_Facilities_Design_Competence_Gap"
+        ],
+        [
+          "Competence in Facilities Design Offering",
+          "Competence_in_Facilities_Design_Offering"
+        ],
+        [
+          "Engineer A Competence Duty",
+          "Engineer_A_Competence_Duty"
+        ],
+        [
+          "Engineer A CD-ROM Substitution Bar",
+          "Engineer_A_CD-ROM_Substitution_Bar"
+        ],
+        [
+          "Case 94-8",
+          "Case_94-8"
+        ],
+        [
+          "BER Case 71-2",
+          "BER_Case_71-2"
+        ],
+        [
+          "BER Case 78-5",
+          "BER_Case_78-5"
+        ]
       ]
     },
     "tool": {
       "title": "Use of a design library",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board accepts technology as an aid to professional judgment.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "Engineers may use a design library to assist their work. It cannot substitute for the professional judgment needed to evaluate the design.",
       "grounds": "The product offered standard designs and promised access to unfamiliar work without prior experience.",
       "warrant": "Retrieving a design and judging its suitability for a particular project require different abilities. Access to the first cannot establish the second.",
       "backing": "The Board applies II.2.a to the knowledge needed to judge a solution and compares reliance on the product alone to self-certification.",
@@ -62,11 +97,37 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "Now - - thanks to a revolutionary new CD-ROM - specifying, designing and costing out any construction project is as easy as pointing and clicking your mouse - no matter your design experience.",
+        "In a sense, the direct mail product described under the facts is not unlike mail order certifications offered by so called “diploma mills” whereby individuals “self certify” their competency based upon a perfunctory review process that rarely involves comprehensive study, examination, or practice. By ordering and using the CD-ROM, Engineer A in a sense was “self-certifying” his competency to perform facilities design and construction services without obtaining the substantive education, experience, and qualifications to perform those services in a competent and professional manner. The Board considers such activities completely contrary to the basic ethical principles established in the Code of Ethics.",
+        "In closing, the Board’s decision should not be understood as a wholesale rejection of the use of computers, CD-ROMs and other technological advances. Rather, it is the Board’s position that technology has an important place in the practice of engineering, but it must never be a replacement of a substitute for engineering judgment."
+      ],
+      "related_entities": [
+        [
+          "CD-ROM Standard Design Library",
+          "CD-ROM_Standard_Design_Library"
+        ],
+        [
+          "CD-ROM Self-Certified Competency",
+          "CD-ROM_Self-Certified_Competency"
+        ],
+        [
+          "Judgment Primacy Over CD-ROM Tool",
+          "Judgment_Primacy_Over_CD-ROM_Tool"
+        ],
+        [
+          "Public Welfare in Self-Certified Practice",
+          "Public_Welfare_in_Self-Certified_Practice"
+        ],
+        [
+          "Engineer A Tool Judgment Substitution Bar",
+          "Engineer_A_Tool_Judgment_Substitution_Bar"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether to refer a particular assignment to a specialist or retain a qualified engineer if a client approaches Engineer A."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

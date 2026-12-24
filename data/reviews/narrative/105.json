@@ -2,7 +2,7 @@
   "case_id": "105",
   "ber": "11-12",
   "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
-  "questions_sha256": "3b5bc7a9beeef47243f3abd73e328296b89fe55635a2e2746394c6d2f15be32a",
+  "questions_sha256": "0e4136aefde6a36421c3445813f892f8ff4c3f954a14f07727f817b204a6be43",
   "conclusion_sha256": "189efcedb9a5328ec66ae90986d8885d63abd15d99ea55611cc45c78cf888b18",
   "opening": "Engineer A serves as part-time town engineer for Smithtown and also runs a consulting practice. With Engineer A’s advice and agreement, the town selects Engineer B to design a local road.",
   "participants": [
@@ -45,11 +45,11 @@
   "arguments": {
     "review": {
       "title": "Reporting the assessment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A acted ethically in advising Smithtown. The Board considered that advice an affirmative duty.",
       "grounds": "Engineer A formed the assessment while reviewing preliminary work in an official capacity. The record gives no indication of malicious or false criticism.",
       "warrant": "A town relying on its engineer’s professional judgment needs to know of a perceived failure to meet contract requirements. A candid assessment can serve the client without unfairly injuring the designer.",
-      "backing": "Section III.7.b recognizes review as part of official duties. III.1.b requires advice on likely failure and III.7 bars malicious or false injury.",
+      "backing": "III.7.b permits a review required by employment. III.7 limits criticism that would maliciously or falsely harm another engineer. The Board based the duty to speak on the town’s reliance on A.",
       "reference": "provisions",
       "duty": [
         "Reporting deficiencies in the work",
@@ -57,14 +57,48 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Following the selection and after Engineer B begins to perform preliminary design services, Engineer A, in his role as town engineer, reviews Engineer B’s preliminary work and becomes convinced that Engineer B’s performance on the contract does not meet the standards as outlined in Engineer B’s contract with the town.",
+        "Turning to the facts in the instant case, it is this Board’s view that Engineer A did have an affirmative obligation as town engineer to call to the attention of the city Engineer A’s opinion that Engineer B had failed to meet the standards required to complete the local road project. As a competent advisor to the town upon whose judgment the town undoubtedly relied, it would be appropriate for Engineer A to make comments in connection with Engineer B’s professional services. There is nothing under the facts to suggest that anything said by Engineer A was beyond the bounds or could be construed as anything to injure maliciously or falsely, directly or indirectly, the professional reputation or prospects, practice, or employment of Engineer B. Having done so, it is the Board’s view that Engineer A acted consistently with the NSPE Code of Ethics."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Town Engineer",
+          "Engineer_A_Town_Engineer"
+        ],
+        [
+          "Engineer B Smithtown Contract",
+          "Engineer_B_Smithtown_Contract"
+        ],
+        [
+          "Engineer B Performance Deficiency Conviction",
+          "Engineer_B_Performance_Deficiency_Conviction"
+        ],
+        [
+          "Objectivity in Reviewing Engineer B",
+          "Objectivity_in_Reviewing_Engineer_B"
+        ],
+        [
+          "Engineer A Design Review Assessment",
+          "Engineer_A_Design_Review_Assessment"
+        ],
+        [
+          "Absent Injurious Intent Finding",
+          "Absent_Injurious_Intent_Finding"
+        ],
+        [
+          "Engineer A Reputation Injury Limit",
+          "Engineer_A_Reputation_Injury_Limit"
+        ]
       ]
     },
     "offer": {
       "title": "Offering the firm’s services",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer A to offer and agree to take over the design.",
       "grounds": "Engineer A reviewed the original designer’s work for the town and then offered the services of a firm in which the Board inferred an officer or principal role.",
-      "warrant": "Taking over the same assignment could place the reviewer in a position to judge the firm’s own work. The Board considered the conflict and its appearance too serious for disclosure to resolve.",
+      "warrant": "The Board treated A’s position in the firm and service to the town as a bar to taking this contract. A could also end up reviewing the firm’s own work. Disclosure would leave that risk in place.",
       "backing": "The Board applies II.4.e to bar solicitation or acceptance of the contract independently of compliance with town procurement rules.",
       "reference": "provisions",
       "duty": [
@@ -74,12 +108,40 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board distinguishes Case 01-11, where the permitted arrangement excluded review of the firm’s own work."
+      "note": "The Board distinguishes Case 01-11, where the permitted arrangement excluded review of the firm’s own work.",
+      "evidence": [
+        "Following the termination of Engineer B under the terms and conditions of his contract with the town, Engineer A offers, and Smithtown agrees, that Engineer A's firm should perform the design work for the local road project for Smithtown.",
+        "Turning to the second question, it is the Board’s view that there are serious ethical constraints that would preclude the selection of Engineer A by the town to perform the road design work. It is implied under the facts of this case that Engineer A is an officer or principal of his engineering firm, and thus according to NSPE Code of Ethics, section II.4.e, is not eligible to provide engineering services to Smithtown for the local road project. This conclusion is based upon the language in Section II.4.e and is irrespective of whether the town’s procurement laws are scrupulously followed. Also, contrary to the situation in BER Case 01-11, the performance of such services by Engineer A potentially places him in the situation of reviewing his own work. The Board does not believe that the disclosure of any further circumstances (e.g., private work in town for a developer, reviewing its own work) would be sufficient to avoid a conflict of interest or the appearance of a conflict of interest."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Town Engineer Dual Capacity",
+          "Engineer_A_Town_Engineer_Dual_Capacity"
+        ],
+        [
+          "Engineer A Firm Principal",
+          "Engineer_A_Firm_Principal"
+        ],
+        [
+          "Engineer B Post Termination Phase",
+          "Engineer_B_Post_Termination_Phase"
+        ],
+        [
+          "Engineer A Self Review Exposure",
+          "Engineer_A_Self_Review_Exposure"
+        ],
+        [
+          "BER Case No. 01-11",
+          "BER_Case_No._01-11"
+        ],
+        [
+          "Loyalty to Smithtown as Town Engineer",
+          "Loyalty_to_Smithtown_as_Town_Engineer"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "What Engineer A should have disclosed about possible future work when Smithtown first selected Engineer B.",
-    "DP4": "Whether Smithtown should have assigned the preliminary review to another engineer."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

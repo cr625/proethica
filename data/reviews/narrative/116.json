@@ -2,7 +2,7 @@
   "case_id": "116",
   "ber": "02-11",
   "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
-  "questions_sha256": "a8ab53a345d4dda5b7889b06fc73f36349aff4cdd48163b049b49630c0825a22",
+  "questions_sha256": "3a49a5e9ed72c491c06fbee7dc10064d9edb50e389c611a2f86c393a7bd31125",
   "conclusion_sha256": "c47bc8804353d23b419843a7e6bdc53a99ef78af1ee5e6325d70ee8e4a3c5580",
   "opening": "Engineer A observes conduct by Engineer B that Engineer A believes seriously violates the state licensing board’s rules. The engineers have no personal acquaintance and do not compete with each other.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "report": {
       "title": "Reporting and cooperation",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A had a duty to report the suspected violation and cooperate with the state board.",
       "grounds": "Engineer A personally observed the conduct and considered it a serious breach of professional rules.",
       "warrant": "Professional oversight depends on engineers bringing apparent violations to the attention of those who can investigate and supplying information needed to evaluate them.",
@@ -49,13 +49,41 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "note": "In 89-7 the engineer knew of a danger to occupants. Here the opinion describes a suspected violation without specifying the conduct or establishing a threat to the public.",
+      "evidence": [
+        "Engineer A observes what he believes is a serious violation of the state board’s rules of professional conduct by Engineer B. Engineer A is not a competitor of Engineer B and does not know Engineer B personally. Thereafter, Engineer A submits an anonymous complaint to the state engineering licensure board identifying Engineer B and the circumstances surrounding the alleged violation of the state board’s rules of professional conduct.",
+        "The duty of engineers to come forward with information on ethical violations by other engineers is a basic ethical obligation. Engineering, like other profession, is a self-policing profession whereby licensed professional engineers have a fundamental obligation to report instances of unprofessional conduct to the appropriate public authorities.",
+        "In the present case, it is the Board’s view that Engineer A clearly had a fundamental ethical obligation to cooperate with the state board as required by the plain language in the NSPE Code."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Belief Of Violation",
+          "Engineer_A_Belief_Of_Violation"
+        ],
+        [
+          "Misconduct Reporting by Engineer A",
+          "Misconduct_Reporting_by_Engineer_A"
+        ],
+        [
+          "Engineer A Board Cooperation Duty",
+          "Engineer_A_Board_Cooperation_Duty"
+        ],
+        [
+          "BER Case 89-7",
+          "BER_Case_89-7"
+        ],
+        [
+          "Alleged Violation Reported To Board",
+          "Alleged_Violation_Reported_To_Board"
+        ]
       ]
     },
     "anonymous": {
       "title": "The condition for an anonymous letter",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board of Ethical Review found the letter ethical if the state board had a procedure for accepting anonymous complaints.",
-      "grounds": "The letter identified the subject and circumstances of the allegation while withholding the complainant’s identity.",
+      "grounds": "A identified B and the circumstances without signing the letter. The opinion gives no information about the state board’s procedure for anonymous complaints.",
       "warrant": "Where an authority provides a way to receive anonymous complaints, a legitimate report can bring a concern to light that might otherwise go unreported.",
       "backing": "The Board weighs the reporting and cooperation duties of II.1.f alongside the obligation under III.7 to avoid malicious or false injury.",
       "reference": "provisions",
@@ -66,12 +94,37 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board favors open reporting because knowing the source can help the accused understand the allegation and an absent complainant can weaken the case."
+      "note": "The Board favors open reporting because knowing the source can help the accused understand the allegation and an absent complainant can weaken the case.",
+      "evidence": [
+        "Arguably, Engineer B should have some idea of who made the charge against him in order to understand the context in which the charges are being made. It is generally considered fundamentally unfair not to know who one’s accuser is. In addition, not having an actual complainant involved in the board’s complaint could weaken the case against an individual who may have violated the state board’s rules of professional conduct.",
+        "On the other hand, in the absence of compelling additional facts, the Board is not willing to conclude that it would be unethical to submit an anonymous complaint. Certainly a great deal more is accomplished by the filing of a legitimate anonymous complaint than by the filing of no complaint at all, particularly where the public health and safety is at risk. However, the Board believes that it makes good policy sense for an engineer to step forward and publicly raise an ethical concern with the state board.",
+        "It was ethical for Engineer A to submit an anonymous letter to the state engineering licensure board as long as the state engineering licensure board has a procedure for accepting anonymous complaints."
+      ],
+      "related_entities": [
+        [
+          "Anonymous Complaint Against Engineer B",
+          "Anonymous_Complaint_Against_Engineer_B"
+        ],
+        [
+          "A’s Relationship to Engineer B",
+          "No_Conflict_With_Engineer_B"
+        ],
+        [
+          "Anonymity Case Weakening Risk",
+          "Anonymity_Case_Weakening_Risk"
+        ],
+        [
+          "Public Welfare in Anonymous Complaint",
+          "Public_Welfare_in_Anonymous_Complaint"
+        ],
+        [
+          "Engineer A Board Cooperation Duty",
+          "Engineer_A_Board_Cooperation_Duty"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "How the state board should investigate an anonymous complaint fairly.",
-    "DP4": "How a personal or competitive relationship would affect the choice of reporting method."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

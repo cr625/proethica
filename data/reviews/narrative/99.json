@@ -2,7 +2,7 @@
   "case_id": "99",
   "ber": "16-3",
   "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
-  "questions_sha256": "9f9fe184a2ec6691cc11af593e7597f24538d9cc3d76551433a7a442eccb3f92",
+  "questions_sha256": "070389679c234735bd5456ca6207a62d9ca7217f6d7a23df536a8e8072208646",
   "conclusion_sha256": "f0ded502ed0a2fb5e06c9230a6276ac8011bfeda0214b2ff4b6fdee9d8aa495e",
   "opening": "City X is selecting a firm to design a public building through qualifications-based selection. Engineer A is the review team’s point of contact. The city specifies that statements of qualifications must reach the city clerk’s office by 10 a.m. on January 30.",
   "participants": [
@@ -36,10 +36,10 @@
   "arguments": {
     "return": {
       "title": "The late statement of qualifications",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should return the envelope to Firm B unopened and explain that it arrived late.",
       "grounds": "The city published the time and place for delivery online and on the meeting agenda. The stamp records receipt after the deadline in a different office.",
-      "warrant": "Making an exception for a firm with a good record could invite a challenge and signal that the published terms are optional. Returning the envelope unopened keeps its contents out of the selection.",
+      "warrant": "An exception based on past work would put the city’s stated terms in doubt and expose the selection to challenge. Returning the envelope unopened keeps its contents out of the evaluation.",
       "backing": "Section III.1 requires honesty and integrity. In Case 10-8 the Board also emphasized public confidence in procurement procedures.",
       "reference": "provisions",
       "duty": [
@@ -47,16 +47,60 @@
         "Engineer_A_Procurement_Rules_Adherence_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2"
+        "DP1"
       ],
-      "note": "The Board sees no indication of improper intent. The record does not explain the delay."
+      "note": "The Board sees no indication of improper intent. The record does not explain the delay.",
+      "evidence": [
+        "Thereafter, City X published the date, time, and location of the submittal for the Statements of Qualifications (SOQs) indicating all submittals must be received by the city in the city clerk’s office no later than 10:00 am on January 30.",
+        "The envelope was date- and time-stamped to indicate that the submittal was received on January 30 at 2:05 pm in the city manager’s office.",
+        "Turning to the facts of the present case, it is the Board’s view, consistent with BER Case 10-8, that a balance needs to be struck between the objective of selecting the most qualified engineering firm and strict adherence to the relevant public procurement rules and policies. While Engineer A may have been mindful of the past performance of Firm B and may have viewed Firm B’s failure to deliver the submittal to the correct city office by the required hour a harmless error, any effort on the part of Engineer A to fail to follow the strict rules and policies of the public procurement process could call the integrity of the process into question. In addition, while in this case there does not appear to be a nefarious cause for Firm B’s failure to deliver the submittal to the correct city office by the required hour, the Board is concerned that allowing Firm B’s submittal to be considered would open the procurement to challenge or at the very least create a climate in which non-adherence to public procurement rules and policies are tolerated. Such a situation would not reflect well on that process, the city, or the engineering profession.",
+        "Engineer A should return the submittal to Firm B unopened with the explanation that the bid was received late."
+      ],
+      "related_entities": [
+        [
+          "SOQ Receipt Deadline In Force",
+          "SOQ_Receipt_Deadline_In_Force"
+        ],
+        [
+          "Firm B Late Misdirected Submittal",
+          "Firm_B_Late_Misdirected_Submittal"
+        ],
+        [
+          "Firm B Prior Performance Record",
+          "Firm_B_Prior_Performance_Record"
+        ],
+        [
+          "Possible View of the Error as Harmless",
+          "Engineer_A_Harmless_Error_View"
+        ],
+        [
+          "Board’s Assessment of Firm B’s Motive",
+          "Firm_B_No_Nefarious_Cause_Finding"
+        ],
+        [
+          "Procurement Integrity Challenge Exposure",
+          "Procurement_Integrity_Challenge_Exposure"
+        ],
+        [
+          "Engineer A Submittal Consideration Bar",
+          "Engineer_A_Submittal_Consideration_Bar"
+        ],
+        [
+          "Procurement Integrity in QBS Submittal",
+          "Procurement_Integrity_in_QBS_Submittal"
+        ],
+        [
+          "Qualified Firm Selection in QBS",
+          "Qualified_Firm_Selection_in_QBS"
+        ],
+        [
+          "BER Case 10-8",
+          "BER_Case_10-8"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should make a separate record of receipt.",
-    "DP4": "Whether the other interested firms should receive notice.",
-    "DP5": "Whether the city should review how it handles deliveries."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

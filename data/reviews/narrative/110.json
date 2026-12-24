@@ -2,7 +2,7 @@
   "case_id": "110",
   "ber": "94-8",
   "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
-  "questions_sha256": "666c5e659e886535f909ea180e3a2a4dd62c66b73be687fa588c825a3a052925",
+  "questions_sha256": "610549aec9049a85af76f1fdc173eacfefa7513442cbd3764c539b758864c2d9",
   "conclusion_sha256": "54cc725e9e23954a0173bdd6a66eca3abc7de29543c3ee2d80775d486e91d8ad",
   "opening": "Engineer A works with a construction contractor on a design-build project for an industrial facility. During construction, the contractor separately retains Engineer B to design the structural footings. Both are professional engineers.",
   "participants": [
@@ -47,7 +47,7 @@
   "arguments": {
     "design": {
       "title": "Competence for this assignment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that performing the footing design would be unethical for Engineer B on these facts.",
       "grounds": "The record identifies a chemical engineering background and no apparent expertise in foundation design.",
       "warrant": "The engineer responsible for the design needs the technical judgment specific to foundations. A professional license alone cannot establish that competence.",
@@ -60,13 +60,53 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board considered subcontracting impractical because designing the footings appeared to be the entire assignment."
+      "note": "The Board considered subcontracting impractical because designing the footings appeared to be the entire assignment.",
+      "evidence": [
+        "Engineer B's degree and background is in chemical engineering. Engineer A has been unable to establish that Engineer B has any apparent subsequent training in foundation design and Engineer A has reservations concerning the competence of Engineer B to design the structural footings and reports his concerns to the contractor.",
+        "Section II.2.a. states that an engineer should undertake assignments only when qualified by education or experience in the specific technical fields involved. In the case at hand, Engineer B appear to be accepting an assignment in an area in which he possesses no apparent background or expertise. Under the facts of this case, the job responsibilities of Engineer B includes the design of structural footings as part of the facility.",
+        "In the present case, we follow the same reasoning and conclude that there is at least a reasonable basis for Engineer A to conclude that Engineer B does not possess the competence to perform the required task. While it may be possible for Engineer B as a consultant to the contractor to retain the services of a competent structural engineer to design the structural footings for the facility, we do not think this would be feasible under the facts. It appears under the facts that Engineer B was retained specifically for the sole and exclusive purpose of designing the structural footings in question. If Engineer B were to seek a separate firm to perform that very task, we have to seriously wonder what it was Engineer B was actually hired to perform and for what it was being paid.",
+        "It would be unethical for Engineer B to perform the design of the structural footings as part of the facility."
+      ],
+      "related_entities": [
+        [
+          "Apparent Gap in B’s Foundation Design Qualifications",
+          "Engineer_B_Foundation_Competence_Gap"
+        ],
+        [
+          "Sole Purpose Footing Retention",
+          "Sole_Purpose_Footing_Retention"
+        ],
+        [
+          "Specialist Retention Infeasible for Footings",
+          "Specialist_Retention_Infeasible_for_Footings"
+        ],
+        [
+          "Engineer B Footing Competence Boundary",
+          "Engineer_B_Footing_Competence_Boundary"
+        ],
+        [
+          "Engineer B Footing Task Delegation Foreclosure",
+          "Engineer_B_Footing_Task_Delegation_Foreclosure"
+        ],
+        [
+          "BER Case 85-3",
+          "BER_Case_85-3"
+        ],
+        [
+          "BER Case 71-2",
+          "BER_Case_71-2"
+        ],
+        [
+          "BER Case 78-5",
+          "BER_Case_78-5"
+        ]
+      ]
     },
     "concern": {
       "title": "Alerting the contractor",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A had a duty to question Engineer B’s qualifications and report the concern to the contractor.",
-      "grounds": "Engineer A could establish no further training relevant to the difference between Engineer B’s known experience and the design assignment.",
+      "grounds": "B’s background was in chemical engineering. A could find no evidence of later training in foundation design and reported the concern to the contractor.",
       "warrant": "An objective reason to doubt qualifications warrants inquiry and notice to the party relying on the design, even before a definitive finding about competence.",
       "backing": "The Board applies the field-specific qualification requirement in II.2.a to the designer’s responsibilities.",
       "reference": "provisions",
@@ -76,11 +116,38 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer A has been unable to establish that Engineer B has any apparent subsequent training in foundation design and Engineer A has reservations concerning the competence of Engineer B to design the structural footings and reports his concerns to the contractor.",
+        "In the present case, we follow the same reasoning and conclude that there is at least a reasonable basis for Engineer A to conclude that Engineer B does not possess the competence to perform the required task.",
+        "Engineer A has an ethical responsibility to question Engineer B's competency and report his concerns to the contractor."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Reservations About B",
+          "Engineer_A_Reservations_About_B"
+        ],
+        [
+          "Concerns Reported To Contractor",
+          "Concerns_Reported_To_Contractor"
+        ],
+        [
+          "Engineer A Peer Competence Reporting",
+          "Engineer_A_Peer_Competence_Reporting"
+        ],
+        [
+          "Engineer A Competence Concern Recognition",
+          "Engineer_A_Competence_Concern_Recognition"
+        ],
+        [
+          "Competence Concern in Footing Design",
+          "Competence_Concern_in_Footing_Design"
+        ]
       ]
     },
     "direct": {
       "title": "Addressing Engineer B directly",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "If Engineer A determines that Engineer B lacks the required qualifications, Engineer A must raise the issue with Engineer B and recommend withdrawal.",
       "grounds": "The available information supports concern, while the facts give no account of a direct exchange between the engineers.",
       "warrant": "Once a lack of competence is established, the engineer preparing to do the work needs the opportunity to step aside before the problem continues.",
@@ -92,15 +159,32 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "We believe that Engineer A has an objective basis to determine whether Engineer B has sufficient education, experience and training to perform the required structural design services. If Engineer A determines that Engineer B does not possess the required education, training and experience to perform the services, we believe Engineer A has an ethical obligation to confront Engineer B to make his concerns known to Engineer B, recommending that Engineer B withdraw from the project."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Peer Competence Assessment",
+          "Engineer_A_Peer_Competence_Assessment"
+        ],
+        [
+          "Apparent Gap in B’s Foundation Design Qualifications",
+          "Engineer_B_Foundation_Competence_Gap"
+        ],
+        [
+          "Engineer A Competence Concern Report",
+          "Engineer_A_Competence_Concern_Report"
+        ]
       ]
     },
     "next": {
       "title": "If Engineer B refuses to withdraw",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "If Engineer B refuses, Engineer A must alert the client and the authorities as appropriate. Engineer A must also withdraw if necessary while the issue remains unresolved.",
       "grounds": "The Board considers a possible refusal by a designer retained for the footing work alone.",
       "warrant": "A refusal would leave the risk of work outside the designer’s competence unresolved by direct discussion and call for intervention by others.",
-      "backing": "The Board discusses notification and withdrawal in the context of II.2.a and the safeguards in III.2.b for work that fails to meet applicable standards.",
+      "backing": "The Board specifies these steps in the discussion of A’s responsibilities. III.2.b addresses the distinct situation of a client insisting on plans that violate standards.",
       "reference": "provisions",
       "duty": [
         "Notice to the client and authorities",
@@ -108,11 +192,28 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "note": "The case reports that A spoke to the contractor. It records no refusal by B and no withdrawal by either engineer.",
+      "evidence": [
+        "If Engineer B refuses to acquiesce to Engineer A's recommendation, Engineer A has an obligation under the Code to bring the matter to the attention of his client and to the authorities as appropriate, and if necessary, withdraw from the project if his concerns are not met."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Peer Confrontation Duty",
+          "Engineer_A_Peer_Confrontation_Duty"
+        ],
+        [
+          "Engineer A Conditional Withdrawal Duty",
+          "Engineer_A_Conditional_Withdrawal_Duty"
+        ],
+        [
+          "Construction Contractor Client",
+          "Construction_Contractor_Client"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How the contractor should verify a designer’s qualifications before making an appointment."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

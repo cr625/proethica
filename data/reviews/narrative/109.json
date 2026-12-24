@@ -2,7 +2,7 @@
   "case_id": "109",
   "ber": "98-8",
   "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
-  "questions_sha256": "88a51a6fb9ed4e27f46907280b801fd101e7531ac8334a4f64942bb0858471ee",
+  "questions_sha256": "7ec5a1f258877b1c00f789bb96907eaddef4681ed83616b1ca15331abaa2b01b",
   "conclusion_sha256": "8f6b15a9b7345b148ef7fb0f7a2f0ff990ebdc92275e281dbeb843e5ea4dd974",
   "opening": "Engineer A is a civil engineer and civilian division chief for buildings and grounds at a U.S. Army installation. An Army official asks Engineer A to certify that certain arms storage rooms and racks comply with detailed, interrelated military regulations.",
   "participants": [
@@ -32,9 +32,9 @@
   "arguments": {
     "competence": {
       "title": "Qualifications for the work",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it would be unethical for Engineer A to certify compliance as requested.",
-      "grounds": "Engineer A’s expertise is in civil engineering. The task requires specialized knowledge of regulations that Engineer A lacks.",
+      "grounds": "A had civil engineering expertise but lacked significant training or knowledge in this field. Training was available, but there were no funds for A to attend.",
       "warrant": "A professional license and an official request cannot supply the technical judgment needed for a safety assessment outside the engineer’s expertise.",
       "backing": "Section II.2.a limits assignments to fields in which education or experience qualifies the engineer. Section II.1 gives public safety priority.",
       "reference": "provisions",
@@ -43,13 +43,48 @@
         "Engineer_A_Competence_Practice_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP3"
+        "DP1"
+      ],
+      "evidence": [
+        "Engineer A, a professional engineer with expertise in civil engineering, served as a Civilian Building and Grounds Division Chief at a U.S. Army installation. An Army official requests that Engineer A certify that certain arms storage rooms and arms storage racks on the military installation are in accordance with certain specific, lengthy, and detailed Army physical security, arms, ammunition, and explosive regulations, which are cross-referenced with other Army regulations. Engineer A has no significant training or knowledge in these areas. There are comprehensive training programs available for this type of work, but training funds are not available.",
+        "Although, the cases cited are not precisely the same as the facts in the present case, the Board believes these cases illustrate the important fundamental point that licensed engineers must make all efforts to perform professional services solely within their area of competence and not be unduly influenced either by employer or by client pressures that could cause grave danger to the public health and safety.",
+        "In the present case, the competency issues at stake pose a clear and present danger to the public health and safety. Making certain that a military hardware storage facility is designed and built safely involves keen awareness of many complex and detailed procedures, rules, and regulations that are unique to this field of endeavor. While Engineer A may be a very competent engineer, Engineer A is clearly not knowledgeable in this very technical and complicated area. While there may be comprehensive training programs available, the facts reveal that insufficient funds exist for Engineer A to participate in such programs.",
+        "It would not be ethical for Engineer A to certify as a qualified engineer the arms storage rooms and arms storage racks as requested by the Army official."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Civil Engineering Competence",
+          "Engineer_A_Civil_Engineering_Competence"
+        ],
+        [
+          "Engineer A Certification Competence Gap",
+          "Engineer_A_Certification_Competence_Gap"
+        ],
+        [
+          "Training Funds Unavailable",
+          "Training_Funds_Unavailable"
+        ],
+        [
+          "Military Facility Public Safety Danger",
+          "Military_Facility_Public_Safety_Danger"
+        ],
+        [
+          "Engineer A Competence Duty",
+          "Engineer_A_Competence_Duty"
+        ],
+        [
+          "BER Case 94-8",
+          "BER_Case_94-8"
+        ],
+        [
+          "BER Case 85-3",
+          "BER_Case_85-3"
+        ]
       ]
     },
     "evidence": {
       "title": "What certification would promise",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Even if Engineer A had the specialized knowledge, the Board considered this certification misleading.",
       "grounds": "The Board understood certification as a guarantee and considered the exhaustive inspection needed to support it impossible for Engineer A in these circumstances.",
       "warrant": "Knowing how to assess a requirement and having enough evidence to guarantee compliance are separate conditions. A claim of certainty would exceed what the engineer could verify.",
@@ -59,12 +94,29 @@
         "Honesty in certification",
         "Honesty_in_Compliance_Certification"
       ],
-      "analyses": []
+      "analyses": [],
+      "note": "The danger the Board identified concerned certification without an adequate basis. The opinion makes no finding about actual compliance of the rooms or racks.",
+      "evidence": [
+        "This case appears to raise at least two important ethical issues for professional engineers -- (a) the obligation of the engineer to practice solely within the engineer’s area of professional competency (See Code Section II.2.a.) and (b) the certification of certain facts by an engineer, which has been the subject of state engineering board regulation in recent years. (See Code Section II.2.b.).",
+        "Finally, the Board should also note that even if Engineer A had the ethical competency to perform the services required, it would not have been ethically proper for Engineer A to “certify” compliance with the military regulations as requested. A party that provides a certification of certain statements is generally providing a guarantee that the statements are correct. By certifying that certain arms storage rooms and arms storage racks on the installation are in accordance with certain specific, lengthy, and detailed Army physical security, arms, ammunition, and explosive regulations that are cross-referenced with other Army regulations, Engineer A is guaranteeing that this statement is correct. Because it is clear that such information is clearly beyond the scope of knowledge of Engineer A (since it would be impossible for Engineer A to perform the detailed and exhaustive inspection of the facility that would be required), such a statement, if made by Engineer A would be misleading, deceptive and, on that basis, not ethical. State engineering licensure boards are beginning to make such certifications violations of state board rules of professional conduct; and the BER encourages these rule modifications."
+      ],
+      "related_entities": [
+        [
+          "Army Physical Security Regulations",
+          "Army_Physical_Security_Regulations"
+        ],
+        [
+          "Certification Beyond Knowledge Scope",
+          "Certification_Beyond_Knowledge_Scope"
+        ],
+        [
+          "Engineer A Certification Competence Limit",
+          "Engineer_A_Certification_Competence_Limit"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A should recommend a specialist.",
-    "DP4": "How the Army official should address the lack of training funds or arrange another assessment."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

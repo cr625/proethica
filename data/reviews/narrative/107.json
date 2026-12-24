@@ -2,7 +2,7 @@
   "case_id": "107",
   "ber": "16-7",
   "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
-  "questions_sha256": "ed34ce1646295633bf95acc13b7c8886880128b87620ec6bbacab47a59eb2334",
+  "questions_sha256": "5d81e1b5f2032ec7b5d93874105e78bf32b7470094d4d586d36d276f48ea35d3",
   "conclusion_sha256": "7d8451c6c39369d46ce44fd3624db7d7190da191326c84b5f996852641047a63",
   "opening": "A mechanical product failure seriously injures a client of Attorney X. The attorney retains Engineer A to investigate. Engineer A submits a written report explaining the cause of the accident.",
   "participants": [
@@ -36,9 +36,9 @@
   "arguments": {
     "notice": {
       "title": "Immediate notice to Attorney X",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must immediately tell Attorney X about the inaccuracy and the change it would make to the conclusions.",
-      "grounds": "The report was already in the attorney’s hands. Negotiations were still open when Engineer A discovered the error.",
+      "grounds": "Attorney X had A’s report and was negotiating with the defendant’s attorney. A then discovered that accurate data would change the conclusions.",
       "warrant": "An error that changes the expert’s account of causation can affect how the attorney evaluates a settlement. Waiting until negotiations end could deprive the attorney of the chance to act on the correction.",
       "backing": "Section III.1.a requires engineers to acknowledge errors. Section II.3.a requires truthful reports. The Board cites Case 95-5 on the integrity of expert evidence.",
       "reference": "provisions",
@@ -48,14 +48,47 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "note": "In Case 95-5 an expert used data selectively. Here the Board addressed what A had to do upon discovering an error. It did not find deliberate distortion.",
+      "evidence": [
+        "Following Engineer A’s investigation and Engineer A submitting the report to Attorney X, but before the settlement negotiations are concluded, Engineer A discovers that the data upon which Engineer A based his report conclusions was inaccurate and that if the more accurate data had been used in his investigation, Engineer A’s conclusions would be different.",
+        "In reviewing the facts, the Board concluded that Engineer B appears to have assumed a responsibility to defend the client municipality by the selective use of data. This was an egregious denial of the duties and responsibilities of a professional engineer in any setting, whether legal, quasilegal, or nonlegal, said the Board.",
+        "While the facts in BER Case 95-5 are somewhat different than the present case, the Board of Ethical Review believes that BER Case 95-5 is instructive regarding the expectations when a professional engineer serves as an engineering expert. As with BER Case 95-5, under the current facts, once Engineer A discovered that the data upon which Engineer A based his report conclusions was inaccurate and that if the more accurate data had been used in his investigation, Engineer A’s conclusions would be different, Engineer A had an affirmative obligation to step forward and immediately advise Attorney X. Since Attorney X was in the middle of negotiations with the defendant’s attorney, which may or may not have resulted in a settlement of the case, this was critically important information for Attorney X to have in his possession.",
+        "Engineer A had an affirmative obligation to step forward and immediately advise Attorney X. Since Attorney X was in the middle of negotiations with the defendant’s attorney, which may or may not have resulted in a settlement of the case, this was critically important information for Attorney X to have in his possession."
+      ],
+      "related_entities": [
+        [
+          "Post Report Inaccurate Data Discovery",
+          "Post_Report_Inaccurate_Data_Discovery"
+        ],
+        [
+          "Pending Settlement Negotiations",
+          "Pending_Settlement_Negotiations"
+        ],
+        [
+          "Engineer A Report Objectivity Duty",
+          "Engineer_A_Report_Objectivity_Duty"
+        ],
+        [
+          "Engineer A Error Discovery Recognition",
+          "Engineer_A_Error_Discovery_Recognition"
+        ],
+        [
+          "Accountability for Discovered Error",
+          "Accountability_for_Discovered_Error"
+        ],
+        [
+          "Engineer A Inaccurate Report Non-Deception",
+          "Engineer_A_Inaccurate_Report_Non-Deception"
+        ],
+        [
+          "NSPE Board of Ethical Review Case 95-5",
+          "NSPE_Board_of_Ethical_Review_Case_95-5"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A should also contact the defendant’s attorney directly.",
-    "DP3": "What Engineer A should do if Attorney X continues to rely on the report after notice.",
-    "DP4": "Whether the initial investigation called for an independent check of the data.",
-    "DP5": "Whether Engineer A should routinely recheck data after submitting a report."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "113",
   "ber": "79-2",
   "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
-  "questions_sha256": "8d0f6d4aa9bcdf726c3943dd339975400a3e4a723ea5549fd58f5fc57a11dd56",
+  "questions_sha256": "4b1b29d380d6377d5991960803d253e7b127a2ef58d7b980be619092fdeb752f",
   "conclusion_sha256": "646cc9c0f30ffe7186a756191d6838f8d2143ecb27db5349639299ee5389e94f",
   "opening": "Engineer A, the town engineer, and Engineer B, a consultant, estimate that the landfill will run out of space in about three years or soon afterward. The town council cannot find an alternative disposal site.",
   "participants": [
@@ -52,7 +52,7 @@
   "arguments": {
     "design": {
       "title": "Participation in the redesign",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the participation of Engineers A and B ethical on the assumption that they sincerely believed the design would protect public health.",
       "grounds": "The council lacked an alternative site. The designers evaluated the terrain, surrounding uses and environmental concerns. Engineer C predicted adverse effects.",
       "warrant": "Engineers can reach different conclusions about an uncertain risk. A competing prediction alone cannot establish that the designers disregarded public welfare.",
@@ -63,16 +63,56 @@
         "Public_Welfare_Paramount_in_Landfill_Case"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
       ],
-      "rebuttal": "If the harmful effects were established, the Board says the designers would have to decline to proceed."
+      "rebuttal": "If the harmful effects were established, the Board says the designers would have to decline to proceed.",
+      "note": "The Board assumed a sincere assessment. It made no technical finding that the site was safe.",
+      "evidence": [
+        "Engineers A and B jointly determine that the existing landfill space will be exhausted at present rate of use in three years, or soon thereafter.",
+        "It is axiomatic that an engineer's primary ethical responsibility is to follow the mandate of 2(a) to place the public welfare over all other considerations. In this case there would be no doubt of the result if we accept as fact that the higher density use of the site would actually be detrimental to the environmental concerns of the citizenry. In that event it would clearly be the duty of Engineers A and B to decline to follow the town council's decision to proceed with the project.",
+        "But, of course, the case is not that simple. If we assume, as we must, that Engineers A and B are of the sincere opinion that the approach desired by the town council will not jeopardize the public health of the community, we are led into a recognition that this is the kind of situation the engineering profession must face increasingly as public awareness of environmental concerns increases.",
+        "Engineers A and B acted ethically by participating in the design approach requested by the town council."
+      ],
+      "related_entities": [
+        [
+          "Landfill Capacity Exhaustion Condition",
+          "Landfill_Capacity_Exhaustion_Condition"
+        ],
+        [
+          "Alternate Disposal Site Unavailability",
+          "Alternate_Disposal_Site_Unavailability"
+        ],
+        [
+          "Sincere No-Jeopardy Opinion of Engineers A and B",
+          "Sincere_No-Jeopardy_Opinion_of_Engineers_A_and_B"
+        ],
+        [
+          "Engineer A Public Welfare Paramount Duty",
+          "Engineer_A_Public_Welfare_Paramount_Duty"
+        ],
+        [
+          "Engineer B Public Welfare Paramount Duty",
+          "Engineer_B_Public_Welfare_Paramount_Duty"
+        ],
+        [
+          "Engineers A and B Decline If Detrimental",
+          "Engineers_A_and_B_Decline_If_Detrimental"
+        ],
+        [
+          "Alleged Methane And Groundwater Risk",
+          "Alleged_Methane_And_Groundwater_Risk"
+        ]
+      ],
+      "reservation": {
+        "passage": "In that event it would clearly be the duty of Engineers A and B to decline to follow the town council's decision to proceed with the project.",
+        "text": "If the higher use would actually harm the community’s environmental interests, both engineers would have to decline."
+      }
     },
     "guidance": {
       "title": "Judgment about this site",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineers A and B should consider relevant technical guidance and assess the particular site.",
-      "grounds": "The proposal makes intensive use of the available land under the state requirements.",
+      "grounds": "The proposal used minimum setbacks and maximum allowable slopes. The Board cited proposed federal criteria that called for a separate assessment of each site.",
       "warrant": "The environmental effect of a particular slope or setback depends on local conditions. General criteria alone cannot settle that judgment.",
       "backing": "The Board cites proposed federal landfill guidelines to illustrate the need for individual assessment without treating those guidelines as controlling.",
       "reference": "provisions",
@@ -82,11 +122,41 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "But despite these efforts professional judgment will be the final arbiter of the best balance between society's needs for certain facilities and the level of environmental degradation which may be unavoidable in filling those basic needs.",
+        "We cited the above statements not to indicate that the technical data are either correct or controlling for a particular project, but rather to confirm that there cannot be a clear-cut resolution in advance to resolve differences of opinion in such matters. Certainly Engineers A and B should consider the technical data in the guidelines, whether they be those cited here or others published by various public authorities or technical experts in the relevant field of knowledge. But, as quoted above, each project requires a case-by-case analysis and judgment."
+      ],
+      "related_entities": [
+        [
+          "EPA Landfill Disposal Guidelines",
+          "EPA_Landfill_Disposal_Guidelines"
+        ],
+        [
+          "Engineer A Environmental Consideration Duty",
+          "Engineer_A_Environmental_Consideration_Duty"
+        ],
+        [
+          "Engineer B Environmental Consideration Duty",
+          "Engineer_B_Environmental_Consideration_Duty"
+        ],
+        [
+          "Engineer A Professional Judgment",
+          "Engineer_A_Professional_Judgment"
+        ],
+        [
+          "Engineer B Professional Judgment",
+          "Engineer_B_Professional_Judgment"
+        ],
+        [
+          "Accepted Higher Contour Design Compliance",
+          "Accepted_Higher_Contour_Design_Compliance"
+        ]
       ]
     },
     "criticism": {
       "title": "A public challenge",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer C’s public challenge ethical.",
       "grounds": "Engineer C questioned the effects on neighboring land and groundwater.",
       "warrant": "Public debate allows a community to examine competing technical assessments before resolving a policy question. Engineers can challenge an analysis while respecting the people who made it.",
@@ -98,11 +168,39 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer C, a resident of the town, publicly contends that the higher level design concept would be environmentally unsound because methane gas from the landfill would move into adjacent private property and that it would pollute the nearby ground water.",
+        "Engineer C was acting within the intent of the code in raising his concern.",
+        "As we observed as long ago as Case 63-6, \"There may...be honest differences of opinion among equally qualified engineers on the interpretation of the known physical facts.\" And with regard to 12 of the code, we noted in the earlier case that a related ethical principle then obtaining \"...does not prohibit ...public criticism; it only requires that the engineer apply due restraint. . .in offering public criticism of the work of another engineer; the engineering witness will avoid personalities and abuse, and will base his criticism on the engineering conclusions or application of engineering data by offering alternative conclusions or analyses.\" Our conclusion in that case was that \"it is not unethical for engineers to offer conflicting opinions on the application of engineering principles, or to criticize the work of another engineer, at hearings on an engineering project, in the interest of the public, provided such criticism is offered on a high level of professional deportment.\"",
+        "Engineer C acted ethically in publicly challenging the design approach adopted by Engineers A and B."
+      ],
+      "related_entities": [
+        [
+          "Engineer C Public Design Criticism",
+          "Engineer_C_Public_Design_Criticism"
+        ],
+        [
+          "Restrained Criticism by Engineer C",
+          "Restrained_Criticism_by_Engineer_C"
+        ],
+        [
+          "Engineer C Personalities and Abuse Bar",
+          "Engineer_C_Personalities_and_Abuse_Bar"
+        ],
+        [
+          "Case 63-6",
+          "Case_63-6"
+        ],
+        [
+          "Case 65-9",
+          "Case_65-9"
+        ]
       ]
     },
     "agreement": {
       "title": "After public deliberation",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "If the appropriate authority decides to proceed after considering the competing views, those involved should accept that all three engineers acted ethically.",
       "grounds": "The designers and Engineer C expressed different judgments about the same proposal.",
       "warrant": "Accepting the professional integrity of colleagues leaves room for continuing technical disagreement.",
@@ -114,9 +212,28 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "note": "Acceptance of the design by the council preceded C’s objections. The opinion does not describe a second decision after the debate.",
+      "evidence": [
+        "It should be added that these decisions in the public arena are subject to open public debate and resolution by appropriate public authority. Engineer C was acting within the intent of the code in raising his concern. However, in such a matter of important public policy, if, after due consideration of his views and those of others, the decision should be to proceed with the proposed design of the expanded landfill, all involved should accept that each engineer had acted in conformance with the code. That there are conflicting public views between engineers in this case should be of no concern."
+      ],
+      "related_entities": [
+        [
+          "Landfill Design Opinion Divergence",
+          "Landfill_Design_Opinion_Divergence"
+        ],
+        [
+          "Public Arena Landfill Decision",
+          "Public_Arena_Landfill_Decision"
+        ],
+        [
+          "Case 63-6",
+          "Case_63-6"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "106",
   "ber": "15-8",
   "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
-  "questions_sha256": "477d6944ee623bd8a77beb3bf7dd1b9ba9741702284b2fe45af192a9e884cd1f",
+  "questions_sha256": "da5f6d60cdb9e2870c37a7fd7f860e5b73746150a3cb7ed47ad79dbc00077f1f",
   "conclusion_sha256": "3ab169c36b429b4bef4fed5929b2de084619385f046de24d408e0660d964b49f",
   "opening": "Engineer A works for a government agency that handles facility design and construction. Companies seeking approval submit confidential and proprietary design information. Engineer A has access to these submissions, including those of Company X.",
   "participants": [
@@ -42,9 +42,9 @@
   "arguments": {
     "employment": {
       "title": "Accepting the new position",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A may pursue the position if she protects Company X’s confidential designs and makes that obligation clear to Company Y before accepting.",
-      "grounds": "Company Y competes directly with Company X. The proposed change concerns employment generally and identifies no assignment involving Company X.",
+      "grounds": "A accepted a position with X’s competitor. The facts identify no project at Y involving X and do not say whether A explained the restriction in advance.",
       "warrant": "Explaining the restriction before acceptance lets the prospective employer understand the limits on what Engineer A can share. The duty can continue through a change of employer.",
       "backing": "The Board applies faithful service under II.4 and confidentiality under III.4 without imposing a general restriction on professional mobility.",
       "reference": "provisions",
@@ -54,11 +54,42 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Engineer A ends her employment with the government agency and accepts an engineering position with Company Y, a competitor of Company X.",
+        "Shifting to the facts in the current case, it is the Board’s view that while many of the considerations discussed in the previous cases are relevant to this case, the Board must conclude that Engineer A is free to pursue employment with Company Y, provided Engineer A does not disclose any confidential and proprietary design information Engineer A learned about Company X during Engineer A’s employment with the government agency. Engineer A should not be unduly limited or penalized for accepting a position with Company Y, a competitor of Company X.",
+        "Engineer A is free to pursue employment with Company Y provided Engineer A does not disclose any confidential and proprietary design information Engineer A learned about Company X during Engineer A’s employment with the government agency and makes this obligation clear to Company Y before accepting employment."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Agency To Company Y Transition",
+          "Engineer_A_Agency_To_Company_Y_Transition"
+        ],
+        [
+          "Work for a Competitor After Access to X’s Designs",
+          "Competitor_Employment_With_Company_X_Information"
+        ],
+        [
+          "Engineer A Competitor Employment Limit",
+          "Engineer_A_Competitor_Employment_Limit"
+        ],
+        [
+          "Engineer A Confidentiality Duty",
+          "Engineer_A_Confidentiality_Duty"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ],
+        [
+          "Conflict of Interest Avoidance by Engineer A",
+          "Conflict_of_Interest_Avoidance_by_Engineer_A"
+        ]
       ]
     },
     "confidence": {
       "title": "Information entrusted to the agency",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must withhold confidential and proprietary design information about Company X acquired through the agency.",
       "grounds": "Company X gave the information to the government for approval of its designs. Engineer A gained access through her official duties.",
       "warrant": "The agency received the designs for a limited purpose. Leaving public employment does not release the engineer from the trust attached to that access.",
@@ -71,12 +102,40 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board sees no relevant basis for consent under these circumstances."
+      "note": "The Board sees no relevant basis for consent under these circumstances.",
+      "evidence": [
+        "During Engineer A’s tenure with the government agency, Engineer A receives access to confidential and proprietary design information provided by companies seeking approval from the government agency for their facility designs.",
+        "At the same time, engineers have an obligation not to disclose (without consent) confidential information concerning the business affairs or the technical processes of any present or former client or employer, or public body on which they serve. Under the facts, consent does not appear to be a relevant factor, since Company Y is a direct competitor of Company X. In sum, Engineer A’s obligation is linked to her employment with a government agency that was entrusted with Company X’s confidential and proprietary design information."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Confidential Design Information Possession",
+          "Engineer_A_Confidential_Design_Information_Possession"
+        ],
+        [
+          "Consent Irrelevance for Company X Information",
+          "Consent_Irrelevance_for_Company_X_Information"
+        ],
+        [
+          "Engineer A Loyalty Duty",
+          "Engineer_A_Loyalty_Duty"
+        ],
+        [
+          "Engineer A Design Information Confidentiality",
+          "Engineer_A_Design_Information_Confidentiality"
+        ],
+        [
+          "BER Case No. 85-4",
+          "BER_Case_No._85-4"
+        ],
+        [
+          "Board Uncertainty on Duty Duration",
+          "Board_Uncertainty_on_Duty_Duration"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should step aside from a future assignment involving a similar design.",
-    "DP4": "Whether she should also notify the agency or Company X about her change of employment."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
