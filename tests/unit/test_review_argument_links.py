@@ -99,6 +99,33 @@ def test_ambiguous_explanations_are_compared_by_target_and_link_location():
     assert class_evidence(graph, C, links[::2], shared)["shared_descriptions"] == []
 
 
+def test_case_role_definition_is_local_and_cannot_override_a_shared_class():
+    graph, shared = Graph(), Graph()
+    graph.add((C.B, RDF.type, C.Member))
+    links = [("role", "Subcommittee member", "B")]
+    member = str(C.Member)
+    graph.add((C.Member, RDF.type, OWL.Class))
+    graph.add((C.Member, RDFS.label, Literal("Member")))
+    graph.add((C.Member, RDFS.subClassOf, CORE.Role))
+    assert class_evidence(graph, C, links, shared)["undefined"] == [member]
+    graph.add((C.Member, RDFS.comment, Literal("Serves on a technical subcommittee.")))
+    evidence = class_evidence(graph, C, links, shared)
+    assert evidence["undefined"] == []
+    assert evidence["classes"][member] == {
+        "source": "case", "labels": ["Member"], "parents": [str(CORE.Role)],
+        "definitions": ["Serves on a technical subcommittee."],
+    }
+    other = Graph()
+    other.add((C.B, RDF.type, C.Member))
+    assert class_evidence(other, C, links, shared)["undefined"] == [member]
+    shared.add((C.Member, RDF.type, OWL.Class))
+    assert class_evidence(graph, C, links, shared)["undefined"] == [member]
+    shared.add((C.Member, SKOS.definition, Literal("Serves on a committee.")))
+    info = class_evidence(graph, C, links, shared)["classes"][member]
+    assert info["definitions"] == ["Serves on a committee."]
+    assert "source" not in info
+
+
 def test_review_requires_a_reason_for_repeated_descriptions():
     row = dict(case="118", versions={}, missing=[], arguments=["claim"], joint_actions=[],
                class_evidence=dict(types={"A": ["Principle"], "B": ["Obligation"]},

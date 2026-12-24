@@ -2,9 +2,9 @@
   "case_id": "120",
   "ber": "90-6",
   "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
-  "questions_sha256": "10e485bd41a82fbf0a67c22a8c97b38677cb9722f5e597a81be3ab0c6b167929",
+  "questions_sha256": "68ec5d1fea387b67dde0767d863e1ccfd3b261f254ee5cb214aa6e3c1e0d92e8",
   "conclusion_sha256": "f505c0a742ff5d7e79406b3da5faf027f2df695f2b43947db091ed91d1bb73ab",
-  "opening": "Two registered professional engineers consider documents produced with a computer-assisted drafting and design system (CADD). The opinion considers two ways of preparing those documents.",
+  "opening": "The opinion considers two registered professional engineers who sign and seal documents prepared with a computer-assisted drafting and design system (CADD).",
   "participants": [
     [
       "Engineer A",
@@ -46,7 +46,7 @@
   "arguments": {
     "personal": {
       "title": "Responsibility for personally prepared work",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s signing and sealing ethical, subject to competence, review and full responsibility for the work.",
       "grounds": "Engineer A personally prepared the documents with CADD.",
       "warrant": "The engineer can use software to assist with design while exercising professional judgment about the resulting solution. Confidence in the system cannot supply that judgment.",
@@ -59,11 +59,26 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board calls for understanding the limits of CADD and checking the work in some detail."
+      "qualifier": "The Board calls for understanding the limits of CADD and checking the work in some detail.",
+      "evidence": [
+        "Engineer A, a registered professional engineer signs and seals documents he prepared using a CADD system.",
+        "The key point is that the engineer must utilize such systems to assist the engineer in the performance of professional services and not employ such systems as a replacement for professional competence and expertise.",
+        "It was ethical for Engineer A, a registered professional engineer to sign and seal documents he prepared using a CADD system."
+      ],
+      "related_entities": [
+        [
+          "How A used CADD",
+          "Engineer_A_CADD_Tool_Reliance"
+        ],
+        [
+          "Limits on relying on software",
+          "Professional_Judgment_Primacy_in_CADD_Use"
+        ]
+      ]
     },
     "supervision": {
       "title": "Responsibility for work prepared by others",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer B’s signing and sealing ethical under the stated direction and control, with competent review and full responsibility.",
       "grounds": "Others prepared the documents under Engineer B’s direction and control.",
       "warrant": "An engineer can exercise responsible charge through careful direction and review while others carry out individual drafting tasks.",
@@ -75,11 +90,26 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer B, a registered professional engineer signs and seals documents which are the results of the efforts of others using a CADD system working under Engineer B's direction and control.",
+        "The key requirement is that an engineer possesses sufficient competence, assumes full responsibility for the work product and carefully directs, controls and reviews the material prepared under the engineer's responsible charge.",
+        "It was ethical for Engineer B, a registered professional engineer, to sign and seal documents which are the work of others using a CADD system working under his direction and control."
+      ],
+      "related_entities": [
+        [
+          "Who directed the work",
+          "Engineer_B_Direction_And_Control"
+        ],
+        [
+          "Responsibility for the finished documents",
+          "Engineer_B_Full_Responsibility_Duty"
+        ]
       ]
     },
     "review": {
       "title": "The extent of review",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer B must check the plans in some detail. The Board clarifies that personal preparation of every element is unnecessary.",
       "grounds": "The earlier Case 86-2 involved a chief engineer who could not review designs in detail. Its discussion raised doubts about delegated work.",
       "warrant": "Requiring personal performance of every drafting task would preclude ordinary delegation. Substantive checking preserves accountability for the design.",
@@ -90,13 +120,26 @@
         "Engineer_B_Detailed_Review_Duty"
       ],
       "analyses": [
-        "DP3",
-        "DP4"
+        "DP3"
+      ],
+      "qualifier": "The same standard of review applies to both engineers. The facts describe no individual checks.",
+      "evidence": [
+        "Were we to decide BER Case 86-2 today, we would conclude that the it was not unethical for the engineer in that instance to seal plans that were not personally prepared by him as long as those plans were checked and reviewed by the engineer in some detail.",
+        "Turning to the circumstances of the two instant questions, based upon our discussion clarifying BER Case 86-2, we believe logic would dictate that in either case it would not be unethical for an engineer to sign and seal the drawings in question as long as those plans were checked and reviewed by the engineer in some detail."
+      ],
+      "related_entities": [
+        [
+          "The earlier decision in 86-2",
+          "BER_Case_86-2"
+        ],
+        [
+          "What the signer must check",
+          "Review_Adequacy_for_Sealed_CADD_Documents"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP5": "How closely the engineers must understand the internal algorithms of the CADD system."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

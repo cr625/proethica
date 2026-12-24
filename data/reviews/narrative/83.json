@@ -2,9 +2,9 @@
   "case_id": "83",
   "ber": "07-6",
   "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
-  "questions_sha256": "e7def999755b30dedfe261a491e230d70b3dfd2b84f23e5c2dcb35ac29b52cef",
+  "questions_sha256": "53e7a21f6a4d03e02fa2da53aa779ac6f9224713dc89ad6c1f4a702ce58238db",
   "conclusion_sha256": "0d7c08814de9c1765fdcdb77e2344f79c82d34c793e6d28f2e5dbd47f8808046",
-  "opening": "A developer asks Engineer A, a principal in an environmental engineering firm, to assess land for a residential condominium next to protected wetlands. A biologist at the firm believes the project could threaten a bird species living there. Federal and state regulators classify the species as threatened.",
+  "opening": "A developer asks Engineer A, a principal in an environmental engineering firm, to assess land for a residential condominium next to protected wetlands. A biologist at the firm believes the project could threaten a bird species living there. Federal and state regulators classify the species as threatened. The opinion distinguishes that classification from endangered status.",
   "participants": [
     [
       "Engineer A",
@@ -43,7 +43,7 @@
   "arguments": {
     "risk": {
       "title": "Relevance of the possible threat",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to omit the biologist’s assessment from the written report.",
       "grounds": "An environmental engineer had the assessment of an apparently qualified biologist concerning a species classified as threatened in adjacent wetlands.",
       "warrant": "A credible risk to the species could affect the authority’s decision. The possibility that further study might help does not remove the relevance of the existing assessment.",
@@ -54,14 +54,31 @@
         "Engineer_A_Report_Inclusion_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP3"
+        "DP1"
       ],
-      "note": "The Board distinguishes the biologist’s assessment from speculation about a bridge failure in Case 97-13."
+      "evidence": [
+        "During the firm’s analysis, one of the engineering firm’s biologists reports to Engineer A that in his opinion, the condominium project could threaten a bird species that inhabits the adjacent protected wetlands area.",
+        "While further study may be warranted, it appears that the facts are relatively unambiguous and obvious.",
+        "It was unethical for Engineer A to not include the information about the threat to the bird species in a written report that will be submitted to a public authority that is considering the developer’s proposal. Engineer A should have included it in the written report and advised the client of its inclusion."
+      ],
+      "related_entities": [
+        [
+          "The basis for A’s assessment",
+          "Engineer_A_Technical_Competence"
+        ],
+        [
+          "The possible effect on the species",
+          "Condominium_Wetlands_Species_Risk"
+        ]
+      ],
+      "reservation": {
+        "passage": "Further, unlike BER Case No. 97-13, there is nothing in the facts that the conclusions reached are based upon surmise or speculation.",
+        "text": "In 97-13 a visual observation left the cause of a wall failure uncertain. Here A had an assessment from a biologist at the firm."
+      }
     },
     "confidentiality": {
       "title": "Confidentiality in this case",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board found no basis for withholding the assessment on grounds of client confidentiality.",
       "grounds": "The information came from the firm’s analysis. The developer apparently learned of the concern from Engineer A and made no effort to treat it as confidential.",
       "warrant": "The facts gave the engineer no reason to treat the finding as protected information about the client’s business or technical processes.",
@@ -73,11 +90,25 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "Engineers shall not disclose, without consent, confidential information concerning the business affairs or technical processes of any present or former client or employer, or public body on which they serve.",
+        "There does not appear to be any affirmative action on the part of the client to treat the information as confidential, since it appears that the client was not even aware of the situation prior to it being brought to the client’s attention and the client never directly requested that Engineer A maintain it as confidential."
+      ],
+      "related_entities": [
+        [
+          "What the client knew and requested",
+          "Absent_Confidential_Treatment"
+        ],
+        [
+          "Why the source of the information matters",
+          "BER_Case_No._89-7"
+        ]
       ]
     },
     "client": {
       "title": "Notice to the developer",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should have told the developer that the report would include the concern.",
       "grounds": "The developer heard about the risk orally. The written report was intended for a separate audience.",
       "warrant": "Knowing about a possible threat leaves open whether the public authority will receive the same information. Notice of inclusion makes the scope of disclosure clear to the client.",
@@ -89,11 +120,24 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "In subsequent discussions with the developer client, Engineer A verbally mentions the concern, but Engineer A does not include the information in a written report that will be submitted to a public authority that is considering the developer’s proposal.",
+        "Engineer A, therefore, had an obligation to include it in the written report and advise the client of its inclusion."
+      ],
+      "related_entities": [
+        [
+          "What A told the developer",
+          "Verbal_Concern_Disclosure"
+        ],
+        [
+          "Notice about the contents of the report",
+          "Transparency_in_Client_Disclosure"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How Engineer A should respond if the developer were to ask for omission of the finding."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

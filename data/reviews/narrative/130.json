@@ -2,7 +2,7 @@
   "case_id": "130",
   "ber": "20-1",
   "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
-  "questions_sha256": "4a40646b5c5a0d55ade99481c3c3956c5c784b5fa8a5f3792f6da68f35a2da23",
+  "questions_sha256": "15a3539faa07b7ba7a709c275a5125d288c1e5ceea8bb8867e2574fc43dfe307",
   "conclusion_sha256": "6c40e9e49164e66cb8c25db3791c47ae7d4876efacfacf7026ba8de99fd67b23",
   "opening": "Engineer Intern A plans to move from State Y to State X. XYZ Consultants seeks an engineer with at least four years of experience and requires a State X PE license at hiring or within 90 days. The applicant has five years of experience and has twice failed the PE exam.",
   "participants": [
@@ -32,26 +32,46 @@
   "arguments": {
     "ethics": {
       "title": "Disclosure of exam history",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no ethical violation in omitting the two earlier failures when XYZ did not ask.",
       "grounds": "XYZ knew the applicant had yet to pass the exam. The Board found the education and experience acceptable and saw no evidence of deception.",
-      "warrant": "Truthfulness requires disclosure of material facts. In these circumstances the omission left the employer aware of the qualification still to be earned.",
-      "backing": "The Board weighs the duties in II.3.a, II.5.a and III.3.a against privacy and distinguishes an omission from misrepresenting qualifications.",
+      "warrant": "An applicant must disclose material facts. XYZ knew that passing the exam still stood between A and licensure. The Board found that the two earlier results did not make A’s account misleading.",
+      "backing": "The Board weighs privacy against the duties of objectivity and candor in II.3.a and III.3.a. It distinguishes the license revocation in Case 03-6 from A’s exam history.",
       "reference": "provisions",
       "duty": [
-        "Privacy of exam history",
-        "Privacy_over_Exam_History"
+        "Truthful statements about qualifications",
+        "Engineer_Intern_A_Objectivity_Duty"
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Was it ethical for Engineer Intern A not to have mentioned at the interview his two previous failures at passing the PE exam if he was not asked that question by XYZ Consultants?",
+        "However, the right to privacy (i.e., nondisclosure) must be balanced by an engineer’s corresponding obligation to be “objective and truthful in professional reports, statements, or testimony” and to “avoid the use of statements containing a material misrepresentation of fact or omitting a material fact.”",
+        "The Board is of the view that the facts of this case are finely nuanced, but tip toward the situation identified in Case 97-11. That is, it would have been prudent for Engineer Intern A to have been forthcoming about the past exam failures, but in this case, disclosure arguably was not ethically required. XYZ Consultants offered the position to Engineer Intern A knowing he had not yet passed the PE exam. In fact, of the three requirements for professional licensing (examination, education, and experience), Engineer Intern A’s education and experience qualifications are quite acceptable. The facts do not suggest any deception on behalf of Engineer Intern A, but rather an appropriate, planned, confident path toward satisfying the job requirement, namely, PE licensure within 90 days of the date of hire. Most likely Engineer Intern A felt that passage of the PE exam on the third attempt was imminent.",
+        "It was imprudent but not unethical for Engineer Intern A not to have mentioned at the interview his two previous failures to pass the PE exam, as the question was not asked by XYZ Consultants. More specifically, Engineer Intern A’s failure to disclose the two previous exam failures seriously undermined his trust relationship with XYZ Consultants."
+      ],
+      "related_entities": [
+        [
+          "Privacy in the Board’s analysis",
+          "Privacy_in_Exam_Failure_Nondisclosure"
+        ],
+        [
+          "Finding on deception",
+          "No_Deception_Finding_for_Intern_A"
+        ],
+        [
+          "What XYZ did not know",
+          "Undisclosed_Exam_Attempts_at_Interview"
+        ]
       ]
     },
     "trust": {
       "title": "Prudence and trust",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board considered the omission imprudent and found that it seriously undermined trust with XYZ.",
-      "grounds": "Another failure placed the 90-day requirement in doubt. XYZ had hired Engineer Intern A without knowing about the first two attempts.",
-      "warrant": "An employer that accepts a known risk has less reason to question the employee’s candor when the risk materializes.",
+      "grounds": "XYZ hired A without knowing about the first two failures. After the third, A needed more experience and new references before another attempt.",
+      "warrant": "If XYZ had hired A knowing about the earlier failures, the third result would have raised less doubt about A’s candor.",
       "backing": "The Board draws on the distinction in Case 97-11 between prudent disclosure and a categorical duty to disclose.",
       "reference": "precedents",
       "duty": [
@@ -59,11 +79,33 @@
         "Honesty_in_Hiring_Disclosures"
       ],
       "analyses": [],
-      "qualifier": "The Board acknowledges that disclosing the earlier failures could also have cost the applicant the offer."
+      "qualifier": "The Board described a risk to A’s position. The opinion gives no employment outcome.",
+      "evidence": [
+        "The Board is of the view that the facts of this case are finely nuanced, but tip toward the situation identified in Case 97-11. That is, it would have been prudent for Engineer Intern A to have been forthcoming about the past exam failures, but in this case, disclosure arguably was not ethically required. XYZ Consultants offered the position to Engineer Intern A knowing he had not yet passed the PE exam. In fact, of the three requirements for professional licensing (examination, education, and experience), Engineer Intern A’s education and experience qualifications are quite acceptable. The facts do not suggest any deception on behalf of Engineer Intern A, but rather an appropriate, planned, confident path toward satisfying the job requirement, namely, PE licensure within 90 days of the date of hire. Most likely Engineer Intern A felt that passage of the PE exam on the third attempt was imminent.",
+        "However, failure to disclose does come with a downside. The “prudent” part of disclosure is revealed in Engineer Intern A’s very shaky position with the firm, given failure to pass the PE exam and achieve licensure, as per the job requirement. Had Engineer Intern A disclosed two previous failures to pass the exam, there was some risk XYZ Consultants would not have offered employment in the first place. But if XYZ Consultants chose to offer employment with full knowledge of previous past exam failures, Engineer Intern A would likely be in a much stronger position, both professionally and relationally, with the employer at a time when the consequences of losing employment were significantly amplified.",
+        "It was imprudent but not unethical for Engineer Intern A not to have mentioned at the interview his two previous failures to pass the PE exam, as the question was not asked by XYZ Consultants. More specifically, Engineer Intern A’s failure to disclose the two previous exam failures seriously undermined his trust relationship with XYZ Consultants."
+      ],
+      "related_entities": [
+        [
+          "The 90-day deadline",
+          "90_Day_PE_Deadline_Window"
+        ],
+        [
+          "The risk to A’s position",
+          "Shaky_Employment_Position_of_Intern_A"
+        ],
+        [
+          "The analogy to Case 97-11",
+          "BER_Case_97-11"
+        ]
+      ],
+      "reservation": {
+        "passage": "Had Engineer Intern A disclosed two previous failures to pass the exam, there was some risk XYZ Consultants would not have offered employment in the first place.",
+        "text": "Earlier disclosure might have cost A the offer. The Board still considered disclosure prudent."
+      }
     }
   },
-  "open_issues": {
-    "DP1": "How soon Engineer Intern A had to report the third result after learning it."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

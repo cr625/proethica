@@ -2,7 +2,7 @@
   "case_id": "124",
   "ber": "65-9",
   "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
-  "questions_sha256": "4eff857075c57fabea6962c5f6b97828c53827fbf6876b583954ada4d1051938",
+  "questions_sha256": "917432d2ad3111ea39e0778e9ad55638a83e5494a3814dcdaaa0c8b5aed53a0c",
   "conclusion_sha256": "298e8c6a73a2d859f6bbdbb24bd2fd8f6f8cc1053f08d01d65b40aea3b2fd0f0",
   "opening": "The state highway department favors route B for an interstate bypass. A city official publicly objects, citing possible harm to the water supply and plans for recreation at a lake. A consulting engineer whose firm worked on the connecting highway disagrees with the department’s estimates.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "comment": {
       "title": "Criticism and an alternative",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it ethical for the consultant to criticize the proposed routes publicly and suggest route D.",
       "grounds": "The firm had worked on the connecting highway. The letter was constructive, and the Board found no indication of client advocacy or personal gain.",
       "warrant": "Informed, fair criticism can help the public evaluate a project affecting daily life. The prior work gave the Board reason to infer adequate knowledge.",
@@ -50,11 +50,29 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board leaves the merits of route D to the appropriate public authority."
+      "evidence": [
+        "His letter stated disagreement with the cost estimates of the highway department and pointed out alleged disadvantages of the proposed route. The letter then suggested a fourth route (\"D\") which, it was claimed, would be superior to those previously suggested.",
+        "We find no violation of any of these restrictions in the facts presented. There is no indication that the consulting engineer was representing any client or that he was using his criticism as a means to advance his own personal interests. Inasmuch as the consulting engineer's firm had participated in the design of a related portion of the highway system it is reasonable to assume that he did have adequate professional knowledge of the facts. Nor is there any ground to indicate or imply that the criticism was malicious or unfair in any respect.",
+        "Under the facts and circumstances of the case, it is ethical for an engineer to publicly express criticism of proposed highway routes prepared by engineers of the state highway department, and to propose an alternative route."
+      ],
+      "related_entities": [
+        [
+          "The basis for inferring knowledge",
+          "Adequate_Knowledge_From_Related_Design"
+        ],
+        [
+          "What the record shows about private interests",
+          "No_Private_Interest_Behind_Letter"
+        ]
+      ],
+      "reservation": {
+        "passage": "This is not to say that the alternate route proposed by the consulting engineer was in fact superior to those suggested by the engineers of the highway department. This is a question for determination by appropriate public authority.",
+        "text": "The Board approved the consultant’s participation in the debate. It left selection of the route to the public authority."
+      }
     },
     "cost": {
       "title": "Disagreement over estimates",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The disagreement about costs in itself raised no ethical objection.",
       "grounds": "The consultant challenged the department’s estimates in measured terms. The Board found no evidence of unfairness or malice.",
       "warrant": "Qualified engineers can draw different conclusions from the same facts. Disputing an estimate alone gives no reason to infer an attack on a colleague.",
@@ -66,12 +84,25 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "The letter of the consulting engineer as published in the daily press was temperate in tone and language and was written in constructive terms.",
+        "The fact that the consulting engineer's letter disagreed with the cost estimates of the highway department engineers is, in and of itself not objectionable from an ethical standpoint.",
+        "There may also be honest differences of opinion among equally qualified engineers on the interpretation of the known physical facts."
+      ],
+      "related_entities": [
+        [
+          "Where the engineers differed",
+          "By-Pass_Route_Cost_Estimate_Disagreement"
+        ],
+        [
+          "The comparison with 63-9",
+          "Case_63-9"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether the letter had to describe the firm’s earlier work.",
-    "DP3": "Whether the consultant should have contacted the department privately first."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

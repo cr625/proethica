@@ -2,7 +2,7 @@
   "case_id": "129",
   "ber": "19-3",
   "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
-  "questions_sha256": "269d37d30f19570271150249b6ccb52b5ceaae52633dad57407f554e054685e8",
+  "questions_sha256": "615b43a63823fd6aef464116d1954e322e85dd33541069fcf5242b84396b777a",
   "conclusion_sha256": "92451735a391e3f674d3c2cb0f795cd3dc7689d50ec4529c230443c3837bcdc3",
   "opening": "Attorney X asks Engineer A to investigate a pressure vessel explosion for a boiler manufacturer facing a personal injury claim. The defense may also need expert testimony. Engineer A, a mechanical engineer and forensic expert, volunteers as chair of a society committee on boiler standards and safety.",
   "participants": [
@@ -47,7 +47,7 @@
   "arguments": {
     "independence": {
       "title": "Independent expert opinion",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board saw no clear or apparent conflict on these facts.",
       "grounds": "Engineer A volunteers to develop objective standards and would give a private opinion based on mechanical and safety engineering expertise.",
       "warrant": "Experience setting standards can inform an expert opinion while leaving the engineer free to reach an independent judgment.",
@@ -60,13 +60,31 @@
       "analyses": [
         "DP3"
       ],
-      "qualifier": "The Board assumes independent judgment and no additional business or professional relationship or history that changes the assessment."
+      "evidence": [
+        "In the present case, Engineer A is serving as a volunteer to a technical society standards-setting committee to develop fact-based objective technical codes and standards for the benefit of the public.",
+        "While Engineer A’s opinion may be informed somewhat by his experience in working with safety codes and standards, presumably Engineer A will exercise independent judgment and discretion in rendering his opinion.",
+        "While there may be the potential for an organizational conflict of interest between Engineer A‘s role on behalf of the technical society and another professional or technical society (the facts do not suggest this type of conflict), Engineer A’s role as a private forensic engineering expert should not present any clear or apparent conflict of interest."
+      ],
+      "related_entities": [
+        [
+          "What the Board assumes about A’s judgment",
+          "Engineer_A_Independent_Judgment"
+        ],
+        [
+          "The ability to evaluate the engineering evidence",
+          "Engineer_A_Independent_Judgment_Capability"
+        ]
+      ],
+      "reservation": {
+        "passage": "Unless there is some other direct business or professional relationship or history that Engineer A may have had that is not revealed under the facts, there does not appear to be any conflict.",
+        "text": "A further business or professional relationship or history could change the assessment. The facts identify none."
+      }
     },
     "disclose": {
       "title": "Disclosure to defense counsel",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must fully disclose the chairmanship and tell Attorney X about Engineer B’s subcommittee membership.",
-      "grounds": "Attorney X is considering an expert who chairs a committee on which the opposing expert has a role.",
+      "grounds": "A chairs the society committee. B, the expert for the plaintiff, belongs to one of its technical subcommittees.",
       "warrant": "Counsel needs both parts of the relationship to assess how it might bear on professional judgment.",
       "backing": "Section II.4.a addresses known and potential conflicts, including appearances.",
       "reference": "provisions",
@@ -75,14 +93,27 @@
         "Engineer_A_Committee_Relationship_Disclosure_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2"
+        "DP1"
       ],
-      "note": "The opinion names Attorney X and leaves disclosure to opposing counsel unaddressed."
+      "note": "The Board directs A to inform Attorney X, the defense attorney who requested the investigation.",
+      "evidence": [
+        "Engineer A learns that the forensic engineering expert for the plaintiff, Engineer B, is a member of one of the technical subcommittees within the boiler code standards and safety committee that Engineer A chairs.",
+        "First, Engineer A has an obligation to (1) fully disclose to Attorney X his role as the chairman of the boiler code standards and safety committee within an engineering society and (2) advise Attorney X that Engineer B serves as a member of one of the technical subcommittees within the boiler code standards and safety committee."
+      ],
+      "related_entities": [
+        [
+          "B’s subcommittee membership",
+          "Engineer_B_Subcommittee_Member"
+        ],
+        [
+          "Why both roles matter",
+          "Disclosure_of_Committee_Role"
+        ]
+      ]
     },
     "respect": {
       "title": "Professional respect",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must respect Engineer B in the subcommittee role.",
       "grounds": "The opposing expert also participates in technical work under the committee chair.",
       "warrant": "Differences in litigation give the chair no basis for discounting a colleague’s standing in standards work.",
@@ -94,25 +125,43 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Engineer A learns that the forensic engineering expert for the plaintiff, Engineer B, is a member of one of the technical subcommittees within the boiler code standards and safety committee that Engineer A chairs.",
+        "In addition, Engineer A also has an obligation to be respectful of Engineer B in his role as a member of one of the technical subcommittees within the boiler code standards and safety committee and also not engage in any written or verbal exchanges with Engineer B regarding the pending litigation without direction from legal counsel."
+      ],
+      "related_entities": [
+        [
+          "Respect for a colleague on the subcommittee",
+          "Respect_for_Engineer_B"
+        ]
       ]
     },
     "contact": {
       "title": "Limits on discussing the suit",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must avoid written and verbal exchanges with Engineer B about the pending suit without direction from legal counsel.",
       "grounds": "Committee work gives the experts a professional connection outside the litigation.",
       "warrant": "An ordinary channel for technical collaboration does not authorize contact about the parties’ dispute.",
-      "backing": "The Board’s direction on contact follows its distinction between society work and private testimony, for which II.3.a requires objectivity.",
+      "backing": "The Board expressly limits exchanges about the pending litigation. It gives no general instruction to stop committee work.",
       "reference": "provisions",
       "duty": [
         "Limits on litigation exchanges",
         "Engineer_A_Litigation_Exchange_Bar"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "Engineer A has an obligation to be respectful of Engineer B in his role as a member of one of the technical subcommittees within the boiler code standards and safety committee and also not engage in any written or verbal exchanges with Engineer B regarding the pending litigation without direction from legal counsel."
+      ],
+      "related_entities": [
+        [
+          "The scope of counsel’s direction",
+          "Litigation_Communication_Avoidance"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP5": "Whether Engineer A should withdraw from a committee matter related to the suit."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

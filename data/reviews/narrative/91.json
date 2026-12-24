@@ -2,7 +2,7 @@
   "case_id": "91",
   "ber": "98-2",
   "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
-  "questions_sha256": "4c97548f030eccaef0a1bcfa805f0e95b9dab422360920b9221069b22d099174",
+  "questions_sha256": "f8538d82184832e473f63639f1de2239513787e2f21e0cf0eaf2d28a6c580d75",
   "conclusion_sha256": "4558406c0a3f0f2c635f8eac363456eb1b6badbd01e9331371218107480051fc",
   "opening": "Engineer A is an international member of NSPE and a legally recognized engineer in the home country. Engineer A provides consulting, engineering and construction services to national and local governments abroad.",
   "participants": [
@@ -37,7 +37,7 @@
   "arguments": {
     "payment": {
       "title": "Cash or property offered for work",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that providing cash or property to foreign public officials to obtain or retain business would be unethical.",
       "grounds": "The stated purpose of the payment is to secure the officials’ business.",
       "warrant": "A payment intended to secure work falls within the prohibition on using something of value to influence an award regardless of the form of payment or its tax treatment.",
@@ -49,11 +49,26 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Would it be ethical for Engineer A, an NSPE International Member governed by the laws of his home country and the local practices, to provide cash payments or in-kind property to public officials in foreign countries in order to obtain and retain business from those public officials?",
+        "They shall not offer any gift or other valuable consideration in order to secure work.",
+        "It would not be ethical for Engineer A to provide cash payments or in-kind property to public officials in foreign countries in order to obtain and retain business from those public officials."
+      ],
+      "related_entities": [
+        [
+          "The prohibited exchange",
+          "Engineer_A_Compensation_Payment_Prohibition"
+        ],
+        [
+          "What home country law permits",
+          "Home_Country_Payment_Permissibility"
+        ]
       ]
     },
     "membership": {
       "title": "The same standard for international members",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board applied the same ethical standard to Engineer A as to other NSPE members.",
       "grounds": "Engineer A voluntarily joined NSPE while practicing under a different legal system. The Board acknowledges a possible competitive disadvantage.",
       "warrant": "Allowing local practice to determine the duties of each member could weaken the protections the Code provides for people in the country where the work takes place.",
@@ -64,13 +79,29 @@
         "Ethical_Standards_Universality_for_NSPE_Members"
       ],
       "analyses": [
-        "DP2",
-        "DP4"
-      ]
+        "DP2"
+      ],
+      "evidence": [
+        "Turning to the facts of the present case, it is clear that Engineer A, while not bound by U.S. law, has made a voluntary and conscious decision to be a member of the National Society of Professional Engineers and thereby adhere to the codes and standards of practice of NSPE.",
+        "In closing, while the Board recognizes the reality that Engineer A may be placed at a significant competitive disadvantage in providing services in his home country, as noted before, Engineer A has voluntarily chosen to become a member of NSPE and is bound by the Code."
+      ],
+      "related_entities": [
+        [
+          "A’s decision to join NSPE",
+          "Voluntary_Ethical_Commitment_of_Engineer_A"
+        ],
+        [
+          "The Board’s concern about different standards",
+          "Dual_Standard_Erosion_Risk"
+        ]
+      ],
+      "reservation": {
+        "passage": "In closing, while the Board recognizes the reality that Engineer A may be placed at a significant competitive disadvantage in providing services in his home country, as noted before, Engineer A has voluntarily chosen to become a member of NSPE and is bound by the Code.",
+        "text": "The Board acknowledged a possible competitive disadvantage. It gave no exception for that reason."
+      }
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should reconsider membership in light of the possible competitive disadvantage."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

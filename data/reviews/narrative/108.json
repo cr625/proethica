@@ -2,7 +2,7 @@
   "case_id": "108",
   "ber": "93-8",
   "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
-  "questions_sha256": "e91c6e64f510ded71a172175dde4ca078605460d07f930cf658ffa6ee3a80dc6",
+  "questions_sha256": "820d437087cd47a15ff5f05f44bd874cbda2cd67339520bd03406181d60c669c",
   "conclusion_sha256": "ab3996839ed2cb5e27f331b746dd5b400031e6c8df586b7714df001ec5c33ab1",
   "opening": "When pollution coverage was unavailable in the early 1980s, Engineer A began requiring a broad indemnification clause in every agreement for pollution-related services. It makes the client responsible for damages and legal costs arising from Engineer A’s negligence.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "terms": {
       "title": "An agreement suited to the project",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found continued use of the blanket requirement unethical. Engineer A should accept reasonable liability and tailor the agreement to the project in light of available insurance.",
       "grounds": "The same clause applied to every project even after limited coverage returned to the market.",
       "warrant": "A justification based on the absence of other protection depends on actual availability. A standard clause applied without reassessment cannot account for changes in coverage or the needs of a particular project.",
@@ -43,14 +43,32 @@
         "Engineer_A_Responsibility_Acceptance_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP4"
+        "DP1"
       ],
-      "note": "The reference list labels a provision on credit for engineering work as III.9. The Board quotes and applies the historical indemnification provision in its discussion."
+      "note": "The reference list labels a provision on credit for engineering work as III.9. The Board quotes and applies the historical indemnification provision in its discussion.",
+      "evidence": [
+        "Under the agreement, the client is required to \"indemnify and hold harmless Engineer A for any damages or legal costs (including attorneys fees) arising from Engineer A's negligence in the performance of pollution-related services.\"",
+        "\"III.9. Engineers shall accept responsibility for their professional activities; provided, however, that Engineers may seek indemnification for professional services arising out of their practice for other than gross negligence, where the Engineer's interests cannot otherwise be protected.\"",
+        "It would not be ethical for Engineer A to continue to require a broad indemnification provision in all of his agreements where he provides pollution-related services. Engineer A should tailor the indemnification agreement to accept reasonable liability and consider current availability of professional liability insurance as appropriate to the project."
+      ],
+      "related_entities": [
+        [
+          "What the agreement requires",
+          "Broad_Indemnification_Provision_In_Force"
+        ],
+        [
+          "The exclusion for gross negligence",
+          "Engineer_A_Gross_Negligence_Indemnification_Bar"
+        ],
+        [
+          "Why changed conditions matter",
+          "Code_Practicability_in_Section_III.9_Reading"
+        ]
+      ]
     },
     "protection": {
       "title": "Protection against ordinary negligence",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "When protection is reasonably available and affordable, the Board says Engineer A should obtain it and avoid asking the client to cover ordinary negligence, absent special circumstances.",
       "grounds": "Insurers offered limited coverage at an extra premium. The case gives no price or policy terms for a specific assignment.",
       "warrant": "Availability in the market alone cannot establish whether a policy offers meaningful protection at a cost the engineer can bear.",
@@ -63,11 +81,27 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board expressly declines to treat lack of insurance alone as an ethical breach."
+      "evidence": [
+        "In recent years, the insurance industry has re-entered the pollution insurance market and now provides limited pollution coverage for an additional premium.",
+        "However, we are of the view that where such protection are reasonably available and affordable to the engineer to guard the interests of both the client and the engineer, barring special or additional circumstances, the engineer has an ethical obligation to obtain such protection and not seek indemnification from the client for ordinary negligence."
+      ],
+      "related_entities": [
+        [
+          "What returned to the market",
+          "Limited_Pollution_Insurance_Availability"
+        ],
+        [
+          "What the record leaves open about cost",
+          "Prohibitive_Insurance_Cost_Condition"
+        ]
+      ],
+      "reservation": {
+        "passage": "We are mindful that the cost and scope of professional liability insurance continue to be prohibitive for some practitioners and we are in no way suggesting that the failure to obtain professional liability insurance is in any sense a breach of ethics.",
+        "text": "The Board declined to treat lack of insurance alone as an ethical breach. Cost and the scope of protection depend on the project."
+      }
     }
   },
-  "open_issues": {
-    "DP2": "How Engineer A should explain the financial consequences of the clause to a client."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

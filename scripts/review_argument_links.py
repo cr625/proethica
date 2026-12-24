@@ -71,11 +71,19 @@ def class_evidence(graph, case, links, vocabulary):
         for term in assigned:
             if str(term) in classes:
                 continue
+            # Some roles are defined only in the opinion's ontology. Never
+            # substitute a case definition for a shared class, even a stub.
+            local = ((term, None, None) not in vocabulary
+                     and (term, RDF.type, OWL.Class) in graph
+                     and any(str(v).strip() for v in graph.objects(term, RDFS.label))
+                     and any(isinstance(v, URIRef) for v in graph.objects(term, RDFS.subClassOf)))
+            source = graph if local else vocabulary
             classes[str(term)] = {
-                "labels": sorted(str(v) for v in vocabulary.objects(term, RDFS.label)),
+                **({"source": "case"} if local else {}),
+                "labels": sorted(str(v) for v in source.objects(term, RDFS.label)),
                 "definitions": sorted({str(v) for p in (SKOS.definition, definition, RDFS.comment)
-                                       for v in vocabulary.objects(term, p) if str(v).strip()}),
-                "parents": sorted(str(v) for v in vocabulary.objects(term, RDFS.subClassOf)
+                                       for v in source.objects(term, p) if str(v).strip()}),
+                "parents": sorted(str(v) for v in source.objects(term, RDFS.subClassOf)
                                   if isinstance(v, URIRef)),
             }
         for pred in (SKOS.definition, RDFS.comment):

@@ -2,7 +2,7 @@
   "case_id": "125",
   "ber": "73-9",
   "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
-  "questions_sha256": "fe978be7714d9c3b95b27d6a06109980d72074654313c0ae07ff7110be6b5092",
+  "questions_sha256": "a60adc516fc4110b2e050c70bb44c8f8e4859705e27862eae1cf5d6f81bf9998",
   "conclusion_sha256": "1a8951e54356c6b94498353492d137794aa3694942319a1b50747f2c40ba2b11",
   "opening": "A group of citizens hires Engineer A to study route X, which the state proposes for a new highway through the city. They expect the route to affect them adversely. Engineer A prefers route Y. Engineer B, a partner in the same firm, belongs to the local chapter of the state society.",
   "participants": [
@@ -45,7 +45,7 @@
   "arguments": {
     "request": {
       "title": "The partner’s request",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it ethical for Engineer B to ask for the endorsement.",
       "grounds": "The Board assumed factual support, disclosure of the citizens’ role and payment regardless of the result. It found no indication of special influence.",
       "warrant": "Paid work can serve a civic purpose. Ordinary membership alone gives insufficient reason to treat a request for peer review as an attempt to gain a personal advantage.",
@@ -56,16 +56,36 @@
         "Professional_Integrity_in_Chapter_Endorsement"
       ],
       "analyses": [
-        "DP1",
-        "DP2",
-        "DP4"
+        "DP1"
       ],
-      "rebuttal": "The Board might reach a different result if the partners held influential positions in the chapter or brought pressure to bear.",
-      "note": "Payment regardless of outcome was an assumption. The Board prescribed no fee arrangement."
+      "note": "Payment regardless of outcome was an assumption. The Board prescribed no fee arrangement.",
+      "evidence": [
+        "Engineer B, a partner in the same firm as Engineer A, appears before the local chapter of the state society of which he is a member, explains the circumstances of the project, answers all questions asked of him and asks the chapter to publicly endorse route Y.",
+        "Presumably there would not be any personal advantage in securing chapter endorsement of their position in terms of money under our assumption that the firm is being paid by the local citizens group regardless of the outcome of the controversy.",
+        "It is ethical for a partner of Engineer A to request the local chapter to endorse a project in which he is directly involved."
+      ],
+      "related_entities": [
+        [
+          "The assumption about payment",
+          "Outcome-Independent_Firm_Payment"
+        ],
+        [
+          "What the chapter knew about the client",
+          "Disclosure_of_Retaining_Party"
+        ],
+        [
+          "The limits of ordinary membership",
+          "No_Special_Chapter_Influence_Found"
+        ]
+      ],
+      "reservation": {
+        "passage": "We might be inclined to a different result if it were shown that Engineers A and B had a position of special influence in the chapter other than normal membership, such as holding office or membership on a committee involved in the question, or that they had exerted influence of some sort on the officers or members of the chapter. There is no such indication in the facts before us.",
+        "text": "The Board might have reached a different result if either partner had exercised pressure or held a position of special influence concerning the project."
+      }
     },
     "chapter": {
       "title": "The chapter’s own judgment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Chapter members may take a public position on this controversy.",
       "grounds": "A fellow member requested support for a route on behalf of clients whose interest was known to the chapter.",
       "warrant": "Peers can weigh the merits independently despite shared membership. Excluding every issue involving a member would limit the chapter’s civic function.",
@@ -77,11 +97,26 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "qualifier": "The opinion permits a public position and leaves the choice of route to the members. It reports no endorsement.",
+      "evidence": [
+        "As to the second question, it would be highly destructive of a major function of the chapter if the Code were construed to prevent the local membership from expressing an opinion on a matter of local concern of an engineering nature because one or more members were involved on behalf of a particular interest group.",
+        "Rather, it is basic to the professional concept of peer judgment that the other members of the profession would exercise independent judgment without regard to personal relations through membership in a professional organization.",
+        "It is ethical for members of the local chapter to take a public position on a controversial question in which a member of the chapter is involved."
+      ],
+      "related_entities": [
+        [
+          "The chapter’s civic function",
+          "State_Society_Local_Chapter"
+        ],
+        [
+          "The assumption about independent judgment",
+          "Chapter_Independent_Peer_Judgment"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether either partner would have been a better presenter."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

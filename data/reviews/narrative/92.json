@@ -2,7 +2,7 @@
   "case_id": "92",
   "ber": "88-6",
   "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
-  "questions_sha256": "ba844c80bd6cc7908fa92ec5badc31bebaab196a60c53bc4a573f06fdaee3978",
+  "questions_sha256": "e532f26a51740578520d9f19bc958f7aee4e0119a0b49fc07b211cf50dad249a",
   "conclusion_sha256": "6d38bf6aad87dd638798992da6c239d4687ee6a10c2e982fb7c09d7656211053",
   "opening": "Engineer A directs public works and serves as city engineer. She is the only licensed professional engineer in a position of responsibility in city government. Large quantities of vegetable waste enter the sanitary system during canning season, which overlaps with the rainy season.",
   "participants": [
@@ -60,7 +60,7 @@
   "arguments": {
     "employer": {
       "title": "Notice to the employer",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A fulfilled the duty to notify her employer.",
       "grounds": "She identified the capacity problem to her supervisor and spoke with members of the council.",
       "warrant": "These officials represented the municipal employer and could act on her recommendations. That gave the city notice of the risk.",
@@ -70,11 +70,25 @@
         "Reporting to the employer",
         "Engineer_A_Employer_Reporting_Duty"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "During the course of her employment, Engineer A notifies Administrator C of the in adequate capacity of the plant and beds to handle the potential overflow during the rainy season and offers possible solutions.",
+        "Under the facts it appears that Engineer A has fulfilled this specific aspect of her obligation by reporting her concerns to City Administrator C and thereafter to certain members of the city council."
+      ],
+      "related_entities": [
+        [
+          "The initial warning",
+          "Safety_Concern_Notification"
+        ],
+        [
+          "What the internal notice accomplished",
+          "Reporting_To_City_Officials_Only"
+        ]
+      ]
     },
     "authority": {
       "title": "Reporting the loss of engineering authority",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should have reported the decision to bypass her professional authority to the proper authorities.",
       "grounds": "A non-engineer removed the only licensed engineer in a responsible city position from the chain of command for the sanitary system.",
       "warrant": "The reassignment overruled engineering judgment on a matter affecting public safety. Its significance extended beyond an internal staffing decision.",
@@ -86,11 +100,25 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "City Administrator C removes Engineer A from responsibility of the entire sanitary system and the chain of command by a letter instructing Technician B that he is to take responsible charge of the sanitary system and report directly to City Administrator C.",
+        "In addition, we find it troubling that Engineer A would permit her professional integrity to be compromised in the manner herein described. As the legally established city engineer and director of public works, Engineer A allowed her engineering authority to be circumvented and overruled by a non-engineer under circumstances involving the public safety. It is clear that Engineer A had an ethical obligation to report this occurrence to the \"proper authorities\" as stated above."
+      ],
+      "related_entities": [
+        [
+          "The change in reporting responsibility",
+          "Authority_Reassignment"
+        ],
+        [
+          "Why the change mattered to public safety",
+          "Engineering_Authority_Overruled_By_Non-Engineer"
+        ]
       ]
     },
     "withdrawal": {
       "title": "Withdrawal from the project",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board required withdrawal from further project service and found that relinquishing responsibility fell short.",
       "grounds": "Engineer A continued advising Technician B after the formal reassignment.",
       "warrant": "Giving up supervisory authority can leave professional involvement in the same work intact. Continued involvement under these circumstances compromised the engineer’s ability to protect the public.",
@@ -103,11 +131,25 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board acknowledges the risk of losing employment without expressly requiring resignation from the city."
+      "note": "The Board acknowledges the risk of losing employment without expressly requiring resignation from the city.",
+      "evidence": [
+        "Engineer A continues in her capacity as City Engineer/Director of Public Works, assumes no responsibility for the disposal plant and beds, but continues to advise Technician B without the knowledge of City Administrator C.",
+        "In the context of this case, we do not believe that Engineer A's act of reporting her concerns to City Administrator C or certain members of the city council constituted a reporting to the \"proper authorities\" as intended under the Code. Nor do we believe, Engineer A's decision to assume no responsibility for the plant and beds constitutes a \"withdrawal from further service on the project.\""
+      ],
+      "related_entities": [
+        [
+          "The advice A continued giving B",
+          "Covert_Advisory_Continuation"
+        ],
+        [
+          "The limit of a formal reassignment",
+          "Engineer_A_Nominal_Withdrawal"
+        ]
+      ]
     },
     "report": {
       "title": "Reporting beyond city government",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Notice to city officials alone was insufficient. Engineer A needed to report to the proper authorities, most likely the state water pollution control authority.",
       "grounds": "The Board found repeated disregard of the problem within city government. The threatened overflow endangered water quality.",
       "warrant": "Reporting a danger only to officials who will leave it unresolved cannot protect the public when another authority can intervene.",
@@ -120,12 +162,29 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board suggests reporting once Engineer A was reasonably certain the city would take no action and judged the danger probable. It fixes no date."
+      "qualifier": "The Board suggests reporting once Engineer A was reasonably certain the city would take no action and judged the danger probable. It fixes no date.",
+      "evidence": [
+        "It becomes obvious to those involved that if waste water from the ponds containing the domestic waste is not released to the local river, the ponds will over flow the levees and dump all waste into the river.",
+        "It is difficult for us to say exactly at what point Engineer A should have reported her concerns to the \"appropriate authorities.\" However, we would suggest that such reporting should have occurred at such time as Engineer A was reasonably certain that no action would be taken concerning her recommendations either by City Administrator C or the members of the city council and, that in her professional judgment, a probable danger to the public safety and health then existed.",
+        "Engineer A did not fulfill her ethical obligations by informing the City Administrator and certain members of the city council of her concerns."
+      ],
+      "related_entities": [
+        [
+          "When further notice was warranted",
+          "Reasonable_Certainty_Of_City_Inaction"
+        ],
+        [
+          "Loyalty to the municipal employer",
+          "Engineer_A_Faithful_Agent_Duty"
+        ]
+      ],
+      "reservation": {
+        "passage": "While we recognize this sobering fact, we would be ignoring our obligation to the Code and hence to the engineering profession if, in matters of public health and safety, we were to decide otherwise.",
+        "text": "The Board acknowledged the risk of dismissal and still gave public safety priority over loyalty to the employer."
+      }
     }
   },
-  "open_issues": {
-    "DP3": "Whether the content of Engineer A’s private advice to Technician B raised a separate ethical issue.",
-    "DP5": "Whether Technician B personally had to report the threatened overflow to the state."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
