@@ -33,7 +33,7 @@
       "title": "Emphasis on actual experience",
       "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no violation of former Section 3(e). It treated Doe’s account as an emphasis on duties he had performed.",
-      "grounds": "Doe presented a minor managerial function as an important responsibility. He had done that work and could demonstrate some competence in the field of the new job.",
+      "grounds": "Doe presented a minor managerial function as an important responsibility. The Board accepted that he had done this work and could demonstrate some competence. Doe himself believed he could handle more.",
       "warrant": "The Board drew the line at deliberate falsehoods about past employment. In its view, Doe changed the emphasis he gave to genuine experience without inventing a responsibility.",
       "backing": "The Board applied Section 3(e) to applications for employment. It read the provision as protecting employers from entrusting engineering decisions to unqualified applicants. The opinion notes that the section no longer exists.",
       "reference": "provisions",
@@ -58,8 +58,8 @@
           "Doe_Misrepresented_Resume"
         ],
         [
-          "Extent of managerial competence",
-          "John_Doe_Managerial_Competence"
+          "What Doe’s earlier duties established",
+          "John_Doe_Managerial_Experience"
         ],
         [
           "Scope of former Section 3(e)",

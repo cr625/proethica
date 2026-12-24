@@ -1,8 +1,8 @@
 import json
 
-from rdflib import Graph, Namespace, RDF
+from rdflib import Graph, Namespace, OWL, RDF, RDFS, SKOS, Literal
 
-from scripts.review_argument_links import CORE, inventory, joint_actions, review_status
+from scripts.review_argument_links import CORE, class_evidence, inventory, joint_actions, review_status
 
 C = Namespace("http://proethica.org/ontology/case/118#")
 
@@ -45,6 +45,10 @@ def test_claim_alone_cannot_close_case(tmp_path):
         "arguments": {"protest": {"duty": ["Reporting", "Reporting"]}},
         "moments": [{"arguments": ["protest"]}, {"arguments": [], "related_arguments": ["protest"]}],
     }))
+    shared = Graph()
+    shared.add((CORE.Obligation, SKOS.definition, Literal("A requirement to act.")))
+    schema = tmp_path / "proethica-core.ttl"
+    shared.serialize(destination=schema, format="turtle")
     row = inventory(file, tmp_path)
     assert row["paths"] == [[1, "protest"], [2, "protest"]]
     assert review_status(row, None) == "Pending"
@@ -61,8 +65,49 @@ def test_claim_alone_cannot_close_case(tmp_path):
     updated = inventory(file, tmp_path)
     assert review_status(updated, record) == "Recheck"
     record.update(versions=updated["versions"], open=[], actor_review={})
+    assert review_status(updated, record) == "Incomplete"
+    record["class_review"] = "The reporting requirement applies to both firms."
     assert review_status(updated, record) == "Verified"
+    shared.add((CORE.Other, SKOS.definition, Literal("Unrelated class.")))
+    shared.serialize(destination=schema, format="turtle")
+    assert review_status(inventory(file, tmp_path), record) == "Verified"
+    shared.set((CORE.Obligation, SKOS.definition, Literal("Changed meaning.")))
+    shared.serialize(destination=schema, format="turtle")
+    changed = inventory(file, tmp_path)
+    assert changed["versions"]["graph"] == updated["versions"]["graph"]
+    assert review_status(changed, record) == "Recheck"
     assert review_status(updated, dict(record, evidence={})) == "Incomplete"
     graph.remove((C.Reporting, RDF.type, CORE.Obligation))
     graph.serialize(destination=ttl, format="turtle")
     assert review_status(inventory(file, tmp_path), record) == "Open"
+
+
+def test_ambiguous_explanations_are_compared_by_target_and_link_location():
+    graph = Graph()
+    shared = Graph()
+    for name in (C.A, C.B):
+        graph.add((name, RDF.type, OWL.NamedIndividual))
+        graph.add((name, RDF.type, CORE.Obligation))
+    graph.add((C.A, SKOS.definition, Literal("Report honestly.")))
+    graph.add((C.B, RDFS.comment, Literal("Report  honestly.")))
+    links = [["claim", "Honesty", "A"], ["claim", "honesty", "B"], ["other", "Honesty", "A"]]
+    evidence = class_evidence(graph, C, links, shared)
+    assert evidence["undefined"] == [str(CORE.Obligation)]
+    assert evidence["ambiguous_labels"] == [["claim", "honesty", ["A", "B"]]]
+    assert evidence["shared_descriptions"] == [("A", "B")]
+    assert class_evidence(graph, C, links[1:], shared)["ambiguous_labels"] == []
+    assert class_evidence(graph, C, links[::2], shared)["shared_descriptions"] == []
+
+
+def test_review_requires_a_reason_for_repeated_descriptions():
+    row = dict(case="118", versions={}, missing=[], arguments=["claim"], joint_actions=[],
+               class_evidence=dict(types={"A": ["Principle"], "B": ["Obligation"]},
+                                   undefined=[], ambiguous_labels=[], shared_descriptions=[("A", "B")]))
+    record = dict(case="118", versions={}, verified=True, open=[], class_review="Checked the definitions.",
+                  evidence={"claim": "Passage in the discussion."}, relationships="Duty follows from principle.",
+                  judgment="Applies to this actor.", reader="Checked each destination.")
+    assert review_status(row, record) == "Incomplete"
+    record["distinctions"] = "The same passage supports two different uses explained on the pages."
+    assert review_status(row, record) == "Verified"
+    row["class_evidence"]["undefined"] = ["Obligation"]
+    assert review_status(row, record) == "Open"

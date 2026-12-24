@@ -57,7 +57,7 @@
       ],
       "related_entities": [
         [
-          "The buyers’ report",
+          "Inspection report commissioned by the buyers",
           "Engineer_A_Inspection_Report"
         ],
         [
@@ -83,7 +83,7 @@
       "backing": "The Board weighs the principle of openness in II.3 and II.3.a against the prior consent requirement in II.1.c.",
       "reference": "provisions",
       "duty": [
-        "Openness in negotiations",
+        "Candor about the findings",
         "Openness_in_Property_Negotiation_Facts"
       ],
       "analyses": [

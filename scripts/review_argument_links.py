@@ -3,9 +3,10 @@
 import argparse
 import hashlib
 import json
+from collections import defaultdict
 from pathlib import Path
 
-from rdflib import Graph, Namespace, RDF
+from rdflib import Graph, Namespace, OWL, RDF, RDFS, SKOS, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = Namespace("http://proethica.org/ontology/core#")
@@ -43,7 +44,55 @@ def joint_actions(graph, case):
     return rows
 
 
-def inventory(reader_file, ontology_dir):
+def shared_classes(ontology_dir):
+    """Read the same shared vocabulary for every case in this run."""
+    graph = Graph()
+    for name in ("core", "intermediate", "intermediate-extended", "cases"):
+        path = ontology_dir / f"proethica-{name}.ttl"
+        if path.exists():
+            graph.parse(path, format="turtle")
+    return graph
+
+
+def class_evidence(graph, case, links, vocabulary):
+    """Collect class meanings for the reviewer and flag ambiguous explanations."""
+    types = {}
+    classes = {}
+    descriptions = defaultdict(set)
+    labels = defaultdict(set)
+    definition = URIRef("http://purl.obolibrary.org/obo/IAO_0000115")
+    for part, label, fragment in links:
+        labels[part, " ".join(label.casefold().split())].add(fragment)
+        if fragment in types:
+            continue
+        entity = case[fragment]
+        assigned = set(graph.objects(entity, RDF.type)) - {OWL.NamedIndividual}
+        types[fragment] = sorted(map(str, assigned))
+        for term in assigned:
+            if str(term) in classes:
+                continue
+            classes[str(term)] = {
+                "labels": sorted(str(v) for v in vocabulary.objects(term, RDFS.label)),
+                "definitions": sorted({str(v) for p in (SKOS.definition, definition, RDFS.comment)
+                                       for v in vocabulary.objects(term, p) if str(v).strip()}),
+                "parents": sorted(str(v) for v in vocabulary.objects(term, RDFS.subClassOf)
+                                  if isinstance(v, URIRef)),
+            }
+        for pred in (SKOS.definition, RDFS.comment):
+            for value in graph.objects(entity, pred):
+                if str(value).strip():
+                    descriptions[" ".join(str(value).casefold().split())].add(fragment)
+    return {
+        "types": types, "classes": classes,
+        "undefined": sorted(uri for uri, info in classes.items() if not info["definitions"]),
+        "ambiguous_labels": sorted([part, label, sorted(names)] for (part, label), names in labels.items()
+                                   if len(names) > 1),
+        "shared_descriptions": sorted({tuple(sorted(names)) for names in descriptions.values()
+                                       if len(names) > 1}),
+    }
+
+
+def inventory(reader_file, ontology_dir, vocabulary=None):
     reader = reader_file.read_bytes()
     data = json.loads(reader)
     key = reader_file.stem
@@ -64,9 +113,15 @@ def inventory(reader_file, ontology_dir):
         [i, name] for i, decision in enumerate(data["moments"], 1)
         for name in decision["arguments"] + decision.get("related_arguments", [])
     ]
+    if vocabulary is None:
+        vocabulary = shared_classes(ontology_dir)
+    evidence = class_evidence(graph, case, links, vocabulary)
+    definitions = json.dumps(evidence["classes"], sort_keys=True).encode()
     return {
+        "class_evidence": evidence,
         "case": key, "ber": data["ber"],
         "versions": {
+            "classes": hashlib.sha256(definitions).hexdigest(),
             "source": data["source_sha256"],
             "reader": hashlib.sha256(reader).hexdigest(),
             "graph": hashlib.sha256(ttl).hexdigest(),
@@ -92,8 +147,13 @@ def review_status(row, record):
     notes = record.get("evidence", {})
     if set(notes) != set(row["arguments"]):
         return "Incomplete"
-    required = [*notes.values(), record.get("relationships"), record.get("reader"),
+    evidence = row["class_evidence"]
+    if evidence["undefined"] or not all(evidence["types"].values()):
+        return "Open"
+    required = [*notes.values(), record.get("class_review"), record.get("relationships"), record.get("reader"),
                 record.get("judgment")]
+    if evidence["ambiguous_labels"] or evidence["shared_descriptions"]:
+        required.append(record.get("distinctions"))
     for action in row["joint_actions"]:
         if action["outside_linked_duties"] or any(x["no_common_actor"] for x in action["links"]):
             required.append(record.get("actor_review", {}).get(action["action"]))
@@ -117,8 +177,9 @@ def main():
     if not files:
         parser.error("No reviewed opinions found")
     rows = []
+    vocabulary = shared_classes(args.ontology_dir)
     for path in files:
-        row = inventory(path, args.ontology_dir)
+        row = inventory(path, args.ontology_dir, vocabulary)
         note = args.records / path.name if args.records else None
         record = json.loads(note.read_text()) if note and note.exists() else None
         row["status"] = review_status(row, record)

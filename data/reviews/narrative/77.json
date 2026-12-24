@@ -79,10 +79,10 @@
       "claim": "The Board allows use of the title by a person who meets state licensing requirements without an engineering degree.",
       "grounds": "The case identifies employees without engineering degrees and gives no individual account of their registration status.",
       "warrant": "Registration can supply the professional qualification that a reader would infer from the title even when the employee lacks a degree.",
-      "backing": "The Board applies II.5.a in light of state requirements governing use of the title.",
+      "backing": "Section II.5.a addresses misrepresentation of qualifications. The Board observes that states vary in how they regulate engineering titles.",
       "reference": "provisions",
       "duty": [
-        "State requirements for engineering titles",
+        "Applicable state requirements",
         "ENGCO_Title_Licensure_Compliance_Duty"
       ],
       "analyses": [
@@ -93,14 +93,15 @@
       ],
       "related_entities": [
         [
-          "Boundary on use of the title",
+          "When a title requires a license",
           "ENGCO_Engineer_Title_Use_Boundary"
         ],
         [
           "The Board’s discussion of licensing laws",
           "State_Licensing_Act"
         ]
-      ]
+      ],
+      "qualifier": "The opinion identifies no particular state law and gives no individual licensing determination."
     }
   },
   "open_issues": {},

@@ -34,13 +34,13 @@
       "title": "The nature of the appointment",
       "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board saw no ethical bar to appointing a competent consultant on the terms described.",
-      "grounds": "The engineer receives fees or a retainer. The municipality reviews the recommendations through its own procedures.",
+      "grounds": "The principal received a fee or retainer. Municipal authorities could approve or reject the recommendations. The Board contrasted this arrangement with directing the work of a salaried employee.",
       "warrant": "A municipal title alone says little about who directs the work. These arrangements support treating the municipality as a client and allow a small community to obtain professional services.",
       "backing": "In interpreting former section 8(b), the Board contrasts consulting with salaried staff employment under municipal direction.",
       "reference": "provisions",
       "duty": [
-        "Client relationship",
-        "Firm_Principal_Client_Relationship_Duty"
+        "Why the Board treated the municipality as a client",
+        "Designated_Consultant_Municipal_Engineer_Relationship"
       ],
       "analyses": [
         "DP1",
@@ -51,10 +51,6 @@
         "There seems no ethical reason to believe that the engineering consultant cannot act as the \"municipal engineer.\""
       ],
       "related_entities": [
-        [
-          "The consulting relationship",
-          "Designated_Consultant_Municipal_Engineer_Relationship"
-        ],
         [
           "Uncertainty about the statute",
           "Municipal_Engineer_Statute_Intent_Ambiguity"
@@ -87,6 +83,10 @@
         "However, it must be evident that the relationship between the engineer and the municipality must be one of engineer to client (municipality) and not engineer to employer (municipality) for this principle to be valid in accordance with the mandate of Section 8(b)."
       ],
       "related_entities": [
+        [
+          "Advice and project work for the same client",
+          "Consulting_Principal_Dual_Capacity"
+        ],
         [
           "Qualification for the work",
           "Firm_Principal_Qualification_Duty"

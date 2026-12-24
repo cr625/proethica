@@ -61,7 +61,7 @@
           "Council_Proceeding_Despite_Warnings"
         ],
         [
-          "Limit on formal reporting",
+          "Why formal notice might be redundant",
           "Engineer_A_Formal_Report_Limit"
         ],
         [
@@ -79,7 +79,7 @@
       "backing": "Section II.3.a requires objective, truthful reporting. Section II.3.b permits public technical opinions when the speaker knows the facts and has the relevant competence.",
       "reference": "provisions",
       "duty": [
-        "Honesty in reporting",
+        "Engineer A’s duty to report accurately",
         "Engineer_A_Honest_Reporting_Duty"
       ],
       "analyses": [],
@@ -90,11 +90,11 @@
       ],
       "related_entities": [
         [
-          "Command of the facts",
+          "Facts needed for a recommendation",
           "Engineer_A_Fact_Command"
         ],
         [
-          "Honesty in reporting",
+          "The principle of honesty",
           "Honesty_in_Public_Safety_Reporting"
         ]
       ]

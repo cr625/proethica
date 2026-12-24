@@ -51,7 +51,7 @@
       "title": "Official review of private work",
       "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Doe acted unethically when he recommended approval of the plans he had prepared privately. His county employment alone brought that recommendation within former Section 8(b).",
-      "grounds": "Doe designed the subdivision privately and recommended approval in a county role.",
+      "grounds": "The county engineer ordinarily had to submit plans with a recommendation. Doe recommended approval of the same plans he had prepared as a private consultant.",
       "warrant": "An engineer charged with evaluating a submission for the public cannot provide independent scrutiny of that same engineer’s private services.",
       "backing": "Former Section 8(b) barred public participation in matters concerning the engineer’s own private work.",
       "reference": "provisions",
@@ -72,7 +72,7 @@
           "Approval_Recommendation"
         ],
         [
-          "County duty to recommend",
+          "Ordinary duties of the county engineer",
           "John_Doe_Plan_Submission_Duty"
         ]
       ]
