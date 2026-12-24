@@ -2,7 +2,7 @@
   "case_id": "137",
   "ber": "00-5",
   "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
-  "questions_sha256": "7a2a77229c3e20ec12a3ac6ef4169b04f8589dc2c3a27c9c61f15d1c0c15b3f3",
+  "questions_sha256": "b5ccb8096734794a52030a5c70647f232919f56183e612207ab7836928aa72c7",
   "conclusion_sha256": "a0dd8171a5fa1f0848647a4782aafdcf4e45d988d80d80a5c2ba9d10cfef7016",
   "opening": "A bridge inspector tells Engineer A, a local government engineer, that rotten pilings require closing a bridge. Engineer A has signs and barricades installed within an hour. A consulting firm identifies seven pilings for replacement. Engineer A obtains authorization to replace the bridge, but funding still requires agency reviews.",
   "participants": [
@@ -60,7 +60,7 @@
   "arguments": {
     "pressure": {
       "title": "Responding to the petition",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board cautions Engineer A against yielding to pressure in the face of serious danger.",
       "grounds": "The petition drew about 200 signatures. The engineering report identified seven pilings requiring replacement.",
       "warrant": "The inconvenience of a detour supplies no evidence that a damaged bridge can safely carry traffic.",
@@ -72,11 +72,25 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "A rally was held, and a petition with approximately 200 signatures asking that the bridge be reopened to limited traffic was presented to the County Commission. Engineer A explained the extent of the damages and the efforts under way to replace the bridge. The County Commission decided not to reopen the bridge.",
+        "For an engineer to bow to public pressure or employment situations when the engineer believes there are great dangers present would be an abrogation of the engineer’s most fundamental responsibility and obligation."
+      ],
+      "related_entities": [
+        [
+          "Pressure to accept a risk",
+          "Engineer_A_Public_Pressure_Capitulation"
+        ],
+        [
+          "Who considered the petition",
+          "County_Commission"
+        ]
       ]
     },
     "limit": {
       "title": "Immediate enforcement and further contact",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should immediately press the supervisor for strict enforcement of the five-ton limit and contact appropriate authorities if that fails.",
       "grounds": "The bridge moved alarmingly under traffic. A replacement authorization offered no immediate protection.",
       "warrant": "A stated load limit cannot protect travelers unless traffic complies. The engineer’s responsibility continues after reopening.",
@@ -87,14 +101,31 @@
         "Engineer_A_Authority_Notification_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2"
+        "DP1"
       ],
-      "note": "The discussion urges immediate contact with authorities, including county prosecutors. The conclusion starts with the supervisor and lists transportation officials, the licensure board, the public works director, county commissioners and other appropriate officials if enforcement efforts fail."
+      "note": "The discussion urges immediate contact with authorities, including county prosecutors. The conclusion starts with the supervisor and lists transportation officials, the licensure board, the public works director, county commissioners and other appropriate officials if enforcement efforts fail.",
+      "evidence": [
+        "Engineer A observes that traffic is flowing and the movement of the bridge is frightening. Log trucks and tankers cross it on a regular basis. School buses go around it.",
+        "Engineer A should take immediate steps to go to Engineer A’s supervisor to press for strict enforcement of the five-ton limit, and if this is ineffective, contact state and/or federal transportation/highway officials, the state engineering licensure board the director of public works, county commissioners, state officials, and such other authorities as appropriate."
+      ],
+      "related_entities": [
+        [
+          "Traffic after reopening",
+          "Reopened_Bridge_Public_Hazard"
+        ],
+        [
+          "Five-ton restriction",
+          "Reopened_Bridge_5-Ton_Limit"
+        ]
+      ],
+      "reservation": {
+        "passage": "Engineer A should take immediate steps to contact the county governing authority and county prosecutors, state and/or federal transportation/highway officials, the state engineering licensure board, and other authorities.",
+        "text": "The discussion urges immediate contact with authorities, including county prosecutors. The conclusion directs A to start with the supervisor and contact other authorities if that fails."
+      }
     },
     "assessment": {
       "title": "Testing the interim solution",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should assess the two crutch piles and five-ton limit with the consulting firm and report the result to the supervisor.",
       "grounds": "The firm documented the damage before the decision to reopen. No later inspection verified the arrangement.",
       "warrant": "The earlier diagnosis cannot establish the effectiveness of different supports under a proposed load. The supervisor needs a technical assessment of that combination.",
@@ -106,26 +137,60 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Within a few days, a detailed inspection report prepared by a consulting engineering firm, signed and sealed, indicated seven pilings required replacement.",
+        "No follow-up inspection was undertaken.",
+        "Engineer A should also work with the consulting engineering firm to determine if the two crutch pile with five-ton limit design solution would be effective and report this information to his supervisor."
+      ],
+      "related_entities": [
+        [
+          "What the earlier report covered",
+          "Consulting_Firm_Bridge_Inspection_Report"
+        ],
+        [
+          "Absence of a later inspection",
+          "Missing_Follow-Up_Inspection"
+        ],
+        [
+          "Who should work with A",
+          "Consulting_Engineering_Firm"
+        ]
       ]
     },
     "inspector": {
       "title": "Possible unlicensed practice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A should determine whether the inspector’s activities warrant a report to the state board.",
       "grounds": "A nonengineer was selected to examine the bridge. The record gives little detail on the work performed.",
       "warrant": "Assessing whether someone undertook regulated engineering work requires examining the activities themselves.",
       "backing": "Sections II.1.e and III.8.a address unlawful practice and conformity with registration laws.",
       "reference": "provisions",
       "duty": [
-        "Reporting to authorities",
-        "Engineer_A_Authority_Notification_Duty"
+        "The retired inspector and the limits of the evidence",
+        "Retired_Bridge_Inspector"
       ],
       "analyses": [
         "DP4"
       ],
-      "qualifier": "The Board makes no finding of unlicensed practice."
+      "qualifier": "The Board makes no finding of unlicensed practice.",
+      "evidence": [
+        "A non-engineer public works director decided to have a retired bridge inspector, who was not an engineer, examine the bridge,",
+        "In addition, Engineer A should determine whether a basis exists for reporting the activities of the retired bridge inspector to the state board as the unlicensed practice of engineering."
+      ],
+      "related_entities": [
+        [
+          "What the director requested",
+          "Non-Engineer_Reopening_Circumvention"
+        ],
+        [
+          "Who requested the examination",
+          "PublicWorksDirector_1"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

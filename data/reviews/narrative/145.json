@@ -2,7 +2,7 @@
   "case_id": "145",
   "ber": "07-12",
   "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
-  "questions_sha256": "c180fe2ae1ca2ffed7bffb9bfc54451d996f97e9c7b8ae1d95dd77e9c9163562",
+  "questions_sha256": "bcda4dbefbfcacd86cf25ea637cc2744a76944c4bb531f3da5e6a807d0851407",
   "conclusion_sha256": "a25ee05c473df4c6584cb08a4d45df9fae884bf3f70e4c06704df6ed4a568ce1",
   "opening": "Engineer A works on coal bed methane for the U.S. Department of Energy (DOE), consults primarily for companies in the same industry and serves on the State X Environmental Quality Council. The council in State Y holds a hearing on proposed discharge permit rules.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "engagement": {
       "title": "Serving as a witness",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer A to serve as an expert witness in these circumstances.",
       "grounds": "The private engagement concerned the same industry as Engineer A’s DOE responsibilities.",
       "warrant": "The overlap created competing loyalties that disclosure of the sponsor alone could not resolve.",
@@ -58,11 +58,26 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "As an employee of the U.S. Department of Energy, working in the coal bed methane division of the U.S. DOE, Engineer A had a clear conflict of interest that would make it virtually impossible for him to work as a part-time consultant in this same area for private clients—which the facts suggest Engineer A in fact did. To do so would be to breach the basic trust as an honest and faithful agent for his employer.",
+        "Act for each employer or client as faithful agents or trustees.",
+        "It was unethical for Engineer A to serve as a expert witness under the circumstances."
+      ],
+      "related_entities": [
+        [
+          "Overlap between DOE and consulting work",
+          "DOE_Employment_Plus_Private_Consulting"
+        ],
+        [
+          "Duty to DOE",
+          "Engineer_A_Faithful_Agent_Duty"
+        ]
       ]
     },
     "presentation": {
       "title": "The manner of testifying",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the manner of giving testimony unethical.",
       "grounds": "Engineer A displayed a DOE title without explaining the private engagement. The newspaper identified a DOE researcher.",
       "warrant": "Emphasizing official credentials while omitting a relevant private relationship could lead listeners to attribute the testimony to a government agency.",
@@ -73,14 +88,36 @@
         "Engineer_A_Truthful_Testimony_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2"
+        "DP1"
       ],
-      "qualifier": "The Board found the presentation inappropriate whether the title appeared through carelessness or a deliberate attempt to lend credibility."
+      "qualifier": "The Board found the presentation inappropriate whether the title appeared through carelessness or a deliberate attempt to lend credibility.",
+      "evidence": [
+        "Engineer A’s PowerPoint presentation listed his job title with the U.S. DOE.",
+        "However, in either case it was entirely inappropriate since it appears that Engineer A was not testifying in an official capacity on behalf of the U.S. DOE, as was reported in the newspaper.",
+        "Engineers shall be objective and truthful in professional reports, statements, or testimony. They shall include all relevant and pertinent information in such reports, statements, or testimony, which should bear the date indicating when it was current."
+      ],
+      "related_entities": [
+        [
+          "What the slides showed",
+          "Engineer_A_PowerPoint_Presentation"
+        ],
+        [
+          "The undisclosed consulting work",
+          "Withheld_Consulting_Relationship"
+        ],
+        [
+          "Uncertainty about intent",
+          "DOE_Presentation_Intent_Ambiguity"
+        ]
+      ],
+      "reservation": {
+        "passage": "An obvious question to ask is whether Engineer A negligently or intentionally used the presentation with the U.S. DOE representation, since it could be viewed as a careless error or an intentional effort to provide greater credibility to his testimony.",
+        "text": "The Board could not determine intent. Either explanation left the presentation inappropriate."
+      }
     },
     "interests": {
       "title": "Whom the witness represented",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board could not determine whom Engineer A represented.",
       "grounds": "Engineer A claimed to speak personally, yet an industry client had retained the witness and paid for attendance.",
       "warrant": "Payment establishes a financial connection. The unexplained relationship between the payment and the claim of personal testimony leaves the capacity in which the engineer spoke unclear.",
@@ -90,13 +127,29 @@
         "Disclosure at the hearing",
         "Conflict_Disclosure_at_Hearing"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "evidence": [
+        "When asked at the end of his testimony if he was testifying on behalf of the U.S. DOE, Engineer A said, “I am testifying on my own behalf.”",
+        "At the same time, it is not entirely clear from the facts who Engineer A was testifying on behalf. On the one hand, Engineer A suggests that he is testifying on his own behalf, but the facts also indicate that Engineer A’s attendance at the hearing was paid for by a private coal bed methane company.",
+        "Engineers shall issue no statements, criticisms, or arguments on technical matters that are inspired or paid for by interested parties, unless they have prefaced their comments by explicitly identifying the interested parties on whose behalf they are speaking, and by revealing the existence of any interest the engineers may have in the matters."
+      ],
+      "related_entities": [
+        [
+          "Uncertainty about representation",
+          "Engineer_A_Testimonial_Capacity_Ambiguity"
+        ],
+        [
+          "Who retained A",
+          "Coal_Bed_Methane_Company_Client"
+        ],
+        [
+          "The testimony and payment",
+          "Engineer_A_Expert_Witness"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP5": "Whether Engineer A should seek a correction if aware of the newspaper account."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -52,7 +52,7 @@
   "arguments": {
     "records": {
       "title": "Checking the driving records",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer B to contact none of Engineer A’s representatives.",
       "grounds": "The site representatives could address the accuracy of the records that Engineer B questioned.",
       "warrant": "Responsibility for an independent assessment entails checking disputed evidence with people able to verify it. Consultation leaves the interpretation with the reviewing engineer.",
@@ -64,11 +64,26 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "At no time during the development of Engineer B's report did Engineer B talk to any representative of Engineer A, even though Engineer A's on-site representatives were available to testify as to the accuracy of the pile driving records.",
+        "We are inclined to the view that each was independently responsible for the assembly and interpretation of the facts of the pile driving.",
+        "It was unethical for Engineer B to not communicate with any representative of Engineer A about the project."
+      ],
+      "related_entities": [
+        [
+          "Who could check the records",
+          "Engineer_A_On-Site_Representative"
+        ],
+        [
+          "Evidence B questioned",
+          "Pile_Driving_Records"
+        ]
       ]
     },
     "witnesses": {
       "title": "Consulting the construction crew",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B should have contacted the contractor’s supervisor and workers.",
       "grounds": "They were present during construction. Engineer B made no inquiries to test possible explanations for early refusal.",
       "warrant": "Firsthand observations could confirm or undermine a proposed explanation. Leaving those accounts unexplored weakened the factual basis for the report.",
@@ -80,11 +95,25 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "No effort was made by Engineer B to inquire from contractors, workers, or others on the job to verify or refute his theories about why the 19 piles met driving refusal prior to predicted depth.",
+        "However, Engineer B’s failure to inquire from the contractor, workers or others on the job is a failure of fact gathering diligence."
+      ],
+      "related_entities": [
+        [
+          "What B did not investigate",
+          "Engineer_B_Fact_Gathering_Deficiency"
+        ],
+        [
+          "The contractor who brought the claim",
+          "Contractor_Claimant"
+        ]
       ]
     },
     "failure": {
       "title": "Failure of the test equipment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to omit the equipment failure.",
       "grounds": "The independent observer testified that the equipment had failed during testing. Readers of Engineer B’s report had no notice of it.",
       "warrant": "A reviewer needs to know what went wrong during testing to assess the weight of the results.",
@@ -96,11 +125,26 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Additionally, Engineer B did not report that the dynamic test equipment had failed.",
+        "The opportunity for expert engineering review and interpretation of the pile driving test was effectively denied by Engineer B's report.",
+        "Engineers shall be objective and truthful in professional reports, statements, or testimony. They shall include all relevant and pertinent information in such reports, statements, or testimony, which should bear the date indicating when it was current."
+      ],
+      "related_entities": [
+        [
+          "The observer who testified",
+          "Geotechnical_Consultant_Test_Observer"
+        ],
+        [
+          "Conditions during testing",
+          "Flawed_Test_Pile_Conditions"
+        ]
       ]
     },
     "refusal": {
       "title": "Evidence from the 19 piles",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer B had to report the recorded refusal and could explain reasons for discounting the records.",
       "grounds": "The depth calculation suggested inadequate resistance. The driving records indicated refusal and could support a substantially higher strength estimate using wave equation calculations.",
       "warrant": "Readers cannot evaluate competing interpretations if the report includes only evidence favoring one of them. That omission could mislead the municipality.",
@@ -113,9 +157,28 @@
       "analyses": [
         "DP4"
       ],
-      "note": "The Board leaves the actual strength of the piles and Engineer B’s motive unresolved."
+      "note": "The Board leaves the actual strength of the piles and Engineer B’s motive unresolved.",
+      "evidence": [
+        "Further, by excluding the pile driving records, Engineer B has denied himself the opportunity to present a rational for discounting their value, and thereby to serve his client.",
+        "It was unethical for Engineer B to issue his report without mentioning that the 19 piles questioned had, according to the driving records, met refusal."
+      ],
+      "related_entities": [
+        [
+          "Evidence in the driving records",
+          "Pile_Driving_Records"
+        ],
+        [
+          "A competing strength estimate",
+          "Accepted_Wave_Equation_Calculations"
+        ]
+      ],
+      "reservation": {
+        "passage": "It is not evident from the facts of the case that Engineer B's selective use of technical fact was inspired by the adversarial circumstance, nor does it matter.",
+        "text": "The omissions were material whether or not the dispute influenced B. The Board did not decide the actual capacity of the piles."
+      }
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

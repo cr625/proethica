@@ -2,7 +2,7 @@
   "case_id": "79",
   "ber": "98-5",
   "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
-  "questions_sha256": "e64d001b0941093c5c3ac534bb692330f469cf3a497e21291d36197c75a290b5",
+  "questions_sha256": "4158e0311d3720f3195f86e9ce7e6e239fe22c54b1bcb33db1b375bacce45df8",
   "conclusion_sha256": "5b01cfc454f6612d3c7f9beabe38262f9a60962f1238e677ef456d34e2070c36",
   "opening": "Engineer A directs a city building department. Budget cuts and stricter code requirements have left the department short of qualified inspectors. The city wants to control costs and collect inspection fees while the new requirements offer greater protection to the public.",
   "participants": [
@@ -46,9 +46,9 @@
   "arguments": {
     "approval": {
       "title": "Signing final reports",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to sign inadequate inspection reports.",
-      "grounds": "Engineer A has to approve final reports and believes the workload precludes adequate inspections.",
+      "grounds": "A must sign off on all final reports. A believes even a conscientious official cannot adequately perform 60 inspections in one day under the stricter requirements.",
       "warrant": "Responsibility for signing reports requires judging their adequacy. Staffing pressures cannot make an inadequate report acceptable.",
       "backing": "Section II.1.b limits approval to engineering documents that conform to applicable standards.",
       "reference": "provisions",
@@ -58,11 +58,30 @@
       ],
       "analyses": [
         "DP2"
-      ]
+      ],
+      "evidence": [
+        "Each code official member of Engineer A’s staff is often required to make as many as 60 code inspections per day.",
+        "Engineers shall approve only those engineering documents that are in conformity with applicable standards.",
+        "Additionally, it was not ethical for Engineer A to sign inadequate inspection reports."
+      ],
+      "related_entities": [
+        [
+          "What A believed about inspection quality",
+          "Engineer_A_Inspection_Inadequacy_Belief"
+        ],
+        [
+          "Staffing limits",
+          "Building_Department_Inspection_Shortage"
+        ]
+      ],
+      "reservation": {
+        "passage": "Engineer A is required to sign off on all final inspection reports.",
+        "text": "The Board states the limit on approval. The facts identify no specific inadequate report signed by A."
+      }
     },
     "exception": {
       "title": "Supporting the proposed ordinance",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s agreement to the chairman’s proposal unethical.",
       "grounds": "The new requirements better protected the public. The chairman sought exceptions for selected buildings while offering to authorize more staff.",
       "warrant": "More inspectors could improve enforcement, yet an exception could expose people in those buildings to preventable harm. The arrangement also risks the appearance of sacrificing safety for political gain.",
@@ -74,11 +93,26 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "In this connection, the chairman seeks Engineer A’s concurrence on a city ordinance that would permit certain specified buildings under construction to be “grandfathered” under the older existing enforcement requirements and not the newer, more rigid requirements now in effect.",
+        "On the other hand, Engineer A’s decision to permit developers to avoid compliance with the newer, updated building code enforcement requirements might potentially cause a real danger to the public health and safety if the a new facility causes harm to the public because of its failure to comply with the more updated code requirements. In addition, agreeing to the chairman’s arrangement has the appearance of compromising the public health and safety for political gain.",
+        "It was not ethical for Engineer A to agree to concur with the chairman’s proposal under the facts."
+      ],
+      "related_entities": [
+        [
+          "Protection under the new code",
+          "Newer_Rigid_Code_Requirements_In_Effect"
+        ],
+        [
+          "Appearance of political gain",
+          "Chairman_Arrangement_Impropriety_Appearance"
+        ]
       ]
     },
     "warning": {
       "title": "Advice about the two risks",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should have warned the chairman about both risks and pressed for corrective action.",
       "grounds": "The staffing shortage threatened inspection quality. The proposed exception would weaken protection for selected buildings.",
       "warrant": "An official considering short-term economic benefits needs to understand how inconsistent enforcement could harm residents, businesses and the city over time.",
@@ -93,14 +127,21 @@
       ],
       "related_entities": [
         [
-          "Duty to insist on corrective action",
+          "Corrective action to press for",
           "Engineer_A_Corrective_Insistence_Duty"
+        ],
+        [
+          "Who could act on the warning",
+          "Chairman_City_Council_Official"
         ]
+      ],
+      "evidence": [
+        "Engineers shall advise their clients or employers when they believe a project will not be successful.",
+        "Engineer A should insist that the public will be seriously damaged in either case and that if the integrity of the building code enforcement process is undermined for short-term gain, the city, its citizens, and its businesses will be harmed in the long term."
       ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether the chairman should have considered the hiring authorization separately from the proposed ordinance."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "84",
   "ber": "89-7",
   "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
-  "questions_sha256": "e7043a145c79eb57c9f608edcfc08b1219cc44f185e9ebb1fb8f54f13141458e",
+  "questions_sha256": "9c649bf1f5d2bce99bd4471cf677152d7936b003e92fc3dba456071ae4fde05f",
   "conclusion_sha256": "9faa470d8bca0fa0b7bfa51ff8011342691dc2b0de68c7b3d9f0bf935ca6bcf9",
   "opening": "A client planning to sell an occupied, 60-year-old apartment building hires Engineer A to investigate its structural integrity. The agreement requires a confidential structural report. The client plans to sell the building as is, without repairs.",
   "participants": [
@@ -37,9 +37,9 @@
   "arguments": {
     "report": {
       "title": "Notice to public authorities",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer A to leave the appropriate public authorities uninformed.",
-      "grounds": "The building was occupied. The client disclosed the violations and planned no repairs before sale. Engineer A recognized the danger.",
+      "grounds": "The seller disclosed violations in two systems outside the structural investigation. A warned the seller that occupants could be hurt. The seller planned no repairs before the sale.",
       "warrant": "A sound structure says little about the safety of the electrical and mechanical systems. Warning a seller who plans no repairs leaves occupants exposed to a risk that public authorities could address.",
       "backing": "Canon I.1 gives public safety priority. Section II.1.a requires notice to appropriate authorities when an engineer’s judgment is overruled under dangerous conditions.",
       "reference": "provisions",
@@ -48,19 +48,27 @@
         "Engineer_A_Safety_Violation_Reporting_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
       ],
       "related_entities": [
         [
-          "The Board’s application of the notification rule",
-          "Engineer_A_Judgment_Overruled"
+          "Risk to the occupants",
+          "Occupant_Injury_Risk"
+        ],
+        [
+          "Who needed notice",
+          "Appropriate_Authority"
         ]
+      ],
+      "evidence": [
+        "While Engineer A is not an electrical nor mechanical engineer, he does realize those deficiencies could cause injury to the occupants of the building and so informs the client.",
+        "We believe Engineer A could have taken other steps to address the situation, not the least of which was his paramount professional obligation to notify the appropriate authority if his professional judgment is overruled under circumstances where the safety of the public is endangered.",
+        "It was unethical for Engineer A not to report the safety violations to the appropriate public authorities."
       ]
     },
     "confidence": {
       "title": "The confidential disclosure",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The duty to protect occupants took priority over confidentiality for the purpose of reporting the violations.",
       "grounds": "The client disclosed the deficiencies in confidence. The agreement also protected the structural report.",
       "warrant": "A confidentiality obligation cannot prevent the specific disclosure the Code requires for public protection.",
@@ -76,15 +84,27 @@
       "note": "The ruling concerns notice of the violations. It does not require releasing the structural report.",
       "related_entities": [
         [
-          "Priority of occupant safety",
+          "Confidential information",
+          "Engineer_A_Confidentiality_Duty"
+        ],
+        [
+          "Why safety took priority",
           "Engineer_A_Safety_Precedence_Duty"
         ]
-      ]
+      ],
+      "evidence": [
+        "However, under the facts of the present case, there was a transmission of confidential information by the client to Engineer A.",
+        "Engineers shall not reveal facts, data, or information without the prior consent of the client or employer except as authorized or required by law or this Code.",
+        "We believe under the facts, Section II.1.c. should be read in conjunction with Section II.1.a.",
+        "We further believe that matters of public health and safety must take precedence."
+      ],
+      "reservation": {
+        "passage": "Engineers shall not disclose, without consent, confidential information concerning the business affairs or technical processes of any present or former client or employer, or public body on which they serve.",
+        "text": "Section III.4 protects information given in confidence. The Board read it with the exception in II.1.c. Notice of the violations did not require releasing the full report."
+      }
     }
   },
-  "open_issues": {
-    "DP2": "Whether Engineer A should also have recommended electrical and mechanical specialists.",
-    "DP3": "Whether the parties should have negotiated an express exception for safety reporting."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

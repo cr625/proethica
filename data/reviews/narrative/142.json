@@ -2,7 +2,7 @@
   "case_id": "142",
   "ber": "16-10",
   "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
-  "questions_sha256": "e2401c90418f251caf7876d20b522ba878707b68949fee6e7556e0c63ce4b39f",
+  "questions_sha256": "7cbd22a786b216b363b0740faf0d6f96e61bc646179d7daf3e9a9a24388245c5",
   "conclusion_sha256": "6d191ea89d496c9c4027be894322b7f5b784b3dc7a5705a75110e83796c48256",
   "opening": "Engineer A works on a new consumer product at Company X. The product passes the company’s standard safety tests, but Engineer A observes inconsistent performance during and after testing. No product-specific government or industry standard yet applies.",
   "participants": [
@@ -52,8 +52,8 @@
   "arguments": {
     "testing": {
       "title": "The company’s response",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board considered the decision to forgo further internal tests reasonable in the circumstances.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The Board did not consider it unreasonable for Company X to decline additional tests.",
       "grounds": "The standard results were acceptable. The observed variability raised a concern without demonstrating a specific hazard. There was no product-specific standard.",
       "warrant": "A reason to study a possible hazard does not establish that the manufacturer has disregarded an identified safety requirement.",
       "backing": "The Board distinguishes Case 76-4, where the engineer found that a discharge would fall short of established standards.",
@@ -62,11 +62,25 @@
         "Proportionate corrective action",
         "Corrective_Action_Proportionality_Here"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "Company X rejects Engineer A’s recommendation that it perform additional safety testing.",
+        "Given that there were no governmental or industry standards to guide Company X, it is not unreasonable for Company X to not pursue additional internal testing of the new product."
+      ],
+      "related_entities": [
+        [
+          "What A observed",
+          "Engineer_A_Unquantified_Safety_Concern"
+        ],
+        [
+          "The gap in standards",
+          "Absent_Product_Safety_Standards"
+        ]
+      ]
     },
     "hearing": {
       "title": "Participation as an expert",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board saw no clear ethical bar to Engineer A participating under the stated conditions.",
       "grounds": "The hearing concerns products in a field in which Engineer A has worked. The observations and standard test results differ in what they establish.",
       "warrant": "Relevant professional knowledge can inform standards if the witness explains the evidence and its limits accurately.",
@@ -77,14 +91,32 @@
         "Engineer_A_Hearing_Objectivity_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
       ],
-      "qualifier": "Engineer A must be technically competent in the subject, testify objectively and truthfully and honor any confidentiality agreements with Company X."
+      "qualifier": "Engineer A must be technically competent in the subject, testify objectively and truthfully and honor any confidentiality agreements with Company X.",
+      "evidence": [
+        "One year later, the relevant government agency announces a public safety standard hearing in connection with a series of new consumer products, including the new product developed by Company X and ones developed by its competitors. Engineer A is considering participating as a witness at the public safety standards hearing.",
+        "The NSPE Board of Ethical Review does not believe there is any clear ethical prohibition on Engineer A from participating in the public safety standards hearing as long as (1) Engineer A possesses the technical competence to serve as an engineering expert in the area in which Engineer A is testifying; (2) Engineer A testifies in an objective and truthful manner; and (3) Engineer A does not disclose any information regarding Company X’s product that will violate any confidentiality agreements with Company X.",
+        "Engineers may express publicly technical opinions that are founded upon knowledge of the facts and competence in the subject matter."
+      ],
+      "related_entities": [
+        [
+          "Competence in the specific subject",
+          "Engineer_A_Hearing_Competence_Duty"
+        ],
+        [
+          "A as a prospective witness",
+          "Engineer_A_Prospective_Hearing_Witness"
+        ],
+        [
+          "Continuing confidentiality",
+          "Engineer_A_Confidentiality_Compliance_Duty"
+        ]
+      ]
     },
     "disclosure": {
       "title": "Company information",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must avoid disclosures about the product that would violate any confidentiality agreement with Company X.",
       "grounds": "Engineer A worked on the product before resigning. The proposed testimony would come after employment ended.",
       "warrant": "Leaving employment does not extinguish obligations to protect confidential information acquired there.",
@@ -97,11 +129,25 @@
       "analyses": [
         "DP4"
       ],
-      "note": "The opinion identifies no particular agreement or protected item."
+      "note": "The opinion identifies no particular agreement or protected item.",
+      "evidence": [
+        "Engineers shall not disclose, without consent, confidential information concerning the business affairs or technical processes of any present or former client or employer, or public body on which they serve.",
+        "(3) Engineer A does not disclose any information regarding Company X’s product that will violate any confidentiality agreements with Company X."
+      ],
+      "related_entities": [
+        [
+          "What the limitation covers",
+          "Engineer_A_Hearing_Confidentiality_Boundary"
+        ],
+        [
+          "A has left Company X",
+          "Engineer_A_Post_Resignation_Phase"
+        ]
+      ]
     },
     "report": {
       "title": "A good faith concern",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "If Engineer A believes in good faith that this or other industry products raise consumer safety concerns, Engineer A should alert the appropriate government authorities for investigation.",
       "grounds": "Standard tests gave acceptable results, yet Engineer A observed inconsistent performance.",
       "warrant": "A credible concern can justify investigation before a particular defect has been proved. The need to raise it is independent of a decision to testify.",
@@ -113,11 +159,28 @@
       ],
       "analyses": [
         "DP3"
-      ]
+      ],
+      "evidence": [
+        "If, in fact, Engineer A has a good faith belief that Company X or other industry products raise public safety concerns for consumers, Engineer A should bring this to the attention of the appropriate governmental agency or authorities for further review, investigation, and analysis, consistent with the NSPE Code of Ethics.",
+        "Hold paramount the safety, health, and welfare of the public."
+      ],
+      "related_entities": [
+        [
+          "Good faith as a condition",
+          "Engineer_A_Conditional_Good_Faith_Belief"
+        ],
+        [
+          "Consumers who may be affected",
+          "Consumers_Affected_Public"
+        ]
+      ],
+      "reservation": {
+        "passage": "Turning to the circumstances of the present case, it appears that Engineer A had expressed to Company X general product safety concerns regarding the new product due to inconsistent performance by the product and not due to any clear or demonstrative expressed safety concern.",
+        "text": "The Board distinguished a reason to investigate from proof of a specific danger. It did not require testimony as the way to raise the concern."
+      }
     }
   },
-  "open_issues": {
-    "DP2": "Whether the testing recommendation to Supervisor B had to be in writing."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "100",
   "ber": "97-13",
   "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
-  "questions_sha256": "c22055a3c57e1a7d09e351d355a710a78f2900e6cbda82c9aa52a5df3f38d011",
+  "questions_sha256": "d48cb6a88480c528ccc6bffe51c17233f033be552fd508d8230d8e1a5dd1f753",
   "conclusion_sha256": "623bf6dc55ccdcb495f1244454d6e0831195380ca66d1288450ffb510534a1ab",
   "opening": "A public agency hires VWX Architects and Engineers to overhaul a bridge. VWX retains Engineer A, a civil engineer, to inspect the pavement for damage. Three months before the scheduled overhaul, Police Officer B loses control of a patrol car. The wall fails to restrain the car and the officer dies when it falls into the river.",
   "participants": [
@@ -47,11 +47,11 @@
   "arguments": {
     "observation": {
       "title": "Alerting the prime consultant",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board approved documenting the observation and telling VWX about it.",
       "grounds": "Engineer A saw a possible problem during a pavement inspection. VWX had overall responsibility for the project.",
       "warrant": "The prime consultant could evaluate the observation in light of earlier work and the history of the bridge. A preliminary warning can call attention to a concern while leaving its cause open.",
-      "backing": "The Board applies the principle of objective reporting in II.3.a to the limited evidence available to the subconsultant.",
+      "backing": "The Board distinguishes the duty to report observations objectively from a judgment about the cause of the failure. VWX could assess the concern in light of earlier work on the bridge.",
       "reference": "provisions",
       "duty": [
         "Telling the client about the observation",
@@ -59,11 +59,25 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Clearly the prime consultant, which has overall responsibility for the project, is in a far better position than Engineer A to understand the interrelationships between various elements of the projects, including the history of previous work performed on the bridge, prior consultants, contractors, etc., in order to make an informed evaluation.",
+        "Therefore, the Board concludes that Engineer A did the appropriate thing in coming forward to his client with the information and also by documenting the information for possible future reference as appropriate."
+      ],
+      "related_entities": [
+        [
+          "What VWX knew about the project",
+          "Prime_Consultant_Informed_Evaluation_Position"
+        ],
+        [
+          "Uncertainty about the wall",
+          "Unquantified_Wall_Defect_Surmise"
+        ]
       ]
     },
     "notes": {
       "title": "Field notes and the final report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A acted ethically in preserving the notes and omitting the observation from the final pavement report.",
       "grounds": "The possible link to the crash rested on a visual impression. The record establishes neither structural testing nor structural expertise on the part of Engineer A.",
       "warrant": "An untested explanation of the wall failure would exceed the evidence available for a professional finding. Keeping the original notes preserves the observation for later evaluation.",
@@ -76,11 +90,25 @@
       "analyses": [
         "DP1"
       ],
-      "note": "The Board expressly rules out altering the field notes."
+      "note": "The Board expressly rules out altering the field notes.",
+      "evidence": [
+        "Engineer A’s observation appears to be based upon a visual inspection without anything more. There is nothing noted in the facts to indicate that Engineer A had expertise in structural engineering. While it may be appropriate for Engineer A to note such information in his field notes, to place this information in a final report would not be responsible and could unnecessarily inflame the situation. However, under no circumstance would it be appropriate for Engineer A to alter his field notes.",
+        "Engineers shall be objective and truthful in professional reports, statements, or testimony. They shall include all relevant and pertinent information in such reports, statements, or testimony, which should bear the date indicating when it was current."
+      ],
+      "related_entities": [
+        [
+          "Preserving the field notes",
+          "Engineer_A_Field_Notes_Alteration_Ban"
+        ],
+        [
+          "Limits of the evidence about expertise",
+          "Engineer_A_Structural_Expertise_Gap"
+        ]
+      ]
     },
     "follow": {
       "title": "Checking the agency’s response",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A must follow up to see that the agency takes appropriate corrective action.",
       "grounds": "VWX conveyed the concern to the agency. The record says nothing about the agency’s response beyond the request concerning the report.",
       "warrant": "Knowing that an agency received a warning gives no assurance that it addressed a possible danger. Its response determines whether the engineer should consider other steps.",
@@ -92,11 +120,24 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "At the same time, the Board is of the opinion that Engineer A has an obligation to follow through to see that correct follow-up action is taken by the public agency. Only if the public agency does not take corrective action should Engineer A consider alternatives."
+      ],
+      "related_entities": [
+        [
+          "What the agency knew",
+          "Public_Agency_Defect_Awareness"
+        ],
+        [
+          "What remains unknown about its response",
+          "Awaiting_Public_Agency_Corrective_Action"
+        ]
       ]
     },
     "notice": {
       "title": "Notice to another authority",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A could refrain from notifying another authority if the public agency took corrective action within a relatively short time.",
       "grounds": "A fatal crash had occurred. The agency knew about the observation, and the suspected connection to the wall failure remained unverified.",
       "warrant": "The death makes the concern serious without establishing its cause. Immediate outside reporting before checking the response could harm reputations on the strength of speculation.",
@@ -107,12 +148,30 @@
         "Public_Welfare_in_Bridge_Inspection"
       ],
       "analyses": [
-        "DP2",
-        "DP5"
+        "DP2"
       ],
-      "note": "If the agency fails to act, the Board calls for considering alternatives and gives no specific deadline."
+      "note": "If the agency fails to act, the Board calls for considering alternatives and gives no specific deadline.",
+      "evidence": [
+        "Finally, for Engineer A to have reported this information to a public authority under the circumstances as outlined in the facts, before determining whether corrective action is taken, would have been an overreaction and could easily have risked jeopardizing the professional reputations of his client and the public agency.",
+        "It was ethical for Engineer A not to report this information to any other public agency or authority as long as corrective action is taken by the public agency within a relatively short period of time."
+      ],
+      "related_entities": [
+        [
+          "When outside reporting would be premature",
+          "Engineer_A_Premature_Authority_Report_Ban"
+        ],
+        [
+          "Checking for action by the agency",
+          "Engineer_A_Corrective_Action_Follow-Through_Duty"
+        ]
+      ],
+      "reservation": {
+        "passage": "Only if the public agency does not take corrective action should Engineer A consider alternatives.",
+        "text": "If the agency does not act, A should consider alternatives. The Board sets no fixed deadline and prescribes no particular alternative."
+      }
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

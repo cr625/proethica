@@ -3,7 +3,7 @@
   "ber": "15-2",
   "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
   "conclusion_sha256": "4bacb3674c575c76671816264c434060f96cc4d7fa6997b57ac4561e7bdb96aa",
-  "questions_sha256": "03c2f8f80d48c8530612bde29bd2054d187d6433aa8563d3d9a60e2bc8180b2f",
+  "questions_sha256": "7284ee8185efc32e07d8f110e13f35854445c8d4c7370aad5dbcdddac0571d18",
   "opening": "After a hurricane, a property insurer hires XYZ Engineering to inspect damaged homes. The insurer covers hurricane damage but excludes pre-existing structural conditions. Engineer A inspects the homes and signs and seals his reports. In most of them, he attributes the damage to the hurricane.",
   "participants": [
     [
@@ -56,7 +56,7 @@
   "arguments": {
     "refusal": {
       "title": "Why Engineer A refused the change",
-      "attribution": "ProEthica’s interpretation of the refusal",
+      "attribution": "ProEthica's interpretation of the refusal",
       "claim": "Engineer A should decline the requested change on the available evidence.",
       "grounds": "The inspections supported a finding of hurricane damage. Engineer A found no evidence supporting the alternative cause Supervisor B proposed.",
       "warrant": "An engineer who changes a technical finding needs evidence for the revised finding. A supervisor’s request alone provides no such evidence.",
@@ -67,11 +67,25 @@
         "Engineer_A_Truthful_Reporting_Duty"
       ],
       "note": "The Board addressed Engineer A’s obligations after the owners contacted him. It gave no separate ruling on the refusal.",
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "Finding no factual or technical basis for the requested change, Engineer A refuses to make the changes.",
+        "Engineers shall be objective and truthful in professional reports, statements, or testimony. They shall include all relevant and pertinent information in such reports, statements, or testimony, which should bear the date indicating when it was current."
+      ],
+      "related_entities": [
+        [
+          "What A knew about the proposed change",
+          "No_Basis_For_Change_Knowledge"
+        ],
+        [
+          "Factual basis for a report",
+          "Fact-Based_Reporting_in_Hurricane_Inspections"
+        ]
+      ]
     },
     "inquiry": {
       "title": "Why Engineer A must investigate",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer A must seek an explanation from XYZ Engineering for the apparent reversal of his findings.",
       "grounds": "After Engineer A refused the changes, Supervisor B sent the reports to the insurer. The owners later described findings that conflicted with those Engineer A signed and sealed.",
       "warrant": "A professional seal identifies the engineer who prepared the report or directly supervised its preparation. A credible report of different findings under that seal gives the engineer reason to investigate how the firm handled the reports.",
@@ -83,11 +97,25 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Later Engineer A hears from residential property owners whose homes he had inspected and noted in his signed and sealed report to be damaged by hurricanes. Those residential property owners advise Engineer A that their property insurance damage claims were denied because the signed and sealed report by Engineer A indicated that the residential property damage was due to a pre-existing structural condition.",
+        "Engineer A has an obligation to take necessary steps to seek understanding as to the apparent reversing of his findings ."
+      ],
+      "related_entities": [
+        [
+          "What the owners told A",
+          "Alteration_Discovery_By_Engineer_A"
+        ],
+        [
+          "Responsibility for the sealed findings",
+          "Sealed_Document_Integrity_in_Report_Alteration"
+        ]
       ]
     },
     "correction": {
       "title": "When Engineer A must seek correction",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "If someone is trying to misrepresent Engineer A’s findings, he must immediately seek correction through the state engineering licensure board and other enforcement officials as appropriate.",
       "grounds": "The owners say the insurer relied on contrary findings to deny their claims. The case provides no further technical information that would explain the apparent reversal.",
       "warrant": "Passing off different findings under Engineer A’s seal would falsely attribute them to him. An internal inquiry alone cannot fulfill the duty to report such conduct to the appropriate authorities.",
@@ -100,13 +128,28 @@
       "note": "The owners’ accounts trigger the inquiry. The Board makes immediate correction conditional on an effort to misrepresent Engineer A’s conclusions.",
       "analyses": [
         "DP2"
-      ]
+      ],
+      "evidence": [
+        "There is no supplemental technical or other information to indicate any basis for the apparent alteration of Engineer A’s report.",
+        "Engineer A has an obligation to seek an understanding of his company’s actions and, if there is an effort to misrepresent the conclusion contained in Engineer A’s report, to seek an immediate correction by contacting appropriate authorities, including the state engineering licensure board and other enforcement officials as appropriate."
+      ],
+      "related_entities": [
+        [
+          "What remains unknown",
+          "Unknown_Motive_Behind_Report_Alteration"
+        ],
+        [
+          "Honesty in correcting the findings",
+          "Honesty_in_Correcting_Misrepresented_Findings"
+        ]
+      ],
+      "reservation": {
+        "passage": "If no other information is available that would alter Engineer A’s findings, then Engineer A should require immediate correction if there is an effort to misrepresent the conclusions contained in Engineer A’s report.",
+        "text": "A must first investigate. The Board did not identify who changed the findings or why."
+      }
     }
   },
-  "open_issues": {
-    "DP3": "Whether Engineer A should have checked the outgoing copies before Supervisor B sent them.",
-    "DP4": "Whether Engineer A should have contacted the homeowners separately after hearing about the denials.",
-    "DP5": "Whether XYZ Engineering should require a final comparison with the signed originals."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

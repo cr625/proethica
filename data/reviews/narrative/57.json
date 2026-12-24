@@ -2,7 +2,7 @@
   "case_id": "57",
   "ber": "21-12",
   "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
-  "questions_sha256": "9b223ea1df9ea136b3d048f95666c03e663a92113c7b70627c412cb4371dd976",
+  "questions_sha256": "c198337ef3dde9aa77d0515d55a6903b5e47a7ccd5ec50704801ca806479bfa4",
   "conclusion_sha256": "9573865979cc28a09af3a29d03f87b0bf3f3fd90b7e7dce944e87aed01444812",
   "opening": "Engineer Intern A works in the state transportation department’s bridge inspection program. Engineer B, a licensed engineer and department director, supervises the intern. The intern in turn supervises a bridge inspector.",
   "participants": [
@@ -37,10 +37,10 @@
   "arguments": {
     "history": {
       "title": "The missing five years",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer Intern A to omit the fact that the inspector repeatedly missed the defect.",
       "grounds": "The intern knew from the records that the inspector had failed to report the same visible defect for at least five years. Engineer B received only the report of the defect.",
-      "warrant": "A history of repeated omissions could affect how the supervising engineer evaluates the finding. That makes it material even when the person making the report supervises the inspector involved.",
+      "warrant": "B needed the history to assess the significance of the defect. A report can describe the defect accurately and still omit material information.",
       "backing": "Section II.3.a requires all relevant information in professional reports. Section III.3.a prohibits omissions of material facts.",
       "reference": "provisions",
       "duty": [
@@ -48,13 +48,27 @@
         "Engineer_Intern_A_Material_Facts_Reporting_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP4"
+        "DP1"
+      ],
+      "evidence": [
+        "Engineer Intern A is an unlicensed engineer in the DOT’s bridge inspection program under the supervision of Engineer B, a PE and state DOT director. While reviewing the inspection report for a bridge, Engineer Intern A observed that an inspector under the supervision of Engineer Intern A had failed to report a visibly obvious defect in a concrete bridge member. Concerned, Engineer Intern A reviewed the inspector’s reports and photographs going back five years and discovered that the same inspector had failed to report the same defect for at least five years. Engineer Intern A reported the defect to Engineer B but did not report the fact that the defect had been visibly obvious for at least five years.",
+        "Engineers shall avoid the use of statements containing a material misrepresentation of fact or omitting a material fact.",
+        "It was not ethical for Engineer Intern A to fail to report to Engineer B that the defect had been missed for at least five years. That is material information that could have been critical to Engineer B’s decision-making."
+      ],
+      "related_entities": [
+        [
+          "What A learned from earlier records",
+          "Intern_Knowledge_Of_Repeated_Omission"
+        ],
+        [
+          "Why an omission matters",
+          "Intern_A_Material_Fact_Omission"
+        ]
       ]
     },
     "urgency": {
       "title": "Who can judge the urgency",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer Intern A lacked the qualifications to decide how the history affected the urgency of an investigation.",
       "grounds": "An unlicensed intern was reviewing inspection records under the direction of a licensed engineer.",
       "warrant": "Evidence that a defect has remained unchanged might reduce the urgency of investigating it. Deciding what weight to give that evidence requires professional judgment beyond the intern’s qualifications in this case.",
@@ -67,12 +81,28 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board does not assess the urgency of investigating this bridge."
+      "note": "The Board does not assess the urgency of investigating this bridge.",
+      "evidence": [
+        "As a practical matter, revealing that the visibly obvious defect had been in existence and unchanged for at least five years might have actually reduced the urgency of any investigation, but Engineer Intern A was not yet qualified to either make that determination or evaluate the materiality of the information.",
+        "Engineers shall be objective and truthful in professional reports, statements, or testimony. They shall include all relevant and pertinent information in such reports, statements, or testimony, which should bear the date indicating when it was current."
+      ],
+      "related_entities": [
+        [
+          "Limit on the judgment A could make",
+          "Intern_A_Materiality_Judgment_Boundary"
+        ],
+        [
+          "B as the supervising engineer",
+          "Engineer_B_Supervising_Engineer"
+        ]
+      ],
+      "reservation": {
+        "passage": "As a practical matter, revealing that the visibly obvious defect had been in existence and unchanged for at least five years might have actually reduced the urgency of any investigation,",
+        "text": "The Board allows for reduced urgency. It leaves the actual assessment to the qualified engineer."
+      }
     }
   },
-  "open_issues": {
-    "DP2": "Whether the intern should raise a separate concern about the inspector’s competence.",
-    "DP5": "Whether the intern should recommend an inquiry into the cause of the omissions."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
