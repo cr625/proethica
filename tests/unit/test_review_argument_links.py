@@ -1,8 +1,12 @@
 import json
+from hashlib import sha256
 
-from rdflib import Graph, Namespace, OWL, RDF, RDFS, SKOS, Literal
+from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, SKOS, URIRef
+from rdflib.namespace import PROV
 
-from scripts.review_argument_links import CORE, class_evidence, inventory, joint_actions, review_status
+from scripts.review_argument_links import (
+    CASES, CORE, PROETH, board_evidence, class_evidence, inventory, joint_actions, review_status,
+)
 
 C = Namespace("http://proethica.org/ontology/case/118#")
 
@@ -170,3 +174,82 @@ def test_shared_role_changes_reopen_dependent_cases(tmp_path):
     shared.remove((C.Inspector, RDFS.subClassOf, C.Regulator))
     shared.add((C.Inspector, SKOS.scopeNote, Literal("Check the statutory appointment.")))
     assert review_status(current(), record) == "Recheck"
+
+
+def board_example():
+    graph = Graph()
+    source = "https://www.nspe.org/example"
+    answer, resolution = C.Conclusion_2, C.ResolutionPattern_2
+    citation = C.analysis_provenance_ResolutionPattern_2_explanation
+    graph.add((answer, RDF.type, CASES.EthicalConclusion))
+    graph.add((answer, PROETH.conclusionType, Literal("board_explicit")))
+    graph.add((answer, PROETH.conclusionText, Literal("Permitted.")))
+    graph.add((resolution, RDF.type, CASES.ResolutionPattern))
+    graph.add((resolution, CASES.describesResolutionOf, answer))
+    graph.add((resolution, RDFS.comment, Literal("The Board assumed good faith.")))
+    graph.add((citation, RDF.type, PROV.Derivation))
+    graph.add((citation, PROV.value, Literal("The Board assumed good faith.")))
+    for target in (resolution, URIRef(source), C.Hearing, C.PublicWelfare, C.ReportingDuty):
+        graph.add((citation, PROV.wasDerivedFrom, target))
+    for target, title in [(C.Hearing, "Hearing"), (C.PublicWelfare, "Public welfare")]:
+        graph.add((target, RDF.type, OWL.NamedIndividual))
+        graph.add((target, RDFS.label, Literal(title)))
+    graph.add((C.PublicWelfare, RDF.type, CORE.Principle))
+    sentence = "B and C requested a hearing."
+    anchor = sha256(f"{answer}\nHearing\n{sentence}".encode()).hexdigest()[:16]
+    row = {
+        "resolution": "ResolutionPattern_2",
+        "basis": sha256(b"Permitted.\nThe Board assumed good faith.").hexdigest(),
+        "facts": {sentence: dict(fragment="Hearing", label="Hearing", quote=sentence, anchor="fact-" + anchor)},
+        "principles": [dict(fragment="PublicWelfare", label="Public welfare")],
+    }
+    return graph, dict(case=118, source=source, answers={"Conclusion_2": row}), citation
+
+
+def test_derivation_must_support_this_answer_but_can_include_extra_context():
+    graph, document, citation = board_example()
+    assert board_evidence(graph, C, "118", document) == dict(answers=1, facts=1, principles=1, issues=[])
+    graph.remove((citation, PROV.wasDerivedFrom, C.PublicWelfare))
+    graph.add((C.analysis_provenance_ResolutionPattern_1_explanation, PROV.wasDerivedFrom, C.PublicWelfare))
+    result = board_evidence(graph, C, "118", document)
+    assert result["issues"] == ["Conclusion_2 lacks provenance for PublicWelfare"]
+    assert review_status(dict(missing=[], board_evidence=result), None) == "Open"
+    graph.remove((citation, None, None))
+    issues = board_evidence(graph, C, "118", document)["issues"]
+    assert any("lacks a derivation" in issue for issue in issues)
+    assert "Conclusion_2 lacks provenance for Hearing" in issues
+
+
+def test_stale_text_targets_and_anchors_are_visible_to_reviewer():
+    graph, document, _ = board_example()
+    graph.set((C.ResolutionPattern_2, RDFS.comment, Literal("Changed")))
+    graph.set((C.PublicWelfare, RDFS.label, Literal("New label")))
+    graph.remove((C.PublicWelfare, RDF.type, CORE.Principle))
+    next(iter(document["answers"]["Conclusion_2"]["facts"].values()))["anchor"] = "fact-0123456789abcdef"
+    issues = board_evidence(graph, C, "118", document)["issues"]
+    assert all(any(t in issue for issue in issues)
+               for t in ("stale conclusion", "mislabeled", "Principle type", "stale anchor"))
+    document["answers"] = {}
+    assert board_evidence(graph, C, "118", document)["issues"]
+
+
+def test_evidence_file_alone_can_reopen_a_review(tmp_path):
+    graph, document, _ = board_example()
+    graph.serialize(tmp_path / "proethica-case-118.ttl", format="turtle")
+    reader = tmp_path / "118.json"
+    reader.write_text(json.dumps(dict(case_id=118, ber="80-1", source_sha256="hash", participants=[],
+                                      moments=[], arguments={})))
+    directory = tmp_path / "evidence"
+    directory.mkdir()
+
+    def current():
+        return inventory(reader, tmp_path, Graph(), evidence_dir=directory)
+
+    assert review_status(current(), None) == "Open"
+    file = directory / reader.name
+    file.write_text(json.dumps(document))
+    row = current()
+    assert review_status(row, None) == "Pending"
+    document["answers"]["Conclusion_2"]["principles"] = []
+    file.write_text(json.dumps(document))
+    assert review_status(current(), dict(case="118", versions=row["versions"])) == "Recheck"
