@@ -123,6 +123,14 @@ If the Board uses an assumption to justify a conclusion, include it in the analy
 
 Correct the active decision and narrative records, including the timeline, and the corresponding case graph and entity index. Compare the evidence file for the Board answers with both the displayed facts and the principles on the resolution pages. Verify the decision makers against the parties in the graph. Check both graph views, fact anchors and class destinations for stale material. Keep prior versions and administrative review notes outside the case reader.
 
+## Check the role against the passage
+
+For each role, identify the party, the work or relationship, and the passage that establishes it. Distinguish what the party did from what the Board suggested. In Case 6 the Board suggests consulting the city attorney. In Case 112 the city attorney actually addressed the council. In Case 177 the developers pay for a municipal review and separately retain the firm for private services. The firm owes distinct duties to the two clients.
+
+Check a job title, a professional qualification and a work assignment separately. Cases 92 and 149 identify technicians. Case 120 describes people preparing documents with CADD under Engineer B’s direction. The work supports the technical role. The opinion leaves the workers’ titles and employment open.
+
+Compare the working class URI, the individual’s type and the current OntServe class and definition. A SHACL warning about a broad participant calls for a source check. Keep that classification when a narrower one would add a fact, as with the mixed group of witnesses in Case 94. Record why and cite the passage in the review log. Revisit the finding when the source, role or shared definition changes.
+
 ## Record the review
 
 From the ProEthica root, run `python scripts/review_argument_links.py 118` for one case. Supply several case numbers for a batch or omit them for the collection. Use `--ontology-dir` to select a different directory of case ontologies. The command reads the saved reader records and case graphs. It inventories paths, checks for missing entity targets and groups explicit fulfillment and violation links by joint action. A null value for `outside_linked_duties` means the action has neither kind of link. An empty list means the combined links account for all performers. Neither result establishes that the duties are correct.
