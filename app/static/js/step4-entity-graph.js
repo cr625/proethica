@@ -25,6 +25,7 @@
     if (svg.empty()) return;
 
     var graphData = null;
+    var reasoningSuffix = ' (Reasoning)';
     // Use the same row IDs and origins as Flow. A research link does not
     // establish that the Board addressed a generated question.
     var origins = new Map();
@@ -200,19 +201,30 @@
                 link.attr('stroke-opacity', function(d) { return d.type === 'instance_of' ? 0.3 : 0.7; });
             });
 
+        node.append('title').text(function(d) { return d.label; });
         node.append('circle')
             .attr('r', function(d) { return d.is_hub ? 18 : getD3NodeSize(d); })
             .attr('fill', function(d) { return d.color; })
             .attr('stroke', '#fff')
             .attr('stroke-width', 2);
 
-        node.append('text')
+        var captions = node.append('text')
             .attr('dy', function(d) { return (d.is_hub ? 18 : getD3NodeSize(d)) + 12; })
             .attr('text-anchor', 'middle')
             .attr('font-size', function(d) { return d.is_hub ? '10px' : '9px'; })
             .attr('font-weight', function(d) { return d.is_hub ? 'bold' : 'normal'; })
             .attr('fill', '#333')
-            .text(function(d) { return truncateD3Label(d.label, d.is_hub ? 20 : 12); });
+            .text(function(d) {
+                var name = isReasoningPair(d) ? d.label.slice(0, -reasoningSuffix.length) : d.label;
+                return truncateD3Label(name, d.is_hub ? 20 : 12);
+            });
+
+        // A shared title can fill the entire first line on both linked nodes.
+        captions.filter(isReasoningPair).append('tspan')
+            .attr('x', 0)
+            .attr('dy', '1.15em')
+            .attr('font-weight', '600')
+            .text('Reasoning');
 
         if (currentLayout === 'force') {
             simulation.on('tick', function() {
@@ -346,6 +358,10 @@
         return sizes[node.type] || 7;
     }
 
+    function isReasoningPair(node) {
+        return node.type === 'causal_normative_link' && node.label.endsWith(reasoningSuffix);
+    }
+
     function truncateD3Label(label, maxLen) {
         return label.length <= maxLen ? label : label.substring(0, maxLen) + '...';
     }
@@ -360,7 +376,10 @@
         typeBadge.style.backgroundColor = d.color;
 
         var passNames = {1: 'Pass 1', 2: 'Pass 2', 3: 'Pass 3', 4: 'Step 4'};
-        document.getElementById('d3-detail-pass').textContent = passNames[d.pass] || 'Unknown';
+        // Causal-normative links come from Step 4 synthesis. They do not
+        // belong to the entity-pass filters, so their graph pass is zero.
+        document.getElementById('d3-detail-pass').textContent =
+            d.type === 'causal_normative_link' ? 'Step 4' : (passNames[d.pass] || 'Unknown');
         document.getElementById('d3-detail-definition').textContent = d.definition || 'No definition available';
 
         var metadataDiv = document.getElementById('d3-detail-metadata');
