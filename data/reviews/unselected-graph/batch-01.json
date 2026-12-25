@@ -1,0 +1,296 @@
+{
+ "cases": {
+  "19": {
+   "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+   "case_graph_sha256": "a09c5613fdf130b2a4066fdf91cd4e44b96360cadeed62943253acfe9eecf219",
+   "actions": {
+    "116271": {
+     "reasoning": "116342",
+     "label": "The Board Distinguishes the Two Reporting Rules",
+     "modality": "context"
+    }
+   },
+   "finding": "State Z requires a written report. State Q does not. A’s review of the rules belongs on the Timeline. The opinion leaves the report open.",
+   "removed_chains": [],
+   "off_timeline": [
+    "Board Determination"
+   ],
+   "changed_rows": [
+    116271
+   ]
+  },
+  "74": {
+   "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+   "case_graph_sha256": "22e66e9cca2912b4e8c425919d777c911ea131f04b4820b273f215f110cfe66a",
+   "actions": {
+    "109687": {
+     "reasoning": "109749",
+     "label": "The Board Evaluates A’s Use of Published Design Methods",
+     "modality": "context"
+    }
+   },
+   "finding": "The investigation linked the failure to the design parameters. It did not establish professional culpability or what would have prompted the Board to review the design.",
+   "removed_chains": [
+    109701
+   ],
+   "off_timeline": [],
+   "changed_rows": [
+    109687,
+    109701
+   ]
+  },
+  "83": {
+   "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+   "case_graph_sha256": "42728e8cd2364fad6077a8e4abeed1d5234d5a63ff264caec64cda5011f63548",
+   "actions": {
+    "110977": {
+     "reasoning": "111047",
+     "label": "The Board Explains the Duty to Include the Threat in the Report",
+     "modality": "context"
+    }
+   },
+   "finding": "A told the client about the threat to the birds. Section II.3.a required a written disclosure as well. The opinion gives no alternative ruling under the earlier Code.",
+   "removed_chains": [
+    110987,
+    110989
+   ],
+   "off_timeline": [
+    "Board Ethical Determination"
+   ],
+   "changed_rows": [
+    110977,
+    110987,
+    110989
+   ]
+  },
+  "91": {
+   "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+   "case_graph_sha256": "52c6cff01b7549bfb170f19eb7253225f849b45e7aaedd7ac82eaf00536e47fb",
+   "actions": {
+    "108326": {
+     "reasoning": "108383",
+     "label": "Case 96-5 on a Proposed Association",
+     "modality": "cited"
+    },
+    "108327": {
+     "reasoning": "108384",
+     "label": "Case 76-6 on a Direct Kickback",
+     "modality": "cited"
+    },
+    "108328": {
+     "reasoning": "108385",
+     "label": "The Board Applies the Same Standard Across Borders",
+     "modality": "context"
+    }
+   },
+   "finding": "Case 96-5 involved a proposed association. Case 76-6 involved a direct kickback. The Board applied one standard to all members in the present case.",
+   "removed_chains": [],
+   "off_timeline": [
+    "Uniform Standard Ruling"
+   ],
+   "changed_rows": [
+    108384,
+    108328
+   ]
+  },
+  "94": {
+   "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+   "case_graph_sha256": "1ece7c500e2e970f9a6a0a9ce6a13838afa8c52eb7464cbde53ea036b078859e",
+   "actions": {
+    "110653": {
+     "reasoning": "110717",
+     "label": "The Board Explains When A Must Volunteer Information",
+     "modality": "context"
+    }
+   },
+   "finding": "The duty to volunteer information turned on relevance to the presentation. The published conclusion names X. The facts and question name A. The distinction remains in the graph.",
+   "removed_chains": [],
+   "off_timeline": [
+    "Relevance Framing Analysis"
+   ],
+   "changed_rows": [
+    110653
+   ]
+  },
+  "102": {
+   "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+   "case_graph_sha256": "0598ec943ef3289bd84862182b0658122d3a6f06aca5ca6375ee16a659ed604f",
+   "actions": {
+    "100042": {
+     "reasoning": "100104",
+     "label": "The Majority and Dissent on Negotiating While in Government Service",
+     "modality": "context"
+    }
+   },
+   "finding": "The majority found a breach of the spirit of the Canons. Nicholson dissented. The Board of Directors received a motion and a second. The opinion gives no vote result.",
+   "removed_chains": [],
+   "off_timeline": [
+    "Board Assessment Rendering"
+   ],
+   "changed_rows": [
+    100042
+   ]
+  },
+  "106": {
+   "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+   "case_graph_sha256": "bd6c537f4b78a8796cda064e49d552fbead963903a81d5e1c7524c885dacab62",
+   "actions": {
+    "113108": {
+     "reasoning": "113167",
+     "label": "The Board Sets Conditions on Employment with Y",
+     "modality": "context"
+    }
+   },
+   "finding": "A accepted employment with Y. The Board required notice before acceptance and continuing confidentiality. The opinion establishes neither notice nor a disclosure of X’s information.",
+   "removed_chains": [
+    113113,
+    113114
+   ],
+   "off_timeline": [],
+   "changed_rows": [
+    113108,
+    113113,
+    113114
+   ]
+  },
+  "108": {
+   "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "case_graph_sha256": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb",
+   "actions": {
+    "106797": {
+     "reasoning": "106846",
+     "label": "The Board Proposes an Amendment to Section III.9",
+     "modality": "context"
+    },
+    "106799": {
+     "reasoning": "106849",
+     "label": "The Board Rejects A’s Blanket Indemnification Requirement",
+     "modality": "context"
+    }
+   },
+   "finding": "The ethics board proposed a change and the directors adopted it. The market changed. The Board explained why A should tailor the clause. The record does not establish what either board would have done under other conditions.",
+   "removed_chains": [
+    106805,
+    106806,
+    106808
+   ],
+   "off_timeline": [
+    "Code Amendment Proposal",
+    "Code Reinterpretation"
+   ],
+   "changed_rows": [
+    106797,
+    106799,
+    106805,
+    106806,
+    106808
+   ]
+  },
+  "109": {
+   "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+   "case_graph_sha256": "e2f806e74f75603e603b6f8bdb0eefc9ff21e2b1e2e956ab831141e33d025401",
+   "actions": {
+    "108811": {
+     "reasoning": "108862",
+     "label": "The Board Explains Why A Cannot Certify Compliance",
+     "modality": "context"
+    }
+   },
+   "finding": "A lacked the necessary expertise. Training alone would not have enabled A to verify the assurance. The Board also considered the limits of inspection.",
+   "removed_chains": [
+    108814,
+    108815
+   ],
+   "off_timeline": [],
+   "changed_rows": [
+    108811,
+    108814,
+    108815
+   ]
+  },
+  "116": {
+   "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+   "case_graph_sha256": "768b7d2ad1c3d74f893765c99e9afdc6dc348c04ddca6fd500521b2e91198c22",
+   "actions": {
+    "109976": {
+     "reasoning": "110030",
+     "label": "The Board Evaluates A’s Anonymous Complaint",
+     "modality": "context"
+    }
+   },
+   "finding": "The Board conditioned its finding on an anonymous complaint procedure. The failure to report a safety violation belongs to Case 89-7. A made a report here.",
+   "removed_chains": [
+    109982,
+    109985
+   ],
+   "off_timeline": [],
+   "changed_rows": [
+    109976,
+    109982,
+    109985
+   ]
+  }
+ },
+ "checks": {
+  "19": {
+   "panes": 8,
+   "timeline_remaining": 10,
+   "pairs": 1,
+   "views": 2
+  },
+  "74": {
+   "panes": 8,
+   "timeline_remaining": 9,
+   "pairs": 1,
+   "views": 2
+  },
+  "83": {
+   "panes": 8,
+   "timeline_remaining": 5,
+   "pairs": 1,
+   "views": 2
+  },
+  "91": {
+   "panes": 8,
+   "timeline_remaining": 4,
+   "pairs": 3,
+   "views": 2
+  },
+  "94": {
+   "panes": 8,
+   "timeline_remaining": 8,
+   "pairs": 1,
+   "views": 2
+  },
+  "102": {
+   "panes": 8,
+   "timeline_remaining": 11,
+   "pairs": 1,
+   "views": 2
+  },
+  "106": {
+   "panes": 8,
+   "timeline_remaining": 5,
+   "pairs": 1,
+   "views": 2
+  },
+  "108": {
+   "panes": 8,
+   "timeline_remaining": 5,
+   "pairs": 2,
+   "views": 2
+  },
+  "109": {
+   "panes": 8,
+   "timeline_remaining": 2,
+   "pairs": 1,
+   "views": 2
+  },
+  "116": {
+   "panes": 8,
+   "timeline_remaining": 2,
+   "pairs": 1,
+   "views": 2
+  }
+ }
+}
