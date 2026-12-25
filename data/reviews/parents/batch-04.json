@@ -1,0 +1,200 @@
+{
+ "batch": 4,
+ "reviewed": 22,
+ "updated": 21,
+ "matches": [],
+ "cases": {
+  "87": {
+   "opinion": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+   "finding": "A should press the safety issue with the client. The Board suggested considering local officials and withdrawing if the client refused the standard.",
+   "classes": [
+    {
+     "id": 114365,
+     "term": "GovernmentOfficialRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  },
+  "88": {
+   "opinion": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+   "finding": "A had to consider foreseeable impacts. The Board conditioned reporting on reasonable certainty of harm and the client’s refusal to evaluate it.",
+   "classes": [
+    {
+     "id": 115524,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 117960,
+     "term": "FaithfulAgentLimitConstraint",
+     "previous": "EthicalConstraint",
+     "parent": "SafetyConstraint"
+    }
+   ]
+  },
+  "90": {
+   "opinion": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+   "finding": "The firm’s principals were engineers. The Board limited its conclusion to services solely of a subprofessional nature.",
+   "classes": [
+    {
+     "id": 100142,
+     "term": "ProviderRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    }
+   ]
+  },
+  "92": {
+   "opinion": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+   "finding": "The administrator and council members acted for the City. A’s internal warnings did not discharge her duties concerning the continuing violation.",
+   "classes": [
+    {
+     "id": 104998,
+     "term": "MunicipalOfficialRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 105011,
+     "term": "RegulatoryViolationState",
+     "previous": "CompetenceState",
+     "parent": "RegulatoryState"
+    },
+    {
+     "id": 105054,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "93": {
+   "opinion": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+   "finding": "A should ask X for clarification first. The answer could affect whether A had to report to the licensing board.",
+   "classes": [
+    {
+     "id": 117979,
+     "term": "ReportingDutyLimitConstraint",
+     "previous": "TemporalConstraint",
+     "parent": "EthicalConstraint"
+    }
+   ]
+  },
+  "94": {
+   "opinion": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+   "finding": "Developer F retained A. The need to volunteer adverse effects depended on professional judgment about relevance. The printed conclusion calls the engineer X.",
+   "classes": [
+    {
+     "id": 110594,
+     "term": "ActiveClientEngagementState",
+     "previous": "TemporalState",
+     "parent": "RegulatoryState"
+    },
+    {
+     "id": 110624,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "97": {
+   "opinion": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+   "finding": "A inspected the home for the client. Giving the report to the real estate firm compromised the client’s interests.",
+   "classes": [
+    {
+     "id": 103420,
+     "term": "InspectorEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 103444,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "98": {
+   "opinion": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+   "finding": "Firm X provided services to the municipality. A could seek input on constructability through an open process.",
+   "classes": [
+    {
+     "id": 112915,
+     "term": "ProviderRole",
+     "previous": "ProviderClientRole",
+     "parent": "ProviderClientRole"
+    },
+    {
+     "id": 112936,
+     "term": "EthicsReviewBoardRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 112944,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "100": {
+   "opinion": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+   "finding": "A inspected the bridge and had to follow up on corrective action. B was the officer affected. The Board allowed time for the agency to act.",
+   "classes": [
+    {
+     "id": 108070,
+     "term": "InspectorEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 108073,
+     "term": "PublicRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108094,
+     "term": "EthicsReviewBoardRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108110,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 108125,
+     "term": "ExpertiseCalibratedDisclosurePrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    },
+    {
+     "id": 108132,
+     "term": "CorrectiveActionMonitoringObligation",
+     "previous": "SafetyObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "102": {
+   "opinion": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+   "finding": "Other firms competed for the hydroelectric engagement. The Board distinguished the spirit of the rules from a specific prohibition.",
+   "classes": [
+    {
+     "id": 100004,
+     "term": "CompetitorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  }
+ }
+}
