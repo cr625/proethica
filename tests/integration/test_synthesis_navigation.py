@@ -104,17 +104,19 @@ def test_teaching_exercise_routes_are_retired(client, case_ids):
                    or "clear_scenario" in rule.rule for rule in rules)
 
 
-def test_combined_reader_requires_a_local_review_and_preserves_other_views(client, case_ids, monkeypatch):
+def test_combined_reader_distinguishes_local_preview_from_published_reviews(client, case_ids, monkeypatch):
     from app.routes.scenario_pipeline.step4 import views
 
     case, _ = case_ids
     path = f"/scenario_pipeline/case/{case}/step4/review"
     calls = []
 
+    version = 1
+
     def narrative(perspective, conclusions, *, include_draft):
         calls.append(include_draft)
         return dict(
-            ber="24-1", status="reviewed", opening="Engineer L reviews the plans.",
+            ber="24-1", status="reviewed", reader_version=version, opening="Engineer L reviews the plans.",
             moments=[dict(title="Reviewing the plans", decision="Engineer L must decide whether to sign.",
                           arguments=["sign"])],
             participants=[], open_issues={},
@@ -128,7 +130,8 @@ def test_combined_reader_requires_a_local_review_and_preserves_other_views(clien
     monkeypatch.delenv("PROETHICA_NARRATIVE_PREVIEW", raising=False)
     monkeypatch.setitem(client.application.config, "ENVIRONMENT", "production")
     assert not page(client, path + "?reader=combined").select(".case-reading")
-    assert not calls
+    assert calls == [False]
+    calls.clear()
     monkeypatch.setitem(client.application.config, "ENVIRONMENT", "development")
     with monkeypatch.context() as isolated:
         def unexpected_choices(*args):
@@ -150,9 +153,24 @@ def test_combined_reader_requires_a_local_review_and_preserves_other_views(clien
     assert combined.select_one("#moment-1 a")["href"] == "#reasoning/sign"
     assert combined.select_one("#argument-sign .dp-toulmin-grounds dd").text == "The review is incomplete."
     assert combined.select_one('a[href$="?reader=original#decision-points"]')
-    assert calls == [False]
+    assert calls == [False, False]
     assert page(client, path + "?reader=combined").select_one("#decisionpoints .case-reading")
-    assert calls == [False, True]
+    assert calls == [False, False, True]
+    calls.clear()
     for args in ("reader=original", "print=1&reader=combined", "validation_mode=1&reader=combined"):
         assert not page(client, path + "?" + args).select(".case-reading")
-    assert calls == [False, True]
+    assert calls == [False, False]
+
+    # Published reviews replace the earlier cards in the reader, bookmarks and print.
+    with client.session_transaction() as session:
+        session.pop("validation_study_mode")
+    version = 2
+    monkeypatch.setitem(client.application.config, "ENVIRONMENT", "production")
+    calls.clear()
+    for suffix in ("", "?reader=original", "?reader=combined", "?print=1&reader=combined"):
+        published = page(client, path + suffix)
+        assert published.select_one("#argument-sign")
+        assert "Ethical Arguments" in published.select_one("#reasoning-heading").get_text()
+        assert not published.select('a[href*="reader=original"]')
+    assert not page(client, path + "?validation_mode=1&reader=combined").select(".case-reading")
+    assert calls == [False] * 4
