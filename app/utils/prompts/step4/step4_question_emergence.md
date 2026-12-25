@@ -57,6 +57,19 @@ Analyze WHY each ethical question emerged using Toulmin's model.
 ## EXTRACTED ENTITIES
 {{ entities_text }}
 
+Identify whose conduct the question concerns and what each participant did. Use
+involves_roles for roles in those events. Omit the Board of Ethical Review when it
+authored the opinion. Keep a licensing board or other body that acted in the case.
+Use actions and events in the case itself as data. Identify earlier decisions as
+precedents in the explanation.
+
+Use competing_warrants only when two distinct obligations support different
+courses of action on the same question. Explain the choice and who owes each
+duty. A risk, a permission or a practical obstacle can explain a question without
+creating a second duty. If the duties reinforce each other, describe how they do
+so and use an empty list. Use [] for any list with no supported entries. Leave
+unsupported claims and rebuttal conditions empty.
+
 For EACH question, use exact entity labels from the list above.{% if facts_text %} State the
 triggering facts in the order the CASE FACTS give them; do not place a later event before an
 earlier one.{% endif %} Output JSON:
@@ -68,8 +81,8 @@ earlier one.{% endif %} Output JSON:
     "data_actions": ["action label", ...],
     "involves_roles": ["role label", ...],
     "competing_warrants": [["obligation A label", "obligation B label"]],
-    "data_warrant_tension": "1 sentence on how data triggers multiple warrants",
-    "competing_claims": "1 sentence on what different warrants conclude",
+    "data_warrant_tension": "How the facts raise this question, including any competing duties",
+    "competing_claims": "What the duties support, if applicable",
     "rebuttal_conditions": "1 sentence on what creates uncertainty",
     "emergence_narrative": "1-2 sentences explaining why this question arose",
     "confidence": 0.8

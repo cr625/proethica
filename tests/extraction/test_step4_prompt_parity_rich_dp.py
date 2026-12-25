@@ -14,9 +14,9 @@ Variant coverage where the template body carries a conditional:
   full (foundation subgraph) and reduced (foundation=None, plus the code-built
   'No questions extracted'/'No provisions extracted' fallbacks) goldens.
 
-No deliberate deviations in this batch: every golden is the old builder's
-output byte-for-byte (the STYLE-line deviations of step4_case_summary and
-step4_timeline_phases belong to the narrative batch).
+The question-emergence fixture includes the reviewed instructions on case
+participants, evidence and competing duties. The other fixtures retain the
+original builder output.
 """
 import json
 from pathlib import Path

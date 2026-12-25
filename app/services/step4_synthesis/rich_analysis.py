@@ -21,6 +21,7 @@ from app.utils.llm_utils import get_llm_client, streaming_completion
 from app.utils.llm_json_utils import parse_json_response
 from app.utils.entity_prompt_utils import (
     format_entities_compact, format_subgraph, resolve_labels_flat, _normalize_label,
+    _get_entity_field,
 )
 from app.services.prompt_style import STYLE_FORMATTING_LINE
 from model_config import ModelConfig
@@ -57,7 +58,6 @@ def validate_against_extracted(labels: List[str], entity_dict: Dict[str, list],
 def extracted_normative_labels(entity_dict: Dict[str, list]) -> List[str]:
     """The closed list of principle and obligation labels a pattern may name
     as determinative, in extraction order."""
-    from app.utils.entity_prompt_utils import _get_entity_field
     out = []
     for key in ('principles', 'obligations'):
         for e in (entity_dict or {}).get(key, []) or []:
@@ -521,7 +521,31 @@ class RichAnalyzer:
         questions: List[Dict],
         entity_dict: Dict[str, list]
     ) -> List[QuestionEmergenceAnalysis]:
-        """Resolve label references and assign question URI/text by index."""
+        """Resolve the question's evidence by type and keep each warrant pair intact."""
+        by_type = {}
+        for category in ('roles', 'obligations', 'actions', 'events'):
+            index = by_type[category] = {}
+            for entity in entity_dict.get(category, []):
+                label = _get_entity_field(entity, 'label', 'entity_label')
+                uri = _get_entity_field(entity, 'uri', 'entity_uri')
+                if isinstance(label, str) and label.strip():
+                    index.setdefault(_normalize_label(label), set()).add(uri or '')
+
+        def resolve(category, labels):
+            if not isinstance(labels, (list, tuple)):
+                return []
+            refs = []
+            for label in labels:
+                key = _normalize_label(label) if isinstance(label, str) else ''
+                candidates = by_type[category].get(key, set())
+                if len(candidates) != 1 or '' in candidates:
+                    logger.info("Question emergence: unresolved %s label %r", category, label)
+                    continue
+                uri, = candidates
+                if uri not in refs:
+                    refs.append(uri)
+            return refs
+
         results = []
         for a in analyses_data:
             # Match question by index (1-based in LLM output)
@@ -536,17 +560,18 @@ class RichAnalyzer:
 
             # Resolve competing_warrants: list of [label, label] pairs
             resolved_warrants = []
-            for pair in a.get('competing_warrants', []):
+            for pair in a.get('competing_warrants') or []:
                 if isinstance(pair, (list, tuple)) and len(pair) == 2:
-                    resolved_pair = resolve_labels_flat(list(pair), entity_dict)
-                    resolved_warrants.append(tuple(resolved_pair))
+                    resolved_pair = tuple(resolve('obligations', pair))
+                    if len(resolved_pair) == 2 and resolved_pair not in resolved_warrants:
+                        resolved_warrants.append(resolved_pair)
 
             results.append(QuestionEmergenceAnalysis(
                 question_uri=question_uri,
                 question_text=question_text,
-                data_events=resolve_labels_flat(a.get('data_events', []), entity_dict),
-                data_actions=resolve_labels_flat(a.get('data_actions', []), entity_dict),
-                involves_roles=resolve_labels_flat(a.get('involves_roles', []), entity_dict),
+                data_events=resolve('events', a.get('data_events')),
+                data_actions=resolve('actions', a.get('data_actions')),
+                involves_roles=resolve('roles', a.get('involves_roles')),
                 competing_warrants=resolved_warrants,
                 data_warrant_tension=a.get('data_warrant_tension', ''),
                 competing_claims=a.get('competing_claims', ''),
