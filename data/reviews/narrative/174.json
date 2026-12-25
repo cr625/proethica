@@ -2,7 +2,7 @@
   "case_id": "174",
   "ber": "90-4",
   "source_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
-  "questions_sha256": "03f60ada3d88e8bbab4a5cc254a5a360af32d7854317e345baf9416d2b73ddcf",
+  "questions_sha256": "b2802796d2d56a88a5d1aa67d2ef2b5e5999b0b16fd45c69a895e5b43e8ad0ba",
   "conclusion_sha256": "642288177fa4d350d23c7bfdedff4947df57702dc375635b8a284fad47f38520",
   "opening": "Engineer X, an associate at Firm Y, gives two weeks’ notice of her intention to join another firm. She is one of several engineers with expertise in hydrology, a small part of the practice.",
   "participants": [
@@ -37,9 +37,9 @@
   "arguments": {
     "listing": {
       "title": "The significance of the listing",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no ethical violation by Engineer Z under these circumstances.",
-      "grounds": "The materials gave Engineer X no special prominence. Other staff had the same specialty, and it accounted for little of the firm’s work.",
+      "grounds": "X gave two weeks’ notice. The firm did not feature her as a key employee. Other engineers shared her expertise in hydrology, a small part of the practice.",
       "warrant": "An ordinary listing in these circumstances carried little weight in representing the firm’s capabilities. The Board saw an apparent oversight and no intent to enhance qualifications.",
       "backing": "The Board applies II.5.a and distinguishes the prominent treatment of a key employee in Case 83-1.",
       "reference": "provisions",
@@ -48,14 +48,53 @@
         "Engineer_Z_Brochure_Accuracy_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP3"
+        "DP1"
       ],
-      "qualifier": "The Board recognizes that conduct can be unethical even without intent."
+      "qualifier": "The Board recognizes that conduct can be unethical even without intent.",
+      "evidence": [
+        "Engineer X is employed by Firm Y, a medium-sized engineering consulting firm controlled by Engineer Z. Engineer X is one of a few engineers in Firm Y with expertise in hydrology, but the firm's work in the field of hydrology does not constitute a significant percentage of the firm's work. Engineer X, an associate with the firm, gives two weeks notice of her intent to move to another firm. Thereafter, Engineer Z, a principal in Firm Y, continues to distribute a brochure identifying Engineer X as an employee of the firm and list Engineer X on the firm resume.",
+        "However, under the facts of the instant case, there is no suggestion that any of the brochures or other promotional material describe Engineer X as a \"key employee\" in the firm. Nor is there any effort or attempt on the part of Firm Y to highlight the activities or achievements of Engineer X in the field of hydrology. While the facts reveal that Engineer X is one of the few engineers in the firm with expertise in the field of hydrology, Engineer X is not the only engineer in the firm who possesses such expertise. In addition, it appears that this area of practice does not constitute a significant portion of the services provided by Firm Y; therefore it would seem to us that the inclusion of the name of Engineer X in the firms's brochure and resume would not constitute a misrepresentation of \"pertinent facts.\"",
+        "In addition, unlike BER Case 83-1 we are reluctant to conclude that the actions of Firm Y and Engineer Z in including the name of Engineer X in the firm's brochure and resume demonstrate an intent to \"enhance the firm's qualifications and work.\" In the present case, there does not appear to be the same motive on the part of the principal engineer or the firm to act in a manner which will materially benefit the firm as was so in BER Case 83-1. Here the action by Firm Y and Engineer Z appear more in the manner of an oversight without malice or intent. While this Board has found that unethical conduct in the past occurred in the absence of intentional actions, we do not consider the facts of this case to be of a nature to make such a finding.",
+        "It was not unethical for Engineer Z to continue to represent Engineer X as an employee of Firm Y under the circumstances described."
+      ],
+      "related_entities": [
+        [
+          "Engineer X Employee Engineer",
+          "Engineer_X_Employee_Engineer"
+        ],
+        [
+          "Engineer Z Principal Engineer",
+          "Engineer_Z_Principal_Engineer"
+        ],
+        [
+          "Engineer X Notice Period Transition",
+          "Engineer_X_Notice_Period_Transition"
+        ],
+        [
+          "Continued Brochure Listing of Engineer X",
+          "Continued_Brochure_Listing_of_Engineer_X"
+        ],
+        [
+          "Firm Y Hydrology Expertise Concentration",
+          "Firm_Y_Hydrology_Expertise_Concentration"
+        ],
+        [
+          "Apparent Oversight in the Staff Listing",
+          "Firm_Y_Oversight_Without_Intent"
+        ],
+        [
+          "Engineer Z Pertinent Facts Misrepresentation Bar",
+          "Engineer_Z_Pertinent_Facts_Misrepresentation_Bar"
+        ],
+        [
+          "BER Case 83-1",
+          "BER_Case_83-1"
+        ]
+      ]
     },
     "correction": {
       "title": "Correcting inaccurate materials",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board advises firms to correct false impressions promptly and update inaccurate materials within a reasonable time.",
       "grounds": "Printed listings may outlast staffing changes. The Board recognizes the practical difficulty of immediate reprinting.",
       "warrant": "Clients can rely on inaccurate staffing information even when the error is inadvertent. Interim corrections can prevent misunderstandings.",
@@ -68,11 +107,36 @@
       "analyses": [
         "DP2"
       ],
-      "note": "The Board suggests correction sheets, cover letters, strikeouts or reprinting as needed."
+      "note": "The Board suggests correction sheets, cover letters, strikeouts or reprinting as needed. The record says nothing about subsequent corrections.",
+      "evidence": [
+        "Having said this, we must make clear that we are not condoning the failure of an engineering firm to correct material (brochures, resumes, etc.) which might have the unintentional effect of misleading clients, potential clients and others. While we recognize the realities of firm practice and the logistical problems involved in marketing and promotion, we do believe it is important for firms to take actions to expeditiously correct any false impressions which might exist.",
+        "In this regard we believe engineering firms that use printed material as part of their marketing efforts should take reasonable steps to assure that such written matter is as accurate and up-to-date as possible. In the case of marketing brochures and other similar materials, errata sheets, cover letters, strike-outs and, if necessary, reprints should be employed within a reasonable period of time in order to correct inaccuracies, particularly where a firm has reason to believe that a misunderstanding might occur. Firms that fail to take such measures run the risk of breaching ethical behavior."
+      ],
+      "related_entities": [
+        [
+          "Firm Y Employer",
+          "Firm_Y_Employer"
+        ],
+        [
+          "Risk of Misleading Clients With Outdated Material",
+          "Uncorrected_Brochure_Misleading_Risk"
+        ],
+        [
+          "Engineer Z Material Correction Duty",
+          "Engineer_Z_Material_Correction_Duty"
+        ],
+        [
+          "Firm Y Promotional Material Correction",
+          "Firm_Y_Promotional_Material_Correction"
+        ],
+        [
+          "Honesty in Firm Promotional Materials",
+          "Honesty_in_Firm_Promotional_Materials"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether to adopt a formal procedure for updating materials when staff leave."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

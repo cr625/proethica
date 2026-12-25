@@ -151,3 +151,34 @@ def test_imported_board_records_do_not_trigger_generation(monkeypatch):
     for result in (q, c):
         assert [key for key, items in result.items() if isinstance(items, list) and items] == ['board_explicit']
         assert result['stage1_used_llm'] is False
+
+
+def test_board_footnote_follows_only_its_original_conclusion():
+    env = Environment(
+        loader=FileSystemLoader(Path(__file__).resolve().parents[2] / "app/templates"),
+        autoescape=select_autoescape(),
+    )
+    answer = env.get_template("shared/synthviews/_board_answer.html")
+    first, second = "Participation is permissible.1", "Notice is permissible."
+    metadata = {
+        "pdf_url": "https://www.nspe.org/example.pdf",
+        "conclusion_items": [first, second],
+        "board_footnotes": [
+            dict(conclusion=first, number="1", page=8, text="Scope <limit>"),
+        ],
+    }
+    case = SimpleNamespace(doc_metadata=metadata)
+
+    def render(text, **context):
+        return answer.render(c={"text": text}, bq={}, **context)
+
+    result = render(first, case=case)
+    assert result.count("Scope &lt;limit&gt;") == 1
+    assert 'href="https://www.nspe.org/example.pdf#page=8"' in result
+    assert result == render(first, document=case)
+    assert "board-footnote" not in render(second, case=case)
+    assert "board-footnote" not in render(first)
+    metadata["pdf_url"] = "javascript:alert(1)"
+    assert "href=" not in render(first, case=case)
+    metadata["conclusion_items"] = [second]
+    assert "board-footnote" not in render(first, case=case)

@@ -2,7 +2,7 @@
   "case_id": "184",
   "ber": "25-1",
   "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
-  "questions_sha256": "dfe8cdd2a16f82c3658101313552518f88430028fcfbbc74a2c63d374bf5891f",
+  "questions_sha256": "5ec87ad2284e11d0a5af0b39d311fce8ecd12ba99bf6d0d9946784563e08e319",
   "conclusion_sha256": "e44fd3ae4e1e0385f9a207fbca6def3898761c5fc26b2c91356565c3b589b9c0",
   "opening": "Engineer Z recently joined Firm A, a mechanical engineering firm designing ground support equipment for a munitions manufacturer. The work has two stated purposes. It protects military personnel from accidental injury while handling live munitions and makes the delivery of lethal force more effective.",
   "participants": [
@@ -47,7 +47,7 @@
   "arguments": {
     "safety": {
       "title": "Participation to protect personnel",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found participation to protect military personnel from accidental harm ethical.",
       "grounds": "The assignment includes verifying safety requirements for equipment intended to reduce injuries during handling.",
       "warrant": "The duty to protect people from harm extends to military personnel exposed to occupational hazards.",
@@ -59,11 +59,50 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Engineer Z’s duties include specifying safety interlock logic and supervising prototype testing to verify compliance with industry-established safety requirements.",
+        "First, the Board of Ethical Review (BER) will consider the applied level. Protecting the safety, health and welfare of the public is presented in the NSPE Code of Ethics (the Code) Section I.1. Working on a project with an expressed goal of protecting personnel, military or not, from harm is entirely consistent with Code Section I.1. A host of BER cases support this fundamental position, but only a few cases—that is, three—directly consider other aspects of ethical work within the defense industry.",
+        "It is ethical for Engineer Z to participate in the design and production of equipment when they know that the project’s intent is to protect military personnel from accidental harm."
+      ],
+      "related_entities": [
+        [
+          "Engineer Z Engineer",
+          "Engineer_Z_Engineer"
+        ],
+        [
+          "Ordnance Technicians End User",
+          "Ordnance_Technicians_End_User"
+        ],
+        [
+          "Ordnance Technician Hazard Exposure",
+          "Ordnance_Technician_Hazard_Exposure"
+        ],
+        [
+          "Engineer Z Safety Requirement Verification Duty",
+          "Engineer_Z_Safety_Requirement_Verification_Duty"
+        ],
+        [
+          "Industry Safety Requirements",
+          "Industry_Safety_Requirements"
+        ],
+        [
+          "Firm A’s Engagement With the Munitions Manufacturer",
+          "Firm_A_Munitions_Manufacturer_Contract"
+        ],
+        [
+          "Firm A Munitions Manufacturer Contract",
+          "Firm_A_Munitions_Manufacturer_Contract_CaseDocument"
+        ],
+        [
+          "Engineer Z Supervisory Control",
+          "Engineer_Z_Supervisory_Control"
+        ]
       ]
     },
     "conscience": {
       "title": "Freedom to decline",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer Z could also ethically decline work that makes delivery of lethal force more effective as a matter of conscience.",
       "grounds": "The same assignment supports safer handling and more effective use of force. Engineer Z reflects on both purposes.",
       "warrant": "An ethical reason to contribute to personnel safety leaves room for a conscientious objection to the other purpose.",
@@ -74,11 +113,53 @@
         "Professional_Dissent_in_Munitions_Relocation_Request"
       ],
       "analyses": [],
-      "note": "The Board suggests that staying on the project could help preserve lives. It leaves the choice to Engineer Z."
+      "note": "The Board suggests that staying on the project could help preserve lives. It leaves the choice to Engineer Z.",
+      "qualifier": "The Board suggests that staying could save lives. It leaves the choice to Engineer Z and expressly reserves judgment on the ethics of war.",
+      "evidence": [
+        "Engineer Z begins to reflect on the dual objectives of the project during design reviews.",
+        "“It is the [BER’s] view that the right to follow one’s own conscience is a fundamental human right that cannot be abrogated by civil or military authority. As related to engineering work, this includes, but is not limited to, one’s conscience as informed by the [Code].”",
+        "Case 22-10 is not about war munitions, but it does engage normative ethical considerations associated with sustainability, in particular, how to responsibly dissent when faced with a task the engineer is not personally comfortable with. In Case 22-10, the Board found that as a matter of personal conviction, Engineer Intern Wasser can dissent and not perform the task (i.e., dissent is ethically permissible), but if Cutting Edge’s position does not align with Wasser’s view, this would create significant career issues for Engineer Intern Wasser. Likewise, in the instant case, if Engineer Z determines that munitions design intended to deliver lethal force is at odds with Engineer Z’s personal beliefs, Engineer Z’s right to follow their own conscience certainly exists.",
+        "Turning to the key ethical questions—is it ethical for Engineer Z to participate in the design and production of equipment when they know that the project’s intent is to both (a) protect military personnel from accidental harm and (b) increase the efficiency and effectiveness of delivering lethal force? This discussion shows it is certainly ethical for Engineer Z to work on a project with a goal of protecting military personnel from accidental harm. As to increasing efficiency and effectiveness in delivering lethal force, per the NSPE Code and as discussed in Case 06-8, the right to follow one’s conscience is a fundamental human right. Some engineers may choose to work building aircraft, ships or weapons used by the military; others may not. In either case, Engineer Z should faithfully follow their own conscience. But as discussed in Case 22-10, it may be that continuing in the project is the most effective way Engineer Z can fulfill their desire to save lives.",
+        "It is ethical for Engineer Z to participate in the design and production of equipment when they know that the project’s intent is to protect military personnel from accidental harm. It would be ethical for Engineer Z, as a matter of conscience, to choose not to participate in munition design that increases the efficiency and effectiveness of delivering lethal force.1"
+      ],
+      "related_entities": [
+        [
+          "Project Documentation",
+          "Project_Documentation"
+        ],
+        [
+          "Munitions Equipment Dual Objectives",
+          "Munitions_Equipment_Dual_Objectives"
+        ],
+        [
+          "Engineer Z Munitions Work Reservation",
+          "Engineer_Z_Munitions_Work_Reservation"
+        ],
+        [
+          "Engineer Z Conscience Dissent Permitted",
+          "Engineer_Z_Conscience_Dissent_Permitted"
+        ],
+        [
+          "Engineer Z Lifesaving Continuation Pathway",
+          "Engineer_Z_Lifesaving_Continuation_Pathway"
+        ],
+        [
+          "BER Case 06-8",
+          "BER_Case_06-8"
+        ],
+        [
+          "BER Case 22-10",
+          "BER_Case_22-10"
+        ],
+        [
+          "Engineer Z Normative Framework Assessment",
+          "Engineer_Z_Normative_Framework_Assessment"
+        ]
+      ]
     },
     "notice": {
       "title": "Notice about future assignments",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it ethical to tell Firm A that Engineer Z would finish this project and decline future munitions work.",
       "grounds": "The email commits to completion and asks for a move to another team after document delivery.",
       "warrant": "Honoring the current commitment serves the employer. Explaining the conflict gives the firm an opportunity to plan future assignments consistent with the engineer’s conscience.",
@@ -89,13 +170,39 @@
         "Engineer_Z_Conflicting_Interest_Disclosure_Duty"
       ],
       "analyses": [
-        "DP2",
         "DP3"
+      ],
+      "evidence": [
+        "Based on this reflection, Engineer Z decides to continue their work on the project but sends an email message to the leadership of Firm A stating, “I will finish the work on this project. However, upon the completion of the delivery of these documents, I am requesting relocation to a team within Firm A that does not work on projects related to the design of munitions systems.”",
+        "As to whether it is ethical for Engineer Z to notify Firm A that while they will finish the work on this project but will refuse to perform work on future munitions projects, this is also ethical. By choosing to complete work on the project, Engineer Z is acting as a faithful agent of Firm A. Engineer Z’s request to no longer work on munitions projects is also consistent with the Code – Engineer Z is disclosing a conflicting interest and is seeking to act consistent with their conscience. While some may disagree with Engineer Z, Code Section III.1.f notes an engineer’s obligations to treat all persons with dignity, respect, fairness, and without discrimination. Ideally, Firm A can accede to Engineer Z’s request to no longer be assigned to munitions projects. However, if Firm A makes a business choice to continue munitions work and cannot accommodate Engineer Z’s request, Engineer Z will likely be compelled to resign and find employment elsewhere.",
+        "It is ethical for Engineer Z to notify Firm A that while they will finish the work on this project, they will refuse to perform work on future munitions projects."
+      ],
+      "related_entities": [
+        [
+          "Engineer Z Project Completion Commitment",
+          "Engineer_Z_Project_Completion_Commitment"
+        ],
+        [
+          "Firm A Employer",
+          "Firm_A_Employer"
+        ],
+        [
+          "Engineer Z Relocation Request Email",
+          "Engineer_Z_Relocation_Request_Email"
+        ],
+        [
+          "Conflict Disclosure in Munitions Reassignment Request",
+          "Conflict_Disclosure_in_Munitions_Reassignment_Request"
+        ],
+        [
+          "Engineer Z Conscience Interest Disclosed",
+          "Engineer_Z_Conscience_Interest_Disclosed"
+        ]
       ]
     },
     "response": {
       "title": "The employer’s response",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board hopes Firm A can accommodate the request and recognizes that it may be unable to do so.",
       "grounds": "Engineer Z has requested a transfer. The record gives no decision by Firm A.",
       "warrant": "Respect for a conscientious decision guides how colleagues should respond without guaranteeing that suitable work is available.",
@@ -105,12 +212,32 @@
         "Respect for conscience",
         "Dignity_Toward_Engineer_Zs_Conscience"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "qualifier": "The Board describes resignation as likely if the firm continues munitions work and cannot accommodate the request. The case reports no resignation.",
+      "evidence": [
+        "As to whether it is ethical for Engineer Z to notify Firm A that while they will finish the work on this project but will refuse to perform work on future munitions projects, this is also ethical. By choosing to complete work on the project, Engineer Z is acting as a faithful agent of Firm A. Engineer Z’s request to no longer work on munitions projects is also consistent with the Code – Engineer Z is disclosing a conflicting interest and is seeking to act consistent with their conscience. While some may disagree with Engineer Z, Code Section III.1.f notes an engineer’s obligations to treat all persons with dignity, respect, fairness, and without discrimination. Ideally, Firm A can accede to Engineer Z’s request to no longer be assigned to munitions projects. However, if Firm A makes a business choice to continue munitions work and cannot accommodate Engineer Z’s request, Engineer Z will likely be compelled to resign and find employment elsewhere."
       ],
-      "qualifier": "The Board describes resignation as likely if the firm continues munitions work and cannot accommodate the request. The case reports no resignation."
+      "related_entities": [
+        [
+          "Engineer Z Relocation Request Pending",
+          "Engineer_Z_Relocation_Request_Pending"
+        ],
+        [
+          "Engineer Z Compelled Resignation Risk",
+          "Engineer_Z_Compelled_Resignation_Risk"
+        ],
+        [
+          "Firm A Engineers Dignity Duty",
+          "Firm_A_Engineers_Dignity_Duty"
+        ],
+        [
+          "Firm A Engineers Non-Discrimination Boundary",
+          "Firm_A_Engineers_Non-Discrimination_Boundary"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

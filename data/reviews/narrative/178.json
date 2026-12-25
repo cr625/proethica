@@ -2,7 +2,7 @@
   "case_id": "178",
   "ber": "97-2",
   "source_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
-  "questions_sha256": "a726b25a920a0dd1364811122240467c11556a171f62c92f12b134731af398cf",
+  "questions_sha256": "1917260af7d99273c1d10570ff47d6c14a95ee795d9a34ad0cf01577e7a99851",
   "conclusion_sha256": "2ac883dfb0fab4ce6ac0c5dcc02ac79ca747b05da5ea4b0a0774c563db381f6d",
   "opening": "As an employee of ABC Engineering Company, Engineer A prepares a funding report for Clover City’s water treatment plant expansion. The report includes funding for an elevated storage tank beyond the original scope. The city pays ABC for the report. ABC has no contract to design the tank.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "firm": {
       "title": "Establishing the firm",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it ethical for Engineer A to establish a firm in Clover City.",
       "grounds": "Engineer A was an employee. The city expressed preliminary interest without promising a contract.",
       "warrant": "An engineer is free to establish a practice. The Board saw the decision as independent of any developing arrangement with this client.",
@@ -58,12 +58,40 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "It is not unusual for engineers, employed by others, at some point, to break off from their employer and go into business for themselves. This is a fundamental principle of this nation’s free enterprise system and generally should not be discouraged. As a general matter, this practice raises no ethical issues for the BER’s consideration.",
+        "Turning to the specific facts of this case and balancing the interests of all parties involved in this matter, the Board believes that Engineer A’s actions and conduct were ethical. As to the first issue, the Board can find no general ethical proscription limiting Engineer A’s decision to establish an engineering firm.",
+        "We believe Engineer A’s conduct is appropriate and within the bounds of what would be considered reasonable, particularly since Engineer A was an employee of ABC and not a partner or principal of the firm. While Clover City may have expressed preliminary interest in Engineer A’s future services, there was no formal agreement between Engineer A and the city and no guarantee that with the passage of the year, Engineer A’s solicitations for work would be positively received by Clover City. The fact that Engineer A declined to participate on an active project at the time that Clover City sought his assistance might have made Clover City far less likely to be interested in Engineer A’s services.",
+        "It was ethical for Engineer A to establish his own firm in Clover City."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Employee Engineer",
+          "Engineer_A_Employee_Engineer"
+        ],
+        [
+          "Engineer A Firm Principal",
+          "Engineer_A_Firm_Principal"
+        ],
+        [
+          "Clover City Contracts Under Consideration",
+          "Clover_City_Contracts_Under_Consideration"
+        ],
+        [
+          "Board Assessment of A’s Reasons for Leaving",
+          "Engineer_A_Independent_Departure_Motivation"
+        ],
+        [
+          "Freedom to Start an Engineering Firm",
+          "Firm_Establishment_Proscription_Absence"
+        ]
       ]
     },
     "disclosure": {
       "title": "The absence of disclosure",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board gave little weight to the lack of disclosure to ABC in these circumstances.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "In weighing A’s decision to establish a firm, the Board gave little weight to A’s failure to tell ABC of the city’s interest.",
       "grounds": "The city initiated the contact and no agreement followed. Engineer A deferred competition.",
       "warrant": "A preliminary expression of interest carried less weight when the decision to leave appeared independently motivated.",
       "backing": "In comparing Case 86-5 the Board distinguishes telling an employer of a client’s interest from obtaining consent.",
@@ -72,14 +100,34 @@
         "Disclosure to the employer",
         "Disclosure_to_Employer_ABC"
       ],
-      "analyses": [
-        "DP3"
+      "analyses": [],
+      "note": "The Board does not recommend secrecy.",
+      "evidence": [
+        "Recently, officials in Clover City suggested that Engineer A open his own engineering company in Clover City. The city indicates that it would consider a city retainer contract and also a contract for the design of the elevated storage tank.",
+        "This case does not appear to be dramatically different than Case No. 86-5 in that a client with a relationship with an engineering firm has sought out personnel within that firm to perform services for the benefit of the client. However there appears to be one difference. In Case No. 86-5, the three engineers disclosed the fact that the client was interested in their services to their employer before resigning, while in the present case, there is no disclosure between Engineer A and ABC. However, weighing all factors, the Board does not consider this to be particularly significant because (1) the engineers in Case No. 86-5 provided disclosure and did not seek consent or concurrence and (2) in the present case Engineer A’s decision to depart from ABC and establish his own firm clearly appears to be motivated by factors independent from any relationship that Engineer A might be developing with Clover City."
       ],
-      "note": "The Board does not recommend secrecy."
+      "related_entities": [
+        [
+          "ABC Engineering Company Employer",
+          "ABC_Engineering_Company_Employer"
+        ],
+        [
+          "Engineer A Nondisclosure to ABC",
+          "Engineer_A_Nondisclosure_to_ABC"
+        ],
+        [
+          "Engineer A Former Employer Loyalty Duty",
+          "Engineer_A_Former_Employer_Loyalty_Duty"
+        ],
+        [
+          "Case No. 86-5",
+          "Case_No._86-5"
+        ]
+      ]
     },
     "clients": {
       "title": "Solicitation after a year",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board approved Engineer A’s later solicitation, including contact with Clover City.",
       "grounds": "The city valued Engineer A’s work. Engineer A waited, had no noncompete agreement and appeared to have no specialized project knowledge restricting competition.",
       "warrant": "A client’s choice and an employee’s opportunity to compete can coexist with respect for the former employer’s goodwill. Familiarity with a client alone need not restrict solicitation.",
@@ -90,14 +138,51 @@
         "Fair_and_Equitable_Balancing_of_Interests"
       ],
       "analyses": [
-        "DP2",
-        "DP5"
+        "DP2"
       ],
-      "qualifier": "The opinion sets no general one-year waiting period and gives no permission to disclose confidential information."
+      "qualifier": "The opinion sets no general one-year waiting period and gives no permission to disclose confidential information.",
+      "evidence": [
+        "Six months later, Engineer A decides to establish his own firm in Clover City without soliciting work from ABC’s clients, including Clover City for a period of time. However, after a year has passed, Engineer A begins soliciting work from ABC’s clients, including Clover City. There was no “no-compete agreement” between Engineer A and ABC Engineering Company.",
+        "As to the second issue, regarding Engineer A’s solicitation of business, the interests of the client mandate BER concern. It is clear that the client, Clover City, is favorably disposed towards establishing a contractual relationship with Engineer A. Although Clover City was a major client of ABC, under the facts it appears that ABC’s business with Clover City was related strictly to the presence of Engineer A in the firm. There does not appear to be any indication that Clover City’s interest in ABC’s services goes beyond the services provided by Engineer A. Moreover, unlike Case No. 77-11, it does not appear that Engineer A has obtained any particular specialized knowledge as an employee of ABC that would restrict his ability to establish his own firm and eventually compete with ABC. There was no formal written agreement between Engineer A and ABC that would address the issue of whether and under what terms Engineer A could compete with ABC after departing from ABC. In fact, Engineer A still declined an apparent offer of work by Clover City, decided not to compete directly with his former employer, ABC, and waited for a period of over a year before deciding to go into competition with his former employer, ABC.",
+        "It was ethical for Engineer A to establish his own firm in Clover City. It was ethical for Engineer A to begin soliciting work from ABC’s clients, including Clover City after a year had passed."
+      ],
+      "related_entities": [
+        [
+          "Clover City Client",
+          "Clover_City_Client"
+        ],
+        [
+          "Tank Work Outside ABC Scope",
+          "Tank_Work_Outside_ABC_Scope"
+        ],
+        [
+          "No Compete Agreement Absence",
+          "No_Compete_Agreement_Absence"
+        ],
+        [
+          "Engineer A Solicitation Abstention Period",
+          "Engineer_A_Solicitation_Abstention_Period"
+        ],
+        [
+          "No Apparent Restriction From Specialized Knowledge",
+          "Engineer_A_Specialized_Knowledge_Absence"
+        ],
+        [
+          "Engineer A Specialized Knowledge Limit",
+          "Engineer_A_Specialized_Knowledge_Limit"
+        ],
+        [
+          "Client Choice of Clover City",
+          "Client_Choice_of_Clover_City"
+        ],
+        [
+          "Case No. 77-11",
+          "Case_No._77-11"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether including tank funding beyond the original scope was appropriate."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

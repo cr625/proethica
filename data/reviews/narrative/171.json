@@ -2,7 +2,7 @@
   "case_id": "171",
   "ber": "83-1",
   "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
-  "questions_sha256": "f25b1afc44dc088cee6dc3e11237e3d869c842a7a62bfbe50080ff1e87debaf1",
+  "questions_sha256": "f14801293319bebad0b540fdb3624657ff0e6ec90575bf945985fe03b4bbcb54",
   "conclusion_sha256": "26671ffa6301c1d0bdecff878eef9ec00f563cb29e2e8146478e4bec1df9a485",
   "opening": "On November 15, 1982, Engineer B tells Engineer A that a shortage of work will end Engineer A’s employment. Engineer A continues working for several months. A previously printed firm brochure identifies Engineer A as a key employee.",
   "participants": [
@@ -60,25 +60,65 @@
   "arguments": {
     "loyalty": {
       "title": "Solicitation while employed",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Engineer A’s approach to the current clients unethical.",
       "grounds": "The clients received the request after notice but before the employment relationship ended. The Board found no disclosure to Engineer B.",
       "warrant": "Advance notice of termination leaves duties of loyalty and good faith in force. Undisclosed competition for the employer’s current clients can undermine those duties.",
-      "backing": "The Board applies I.4 and distinguishes the post-departure solicitation in Case 77-11.",
+      "backing": "The Board applies I.4 and distinguishes Case 77-11, where the engineers contacted former clients after leaving. The discussion also treats the undisclosed approach as a questionable method of competition under III.7.",
       "reference": "provisions",
       "duty": [
         "Loyalty during employment",
         "Engineer_A_Faithful_Agent_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
+      ],
+      "evidence": [
+        "Engineer A thereupon notified clients of Engineer B that Engineer A was planning to start another engineering firm and would appreciate being considered for future work. Meanwhile, Engineer A continued to work for Engineer B for several additional months after the November termination notice.",
+        "The case presented before the Board raises a number of significant points that have heretofore not been specifically addressed. In BER Case 77-11, the Board ruled that four engineers who founded a new firm did not violate the Code of Ethics by generally seeking work from former clients of their previous employer, but were in violation of the Code with regard to projects for which they had particular knowledge while working for their former employer. Although at first glance the facts in Case 77-11 appear to be quite similar to the instant case, they are distinguishable on two very important points: (l) In the instant case Engineer A notified \"current\" and not former clients of Engineer B and offered professional services to them. (2) Engineer A was still employed by Engineer B when Engineer A notified the clients and others of the offer of professional services. We are therefore now asked to decide whether one engineer in the employ of another who is aware of a pending termination may ethically contact \"current\" clients of an employer and offer professional services to the client without informing the employer.",
+        "An engineer is expected to act, at all times in professional matters for the employer, as a faithful agent and trustee (Section I.4.). That requires the engineer to recognize both a duty of loyalty and good faith. An essential aspect of those is the duty to disclose.",
+        "Another issue related to the conduct of Engineer A is whether Engineer A violated Section III.7. by competing with Engineer B using \"questionable methods.\" It seems obvious that by failing to act as a faithful employee and by failing to disclose the actions to Engineer B, Engineer A engaged in questionable methods of competition. Even if Engineer A was not certain that the actions constituted unethical conduct, Engineer A knew or should have known that they were problematic and dubious and raised the possibility of an ethical violation. Therefore, we are of the view that Engineer A was in violation of Section III. 7.",
+        "It was unethical for Engineer A to notify clients of Engineer B that Engineer A was planning to start a firm and would appreciate being considered for work while still in the employ of Engineer B."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Employee Engineer",
+          "Engineer_A_Employee_Engineer"
+        ],
+        [
+          "Engineer B Employer",
+          "Engineer_B_Employer"
+        ],
+        [
+          "Clients of Engineer B",
+          "Clients_of_Engineer_B"
+        ],
+        [
+          "Post Notice Continued Employment",
+          "Post_Notice_Continued_Employment"
+        ],
+        [
+          "Undisclosed Solicitation While Employed",
+          "Undisclosed_Solicitation_While_Employed"
+        ],
+        [
+          "Engineer A Employer Disclosure Duty",
+          "Engineer_A_Employer_Disclosure_Duty"
+        ],
+        [
+          "Engineer A Questionable Competition Prohibition",
+          "Engineer_A_Questionable_Competition_Prohibition"
+        ],
+        [
+          "BER Case 77-11",
+          "BER_Case_77-11"
+        ]
       ]
     },
     "knowledge": {
       "title": "A separate issue of specialized knowledge",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board says a further violation would appear likely if Engineer A sought particular work using specialized knowledge from employment without full disclosure to Engineer B.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The Board says A would likely have committed a further violation by pursuing a project using specialized knowledge gained at work without fully informing B.",
       "grounds": "The record reports client contacts but identifies no use of specialized project knowledge.",
       "warrant": "Knowledge gained through a specific assignment can place additional restrictions on pursuing that assignment.",
       "backing": "Section III.4.a requires consent of all interested parties in the circumstances it covers.",
@@ -87,14 +127,30 @@
         "Disclosure of specialized knowledge",
         "Engineer_A_Specialized_Knowledge_Disclosure_Duty"
       ],
-      "analyses": [
-        "DP2"
+      "analyses": [],
+      "qualifier": "The Board leaves the factual premise unproved.",
+      "evidence": [
+        "Engineers shall not, without the consent of all interested parties, promote or arrange for new employment or practice in connection with a specific project for which the engineer has gained particular and specialized knowledge.",
+        "A related question under the facts of this case is whether Engineer A violated a duty of disclosure to all interested parties by entering into promotional efforts for work as a principal in connection with work for which Engineer A had gained a particular and specialized knowledge. The facts do not indicate whether Engineer A was attempting to secure work through particular and specialized knowledge gained. Assuming that in fact Engineer A had gained such knowledge and then sought such work without full disclosure to the employer, Engineer B, it appears that Engineer A would have violated Section III.4.a. of the Code. Again, Engineer A owes duties of loyalty, good faith, and disclosure to the employer for which the breach constitutes a violation of the Code. As an employee of Engineer B, Engineer A could not ethically use proprietary information concerning clients, trade secrets, or other valuable information of the employer without full disclosure to the employer."
       ],
-      "qualifier": "The Board leaves the factual premise unproved."
+      "related_entities": [
+        [
+          "Indeterminate Specialized Knowledge Solicitation",
+          "Indeterminate_Specialized_Knowledge_Solicitation"
+        ],
+        [
+          "Engineer A Specialized Knowledge Solicitation",
+          "Engineer_A_Specialized_Knowledge_Solicitation"
+        ],
+        [
+          "Engineer A Proprietary Information Use Limit",
+          "Engineer_A_Proprietary_Information_Use_Limit"
+        ]
+      ]
     },
     "interim": {
       "title": "The brochure during notice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Use of the existing brochure was permissible provided Engineer B told prospective clients during negotiations about the pending termination.",
       "grounds": "Engineer A remained employed but would soon leave.",
       "warrant": "A key employee’s availability can affect selection. Timely disclosure during negotiations could prevent a mistaken expectation of future availability.",
@@ -107,11 +163,35 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board considered a printed amendment unnecessary during this interval."
+      "note": "The Board considered a printed amendment unnecessary during this interval.",
+      "qualifier": "The facts leave open whether B disclosed the impending departure during negotiations.",
+      "evidence": [
+        "Meanwhile, Engineer A continued to work for Engineer B for several additional months after the November termination notice. During that period, Engineer B distributed a previously printed brochure listing Engineer A as one of Engineer B's key employees, and continued to use the previously printed brochure with Engineer A's name in it well after Engineer B did in fact terminate Engineer A.",
+        "Section III.3.a. states in part that \"Engineers shall avoid use of statements containing a material misrepresentation of fact or omitting a material fact necessary to keep statements from being misleading; statements intended or likely to create an unjustified expectation....\" Although that section appears to provide Engineer B with the appropriate guidance under the facts in this case, we are of the view that a requirement that Engineer B insert an addendum or an amendment in the brochure informing prospective clients that Engineer A would soon be leaving the firm is both impracticable and unnecessary. That would be a burden to all firms from the standpoint of both time and cost. We do believe that during the interim period between Engineer A's being given notice of termination and his actual cessation of employment, Engineer B had an obligation, during negotiations with a prospective client, to inform the client of Engineer A's pending termination. However, once Engineer A had been formally dismissed, Engineer B had an ethical obligation to cease using the brochure with Engineer A's name in it entirely.",
+        "It was not unethical for Engineer B to distribute a previously printed brochure listing Engineer A as a key employee provided Engineer B apprised the prospective client during the negotiation of Engineer A's pending termination."
+      ],
+      "related_entities": [
+        [
+          "Prospective Clients of Engineer B",
+          "Prospective_Clients_of_Engineer_B"
+        ],
+        [
+          "Engineer B Termination Awareness",
+          "Engineer_B_Termination_Awareness"
+        ],
+        [
+          "Engineer B Brochure Amendment Requirement Limit",
+          "Engineer_B_Brochure_Amendment_Requirement_Limit"
+        ],
+        [
+          "Honesty in Firm Brochure Representation",
+          "Honesty_in_Firm_Brochure_Representation"
+        ]
+      ]
     },
     "after": {
       "title": "The brochure after departure",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found continued distribution unethical and said Engineer B had to stop using the brochure bearing Engineer A’s name.",
       "grounds": "Engineer B had personally terminated the employment and continued advertising Engineer A as a key employee.",
       "warrant": "The listing now misrepresented a material fact. The Board inferred an intent to enhance the firm’s apparent qualifications from the knowing continuation.",
@@ -123,9 +203,34 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "The other dimension of this case is the actions of Engineer B. Section II.5.a. of the Code specifically states that brochures or other presentations incident to the solicitation of employment shall not misrepresent pertinent facts concerning employers, employees, associates . . . with the intent and purpose of enhancing their qualifications and their work. Thus, the Code provision requires the Board to interpret that provision to determine whether (l) Engineer B in fact misrepresented \"pertinent facts\" and (2) whether it was the intent and purpose of Engineer B to \"enhance the firm's qualifications and work.\" Both prongs must be present for a violation of Section II.5.a. to exist.",
+        "The second point of inquiry is whether it was the \"intent and purpose\" of Engineer B to \"enhance the firm's qualifications and work\" by including Engineer A's name in the promotional brochure after Engineer A had left the firm. The facts presented in the case appear to demonstrate that Engineer B acted with \"intent and purpose\" in distributing the misleading brochure. Certainly, Engineer B was well aware of the impending termination of Engineer A. Engineer B was the very person who terminated Engineer A. Engineer B distributed the brochure while Engineer A was still employed but had been given a notice of termination by Engineer B. That could easily mislead potential clients into believing that Engineer A, noted as a key employee, would be available in the firm for consultation on future projects. Moreover, Engineer B distributed the brochure after Engineer A had left the firm. That is a clear misrepresentation of a pertinent fact with the intent to enhance the firm's qualifications and as such constitutes a violation of the Code.",
+        "However, once Engineer A had been formally dismissed, Engineer B had an ethical obligation to cease using the brochure with Engineer A's name in it entirely.",
+        "It was unethical for Engineer B to distribute a brochure listing Engineer A as a key employee after Engineer A's actual termination."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Principal Engineer",
+          "Engineer_B_Principal_Engineer"
+        ],
+        [
+          "Stale Brochure Personnel Listing",
+          "Stale_Brochure_Personnel_Listing"
+        ],
+        [
+          "Engineer B Brochure Accuracy Duty",
+          "Engineer_B_Brochure_Accuracy_Duty"
+        ],
+        [
+          "Engineer B Brochure Accuracy Bar",
+          "Engineer_B_Brochure_Accuracy_Bar"
+        ]
       ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

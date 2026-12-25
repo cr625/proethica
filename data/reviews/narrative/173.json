@@ -2,7 +2,7 @@
   "case_id": "173",
   "ber": "86-4",
   "source_sha256": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
-  "questions_sha256": "74e878fd377851332c08b9918f28bc69fd56f99400247013fdc189f28c090d0b",
+  "questions_sha256": "39541d697aa61dd767ed9d4f7f9548c26da0b94e422a612a2777c1c43f7cb380",
   "conclusion_sha256": "bc736688c631a0001f067dc3d296b1cc0b6634b4bf190d00fa756156ea01b168",
   "opening": "Engineer A signs and seals the sheets of two sets of subdivision plans, five sheets for grading and 38 for public improvements. Dissatisfied with the plans, the client pays the full fee, discharges Engineer A and obtains the originals. Engineer A retains reproducible copies.",
   "participants": [
@@ -57,7 +57,7 @@
   "arguments": {
     "notice": {
       "title": "Review without prior notice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no violation in undertaking the services without first notifying Engineer A.",
       "grounds": "The client paid and discharged the original designer before retaining Engineer B.",
       "warrant": "Termination satisfied the exception to the review restriction. The original work still informed the redesign, making consultation useful before modification.",
@@ -69,11 +69,42 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "The issue of one engineer reviewing the work of another engineer has been the subject of many Board decisions over the years. Section III.8.a. admonishes engineers against reviewing the work of another engineer for the same client except with the expressed knowledge of the engineer or unless the original relationship between the first engineer and the client has been terminated.",
+        "While the facts of Case 79-7 are different from those in the instant case in that in the instant case the client clearly discharged Engineer A from his services, we think that many of the reasons for Section III.8.a. as stated in Case 79-7 are relevant to the discussion of the facts present in this case. While this Board concedes that Engineer B did not act unethically in agreeing to review the work of Engineer A without notifying Engineer A, we are troubled by much of the actions undertaken by Engineer B subsequent to his review of Engineer A's work. While it is true that Engineer A had been \"discharged\" by the client, Engineer A still maintained a connection with the work which he had performed by virtue of the fact that the client passed along Engineer A's work product to Engineer B. In addition, the facts indicate that Engineer B took those plans and made certain modifications in those plans. For the reasons cited in Case 79-7 we think it would have been wiser and more professional for Engineer B to consult with Engineer A before undertaking to modify the plans prepared by Engineer A.",
+        "Engineer B was not unethical in performing services for the client without first notifying Engineer A."
+      ],
+      "related_entities": [
+        [
+          "Client Subdivision Project Client",
+          "Client_Subdivision_Project_Client"
+        ],
+        [
+          "Engineer A Post-Discharge Phase",
+          "Engineer_A_Post-Discharge_Phase"
+        ],
+        [
+          "No Communications Between Engineers",
+          "No_Communications_Between_Engineers"
+        ],
+        [
+          "Engineer B Reviewing Engineer",
+          "Engineer_B_Reviewing_Engineer"
+        ],
+        [
+          "Engineer B Peer Review Notification Duty",
+          "Engineer_B_Peer_Review_Notification_Duty"
+        ],
+        [
+          "Case 79-7",
+          "Case_79-7"
+        ]
       ]
     },
     "changes": {
       "title": "Identifying the revisions",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical to change individual sheets without clearly marking the changes.",
       "grounds": "The general note referred to revisions without identifying any change to the systems or grading.",
       "warrant": "A reader cannot tell from an unspecified note which features have changed. The omission misleads regardless of intent.",
@@ -85,11 +116,38 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "The more critical issue involved in this case concerns Engineer B's activities relating to the \"redesign\" of the project. We view the conduct of Engineer B under the facts of this case to be misleading either intentionally or unwittingly. It is clear that Engineer B had an ethical obligation to make all necessary notations of changes which he had made with respect to the grading plans, housing pads, routing of streets, storm drains, pipe dimensions, sewers, and utilities. His failure to do so constituted a form of deception which places him in violation of Section III.3.a.",
+        "We acknowledge that Engineer B did in fact note on the title sheet of the public improvement plans that he was taking responsibility for the \"revisions of the plans.\" However, as we have indicated, Engineer B's failure to state with specificity what those changes in fact were made such a notation on the title sheet virtually meaningless.",
+        "Engineer B was unethical in making changes on specific sheets of a set of drawings without clearly indicating those changes."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Redesign Engineer",
+          "Engineer_B_Redesign_Engineer"
+        ],
+        [
+          "Undocumented Plan Revisions",
+          "Undocumented_Plan_Revisions"
+        ],
+        [
+          "Honesty in Plan Revision Notation",
+          "Honesty_in_Plan_Revision_Notation"
+        ],
+        [
+          "Engineer B Undocumented Revision Deception",
+          "Engineer_B_Undocumented_Revision_Deception"
+        ],
+        [
+          "Engineer B Revision Responsibility Duty",
+          "Engineer_B_Revision_Responsibility_Duty"
+        ]
       ]
     },
     "credit": {
       "title": "Credit for the work retained",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer B needed to distinguish each engineer’s contribution.",
       "grounds": "Parts of the original design remained alongside new work without attribution.",
       "warrant": "Taking responsibility for revisions does not identify the author of each part.",
@@ -101,11 +159,29 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "Engineers shall give credit for engineering work to those to whom credit is due, and will recognize the proprietary interests of others.",
+        "The facts seem to suggest that the client gave Engineer B the plans prepared by Engineer A to use as a guide in the redesign. Rather than starting from scratch and redesigning the project, Engineer B appears to have \"mixed and matched\" the plans prepared by Engineer A with what he thought would be appropriate, never indicating which represented the work of Engineer A and which represented his own work. We think such conduct violates Section III.9. of the Code."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Original Design Engineer",
+          "Engineer_A_Original_Design_Engineer"
+        ],
+        [
+          "Intact Seal On Revised Plans",
+          "Intact_Seal_On_Revised_Plans"
+        ],
+        [
+          "Work Attribution in Redesign",
+          "Work_Attribution_in_Redesign"
+        ]
       ]
     },
     "majority": {
       "title": "Majority on the complete set",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The majority found it unethical for Engineer B to omit acknowledgment of full responsibility for the entire set.",
       "grounds": "Engineer B made fundamental changes to several interconnected systems while accepting responsibility only for revisions.",
       "warrant": "Changes in individual systems can affect the integrity of the design as a whole, making a limited statement inadequate in the majority’s view.",
@@ -118,13 +194,36 @@
       "analyses": [
         "DP3"
       ],
-      "rebuttal": "Two dissents challenge this finding for different reasons."
+      "rebuttal": "Two dissents challenge this finding for different reasons.",
+      "evidence": [
+        "We acknowledge that Engineer B did in fact note on the title sheet of the public improvement plans that he was taking responsibility for the \"revisions of the plans.\" However, as we have indicated, Engineer B's failure to state with specificity what those changes in fact were made such a notation on the title sheet virtually meaningless.",
+        "In addition, we are troubled by Engineer B's failure to acknowledge responsibility for the full design by notations on the drawings. (See Section III.9.) This suggests a lack of recognition on the part of Engineer B that his modifications in the design might have a significant impact upon the efficacy and integrity of the entire project design. Engineer B seems to have taken the position that he would only assume responsibility for those changes which he had made by virtue of his modifications, failing to recognize the fact that once he began to make fundamental changes to certain aspects of the design, his modifications might have an overall impact upon the entire design of the project.",
+        "Engineer B was unethical in failing to note his assumption of full responsibility for the entire set of drawings."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Design Impact Recognition Failure",
+          "Engineer_B_Design_Impact_Recognition_Failure"
+        ],
+        [
+          "Accountability for Plan Revisions",
+          "Accountability_for_Plan_Revisions"
+        ],
+        [
+          "Accountability for Full Design",
+          "Accountability_for_Full_Design"
+        ],
+        [
+          "Engineer B Revision Responsibility Duty",
+          "Engineer_B_Revision_Responsibility_Duty"
+        ]
+      ]
     },
     "control": {
       "title": "First dissent on responsible charge",
-      "attribution": "ProEthica’s analysis of the dissent",
+      "attribution": "ProEthica's analysis of the dissent",
       "claim": "The first dissent says Engineer B could not ethically assume responsibility for the entire design.",
-      "grounds": "Engineer B retained work that Engineer A had prepared and controlled. The dissent also describes missing design information.",
+      "grounds": "B retained parts of A’s work. The first dissent says B lacked the design basis, calculations and technical specifications.",
       "warrant": "Responsibility for technical work should follow preparation and control. Review alone cannot give a successor responsible charge of the original work.",
       "backing": "The dissent invokes II.2.c on the qualified preparer’s seal for each technical segment.",
       "reference": "provisions",
@@ -132,25 +231,63 @@
         "Responsible charge",
         "Responsible_Charge_over_Sealed_Plans"
       ],
-      "analyses": []
+      "analyses": [],
+      "qualifier": "The dissent introduces the limit on B’s access to design materials. The facts do not describe those materials.",
+      "evidence": [
+        "Some of Engineer A's work was retained. Engineer B did not originate that work and was not in responsible charge of it. Also, case facts indicate Engineer B reviewed A's work without benefit of the basis of design, design calculations, and technical specifications. Pertinent to this case, but not covered in the case text, is Code II.2.c. requiring each technical segment of a project to be \"signed and sealed only by the qualified engineer who prepared the segment.\" There appears to be no major difference in ethical concept between identifying responsibility for each technical segment and this case where Engineers A and B, of different business entity, contributed to project design. Under these conditions Engineer B could not ethically assume responsibility for the entire design."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Original Design Engineer",
+          "Engineer_A_Original_Design_Engineer"
+        ],
+        [
+          "Intact Seal On Revised Plans",
+          "Intact_Seal_On_Revised_Plans"
+        ],
+        [
+          "Engineer B Full Design Responsibility Duty",
+          "Engineer_B_Full_Design_Responsibility_Duty"
+        ]
+      ]
     },
     "liability": {
       "title": "Second dissent on the extent of liability",
-      "attribution": "ProEthica’s analysis of the dissent",
+      "attribution": "ProEthica's analysis of the dissent",
       "claim": "The second dissent would find no violation on the third question.",
       "grounds": "The client arranged for one engineer to revise drawings prepared by another.",
       "warrant": "Requiring full personal responsibility for both contributions would impose potentially unlimited liability on the successor in this dissent’s view.",
       "backing": "The dissent challenges the majority’s reading of III.9 in light of the permission to undertake the review under the historical III.8.a.",
       "reference": "provisions",
       "duty": [
-        "Responsibility for revisions",
-        "Engineer_B_Revision_Responsibility_Duty"
+        "Scope of responsibility for the whole design",
+        "Accountability_for_Full_Design"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "This case is one of many which can be expected to produce painful conflicts for the engineering profession in the marketplace of liability. The high public esteem which our profession has enjoyed in public opinion polls is due, in part, to the premise that the interest of the public and the client is paramount, and this view has been reaffirmed in numerous BER opinions. Question 3 poses a particularly ominous dilemma for the practicing professional and clearly delineates a conflict between ethical standards of the highest order and legal liability. Section III.9. brings this issue into sharp focus on the instant case. A literal application of this Code section was applied in the majority opinion on Question 3. It is obvious, however, that such a strict application places Engineer B in an untenable position of \" . . . accept(ing) personal responsibility for all professional activities,\" a position of virtually unlimited liability thrust upon him by the manner in which his client chose to handle the situation. To argue that III.9. can be applied equally to Engineer A is to negate the application of III.8.a. to Question 1. On Question 3 the Board should have found that Engineer B was not unethical based primarily on the adjective \"full\" contained in the question as being too restrictive an expectation for Engineer B's liability."
+      ],
+      "related_entities": [
+        [
+          "Client Subdivision Project Client",
+          "Client_Subdivision_Project_Client"
+        ],
+        [
+          "Engineer B Revision Responsibility Duty",
+          "Engineer_B_Revision_Responsibility_Duty"
+        ],
+        [
+          "Engineer B Full Design Responsibility Duty",
+          "Engineer_B_Full_Design_Responsibility_Duty"
+        ],
+        [
+          "Engineer B Peer Review Notification Duty",
+          "Engineer_B_Peer_Review_Notification_Duty"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP4": "What procedure to use for Engineer A’s existing signature and seal."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

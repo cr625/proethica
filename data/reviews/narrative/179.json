@@ -2,7 +2,7 @@
   "case_id": "179",
   "ber": "98-4",
   "source_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
-  "questions_sha256": "56592ccb04c0b5c5a9863e7ed296a954427a95bef1ea23d3b7cb8ee01b9754b6",
+  "questions_sha256": "3616e9f0e198fe04fbbcc20c33f9384e58f6d21d5b2bab5f6a452754ed96b633",
   "conclusion_sha256": "d5d097018413637e56e410d89c4f939428e0cf5f1b864eebd0849e871e698271",
   "opening": "Engineer A reviews documents for ABC Manufacturing to form an expert opinion in a patent dispute. The company pays her for the work. Several years later Attorney X represents a plaintiff in a product liability suit against ABC.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "plaintiff": {
       "title": "Working for the plaintiff",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it ethical for Engineer A to accept the unrelated product liability assignment.",
       "grounds": "The patent engagement had ended years earlier. The later claim involved no aspect of that work.",
       "warrant": "Loyalty to a former client does not create a permanent bar to taking an adverse position on an independent matter.",
@@ -59,11 +59,47 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The Board recognizes that an engineer could exercise discretion to decline."
+      "qualifier": "The Board recognizes that an engineer could exercise discretion to decline.",
+      "evidence": [
+        "Engineer A was retained by ABC Manufacturing for the purpose of reviewing documents to form an opinion in a patent litigation matter in an area of Engineer A’s expertise. Engineer A performed the requested services and was paid for her work by ABC Manufacturing. Several years later, Engineer A was retained by Attorney X who represented a plaintiff in product liability litigation against ABC Manufacturing in a matter not involving any aspect of the earlier patent litigation.",
+        "After careful review and analysis of the facts and circumstances in the case, we believe the facts do not rise to the level of a conflict of interest prohibited by the Code of Ethics. While engineers clearly have certain basic professional obligations to their employers and clients to protect their interests, engineers do not have a duty of absolute loyalty under which the engineer can never take a position adverse to the interests of a former client. Being a “faithful agent and trustee” to a client does not obligate an engineer to a duty of absolute devotion in perpetuity (See Code Section II.4.). Such an approach would be impractical and compromise the autonomy and professional independence of engineers. This is particularly true in the present case, where the matters at issue are not in any way related to any previous work Engineer A performed for either of her former clients.",
+        "While all engineers must make professional decisions based upon a variety of considerations and factors, engineers must analyze technical matters, weighing all appropriate considerations. For a variety of reasons, some engineers might choose to decline an engagement that could place the engineer in a position adverse to the interests of a former client, even though the engagement is not in any way related to the engineer’s earlier services to the client. However, the Board of Ethical Review is not prepared to say that an engineer who fails to follow this approach is somehow acting in violation of the NSPE Code of Ethics. To do so would undermine the individual judgment, independence, and discretion that each engineer must exercise.",
+        "It was ethical for Engineer A to provide services to the parties in the manner described under the facts."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Forensic Expert Witness",
+          "Engineer_A_Forensic_Expert_Witness"
+        ],
+        [
+          "Attorney X Retaining Counsel",
+          "Attorney_X_Retaining_Counsel"
+        ],
+        [
+          "Plaintiff Product Liability Litigant",
+          "Plaintiff_Product_Liability_Litigant"
+        ],
+        [
+          "Plaintiff Side Litigation Retention",
+          "Plaintiff_Side_Litigation_Retention"
+        ],
+        [
+          "Post Engagement Phase With ABC",
+          "Post_Engagement_Phase_With_ABC"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ],
+        [
+          "Engineer A Faithful Agent Limit",
+          "Engineer_A_Faithful_Agent_Limit"
+        ]
+      ]
     },
     "return": {
       "title": "Returning for another patent dispute",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board also approved the later service to ABC.",
       "grounds": "The second patent case was separate from both prior matters despite the return of the same client.",
       "warrant": "The relationship between the assignments matters to whether earlier loyalties compromise the new work. Repeated appearances involving one party alone establish no such conflict.",
@@ -75,11 +111,34 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Several years later, Engineer A was again retained by ABC Manufacturing in a different patent litigation matter not related to either of the proceeding events. Engineer A again performed the requested services and was paid for her work.",
+        "After careful review and analysis of the facts and circumstances in the case, we believe the facts do not rise to the level of a conflict of interest prohibited by the Code of Ethics. While engineers clearly have certain basic professional obligations to their employers and clients to protect their interests, engineers do not have a duty of absolute loyalty under which the engineer can never take a position adverse to the interests of a former client. Being a “faithful agent and trustee” to a client does not obligate an engineer to a duty of absolute devotion in perpetuity (See Code Section II.4.). Such an approach would be impractical and compromise the autonomy and professional independence of engineers. This is particularly true in the present case, where the matters at issue are not in any way related to any previous work Engineer A performed for either of her former clients.",
+        "It was ethical for Engineer A to provide services to the parties in the manner described under the facts."
+      ],
+      "related_entities": [
+        [
+          "ABC Manufacturing Client",
+          "ABC_Manufacturing_Client"
+        ],
+        [
+          "Work for Opposing Parties in Separate Cases",
+          "Both_Sides_Service_With_ABC"
+        ],
+        [
+          "Unrelated Matters Engineer A",
+          "Unrelated_Matters_Engineer_A"
+        ],
+        [
+          "No Prohibited Conflict Finding",
+          "No_Prohibited_Conflict_Finding"
+        ]
       ]
     },
     "independence": {
       "title": "The suggestion of improper advocacy",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board rejected the implication that serving different sides in these matters established a conflict.",
       "grounds": "Opposing counsel questioned the engineer’s work for and against ABC during cross-examination.",
       "warrant": "An engineering expert owes independent technical judgment and need not align permanently with plaintiffs or defendants.",
@@ -89,14 +148,33 @@
         "Professional independence",
         "Professional_Independence_in_Adverse_Engagements"
       ],
-      "analyses": [
-        "DP4"
+      "analyses": [],
+      "note": "The Board acknowledges possible disagreement about appearances and gives no ruling on trial procedure.",
+      "evidence": [
+        "However, during cross-examination at trial, opposing counsel questions Engineer A’s previous relationship both in defense of and in litigation with ABC Manufacturing, implying that by providing those services, Engineer A was acting improperly.",
+        "In this connection, the Board is also concerned by the attorney’s implication under the facts that Engineer A may have acted improperly, with the suggestion that Engineer A’s action may have constituted a conflict of interest. It appears that the attorney was attempting to draw a parallel between the legal profession, where there is an institutionalized “plaintiff’s bar” and “defense bar,” and the engineering profession. However, while engineers may find themselves at times working within the confines of the legal adversarial profession, unlike attorneys, they are not “advocates” in rendering their professional services, they should not be expected to compromise their professional independence and autonomy. While reasonable persons might differ as to whether Engineer A’s actions under the facts would raise either a conflict or an appearance of a conflict, the Board concludes that a conflict does not exist."
       ],
-      "note": "The Board acknowledges possible disagreement about appearances and gives no ruling on trial procedure."
+      "related_entities": [
+        [
+          "Opposing Counsel Cross-Examiner",
+          "Opposing_Counsel_Cross-Examiner"
+        ],
+        [
+          "Impropriety Implication At Trial",
+          "Impropriety_Implication_At_Trial"
+        ],
+        [
+          "Engineer A Advocacy Independence Limit",
+          "Engineer_A_Advocacy_Independence_Limit"
+        ],
+        [
+          "Engineer A Independent Judgment",
+          "Engineer_A_Independent_Judgment"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "When Engineer A should have discussed the earlier work with opposing counsel."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

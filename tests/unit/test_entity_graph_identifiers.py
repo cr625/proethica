@@ -101,6 +101,7 @@ def test_party_and_role_can_have_the_same_title(monkeypatch):
     assert len(nodes) == 2
     assert lookup[title.lower()] == 'role'
     assert nodes[1]['entity_uri'] == str(agent)
+    assert nodes[1]['definition'] == 'Case participant'
     assert (edges[0]['source'], edges[0]['type'], edges[0]['target']) == (
         nodes[1]['id'], 'hasRole', 'role')
     assert _add_committed_graph_edges(12, nodes, edges, lookup) == 0

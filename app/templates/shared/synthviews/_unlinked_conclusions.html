@@ -1,3 +1,4 @@
+{% from 'shared/_board_footnotes.html' import board_footnotes %}
 {% if conclusions %}
 <section class="qc-unlinked mt-3">
   <h6>Board conclusions without a question link</h6>
@@ -5,6 +6,7 @@
   <div class="qc-conclusion">
     <span class="badge bg-success me-1">Board conclusion</span>
     <span class="small">{{ c.text }}</span>
+    {{ board_footnotes(case.doc_metadata if case is defined else document.doc_metadata if document is defined else {}, c.text) }}
   </div>
   {% endfor %}
 </section>

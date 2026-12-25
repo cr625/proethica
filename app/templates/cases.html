@@ -353,6 +353,8 @@
                                     {% endfor %}
                                 </ol>
                                 {% endif %}
+                                {% from 'shared/_board_footnotes.html' import board_footnotes %}
+                                {{ board_footnotes(case.doc_metadata) }}
                             </div>
                             {% endif %}
                         </div>

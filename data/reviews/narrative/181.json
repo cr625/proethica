@@ -2,7 +2,7 @@
   "case_id": "181",
   "ber": "96-8",
   "source_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
-  "questions_sha256": "a16aead1e8e3f3cdbcd34df238f0e14dc02ffe4be559e61571dc12aa28de5e9f",
+  "questions_sha256": "b80b03a8f2803e531f4a045ecfca21f6e07d55628a1e3b219096e2dfe8b209c5",
   "conclusion_sha256": "9fae0a30fdff462ed96f67679906ee677e5caf8866d96a164d0d265d55cb2458",
   "opening": "Engineer A participates in a peer review program that uses confidentiality agreements to encourage firms to share information. At Engineer B’s firm, Engineer A examines technical documents for several recent design projects.",
   "participants": [
@@ -33,7 +33,7 @@
   "arguments": {
     "risk": {
       "title": "Assessing urgency",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board leaves the risk assessment to Engineer A and calls for immediate notice to Engineer B if harm is imminent.",
       "grounds": "The facts indicate possible violations and possible danger without establishing imminence.",
       "warrant": "The reviewer must judge urgency from the available circumstances. Immediate notice gives the designer an opportunity to address a serious risk.",
@@ -44,14 +44,43 @@
         "Engineer_A_Public_Safety_Duty"
       ],
       "analyses": [
-        "DP3",
         "DP5"
       ],
-      "note": "In discussing imminent danger, the Board says Engineer A may cooperate with authorities if Engineer B fails to take appropriate corrective action."
+      "note": "In discussing imminent danger, the Board says Engineer A may cooperate with authorities if Engineer B fails to take appropriate corrective action.",
+      "evidence": [
+        "Following a review of the technical documentation in connection with a series of recent design projects involving Engineer B’s firm, Engineer A discovers that Engineer B’s work may be in violation of state and local safety code requirements and could endanger public health, safety, and welfare.",
+        "Weighing the competing considerations in this case, the Board of Ethical Review is of the opinion that Engineer A will have to exercise appropriate judgment and discretion concerning this matter depending upon all of the facts and circumstances. If Engineer A determines that there is an imminent risk of harm to the public health and safety such as loss of life, serious risk of injury to persons or property, Engineer A must immediately take appropriate steps by notifying Engineer B. In the event that Engineer B fails to take appropriate corrective actions, Engineer A may cooperate with proper authorities in furnishing such information or assistance as may be required. While confidentiality is an important ethical value, as a licensed professional engineer, Engineer A’s paramount responsibility is to protect the public health and safety."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Peer Reviewer",
+          "Engineer_A_Peer_Reviewer"
+        ],
+        [
+          "Potential Public Endangerment From Design Work",
+          "Potential_Public_Endangerment_From_Design_Work"
+        ],
+        [
+          "Public Affected by Safety Risk",
+          "Public_Affected_by_Safety_Risk"
+        ],
+        [
+          "Engineer A Imminent Risk Assessment",
+          "Engineer_A_Imminent_Risk_Assessment"
+        ],
+        [
+          "Public Safety Paramount in Peer Review",
+          "Public_Safety_Paramount_in_Peer_Review"
+        ],
+        [
+          "Engineer A Authority Cooperation Duty",
+          "Engineer_A_Authority_Cooperation_Duty"
+        ]
+      ]
     },
     "discussion": {
       "title": "Seeking early resolution",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "If Engineer A determines that the work violates or may violate safety requirements and endangers the public, Engineer A should immediately discuss the matter with Engineer B.",
       "grounds": "The possible violations surfaced through access to technical information in a confidential review.",
       "warrant": "Direct discussion can clarify the concern promptly while respecting the purpose of the review. Certainty about a violation need not precede action on a danger.",
@@ -63,14 +92,45 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "As part of a peer review visit, Engineer A visits Engineer B’s firm. Following a review of the technical documentation in connection with a series of recent design projects involving Engineer B’s firm, Engineer A discovers that Engineer B’s work may be in violation of state and local safety code requirements and could endanger public health, safety, and welfare.",
+        "Assuming from the facts that Engineer A determines that Engineer B’s work may be in violation of state and local safety code requirements and could endanger public health and welfare, a more appropriate action would be for Engineer A to expeditiously discuss these issues with Engineer B in an effort to seek clarification and early resolution of this issue. If Engineer A and Engineer B are unable to resolve the issue, Engineer A must inform Engineer B that as a professional engineer, his only alternative is to cooperate with the proper authorities as indicated above.",
+        "If Engineer A determines that Engineer B’s work is or may be in violation of state and local safety requirements and endangers public health, safety and welfare, the appropriate action is for Engineer A to immediately discuss these issues with Engineer B in an effort to seek clarification and early resolution of this issue."
+      ],
+      "related_entities": [
+        [
+          "Engineer B Design Engineer",
+          "Engineer_B_Design_Engineer"
+        ],
+        [
+          "Discovered Possible Code Violation",
+          "Discovered_Possible_Code_Violation"
+        ],
+        [
+          "Peer Review Confidentiality Bound",
+          "Peer_Review_Confidentiality_Bound"
+        ],
+        [
+          "Engineer A Confidentiality Duty",
+          "Engineer_A_Confidentiality_Duty"
+        ],
+        [
+          "Engineer A Peer Resolution Engagement",
+          "Engineer_A_Peer_Resolution_Engagement"
+        ],
+        [
+          "Engineer A Peer Review Confidentiality",
+          "Engineer_A_Peer_Review_Confidentiality"
+        ]
       ]
     },
     "warning": {
       "title": "When the engineers cannot resolve the issue",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "If the issue remains unresolved, Engineer A must tell Engineer B that notifying and informing the proper authorities is the only remaining alternative.",
       "grounds": "The review depends on confidentiality, yet the concern involves public danger if the Board’s conditions are met.",
-      "warrant": "When private efforts cannot address such danger, the public safety duty takes priority. The condition concerns resolution of the issue regardless of intent.",
+      "warrant": "If the engineers cannot resolve a danger to the public, the duty to protect the public takes priority over confidentiality.",
       "backing": "The Board interprets the limits of confidentiality under III.4 in light of the duty to cooperate with appropriate authorities discussed in the opinion.",
       "reference": "provisions",
       "duty": [
@@ -78,12 +138,39 @@
         "Engineer_A_Escalation_Warning_Duty"
       ],
       "analyses": [
-        "DP2",
         "DP4"
       ],
-      "qualifier": "The opinion gives no general permission to release the firm’s records."
+      "qualifier": "The opinion gives no general permission to release the firm’s records.",
+      "evidence": [
+        "While the merits of confidentiality are clear, the Board of Ethical Review is faced with a situation in the present case where Engineer A, the engineer performing the peer review, discovers that the work of the engineer being peer reviewed, Engineer B, may be in violation of state and local safety code requirements and could endanger public health and welfare. This ethical dilemma appears to involve two separate provisions of the NSPE Code of Ethics -- Section III.4. and Section II.1.e. The BER has considered at least one case involving an engineer gaining knowledge of information damaging to a client’s interest which involved the public health and safety (see BER Case 76-4). On the one hand, the engineer has an obligation not to disclose confidential information concerning the business affairs or technical processes of any present or former client without their consent. On the other hand, Engineer A, having knowledge of any alleged violation of the Code of Ethics, has an obligation to cooperate with the proper authorities in furnishing such information or assistance as may be required.",
+        "Assuming from the facts that Engineer A determines that Engineer B’s work may be in violation of state and local safety code requirements and could endanger public health and welfare, a more appropriate action would be for Engineer A to expeditiously discuss these issues with Engineer B in an effort to seek clarification and early resolution of this issue. If Engineer A and Engineer B are unable to resolve the issue, Engineer A must inform Engineer B that as a professional engineer, his only alternative is to cooperate with the proper authorities as indicated above.",
+        "If Engineer A determines that Engineer B’s work is or may be in violation of state and local safety requirements and endangers public health, safety and welfare, the appropriate action is for Engineer A to immediately discuss these issues with Engineer B in an effort to seek clarification and early resolution of this issue. If Engineer A and Engineer B are unable to resolve the issue, Engineer A must inform Engineer B that as a professional engineer, his only alternative is to notify and inform the proper authorities as indicated above."
+      ],
+      "related_entities": [
+        [
+          "Confidentiality Versus Cooperation Dilemma",
+          "Confidentiality_Versus_Cooperation_Dilemma"
+        ],
+        [
+          "Proper Authorities",
+          "Proper_Authorities"
+        ],
+        [
+          "Engineer A Authority Cooperation Duty",
+          "Engineer_A_Authority_Cooperation_Duty"
+        ],
+        [
+          "Engineer A Premature Authority Cooperation",
+          "Engineer_A_Premature_Authority_Cooperation"
+        ],
+        [
+          "Public Welfare in Peer Review",
+          "Public_Welfare_in_Peer_Review"
+        ]
+      ]
     }
   },
   "open_issues": {},
-  "status": "reviewed"
+  "status": "reviewed",
+  "reader_version": 2
 }

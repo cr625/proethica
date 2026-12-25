@@ -2,7 +2,7 @@
   "case_id": "172",
   "ber": "85-4",
   "source_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
-  "questions_sha256": "d5c6610655b3b1128ac4fff9ea99b3afa21d8b5beeb1556dc3ba849633e44552",
+  "questions_sha256": "95599a98a2e11ca55553e84faa473df25323175439de3abf66598dcc8caa0ce9",
   "conclusion_sha256": "ae732aa2034843d8ee20ce78de82bb1f177d3a17c002a35c953acd533630176a",
   "opening": "Attorney Z hires Engineer A, a forensic engineer, to prepare an engineering and safety analysis and testify for the plaintiff in a personal injury case.",
   "participants": [
@@ -47,9 +47,9 @@
   "arguments": {
     "objective": {
       "title": "Objectivity in the first assignment",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board approved Engineer A’s refusal to give an opinion the analysis could not support.",
-      "grounds": "The assessment ran against the position of the party paying for the work.",
+      "grounds": "A’s analysis suggested that the plaintiff was at fault. It could not support the favorable report Z sought.",
       "warrant": "An expert’s responsibility for an accurate opinion persists when the findings disadvantage the client.",
       "backing": "Section II.3.a requires objective and truthful professional reports and testimony.",
       "reference": "provisions",
@@ -59,11 +59,37 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Engineer A is a forensic engineer. He is hired as a consultant by Attorney Z to provide an engineering and safety analysis report and courtroom testimony in support of a plaintiff in a personal injury case. Following Engineer A's review and analysis, Engineer A determines that he cannot provide an engineering and safety analysis report favorable to the plaintiff because the results of the report would have to suggest that the plaintiff and not the defendant was at fault in the case.",
+        "Finally, with regard to the duty of the engineer to be objective in his professional reports and statements (II.3.a.), we note that it has sometimes been suggested that engineers who act as paid expert witnesses have an inherent conflict between their duty to tell the truth and their obligation to perform their services consistent with the best interests of the client. We note that in this case, Engineer A developed an analysis report that was inconsistent with the legal interests of the client. Under the facts, Engineer A did not act in the role as a \"hired gun,\" seeking to testify in favor of the client who was paying his fee. We make this point to underscore the importance of forensic engineers \"calling them as they see them.\" Had Engineer A ceased his involvement in the case following the termination of his relationship with Attorney Z, he would have been acting in a wholly ethical manner. His transgressions were a result of his subsequent involvement with Attorney X."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Forensic Expert Witness Engineer",
+          "Engineer_A_Forensic_Expert_Witness_Engineer"
+        ],
+        [
+          "Attorney Z Retaining Attorney",
+          "Attorney_Z_Retaining_Attorney"
+        ],
+        [
+          "A’s Assessment of the Plaintiff’s Fault",
+          "Plaintiff_Fault_Adverse_Finding"
+        ],
+        [
+          "Engineer A Objectivity Maintenance",
+          "Engineer_A_Objectivity_Maintenance"
+        ],
+        [
+          "Engineer A Favorable Report Prohibition",
+          "Engineer_A_Favorable_Report_Prohibition"
+        ]
       ]
     },
     "adverse": {
       "title": "Accepting the opposing assignment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the agreement to provide the defense report unethical.",
       "grounds": "The plaintiff and Attorney Z had shared information in the first review. Attorney X knew the circumstances of its outcome.",
       "warrant": "The same expert could not simply disregard information acquired from one side when assessing the same events for the other.",
@@ -76,11 +102,42 @@
       "analyses": [
         "DP1"
       ],
-      "rebuttal": "Payment, termination and describing the second analysis as independent did not resolve the conflict."
+      "rebuttal": "Payment, termination and describing the second analysis as independent did not resolve the conflict.",
+      "evidence": [
+        "Thereafter, Attorney X, representing the defendant in the case, learns of the circumstances relating to Engineer A's unwillingness to provide a report in support of Attorney Z's case and seeks to retain Engineer A to provide an independent and separate engineering and safety analysis report. Engineer A agrees to provide the report.",
+        "In the present case, the mere fact that Engineer A ceased performing services for Attorney Z would not be an adequate solution to the ethical dilemma at hand. Nor is the fact that Engineer A has agreed to provide a \"separate and independent engineering and safety analysis report.\" On the former point, the fact that Engineer A ceased performing services for Attorney Z does not mitigate the fact that Engineer A throughout his first analysis had access to information, documents, etc., that were made available to him by the plaintiff and plaintiff's attorney in a cooperative and mutually beneficial manner. This Board cannot accept the proposition that following the termination of his relationship with attorney for the plaintiff he would \"blot all\" of that information from his mind and start from \"square one\" in performing his engineering and safety analysis report. Nor do we believe that latter point that Engineer A would be capable of providing a \"separate and independent\" report for the defendant in this case. (See also Section II.4.b.)",
+        "It was unethical for Engineer A to agree to provide a separate engineering and safety analysis report."
+      ],
+      "related_entities": [
+        [
+          "Attorney X Retaining Attorney",
+          "Attorney_X_Retaining_Attorney"
+        ],
+        [
+          "Specialized Case Knowledge From Plaintiff Work",
+          "Specialized_Case_Knowledge_From_Plaintiff_Work"
+        ],
+        [
+          "Engineer A Successive Adverse Retention Conflict",
+          "Engineer_A_Successive_Adverse_Retention_Conflict"
+        ],
+        [
+          "The Board’s Inference About X’s Motive",
+          "Engineer_A_Awareness_Of_Retention_Motive"
+        ],
+        [
+          "Engineer A Adverse Retention Prohibition",
+          "Engineer_A_Adverse_Retention_Prohibition"
+        ],
+        [
+          "BER Case 82-6",
+          "BER_Case_82-6"
+        ]
+      ]
     },
     "consultation": {
       "title": "Discussion with Attorney Z",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "At a minimum, Engineer A should have discussed the matter fully with Attorney Z.",
       "grounds": "The request came from opposing counsel in the same case after the original work ended.",
       "warrant": "The former client has an interest in how specialized knowledge acquired during the assignment might be used.",
@@ -93,11 +150,33 @@
       "analyses": [
         "DP2"
       ],
-      "qualifier": "The Board gives no assurance that discussing the matter with Attorney Z alone would suffice."
+      "qualifier": "The Board gives no assurance that discussing the matter with Attorney Z alone would suffice.",
+      "evidence": [
+        "Engineers shall not, without the consent of all interested parties, participate in or represent an adversary interest in connection with a specific project or proceeding in which the engineer has gained particular specialized knowledge on behalf of a former client or employer.",
+        "Even if Engineer A was so naive as to believe that Attorney X was unaware of the circumstances of his termination, we believe that this would not excuse his actions. Section III.4.b. is clear in this regard. At a bare minimum, Engineer A should have fully discussed the issue with Attorney Z."
+      ],
+      "related_entities": [
+        [
+          "Attorney Z Former Client",
+          "Attorney_Z_Former_Client"
+        ],
+        [
+          "Consent and Consultation With Z",
+          "Missing_Consent_From_Attorney_Z"
+        ],
+        [
+          "Engineer A Former Client Consultation",
+          "Engineer_A_Former_Client_Consultation"
+        ],
+        [
+          "Specialized Case Knowledge From Plaintiff Work",
+          "Specialized_Case_Knowledge_From_Plaintiff_Work"
+        ]
+      ]
     },
     "loyalty": {
       "title": "Duration of trust and loyalty",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board recognized a continuing duty through at least the duration of this proceeding.",
       "grounds": "Engineer A still held information obtained from the plaintiff’s side while the dispute continued.",
       "warrant": "The former client remains exposed to adverse use of information as long as the same dispute is pending.",
@@ -107,14 +186,37 @@
         "Loyalty to a former client",
         "Engineer_A_Former_Client_Loyalty_Duty"
       ],
-      "analyses": [
-        "DP5"
+      "analyses": [],
+      "note": "The Board left the ultimate duration open.",
+      "evidence": [
+        "It may be argued, as was stated in the earlier BER Case 74-2, that Engineer A's loyalties under these facts were not divided because he had terminated his relationship with plaintiff's attorney. However, we must recognize that while Engineer A may not currently have a professional relationship with a former client, he still has an ethical obligation to that client to protect certain confidential information and facts, as well as a certain duty of trust and loyalty. How long that duty of trust and loyalty must be maintained we are not prepared to state at this time. However, we are certainly willing to state that such a duty exists for the duration of one legal proceeding.",
+        "Engineers shall not reveal facts, data, or information without the prior consent of the client or employer except as authorized or required by law or this Code."
       ],
-      "note": "The Board left the ultimate duration open."
+      "related_entities": [
+        [
+          "Plaintiff Engagement Terminated Fee Paid",
+          "Plaintiff_Engagement_Terminated_Fee_Paid"
+        ],
+        [
+          "Pending Personal Injury Case",
+          "Pending_Personal_Injury_Case"
+        ],
+        [
+          "Retained Plaintiff Confidential Information",
+          "Retained_Plaintiff_Confidential_Information"
+        ],
+        [
+          "Engineer A Former Client Confidentiality Duty",
+          "Engineer_A_Former_Client_Confidentiality_Duty"
+        ],
+        [
+          "Confidentiality Owed to Former Client",
+          "Confidentiality_Owed_to_Former_Client"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether an advance waiver should have been sought when the first engagement ended."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

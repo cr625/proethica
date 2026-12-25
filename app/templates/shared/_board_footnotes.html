@@ -1,0 +1,15 @@
+{% macro board_footnotes(metadata, conclusion=none) %}
+  {% if metadata is mapping %}
+    {% for note in metadata.get('board_footnotes') or [] %}
+      {% if note.conclusion in (metadata.get('conclusion_items') or []) and (conclusion is none or conclusion == note.conclusion) %}
+        {% set pdf = metadata.get('pdf_url') or '' %}
+        <div class="board-footnote small text-muted mt-1">
+          <strong>Board footnote {{ note.number }}</strong> {{ note.text }}
+          {% if pdf.startswith('https://www.nspe.org/') and note.page is integer and note.page > 0 %}
+            <a href="{{ pdf }}#page={{ note.page }}">NSPE, p. {{ note.page }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endmacro %}

@@ -2,7 +2,7 @@
   "case_id": "177",
   "ber": "94-5",
   "source_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
-  "questions_sha256": "fedad3027af1447e7fcb2f51bb8e5a0ebcc98531333b9f189a8e7559c131bd57",
+  "questions_sha256": "54b041fa926dc3b96300d095ee01f5bd9da47fe852f72eec3f5f2b502d3688c2",
   "conclusion_sha256": "ff0c85431ee3cf8dce65195b19c46e54aa2b1e0295927fd0cc95df8da9ca7210",
   "opening": "The city retains Firm A to review development plans and inspect infrastructure that will pass to the city. Developers pay the city’s review expenses and the cost of inspection for compliance with city standards. The ordinance also requires separate inspection at the developers’ expense to protect their own interests.",
   "participants": [
@@ -50,27 +50,69 @@
   "arguments": {
     "dual": {
       "title": "Conflicting responsibilities",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the combination of city engineer and private review and inspection services unethical on these facts.",
       "grounds": "Firm A prepared drawings for developers and reviewed them for the city. One client paid for services benefiting the other.",
       "warrant": "The firm would have to judge its own private work for a public client whose interests may differ. The payment arrangement deepens that conflict.",
-      "backing": "Section II.4.d restricts public participation in decisions about services the engineer or firm provides.",
+      "backing": "II.4.d limits participation in public decisions about work the firm provides. The Board stresses Firm A’s review of its own drawings and its divided loyalty.",
       "reference": "provisions",
       "duty": [
         "Conflict between clients",
         "Conflict_of_Interest_in_Dual_Client_Service"
       ],
       "analyses": [
-        "DP1",
-        "DP4"
+        "DP1"
       ],
-      "note": "The question and conclusion use Engineer A. The facts and discussion describe Firm A. The Board prescribes no replacement funding arrangement."
+      "note": "The question and conclusion say Engineer A. The facts and discussion identify Firm A as the consultant.",
+      "evidence": [
+        "City engages the services of a private consulting engineering firm, Firm A, to provide design review and construction inspection. In accordance with local ordinance governing land development, private developers are required to submit plans to the city for review and approval. The developer must pay the city's expenses for having Firm A review the drawings. Additionally, during construction the developer must also pay for inspection services, to be provided by Firm A on the city's behalf.The ordinance states specifically that these inspection services are solely for the purpose of ensuring the construction of infrastructure within the development, which is to be turned over to the city, is constructed in accordance with the city's design standards. The developer must pay for separate inspection services in order to protect his interests. Firm A also provides design and inspection services for private developers within the city.",
+        "Based upon the earlier cited decisions and the facts presented, the Board reaffirms the view that the circumstances described are in violation of Section II.4.d. The Board cannot see how an engineer can wear the multitude of hats herein described and still represent the best interest of his clients. As described by the facts, Firm A is a private consulting engineering firm that regularly prepares drawings for developers and at the same time reviews those drawings at developer expense for the benefit of the city, and also performs inspection services at developer expense for the benefit of the city. We cannot see how Firm A can adequately represent the separate and sometimes differing interests of its clients under the facts presented. We are particular troubled by the fact that Firm A is expected to perform review and inspection services for one client while being compensated for those services by another client.",
+        "It was unethical for Engineer A to serve as city engineer and also provide review and inspection services for private developers within the city."
+      ],
+      "related_entities": [
+        [
+          "Firm A City Engineer",
+          "Firm_A_City_Engineer"
+        ],
+        [
+          "Firm A Private Developer Consultant",
+          "Firm_A_Private_Developer_Consultant"
+        ],
+        [
+          "City Client",
+          "City_Client"
+        ],
+        [
+          "Private Developers Regulated Party",
+          "Private_Developers_Regulated_Party"
+        ],
+        [
+          "Private Developers Client",
+          "Private_Developers_Client"
+        ],
+        [
+          "Firm A Faithful Agent Duty to City",
+          "Firm_A_Faithful_Agent_Duty_to_City"
+        ],
+        [
+          "Firm A Faithful Agent Duty to Developers",
+          "Firm_A_Faithful_Agent_Duty_to_Developers"
+        ],
+        [
+          "Firm A Cross Client Compensation",
+          "Firm_A_Cross_Client_Compensation"
+        ],
+        [
+          "Firm A Cross Client Compensation Limit",
+          "Firm_A_Cross_Client_Compensation_Limit"
+        ]
+      ]
     },
     "marketing": {
       "title": "The claimed savings",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board questioned using the city position to market a 50 percent saving.",
-      "grounds": "Firm A promoted savings while the ordinance required a separate inspection to protect the developer.",
+      "grounds": "Firm A told prospective clients they could save 50 percent. The ordinance requires separate inspection to protect the developer’s interests.",
       "warrant": "Meeting city standards alone might leave private interests unprotected. The offer raised a question about the scope of service the developer would receive.",
       "backing": "The discussion applies the conflict concern in II.4.d to the different purposes of the two inspections.",
       "reference": "provisions",
@@ -81,11 +123,36 @@
       "analyses": [
         "DP2"
       ],
-      "qualifier": "The Board raises a possibility. The case establishes neither actual savings nor a deficient inspection."
+      "qualifier": "The Board raises a possibility. The case establishes neither actual savings nor a deficient inspection.",
+      "evidence": [
+        "The developer must pay for separate inspection services in order to protect his interests. Firm A also provides design and inspection services for private developers within the city. In fact, Firm A uses its position as the city's engineer as a marketing tool, openly telling prospective clients that they can save 50% on inspection costs by using their firm.",
+        "We are also uncomfortable with Firm A using its position as city engineer to openly market his services with prospective clients. Since the beneficiary of the services in question is the city, the marketing technique suggests that Firm A may be offering developers less than the full range of services required to perform the services adequately but sufficient enough to cause the work to be approved by the city."
+      ],
+      "related_entities": [
+        [
+          "Firm A Proper Solicitation Duty",
+          "Firm_A_Proper_Solicitation_Duty"
+        ],
+        [
+          "Firm A Inspection Purpose Limit",
+          "Firm_A_Inspection_Purpose_Limit"
+        ],
+        [
+          "Firm A Official Position Marketing Limit",
+          "Firm_A_Official_Position_Marketing_Limit"
+        ],
+        [
+          "Firm A Inadequate Service Risk",
+          "Firm_A_Inadequate_Service_Risk"
+        ],
+        [
+          "Developers Review and Inspection Payment Duty",
+          "Developers_Review_and_Inspection_Payment_Duty"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether the city should revise its ordinance or change how it selects inspectors."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

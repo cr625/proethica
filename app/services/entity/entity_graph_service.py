@@ -101,7 +101,7 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
             'type': 'agents',
             'entity_type': 'Agent',
             'label': label,
-            'definition': str(definition) if definition else 'Case party (committed graph)',
+            'definition': str(definition) if definition else 'Case participant',
             'pass': 1,
             'section': 'committed',
             'color': '#f59e0b',

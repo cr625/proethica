@@ -16,3 +16,5 @@
 {% else %}
   <span class="small">{{ c.text }}</span>
 {% endif %}
+{% from 'shared/_board_footnotes.html' import board_footnotes %}
+{{ board_footnotes(case.doc_metadata if case is defined else document.doc_metadata if document is defined else {}, c.text) }}
