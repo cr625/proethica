@@ -1,0 +1,16 @@
+{
+ "case": 163,
+ "records": [
+  "104522",
+  "104524"
+ ],
+ "prior": "ResponsibleChargeEngineerRole",
+ "current": "SupervisorEngineerRole",
+ "reason": "A directed the engineers generally and could not check the plans in detail. The duty to exercise direct control when sealing remains separate.",
+ "version": {
+  "id": 410,
+  "vid": 5163,
+  "version_number": 22,
+  "content_hash": "a13680d4cd4c8f295ded1b6ac0137b4c38f27e76bf21e8582270ae0248348c48"
+ }
+}

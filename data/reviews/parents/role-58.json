@@ -1,0 +1,15 @@
+{
+ "case": 58,
+ "records": [
+  "94443"
+ ],
+ "prior": "ResponsibleChargeEngineerRole",
+ "current": "SupervisorEngineerRole",
+ "reason": "W supervised D’s work and delegated the layout. Project responsibility and an offer to sign establish no detailed check of the design.",
+ "version": {
+  "id": 367,
+  "vid": 5162,
+  "version_number": 34,
+  "content_hash": "a5f3c5baba160d1cde88445cf9c095b9633a2c35b4500945c6b5c7779caa63a3"
+ }
+}

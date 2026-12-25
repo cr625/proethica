@@ -1,0 +1,230 @@
+{
+ "batch": 9,
+ "reviewed": 27,
+ "updated": 24,
+ "matches": [],
+ "cases": {
+  "151": {
+   "opinion": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+   "finding": "The Board relied on findings by the proper legal authority in considering the specified personal conduct.",
+   "classes": [
+    {
+     "id": 102158,
+     "term": "GovernmentalAuthorityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  },
+  "157": {
+   "opinion": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+   "finding": "A reviewed subcontractor work for the employer. The Board left further efforts to A’s conscience.",
+   "classes": [
+    {
+     "id": 103574,
+     "term": "EngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 103575,
+     "term": "EmployerRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103576,
+     "term": "ContractorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  },
+  "161": {
+   "opinion": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+   "finding": "Firms A and B proposed X’s expertise. The Board distinguished their offers as prime professionals from the agency’s ability to engage X directly.",
+   "classes": [
+    {
+     "id": 101561,
+     "term": "ConsultantEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 101562,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 101594,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "163": {
+   "opinion": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+   "finding": "A gave general supervision and could not check the plans in detail. The Board required direct control and personal supervision for sealing.",
+   "classes": [
+    {
+     "id": 104522,
+     "term": "SupervisorEngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 104549,
+     "term": "ResponsibleChargePrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 104550,
+     "term": "ReviewAdequacyPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 104568,
+     "term": "ProfessionalAccountabilityObligation",
+     "previous": "CompetenceObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 118144,
+     "term": "PersonalPreparationSealConstraint",
+     "previous": "ProceduralConstraint",
+     "parent": "RegulatoryConstraint"
+    }
+   ]
+  },
+  "164": {
+   "opinion": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+   "finding": "WXY could serve City H in the stated capacities while keeping judgments about its own work independent.",
+   "classes": [
+    {
+     "id": 109506,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "166": {
+   "opinion": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+   "finding": "Doe could emphasize actual managerial experience. The opinion describes the adviser as an employment counselor.",
+   "classes": [
+    {
+     "id": 101753,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "167": {
+   "opinion": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+   "finding": "The official proposed gifts to secure the work. The Board rejected the arrangement.",
+   "classes": [
+    {
+     "id": 102300,
+     "term": "GovernmentRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  },
+  "168": {
+   "opinion": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+   "finding": "The former employees could generally seek work. The Board faulted both sides for disparaging the other’s ability.",
+   "classes": [
+    {
+     "id": 102466,
+     "term": "EngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 102511,
+     "term": "ObjectivityObligation",
+     "previous": "CollegialObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "169": {
+   "opinion": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+   "finding": "A’s connection to the project had ended. B could inspect for the new owner and report. The Board left the equipment sizing undecided.",
+   "classes": [
+    {
+     "id": 103033,
+     "term": "DesignEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 103034,
+     "term": "ConsultantEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 103035,
+     "term": "PrimeEngineerRole",
+     "previous": "Role",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 103038,
+     "term": "RegulatoryAuthorityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103057,
+     "term": "ProfessionalDignityPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    },
+    {
+     "id": 103058,
+     "term": "PeerReviewCooperationPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 103063,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 103084,
+     "term": "PublicConfidencePrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "RelationalPrinciple"
+    }
+   ]
+  },
+  "170": {
+   "opinion": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+   "finding": "A had already studied the matter for the government. The later request to testify for the claimant concerned the same project.",
+   "classes": [
+    {
+     "id": 103733,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103734,
+     "term": "ContractorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  }
+ }
+}
