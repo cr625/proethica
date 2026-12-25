@@ -1,0 +1,244 @@
+{
+ "4": {
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "reader_sha256": "94844d235b20fa9bb52f4182342fefb21543b2f1badd07b936516ad6d126c044",
+  "graph_sha256": "55f399dc40383bb43c19fbe289fa037a697db748b49cf767b109a7b98f846b11",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "mitigation"
+   ],
+   [
+    1,
+    "disclosure"
+   ],
+   [
+    2,
+    "contract"
+   ]
+  ],
+  "destinations": 16,
+  "finding": "K’s response to the diversion risk and the duty to present both options belong to the design decision. The duty to proceed follows the City’s choice."
+ },
+ "5": {
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "reader_sha256": "a156b5867b23e41f328eca6c5472f50f0d60da50bc1231e118815b65911e570e",
+  "graph_sha256": "4720b3316036379361d1a8ced1731c1f868d4d9346e38ac3fe36ecbf98a6edbb",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "responsibility"
+   ],
+   [
+    2,
+    "challenge"
+   ],
+   [
+    2,
+    "correction"
+   ]
+  ],
+  "destinations": 16,
+  "finding": "The first decision concerns DBA’s account of residents’ views. M’s later decision concerns both the basis for challenging the report and the order in which to seek correction."
+ },
+ "6": {
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "reader_sha256": "befa9a48960e64e53777f6a12ffe45e95692ee6083303e56e7d1c9bb6a1dd111",
+  "graph_sha256": "e05c93a6e109afa0aaf49d155fd092861c6e7cb08b7d3da398ac8be48b498ce4",
+  "decisions": 3,
+  "arguments": 4,
+  "pairs": [
+   [
+    1,
+    "report"
+   ],
+   [
+    2,
+    "investigation"
+   ],
+   [
+    2,
+    "awards"
+   ],
+   [
+    3,
+    "response"
+   ]
+  ],
+  "destinations": 21,
+  "finding": "B’s report preceded verification. The findings on the two Z contracts explain A’s assessment. The City Engineer’s refusal prompted a separate duty to act."
+ },
+ "7": {
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "reader_sha256": "bc81db9ca1140266b1298ab6f80325b1b842d3204bd7beebc69f96e3b4ac7a53",
+  "graph_sha256": "edbaa5832455c7893c94ba20adf67fa14aca9372668fdaf6b91460502f7cd9ba",
+  "decisions": 4,
+  "arguments": 5,
+  "pairs": [
+   [
+    1,
+    "permission"
+   ],
+   [
+    2,
+    "verification"
+   ],
+   [
+    2,
+    "citations"
+   ],
+   [
+    3,
+    "design"
+   ],
+   [
+    4,
+    "disclosure"
+   ]
+  ],
+  "destinations": 24,
+  "finding": "Permission to share information, credit for technical sources and disclosure of AI use answer different questions. The last link now identifies the contract condition. The plan review concerns responsible charge."
+ },
+ "8": {
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "reader_sha256": "bd52be05e5b5f8eab88f0abcee1a3bee1d7af298c351317e82b921bc26245dc5",
+  "graph_sha256": "dd3b8d5093aa4f7c6dc57d56b55f6e70d309250defaad75c820723fd6f1192e0",
+  "decisions": 3,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "suspension"
+   ],
+   [
+    2,
+    "warning"
+   ],
+   [
+    3,
+    "continuation"
+   ]
+  ],
+  "destinations": 16,
+  "finding": "The first decision turns on an unassessed concern. The later warning followed a qualitative estimate. Refusal of safeguards then raised the separate issue of continuing work."
+ },
+ "9": {
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "reader_sha256": "0940cb4656d1d45a827c4608a2866381456be59d7fd84ec8410f7ced2474ae02",
+  "graph_sha256": "63a45500cd26815d8c162bfd6d8e2ee23416815cd15ab193362b9d0b069ac563",
+  "decisions": 3,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "practice"
+   ],
+   [
+    2,
+    "acknowledgment"
+   ],
+   [
+    2,
+    "practice"
+   ],
+   [
+    3,
+    "testimony"
+   ]
+  ],
+  "destinations": 16,
+  "finding": "Both the design choice and the later assessment of error draw on the standard of care. Only the second requires deciding whether to acknowledge an error. The deposition concerns truthful testimony."
+ },
+ "10": {
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "reader_sha256": "d88b4b6d08ca1abd8ef598fb62ba8251808bfeadae812a3c586a6e5f55611dc0",
+  "graph_sha256": "b0a6ab5967c6f2d621ee4d250c5101b869e644d5bbd049ee38b83bcb6112e9d9",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "employment"
+   ],
+   [
+    2,
+    "participation"
+   ],
+   [
+    2,
+    "confidentiality"
+   ]
+  ],
+  "destinations": 16,
+  "finding": "The job change and work on a City assignment raise different issues. Disclosure and consent may permit particular work. Confidentiality continues after employment."
+ },
+ "11": {
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "reader_sha256": "942ccc2e9b6bb4dd08098cf2d4f08888471bb0d366248458f8a11f484b445d28",
+  "graph_sha256": "b850746c90447fc79f98f2bac44b70ecf788abb440dcf93e991761ae03fb31ab",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "conflict"
+   ],
+   [
+    2,
+    "verification"
+   ],
+   [
+    2,
+    "remedy"
+   ]
+  ],
+  "destinations": 19,
+  "finding": "J’s earlier employment concerns impartiality. R’s decision now includes how to address the runoff problem, the subject of the second argument. Acknowledging an error depends on verification."
+ },
+ "12": {
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "reader_sha256": "112a6d9be12217c80cb06e7cbb4457db34d8a4e7d79d97c43b4b6a445081619d",
+  "graph_sha256": "b129d6680f572e31d4ddc9bfd20e756226919e8a83d379f7e925090668b8d822",
+  "decisions": 1,
+  "arguments": 2,
+  "pairs": [
+   [
+    1,
+    "majority"
+   ],
+   [
+    1,
+    "dissent"
+   ]
+  ],
+  "destinations": 12,
+  "finding": "The majority and dissent evaluate the same acceptance decision. They disagree about what B’s background, the errors and the field corrections establish about competence."
+ },
+ "13": {
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "reader_sha256": "91be69a7f2f5cf3f98e989d72622899d4e8d688ccac8a5f9c854f636992fcf50",
+  "graph_sha256": "71ba932ee02a96e2e83b0cb9b6d99aab163d67e055346fa9289a1bb63cb396ea",
+  "decisions": 3,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "acceptance"
+   ],
+   [
+    2,
+    "refusal"
+   ],
+   [
+    3,
+    "alternatives"
+   ]
+  ],
+  "destinations": 18,
+  "finding": "Jaylani accepted the task. Wasser refused on personal grounds. The firm could offer water conservation alternatives. The opinion leaves the client’s response open."
+ }
+}

@@ -45,7 +45,7 @@
     {
       "title": "Higher flows after construction",
       "context": "City C asks Firm IBM to review the design. IBM finds substantially greater runoff after development for a 25-year, two-hour storm. The reviewers also identify an undersized driveway culvert and report that paving and a large outbuilding increased the potential for flooding.",
-      "decision": "Principal Engineer R must decide how to check IBM’s findings and when to acknowledge a design error.",
+      "decision": "Principal Engineer R must decide how to check IBM’s findings, when to acknowledge a design error and how to address the runoff problem.",
       "outcome": "The opinion provides no result of a further review by BWJ.",
       "arguments": [
         "verification",
