@@ -1,0 +1,242 @@
+{
+ "58": {
+  "opinion_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+  "finding": "W wanted to help Shadyvale. The Board found no indication of personal gain and explained why a good motive could not justify concealing a diversion of DOT funds.",
+  "classes": [
+   {
+    "id": 94510,
+    "prior": "http://proethica.org/ontology/intermediate#EthicalConstraint",
+    "target": "http://proethica.org/ontology/intermediate#BenevolentMotiveJustificationConstraint",
+    "individuals": [
+     94511
+    ]
+   }
+  ],
+  "ontology_version": 35,
+  "ontology_sha256": "7441902af6bc0e163977373df01321f6bdb5362e6f81f07352a0640bd132fc69"
+ },
+ "59": {
+  "opinion_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+  "finding": "The homeowner hired A to design a retaining wall and allowed A to store equipment in the garage. Access let A observe the pipes. The risk determined the duty to advise.",
+  "classes": [
+   {
+    "id": 95035,
+    "prior": "proethica-intermediate:ScopeLimitationState",
+    "target": "http://proethica.org/ontology/intermediate#ScopeLimitationState",
+    "individuals": [
+     95041
+    ]
+   },
+   {
+    "id": 95036,
+    "prior": "http://proethica.org/ontology/intermediate#ResourceState",
+    "target": "http://proethica.org/ontology/intermediate#SiteAccessState",
+    "individuals": [
+     95042
+    ]
+   }
+  ],
+  "ontology_version": 38,
+  "ontology_sha256": "c261d7262126cf3daf08ac8aa7bc563f3f27724b7cc3acf6fd9dd4c84bb564cb"
+ },
+ "60": {
+  "opinion_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "finding": "The Board inferred awareness from A’s signature. It distinguished testimony as an engineer in State M from expert work independent of engineering qualifications.",
+  "classes": [
+   {
+    "id": 115891,
+    "prior": "http://proethica.org/ontology/intermediate#KnowledgeState",
+    "target": "http://proethica.org/ontology/intermediate#LicensingIssueAwarenessState",
+    "individuals": []
+   },
+   {
+    "id": 117860,
+    "prior": "http://proethica.org/ontology/intermediate#UnlicensedPracticeProhibitionConstraint",
+    "target": "http://proethica.org/ontology/intermediate#UnlicensedExpertTestimonyConstraint",
+    "individuals": [
+     117861
+    ]
+   },
+   {
+    "id": 117869,
+    "prior": "http://proethica.org/ontology/concepts#Scope_of_Practice",
+    "target": "http://proethica.org/ontology/intermediate#ScopeofPracticeConstraint",
+    "individuals": [
+     117871
+    ]
+   }
+  ],
+  "ontology_version": 21,
+  "ontology_sha256": "edda5823b885b60b95ba41e6f9dd27f8f1f3712d2f7c3857e5d415ae69dcac6e"
+ },
+ "72": {
+  "opinion_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "finding": "Doe judged correction very costly. XYZ terminated the contract. The opinion gives no finding about its ability to pay. Learning of the hearing required Doe to report the findings.",
+  "classes": [
+   {
+    "id": 100914,
+    "prior": "http://proethica.org/ontology/intermediate#BudgetConstraintState",
+    "target": "http://proethica.org/ontology/intermediate#CostlyCorrectiveActionState",
+    "individuals": []
+   }
+  ],
+  "ontology_version": 20,
+  "ontology_sha256": "0f34b7303ce1c886168f19cfacd08c1e233b8110be3758953d47f805fe57302e"
+ },
+ "74": {
+  "opinion_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "finding": "Severe weather exposed the building to failure. A had structural design experience. The Board found no evidence of culpable conduct and discussed pressure as a general limit.",
+  "classes": [
+   {
+    "id": 109631,
+    "prior": "http://proethica.org/ontology/intermediate#RiskState",
+    "target": "http://proethica.org/ontology/intermediate#StructuralFailureRiskState",
+    "individuals": [
+     109635
+    ]
+   },
+   {
+    "id": 109644,
+    "prior": "http://proethica.org/ontology/intermediate#UnethicalInferenceAbsenceState",
+    "target": "http://proethica.org/ontology/intermediate#MoralCulpabilityAbsenceState",
+    "individuals": [
+     109646
+    ]
+   },
+   {
+    "id": 109656,
+    "prior": "http://proethica.org/ontology/intermediate#EngineeringDesignCapability",
+    "target": "http://proethica.org/ontology/intermediate#StructuralDesignCapability",
+    "individuals": [
+     109658
+    ]
+   },
+   {
+    "id": 117909,
+    "prior": "http://proethica.org/ontology/intermediate#ProfessionalIntegrityCompromiseConstraint",
+    "target": "http://proethica.org/ontology/intermediate#UnduePressureInfluenceConstraint",
+    "individuals": [
+     117913
+    ]
+   }
+  ],
+  "ontology_version": 17,
+  "ontology_sha256": "22e66e9cca2912b4e8c425919d777c911ea131f04b4820b273f215f110cfe66a"
+ },
+ "76": {
+  "opinion_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "finding": "Few people attended the meeting. The opinion leaves open what the public knew. A and B presented together, and each remained responsible for reporting.",
+  "classes": [
+   {
+    "id": 115323,
+    "prior": "http://proethica.org/ontology/intermediate#DisclosureState",
+    "target": "http://proethica.org/ontology/intermediate#DisclosureState",
+    "individuals": []
+   },
+   {
+    "id": 115333,
+    "prior": "http://proethica.org/ontology/intermediate#JointResponsibilityState",
+    "target": "http://proethica.org/ontology/intermediate#JointFindingsPresentationState",
+    "individuals": [
+     115336
+    ]
+   }
+  ],
+  "ontology_version": 20,
+  "ontology_sha256": "928ee267b9d9d08f6dde4e0452dc46fd2914ff9197c050b60bb82c28ff6513f8"
+ },
+ "88": {
+  "opinion_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "finding": "The 25-year design standard and B’s instruction to defer analysis left A responsible for considering possible harm to the upstream neighborhood.",
+  "classes": [
+   {
+    "id": 115523,
+    "prior": "http://proethica.org/ontology/intermediate#SafetyObligation",
+    "target": "http://proethica.org/ontology/intermediate#PublicSafetyObligation",
+    "individuals": [
+     115527
+    ]
+   },
+   {
+    "id": 115525,
+    "prior": "http://proethica.org/ontology/intermediate#LegalObligation",
+    "target": "http://proethica.org/ontology/intermediate#DesignStandardComplianceObligation",
+    "individuals": [
+     115528
+    ]
+   },
+   {
+    "id": 117955,
+    "prior": "http://proethica.org/ontology/intermediate#ResourceConstraint",
+    "target": "http://proethica.org/ontology/intermediate#ClientAnalysisSuppressionConstraint",
+    "individuals": [
+     117956
+    ]
+   }
+  ],
+  "ontology_version": 21,
+  "ontology_sha256": "59968de79a15aeb7b3f825fc2ade40911edfeffacbd0d4d1e29a28f3bc9a6d18"
+ },
+ "89": {
+  "opinion_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "finding": "A warned the client about proceeding without a full-time representative. The duty to advise concerned safety as an element of project success. Giving notice did not justify proceeding.",
+  "classes": [
+   {
+    "id": 104058,
+    "prior": "http://proethica.org/ontology/intermediate#ResourceState",
+    "target": "http://proethica.org/ontology/intermediate#SafeguardAbsenceState",
+    "individuals": [
+     104061
+    ]
+   },
+   {
+    "id": 104094,
+    "prior": "http://proethica.org/ontology/intermediate#ProactiveRiskDisclosureObligation",
+    "target": "http://proethica.org/ontology/intermediate#DisclosureObligation",
+    "individuals": []
+   }
+  ],
+  "ontology_version": 19,
+  "ontology_sha256": "94a9baeafaca7ed379882ba118d5ce1c0e96ed28ef4027e08e2aedf47047069e"
+ },
+ "99": {
+  "opinion_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "finding": "The city clerk’s office had to receive the submission by 10 a.m. on January 30. The Board advised returning Firm B’s late submission unopened.",
+  "classes": [
+   {
+    "id": 113366,
+    "prior": "http://proethica.org/ontology/intermediate#RegulatoryRequirementState",
+    "target": "http://proethica.org/ontology/intermediate#SubmittalDeadlineRequirementState",
+    "individuals": [
+     113373
+    ]
+   }
+  ],
+  "ontology_version": 21,
+  "ontology_sha256": "ba024275f070e6d062b2dbbb54f7e0e85801317f165dfb377a545786f6c19fab"
+ },
+ "100": {
+  "opinion_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "finding": "VWX had the project history needed to assess A’s observation. A reported it to VWX and kept notes. The Board conditioned the decision against outside reporting on prompt corrective action.",
+  "classes": [
+   {
+    "id": 108099,
+    "prior": "http://proethica.org/ontology/intermediate#CompetenceState",
+    "target": "http://proethica.org/ontology/intermediate#SuperiorEvaluativePositionState",
+    "individuals": [
+     108103
+    ]
+   },
+   {
+    "id": 108108,
+    "prior": "http://proethica.org/ontology/intermediate#SafetyObligation",
+    "target": "http://proethica.org/ontology/intermediate#PublicSafetyObligation",
+    "individuals": [
+     108111
+    ]
+   }
+  ],
+  "ontology_version": 23,
+  "ontology_sha256": "be8077897f21970264a67fd5b5318045566935285e40c95e5bc3592eff928bc5"
+ }
+}
