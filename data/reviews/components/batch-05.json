@@ -1,0 +1,512 @@
+{
+ "90": {
+  "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+  "source_lines": [
+   5,
+   9,
+   13,
+   17
+  ],
+  "ontology_sha256": "e2494c52122a800a81cc4e5cf70a5fd18c6e212ad1e2548e0c20031993624997",
+  "published_components": 25,
+  "published_class_rows": 13,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The invitation covered sub-professional services alone. The former Canons did not govern that contract.",
+  "review": "The firm received an invitation. The Board permitted bidding for this work. It did not report a bid or a reorganization. A separate organization was one suggested means of distinguishing services.",
+  "links": "Preserve the link from the invitation to the possible bid. The firm offers the services. Its principals hold the professional qualifications.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Classified the firm as the provider and the limit on the Canons as an exemption. Revised the labels for the firm and its ability to distinguish services. Updated the Board analysis link to the same quotation about the principals.",
+  "changed_rows": [
+   100142,
+   100143,
+   100148,
+   100150,
+   100154,
+   100164,
+   100165,
+   100166,
+   100167,
+   100168,
+   117771,
+   117772
+  ],
+  "verified": {
+   "version": 22,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 30
+  }
+ },
+ "91": {
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "source_lines": [
+   5,
+   9,
+   15,
+   25,
+   33,
+   43,
+   47,
+   49,
+   51,
+   55
+  ],
+  "ontology_sha256": "52c6cff01b7549bfb170f19eb7253225f849b45e7aaedd7ac82eaf00536e47fb",
+  "published_components": 33,
+  "published_class_rows": 14,
+  "unselected_graph_rows": [
+   108295,
+   108316,
+   108317,
+   108326,
+   108327,
+   108328,
+   117952
+  ],
+  "linked_beyond_type": [
+   108326,
+   108327,
+   108328
+  ],
+  "finding": "The Board addressed the permissibility of a proposed payment by an NSPE member.",
+  "review": "The two cited payments and associations in cases 76-6 and 96-5 provide comparisons. A’s case records neither a payment nor lost work. The Board cited II.1.d in its discussion of dishonor. The provision itself addresses dishonest associations.",
+  "links": "Preserve the decision’s link to the public protection risk and the separate duties of the engineer and the society.",
+  "follow_up": {
+   "108317": "The Board used III.8.a in its discussion of a uniform standard. The provision itself addresses registration. Preserve that distinction when comparing the additional Board assessment with the cited provisions."
+  },
+  "notes": [],
+  "applied": "Linked the prohibition to bribery and distinguished home-country permission from the professional standard. Removed an example from a different engagement.",
+  "changed_rows": [
+   108282,
+   108283,
+   108299,
+   108302,
+   108304,
+   117946,
+   117947,
+   117949
+  ],
+  "verified": {
+   "version": 19,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 37
+  }
+ },
+ "92": {
+  "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+  "source_lines": [
+   5,
+   9,
+   63,
+   65,
+   67,
+   69,
+   71,
+   73,
+   75,
+   79
+  ],
+  "ontology_sha256": "a1eec0573db1585407fc8e3fbe904b8222cdfbf8e0657eb546feba7dc9b9839b",
+  "published_components": 75,
+  "published_class_rows": 39,
+  "unselected_graph_rows": [
+   105030
+  ],
+  "linked_beyond_type": [],
+  "finding": "The threat of overflow called for action beyond A’s reports to the city.",
+  "review": "The Board questioned C’s interference with A’s professional authority. B was a technician. The opinion gives no separate licensure finding against B and identifies no statutory filer. The plants remain participants.",
+  "links": "Keep the statutory notice, the city’s order to B and A’s professional duty distinct. A continued advising B after reassignment. The Board found no withdrawal.",
+  "follow_up": {
+   "105027": "The historical resources and the separately linked references for 65-12 and 82-5 have different uses. Keep their citations together in any future consolidation."
+  },
+  "notes": [],
+  "applied": "Distinguished C’s authority from A’s professional responsibility. Removed the suggestion of a licensing finding against B and the example of probation from another case. Kept the plants as participants.",
+  "changed_rows": [
+   104998,
+   105006,
+   105007,
+   105009,
+   105010,
+   105011,
+   105012,
+   105014,
+   105032,
+   105053,
+   105054,
+   105065,
+   105078,
+   117966
+  ],
+  "verified": {
+   "version": 22,
+   "board_conclusions": 1,
+   "reader_arguments": 4,
+   "role_warnings": 1,
+   "decision_argument_links": 4,
+   "class_links": 91
+  }
+ },
+ "93": {
+  "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+  "source_lines": [
+   5,
+   9,
+   55,
+   57,
+   59,
+   61,
+   65
+  ],
+  "ontology_sha256": "fc902ae4c7a0f13c32e1ce2ff2074174021943a724bccbb09993445ed7846f57",
+  "published_components": 36,
+  "published_class_rows": 19,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "XYZ lacked a current certificate of authority. The reason was unresolved.",
+  "review": "An oversight remained possible. The court and payment risks were consequences for XYZ. The Board reported no denial of payment or imminent public danger.",
+  "links": "A owned ABC. X owned XYZ. Keep the decision with A and the authorization requirement with XYZ. The discussion and subsequent application for a certificate remain possibilities.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Separated the certificate requirement, uncertainty about intent and possible loss of legal recourse. Made further reporting conditional on the explanation.",
+  "changed_rows": [
+   111764,
+   111765,
+   111766,
+   111767,
+   111777,
+   111778,
+   111779,
+   111787,
+   111802,
+   111803,
+   111804,
+   117977,
+   117979,
+   117980
+  ],
+  "verified": {
+   "version": 15,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 53
+  }
+ },
+ "94": {
+  "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+  "source_lines": [
+   5,
+   9,
+   67,
+   69,
+   71,
+   75
+  ],
+  "ontology_sha256": "1ece7c500e2e970f9a6a0a9ce6a13838afa8c52eb7464cbde53ea036b078859e",
+  "published_components": 36,
+  "published_class_rows": 23,
+  "unselected_graph_rows": [
+   110609,
+   110629,
+   110647,
+   110653
+  ],
+  "linked_beyond_type": [
+   110653
+  ],
+  "finding": "A knew about possible adverse effects. The record leaves their relevance to professional judgment.",
+  "review": "The effect on traffic, air quality and noise remained possible. The Board did not find those effects material or record A’s judgment of their relevance. Other witnesses raised them.",
+  "links": "Keep A’s knowledge separate from the disclosure judgment. Preserve X in the quoted conclusion and the explanation of the discrepancy. The planning board and the other witnesses remain separate participants.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Removed the classification that treated the effects as material. Kept the awareness record. The witnesses include engineers and others. Corrected the reference for the ability to disclose information.",
+  "changed_rows": [
+   110592,
+   110593,
+   110594,
+   110595,
+   110604,
+   110616,
+   110617,
+   110625,
+   110628,
+   110630,
+   110631,
+   110632,
+   110642,
+   110645
+  ],
+  "verified": {
+   "version": 19,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 1,
+   "decision_argument_links": 2,
+   "class_links": 54
+  }
+ },
+ "96": {
+  "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+  "source_lines": [
+   5,
+   9,
+   59,
+   61,
+   63,
+   65,
+   67,
+   71
+  ],
+  "ontology_sha256": "0b11300d286b30d37297562605083e06e53c14bb5309265e17cda7efbb65a646",
+  "published_components": 33,
+  "published_class_rows": 14,
+  "unselected_graph_rows": [
+   114533,
+   114557
+  ],
+  "linked_beyond_type": [],
+  "finding": "An invitation to join a design team followed an independent review of the agency’s plans.",
+  "review": "The lack of an agreement establishes neither a right to disclose information nor an unfair advantage. XYZ invited ABC to join. The facts end before any acceptance or approval.",
+  "links": "Preserve ABC’s duty to the agency at 114542 and A’s independent review at 114543. The later decision concerns participation in the proposed venture.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Removed two unsupported classifications. The absence of an agreement leaves the duty of confidentiality open. An information advantage was possible. Agency approval and state requirements still applied.",
+  "changed_rows": [
+   114520,
+   114521,
+   114522,
+   114523,
+   114524,
+   114534,
+   114535,
+   114541,
+   114544,
+   114545,
+   114552,
+   114554,
+   114555,
+   114558
+  ],
+  "verified": {
+   "version": 17,
+   "board_conclusions": 1,
+   "reader_arguments": 1,
+   "role_warnings": 0,
+   "decision_argument_links": 1,
+   "class_links": 37
+  }
+ },
+ "97": {
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "source_lines": [
+   5,
+   9,
+   33,
+   37
+  ],
+  "ontology_sha256": "c6e97f7504a23656adbad89f5ae85b077cc2d1176b266e6e4685b5786f6946e4",
+  "published_components": 32,
+  "published_class_rows": 20,
+  "unselected_graph_rows": [
+   103429,
+   103435,
+   103448,
+   103461,
+   103462
+  ],
+  "linked_beyond_type": [],
+  "finding": "The buyers had the right to control distribution of the inspection findings.",
+  "review": "The buyers supplied no confidential business information. Section II.1.c protected the findings obtained for them. A’s failure to recognize that protection mattered even if the buyers lost nothing.",
+  "links": "Preserve the additional OntServe duty Engineer_A_Openness_Duty. Candor about the findings and discretion about recipients serve different purposes. A’s inspection of a residence conferred no government enforcement power.",
+  "follow_up": {
+   "103459": "Preserve the separate openness duty in OntServe when rebuilding. The Board gave priority to the buyers’ control of the report."
+  },
+  "notes": [],
+  "applied": "Identified A as an inspection engineer and retained the client relationship. Separated the distribution of findings from the possibility of loss.",
+  "changed_rows": [
+   103416,
+   103417,
+   103420,
+   103422,
+   103431,
+   103432,
+   103433,
+   103449
+  ],
+  "verified": {
+   "version": 25,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 43
+  }
+ },
+ "98": {
+  "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+  "source_lines": [
+   5,
+   9,
+   49,
+   51,
+   53,
+   57
+  ],
+  "ontology_sha256": "11bca7fa73d41388c12ad950a88996f00a148326b6f4743447b2a40d9bef6bdd",
+  "published_components": 26,
+  "published_class_rows": 21,
+  "unselected_graph_rows": [
+   112938,
+   112960
+  ],
+  "linked_beyond_type": [],
+  "finding": "Private consultation with one potential bidder could suggest favoritism.",
+  "review": "Firm X’s provider role and A’s relationship to the client remain distinct. Neither an actual bid from B nor a legal violation is established.",
+  "links": "The decision concerns potential private consultation. The open meeting was an alternative the Board proposed. Keep the earlier removal of the unrelated decision.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Distinguished the provider, the client relationship and the Board. Described the open meeting as an option. Removed an unrelated design error.",
+  "changed_rows": [
+   112915,
+   112922,
+   112923,
+   112932,
+   112933,
+   112936,
+   112948,
+   112950,
+   112957,
+   117799
+  ],
+  "verified": {
+   "version": 25,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 46
+  }
+ },
+ "99": {
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "source_lines": [
+   5,
+   9,
+   37,
+   41,
+   43,
+   47
+  ],
+  "ontology_sha256": "18cea3220ebe0ba56871569c01bd4f6c894de06fa0a3acd493b30b57bf2c6740",
+  "published_components": 42,
+  "published_class_rows": 25,
+  "unselected_graph_rows": [
+   113381,
+   113417,
+   113418
+  ],
+  "linked_beyond_type": [],
+  "finding": "A served as the contact for the review team. City X published a time and place for receipt.",
+  "review": "A served as the review team contact. The facts give A no authority to approve construction. The Board suggested A might have considered the error harmless. Firm B’s good performance on earlier projects established no ranking here.",
+  "links": "The city’s administrative assistant had the envelope. The opinion gives no account of A opening, accepting or returning it. Keep A’s recommendation separate from the receipt stamp.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Retained the employment relationship. Removed the implication that A had construction approval authority. Distinguished competing selection objectives from a personal conflict.",
+  "changed_rows": [
+   113360,
+   113361,
+   113365,
+   113366,
+   113369,
+   113370,
+   113371,
+   113384,
+   113385,
+   113386,
+   113387,
+   113388,
+   113396,
+   113398,
+   113399,
+   113410,
+   113414,
+   113415,
+   113416
+  ],
+  "verified": {
+   "version": 20,
+   "board_conclusions": 1,
+   "reader_arguments": 1,
+   "role_warnings": 0,
+   "decision_argument_links": 1,
+   "class_links": 57
+  }
+ },
+ "100": {
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "source_lines": [
+   5,
+   9,
+   59,
+   61,
+   63,
+   65,
+   67,
+   69,
+   71,
+   75
+  ],
+  "ontology_sha256": "5fb603b71d1f5859ef630025f05f2077ea089ff03d827a312b8126180ce9f3bc",
+  "published_components": 56,
+  "published_class_rows": 34,
+  "unselected_graph_rows": [
+   108095
+  ],
+  "linked_beyond_type": [],
+  "finding": "The public agency hired VWX. VWX hired A. The agency received A’s observation through VWX.",
+  "review": "The crash preceded A’s inspection. The Board found no basis for attributing the failure to the apparent defect without further evaluation. VWX held overall project responsibility. The public agency hired VWX and received the oral report through VWX.",
+  "links": "The agency’s client role belongs to the public agency. VWX retained A. Preserve the difference between the agency that had notice and an additional authority. The opinion gives no time or result for corrective work.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Restored the public agency as VWX’s client in the participant list and linked its role, hiring decision, notice and pending response in both graphs. Removed two classifications that assumed a completed omission or the absence of a duty.",
+  "changed_rows": [
+   108070,
+   108071,
+   108073,
+   108077,
+   108080,
+   108081,
+   108082,
+   108094,
+   108096,
+   108098,
+   108109,
+   108114,
+   108117,
+   108125,
+   108132,
+   108135,
+   108136,
+   108137,
+   117983,
+   117986,
+   118638
+  ],
+  "verified": {
+   "version": 22,
+   "board_conclusions": 2,
+   "reader_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 4,
+   "class_links": 85
+  }
+ }
+}

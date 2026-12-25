@@ -17,6 +17,11 @@
       "VWX_Prime_Consultant_Firm"
     ],
     [
+      "Public agency",
+      "Client that hired VWX and received the observation through VWX",
+      "Public_Agency_Client"
+    ],
+    [
       "Police Officer B",
       "Driver killed in the crash",
       "Police_Officer_B_Affected_Public"

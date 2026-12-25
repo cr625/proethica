@@ -1,0 +1,652 @@
+{
+ "90": {
+  "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+  "assessment": "The former Canons excluded a contract consisting solely of sub-professional work. Sections 2 and 19 explained the need to distinguish services in communications with clients and the public. The invitation establishes no bid.",
+  "classes": [
+   {
+    "record": 100148,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "6ac5d9e6bb49c01fa64a051be2389cf40a99c0cad031e651d0e05cfec46cead4",
+    "heading": "RegulatoryExemptionState",
+    "previous_match": "http://proethica.org/ontology/intermediate#RegulatoryGapState",
+    "definition": "A limit on the reach of a rule. The Board held that the Canons and Rules at issue excluded a contract solely for sub-professional services. It distinguished such a contract from a professional assignment that includes supporting work."
+   },
+   {
+    "record": 100164,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "EthicalConductObligation",
+    "definition": "A duty to protect the profession against misrepresentation. The Board cited former Section 19 in explaining why engineers should distinguish the kinds of work they offer."
+   }
+  ]
+ },
+ "91": {
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "assessment": "The opinion asks about a possible payment. A’s voluntary NSPE membership bound A despite the legal and tax treatment described for the home country. The competitive disadvantage remained possible.",
+  "classes": [
+   {
+    "record": 108282,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "83b9343af674c578e12ef2dc3d4a15f5acc4d789deb01fb5cb836d1aabc4ca8b",
+    "heading": "LegalPermissibilityState",
+    "definition": "A condition in which applicable law permits an action. The opinion says that A’s home country permitted these payments and allowed companies a tax deduction. The Board addressed the separate ethical question."
+   },
+   {
+    "record": 108299,
+    "source_cases": [
+     167
+    ],
+    "removed_sha256": "0be5370b53737bc29fa3593e39e76797b44a2812ccff4b4f2eac3a27e699a9a7",
+    "heading": "EthicalStandardsErosionRiskState",
+    "definition": "A risk of weakening professional standards. The Board warned that relying only on local requirements could reduce protections for the public."
+   },
+   {
+    "record": 108302,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "75e0d31301d377f9de0cb6bf6dbba52c8fee7769a2293b632c2f1b68693c5413",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "CodeConformanceObligation"
+   },
+   {
+    "record": 117946,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "acaefae70ac5a10d66f787b5b1726f480fedda7a8fb671f5846a3f08d9933c0d",
+    "heading": "BriberyProhibitionConstraint",
+    "previous_match": "http://proethica.org/ontology/intermediate#ContractAwardInfluenceProhibitionConstraint"
+   }
+  ]
+ },
+ "92": {
+  "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+  "assessment": "A told the city. The Board held that the danger required outside reporting and withdrawal. It described probable danger and likely inaction as the threshold. The facts identify a threat of overflow and give no account of a release.",
+  "classes": [
+   {
+    "record": 105006,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "ff9a2ba95f3832f14962db25795fd5b4e0d33941bf3e7a9081edb13261c51217",
+    "heading": "InadequateInfrastructureCapacityState"
+   },
+   {
+    "record": 105007,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState"
+   },
+   {
+    "record": 105009,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "eeb4b6784b2836abb9c5acb239cd6c387d3915869c01be23e2714c52ccc0e2b2",
+    "heading": "EmploymentJeopardyState"
+   },
+   {
+    "record": 105014,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "7e298b487c58335758807241156d967cdc9594a602d840703d1265426a449d10",
+    "heading": "StatutoryRequirementState",
+    "definition": "A reporting requirement imposed by law. The opinion says that the threatened overflow required notice to the state water pollution control authority. It does not identify who had to file that notice."
+   },
+   {
+    "record": 105032,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Awareness of facts relevant to a decision. The Board distinguished A’s knowledge of local inaction from its judgment that A knew or should have known that the proper authorities were probably state officials."
+   },
+   {
+    "record": 105065,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "c1c8dde1007dce66b8667eb155127fc89875867224edede791ea8069bdaa78e6",
+    "previous_heading": "JudgmentNonSubstitutionCapability",
+    "heading": "AdvisoryCapability"
+   },
+   {
+    "record": 105078,
+    "source_cases": [
+     157
+    ],
+    "removed_sha256": "ffe12f7a1a60c7e8a818c4f402958344b309e43eaeb042b8ac07a7c6afd5d411",
+    "heading": "SafetyWithdrawalandNotificationObligation",
+    "definition": "A duty to report a danger and withdraw from further service on the project. The Board advised A to report outside the city once she was reasonably certain the city would take no action and judged the danger probable."
+   },
+   {
+    "record": 117966,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "0d23e8ac2a098ae0fb8558e3c0ad0016e73ec4ff965f53cb118bf0360bda8147",
+    "heading": "PublicWelfareSubordinationProhibitionConstraint"
+   }
+  ]
+ },
+ "93": {
+  "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+  "assessment": "L had previously used A’s firm and retained X for the new work. XYZ lacked a current certificate. The Board advised A to seek clarification and left reporting conditional on the answer.",
+  "classes": [
+   {
+    "record": 111764,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState",
+    "definition": "A condition in which an applicable requirement is unmet. The firm XYZ lacked a current certificate of authority in State P. The opinion does not question X’s individual license."
+   },
+   {
+    "record": 111765,
+    "source_cases": [
+     116
+    ],
+    "removed_sha256": "6daac8254c07ab07df163c6923199c43cd36ddd0137710060d6245d04e81f538",
+    "previous_heading": "WhistleblowingState",
+    "heading": "ViolationBeliefState",
+    "definition": "Awareness of a possible violation. A learned that XYZ lacked a current certificate and had yet to hear X’s explanation."
+   },
+   {
+    "record": 111766,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "4c345d75c847ecc6b2d4fbec899b685ecac99dd749cde5dbd7883cc746856dc5",
+    "heading": "ActiveClientEngagementState"
+   },
+   {
+    "record": 111779,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "previous_heading": "ConflictResolutionAvailabilityState",
+    "heading": "AlternativeAvailabilityState"
+   },
+   {
+    "record": 111787,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "2552fa99f3e8d18d0759953733a76ddc9e3e08cc78c25c5d5cef02224e8d5ef1",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "ServiceDeliveryCapability",
+    "definition": "The ability to provide engineering services. L retained X for a project in State P."
+   },
+   {
+    "record": 111802,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "previous_heading": "ProfessionalAccountabilityCapability",
+    "heading": "StakeholderEngagementCapability",
+    "definition": "The ability to discuss a concern with the person involved. The Board advised A to ask X about the certificate before drawing conclusions."
+   },
+   {
+    "record": 117977,
+    "source_cases": [
+     56
+    ],
+    "removed_sha256": "7d471bc9d1b379882ac1f7b6a4caed079b7ba1d40f54d707001cfe5ee3e05b28",
+    "heading": "UnlicensedPracticeProhibitionConstraint"
+   },
+   {
+    "record": 117979,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "cc1d5aff3f21da3a049230b3830e34083bcf3422b6dfb3ebf1d1268a6811a709",
+    "heading": "ReportingDutyLimitConstraint",
+    "definition": "A limit on when reporting is required. The Board advised clarification first and said A might have to report the matter if X’s explanation was unsatisfactory. Imminent danger could require immediate notice."
+   }
+  ]
+ },
+ "94": {
+  "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+  "assessment": "A knew of potential effects. The Board left their relevance to professional judgment. The published conclusion names X where the facts and question name A. The reader preserves that distinction.",
+  "classes": [
+   {
+    "record": 110592,
+    "source_cases": [
+     137
+    ],
+    "removed_sha256": "3ec638b4d4d6b67dc97e8dbce4259a2f986f9e1df6a59443a5d0628fbe2db9e2",
+    "retired": "MaterialFactKnowledgeState",
+    "retained_individual": 110597
+   },
+   {
+    "record": 110593,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState"
+   },
+   {
+    "record": 110594,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "4c345d75c847ecc6b2d4fbec899b685ecac99dd749cde5dbd7883cc746856dc5",
+    "heading": "ActiveClientEngagementState"
+   },
+   {
+    "record": 110595,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "23eaa120a518d0b1c8938f8043ec634919e97ea087657cc612177a89c368ebe8",
+    "heading": "PendingDecisionState",
+    "definition": "A proposal under consideration. The City Planning Board heard testimony on F’s project. The opinion gives no decision on the application."
+   },
+   {
+    "record": 110616,
+    "source_cases": [
+     147
+    ],
+    "removed_sha256": "8faba39f78aeba492a80946d714e40399df40418910968576fa377517a2d9b5b",
+    "heading": "DisclosureJudgmentState",
+    "definition": "A judgment about what information a professional must disclose. The Board said A had to volunteer relevant and pertinent information. The facts do not describe A’s assessment of the possible adverse effects."
+   },
+   {
+    "record": 110617,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "9a8986ffeedb698dd13dfc5a6f0fa3cfe4aa0133d5477b2531e9b3dc6ba841b1",
+    "heading": "MultipleValidSolutionsState"
+   },
+   {
+    "record": 110625,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to present professional information truthfully and objectively. The Board tied the scope of A’s duty to the relevance of the information to the presentation."
+   }
+  ]
+ },
+ "96": {
+  "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+  "assessment": "The project had no confidentiality agreement. The Board recognized a possible advantage, found no ethical conflict and conditioned participation on agency approval and compliance with state law.",
+  "classes": [
+   {
+    "record": 114520,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "20795f0803348ef7d97404300983107723d0d4a513955d81c7f7e55f7f4e75cc",
+    "retired": "ConfidentialityDutyAbsenceState",
+    "retained_individual": 114525
+   },
+   {
+    "record": 114521,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState"
+   },
+   {
+    "record": 114522,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "bdce10d048e2f3523986be30febb32d6a68d370d0f3b57fda30c2487fb8a312b",
+    "heading": "PriorEngagementKnowledgeState",
+    "definition": "Knowledge gained during earlier work. A led the review of plans and specifications later included in the request for proposals. The Board identified no misuse of information."
+   },
+   {
+    "record": 114524,
+    "source_cases": [
+     90
+    ],
+    "removed_sha256": "d204d022695ddc722b313223192ab3129ed769b05e51964db30c5d06ed54f1ae",
+    "heading": "PendingBidInvitationState"
+   },
+   {
+    "record": 114534,
+    "source_cases": [
+     125
+    ],
+    "removed_sha256": "2eea8a7fd3e992d626eca615b83475fc7ef52bb38d49a0a8b036816ffc64cf92",
+    "heading": "AbsenceOfConflictOfInterestState",
+    "definition": "A finding that a proposed activity presents no conflict under the professional code. The Board still required agency approval and compliance with applicable state law and regulations."
+   },
+   {
+    "record": 114535,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "c1ed4a7af8610a757806f32a62c297867ffc4dbfe77ae118ef66e1d60cdecd9f",
+    "retired": "InsiderKnowledgeAdvantageState",
+    "retained_individual": 114538
+   }
+  ]
+ },
+ "97": {
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "assessment": "A sent the owners’ real estate firm a copy of a report prepared for the prospective buyers. The Board assumed good faith and left actual loss open. The buyers’ right to control distribution prevailed.",
+  "classes": [
+   {
+    "record": 103416,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "9bdde5e538e93e6f98d81ec5bd2e802e8b8ca1ce97cbbad47187738ce1cf800d",
+    "heading": "ConfidentialInformationExposureState",
+    "definition": "A condition in which a third party receives protected information. A sent the report the buyers commissioned to the real estate firm representing the owners."
+   },
+   {
+    "record": 103431,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "previous_heading": "EvolvingStandardState",
+    "heading": "PrecedentAbsenceState"
+   },
+   {
+    "record": 103433,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState",
+    "definition": "A belief that an action serves a legitimate purpose. The Board assumed that A wanted both sides to have the same facts. The record gives no direct account of A’s motive."
+   }
+  ]
+ },
+ "98": {
+  "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+  "assessment": "The municipality hired Firm X. A considered asking B for advice. The Board rejected private consultation with a possible bidder. It suggested a public meeting and mentioned a consultant.",
+  "classes": [
+   {
+    "record": 112915,
+    "source_cases": [
+     77
+    ],
+    "removed_sha256": "58e28c0e826af7f5e4e89ffca94080e72d9801bb62e43815b3d9b2e572b7d855",
+    "previous_heading": "ProviderClientRole",
+    "heading": "ProviderRole",
+    "definition": "A firm that agrees to provide engineering services. Firm X undertook the design of a municipal water treatment facility and assigned A to the project."
+   },
+   {
+    "record": 112922,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "4c345d75c847ecc6b2d4fbec899b685ecac99dd749cde5dbd7883cc746856dc5",
+    "heading": "ActiveClientEngagementState"
+   },
+   {
+    "record": 112923,
+    "source_cases": [
+     140
+    ],
+    "removed_sha256": "ca05757dccc1ce0e626bbc4bc9fd8f5c71b5588c822b9e218ef7d5dde6106dbc",
+    "previous_heading": "TemporalWindowState",
+    "heading": "DesignPhaseWindowState"
+   },
+   {
+    "record": 112932,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "19b38bcd61cae5b294958ac642f86a4cb631a2bf829da6f43ef5cbc8b3c42ade",
+    "heading": "EthicalAlternativeAvailabilityState"
+   },
+   {
+    "record": 112933,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "43710f421d211398c26814c60a3500efdda36f1ad754ff2b786646ab51dd024d",
+    "heading": "AppearanceOfImproprietyRiskState",
+    "previous_match": "http://proethica.org/ontology/intermediate#AppearanceOfImproprietyState",
+    "definition": "A risk that a decision may appear partial. A private discussion with one prospective bidder could appear to favor that contractor."
+   },
+   {
+    "record": 112948,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "previous_heading": "DomainSpecificCompetenceCapability",
+    "heading": "DesignCapability",
+    "definition": "The ability to develop engineering designs. Firm X assigned A to work on the water treatment facility."
+   },
+   {
+    "record": 112950,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "2552fa99f3e8d18d0759953733a76ddc9e3e08cc78c25c5d5cef02224e8d5ef1",
+    "heading": "ServiceDeliveryCapability",
+    "definition": "The ability to furnish services under an engagement. Firm X undertook the design work for the municipality."
+   },
+   {
+    "record": 112957,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "a2cea13e67d251666b941ad0fdfdad7d287ae733b35e62a6741bacac3009c2d9",
+    "previous_heading": "ProcessDesignCapability",
+    "heading": "ProcedureDesignCapability",
+    "definition": "The ability to organize a fair consultation. The Board suggested a publicly advertised meeting open to all interested contractors."
+   }
+  ]
+ },
+ "99": {
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "assessment": "City X required receipt in the clerk’s office by 10 a.m. Firm B’s envelope reached the manager’s office at 2:05 p.m. The Board advised A to return it unopened with an explanation. The opinion gives no account of A’s response.",
+  "classes": [
+   {
+    "record": 113365,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "9d67f163f51ec870a9e23681b54d14fd6fa367d34cdef445d3b1293d75977ec5",
+    "heading": "RegulatoryQualificationRequirementState",
+    "definition": "A requirement to select a firm on qualifications. City X used that process for the design of a public building."
+   },
+   {
+    "record": 113366,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "SubmittalDeadlineRequirementState",
+    "linked_class": "RegulatoryRequirementState",
+    "definition": "A published requirement for the time and place of receipt. Statements had to reach the city clerk’s office by 10 a.m. on January 30."
+   },
+   {
+    "record": 113369,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "c1ad4c87cce7f5a8cd13922bb55bbda4c6a9d57725bde1ae783d96f773d2ec6a",
+    "heading": "ProcurementDecisionPendingState",
+    "definition": "A selection in progress. The opinion describes how the city received statements of qualifications. It identifies no winning firm."
+   },
+   {
+    "record": 113370,
+    "source_cases": [
+     137
+    ],
+    "removed_sha256": "3ec638b4d4d6b67dc97e8dbce4259a2f986f9e1df6a59443a5d0628fbe2db9e2",
+    "heading": "MaterialFactKnowledgeState",
+    "definition": "Awareness of information relevant to a decision. The stamp on the envelope showed receipt in the city manager’s office at 2:05 p.m. on January 30."
+   },
+   {
+    "record": 113371,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "f10ea8b6b7848a00d20ad086ffca11393379fae4aaeed1a8575898c623b0d055",
+    "heading": "AccumulatedClientExperienceState"
+   },
+   {
+    "record": 113384,
+    "source_cases": [
+     98
+    ],
+    "removed_sha256": "35ed15311d25b24e998ea70e3f68684a2bf65f9a90e0b2b4e6248cc8354b927e",
+    "heading": "ProcessIntegrityRiskState"
+   },
+   {
+    "record": 113385,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "f0d34f107ef2739d2a937483eb30ec5d0c79ebe602d9c0f01530eecade6da816",
+    "heading": "StandardErosionRiskState"
+   },
+   {
+    "record": 113386,
+    "source_cases": [
+     151
+    ],
+    "removed_sha256": "5254cef80e42f7b69f19cdcf934f76b2cf1dfeb8f70a0d12645fe21d09f11cf2",
+    "heading": "ProfessionDisreputeRiskState"
+   },
+   {
+    "record": 113387,
+    "source_cases": [
+     74
+    ],
+    "removed_sha256": "5079ecfa3063474663565d4b3c80f7a81072f944b1ede7b3c0aaeae62fe96f46",
+    "heading": "NefariousCauseAbsenceState",
+    "previous_match": "http://proethica.org/ontology/intermediate#MoralCulpabilityAbsenceState",
+    "definition": "An assessment that the available facts suggest no improper motive. The Board saw no apparent ill intent behind Firm B’s error. The cause remains unknown."
+   },
+   {
+    "record": 113396,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "ea42b8c40fbb32efbcb77c3256f66b9bd43bd35cf15693f3130599e778bf5ff4",
+    "previous_heading": "DisclosureObligation",
+    "heading": "ComplianceObligation",
+    "definition": "A duty to meet the requirements for a submission. Firm B needed to deliver its statement to the clerk’s office by the deadline."
+   },
+   {
+    "record": 113399,
+    "source_cases": [
+     98
+    ],
+    "removed_sha256": "bfe23b132537fc8aef93136460c64d56c6af2e9e690e8f0f555a71ea0abf29f2",
+    "previous_heading": "AdequacyAssessmentCapability",
+    "heading": "ProcessDesignCapability",
+    "definition": "The ability to organize a selection process. City X held a mandatory meeting and published the requirements for submissions."
+   },
+   {
+    "record": 113410,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "9c9009245ff3505187cfeb403bb8c00e7e4b847202a77ddd0058463e5ba5c9ed",
+    "previous_heading": "ObjectivityObligation",
+    "heading": "RegulatoryComplianceObligation",
+    "definition": "A duty to follow the applicable procurement rules. The Board advised A to return the envelope unopened and explain that it arrived late."
+   },
+   {
+    "record": 113414,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh professional considerations. The Board balanced the aim of selecting the most qualified firm against the need to follow the published rules."
+   }
+  ]
+ },
+ "100": {
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "assessment": "The agency retained VWX, which hired A for pavement inspection. A recorded a possible wall defect and notified VWX. VWX informed the agency. The Board required follow-up and made nonreporting elsewhere conditional on timely correction.",
+  "classes": [
+   {
+    "record": 108070,
+    "source_cases": [
+     97
+    ],
+    "removed_sha256": "038a5fd08a063bb36dae1a4c8e1709924dc2fd5987c004d0dd390798a15f45cf",
+    "heading": "InspectorEngineerRole",
+    "definition": "An engineer who inspects work or property and reports its condition. VWX retained A to inspect the pavement. The wall lay outside the assignment."
+   },
+   {
+    "record": 108077,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState"
+   },
+   {
+    "record": 108081,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "retired": "SelectiveReportingState",
+    "retained_individual": 108087
+   },
+   {
+    "record": 108082,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "d4d23979089bed6ac17b8710eda579f50d2f403231c425112fa5eaf462dac3f9",
+    "heading": "AuthorityAwarenessState",
+    "definition": "A condition in which the responsible authority has received information. VWX told the public agency about A’s observation. The opinion gives no outcome for the agency’s response."
+   },
+   {
+    "record": 108096,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "20795f0803348ef7d97404300983107723d0d4a513955d81c7f7e55f7f4e75cc",
+    "retired": "ConfidentialityDutyAbsenceState",
+    "retained_individual": 108100
+   },
+   {
+    "record": 108109,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation",
+    "definition": "A duty to alert the client to a possible risk. A told VWX about the wall and preserved the observation in the field notes. The Board distinguished that step from asserting an untested explanation in the final report."
+   },
+   {
+    "record": 117986,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "cc1d5aff3f21da3a049230b3830e34083bcf3422b6dfb3ebf1d1268a6811a709",
+    "heading": "ReportingDutyLimitConstraint",
+    "definition": "A limit on escalating a report. The Board considered immediate notice to a different authority premature. A needed to check that the public agency acted within a relatively short time and consider alternatives if it failed to act."
+   }
+  ]
+ }
+}
