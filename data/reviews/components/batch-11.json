@@ -1,0 +1,570 @@
+{
+ "162": {
+  "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+  "source_lines": [
+   5,
+   9,
+   13,
+   15,
+   17,
+   19,
+   21,
+   23,
+   27
+  ],
+  "ontology_sha256": "5dce8633c4906b5fa76dc41bae1d38c5f760fe2b5de9177dc3fe4e6601860ab4",
+  "published_components": 45,
+  "published_class_rows": 23,
+  "unselected_graph_rows": [
+   102673,
+   102677,
+   102708,
+   102709
+  ],
+  "linked_beyond_type": [],
+  "finding": "Firm A could ethically ask to revise its proposal before selection. After learning of the gap, it had to strengthen its team or withdraw.",
+  "review": "The authority’s screening committee identified the technical needs. Some council members and members of the public objected. The opinion reports neither a council decision nor an award.",
+  "links": "Former Section 6 extended the duty to obtain expertise to firms sharing responsibility. The Board’s fairness assessment depended on an equal opportunity to revise. The authority received legal advice. The Board declined to decide the legal issue.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Linked both fairness principles to procurement and the objections to a reported allegation. Removed the heading that treated legal advice as an established finding.",
+  "changed_rows": [
+   102657,
+   102659,
+   102660,
+   102661,
+   102662,
+   102681,
+   102683,
+   102684,
+   102685,
+   102686,
+   102691,
+   102692,
+   102693,
+   102695,
+   102703,
+   102704,
+   102705
+  ],
+  "verified": {
+   "version": 21,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 49
+  }
+ },
+ "163": {
+  "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+  "source_lines": [
+   5,
+   9,
+   15,
+   25,
+   35,
+   45,
+   47,
+   49,
+   51,
+   53,
+   55,
+   59
+  ],
+  "ontology_sha256": "7930b16a8f21035108c167c2ba9c51c193524f3f9dd69186b29e528d80c31b1a",
+  "published_components": 36,
+  "published_class_rows": 21,
+  "unselected_graph_rows": [
+   104536,
+   104554,
+   104570,
+   104584
+  ],
+  "linked_beyond_type": [
+   104584
+  ],
+  "finding": "The Board found it unethical for A to seal plans he had not prepared or had not checked and reviewed in detail.",
+  "review": "A set requirements, checked aspects of the work and answered questions. The registered preparers did not seal their own plans. The firm owed a separate duty of direct supervision for work by unregistered graduates.",
+  "links": "II.2.a–c distinguish qualification, direction and responsibility for each segment. Case 85-3 involved an established lack of qualifications. Here the Board left A’s full qualifications open. We verified the link from decision 3 to duty 104555.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Removed the unsupported finding of a competence gap. Distinguished workload from a deadline and unlicensed preparation from a violation. Kept the two preparer groups separate.",
+  "changed_rows": [
+   104522,
+   104523,
+   104528,
+   104529,
+   104530,
+   104531,
+   104545,
+   104546,
+   104558,
+   104559,
+   104560,
+   104561,
+   104568,
+   104569
+  ],
+  "verified": {
+   "version": 21,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 47
+  }
+ },
+ "164": {
+  "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   33,
+   35,
+   37,
+   39,
+   43
+  ],
+  "ontology_sha256": "e24796f32bf618e8a0e72271ba275a75c3acd348b5d90ea113934697f90b8246",
+  "published_components": 38,
+  "published_class_rows": 18,
+  "unselected_graph_rows": [
+   109492,
+   109499,
+   109526,
+   109536
+  ],
+  "linked_beyond_type": [
+   109536
+  ],
+  "finding": "WXY could serve as city engineer and design city projects. The discussion excludes review of WXY’s work and calls for disclosure if circumstances change.",
+  "review": "One official raised the concern. City H had three contracts with WXY and had yet to choose a replacement for B. WXY had no private clients within City H.",
+  "links": "The waiver of review belonged to Case 63-5. Case 74-2 concerned access to municipal engineering services. In City H the restriction on self-review applies to A and WXY.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Kept the concern, lack of private work and proposed appointment as separate facts. Removed classifications that assumed a conflict, its general absence or an appointment. Distinguished service delivery from comprehensive capacity.",
+  "changed_rows": [
+   109479,
+   109481,
+   109482,
+   109483,
+   109484,
+   109488,
+   109495,
+   109501,
+   109505,
+   109506,
+   109511,
+   109512,
+   109514,
+   109517,
+   109524,
+   109525,
+   118154
+  ],
+  "verified": {
+   "version": 20,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 42
+  }
+ },
+ "165": {
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   53,
+   55,
+   57,
+   59,
+   63
+  ],
+  "ontology_sha256": "374ab2cb3affe29ac9929cd91c61781dbc380eade2ddb117217a340585dabce0",
+  "published_components": 33,
+  "published_class_rows": 12,
+  "unselected_graph_rows": [
+   113536
+  ],
+  "linked_beyond_type": [],
+  "finding": "A must participate fully, state every safety concern clearly, explore mitigation and propose further study if necessary. A must say that the primary objective is to minimize harm and affect the fewest people.",
+  "review": "The team considers a hypothetical crash. Passengers face possible serious nonfatal injury. A pedestrian, cyclist or motorcycle rider could die. The manufacturer has yet to develop the proposed system.",
+  "links": "The team advises the manufacturer. Passengers and other road users are people at risk. The working record identifies all three groups. The software testing and cost pressures belonged to Case 96-4.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Corrected the shared parent and the working category. Linked the hypothetical choice to competing safety objectives. Kept further study conditional and the three published decisions intact.",
+  "changed_rows": [
+   113528,
+   113530,
+   113531,
+   113537,
+   113538,
+   113541,
+   113544,
+   113545,
+   113552,
+   113560,
+   113562,
+   113563
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 4,
+   "class_links": 30
+  }
+ },
+ "166": {
+  "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+  "source_lines": [
+   5,
+   9,
+   13,
+   17
+  ],
+  "ontology_sha256": "7c503793228fac316c6a0851a159b949e30907631374f8da7447dd914ecdc866",
+  "published_components": 29,
+  "published_class_rows": 11,
+  "unselected_graph_rows": [
+   101748,
+   101752,
+   101769,
+   101775
+  ],
+  "linked_beyond_type": [
+   101775
+  ],
+  "finding": "The Board found no violation of former Section 3(e). Doe emphasized duties that formed a small part of his actual work.",
+  "review": "Doe spent twelve years in design and had some management experience. He believed he could handle greater responsibility. The new position was in his general field. The facts give no job title or assessment of his performance.",
+  "links": "The Board construed exaggeration as a deliberate falsehood about past employment. It acknowledged embellishment and treated the degree of emphasis as material. The counselor gave employment advice. Only Doe is identified as an engineer.",
+  "follow_up": {
+   "101733": "The opinion identifies an employment counselor. The adviser participates in Doe’s job search. No engineering qualification or employment relationship with Doe is stated. Check a specific occupational class if the vocabulary adds one."
+  },
+  "notes": [],
+  "applied": "Removed the attribution of engineering status to the counselor and preserved the counselor’s advice. Kept Doe’s engineer and applicant roles. Removed headings that overstated what the Board found about competence or reporting.",
+  "changed_rows": [
+   101730,
+   101731,
+   101733,
+   101737,
+   101739,
+   101759,
+   101760,
+   118137,
+   118138
+  ],
+  "verified": {
+   "version": 20,
+   "board_conclusions": 1,
+   "reader_arguments": 1,
+   "role_warnings": 1,
+   "decision_argument_links": 1,
+   "class_links": 20
+  }
+ },
+ "167": {
+  "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+  "source_lines": [
+   5,
+   9,
+   13,
+   15,
+   19,
+   21,
+   23,
+   25,
+   27,
+   29,
+   31,
+   33,
+   35,
+   37,
+   39,
+   43,
+   47
+  ],
+  "ontology_sha256": "3a313a7dcb03c733c40f97c225fcc9b8e3ee9f3dc9797be8a1bf5655b6a52eb4",
+  "published_components": 38,
+  "published_class_rows": 25,
+  "unselected_graph_rows": [
+   102318,
+   102351,
+   102352,
+   102360,
+   102365
+  ],
+  "linked_beyond_type": [
+   102360,
+   102365
+  ],
+  "finding": "Roe could not ethically accept the contract and make the gifts to secure the work.",
+  "review": "The official reported local custom, legality, competitors’ conduct and possible retaliation. No competitor is named. The Board inferred substantial gifts without a stated amount. It did not say Roe accepted or paid.",
+  "links": "Former Section 11b covered consideration for securing work. Case 60-9 distinguished social courtesies from inducements. The directors’ rescinded provision concerned tenders abroad. It gave no permission for gifts.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Removed a negotiation heading linked to self-assessment and a duplicate that treated omission from the contract as a prohibition. Kept the official’s warning as a reported condition and separated it from the Board’s prohibition.",
+  "changed_rows": [
+   102300,
+   102304,
+   102305,
+   102306,
+   102320,
+   102321,
+   102323,
+   102328,
+   102343,
+   118159,
+   118160
+  ],
+  "verified": {
+   "version": 19,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 67
+  }
+ },
+ "168": {
+  "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+  "source_lines": [
+   5,
+   9,
+   13,
+   15,
+   17,
+   19,
+   21,
+   23,
+   27,
+   31,
+   33,
+   37
+  ],
+  "ontology_sha256": "115f3490fa78d4494d1c7147b072b4adc29fa533a893326d149fffeb641df6a6",
+  "published_components": 48,
+  "published_class_rows": 17,
+  "unselected_graph_rows": [
+   102487,
+   118182
+  ],
+  "linked_beyond_type": [],
+  "finding": "The four engineers could generally approach A’s former clients. They violated the Code on projects they knew through their employment. The Board condemned both sides’ criticism.",
+  "review": "The Board found no contract or selection for negotiation. It understood the contacts to have begun after the engineers left. The clients reported Firm B’s criticism. The Board declined to decide who spoke first.",
+  "links": "Former Section 11(a) required definite steps. Section 7(a) separately protected projects involving specialized knowledge. Under Section 12 the Board found intent to harm each other’s prospects. It allowed for objective adverse comments in proper circumstances.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Separated solicitation from criticism and the protest from an established violation. Removed the two partial ratings that combined different findings. Kept the specific adverse finding on self-interested criticism.",
+  "changed_rows": [
+   102466,
+   102471,
+   102473,
+   102474,
+   102488,
+   102493,
+   102494,
+   102496,
+   102497,
+   102502,
+   102503,
+   102505,
+   102511,
+   102513,
+   118181,
+   118210
+  ],
+  "verified": {
+   "version": 23,
+   "board_conclusions": 3,
+   "reader_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 4,
+   "class_links": 41
+  }
+ },
+ "169": {
+  "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+  "source_lines": [
+   5,
+   9,
+   13,
+   15,
+   17,
+   19,
+   23,
+   25,
+   29
+  ],
+  "ontology_sha256": "22622b5cbd75160c92cabc04c7085365678605e44e84d23ad44a285eb478098c",
+  "published_components": 47,
+  "published_class_rows": 29,
+  "unselected_graph_rows": [
+   103044,
+   103092,
+   103093
+  ],
+  "linked_beyond_type": [],
+  "finding": "B acted ethically in accepting the inspection and reporting to the new owner. The Board left state registration law to the state authorities.",
+  "review": "A knew of B’s assignment and had ended work years earlier. Either fact sufficed under former Section 12(a). The Board left the same-client question open. B’s equipment recommendation alone did not establish intent to injure A.",
+  "links": "A’s allegations of lack of notice and omission of information differ from the Board’s findings. B reported to the owner. Former Section 12 concerns reporting suspected misconduct to an authority. The city inspector took part in the wiring inspection.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Kept each objection and the complaint. Removed two selective reporting headings and the heading that implied confirmed risk. Distinguished B’s report from a report to the authorities and corrected the prime, owner and inspector roles.",
+  "changed_rows": [
+   103023,
+   103024,
+   103025,
+   103026,
+   103027,
+   103032,
+   103033,
+   103034,
+   103035,
+   103036,
+   103037,
+   103038,
+   103042,
+   103050,
+   103056,
+   103063,
+   103064,
+   103065,
+   103067,
+   103073,
+   103076,
+   103089,
+   118223,
+   118632
+  ],
+  "verified": {
+   "version": 25,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 69
+  }
+ },
+ "170": {
+  "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+  "source_lines": [
+   5,
+   9,
+   15,
+   23,
+   25,
+   27,
+   29,
+   33
+  ],
+  "ontology_sha256": "6967f25be0f2779cd8ddf5ede413345a0241256e270cc520978f0fa58f8ef15d",
+  "published_components": 30,
+  "published_class_rows": 21,
+  "unselected_graph_rows": [
+   103744,
+   103756,
+   103775
+  ],
+  "linked_beyond_type": [],
+  "finding": "A could not ethically accept the expert engagement against the government on the same project. The record showed no consent from the government.",
+  "review": "The government paid A in full and the Board understood the engagement had apparently ended. A had gained specialized knowledge during the dam investigation. The Board described a risk of disclosure and reported no testimony.",
+  "links": "The 1976 Code governed Case 76-3. The July 1981 revision required consent from all interested parties under III.4.b. Resigning as an adviser would no longer settle that issue.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Made the consent requirement explicit in decision 3. Distinguished lack of recorded consent from refusal and separated investigation for the government from the proposed expert testimony.",
+  "changed_rows": [
+   103726,
+   103727,
+   103731,
+   103733,
+   103734,
+   103746,
+   103747,
+   103748,
+   103749,
+   103761,
+   103765,
+   103770,
+   103771,
+   103772,
+   103862
+  ],
+  "verified": {
+   "version": 22,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 58
+  }
+ },
+ "171": {
+  "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+  "source_lines": [
+   5,
+   9,
+   15,
+   25,
+   33,
+   43,
+   51,
+   61,
+   63,
+   65,
+   67,
+   69,
+   71,
+   73,
+   75,
+   79
+  ],
+  "ontology_sha256": "51634c935909698b6d2860f32e79fee54ea9eb378ea654e300f5b20153e807a0",
+  "published_components": 46,
+  "published_class_rows": 29,
+  "unselected_graph_rows": [
+   103884,
+   103893,
+   103926
+  ],
+  "linked_beyond_type": [],
+  "finding": "A acted unethically in soliciting B’s current clients while still employed. During notice B could use the existing brochure if prospective clients learned of A’s departure during negotiations. Use after A left was unethical.",
+  "review": "B gave notice on November 15, 1982. Employment continued for several months. The Board found A had failed to tell B of the solicitation. The opinion leaves both specialized knowledge and B’s interim disclosures open.",
+  "links": "Case 77-11 involved former clients and former employees. The Board distinguished both facts. Under II.5.a it examined a pertinent misrepresentation and intent to enhance qualifications. The Board required no printed addendum.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Separated current clients from prospective clients and kept their distinct roles and relationships. Matched the choice of engineer to client choice. Preserved the distinction between notice and actual departure.",
+  "changed_rows": [
+   103866,
+   103871,
+   103873,
+   103874,
+   103878,
+   103883,
+   103886,
+   103888,
+   103889,
+   103890,
+   103913,
+   103917,
+   118191,
+   118193
+  ],
+  "verified": {
+   "version": 17,
+   "board_conclusions": 3,
+   "reader_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 4,
+   "class_links": 71
+  }
+ }
+}

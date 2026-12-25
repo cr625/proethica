@@ -1,0 +1,52 @@
+{
+ "shared_class": "http://proethica.org/ontology/intermediate#CompetingSafetyObjectivesState",
+ "prior_parent": "http://proethica.org/ontology/intermediate#ConflictOfInterestState",
+ "parent": "http://proethica.org/ontology/core#State",
+ "ontology": {
+  "id": 5138,
+  "version_number": 381,
+  "content_hash": "6501a9957b376fcaf7dc02859d3d5783731237c73d1f43d734d26dda19631705",
+  "oid": 43
+ },
+ "working_records": {
+  "total": 459,
+  "cases": 120,
+  "parent_classes": 26,
+  "case168": 118181,
+  "plan_hash": "0ae9c0c07f909181c6656628c57c8f93f7ae208ec740e2e3fe264865008dd120",
+  "goal_hash": "6a5fe363c1be130e22bd7eb662a4d7a63585da84877597517ce15127de97e941"
+ },
+ "direct_parents": {
+  "http://proethica.org/ontology/intermediate#LegalResource": "http://proethica.org/ontology/core#Resource",
+  "http://proethica.org/ontology/intermediate#EpistemicState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#DisclosureState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#RegulatoryState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#EthicalCode": "http://proethica.org/ontology/core#Guideline",
+  "http://proethica.org/ontology/intermediate#DisclosureObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#RegulatoryConstraint": "http://proethica.org/ontology/core#Constraint",
+  "http://proethica.org/ontology/intermediate#ReferenceMaterial": "http://proethica.org/ontology/core#Resource",
+  "http://proethica.org/ontology/intermediate#CasePrecedent": "http://proethica.org/ontology/core#Resource",
+  "http://proethica.org/ontology/intermediate#ConfidentialityConstraint": "http://proethica.org/ontology/core#Constraint",
+  "http://proethica.org/ontology/intermediate#SafetyConstraint": "http://proethica.org/ontology/core#Constraint",
+  "http://proethica.org/ontology/intermediate#ConfidentialityObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#SafetyObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#CompetenceObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#ConflictOfInterestState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#CompetenceConstraint": "http://proethica.org/ontology/core#Constraint",
+  "http://proethica.org/ontology/intermediate#ReportingObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#EthicalObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#CompetenceState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#TechnicalStandard": "http://proethica.org/ontology/core#Resource",
+  "http://proethica.org/ontology/intermediate#TemporalState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#CollegialObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#RiskState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#AttributionObligation": "http://proethica.org/ontology/core#Obligation",
+  "http://proethica.org/ontology/intermediate#EmergencyState": "http://proethica.org/ontology/core#State",
+  "http://proethica.org/ontology/intermediate#LegalObligation": "http://proethica.org/ontology/core#Obligation"
+ },
+ "unchanged_after_parent_repair": {
+  "readers": 120,
+  "graphs": 240
+ },
+ "draft_match_in_168": "http://proethica.org/ontology/intermediate#SupplantingProhibitionConstraint"
+}

@@ -1,0 +1,462 @@
+{
+ "162": {
+  "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+  "assessment": "Firm A could ethically ask to revise its proposal before selection. After learning of the gap, it had to strengthen its team or withdraw. The authority’s screening committee identified the technical needs. Some council members and members of the public objected. The opinion reports neither a council decision nor an award.",
+  "classes": [
+   {
+    "record": 102657,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "7e298b487c58335758807241156d967cdc9594a602d840703d1265426a449d10",
+    "previous_heading": "RegulatoryQualificationRequirementState",
+    "heading": "StatutoryRequirementState",
+    "previous_match": "http://proethica.org/ontology/extracted#StatutoryRequirementState",
+    "definition": "A requirement imposed by law. The authority had to consider all submissions, interview at least three of the most qualified firms and negotiate first with the highest ranked firm."
+   },
+   {
+    "record": 102659,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "23eaa120a518d0b1c8938f8043ec634919e97ea087657cc612177a89c368ebe8",
+    "previous_heading": "ProcurementDecisionPendingState",
+    "heading": "PendingDecisionState",
+    "previous_match": "http://proethica.org/ontology/extracted#PendingDecisionState",
+    "definition": "A choice still open. Firm A asked to revise its proposal after an interview and before the authority selected a firm."
+   },
+   {
+    "record": 102660,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "fddcf7dffac7d44566811a049964a2f012e43e2ebdb8b485416a58fdf9becfab",
+    "retired": "LegalPermissibilityState",
+    "retained_individual": 102666
+   },
+   {
+    "record": 102662,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "ae873163cd2138f58d09528322e51b05195fc55dbdf460d37b281597c52b65c2",
+    "previous_heading": "SelectiveReportingState",
+    "heading": "ViolationReportedState",
+    "previous_match": "http://proethica.org/ontology/extracted#ViolationReportedState",
+    "definition": "An allegation brought to another party’s attention. Some members of the public and city council challenged the procedure and the ethics of Firm A’s request."
+   }
+  ]
+ },
+ "163": {
+  "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+  "assessment": "The Board found it unethical for A to seal plans he had not prepared or had not checked and reviewed in detail. A set requirements, checked aspects of the work and answered questions. The registered preparers did not seal their own plans. The firm owed a separate duty of direct supervision for work by unregistered graduates.",
+  "classes": [
+   {
+    "record": 104528,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "cbc516e72c00e3767de94a6a5a6a3cc05fdf6385d64ee43ae59e5d458cbe2dfe",
+    "heading": "SealAuthorityState",
+    "definition": "Responsibility for applying a seal to engineering work. A’s position as chief engineer alone did not justify sealing plans prepared by others."
+   },
+   {
+    "record": 104530,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState",
+    "definition": "A belief that a course of action is proper. A trusted the staff and believed he could dispense with a detailed check."
+   },
+   {
+    "record": 104559,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "c1c8dde1007dce66b8667eb155127fc89875867224edede791ea8069bdaa78e6",
+    "previous_heading": "JudgmentNonSubstitutionCapability",
+    "heading": "AdvisoryCapability",
+    "definition": "The ability to advise others on technical problems. A answered questions from engineers preparing plans."
+   },
+   {
+    "record": 104560,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "heading": "DesignCapability",
+    "definition": "The ability to prepare engineering designs. Both groups prepared plans. Only one group consisted of registered engineers."
+   }
+  ]
+ },
+ "164": {
+  "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+  "assessment": "WXY could serve as city engineer and design city projects. The discussion excludes review of WXY’s work and calls for disclosure if circumstances change. One official raised the concern. City H had three contracts with WXY and had yet to choose a replacement for B. WXY had no private clients within City H.",
+  "classes": [
+   {
+    "record": 109479,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "heading": "ActiveClientEngagementState",
+    "previous_match": "http://proethica.org/ontology/intermediate#ContractualRequirementState",
+    "definition": "An existing engagement with a client. WXY had three current contracts for separate projects with City H."
+   },
+   {
+    "record": 109481,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "23eaa120a518d0b1c8938f8043ec634919e97ea087657cc612177a89c368ebe8",
+    "heading": "PendingDecisionState",
+    "definition": "An unresolved choice. City H was considering another full-time engineer or a consultant such as WXY."
+   },
+   {
+    "record": 109483,
+    "source_cases": [
+     125
+    ],
+    "removed_sha256": "2eea8a7fd3e992d626eca615b83475fc7ef52bb38d49a0a8b036816ffc64cf92",
+    "retired": "AbsenceOfConflictOfInterestState",
+    "retained_individual": 109488
+   },
+   {
+    "record": 109495,
+    "source_cases": [
+     103
+    ],
+    "removed_sha256": "6044a78e262b94547105f3836e9f29960d3d81f14e3d86ae6023f2cc14964aac",
+    "retired": "DualCapacityState",
+    "retained_individual": 109498
+   },
+   {
+    "record": 109506,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to keep professional judgment independent. If appointed, A and WXY had to exclude review of WXY’s own designs from their general consulting work."
+   },
+   {
+    "record": 109525,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "4bc3afce1d80262d945c50fa5a9d017a152b53a264c1c2a3642b7134790d1d03",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "ProjectKnowledgeCapability",
+    "definition": "Knowledge of a client and its projects gained through prior work. The Board expected City H to benefit from WXY’s experience."
+   },
+   {
+    "record": 118154,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "bc7a5072c2e7cc67a89f27210b852fe8b1f70a2cefd9b004852d3575c4e24cb4",
+    "heading": "ConflictOfInterestAvoidanceConstraint",
+    "definition": "A limit on participation in decisions involving one’s own services. A and WXY could advise City H only if their duties excluded review of WXY’s own work."
+   }
+  ]
+ },
+ "165": {
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "assessment": "A must participate fully, state every safety concern clearly, explore mitigation and propose further study if necessary. A must say that the primary objective is to minimize harm and affect the fewest people. The team considers a hypothetical crash. Passengers face possible serious nonfatal injury. A pedestrian, cyclist or motorcycle rider could die. The manufacturer has yet to develop the proposed system.",
+  "classes": [
+   {
+    "record": 113538,
+    "source_cases": [
+     98
+    ],
+    "removed_sha256": "d386e2d26967db17ba3222ebf7c32a6fe9c7f885df4493ae67376f624f7f46a6",
+    "previous_heading": "Pre-DeploymentWindowState",
+    "heading": "TemporalWindowState",
+    "definition": "The interval before a proposed system goes into use. A should recommend further study during this interval if the remaining risks warrant it."
+   },
+   {
+    "record": 113545,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "previous_heading": "PrecedentReasoningCapability",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh potential harm to everyone involved and explain why passenger protection alone does not settle the choice."
+   }
+  ]
+ },
+ "166": {
+  "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+  "assessment": "The Board found no violation of former Section 3(e). Doe emphasized duties that formed a small part of his actual work. Doe spent twelve years in design and had some management experience. He believed he could handle greater responsibility. The new position was in his general field. The facts give no job title or assessment of his performance.",
+  "classes": [
+   {
+    "record": 101739,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "retired": "SelectiveReportingState",
+    "retained_individual": 101743
+   },
+   {
+    "record": 101759,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "previous_heading": "TechnicalCompetenceCapability",
+    "heading": "DesignCapability",
+    "definition": "Ability to produce engineering designs. Doe’s experience consisted chiefly of technical design work."
+   }
+  ]
+ },
+ "167": {
+  "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+  "assessment": "Roe could not ethically accept the contract and make the gifts to secure the work. The official reported local custom, legality, competitors’ conduct and possible retaliation. No competitor is named. The Board inferred substantial gifts without a stated amount. It did not say Roe accepted or paid.",
+  "classes": [
+   {
+    "record": 102304,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "e80c52f364f8228218c06a3813930d61b60338af17d49e50297cac26d142a792",
+    "heading": "PendingEngagementState",
+    "definition": "A possible assignment under negotiation. Roe’s firm had yet to work in this country."
+   },
+   {
+    "record": 102306,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Information available to a decision maker. A government official told Roe that the gifts were customary and legal locally, described consequences of refusal and reported compliance by other firms."
+   },
+   {
+    "record": 102321,
+    "source_cases": [
+     151
+    ],
+    "removed_sha256": "5254cef80e42f7b69f19cdcf934f76b2cf1dfeb8f70a0d12645fe21d09f11cf2",
+    "previous_heading": "ProfessionDisputeRiskState",
+    "heading": "ProfessionDisreputeRiskState",
+    "definition": "The possibility of losing public trust. The Board reasoned that the gifts would compromise the profession’s commitment to service before profit."
+   },
+   {
+    "record": 102323,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "heading": "AlternativeAvailabilityState",
+    "definition": "The availability of another course of action. Roe could decline to take part even at the risk of losing work."
+   },
+   {
+    "record": 102343,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "EthicalConductObligation",
+    "definition": "A duty to uphold the purpose of the Code as well as its express prohibitions. The Board rejected a foreign exception for gifts made to secure work."
+   }
+  ]
+ },
+ "168": {
+  "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+  "assessment": "The four engineers could generally approach A’s former clients. They violated the Code on projects they knew through their employment. The Board condemned both sides’ criticism. The Board found no contract or selection for negotiation. It understood the contacts to have begun after the engineers left. The clients reported Firm B’s criticism. The Board declined to decide who spoke first.",
+  "classes": [
+   {
+    "record": 102474,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "ae873163cd2138f58d09528322e51b05195fc55dbdf460d37b281597c52b65c2",
+    "previous_heading": "WhistleblowingState",
+    "heading": "ViolationReportedState",
+    "definition": "A protest alleging a violation. A claimed supplanting. The Board concluded that the general contacts did not meet that test."
+   },
+   {
+    "record": 102511,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to keep criticism objective. The Board found both sides sought to damage the other’s prospects for personal gain."
+   },
+   {
+    "record": 102513,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "071593acaec99d0adedde83fd9cae047f86deb38881b0d46fc1c553dade1b3ac",
+    "previous_heading": "ObjectivityMaintenanceCapability",
+    "heading": "RestrainedCriticismCapability",
+    "definition": "The ability to offer an objective assessment of another engineer when circumstances warrant it and personal advantage does not motivate the assessment."
+   }
+  ]
+ },
+ "169": {
+  "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+  "assessment": "B acted ethically in accepting the inspection and reporting to the new owner. The Board left state registration law to the state authorities. A knew of B’s assignment and had ended work years earlier. Either fact sufficed under former Section 12(a). The Board left the same-client question open. B’s equipment recommendation alone did not establish intent to injure A.",
+  "classes": [
+   {
+    "record": 103024,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "a96012bfc29f3096fb67aacb56119d37422bab0474a307409f4903f00f8f946f",
+    "retired": "ConfirmedRiskState",
+    "retained_individual": 103029
+   },
+   {
+    "record": 103026,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "retired": "SelectiveReportingState",
+    "retained_individual": 103031
+   },
+   {
+    "record": 103027,
+    "source_cases": [
+     168
+    ],
+    "removed_sha256": "f7947f9f16b16bf9ad7e07c55d99d7498570cc5bdf402d92b8a8129327c0a691",
+    "previous_heading": "WhistleblowingState",
+    "heading": "ViolationReportedState",
+    "previous_match": "http://proethica.org/ontology/intermediate#WhistleblowingState",
+    "definition": "An allegation submitted to an authority. A complained to the state registration board. The opinion gives no outcome of that proceeding."
+   },
+   {
+    "record": 103050,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "PeerReviewAwarenessState",
+    "previous_match": "http://proethica.org/ontology/intermediate#KnowledgeState",
+    "definition": "Knowledge that another engineer will examine the original designs. A knew B would inspect the facility."
+   },
+   {
+    "record": 103063,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to assess the work objectively. A questioned B’s objectivity. The Board found no evidence of an intent to injure A."
+   },
+   {
+    "record": 103065,
+    "source_cases": [
+     15,
+     20
+    ],
+    "removed_sha256": "cb5987c63353bade0cfdcd1a7277ae8683f1c6a5d6f72830bc0149b6f07c9b77",
+    "heading": "PeerReviewCooperationObligation",
+    "definition": "Former Section 12(a) allowed review for the same client if the original engineer knew about the review or had ended the engagement."
+   },
+   {
+    "record": 118223,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "1d9c456d33d554b9a85429075d6a1a84bba68af2a66404694ba38d9527d448a5",
+    "heading": "MaliciousCriticismProhibitionConstraint",
+    "definition": "Former Section 12 barred malicious or false injury to professional standing and indiscriminate criticism. Recommending larger equipment alone did not establish an attempt to injure A."
+   }
+  ]
+ },
+ "170": {
+  "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+  "assessment": "A could not ethically accept the expert engagement against the government on the same project. The record showed no consent from the government. The government paid A in full and the Board understood the engagement had apparently ended. A had gained specialized knowledge during the dam investigation. The Board described a risk of disclosure and reported no testimony.",
+  "classes": [
+   {
+    "record": 103727,
+    "source_cases": [
+     9
+    ],
+    "removed_sha256": "f95bdb486c2b528c34bb694ca94b5a34387a5da3fa85991905b18704f916fd22",
+    "previous_heading": "AdversarialEngagementState",
+    "heading": "LitigationContextState",
+    "definition": "A dispute in which a party has filed a claim. The contractor sought additional compensation from the government."
+   },
+   {
+    "record": 103749,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState",
+    "definition": "Violation of a requirement in force. The Board found that A’s acceptance of the expert assignment violated Section III.4.b."
+   },
+   {
+    "record": 103761,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "Ability to investigate technical causes. The government retained A to study a dam failure. The opinion gives no finding about its cause."
+   },
+   {
+    "record": 103771,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "4bc3afce1d80262d945c50fa5a9d017a152b53a264c1c2a3642b7134790d1d03",
+    "previous_heading": "SpecializedKnowledgeCapability",
+    "heading": "ProjectKnowledgeCapability",
+    "definition": "Knowledge of the project gained through A’s work for the government. An opinion for the contractor could draw on the same facts."
+   }
+  ]
+ },
+ "171": {
+  "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+  "assessment": "A acted unethically in soliciting B’s current clients while still employed. During notice B could use the existing brochure if prospective clients learned of A’s departure during negotiations. Use after A left was unethical. B gave notice on November 15, 1982. Employment continued for several months. The Board found A had failed to tell B of the solicitation. The opinion leaves both specialized knowledge and B’s interim disclosures open.",
+  "classes": [
+   {
+    "record": 103888,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Knowledge relevant to a decision. B gave notice and knew A would leave. The Board considered that knowledge when assessing the purpose of distributing the brochure."
+   },
+   {
+    "record": 103889,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "heading": "PrecedentAbsenceState",
+    "definition": "The absence of a prior decision directly resolving the issue. The Board distinguished Case 77-11 because the clients were current and A still worked for B."
+   },
+   {
+    "record": 103890,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "31ae24ca024fd50197a4d17f2157ccec329582e0fac2755ef02ef6a955774347",
+    "heading": "EvidentiaryInsufficiencyState",
+    "definition": "A gap in the evidence. The facts leave open whether A sought particular projects using specialized knowledge gained at B’s firm."
+   },
+   {
+    "record": 118193,
+    "source_cases": [
+     174
+    ],
+    "removed_sha256": "aeaaf3e30ec616b622d5ae2aabc63012962c69c394f63c1ca213d32d58666ef9",
+    "heading": "PertinentFactMisrepresentationConstraint",
+    "definition": "The Board applied two requirements under II.5.a. The brochure had to misrepresent a pertinent fact and B had to intend to enhance the firm’s qualifications."
+   }
+  ]
+ }
+}
