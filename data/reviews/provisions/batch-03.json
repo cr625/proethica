@@ -1,0 +1,324 @@
+{
+ "136": {
+  "source_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+  "applications": {
+   "II.1.a": [
+    {
+     "line": 45,
+     "entity": "Engineer_A_Imminent_Danger_Notification_Duty",
+     "reasoning": "Engineer A believed the defects posed an immediate danger. Telling the owner’s attorney was insufficient. A had to warn the tenants and public authorities directly and without delay."
+    }
+   ],
+   "II.1.c": [
+    {
+     "line": 49,
+     "entity": "Engineer_A_Safety_Disclosure_Override_Duty",
+     "reasoning": "The attorney was A’s client. The Board relied on the Code’s exception to confidentiality because the danger required disclosure. It left open whether state rules also required it."
+    }
+   ]
+  },
+  "before": "2d3ca9a50403b53530e80432aa7b07c03a6171b2d52c2a9aac238ef51de47d49",
+  "after": "7b0d4d14022b379dd976a38847dc1dbf7ff351a69616fbd6cdda08ea93cafab4"
+ },
+ "137": {
+  "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+  "applications": {
+   "II.1": [
+    {
+     "line": 59,
+     "entity": "Missing_Follow-Up_Inspection",
+     "reasoning": "The bridge reopened without a follow-up inspection. Engineer A should work with the consulting firm to assess whether the two crutch piles and the five-ton limit adequately protect users and report back to the supervisor."
+    }
+   ],
+   "II.1.a": [
+    {
+     "line": 59,
+     "entity": "Engineer_A_Authority_Notification_Duty",
+     "reasoning": "The discussion urges immediate contact with authorities. The conclusion tells A to press the supervisor immediately for strict enforcement of the limit and to contact other authorities if that fails."
+    }
+   ],
+   "II.1.e": [
+    {
+     "line": 59,
+     "entity": "Non-Engineer_Inspection_Assignment",
+     "reasoning": "A should determine whether the retired inspector’s work warrants a report of unlicensed practice. The Board did not decide that the inspector practiced unlawfully."
+    }
+   ],
+   "III.8.a": [
+    {
+     "line": 5,
+     "entity": "Non-Engineer_Reopening_Circumvention",
+     "reasoning": "The public works director asked a retired inspector who was not an engineer to examine the bridge. The scope of that work matters to whether it required registration."
+    }
+   ]
+  },
+  "before": "f4e1ee97b2ba66543da752db6a356e6f4e3a5590a19a0cf2103161aa946003c7",
+  "after": "a0bcdc647c5e793edfad6fb042459d7afc9f9b2a51e9b6f26c6293da3a01d073"
+ },
+ "142": {
+  "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+  "applications": {
+   "I.1": [
+    {
+     "line": 81,
+     "entity": "Engineer_A_Agency_Reporting_Duty",
+     "reasoning": "If Engineer A held a good-faith concern for consumer safety, A should bring it to the appropriate agency for review. A could do that independently of appearing as a witness."
+    }
+   ],
+   "II.1.a": [
+    {
+     "line": 75,
+     "entity": "Rejected_Additional_Testing_Recommendation",
+     "reasoning": "Company X declined additional tests. The Board distinguished inconsistent performance from a demonstrated danger and considered the company’s decision reasonable under the circumstances."
+    }
+   ],
+   "II.1.b": [
+    {
+     "line": 31,
+     "note": "The product passed the standard tests, and no product-specific standard yet existed. The opinion identifies no engineering document that A improperly approved."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 77,
+     "entity": "Engineer_A_Hearing_Objectivity_Duty",
+     "reasoning": "If A testified, A had to describe the test results and the observed inconsistencies truthfully and objectively."
+    }
+   ],
+   "II.3.b": [
+    {
+     "line": 77,
+     "entity": "Engineer_A_Hearing_Competence_Duty",
+     "reasoning": "A could testify as an expert only on matters within A’s technical competence."
+    }
+   ],
+   "III.4": [
+    {
+     "line": 77,
+     "entity": "Engineer_A_Confidentiality_Bound_Knowledge",
+     "reasoning": "Leaving Company X did not free A to disclose information that a confidentiality agreement might protect. The opinion leaves the existence and terms of any agreement open."
+    }
+   ]
+  },
+  "before": "cc61cfd7838d960dd5ecb1a55979a45d3f321b16af562126bb61cd3cc11cba80",
+  "after": "91c50f167bf43900387129412128f84ed811ead60f89fc9e68ae82f1834ce8a1"
+ },
+ "143": {
+  "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+  "references": {
+   "Former section 8": {
+    "line": 23,
+    "sha256": "001cc21b5e6643b810ef0af0b8c031cdf009c52fe1b3576c33d263bd63c2c0ea"
+   },
+   "Former section 8(a)": {
+    "line": 25,
+    "sha256": "20c482d5b293bf0edaa63addb58062c0381fe03ee9551ab60e40cb4582e0d1fb"
+   },
+   "Former section 8(b)": {
+    "line": 27,
+    "sha256": "ae79f4ae21d55f0c6ced2f5f4b9ee056b2a3ed98f91e68b1768f5383d0664ad2"
+   }
+  },
+  "scope": "Doe recommended approval as county engineer and voted as a board member. Disclosure would not cure either form of participation under the specific prohibition.",
+  "before": "e011797b158262058eeb953363c2a96e01af02b1b5dbf5cafdf8c5f4a9eaa37d",
+  "after": "e011797b158262058eeb953363c2a96e01af02b1b5dbf5cafdf8c5f4a9eaa37d"
+ },
+ "145": {
+  "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+  "applications": {
+   "I.4": [
+    {
+     "line": 99,
+     "entity": "Faithful_Agent_Loyalty_to_DOE",
+     "reasoning": "Engineer A owed loyalty to the Department of Energy. The Board found a conflict in advising private clients on the same subject A handled for the department."
+    }
+   ],
+   "I.5": [
+    {
+     "line": 99,
+     "entity": "DOE_Presentation_Intent_Ambiguity",
+     "reasoning": "Displaying the DOE title suggested official backing. The Board found the presentation improper whether A used the title deliberately or by mistake."
+    }
+   ],
+   "I.6": [
+    {
+     "line": 103,
+     "entity": "Engineer_A_Questioned_Ethical_Understanding",
+     "reasoning": "The Board questioned A’s professional judgment both in accepting the engagement and in the way A presented the testimony."
+    }
+   ],
+   "II.3": [
+    {
+     "line": 99,
+     "entity": "Testimony_Attribution_Statement",
+     "reasoning": "A said the testimony represented a personal view. That answer left the audience without a clear account of whose interests the testimony represented."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 5,
+     "entity": "Engineer_A_Truthful_Testimony_Duty",
+     "reasoning": "A described the federal position and State X license but omitted the consulting work for methane companies, information the council needed to assess the testimony."
+    }
+   ],
+   "II.3.c": [
+    {
+     "line": 5,
+     "entity": "Engineer_A_Paid_Testimony_Attribution",
+     "reasoning": "The company retained A and paid for attendance through A’s consulting business. A should have identified the company and disclosed the financial connection at the outset."
+    }
+   ],
+   "II.4": [
+    {
+     "line": 99,
+     "entity": "Engineer_A_Faithful_Agent_Duty",
+     "reasoning": "The overlap between the federal assignment and the private engagement led the Board to question whether A could serve as a witness at all."
+    }
+   ],
+   "II.4.a": [
+    {
+     "line": 5,
+     "entity": "Conflict_Disclosure_at_Hearing",
+     "reasoning": "A’s consulting relationships could appear to influence the testimony. Identifying the federal employer alone left that conflict undisclosed."
+    }
+   ],
+   "III.1.c": [
+    {
+     "line": 99,
+     "entity": "DOE_Employment_Plus_Private_Consulting",
+     "reasoning": "The Board questioned whether the outside work was compatible with A’s federal duties. The record does not establish whether A gave DOE advance notice."
+    }
+   ],
+   "III.3": [
+    {
+     "line": 5,
+     "entity": "DOE_Researcher_Newspaper_Misattribution",
+     "reasoning": "The newspaper identified the witness as a DOE researcher. The use of that title risked giving the public the impression that DOE had authorized the testimony."
+    }
+   ]
+  },
+  "before": "66918f506e28ac38dbc7d45212cfcc3c24e70fecf4c7289d0105cf3f5ccc1336",
+  "after": "e5ee188c14d6d624dd40ed8d70ec69fee9752b98d16a138506c9a475b682f879"
+ },
+ "157": {
+  "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+  "applications": {
+   "II.1.a": [
+    {
+     "line": 39,
+     "entity": "Absent_Public_Safety_Danger_Finding",
+     "reasoning": "Management rejected A’s recommendation. The dispute concerned specifications, cost and delay. A alleged no danger to public health or safety that would require further reporting."
+    }
+   ],
+   "III.2.b": [
+    {
+     "line": 39,
+     "entity": "Public_Welfare_Defense_Expenditures",
+     "reasoning": "The Board treated substantial defense spending as a public welfare concern even though A alleged no safety hazard."
+    },
+    {
+     "line": 47,
+     "entity": "Personal_Conscience_in_Whistleblowing",
+     "reasoning": "A had the right to press for change or report the concern as a matter of conscience. The Board found no duty to do either under these circumstances."
+    }
+   ]
+  },
+  "notes": {
+   "III.2.b": "The reference list mentions conformity with engineering standards. The discussion quotes an earlier formulation about designs safe for public health and welfare."
+  },
+  "before": "10a62563c8b78970ab5e1110cb0e350ffa5182431e24c5239b92560a7ce3ef6e",
+  "after": "c0856893d42af73e121bfc427a68f605e3c56ed580e2477f03a80f44a5be7d9e"
+ },
+ "165": {
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "applications": {
+   "I.1": [
+    {
+     "line": 63,
+     "entity": "Crash_Outcome_Objective_Conflict",
+     "reasoning": "In the hypothetical crash, the Board directed Engineer A to recommend minimizing harm to the fewest people. That assessment includes passengers and other road users."
+    }
+   ],
+   "II.1": [
+    {
+     "line": 59,
+     "entity": "Engineer_A_Risk_Mitigation_Exploration_Duty",
+     "reasoning": "A had to work with the risk team, state safety concerns clearly and explore other technical ways to reduce risk."
+    }
+   ],
+   "II.1.b": [
+    {
+     "line": 27,
+     "note": "The earlier software case involved a draft testing standard. The vehicle case asks for a recommendation and identifies no engineering document awaiting A’s approval."
+    }
+   ],
+   "II.3.b": [
+    {
+     "line": 35,
+     "note": "The Board discussed the technical basis for a recommendation within the risk team. The facts describe no public statement by A."
+    }
+   ],
+   "III.1.b": [
+    {
+     "line": 59,
+     "entity": "Engineer_A_Further_Study_Proposal_Duty",
+     "reasoning": "A should recommend further study before use if necessary. The Board did not say that the manufacturer’s proposed system was bound to fail."
+    }
+   ]
+  },
+  "before": "944c9b772396244d7a0eb5e01d2b8df340f93a997b45f5832b8491a88574b8c8",
+  "after": "6635cea6fafe6e0d44ed87045fe4384021ec170d73ecf91fe095d8533e764c1b"
+ },
+ "166": {
+  "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+  "references": {
+   "Former section 3(e)": {
+    "line": 13,
+    "sha256": "ce8f6f156359938d8a556e95b01bf143fb9a641daf749d87be8501d32506684f"
+   }
+  },
+  "scope": "The Board distinguished emphasis on managerial experience Doe had from deliberate falsehoods about his employment.",
+  "before": "572ac4749fd0d5493139aa3fab027d5bf041e9dc7175bd9244f3cb5f246b64c7",
+  "after": "572ac4749fd0d5493139aa3fab027d5bf041e9dc7175bd9244f3cb5f246b64c7"
+ },
+ "169": {
+  "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+  "references": {
+   "Former section 12": {
+    "line": 23,
+    "sha256": "a512bdbc8c1c77a860c1c8bf465ccfeecf86ed368ef1db0d0ade214a0e6dd335"
+   },
+   "Former section 12(a)": {
+    "line": 25,
+    "sha256": "af88cf07c829e9c66608b186f087419131d6de30054e092a30c05e777d4a65e5"
+   }
+  },
+  "definition_correction": {
+   "entity": "ProfessionalDignityPrinciple",
+   "line": 19,
+   "removed_text_sha256": "3e152c08fbe9a8119715bb394bb9403507eac851771891b01a4b6a0ca4097339"
+  },
+  "scope": "A knew about the engagement and had finished the assignment years earlier. The Board made no registration ruling and found no intent to injure A.",
+  "before": "ec24b025e5f14df04b9f03879d2e3b0773fbc33476fb08067fb5a1b3790b0538",
+  "after": "ec24b025e5f14df04b9f03879d2e3b0773fbc33476fb08067fb5a1b3790b0538"
+ },
+ "170": {
+  "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+  "applications": {
+   "III.4.b": [
+    {
+     "line": 29,
+     "entity": "Dam_Failure_Study_Knowledge",
+     "reasoning": "Engineer A’s study of the dam failure for the government gave A specialized knowledge that could bear on the contractor’s claim against the government."
+    },
+    {
+     "line": 27,
+     "entity": "Engineer_A_Adverse_Interest_Consent_Duty",
+     "reasoning": "Even after the government engagement apparently ended, A needed the consent of all interested parties, including the U.S. government and the contractor. The record shows no consent from the government."
+    }
+   ]
+  },
+  "before": "a8d3be7b767ec783f18ce5158066cdd2d781d0e85ab2182f88a9d6b9d591c207",
+  "after": "789afb7e1ae5c3d9a4bc515717e70ec4e16644981f91d57449237eee46bbae8c"
+ }
+}
