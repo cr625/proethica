@@ -1,0 +1,435 @@
+{
+ "cases": {
+  "147": {
+   "source_sha256": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+   "case_graph_sha256": "dba028161435f7565b063adc17d3eeda3dd68c8e2e5871bd34a8d2c2cd2aedc8",
+   "finding": "C’s complaint alleged incompetence. B later told A that A should have mentioned it. We linked B’s objection and removed the separate record that classified this expectation as a disclosure obligation. The Board suggested considering limited notice and found A’s silence ethical.",
+   "removed_roles": [],
+   "removed_expectation": [
+    107939
+   ],
+   "retained_entries": [],
+   "questions": {
+    "108029": {
+     "previous_roles": [
+      107911,
+      107912,
+      107913,
+      107914
+     ],
+     "roles": [
+      107911,
+      107912,
+      107913,
+      107914
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       107965,
+       107967,
+       107968,
+       107969
+      ]
+     }
+    }
+   },
+   "changed": [
+    108029,
+    107939
+   ]
+  },
+  "148": {
+   "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+   "case_graph_sha256": "518943003773b6e88d87cef7e2d12639dbdbfc1f534a0a8ca24e5816628139cd",
+   "finding": "The firm asked F about discipline. The revocation concerned F’s own conduct in lending the contractor’s license number. The Board required disclosure. Honesty and public confidence supported the same answer.",
+   "removed_roles": [
+    110091
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "110194": {
+     "previous_roles": [
+      110068,
+      110069,
+      110070,
+      110091
+     ],
+     "roles": [
+      110068,
+      110069,
+      110070
+     ],
+     "previous_pair_count": 1,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       110131,
+       110132,
+       110133
+      ]
+     }
+    }
+   },
+   "changed": [
+    110194,
+    110091
+   ]
+  },
+  "151": {
+   "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+   "case_graph_sha256": "7bde3d7cf263b9ee1f3fe228f5c80048f2c8a4f20270b87cfd34535a1f77e7ea",
+   "finding": "A pleaded guilty and later passed fraudulent checks. B was convicted of filing fraudulent returns. The legal findings bear on both examples. The Board discussed the society’s authority and public confidence when explaining its conclusion. Neither created a competing duty.",
+   "removed_roles": [
+    102159
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "102268": {
+     "previous_roles": [
+      102142,
+      102143,
+      102159,
+      102160,
+      102161,
+      102162
+     ],
+     "roles": [
+      102142,
+      102143,
+      102162
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    102268,
+    102159
+   ]
+  },
+  "157": {
+   "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+   "case_graph_sha256": "23dbb31b966bcb5b47e19db13b73df67efb0250de36807760482fdbea40bfc92",
+   "finding": "Management rejected A’s recommendations about costs and delays and placed A on probation. The Board distinguished a right of conscience from an obligation to continue or report. A raised the concern about the subcontractor.",
+   "removed_roles": [
+    103593
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "103692": {
+     "previous_roles": [
+      103577,
+      103578,
+      103579,
+      103593
+     ],
+     "roles": [
+      103577,
+      103578,
+      103579
+     ],
+     "previous_pair_count": 0,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       103623,
+       103624,
+       103626,
+       103627,
+       103625
+      ]
+     }
+    }
+   },
+   "changed": [
+    103692,
+    103593
+   ]
+  },
+  "163": {
+   "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+   "case_graph_sha256": "a13680d4cd4c8f295ded1b6ac0137b4c38f27e76bf21e8582270ae0248348c48",
+   "finding": "The chief engineer helped set requirements and answered questions. The Board found general supervision insufficient when A could not review the plans in detail. Review and knowledge of the work support responsible sealing. This opinion precedes the clarification in case 120.",
+   "removed_roles": [],
+   "removed_expectation": [],
+   "retained_entries": [
+    104554,
+    104570
+   ],
+   "questions": {
+    "104641": {
+     "previous_roles": [
+      104524,
+      104525,
+      104526,
+      104527
+     ],
+     "roles": [
+      104524,
+      104525,
+      104526,
+      104527
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    104641
+   ]
+  },
+  "165": {
+   "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+   "case_graph_sha256": "374ab2cb3affe29ac9929cd91c61781dbc380eade2ddb117217a340585dabce0",
+   "finding": "The manufacturer assigned A to assess risks. The injuries were hypothetical. Full participation, raising concerns and exploring options served safety. The Board made further study conditional. Its recommendation and observations about new technology came in the analysis.",
+   "removed_roles": [
+    113536
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "113624": {
+     "previous_roles": [
+      113527,
+      113536
+     ],
+     "roles": [
+      113527,
+      118631
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      113568,
+      113576
+     ]
+    }
+   },
+   "changed": [
+    113624,
+    113536
+   ]
+  },
+  "168": {
+   "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+   "case_graph_sha256": "115f3490fa78d4494d1c7147b072b4adc29fa533a893326d149fffeb641df6a6",
+   "finding": "Former clients reported that the engineers in Firm B questioned A’s ability. This question concerns their statement. A’s response belongs to the next question. Fair solicitation and objective criticism are compatible. One of the old references had no matching individual.",
+   "removed_roles": [
+    102487
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "102609": {
+     "previous_roles": [
+      102469,
+      102486,
+      102485,
+      102487
+     ],
+     "roles": [
+      102469,
+      102485,
+      102486,
+      102470
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      102527
+     ]
+    }
+   },
+   "changed": [
+    102609,
+    102487
+   ]
+  },
+  "169": {
+   "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+   "case_graph_sha256": "22622b5cbd75160c92cabc04c7085365678605e44e84d23ad44a285eb478098c",
+   "finding": "The owner notified A of B’s inspection. A participated in the wiring inspection and later complained to the registration board about the report. The Board found no violation by B. An objective and complete report did not require injuring A’s reputation.",
+   "removed_roles": [
+    103044
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "103171": {
+     "previous_roles": [
+      103039,
+      103040,
+      103041,
+      103044
+     ],
+     "roles": [
+      103039,
+      103040,
+      103041,
+      103042,
+      103043
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       103097,
+       103098,
+       103099,
+       103100,
+       103101,
+       103102
+      ]
+     }
+    }
+   },
+   "changed": [
+    103171,
+    103044
+   ]
+  },
+  "170": {
+   "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+   "case_graph_sha256": "6967f25be0f2779cd8ddf5ede413345a0241256e270cc520978f0fa58f8ef15d",
+   "finding": "The contractor filed a claim against the government and retained A on the same project. Protecting confidential information and obtaining the former client’s consent both constrained the later engagement. The Board identified the risk of disclosure and found no evidence of consent.",
+   "removed_roles": [],
+   "removed_expectation": [],
+   "retained_entries": [
+    103756
+   ],
+   "questions": {
+    "103832": {
+     "previous_roles": [
+      103735,
+      103736,
+      103737,
+      103743,
+      103745
+     ],
+     "roles": [
+      103735,
+      103736,
+      103737,
+      103743,
+      103745
+     ],
+     "previous_pair_count": 1,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       103776,
+       103777,
+       103778
+      ]
+     }
+    }
+   },
+   "changed": [
+    103832
+   ]
+  },
+  "171": {
+   "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+   "case_graph_sha256": "51634c935909698b6d2860f32e79fee54ea9eb378ea654e300f5b20153e807a0",
+   "finding": "B could use the brochure during the notice period with disclosure in negotiations. Once A left, accurate representation required B to stop using it. The change in employment explains the different results.",
+   "removed_roles": [
+    103884
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "104009": {
+     "previous_roles": [
+      103868,
+      103867,
+      103886,
+      103884
+     ],
+     "roles": [
+      103868,
+      103867,
+      103886
+     ],
+     "previous_pair_count": 1,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       103931,
+       103935,
+       103936
+      ]
+     }
+    }
+   },
+   "changed": [
+    104009,
+    103884
+   ]
+  }
+ },
+ "checks": {
+  "147": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "148": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "151": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "157": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "163": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "165": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "168": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "169": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "170": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "171": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  }
+ }
+}
