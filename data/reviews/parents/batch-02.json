@@ -1,0 +1,221 @@
+{
+ "batch": 2,
+ "reviewed": 25,
+ "updated": 18,
+ "matches": [
+  94442,
+  94500
+ ],
+ "cases": {
+  "16": {
+   "opinion": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+   "finding": "B’s deficient design and the lack of review before sealing are separate. Friendship did not excuse A or R from reporting.",
+   "classes": [
+    {
+     "id": 95362,
+     "term": "IncompleteSubmissionState",
+     "previous": "RiskState",
+     "parent": "State"
+    },
+    {
+     "id": 95391,
+     "term": "ResponsibleChargePrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 95403,
+     "term": "PersonalPreparationSealConstraint",
+     "previous": "RegulatoryConstraint",
+     "parent": "RegulatoryConstraint"
+    },
+    {
+     "id": 95418,
+     "term": "ProfessionalDignityPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    }
+   ]
+  },
+  "17": {
+   "opinion": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+   "finding": "R raised the tank risk as a citizen. H had to address the concern during the presentation or agree to investigate.",
+   "classes": [
+    {
+     "id": 116649,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "18": {
+   "opinion": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "finding": "The commission overruled the safety judgment. B’s engagement created duties, and clear notice to the appropriate authorities mattered.",
+   "classes": [
+    {
+     "id": 116390,
+     "term": "ProviderRole",
+     "previous": "ProviderClientRole",
+     "parent": "ProviderClientRole"
+    },
+    {
+     "id": 116402,
+     "term": "ProfessionalJudgmentOverruledState",
+     "previous": "ConflictOfInterestState",
+     "parent": "RiskState"
+    },
+    {
+     "id": 116403,
+     "term": "ActiveEngagementState",
+     "previous": "TemporalState",
+     "parent": "RegulatoryState"
+    },
+    {
+     "id": 116462,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "19": {
+   "opinion": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+   "finding": "XYZ offered professional services. The Board distinguished its assessment of the proposal from the separate licensing rules in Q and Z.",
+   "classes": [
+    {
+     "id": 116204,
+     "term": "ProviderRole",
+     "previous": "ProviderClientRole",
+     "parent": "ProviderClientRole"
+    },
+    {
+     "id": 116225,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "20": {
+   "opinion": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+   "finding": "C criticized B’s work while B remained under contract. The administrator’s questions did not establish a new engagement.",
+   "classes": [
+    {
+     "id": 94336,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 94346,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 94347,
+     "term": "PeerReviewCooperationPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "DomainSpecificPrinciple"
+    }
+   ]
+  },
+  "22": {
+   "opinion": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+   "finding": "D could announce the drawings. Faithful service required equal access for bidders before the award.",
+   "classes": [
+    {
+     "id": 116057,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "57": {
+   "opinion": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+   "finding": "The intern had to report the missed defect. A lacked the qualifications to assess the significance of the earlier inspections.",
+   "classes": [
+    {
+     "id": 95227,
+     "term": "ScopeOfPracticeCompetenceConstraint",
+     "previous": "CompetenceConstraint",
+     "parent": "CompetenceConstraint"
+    }
+   ]
+  },
+  "58": {
+   "opinion": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+   "finding": "Shadyvale was the municipality. Neither loyalty nor W’s indirect request justified changing the design to evade DOT policy.",
+   "classes": [
+    {
+     "id": 94442,
+     "term": "MunicipalityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 94474,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 94480,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 94481,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 94500,
+     "term": "ProfessionalDignityPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    }
+   ]
+  },
+  "59": {
+   "opinion": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+   "finding": "A’s duty to notify the owner depended on the likelihood of damage and the risk that frozen pipes would disable the sprinklers.",
+   "classes": [
+    {
+     "id": 95055,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "60": {
+   "opinion": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+   "finding": "A could qualify independently as a consultant. The engineering credential in the signed report implicated the licensing requirement.",
+   "classes": [
+    {
+     "id": 115900,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 117868,
+     "term": "CredentialTitleAccuracyConstraint",
+     "previous": "EthicalConstraint",
+     "parent": "LegalConstraint"
+    },
+    {
+     "id": 117872,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  }
+ }
+}
