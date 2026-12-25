@@ -17,6 +17,11 @@
       "Engineer_B_Advocate_Engineer"
     ],
     [
+      "Local chapter",
+      "Chapter of the state society that received B’s request",
+      "State_Society_Local_Chapter"
+    ],
+    [
       "Chapter members",
       "Peers asked to support route Y",
       "Chapter_Members_Peer_Judgment"

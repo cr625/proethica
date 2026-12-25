@@ -1,0 +1,538 @@
+{
+ "125": {
+  "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+  "assessment": "B could ask the local chapter to endorse route Y. Members could take a public position after exercising independent judgment. The Board assumed the engineers disclosed the engagement, relied on facts and received payment regardless of the outcome. It saw no indication of special influence. The opinion records neither a chapter vote nor a final route selection.",
+  "classes": [
+   {
+    "record": 101863,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "23eaa120a518d0b1c8938f8043ec634919e97ea087657cc612177a89c368ebe8",
+    "heading": "PendingDecisionState",
+    "definition": "A decision that remains open. The highway department proposed route X. The opinion gives no final selection."
+   },
+   {
+    "record": 101864,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "aa2fde3eeef30d7466089aba925a184b9128bfc824a4fbece3517d57112cb590",
+    "heading": "DivergentExpertOpinionState",
+    "definition": "Different assessments of an engineering proposal. The department proposed X. After studying it for the citizens group, A preferred Y."
+   },
+   {
+    "record": 101877,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "b364bb7dbb9fee864115e76504f861cdd3d0802be35f7a0eb743a7a33c92dcdd",
+    "retired": "AbsenceOfConflictOfInterestState",
+    "retained_individual": 101881
+   },
+   {
+    "record": 101886,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to evaluate engineering alternatives. A studied the proposed route and concluded that Y would be superior."
+   },
+   {
+    "record": 101900,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to rely on facts in professional statements. The Board assumed that the partners used facts when discussing the routes, even where they also expressed opinions."
+   }
+  ]
+ },
+ "126": {
+  "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+  "assessment": "B should have honored the client’s instruction. The Board found the one-week delay reasonable and split on whether B should have proceeded with the review at that time. A’s agreement remained in force during the review. B disclosed the relationship and preliminary results afterward. The Board criticized the failure to ask why the client wanted secrecy. It identified no personal advantage motivating B.",
+  "classes": [
+   {
+    "record": 106426,
+    "source_cases": [
+     169
+    ],
+    "removed_sha256": "d61100ab98ba28227f8dfe6f32e3ca841fe24d5aab12cf50e6a91da327fd0642",
+    "heading": "PeerReviewAwarenessState",
+    "definition": "Awareness of a review. A learned of B’s engagement and preliminary results after B examined the designs."
+   },
+   {
+    "record": 106443,
+    "source_cases": [
+     84
+    ],
+    "removed_sha256": "29d7239e2645c59a151b22ad2541d40a4e525e96378884aa5fbe3b5e1ca5628f",
+    "heading": "CodeInterpretationAmbiguityState",
+    "definition": "Uncertainty about the meaning of a Code provision. The Board interpreted trustee in II.4 as a duty of loyalty and fair dealing."
+   },
+   {
+    "record": 106455,
+    "source_cases": [
+     15,
+     20
+    ],
+    "removed_sha256": "cb5987c63353bade0cfdcd1a7277ae8683f1c6a5d6f72830bc0149b6f07c9b77",
+    "heading": "PeerReviewCooperationObligation",
+    "definition": "The ordinary duty to give the original engineer an opportunity to explain the work. In these circumstances the Board concluded that B had to respect the client’s instruction."
+   }
+  ]
+ },
+ "127": {
+  "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+  "assessment": "The Board approved A’s offer to C. It found A’s statements about X’s ability to serve its clients unethical and separately criticized the misleading account of C’s plans. B was a principal at X. A had been an employee. The facts describe A’s offer and representations. The Board discusses hiring C, but the facts give no response from C or decision by any client.",
+  "classes": [
+   {
+    "record": 109308,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Information learned by a participant. B learned of the offer a month after A left. B later learned about A’s approach to clients."
+   },
+   {
+    "record": 109323,
+    "source_cases": [
+     178
+    ],
+    "removed_sha256": "6d8be4b815ec9d9b9f905ff6e32f59abbca9deb6e8edb197c941d4db49f28849",
+    "previous_heading": "CompetenceGapState",
+    "heading": "SpecializedKnowledgeAbsenceState",
+    "definition": "The absence of apparent project knowledge that would restrict a change of employment. The Board saw no such restriction on C."
+   },
+   {
+    "record": 109324,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "6ac5d9e6bb49c01fa64a051be2389cf40a99c0cad031e651d0e05cfec46cead4",
+    "heading": "RegulatoryGapState",
+    "definition": "The absence of a governing restriction. The Board identified no written agreement limiting C’s ability to compete after leaving X."
+   },
+   {
+    "record": 109347,
+    "source_cases": [
+     178
+    ],
+    "removed_sha256": "bff49539f3c5467bfb2016dc32ce96399932b78e46227b21dddca4894b134930",
+    "heading": "FreeEnterprisePrinciple",
+    "definition": "Freedom to establish a practice or change employment, subject to applicable restrictions. The Board found A’s offer to C ethical."
+   },
+   {
+    "record": 109358,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh the interests of several parties. The Board distinguished the job offer from A’s statements to X’s clients."
+   }
+  ]
+ },
+ "128": {
+  "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+  "assessment": "The Board rejected the card without a physical address in Situation 1. It accepted A’s conduct in Situations 2, 3 and 4. The second card lists B, C and D alongside an address in E. The third identifies offices in B and licensure only in C. In the fourth A gave a card with State B information to a friend during a social visit to C. D’s judgment was a separate observation.",
+  "classes": [
+   {
+    "record": 110396,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "An omission from a professional representation. The first card lacked a physical address and any list of states of licensure. The Board emphasized the missing physical address."
+   },
+   {
+    "record": 110398,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState",
+    "definition": "A limit on the work performed in a jurisdiction. In Situation 3 A performed non-engineering consulting services in B and held a license only in C."
+   },
+   {
+    "record": 110399,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "ae873163cd2138f58d09528322e51b05195fc55dbdf460d37b281597c52b65c2",
+    "previous_heading": "RegulatoryReportingState",
+    "heading": "ViolationReportedState",
+    "definition": "A report of a suspected violation. D reported A to the State C board. The Board of Ethical Review found A’s social exchange proper."
+   },
+   {
+    "record": 110420,
+    "source_cases": [
+     135
+    ],
+    "removed_sha256": "43b87668bcb5b58ee6f8ee90d7ebcf78e1e188e1f733dab2143381253ddc1201",
+    "previous_heading": "UnquantifiedRiskState",
+    "heading": "DeceptionRiskState",
+    "definition": "A risk that a recipient will draw a mistaken inference. The first card could suggest that A held a license in State E."
+   },
+   {
+    "record": 110424,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState",
+    "definition": "A change in professional standards over time. The Board described the influence of commercial speech and antitrust concerns on the treatment of advertising."
+   },
+   {
+    "record": 110453,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "75e0d31301d377f9de0cb6bf6dbba52c8fee7769a2293b632c2f1b68693c5413",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "CodeConformanceObligation",
+    "definition": "The duty to follow the letter and spirit of the Code in representing qualifications and marketing engineering services."
+   }
+  ]
+ },
+ "129": {
+  "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+  "assessment": "The Board saw no clear or apparent conflict on the facts given. A must disclose both committee roles to X, respect B and avoid exchanges about the litigation without direction from counsel. A chaired the committee as a volunteer. B served on a technical subcommittee and already represented the plaintiff as a forensic expert. X asked A to investigate for the defense and possibly testify. The opinion leaves A’s response open.",
+  "classes": [
+   {
+    "record": 114797,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Knowledge of a relevant relationship. A learned that B served on a technical subcommittee of the committee A chaired."
+   },
+   {
+    "record": 114798,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "e80c52f364f8228218c06a3813930d61b60338af17d49e50297cac26d142a792",
+    "heading": "PendingEngagementState",
+    "definition": "A request for professional services awaiting a response. X asked A to investigate for the manufacturer and possibly testify."
+   },
+   {
+    "record": 114799,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "1d89db98b8241d8d8d05eb1267fadef0e0ce25e22df25cf0f8cbd931bdf1326d",
+    "heading": "AdversarialEngagementState",
+    "definition": "An engagement involving opposing parties. B served the plaintiff. X approached A on behalf of the manufacturer."
+   },
+   {
+    "record": 114817,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "b364bb7dbb9fee864115e76504f861cdd3d0802be35f7a0eb743a7a33c92dcdd",
+    "previous_heading": "AbsenceOfConflictOfInterestState",
+    "heading": "AbsentConflictOfInterestState",
+    "definition": "A finding that the facts disclose no clear or apparent conflict. The Board assumed independent judgment and knew of no further relationship that would alter its conclusion."
+   },
+   {
+    "record": 114821,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "The duty to give an objective and truthful professional opinion. This duty would govern any opinion A gave for the defense."
+   },
+   {
+    "record": 114829,
+    "source_cases": [
+     131
+    ],
+    "removed_sha256": "42ba0d0e5460ff4c8e685e572b8a0c0945aede2cbfa5d28adae9d592707c7aae",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DisciplinaryCompetenceCapability",
+    "definition": "Expertise in the discipline relevant to a task. The Board considered A’s background in mechanical and safety engineering."
+   }
+  ]
+ },
+ "130": {
+  "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+  "assessment": "The Board found no ethical violation because XYZ never asked about earlier failures. It called A’s silence imprudent and said it seriously undermined trust. XYZ knew A had yet to pass the exam. A reported the third failure and the new conditions for another attempt one month into the job. The opinion gives no decision to dismiss A or final result for the deadline.",
+  "classes": [
+   {
+    "record": 115146,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "heading": "ContractualQualificationRequirementState",
+    "previous_match": "http://proethica.org/ontology/intermediate#ContractualRequirementState",
+    "definition": "An employment qualification. XYZ required a State X PE license at hire or within 90 days afterward."
+   },
+   {
+    "record": 115150,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "previous_heading": "LicensureEligibilityRestrictionState",
+    "heading": "RegulatoryRequirementState",
+    "definition": "A licensing board condition for another attempt. A reported that State X required additional experience and new references after a third failure."
+   },
+   {
+    "record": 115165,
+    "source_cases": [
+     139
+    ],
+    "removed_sha256": "6da1d96729027c253a19b38be108cc63939bbea2a8d9cb71131992f671ff04d5",
+    "heading": "EthicalObligationAbsenceState",
+    "definition": "An absence of an ethical requirement in the circumstances. XYZ did not ask A about previous failures. The Board considered disclosure prudent."
+   },
+   {
+    "record": 115166,
+    "source_cases": [
+     146
+    ],
+    "removed_sha256": "449a6520eae6740dcc55261c33b32ae8cfccee93cad31408070b734efe9e5da2",
+    "heading": "ConcealmentAbsenceState",
+    "definition": "A finding of no deception. A told XYZ about lacking a license and planning to take the exam."
+   },
+   {
+    "record": 115167,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "eeb4b6784b2836abb9c5acb239cd6c387d3915869c01be23e2714c52ccc0e2b2",
+    "heading": "EmploymentJeopardyState",
+    "definition": "A threat to continued employment. The Board saw A’s position as precarious after the third failure and the damage to trust."
+   },
+   {
+    "record": 115168,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "09a60abcb886f26e6f9ba1ba1449a51980b5d31771a750fbe1b555dd7bdb5fc6",
+    "previous_heading": "SuccessExpectancyState",
+    "heading": "CapabilityBeliefState",
+    "definition": "An expectation about the ability to meet a requirement. The Board thought A probably expected to pass the exam on the third attempt."
+   },
+   {
+    "record": 115176,
+    "source_cases": [
+     146
+    ],
+    "removed_sha256": "e796f440648679104ec9f451779cc3ec836bb9aedd232aa50b169071c42f14ca",
+    "heading": "PrivacyPrinciple",
+    "definition": "An interest in keeping personal information private. The Board weighed this interest against the duty to avoid material omissions."
+   },
+   {
+    "record": 115197,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "The duty to make objective and truthful professional statements about qualifications and progress toward licensure."
+   },
+   {
+    "record": 115200,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh privacy, truthfulness and the consequences of an omission for professional trust."
+   }
+  ]
+ },
+ "131": {
+  "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+  "assessment": "The director owed A and clients prompt correction. After six months A should approach a principal and identify the relevant state board rules in writing. A had a mechanical engineering degree and worked almost exclusively in that field. The firm employed electrical engineers but listed A incorrectly. A notified the director. The Board saw apparent oversight and warned about continued inaction.",
+  "classes": [
+   {
+    "record": 105891,
+    "source_cases": [
+     174
+    ],
+    "removed_sha256": "dca48ae8c249877670f4717f61009bb466bc998129d85188d3774fbdd4c94517",
+    "previous_heading": "SelectiveReportingState",
+    "heading": "MisleadingMaterialRiskState",
+    "definition": "A risk of misleading clients. Six months after the director promised a correction, the literature still described A as an electrical engineer."
+   },
+   {
+    "record": 105892,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Knowledge of an error. A recognized the incorrect specialty and alerted the marketing director."
+   },
+   {
+    "record": 105937,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "previous_heading": "DisclosureCapability",
+    "heading": "StakeholderEngagementCapability",
+    "definition": "The ability to bring the outstanding error to a principal’s attention and explain the applicable rules in writing."
+   },
+   {
+    "record": 118081,
+    "source_cases": [
+     174
+    ],
+    "removed_sha256": "aeaaf3e30ec616b622d5ae2aabc63012962c69c394f63c1ca213d32d58666ef9",
+    "heading": "PertinentFactMisrepresentationConstraint",
+    "definition": "A limit on misrepresentations in promotional material. The firm must take prompt steps to correct the misleading description of A’s qualifications."
+   }
+  ]
+ },
+ "132": {
+  "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+  "assessment": "A must keep working with B and advise the county official’s supervisor, the fire marshal or another authority with jurisdiction in writing. A considered collapse possible but not imminent. The modifications were a possible explanation. The official failed to return A’s call. A advised bracing. The facts establish neither installation nor the required written follow-up.",
+  "classes": [
+   {
+    "record": 114961,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState",
+    "definition": "A professional assessment of a hazard. A thought recent modifications might have left the building with insufficient lateral restraint."
+   },
+   {
+    "record": 114963,
+    "source_cases": [
+     100
+    ],
+    "removed_sha256": "0d2fc4868c007cbd083f3fe3dc4004c18751c3627e3547cfc61ff936fc4b8727",
+    "heading": "PendingCorrectiveActionState",
+    "definition": "An unresolved hazard. The official had yet to return A’s call and the opinion gives no account of corrective work."
+   },
+   {
+    "record": 114964,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState",
+    "definition": "A limit on the original assignment. B hired A to investigate the cause of a fire. A discovered a separate structural hazard."
+   },
+   {
+    "record": 114965,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "8a5de8895ec6b00416d8a6e3ec01df2d7556c3da4b07851b87b29bd889b5818e",
+    "previous_heading": "CompetenceGapState",
+    "heading": "SufficientCompetenceState",
+    "definition": "Expertise relevant to an observed problem. A was a structural engineer and could assess the signs of instability."
+   },
+   {
+    "record": 114972,
+    "source_cases": [
+     139
+    ],
+    "removed_sha256": "fd9acf3068b007cdd5692a3819556d536a446611d0ba1b5f1fb88b75b852ac99",
+    "previous_heading": "AlternativeRemediationPathwayState",
+    "heading": "AlternativeResponseAvailabilityState",
+    "definition": "Further ways to address the danger. A could write to the supervisor, the fire marshal or another agency with jurisdiction while working with B."
+   },
+   {
+    "record": 114987,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation",
+    "definition": "The duty to alert a client to a hazard discovered during other work. A immediately advised B of the danger of collapse."
+   },
+   {
+    "record": 114996,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "c1c8dde1007dce66b8667eb155127fc89875867224edede791ea8069bdaa78e6",
+    "previous_heading": "ProfessionalAccountabilityCapability",
+    "heading": "AdvisoryCapability",
+    "definition": "The ability to recommend a protective measure. A advised the owners to brace the building."
+   },
+   {
+    "record": 115011,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to assess how far to pursue a safety concern after an unanswered call."
+   },
+   {
+    "record": 115012,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "heading": "StakeholderEngagementCapability",
+    "definition": "The ability to work with the client and explain the deficiencies in writing to an authority with jurisdiction."
+   }
+  ]
+ },
+ "133": {
+  "source_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+  "assessment": "The Board said A fulfilled the obligation to notify the supervisor. It also advised A to notify Jones in writing. A designed and built the barn and later sold it to Jones. Jones changed the supports. The town approved the changes. A feared collapse under severe snow loads. The opinion records no collapse or finding of structural failure.",
+  "classes": [
+   {
+    "record": 111093,
+    "source_cases": [
+     100
+    ],
+    "removed_sha256": "0d2fc4868c007cbd083f3fe3dc4004c18751c3627e3547cfc61ff936fc4b8727",
+    "heading": "PendingCorrectiveActionState",
+    "definition": "An outstanding concern after notice. The town supervisor agreed to look into the matter, but no action followed."
+   },
+   {
+    "record": 111094,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "fddcf7dffac7d44566811a049964a2f012e43e2ebdb8b485416a58fdf9becfab",
+    "previous_heading": "RegulatoryComplianceState",
+    "heading": "RegulatoryState",
+    "previous_match": "http://proethica.org/ontology/intermediate#RegulatoryComplianceState",
+    "definition": "Official approval of a modification. The town approved the changes and a certificate of occupancy followed. A still had concerns about the roof supports."
+   }
+  ]
+ },
+ "134": {
+  "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+  "assessment": "The Board found A’s statement unethical. A used C’s earlier interest to press B to act after C decided against the purchase. A wanted to move the negotiations forward. The Board found the statement artfully misleading. The facts give no account of how C communicated her decision, how B responded or whether anyone suffered harm.",
+  "classes": [
+   {
+    "record": 110763,
+    "source_cases": [
+     135
+    ],
+    "removed_sha256": "a4f1aef8ca6cee1c73f7e8188342a7625eb26cc6d040d0f670b58a66456c2dd6",
+    "retired": "DeceptiveIntentState",
+    "retained_individual": 110766
+   },
+   {
+    "record": 110774,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "A statement that leaves out relevant information. A referred to C’s initial interest without explaining that C had decided against buying."
+   }
+  ]
+ }
+}
