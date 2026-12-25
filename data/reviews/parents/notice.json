@@ -1,0 +1,16 @@
+{
+ "case": 15,
+ "records": [
+  116888,
+  116889
+ ],
+ "prior": "PeerReviewCooperationConstraint",
+ "current": "ProceduralConstraint",
+ "reason": "Under III.7.a, B must know that A is aware of the review or that A’s connection with the work has ended. The rule prescribes a step before the review can proceed.",
+ "version": {
+  "id": 483,
+  "vid": 5161,
+  "version_number": 19,
+  "content_hash": "30495406b5d7387f3e44095b30c75be5e6a40008088d2f720b08c7502862aa24"
+ }
+}

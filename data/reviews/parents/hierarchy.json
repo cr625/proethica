@@ -1,0 +1,155 @@
+{
+ "version": 383,
+ "sha256": "d86521bc553692a8ed71cff4aee702496a5956970e1c6b747401d2963a6b1c9d",
+ "terms": {
+  "ObjectivityObligation": {
+   "before": [
+    "DisclosureObligation",
+    "EthicalObligation"
+   ],
+   "parent": "EthicalObligation",
+   "reason": "An impartial contract decision can satisfy this duty without a disclosure. Case 176 concerns the approved changes to the concrete pour. Case 145 also requires truthful testimony."
+  },
+  "DignityandRespectObligation": {
+   "before": [
+    "CollegialObligation",
+    "EthicalObligation"
+   ],
+   "parent": "EthicalObligation",
+   "reason": "III.1.f covers all persons. Case 129 concerns a colleague. The rule quoted in 184 extends beyond professional peers."
+  },
+  "PeerReviewConsentState": {
+   "before": [
+    "ResourceState"
+   ],
+   "parent": "State",
+   "reason": "In 15 A refused consent after learning of the review. Consent and notice are separate, and the owner needed no permission from A."
+  },
+  "IncompleteSubmissionState": {
+   "before": [
+    "CompetenceState"
+   ],
+   "parent": "State",
+   "reason": "Missing detail in 85 and inaccurate data in 107 describe the work delivered. Neither fact alone establishes the capacity of the engineer."
+  },
+  "ClientDirectiveState": {
+   "before": [
+    "RegulatoryState"
+   ],
+   "parent": "State",
+   "reason": "A client can request silence, an omission or a change in scope. An instruction alone establishes no binding requirement. See 72, 88, 100 and 136."
+  },
+  "CorrectiveActionRefusalState": {
+   "before": [
+    "RegulatoryState"
+   ],
+   "parent": "State",
+   "reason": "City D’s engineer refused a contract change in 6. Company X declined further testing in 142. A refusal by itself establishes no regulatory violation."
+  },
+  "ScopeOfPracticeCompetenceConstraint": {
+   "before": [
+    "JurisdictionalConstraint"
+   ],
+   "parent": "CompetenceConstraint",
+   "reason": "In 57 the intern lacked the qualifications to assess materiality. Education and experience determine the limit."
+  },
+  "AdversarialBiasProhibitionConstraint": {
+   "before": [
+    "ProceduralConstraint"
+   ],
+   "parent": "EthicalConstraint",
+   "reason": "In 71 the engineer had to consider evidence adverse to his position. Following a prescribed procedure alone would leave the risk of bias."
+  },
+  "PersonalPreparationSealConstraint": {
+   "before": [
+    "CompetenceConstraint"
+   ],
+   "parent": "RegulatoryConstraint",
+   "reason": "II.2.b sets a professional standard for both competence and direction and control. Case 12 illustrates the former, and 120 distinguishes the two."
+  },
+  "NonconformingDocumentSignOffConstraint": {
+   "before": [
+    "SafetyConstraint"
+   ],
+   "parent": "RegulatoryConstraint",
+   "reason": "II.1.b governs compliance with applicable standards. Case 74 disputes whether a standard applied. Case 79 concerns inadequate reports. Neither requires proof of actual danger."
+  }
+ },
+ "dependencies": {
+  "6": [
+   93109,
+   "CorrectiveActionRefusalState",
+   "State"
+  ],
+  "57": [
+   95214,
+   "ObjectivityObligation",
+   "EthicalObligation"
+  ],
+  "72": [
+   100910,
+   "ClientDirectiveState",
+   "State"
+  ],
+  "172": [
+   104378,
+   "ObjectivityObligation",
+   "EthicalObligation"
+  ],
+  "136": [
+   105554,
+   "ClientDirectiveState",
+   "State"
+  ],
+  "176": [
+   106619,
+   "ObjectivityObligation",
+   "EthicalObligation"
+  ],
+  "100": [
+   108080,
+   "ClientDirectiveState",
+   "State"
+  ],
+  "85": [
+   108907,
+   "IncompleteSubmissionState",
+   "State"
+  ],
+  "94": [
+   110625,
+   "ObjectivityObligation",
+   "EthicalObligation"
+  ],
+  "145": [
+   111302,
+   "ObjectivityObligation",
+   "EthicalObligation"
+  ],
+  "129": [
+   114841,
+   "DignityandRespectObligation",
+   "EthicalObligation"
+  ],
+  "88": [
+   115498,
+   "ClientDirectiveState",
+   "State"
+  ],
+  "12": [
+   117828,
+   "PersonalPreparationSealConstraint",
+   "RegulatoryConstraint"
+  ],
+  "120": [
+   118027,
+   "PersonalPreparationSealConstraint",
+   "RegulatoryConstraint"
+  ],
+  "184": [
+   118471,
+   "DignityandRespectObligation",
+   "EthicalObligation"
+  ]
+ }
+}

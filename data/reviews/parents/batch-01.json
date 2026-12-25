@@ -1,0 +1,233 @@
+{
+ "batch": 1,
+ "reviewed": 27,
+ "updated": 23,
+ "matches": [
+  93283,
+  93947
+ ],
+ "cases": {
+  "4": {
+   "opinion": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "finding": "K should present both viable approaches and honor the City’s choice of design.",
+   "classes": [
+    {
+     "id": 92727,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 92757,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "5": {
+   "opinion": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+   "finding": "DBA’s claim of community support and its omission of opposition put truthfulness and objectivity in question.",
+   "classes": [
+    {
+     "id": 95960,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 95964,
+     "term": "ObjectivityObligation",
+     "previous": "ReportingObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "7": {
+   "opinion": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "finding": "A reviewed the AI report thoroughly. The deficiencies concern the design documents. B provided guidance, and W commissioned the work.",
+   "classes": [
+    {
+     "id": 93267,
+     "term": "EnvironmentalEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 93268,
+     "term": "DesignEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 93269,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 93270,
+     "term": "MentorEngineerRole",
+     "previous": "ProfessionalPeerRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 93283,
+     "term": "IncompleteSubmissionState",
+     "previous": "RiskState",
+     "parent": "State"
+    },
+    {
+     "id": 93310,
+     "term": "ReviewAdequacyPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 93370,
+     "term": "PersonalPreparationSealConstraint",
+     "previous": "ProceduralConstraint",
+     "parent": "RegulatoryConstraint"
+    }
+   ]
+  },
+  "8": {
+   "opinion": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "finding": "L could stop work on request. The limit on following instructions arose once L quantified the risk and X refused safeguards.",
+   "classes": [
+    {
+     "id": 95636,
+     "term": "FaithfulAgentLimitConstraint",
+     "previous": "EthicalConstraint",
+     "parent": "SafetyConstraint"
+    },
+    {
+     "id": 95639,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 95644,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "9": {
+   "opinion": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "finding": "T could testify to the facts without characterizing the design as erroneous. T and B later reviewed the evidence.",
+   "classes": [
+    {
+     "id": 96162,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 96168,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 96190,
+     "term": "ObjectivityPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "10": {
+   "opinion": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "finding": "D’s duties to the City and the profession bear on the transition to private work. The Board proposed a voluntary waiting period in some circumstances.",
+   "classes": [
+    {
+     "id": 93929,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 93947,
+     "term": "ProfessionalDignityPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    }
+   ]
+  },
+  "12": {
+   "opinion": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+   "finding": "The Commission awarded the work. B’s assurances about roadway design are distinct from the disputed assessment of B’s qualifications.",
+   "classes": [
+    {
+     "id": 117385,
+     "term": "GovernmentalDecisionMakerRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 117411,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "13": {
+   "opinion": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "finding": "Wasser owed duties to the employer, and the firm owed duties to its client. The Board allowed a personal objection.",
+   "classes": [
+    {
+     "id": 117223,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "14": {
+   "opinion": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+   "finding": "The recommendation omitted pertinent information. Objectivity required considering the alternatives.",
+   "classes": [
+    {
+     "id": 117041,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "15": {
+   "opinion": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "finding": "B had to confirm notice or termination. A could object as a matter of fact, but the Board found the objection unethical. A’s consent was unnecessary.",
+   "classes": [
+    {
+     "id": 116845,
+     "term": "PeerReviewConsentState",
+     "previous": "DisclosureState",
+     "parent": "State"
+    },
+    {
+     "id": 116860,
+     "term": "PeerReviewCooperationPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 116882,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 116888,
+     "term": "ProceduralConstraint",
+     "previous": "EthicalConstraint",
+     "parent": "Constraint"
+    }
+   ]
+  }
+ }
+}
