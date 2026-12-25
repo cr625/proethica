@@ -1,0 +1,115 @@
+{
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "lines": [
+   53,
+   55,
+   83,
+   85,
+   97
+  ],
+  "finding": "A had to report B. With B's knowledge and approval, A could approach the State Board privately and help arrange temporary assistance after reporting.",
+  "classes": [
+   {
+    "record": 95418,
+    "entity": "ProfessionalDignityPrinciple",
+    "primary_sha256": "3765e24be204567e3a73e23a41ed65653705ab4cfa70c23f4565fd8c0bbd4961",
+    "removed_secondary_sha256": "3e152c08fbe9a8119715bb394bb9403507eac851771891b01a4b6a0ca4097339",
+    "source_case": 4
+   }
+  ]
+ },
+ "129": {
+  "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+  "lines": [
+   5,
+   67,
+   71,
+   75
+  ],
+  "finding": "A must respect B as a member of the technical subcommittee. A must also refrain from discussing the litigation with B without direction from counsel.",
+  "classes": [
+   {
+    "record": 114836,
+    "entity": "ProfessionalDignityPrinciple",
+    "primary_sha256": "7134e724eb5b4e3bdcb88f71d49b56a478aeaaa5767476af5b284dff477bcb96",
+    "removed_secondary_sha256": "3e152c08fbe9a8119715bb394bb9403507eac851771891b01a4b6a0ca4097339",
+    "source_case": 4
+   },
+   {
+    "record": 114841,
+    "entity": "ProfessionalRespectObligation",
+    "primary_sha256": "55522c793babbefe2bd436ae32275d31e47e4eb92c67b6be81ea9c99f2aaf720",
+    "removed_secondary_sha256": "3ad0f2684f6ebbe0fa796b4f326c9ca46ebc053f89f490166c6942b17406d715",
+    "source_case": 146
+   }
+  ]
+ },
+ "146": {
+  "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+  "lines": [
+   25,
+   27,
+   47,
+   49,
+   53
+  ],
+  "finding": "The Board cited III.1.f in discussing A's concern about potential bias. A could choose whether to disclose his autism.",
+  "classes": [
+   {
+    "record": 114688,
+    "entity": "RespectAndDignityPrinciple",
+    "primary_sha256": "ddc5c2395d0b6d908fde375d6cce1abc455b3e8dd8a58aac57db26fd2dc2435e",
+    "removed_secondary_sha256": "3e152c08fbe9a8119715bb394bb9403507eac851771891b01a4b6a0ca4097339",
+    "source_case": 4
+   }
+  ]
+ },
+ "5": {
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "lines": [
+   3,
+   93,
+   97,
+   101,
+   105
+  ],
+  "finding": "The meeting arrangements limited participation by Community P. The Board invoked public welfare separately in explaining why the Code applied to Firm DBA.",
+  "classes": [
+   {
+    "record": 95958,
+    "entity": "RespectAndDignityPrinciple",
+    "primary_sha256": "945f417b4085ab499d586cf26c24ae9338c0606d9b8f55f4544fc8ad0df9c498",
+    "removed_secondary_sha256": "3e152c08fbe9a8119715bb394bb9403507eac851771891b01a4b6a0ca4097339",
+    "source_case": 4,
+    "previous_entity": "PublicWelfarePrinciple",
+    "instance": "Professional_Dignity_in_Community_P_Outreach"
+   }
+  ]
+ },
+ "184": {
+  "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+  "lines": [
+   13,
+   45,
+   51
+  ],
+  "finding": "The Board invoked III.1.f in discussing how engineers who disagree with Z should treat Z. Firm A might be unable to grant the request for reassignment.",
+  "classes": [
+   {
+    "record": 118460,
+    "entity": "ProfessionalDignityPrinciple",
+    "primary_sha256": "794e42d68932530ebb0e62edff7728320ae0ea4c108e146c7993c23d8f02be97",
+    "removed_secondary_sha256": "3e152c08fbe9a8119715bb394bb9403507eac851771891b01a4b6a0ca4097339",
+    "source_case": 4
+   },
+   {
+    "record": 118471,
+    "entity": "DignityandRespectObligation",
+    "primary_sha256": "8dafa878df2c311cb0cc591634d63a3dc73711cd7dfbef45080d05fa0a504920",
+    "removed_secondary_sha256": "3ad0f2684f6ebbe0fa796b4f326c9ca46ebc053f89f490166c6942b17406d715",
+    "source_case": 146
+   }
+  ]
+ }
+}

@@ -33,6 +33,12 @@ Use the nine components in both directions. From each action, event or state, tr
 
 For each material assertion, retain the case, subject, relationship, object, supporting passage and speaker. Record any condition and whether the link is explicit, inferred or unresolved. Two supported entities can still have an unsupported relationship. A link inferred from the Board's conclusion cannot independently justify that conclusion.
 
+## Check secondary definitions
+
+Compare the primary definition with the opinion. For each additional definition, check its source URI against the current OntServe class. If a passage also appears in another case, identify which facts, participants and Code provisions belong to each opinion. A shared principle can apply in both cases while an example belongs in only one. In Case 146 the Board invoked III.1.f when discussing possible bias. In Case 184 the same provision concerns how engineers should treat a colleague who objects to future assignments.
+
+Read the card as it appears in the entity review. Follow both the heading and the matched class link. Compare them with the case individual and its assigned type. Preserve a supported primary definition when removing an unrelated example. Check the saved responses, the rendered card and the graph after editing. The five reviewed cases are recorded in `secondary-definitions.json`.
+
 ## Test the classification against the opinion
 
 Read the definition of each class assigned to a linked individual. State what it implies about this actor, action, condition or duty. Find the passage that supports that inference. Check the class shown in OntServe and the one recorded in ProEthica. Include principles and duties reached through the first link. A class left over from the original extraction can survive changes to the individual’s description.
