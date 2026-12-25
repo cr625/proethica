@@ -1,0 +1,230 @@
+{
+ "batch": 6,
+ "reviewed": 27,
+ "updated": 23,
+ "matches": [],
+ "cases": {
+  "113": {
+   "opinion": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+   "finding": "C could challenge the landfill design professionally. Acceptance of a decision depended on consideration of the competing views.",
+   "classes": [
+    {
+     "id": 102878,
+     "term": "ObjectivityPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 102885,
+     "term": "ProfessionalAccountabilityObligation",
+     "previous": "CollegialObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "114": {
+   "opinion": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+   "finding": "The engineers could present opposing opinions. Each had to testify honestly and criticize the work professionally.",
+   "classes": [
+    {
+     "id": 100272,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 100283,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 100290,
+     "term": "DisclosureObligation",
+     "previous": "SafetyObligation",
+     "parent": "Obligation"
+    }
+   ]
+  },
+  "116": {
+   "opinion": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+   "finding": "The Board considered a weaker case against B a possible consequence of anonymity. It allowed the letter if the board accepted anonymous complaints.",
+   "classes": [
+    {
+     "id": 109953,
+     "term": "UnquantifiedRiskState",
+     "previous": "RiskState",
+     "parent": "EpistemicState"
+    }
+   ]
+  },
+  "118": {
+   "opinion": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+   "finding": "The Board raised deceptive pricing as a possibility. It found neither A’s proposal nor the public protest unethical.",
+   "classes": [
+    {
+     "id": 103228,
+     "term": "EthicsReviewBoardRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103229,
+     "term": "ProcurementAuthorityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103267,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "120": {
+   "opinion": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "finding": "The Board distinguished A’s own CADD work from work under B’s direction. Both engineers retained responsibility for review.",
+   "classes": [
+    {
+     "id": 105716,
+     "term": "EngineerRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 105717,
+     "term": "ResponsibleChargeEngineerRole",
+     "previous": "Role",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 105738,
+     "term": "ResponsibleChargePrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 105753,
+     "term": "ToolSubstitutionProhibitionPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 105755,
+     "term": "ReviewAdequacyPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    }
+   ]
+  },
+  "121": {
+   "opinion": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+   "finding": "The CD-ROM library could not supply the judgment required to offer the design and construction services.",
+   "classes": [
+    {
+     "id": 94777,
+     "term": "ToolSubstitutionProhibitionPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    }
+   ]
+  },
+  "123": {
+   "opinion": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "finding": "A owed the state advice on feasible options and had to weigh the interests of the towns and the owners.",
+   "classes": [
+    {
+     "id": 113231,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 113247,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 113248,
+     "term": "DisclosureObligation",
+     "previous": "EthicalObligation",
+     "parent": "Obligation"
+    }
+   ]
+  },
+  "124": {
+   "opinion": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+   "finding": "The department proposed the route. The consulting engineer could criticize the proposal publicly on a factual basis.",
+   "classes": [
+    {
+     "id": 100412,
+     "term": "PublicAuthorityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 100433,
+     "term": "EngineerRole",
+     "previous": "PublicResponsibilityRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 100439,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "125": {
+   "opinion": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "finding": "Chapter members could take a public position. The Board assumed factual support for the competing views.",
+   "classes": [
+    {
+     "id": 101890,
+     "term": "PublicWelfarePrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    },
+    {
+     "id": 101894,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 101900,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "126": {
+   "opinion": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+   "finding": "The franchiser directed silence. The Board distinguished the disclosure from its timing and split on the second question.",
+   "classes": [
+    {
+     "id": 106424,
+     "term": "ClientDirectiveState",
+     "previous": "DisclosureState",
+     "parent": "State"
+    },
+    {
+     "id": 106451,
+     "term": "PeerReviewCooperationPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 106456,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  }
+ }
+}
