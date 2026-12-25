@@ -1,0 +1,500 @@
+{
+ "83": {
+  "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+  "assessment": "The firm’s biologist identified a possible threat. The Board considered A apparently competent with that consultation. A mentioned the concern orally but omitted it from the report intended for a public authority.",
+  "classes": [
+   {
+    "record": 110905,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState"
+   },
+   {
+    "record": 110908,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "4c345d75c847ecc6b2d4fbec899b685ecac99dd749cde5dbd7883cc746856dc5",
+    "heading": "ActiveClientEngagementState"
+   },
+   {
+    "record": 110923,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "8a5de8895ec6b00416d8a6e3ec01df2d7556c3da4b07851b87b29bd889b5818e",
+    "heading": "SufficientCompetenceState",
+    "definition": "The technical competence needed to assess a particular issue. The Board found that A appeared competent in light of A’s environmental engineering background and consultation with an apparently qualified biologist."
+   },
+   {
+    "record": 110926,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "heading": "PrecedentAbsenceState"
+   },
+   {
+    "record": 110927,
+    "source_cases": [
+     91
+    ],
+    "removed_sha256": "87c7c8c6695cc66240e247e64cdac56652e43cb67718408996bc4a04eb8eb05b",
+    "heading": "CodeApplicabilityState"
+   },
+   {
+    "record": 110941,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation",
+    "definition": "A duty to disclose a material risk. The Board said A should include the possible threat to the bird species in the written report and advise the developer of its inclusion."
+   },
+   {
+    "record": 110946,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to assess environmental conditions relevant to a proposal. A’s firm analyzed property next to wetlands for a proposed condominium development."
+   },
+   {
+    "record": 110960,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation"
+   }
+  ]
+ },
+ "84": {
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "assessment": "A inspected the structure for the seller. The client disclosed other deficiencies and had announced a plan to sell as is. The Board applied the notification rule. The opinion gives no response to A’s warning. The competing duties to the client and occupants explain the tension.",
+  "classes": [
+   {
+    "record": 105216,
+    "source_cases": [
+     97
+    ],
+    "removed_sha256": "038a5fd08a063bb36dae1a4c8e1709924dc2fd5987c004d0dd390798a15f45cf",
+    "previous_heading": "EngineerRole",
+    "heading": "InspectorEngineerRole"
+   },
+   {
+    "record": 105222,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "heading": "ContractualRequirementState"
+   },
+   {
+    "record": 105224,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState"
+   },
+   {
+    "record": 105226,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState"
+   },
+   {
+    "record": 105227,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "c714880e93ca371178122007dbe7aea5a200d2d8dc2f805ad2c95f737a091ee1",
+    "retired": "CorrectiveActionRefusalState",
+    "retained_individual": 105235
+   },
+   {
+    "record": 105228,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState"
+   },
+   {
+    "record": 105229,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState"
+   },
+   {
+    "record": 105251,
+    "source_cases": [
+     92
+    ],
+    "removed_sha256": "db0ac56d897d74a5a33c838e9e811d58928644ca43fa061f2db5e4d1b344046e",
+    "heading": "ProfessionalJudgmentOverruledState",
+    "previous_match": "http://proethica.org/ontology/intermediate#ProfessionalAuthorityCircumventionState",
+    "definition": "A condition in which another party overrides an engineer’s judgment while public safety is at risk. The Board applied the notification rule to A. The client had already announced plans to sell the building as is. The opinion records no reply to A’s warning."
+   },
+   {
+    "record": 105270,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "previous_heading": "AdequacyAssessmentCapability",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to assess a structure. A performed structural tests and found the apartment building sound. The client disclosed the electrical and mechanical deficiencies."
+   }
+  ]
+ },
+ "85": {
+  "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+  "assessment": "A knew the design was incomplete. B approved it. The Board left B’s review capability open and presumed C had the opportunity and competence to evaluate the documents before bidding.",
+  "classes": [
+   {
+    "record": 108907,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "eb1953c2c2e5475e712c50ea56621979f80d9c88757a6d0244f44014f0a08dd4",
+    "heading": "IncompleteSubmissionState"
+   },
+   {
+    "record": 108909,
+    "source_cases": [
+     163
+    ],
+    "removed_sha256": "6c0510c2020c4e55511392bbc9ff9294c15bb9f1aaa063d33468aa4913e014aa",
+    "heading": "DeadlinePressureState"
+   },
+   {
+    "record": 108910,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState"
+   },
+   {
+    "record": 108911,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "2f55512703b56de9abd06087ec5fc9b3d4c87da1325031c3830112306c635119",
+    "heading": "ResourceCapacityShortageState"
+   },
+   {
+    "record": 108913,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState"
+   },
+   {
+    "record": 108928,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "31ae24ca024fd50197a4d17f2157ccec329582e0fac2755ef02ef6a955774347",
+    "heading": "EvidentiaryInsufficiencyState",
+    "definition": "A limit on what the available evidence establishes. The Board did not know all the circumstances of B’s approval and left B’s ability to perform the review open."
+   },
+   {
+    "record": 108929,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "20795f0803348ef7d97404300983107723d0d4a513955d81c7f7e55f7f4e75cc",
+    "heading": "ConfidentialityDutyAbsenceState"
+   },
+   {
+    "record": 108931,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "heading": "ContractualRequirementState"
+   },
+   {
+    "record": 108932,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "8a5de8895ec6b00416d8a6e3ec01df2d7556c3da4b07851b87b29bd889b5818e",
+    "heading": "SufficientCompetenceState",
+    "definition": "The background and experience needed to evaluate a task. The Board presumed that C, an engineer and contractor, could assess the bidding documents and the work before submitting a bid."
+   }
+  ]
+ },
+ "86": {
+  "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+  "assessment": "A noticed unpermitted fill months after completing the delineation. The Board advised inquiry and a remedy or variance. Monitoring depends on a commitment to correct the violation. Inaction requires notice to the authorities.",
+  "classes": [
+   {
+    "record": 110233,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState"
+   },
+   {
+    "record": 110234,
+    "source_cases": [
+     9
+    ],
+    "removed_sha256": "b9ef2a0273762e0f6afd95b4f3534d55140feeff2da2b82a42eeeca4d0fa4393",
+    "heading": "PostEngagementDiscoveryState"
+   },
+   {
+    "record": 110247,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "heading": "PrecedentAbsenceState"
+   },
+   {
+    "record": 110248,
+    "source_cases": [
+     100
+    ],
+    "removed_sha256": "0d2fc4868c007cbd083f3fe3dc4004c18751c3627e3547cfc61ff936fc4b8727",
+    "heading": "PendingCorrectiveActionState",
+    "definition": "A period after a client commits to corrective action and before the problem is resolved. The Board said that if the client promised a remedy, A should monitor progress until satisfied that the violation had been addressed."
+   },
+   {
+    "record": 110276,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "previous_heading": "ObjectivityMaintenanceCapability",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh professional duties. A faced a question about loyalty to the client and the public interest in correcting a wetland violation."
+   }
+  ]
+ },
+ "87": {
+  "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+  "assessment": "The Board presumed a good-faith assessment of storm surge risk. A should continue discussions with the developer and withdraw if refusal persists. Contact with local officials about regional codes was a separate suggestion.",
+  "classes": [
+   {
+    "record": 114351,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "6ac5d9e6bb49c01fa64a051be2389cf40a99c0cad031e651d0e05cfec46cead4",
+    "heading": "RegulatoryGapState"
+   },
+   {
+    "record": 114352,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState"
+   },
+   {
+    "record": 114365,
+    "source_cases": [
+     109
+    ],
+    "removed_sha256": "36f57ce892116d78aff2b67f441e9b730eac45837220336cd19091d82f2da351",
+    "previous_heading": "PublicResponsibilityRole",
+    "heading": "GovernmentOfficialRole",
+    "definition": "A person acting in a government office. The Board suggested that A consider asking local officials to adopt appropriate regional building codes."
+   },
+   {
+    "record": 114370,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState"
+   },
+   {
+    "record": 114372,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "ba63a35f2c3a53af096683cc13175c1d78f94b775ff201399aac7c60f2d41c47",
+    "heading": "PropertyDamageRiskState"
+   },
+   {
+    "record": 114383,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "previous_heading": "JudgmentNonSubstitutionCapability",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to evaluate technical evidence. A used weather data and a recently developed algorithm to assess the coastal development’s exposure to storm surge."
+   },
+   {
+    "record": 114385,
+    "source_cases": [
+     74
+    ],
+    "removed_sha256": "03f5fbd960a129ebda9d5fee7a5af3616560d68d6f97f850e3058e6d92a40bb3",
+    "previous_heading": "PrecedentReasoningCapability",
+    "heading": "StandardsCurrencyCapability",
+    "definition": "The ability to incorporate new information and methods into engineering judgment. A considered newly available information and an algorithm that included historical weather data."
+   },
+   {
+    "record": 114397,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "previous_heading": "DisclosureObligation",
+    "heading": "ProactiveRiskDisclosureObligation"
+   },
+   {
+    "record": 114398,
+    "source_cases": [
+     157
+    ],
+    "removed_sha256": "ffe12f7a1a60c7e8a818c4f402958344b309e43eaeb042b8ac07a7c6afd5d411",
+    "heading": "EngagementWithdrawalObligation",
+    "previous_match": "http://proethica.org/ontology/intermediate#SafetyWithdrawalandNotificationObligation",
+    "definition": "A duty to withdraw when a client persists in rejecting a measure needed for public safety. The Board advised A to continue discussing the storm surge risk and withdraw if the developer still refused the proposed standard."
+   },
+   {
+    "record": 114403,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh competing considerations. The Board gave the substantial risk to life and property priority over the developer’s legitimate interest in reducing costs."
+   }
+  ]
+ },
+ "88": {
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "assessment": "A proposed a specialist analysis. B directed A to proceed without it unless regulators requested it. The opinion does not say that A acted on the directive. The reporting conclusion depends on reasonable certainty of harm and denial of the evaluation.",
+  "classes": [
+   {
+    "record": 115494,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState"
+   },
+   {
+    "record": 115495,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState"
+   },
+   {
+    "record": 115499,
+    "source_cases": [
+     89
+    ],
+    "removed_sha256": "e0724166052083cd3ac9db8003c3c1dc30fb5eb73508537f3687c9f4fa45db94",
+    "retired": "SafeguardAbsenceState",
+    "retained_individual": 115505
+   },
+   {
+    "record": 115500,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "4c345d75c847ecc6b2d4fbec899b685ecac99dd749cde5dbd7883cc746856dc5",
+    "previous_heading": "ActiveEngagementState",
+    "heading": "ActiveClientEngagementState"
+   },
+   {
+    "record": 115509,
+    "source_cases": [
+     78
+    ],
+    "removed_sha256": "55b69f05f6562ff57d2ceee42d080028c35d870238fb0cce7d48a1c63b2f25ff",
+    "heading": "HigherEthicalThresholdState"
+   },
+   {
+    "record": 115510,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "8a5de8895ec6b00416d8a6e3ec01df2d7556c3da4b07851b87b29bd889b5818e",
+    "heading": "SufficientCompetenceState"
+   },
+   {
+    "record": 115526,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation",
+    "definition": "A duty to inform the client of a material risk. A should explain the risk of flooding upstream homes and the consequences of declining a detailed evaluation."
+   },
+   {
+    "record": 115534,
+    "source_cases": [
+     74
+    ],
+    "removed_sha256": "03f5fbd960a129ebda9d5fee7a5af3616560d68d6f97f850e3058e6d92a40bb3",
+    "heading": "StandardsCurrencyCapability",
+    "definition": "The ability to account for changing technical evidence. A considered hydraulic evaluation methods presented at a recent conference and recognized that the applicable standards did not yet account for changes in sea level and precipitation."
+   }
+  ]
+ },
+ "89": {
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "assessment": "The Board left the state rule open. A satisfied III.1.b by advising the client. The distinct failure was proceeding after the client declined to hire the representative. The two duty links preserve the recommendation and the safety meaning of success.",
+  "classes": [
+   {
+    "record": 104070,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState"
+   },
+   {
+    "record": 104071,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "6ac5d9e6bb49c01fa64a051be2389cf40a99c0cad031e651d0e05cfec46cead4",
+    "retired": "RegulatoryGapState",
+    "retained_individual": 104074
+   },
+   {
+    "record": 104077,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation"
+   },
+   {
+    "record": 104094,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "DisclosureObligation",
+    "linked_class": "ProactiveRiskDisclosureObligation",
+    "definition": "A duty under III.1.b to notify a client when the engineer believes a project will fail. The Board included safety in project success and found that A fulfilled this duty by recommending a full-time representative. A still had to insist on that safeguard or decline to continue."
+   }
+  ]
+ }
+}
