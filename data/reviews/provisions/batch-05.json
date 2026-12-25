@@ -1,0 +1,490 @@
+{
+ "71": {
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "applications": {
+   "II.3.a": [
+    {
+     "line": 71,
+     "entity": "Engineer_B_Complete_Reporting_Duty",
+     "reasoning": "Engineer B had to disclose both the equipment failure and the driving records showing refusal on the 19 piles. B could explain any doubts about those records in the report."
+    },
+    {
+     "line": 71,
+     "entity": "Engineer_B_Fact_Gathering_Diligence_Duty",
+     "reasoning": "The Board also faulted B for failing to consult Engineer A’s representatives and the contractor’s supervisor and workers. They could help B check the records."
+    }
+   ],
+   "II.3.b": [
+    {
+     "line": 67,
+     "note": "The Board questioned the factual basis for B’s assessment. The opinion does not say that B made a public statement about the piles."
+    }
+   ],
+   "II.3.c": [
+    {
+     "line": 67,
+     "note": "The municipality retained B, but the Board did not establish that the dispute motivated B’s selection of facts or find a failure to identify a sponsor."
+    }
+   ],
+   "III.1.a": [
+    {
+     "line": 67,
+     "entity": "Engineer_B_Selective_Data_Use",
+     "reasoning": "By selecting only the data that supported the finding of inadequate capacity, B prevented other engineers from assessing alternative interpretations of the tests."
+    }
+   ],
+   "III.1.b": [
+    {
+     "line": 67,
+     "note": "B warned the municipality about the capacity of 19 piles. The Board questioned the completeness of that assessment and did not decide that the dock would fail."
+    }
+   ],
+   "III.3.a": [
+    {
+     "line": 71,
+     "entity": "Records_Exclusion_Decision",
+     "reasoning": "B’s doubts about the driving records did not justify leaving out the evidence of refusal on the 19 piles."
+    },
+    {
+     "line": 5,
+     "entity": "Accepted_Wave_Equation_Calculations",
+     "reasoning": "Applying wave equation calculations to those records could indicate strength several times the required load. That possibility made the omission material. The Board did not settle the actual capacity."
+    }
+   ]
+  },
+  "before": "b9484b2c194a07a5c776d1a63c10027097141e35f229b121557db055e8f7fe25",
+  "after": "aca23cb465e3426db07e90a17545f8cfa172c0c50cc1ffdc41957adf48cc1ac4"
+ },
+ "77": {
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "applications": {
+   "I.3": [
+    {
+     "line": 55,
+     "entity": "Brochure_Distribution",
+     "reasoning": "ENGCO makes a public statement about its staff when it distributes the brochure. Readers use the titles to assess the firm’s qualifications."
+    }
+   ],
+   "I.5": [
+    {
+     "line": 5,
+     "entity": "ENGCO_Brochure_Misleading_Material_Risk",
+     "reasoning": "Calling inspection staff engineers could lead prospective clients to overestimate the number of engineers at ENGCO."
+    }
+   ],
+   "II.3": [
+    {
+     "line": 55,
+     "entity": "ENGCO_Brochure_Accuracy_Duty",
+     "reasoning": "ENGCO should describe the education and registration of the people it lists accurately."
+    }
+   ],
+   "II.5": [
+    {
+     "line": 55,
+     "entity": "Federal_Contract_Engineer_Terminology",
+     "reasoning": "The use of “engineer” for inspectors in a federal contract does not justify using the same title in a sales brochure."
+    }
+   ],
+   "II.5.a": [
+    {
+     "line": 59,
+     "entity": "ENGCO_Engineer_Title_Use_Boundary",
+     "reasoning": "The Board rejected the title for staff who lacked both an engineering degree and registration."
+    },
+    {
+     "line": 55,
+     "entity": "State_Licensing_Act",
+     "reasoning": "The Board explained why registration matters. A person who meets the state’s licensing requirements may use the title without a degree. The opinion identifies no particular state."
+    }
+   ]
+  },
+  "before": "6cc44808e4826648058fe944803cd5f2938250cc7b48eda248946712d4d48021",
+  "after": "fd124a560f8a70574b71642fed636fdd4e8029ed155e7e78b734e06f767b6930"
+ },
+ "89": {
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "applications": {
+   "II.1.a": [
+    {
+     "line": 31,
+     "entity": "Safety_Risk_Materialization",
+     "reasoning": "A judged the construction work potentially dangerous without full-time representation on site. The client’s objection concerned cost and left that danger unresolved."
+    },
+    {
+     "line": 31,
+     "entity": "Engineer_A_Insistence_or_Refusal_Duty",
+     "reasoning": "A went ahead with the work. The Board said A should have insisted on the representative or declined to continue."
+    }
+   ],
+   "III.1.b": [
+    {
+     "line": 31,
+     "entity": "Engineer_A_Client_Notification_Duty",
+     "reasoning": "The Board treated safe construction as part of a successful project. A fulfilled this duty by telling the client why the project needed a full-time representative on site."
+    }
+   ]
+  },
+  "before": "79b5fad4954f7b029f40446625e0371a247b4ddc96beb72386d724d9c5996018",
+  "after": "4afa4b479b9c71e6c832eb2970b0a1346d8719e83a30f5bb617a7d741aa95b66"
+ },
+ "97": {
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "applications": {
+   "II.1.c": [
+    {
+     "line": 33,
+     "entity": "Engineer_A_Report_Confidentiality_Duty",
+     "reasoning": "The buyers commissioned the inspection and had the right to control release of A’s findings. A needed their consent before sending a copy to the sellers’ real estate firm."
+    }
+   ],
+   "II.4": [
+    {
+     "line": 33,
+     "entity": "Engineer_A_Faithful_Agent_Duty",
+     "reasoning": "The Board assumed A wanted both sides to have the same facts. A still owed loyalty to the buyers when deciding who could receive the report."
+    },
+    {
+     "line": 33,
+     "entity": "Bargaining_Position_Reduction",
+     "reasoning": "The buyers said the disclosure weakened their bargaining position. The Board’s conclusion did not depend on proof of economic harm."
+    }
+   ]
+  },
+  "before": "087657d84f8cc86ff7ec73f37cac67578fa918cbb6e7ed2dd8bbcd19e1f90ac6",
+  "after": "956764bb878589ddd1c91f47993cb35fb24ba6775fd3025919ef042068500829"
+ },
+ "103": {
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "applications": {
+   "Canon 15": [
+    {
+     "line": 31,
+     "entity": "Client_Consent_to_Dual_Capacity",
+     "reasoning": "The city consented to both engagements. Canon 15 restricts compensation from multiple interested parties."
+    },
+    {
+     "line": 7,
+     "entity": "Fee_Compensation",
+     "reasoning": "If the council commissioned a design, the engineer would receive a separate fee in addition to the retainer. The city would pay both."
+    }
+   ],
+   "Canon 27": [
+    {
+     "line": 31,
+     "entity": "Part-Time_Retention_Acceptance",
+     "reasoning": "The city retained a part-time consultant. The Board distinguished that arrangement from the salaried position to which Canon 27 applied."
+    }
+   ],
+   "Rule 13": [
+    {
+     "line": 33,
+     "entity": "City_Engineer_Advice_Objectivity_Duty",
+     "reasoning": "The prospect of a design commission could influence the engineer’s recommendation. The engineer still had to warn the city about a project likely to fail. The Board found no evidence of biased advice."
+    }
+   ],
+   "Rule 17": [
+    {
+     "line": 31,
+     "entity": "Undivided_Loyalty_in_Dual_Capacity",
+     "reasoning": "The engineer served the city in two capacities. Rule 17 concerned service to more than one party."
+    }
+   ]
+  },
+  "before": "520337e66908d6e9aa04c679babc306b8bfde2cbc3839cbf54c84540c93923e2",
+  "after": "11169f0c02ba444dc42ca34908bc09d36c085ae0d17da1e89ef32ce61b3284cd"
+ },
+ "111": {
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "applications": {
+   "I.1": [
+    {
+     "line": 95,
+     "entity": "Engineer_A_Findings_Inquiry_Duty",
+     "reasoning": "The owners’ accounts raised doubt about the findings attributed to Engineer A. A had to find out what happened to the assessments on which others relied."
+    }
+   ],
+   "II.1.a": [
+    {
+     "line": 23,
+     "note": "Supervisor B asked A to change the findings. The Board identified a possible misrepresentation but did not establish that an override endangered life or property."
+    }
+   ],
+   "II.1.b": [
+    {
+     "line": 93,
+     "entity": "Report_Signing_and_Sealing",
+     "reasoning": "A signed and sealed reports based on A’s own inspections. The seal identified the findings A approved."
+    },
+    {
+     "line": 93,
+     "entity": "Sealing_Process_Compromised",
+     "reasoning": "A later change by someone who neither prepared the reports nor supervised their preparation would undermine the assurance the seal provides."
+    }
+   ],
+   "II.1.d": [
+    {
+     "line": 95,
+     "entity": "Non-Engineer_Authority_Circumvention",
+     "reasoning": "The discrepancy gave A reason to investigate the use of A’s name. The Board left the company’s motives open."
+    }
+   ],
+   "II.1.e": [
+    {
+     "line": 49,
+     "note": "B was not a professional engineer. The opinion does not identify who changed any report or establish that A helped anyone practice unlawfully."
+    }
+   ],
+   "II.1.f": [
+    {
+     "line": 99,
+     "entity": "Engineer_A_Correction_Requirement_Duty",
+     "reasoning": "If the company sought to misrepresent A’s findings, A had to seek immediate correction through the licensure board and other appropriate enforcement officials."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 5,
+     "entity": "Refusal_to_Alter_Reports",
+     "reasoning": "A refused to attribute the damage to pre-existing conditions because the requested changes lacked factual or technical support."
+    }
+   ],
+   "III.2.b": [
+    {
+     "line": 71,
+     "note": "The Board drew on the responsibility that accompanies a seal. The documents here were assessment reports. The Board did not direct A to withdraw from a design project."
+    }
+   ],
+   "III.3": [
+    {
+     "line": 5,
+     "entity": "Alteration_Discovery_By_Engineer_A",
+     "reasoning": "The owners said the insurer attributed the denials to findings opposite to A’s own. That discrepancy called for inquiry before A could determine whether anyone had misrepresented the reports."
+    }
+   ]
+  },
+  "before": "7462be286c0bc573f2ad11b85a5424e4146633f6436ecea2e56b8c4b0ecda68d",
+  "after": "72dcba9bdc35b59a214f9b134a64e3d71ae358c6ecdd9c0eda01d4646a84715f"
+ },
+ "112": {
+  "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "applications": {
+   "I.1": [
+    {
+     "line": 69,
+     "entity": "Engineer_A_Public_Safety_Duty",
+     "reasoning": "The council voted to proceed despite safety concerns about the traffic changes. Its vote did not end Engineer A’s responsibility to protect the public."
+    }
+   ],
+   "II.1.f": [
+    {
+     "line": 69,
+     "entity": "Public_Authority_Awareness",
+     "reasoning": "The authorities already knew about the proposal, so the Board questioned the need for a formal report."
+    },
+    {
+     "line": 69,
+     "entity": "Engineer_A_Further_Reporting_Duty",
+     "reasoning": "A still had to take the safety concern to the appropriate local, state or federal authorities."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 67,
+     "entity": "Engineer_A_Honest_Reporting_Duty",
+     "reasoning": "A should report the engineering objections accurately, including the concern that the change would proceed without the required study."
+    }
+   ],
+   "II.3.b": [
+    {
+     "line": 67,
+     "entity": "Engineer_A_Safety_Concern_Belief",
+     "reasoning": "A needed a command of the facts and relevant technical information to explain why the proposed traffic changes appeared unsafe."
+    }
+   ],
+   "III.2.a": [
+    {
+     "line": 67,
+     "entity": "Very_Public_Ordinance_Dispute",
+     "reasoning": "The dispute gave A an opportunity to engage civic groups. The Board placed the duty to report to authorities separately from this encouragement to participate."
+    }
+   ],
+   "III.2.c": [
+    {
+     "line": 67,
+     "entity": "Public_Safety_in_Ordinance_Change",
+     "reasoning": "Explaining why an engineering study matters could help residents understand the safety implications of the proposed ordinance."
+    }
+   ]
+  },
+  "before": "5e15cf77d6a2675a8e8f9dc0f69781c9739f0e3eb3b51d4b1e60cf8a712bdf4e",
+  "after": "e99a795b2c390366a34c853f687ba9c747bf13bb961d23704bbc59d38df841e4"
+ },
+ "137": {
+  "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+  "applications": {
+   "II.1": [
+    {
+     "line": 5,
+     "entity": "Missing_Follow-Up_Inspection",
+     "reasoning": "The bridge reopened without a follow-up inspection. A saw the bridge move as traffic crossed it."
+    },
+    {
+     "line": 59,
+     "entity": "Reopened_Bridge_5-Ton_Limit",
+     "reasoning": "A should work with the consulting firm to assess whether the two crutch piles and the five-ton limit adequately protect users and report the findings to the supervisor."
+    }
+   ],
+   "II.1.a": [
+    {
+     "line": 59,
+     "entity": "Engineer_A_Authority_Notification_Duty",
+     "reasoning": "The discussion urges immediate contact with authorities. The conclusion tells A to press the supervisor immediately for strict enforcement of the limit and to contact other authorities if that fails."
+    }
+   ],
+   "II.1.e": [
+    {
+     "line": 59,
+     "entity": "Non-Engineer_Inspection_Assignment",
+     "reasoning": "A should determine whether the retired inspector’s work warrants a report of unlicensed practice. The Board did not decide that the inspector practiced unlawfully."
+    }
+   ],
+   "III.8.a": [
+    {
+     "line": 5,
+     "entity": "Non-Engineer_Reopening_Circumvention",
+     "reasoning": "The public works director asked a retired inspector who was not an engineer to examine the bridge. The scope of that work matters to whether it required registration."
+    }
+   ]
+  },
+  "before": "a0bcdc647c5e793edfad6fb042459d7afc9f9b2a51e9b6f26c6293da3a01d073",
+  "after": "b1bb8a5624dff5181fcf0eb1a8a51c4b89d764ccbf8ad9671212f2b531e4fada"
+ },
+ "145": {
+  "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+  "applications": {
+   "I.4": [
+    {
+     "line": 99,
+     "entity": "Faithful_Agent_Loyalty_to_DOE",
+     "reasoning": "Engineer A owed loyalty to the Department of Energy. The Board found a conflict in advising private clients on the same subject A handled for the department."
+    }
+   ],
+   "I.5": [
+    {
+     "line": 99,
+     "entity": "DOE_Presentation_Intent_Ambiguity",
+     "reasoning": "Displaying the DOE title suggested official backing. The Board found the presentation improper whether A used the title deliberately or by mistake."
+    }
+   ],
+   "I.6": [
+    {
+     "line": 103,
+     "entity": "Engineer_A_Questioned_Ethical_Understanding",
+     "reasoning": "The Board questioned A’s professional judgment both in accepting the engagement and in the way A presented the testimony."
+    }
+   ],
+   "II.3": [
+    {
+     "line": 99,
+     "entity": "Testimony_Attribution_Statement",
+     "reasoning": "A said the testimony represented a personal view. That answer left the audience without a clear account of whose interests the testimony represented."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 5,
+     "entity": "Engineer_A_Truthful_Testimony_Duty",
+     "reasoning": "A described the federal position and State X license but omitted the consulting work for methane companies, information the council needed to assess the testimony."
+    }
+   ],
+   "II.3.c": [
+    {
+     "line": 5,
+     "entity": "Attendance_Payment",
+     "reasoning": "The methane company retained A and paid for attendance through A’s consulting business. The payment came to light after the hearing."
+    },
+    {
+     "line": 55,
+     "entity": "Engineer_A_Paid_Testimony_Attribution",
+     "reasoning": "A should have identified the company and disclosed the financial connection at the outset."
+    }
+   ],
+   "II.4": [
+    {
+     "line": 99,
+     "entity": "Engineer_A_Faithful_Agent_Duty",
+     "reasoning": "The overlap between the federal assignment and the private engagement led the Board to question whether A could serve as a witness at all."
+    }
+   ],
+   "II.4.a": [
+    {
+     "line": 5,
+     "entity": "Conflict_Disclosure_at_Hearing",
+     "reasoning": "A’s consulting relationships could appear to influence the testimony. Identifying the federal employer alone left that conflict undisclosed."
+    }
+   ],
+   "III.1.c": [
+    {
+     "line": 99,
+     "entity": "DOE_Employment_Plus_Private_Consulting",
+     "reasoning": "The Board questioned whether the outside work was compatible with A’s federal duties. The record does not establish whether A gave DOE advance notice."
+    }
+   ],
+   "III.3": [
+    {
+     "line": 5,
+     "entity": "DOE_Researcher_Newspaper_Misattribution",
+     "reasoning": "The newspaper identified the witness as a DOE researcher. The use of that title risked giving the public the impression that DOE had authorized the testimony."
+    }
+   ]
+  },
+  "before": "e5ee188c14d6d624dd40ed8d70ec69fee9752b98d16a138506c9a475b682f879",
+  "after": "09c8a2d4714a36d98df13cf5adc69bc08fc37ca01a6625ef51ad47a571b1ab30"
+ },
+ "165": {
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "applications": {
+   "I.1": [
+    {
+     "line": 63,
+     "entity": "Crash_Outcome_Objective_Conflict",
+     "reasoning": "The Board said A should recommend minimizing harm to the fewest people, taking account of passengers and other road users."
+    },
+    {
+     "line": 5,
+     "entity": "Unavoidable_Crash_Harm_Exposure",
+     "reasoning": "The team’s example weighs serious but nonfatal injuries to passengers against the risk of killing a pedestrian, cyclist or motorcyclist. The Board set a safety objective without prescribing a particular maneuver."
+    }
+   ],
+   "II.1": [
+    {
+     "line": 59,
+     "entity": "Engineer_A_Risk_Mitigation_Exploration_Duty",
+     "reasoning": "A had to work with the risk team, state safety concerns clearly and explore other technical ways to reduce risk."
+    }
+   ],
+   "II.1.b": [
+    {
+     "line": 27,
+     "note": "The earlier software case involved a draft testing standard. The vehicle case asks for a recommendation and identifies no engineering document awaiting A’s approval."
+    }
+   ],
+   "II.3.b": [
+    {
+     "line": 35,
+     "note": "The Board discussed the technical basis for a recommendation within the risk team. The facts describe no public statement by A."
+    }
+   ],
+   "III.1.b": [
+    {
+     "line": 59,
+     "entity": "Engineer_A_Further_Study_Proposal_Duty",
+     "reasoning": "A should recommend further study before use if necessary. The Board did not say that the manufacturer’s proposed system was bound to fail."
+    }
+   ]
+  },
+  "before": "6635cea6fafe6e0d44ed87045fe4384021ec170d73ecf91fe095d8533e764c1b",
+  "after": "4b8ccb9e85957c14effa4684916ea0695f6b709de2d2097289ea3cad6f0ef65f"
+ }
+}
