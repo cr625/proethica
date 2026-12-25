@@ -1,0 +1,85 @@
+{
+ "ontology": "proethica-intermediate-extended",
+ "classes": [
+  "AbsenceOfConflictOfInterestState",
+  "AbsentConflictOfInterestState",
+  "CompetingPublicGoodsState",
+  "CompetingSelectionObjectivesState",
+  "ConflictOfInterestAbsenceState",
+  "DishonestEnterpriseAssociationState",
+  "DishonestyAssociationState",
+  "DualCapacityState",
+  "DualUseProjectState",
+  "PracticeAreaSeparationState",
+  "UnrelatedPriorWorkState"
+ ],
+ "working": [
+  95949,
+  117598,
+  115712,
+  114534,
+  113388,
+  94613,
+  102020,
+  112201,
+  114817,
+  105574,
+  101270,
+  109799,
+  111268,
+  106599,
+  108437,
+  108438,
+  118405
+ ],
+ "cases": [
+  5,
+  11,
+  73,
+  96,
+  99,
+  103,
+  104,
+  105,
+  129,
+  136,
+  143,
+  144,
+  145,
+  176,
+  179,
+  184
+ ],
+ "prior": "6501a9957b376fcaf7dc02859d3d5783731237c73d1f43d734d26dda19631705",
+ "version": 382,
+ "after": "242418abbd7f5ff89fc10c15e22d1ddc620d87581857256b6a03045c6237cd91",
+ "former_parent": "http://proethica.org/ontology/intermediate#ConflictOfInterestState",
+ "direct_parent": "http://proethica.org/ontology/core#State",
+ "source_cases": {
+  "176": "The two capacities supported each other. The Board considered impartial judgment a fulfillment of loyalty.",
+  "179": "The Board found no conflict between separate unrelated engagements.",
+  "184": "The two objectives belong to the project. Z separately disclosed a conflicting interest."
+ },
+ "after_hierarchy": {
+  "unchanged_readers": 120,
+  "unchanged_graphs": 240,
+  "verified_class_pages": 11
+ },
+ "after_components": {
+  "checked": 120,
+  "role_warnings": 13,
+  "working_individual_types": 3984,
+  "self_parents": 0
+ },
+ "developer_duty": {
+  "id": 118641,
+  "triples": 21,
+  "uri": "http://proethica.org/ontology/case/177#Firm_A_Faithful_Agent_Duty_to_Developers"
+ },
+ "evidence_hashes": {
+  "prior": "1e4aa277388181852507e022e7c6cc4252bec20bef122202b88a033d233e0f27",
+  "goal": "f394c9db88b4d56671a673370e6ab4147e083c852199a3c147e9ad2eaba708cb",
+  "all-warnings": "5fad0c035615b4470793b94d4ec17294e25cae5c1446d250e64f9665b98e9869",
+  "checked-links": "70d0bbda19fd0d66967af3fa3929978cd7279c9a1ffd3867492dc25493daa21c"
+ }
+}
