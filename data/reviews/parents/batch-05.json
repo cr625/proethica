@@ -1,0 +1,302 @@
+{
+ "batch": 5,
+ "reviewed": 39,
+ "updated": 34,
+ "matches": [],
+ "cases": {
+  "103": {
+   "opinion": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+   "finding": "The part-time city engineer could also design the project. The prospect of that work could not influence the advice given to the community.",
+   "classes": [
+    {
+     "id": 94629,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 94646,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "104": {
+   "opinion": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+   "finding": "The municipality retained the consulting engineer for a fee. The title municipal engineer did not establish employment.",
+   "classes": [
+    {
+     "id": 102024,
+     "term": "MunicipalEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 102025,
+     "term": "ConsultantEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 102026,
+     "term": "MunicipalityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 102032,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  },
+  "105": {
+   "opinion": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+   "finding": "A could tell Smithtown that B’s work fell short of the contract. A could not offer to take over the work.",
+   "classes": [
+    {
+     "id": 112194,
+     "term": "MunicipalEngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 112195,
+     "term": "DesignEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 112196,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 112215,
+     "term": "EngineerRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 112234,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 112235,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 112247,
+     "term": "SelfReviewProhibitionPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "106": {
+   "opinion": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+   "finding": "A could pursue employment with Y while protecting X’s confidential information. The companies had separate interests.",
+   "classes": [
+    {
+     "id": 113059,
+     "term": "OrganizationEntityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 113071,
+     "term": "EthicsReviewBoardRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 113072,
+     "term": "CompetitorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 113098,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "107": {
+   "opinion": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+   "finding": "The report rested on inaccurate data. A had to tell Attorney X immediately during negotiations.",
+   "classes": [
+    {
+     "id": 113654,
+     "term": "EngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 113665,
+     "term": "IncompleteSubmissionState",
+     "previous": "DisclosureState",
+     "parent": "State"
+    },
+    {
+     "id": 113672,
+     "term": "EthicsReviewBoardRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 113676,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 113682,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "108": {
+   "opinion": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "finding": "The civil engineer required clients to accept broad indemnification. The Board rejected that general requirement.",
+   "classes": [
+    {
+     "id": 106751,
+     "term": "CivilEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 106752,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    }
+   ]
+  },
+  "109": {
+   "opinion": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+   "finding": "An Army official requested certification outside A’s civil engineering expertise. A could not truthfully certify compliance as requested.",
+   "classes": [
+    {
+     "id": 108763,
+     "term": "CivilEngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 108764,
+     "term": "GovernmentRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108800,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "110": {
+   "opinion": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+   "finding": "A could not establish B’s later training. That describes what A knew. The Board separately judged B’s proposed footing design unethical.",
+   "classes": [
+    {
+     "id": 107050,
+     "term": "EngineerRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 107051,
+     "term": "DesignEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 107052,
+     "term": "ContractorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 107056,
+     "term": "IncompleteInformationState",
+     "previous": "CompetenceState",
+     "parent": "EpistemicState"
+    },
+    {
+     "id": 107087,
+     "term": "ProfessionalObligation",
+     "previous": "CollegialObligation",
+     "parent": "Obligation"
+    }
+   ]
+  },
+  "111": {
+   "opinion": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+   "finding": "A had to investigate how the findings were presented. XYZ owed the insurer an accurate assessment.",
+   "classes": [
+    {
+     "id": 112770,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 112772,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 112773,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "112": {
+   "opinion": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+   "finding": "The council considered the proposal. A had to give the appropriate authorities an accurate account of the safety issues.",
+   "classes": [
+    {
+     "id": 114187,
+     "term": "PublicBodyRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 114210,
+     "term": "RegulatoryAuthorityRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 114228,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 114233,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  }
+ }
+}
