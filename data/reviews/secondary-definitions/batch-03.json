@@ -1,0 +1,548 @@
+{
+ "71": {
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "assessment": "The contractor’s claim led to mediation. The Board faulted B for omitting the equipment failure and the refusal records and for failing to consult A’s representatives and the contractor’s people. Preserve the objectivity and inquiry duties separately.",
+  "classes": [
+   {
+    "record": 107220,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "1d89db98b8241d8d8d05eb1267fadef0e0ce25e22df25cf0f8cbd931bdf1326d",
+    "previous_heading": "ConflictOfInterestState",
+    "heading": "AdversarialEngagementState"
+   },
+   {
+    "record": 107221,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "aa2fde3eeef30d7466089aba925a184b9128bfc824a4fbece3517d57112cb590",
+    "heading": "DivergentExpertOpinionState"
+   },
+   {
+    "record": 107224,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState"
+   },
+   {
+    "record": 107226,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "heading": "AlternativeAvailabilityState"
+   },
+   {
+    "record": 107257,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "heading": "DesignCapability",
+    "definition": "The ability to design an engineering system. A designed the dock with a foundation of 90 piles."
+   },
+   {
+    "record": 107258,
+    "source_cases": [
+     129,
+     170
+    ],
+    "removed_sha256": "2ba166abf5811e992eb7828c58c3f9fa3820ee85b37996e9c767f975da6ba7b5",
+    "heading": "ExpertTestimonyCapability",
+    "definition": "The ability to explain an engineering opinion and its factual basis in a dispute. The testimony at mediation addressed the driving records, expected gains in pile strength and the failure of the test equipment."
+   },
+   {
+    "record": 107259,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to assess engineering data. The pile investigation involved interpreting driving records, skin friction and the strength the piles could develop over time."
+   },
+   {
+    "record": 107272,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "preserve_inactive_class": 107250,
+    "previous_heading": "DisclosureObligation",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to make reasonable inquiries before giving a professional opinion. The Board found that B should have consulted A’s representatives and the contractor’s supervisor and workers about the pile driving."
+   },
+   {
+    "record": 117883,
+    "source_cases": [
+     179
+    ],
+    "removed_sha256": "ce3cbf39e200f5a96385150e82a84e946e0cc2ce36e941138b9dd5c210261bc2",
+    "heading": "ProfessionalIndependenceConstraint"
+   }
+  ]
+ },
+ "72": {
+  "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "assessment": "XYZ presented data favoring its position. Doe had given contrary advice orally. The Board required Doe to report the findings on learning of the hearing. The opinion does not identify everything XYZ presented.",
+  "classes": [
+   {
+    "record": 100912,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "retired": "SelectiveReportingState",
+    "retained_individual": 100921
+   },
+   {
+    "record": 100913,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState"
+   },
+   {
+    "record": 100915,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "23eaa120a518d0b1c8938f8043ec634919e97ea087657cc612177a89c368ebe8",
+    "heading": "PendingDecisionState",
+    "definition": "A matter awaiting a decision by the responsible authority. The state authority called a hearing about the discharge. The opinion gives no outcome for the permit."
+   },
+   {
+    "record": 100935,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "20795f0803348ef7d97404300983107723d0d4a513955d81c7f7e55f7f4e75cc",
+    "heading": "ConfidentialityDutyAbsenceState"
+   },
+   {
+    "record": 100954,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "previous_heading": "AdequacyAssessmentCapability",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to evaluate technical evidence and its implications. Doe concluded that the discharge would lower water quality below the standard and that correction would be costly."
+   }
+  ]
+ },
+ "73": {
+  "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+  "assessment": "The generator was aging. A learned of the utility’s potential shortage. A had to tell the employer’s board about the mix, outages, storage cost and reliability risk. The board retained the investment choice.",
+  "classes": [
+   {
+    "record": 115694,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "ff9a2ba95f3832f14962db25795fd5b4e0d33941bf3e7a9081edb13261c51217",
+    "heading": "AgingEquipmentState",
+    "previous_match": "http://proethica.org/ontology/intermediate#InadequateInfrastructureCapacityState"
+   },
+   {
+    "record": 115697,
+    "source_cases": [
+     137
+    ],
+    "removed_sha256": "3ec638b4d4d6b67dc97e8dbce4259a2f986f9e1df6a59443a5d0628fbe2db9e2",
+    "heading": "MaterialFactKnowledgeState"
+   },
+   {
+    "record": 115700,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "f59ce9d29dd121d390cfb7a6fa29fc6676664ce2bf4ed466bbef7d1308a42ecf",
+    "heading": "PendingClientDecisionState"
+   },
+   {
+    "record": 115714,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "heading": "AlternativeAvailabilityState"
+   },
+   {
+    "record": 115723,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation",
+    "definition": "A duty to draw attention to a material risk. A had to explain how solar generation without storage could affect reliability and public safety, including the possibility of rolling blackouts."
+   },
+   {
+    "record": 115730,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to evaluate a technical proposal. A studied the facility’s load profile and the proposed solar system and found the project viable when considered in isolation."
+   },
+   {
+    "record": 115748,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh competing public interests. A needed to consider the organization’s carbon reduction goal alongside the public’s need for reliable electrical service."
+   }
+  ]
+ },
+ "74": {
+  "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "assessment": "A had completed the design. The later damage did not establish moral culpability. The Board distinguished published methods from standards and did not identify a new post-project engagement or duty.",
+  "classes": [
+   {
+    "record": 109632,
+    "source_cases": [
+     9
+    ],
+    "removed_sha256": "b9ef2a0273762e0f6afd95b4f3534d55140feeff2da2b82a42eeeca4d0fa4393",
+    "retired": "PostEngagementDiscoveryState",
+    "retained_individual": 109636
+   },
+   {
+    "record": 109644,
+    "source_cases": [
+     118
+    ],
+    "removed_sha256": "8e107c2324eed6db65a0d045386c994a4b74900e1928d7a5bf2112c2ea063928",
+    "heading": "MoralCulpabilityAbsenceState",
+    "linked_class": "UnethicalInferenceAbsenceState",
+    "definition": "A finding that the evidence fails to establish moral culpability. The Board found no showing of intentional, reckless or malicious conduct in A’s design."
+   },
+   {
+    "record": 109645,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState",
+    "definition": "A condition in which new methods have appeared in the technical literature and their standing in professional practice remains unsettled. The Board found no evidence that these severe weather methods had become standards."
+   },
+   {
+    "record": 109671,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability"
+   },
+   {
+    "record": 117909,
+    "source_cases": [
+     92
+    ],
+    "removed_sha256": "c30d08191fdde04ba6507b4a8d0e6664010af89c9caaa758f8129ede3b91e5ad",
+    "heading": "UnduePressureInfluenceConstraint",
+    "linked_class": "ProfessionalIntegrityCompromiseConstraint",
+    "definition": "A limit on allowing employer or client pressure to endanger public safety. The Board discussed this limit as a general principle. The facts attribute A’s design choice to unfamiliarity with the new literature."
+   },
+   {
+    "record": 117910,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "c130eab3bb1f855bba65719fa09e6dffde34b12754f644b1b5876d7ae7d71fbe",
+    "heading": "NonconformingDocumentSignOffConstraint"
+   }
+  ]
+ },
+ "75": {
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "assessment": "The state objected to the analysis A had helped prepare and stamp. Loyalty continued during the proceeding. The Board doubted either party would consent. It recorded no refusal and recommended keeping A isolated.",
+  "classes": [
+   {
+    "record": 112590,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "bdce10d048e2f3523986be30febb32d6a68d370d0f3b57fda30c2487fb8a312b",
+    "heading": "PriorEngagementKnowledgeState"
+   },
+   {
+    "record": 112593,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "1d89db98b8241d8d8d05eb1267fadef0e0ce25e22df25cf0f8cbd931bdf1326d",
+    "heading": "AdversarialEngagementState"
+   },
+   {
+    "record": 112594,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState"
+   },
+   {
+    "record": 112606,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "fbcd1a009d613cbc7c23f794b8ed9eeb7b4b3270a313ff2ccddfd367e334baa1",
+    "retired": "ConsentAbsenceState",
+    "retained_individual": 112609
+   },
+   {
+    "record": 112608,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "f420ff8c2f2833b9e32d7771a1ca5b281f316bc9f1e94b83757fae8eb7192fcb",
+    "heading": "ProfessionalCompromiseRiskState"
+   },
+   {
+    "record": 112622,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to perform an engineering analysis. A helped quantify water rights and prepare the document that A and a colleague stamped for court review."
+   },
+   {
+    "record": 112636,
+    "source_cases": [
+     172
+    ],
+    "removed_sha256": "597b16cd2c2e38a18bc407608fb84c88f45d89f4e0ea3d085d55ccc0b1d7dbeb",
+    "previous_heading": "FaithfulAgentObligation",
+    "heading": "LoyaltyObligation"
+   }
+  ]
+ },
+ "76": {
+  "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "assessment": "A and B presented their findings together but each had a duty to report in writing to the regulator. The Board did not establish that either engineer could persuade the commission.",
+  "classes": [
+   {
+    "record": 115322,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState"
+   },
+   {
+    "record": 115333,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "dfb624f95bd63a94f03b1beb91db7d5cbda32e6d9170e5a64e1c0797797d4b94",
+    "heading": "JointFindingsPresentationState",
+    "linked_class": "JointResponsibilityState",
+    "definition": "A situation in which professionals present their findings together. A and B jointly recommended delaying the switch. Each remained responsible for a written report to the regulator, which they could submit together."
+   },
+   {
+    "record": 115345,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to assess technical requirements. B examined the treatment improvements needed to control corrosion and prevent excessive lead leaching after a change of water source."
+   },
+   {
+    "record": 115362,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "retired": "ProfessionalAccountabilityCapability",
+    "retained_individual": 115365
+   },
+   {
+    "record": 117926,
+    "source_cases": [
+     140
+    ],
+    "removed_sha256": "ba7b8c84d97932b8263b7bc6c0149f4c13df6e7bbc371387bba526260bff0072",
+    "heading": "RegulatoryComplianceConstraint"
+   }
+  ]
+ },
+ "77": {
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "assessment": "The contracts called inspectors engineers. They did not require ENGCO to advertise them as engineers. The Board found the brochure practice unethical and discussed state laws in general without finding a specific statutory violation.",
+  "classes": [
+   {
+    "record": 107438,
+    "source_cases": [
+     174
+    ],
+    "removed_sha256": "dca48ae8c249877670f4717f61009bb466bc998129d85188d3774fbdd4c94517",
+    "previous_heading": "SelectiveReportingState",
+    "heading": "MisleadingMaterialRiskState"
+   },
+   {
+    "record": 107439,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "retired": "RegulatoryViolationState",
+    "retained_individual": 107443
+   },
+   {
+    "record": 107440,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "retired": "UndisclosedAssumptionState",
+    "retained_individual": 107444
+   },
+   {
+    "record": 117937,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "8387bd43b8cd835313efb49cc9888c18ef0f93856fccbd0378c13043e8066543",
+    "heading": "CredentialTitleAccuracyConstraint",
+    "definition": "A restriction on the use of an engineering title. The Board observed that state requirements vary and that a person who meets licensing requirements may use the title without an engineering degree."
+   }
+  ]
+ },
+ "78": {
+  "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+  "assessment": "A reported an under-designed beam to the insurer and sought the state board’s advice. The NSPE Board required additional steps to alert officials, homeowners and the association.",
+  "classes": [
+   {
+    "record": 113997,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState"
+   },
+   {
+    "record": 114001,
+    "source_cases": [
+     128
+    ],
+    "removed_sha256": "90b6e4284d7db925c2047ada6547f551a2b757be8c6cb0000bb8e29c567e4d7c",
+    "heading": "RegulatoryReportingState"
+   },
+   {
+    "record": 114040,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "previous_heading": "PrecedentReasoningCapability",
+    "heading": "EthicalReasoningCapability",
+    "previous_match": "http://proethica.org/ontology/extracted#EthicalReasoningCapability",
+    "definition": "The ability to weigh professional obligations. A sought guidance on what more to do for the public after reporting the beam defect to the insurer. The state board and the NSPE Board gave different answers."
+   }
+  ]
+ },
+ "79": {
+  "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+  "assessment": "A questioned the workload of 60 inspections a day. More staff did not justify selective enforcement of older requirements or signing inadequate reports.",
+  "classes": [
+   {
+    "record": 108582,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState"
+   },
+   {
+    "record": 108584,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "previous_heading": "CompetenceGapState",
+    "heading": "KnowledgeState",
+    "definition": "Awareness of a potential problem. A believed that even a conscientious inspector could not perform 60 adequate inspections in a day and had to sign all final inspection reports."
+   },
+   {
+    "record": 108603,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "43710f421d211398c26814c60a3500efdda36f1ad754ff2b786646ab51dd024d",
+    "heading": "AppearanceOfImproprietyState"
+   },
+   {
+    "record": 108605,
+    "source_cases": [
+     167
+    ],
+    "removed_sha256": "0be5370b53737bc29fa3593e39e76797b44a2812ccff4b4f2eac3a27e699a9a7",
+    "previous_heading": "StandardErosionRiskState",
+    "heading": "EthicalStandardsErosionRiskState"
+   },
+   {
+    "record": 108626,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "heading": "StakeholderEngagementCapability",
+    "previous_match": "http://proethica.org/ontology/extracted#StakeholderEngagementCapability",
+    "definition": "The ability to raise a concern with a decision maker. A discussed staffing with the city council chairman. The Board rejected the terms A accepted to obtain additional staff."
+   }
+  ]
+ },
+ "82": {
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "assessment": "A criticized a product trend without identifying a company. The Board found that B’s threat violated the Code. The opinion distinguished B’s responsibility as an engineer from the company’s position.",
+  "classes": [
+   {
+    "record": 101418,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "eeb4b6784b2836abb9c5acb239cd6c387d3915869c01be23e2714c52ccc0e2b2",
+    "heading": "EmploymentJeopardyState"
+   },
+   {
+    "record": 101431,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState",
+    "definition": "A condition in which conduct violates an applicable rule. The Board found that B’s threat to discharge A for participating in the committee violated the Code of Ethics."
+   },
+   {
+    "record": 101432,
+    "source_cases": [
+     90
+    ],
+    "removed_sha256": "995119cce6f197ed762cca4a159978238396be8f83fdcfe423e3cd03e1b5ad33",
+    "heading": "RegulatoryExemptionState",
+    "definition": "A limit on whom a rule governs. The Board explained that the Code applied to individual engineers and offered no protection against action by a company as employer."
+   },
+   {
+    "record": 101449,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "071593acaec99d0adedde83fd9cae047f86deb38881b0d46fc1c553dade1b3ac",
+    "previous_heading": "ObjectivityMaintenanceCapability",
+    "heading": "RestrainedCriticismCapability",
+    "definition": "The ability to offer public criticism with restraint. A criticized a general trend in product quality without identifying the products of any company."
+   }
+  ]
+ }
+}
