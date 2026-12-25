@@ -1,0 +1,519 @@
+{
+ "146": {
+  "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+  "assessment": "A may choose whether to disclose his autism. The Board found no deception in keeping it private. A had practiced competently for 25 years. A feared possible bias and limits on future work. The speaker encouraged self-advocacy. The opinion describes no discrimination or client complaint against A.",
+  "classes": [
+   {
+    "record": 114657,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "eeb4b6784b2836abb9c5acb239cd6c387d3915869c01be23e2714c52ccc0e2b2",
+    "heading": "CareerJeopardyRiskState",
+    "previous_match": "http://proethica.org/ontology/intermediate#EmploymentJeopardyState",
+    "definition": "A possible effect on employment opportunities. A worried that disclosure could limit his career if employers held biases or had concerns about client interactions."
+   },
+   {
+    "record": 114658,
+    "source_cases": [
+     91
+    ],
+    "removed_sha256": "87c7c8c6695cc66240e247e64cdac56652e43cb67718408996bc4a04eb8eb05b",
+    "heading": "CodeApplicabilityState",
+    "definition": "A question about the scope of a rule. A considered whether keeping personal information private amounted to deception."
+   },
+   {
+    "record": 114669,
+    "source_cases": [
+     139
+    ],
+    "removed_sha256": "6da1d96729027c253a19b38be108cc63939bbea2a8d9cb71131992f671ff04d5",
+    "heading": "EthicalObligationAbsenceState",
+    "definition": "The absence of a duty to disclose. The Board left the choice to A."
+   },
+   {
+    "record": 114676,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "EthicalConductObligation",
+    "definition": "A duty to avoid deceptive acts. The Board found no deception in A’s choice to keep his autism private."
+   },
+   {
+    "record": 114680,
+    "source_cases": [
+     131
+    ],
+    "removed_sha256": "42ba0d0e5460ff4c8e685e572b8a0c0945aede2cbfa5d28adae9d592707c7aae",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DisciplinaryCompetenceCapability",
+    "definition": "The ability to practice in a particular field. A had practiced successfully in air pollution control and emissions permitting."
+   },
+   {
+    "record": 114682,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh honesty and privacy when deciding what information to share."
+   }
+  ]
+ },
+ "147": {
+  "source_sha256": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+  "assessment": "A acted ethically in withholding C’s complaint. The Board advised A to weigh limited, impartial background information for B. C alleged a lack of competence on a similar project. The state board contacted A. B learned of the complaint from an unnamed party. The opinion gives no finding or disposition.",
+  "classes": [
+   {
+    "record": 107915,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "e07a2a2a3f90aead14b22100c15b328661250a40781bca7568c18567aaa06e98",
+    "retired": "PendingAdjudicationState",
+    "retained_individual": 107919
+   },
+   {
+    "record": 107916,
+    "source_cases": [
+     178
+    ],
+    "removed_sha256": "353ac802c0ef7b01e4e8ab734c5164d601516e52db760b67eea26d6a5ebfe148",
+    "previous_heading": "SelectiveReportingState",
+    "heading": "DisclosureAbsenceState",
+    "definition": "The absence of a report from A to B about the pending complaint."
+   },
+   {
+    "record": 107943,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DesignCapability",
+    "definition": "The ability to prepare plans and specifications. A prepared both for B’s manufacturing facility."
+   },
+   {
+    "record": 107955,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "The obligation to communicate objectively and truthfully. The Board found no automatic duty to report an allegation."
+   }
+  ]
+ },
+ "148": {
+  "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+  "assessment": "F had to disclose the revocation of his contractor’s license on the engineering job application. F let an unlicensed person outside his firm use the number on another project. His engineering license remained in effect. The opinion leaves the source of the news and the hiring outcome open.",
+  "classes": [
+   {
+    "record": 110072,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "A partial disclosure. F answered no and omitted the revocation of the contractor’s license."
+   },
+   {
+    "record": 110073,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState",
+    "definition": "A violation involving the use of a contractor’s license number by an unlicensed person outside the firm."
+   },
+   {
+    "record": 110075,
+    "source_cases": [
+     147
+    ],
+    "removed_sha256": "29c84d689cc8f2566b770c8f661a2e8ad82b9d14efd5bf9cf0728e7ac01c1da7",
+    "retired": "PostEngagementDiscoveryState",
+    "retained_individual": 110082
+   },
+   {
+    "record": 110076,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "fddcf7dffac7d44566811a049964a2f012e43e2ebdb8b485416a58fdf9becfab",
+    "retired": "RegulatoryComplianceState",
+    "retained_individual": 110083
+   },
+   {
+    "record": 110077,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState",
+    "definition": "A licensing requirement for the fire sprinkler contracting business F previously owned."
+   },
+   {
+    "record": 110095,
+    "source_cases": [
+     137
+    ],
+    "removed_sha256": "3ec638b4d4d6b67dc97e8dbce4259a2f986f9e1df6a59443a5d0628fbe2db9e2",
+    "retired": "MaterialFactKnowledgeState",
+    "retained_individual": 110099
+   }
+  ]
+ },
+ "149": {
+  "source_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+  "assessment": "B’s hint and removal suggestion were inadequate. B should have explained the suspected hazard and recommended analysis and lawful removal and disposal. Technician A sampled the drums under B’s direction. A expected a hazardous classification. The client arranged removal through another firm. The opinion gives no test result or account of disposal or notification.",
+  "classes": [
+   {
+    "record": 106238,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Knowledge of the steps that would apply if analysis confirmed hazardous waste. A understood that transport and disposal would require notice to authorities."
+   },
+   {
+    "record": 106239,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "7011c63d70814f13a70d069b125cd725db830bca559a9f7a10e5c29213a5aa8c",
+    "heading": "DirectiveState",
+    "definition": "A supervisor’s direction about the samples. B told A only to document their existence."
+   },
+   {
+    "record": 106241,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "A partial account of a possible hazard. B described questionable material and suggested removal without expressly identifying the suspected hazard."
+   },
+   {
+    "record": 106254,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "20795f0803348ef7d97404300983107723d0d4a513955d81c7f7e55f7f4e75cc",
+    "retired": "ConfidentialityDutyAbsenceState",
+    "retained_individual": 106258
+   },
+   {
+    "record": 106256,
+    "source_cases": [
+     92
+    ],
+    "removed_sha256": "6a3630ee261f9735fb25b6c4d250f21f51cde5a7eb116aebb250050f3a82435b",
+    "retired": "AccessoryComplicityState",
+    "retained_individual": 106260
+   },
+   {
+    "record": 106288,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "45c296b27ba03e2d4147514d0a0a4d0d7328e69ad6f36db7a2da3361c82505f4",
+    "heading": "ProactiveRiskDisclosureObligation",
+    "definition": "B had to tell the client about the suspected hazard, recommend analysis and advise on lawful removal and disposal."
+   }
+  ]
+ },
+ "150": {
+  "source_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+  "assessment": "A properly raised the safety issue. The Board found A’s conditional threat to report to a federal agency unethical at that point. A raised the valve issue twice with the same manager. A month without a correction left open what the design team had done. The opinion records no incident, confirmed defect or federal report.",
+  "classes": [
+   {
+    "record": 111603,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "f9863bb3fca0d8a02f26ce92379cd7a1eb539bc658716a779964a6502be736ff",
+    "retired": "CorrectiveActionCostState",
+    "retained_individual": 111608
+   },
+   {
+    "record": 111604,
+    "source_cases": [
+     100
+    ],
+    "removed_sha256": "0d2fc4868c007cbd083f3fe3dc4004c18751c3627e3547cfc61ff936fc4b8727",
+    "heading": "PendingCorrectiveActionState",
+    "definition": "A possible correction remained under review. B reported no correction and the manager described an investigation."
+   },
+   {
+    "record": 111616,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState",
+    "definition": "The Board credited A with acting in good faith when raising the possible hazard."
+   },
+   {
+    "record": 111618,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "heading": "AlternativeAvailabilityState",
+    "definition": "Other ways to pursue a concern. A could ask about MedTech’s response and seek further internal review if necessary."
+   },
+   {
+    "record": 111635,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "previous_heading": "ProfessionalAccountabilityCapability",
+    "heading": "StakeholderEngagementCapability",
+    "definition": "The ability to raise a concern with the responsible manager and follow up on the response."
+   },
+   {
+    "record": 111653,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh public safety and loyalty in light of the evidence and the employer’s response."
+   },
+   {
+    "record": 111654,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DesignCapability",
+    "definition": "The ability to assess the design of a respirator. The Board presumed that competent people were investigating."
+   }
+  ]
+ },
+ "151": {
+  "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+  "assessment": "The Board found that the personal misconduct in both examples violated the Code. A pleaded guilty to theft and later wrote and cashed fraudulent checks during probation. B was convicted of filing fraudulent tax returns. Newspapers identified B as an engineer. The examples concern different people.",
+  "classes": [
+   {
+    "record": 102145,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "CriminalConvictionState",
+    "previous_match": "http://proethica.org/ontology/intermediate#RegulatoryViolationState",
+    "definition": "A criminal conviction following a guilty plea or trial. A pleaded guilty to theft. B was tried and convicted of filing fraudulent tax returns."
+   },
+   {
+    "record": 102165,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "heading": "PrecedentAbsenceState",
+    "definition": "An issue left open by the cited decisions. Neither 62-14 nor 68-7 resolved the application of the Code to misconduct separate from professional services."
+   },
+   {
+    "record": 102166,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "7e298b487c58335758807241156d967cdc9594a602d840703d1265426a449d10",
+    "heading": "StatutoryDisciplinaryAuthorityState",
+    "previous_match": "http://proethica.org/ontology/intermediate#StatutoryRequirementState",
+    "definition": "Authority to discipline a registrant under the laws cited by the Board. The opinion reports no licensing action against A or B."
+   },
+   {
+    "record": 102183,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "EthicalConductObligation",
+    "definition": "The duty to avoid conduct likely to discredit the profession under former Section 3. The Board applied it to both examples."
+   }
+  ]
+ },
+ "157": {
+  "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+  "assessment": "A had the right to continue seeking a policy change or to report to the proper authority. The Board left both choices to A’s conscience and required neither. A criticized a subcontractor’s submissions and expected excessive costs and delays. Management rejected the proposal and placed A on probation. The opinion records no dismissal or outside report.",
+  "classes": [
+   {
+    "record": 103583,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "eeb4b6784b2836abb9c5acb239cd6c387d3915869c01be23e2714c52ccc0e2b2",
+    "previous_heading": "RetaliatoryActionExposureState",
+    "heading": "EmploymentJeopardyState",
+    "definition": "A risk to continued employment. Management put A on probation for three months and warned of termination if job performance failed to improve."
+   }
+  ]
+ },
+ "158": {
+  "source_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+  "assessment": "A met the local P.E. requirement. The Board found it unethical to accept because A lacked the technical background the oversight work required. The commissioners appointed A after the first appointee lacked the required license. A’s education and experience were solely in chemical engineering. The opinion gives no date of entry into office.",
+  "classes": [
+   {
+    "record": 104197,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "7e298b487c58335758807241156d967cdc9594a602d840703d1265426a449d10",
+    "heading": "StatutoryRequirementState",
+    "definition": "A county ordinance requires the county surveyor to hold a P.E. license."
+   },
+   {
+    "record": 104198,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "retired": "RegulatoryViolationState",
+    "retained_individual": 104202
+   },
+   {
+    "record": 104200,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState",
+    "definition": "The job covers oversight of surveying reports and highway improvements. The Board explained that preparing or approving the documents falls outside the assignment."
+   },
+   {
+    "record": 104217,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "heading": "PrecedentAbsenceState",
+    "definition": "The cited consulting cases leave open the competence required for this county appointment."
+   },
+   {
+    "record": 104218,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "83b9343af674c578e12ef2dc3d4a15f5acc4d789deb01fb5cb836d1aabc4ca8b",
+    "heading": "LegalPermissibilityState",
+    "definition": "A met the licensure requirement in the county ordinance. The Board confined its opinion to professional ethics."
+   },
+   {
+    "record": 104232,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "898f2d4ce569bd112c68be11348c87dccd2a6486811ef2d2cf1908f0017a7230",
+    "heading": "TechnicalCompetenceCapability",
+    "definition": "Technical knowledge developed through education and experience. A’s background was confined to chemical engineering."
+   },
+   {
+    "record": 104240,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "previous_heading": "ProfessionalAccountabilityObligation",
+    "heading": "EthicalConductObligation",
+    "definition": "A had to assess the technical qualifications needed for the position in addition to the P.E. requirement."
+   }
+  ]
+ },
+ "160": {
+  "source_sha256": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+  "assessment": "B’s engineers should seek a safer design, propose independent review if disagreement persists and refuse participation until satisfied that the machinery is safe. A supplied the design. B’s engineers identified possible danger and warned their employer. B’s officials notified A, then instructed B’s engineers to proceed. The facts end there.",
+  "classes": [
+   {
+    "record": 101083,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "previous_heading": "UnquantifiedRiskState",
+    "heading": "RiskFindingState",
+    "definition": "A reviewer’s finding of possible deficiencies. B’s engineers questioned the calculations and the suitability of the proposed machinery."
+   },
+   {
+    "record": 101085,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "aa2fde3eeef30d7466089aba925a184b9128bfc824a4fbece3517d57112cb590",
+    "heading": "DivergentExpertOpinionState",
+    "definition": "A difference of professional opinion. A’s engineers considered the design safe and B’s engineers disagreed."
+   },
+   {
+    "record": 101108,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "cbc516e72c00e3767de94a6a5a6a3cc05fdf6385d64ee43ae59e5d458cbe2dfe",
+    "retired": "SealAuthorityState",
+    "retained_individual": 101112
+   },
+   {
+    "record": 101110,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "previous_heading": "PeerReviewConsentState",
+    "heading": "AlternativeAvailabilityState",
+    "definition": "The option of proposing an independent determination by impartial experts if the engineers could not reconcile their views."
+   },
+   {
+    "record": 118151,
+    "source_cases": [
+     74
+    ],
+    "removed_sha256": "e7e0efa1361eb00766688356bc4df8a068f668f61f28eefadc9c4d741248cb23",
+    "heading": "UnduePressureInfluenceConstraint",
+    "definition": "The prospect of losing a job cannot justify participating while the engineers consider the design unsafe."
+   }
+  ]
+ },
+ "161": {
+  "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+  "assessment": "Neither A nor B should have offered to serve as prime. The agency could approach X directly. X or his firm could ethically accept. A and B made separate offers. Each would contribute little beyond arranging for X’s services. X submitted qualifications and left acceptance open. The agency had made no commitment to either firm.",
+  "classes": [
+   {
+    "record": 101567,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "retired": "SelectiveReportingState",
+    "retained_individual": 101572
+   },
+   {
+    "record": 101568,
+    "source_cases": [
+     90
+    ],
+    "removed_sha256": "d204d022695ddc722b313223192ab3129ed769b05e51964db30c5d06ed54f1ae",
+    "heading": "PendingEngagementState",
+    "previous_match": "http://proethica.org/ontology/intermediate#PendingBidInvitationState",
+    "definition": "A possible engagement with no decision yet. The agency asked X about taking the prime contract. X submitted qualifications without committing."
+   },
+   {
+    "record": 101609,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "previous_heading": "CodeConformanceObligation",
+    "heading": "EthicalConductObligation",
+    "definition": "Each engineer responsible for a decision or effective recommendation must follow the Code regardless of the form of the organization."
+   }
+  ]
+ }
+}
