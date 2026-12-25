@@ -1,0 +1,263 @@
+{
+ "cases": {
+  "120": {
+   "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "case_graph_sha256": "1968b938485e7ee10eef95dd312c8af80473c62f07af879b8d8e9b64248a983b",
+   "actions": {
+    "105781": {
+     "reasoning": "105841",
+     "label": "Case 86-2 on Sealing Without Detailed Review",
+     "modality": "cited"
+    },
+    "105782": {
+     "reasoning": "105842",
+     "label": "The Board Clarifies Case 86-2",
+     "modality": "context"
+    },
+    "105783": {
+     "reasoning": "105843",
+     "label": "The Board Applies the Sealing Standard to Both Engineers",
+     "modality": "context"
+    }
+   },
+   "finding": "Case 86-2 found the chief engineer’s conduct unethical. The later opinion clarified how much review the engineer must perform. It did not excuse sealing without review. We kept the three supported relationships between the earlier ruling, the discussion it prompted, the clarification and the CADD findings.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": [
+    105781,
+    105841,
+    105782,
+    105842,
+    105783,
+    105843
+   ]
+  },
+  "121": {
+   "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+   "case_graph_sha256": "fd1931635996cf12c43dc1096dff020ef29d12f89e57a37cbd281c609bb115fd",
+   "actions": {
+    "94811": {
+     "reasoning": "99479",
+     "label": "The Board Evaluates the Offer of Design and Construction Services",
+     "modality": "context"
+    }
+   },
+   "finding": "A offered services beyond A’s qualifications. The Board used self-certification as an analogy. The opinion describes no certificate.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": [
+    94811
+   ]
+  },
+  "123": {
+   "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "case_graph_sha256": "c42dd38e2f53604ce894b6b1cfc2311079fe4e753ea9d11c409015e5739c2e34",
+   "actions": {
+    "113261": {
+     "reasoning": "113322",
+     "label": "The Board Explains A’s Duty to Advise",
+     "modality": "context"
+    }
+   },
+   "finding": "A had to discuss feasible options, including moving the house. The opinion records no agreement to move it and no choice of route.",
+   "removed_chains": [],
+   "off_timeline": [
+    "The Board Explains A’s Duty to Advise"
+   ],
+   "changed_rows": [
+    113261
+   ]
+  },
+  "124": {
+   "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+   "case_graph_sha256": "d9cd9dc0dbb5564f1fad015586ddc27ebe93394e12107a6fbe3e6af33781d90e",
+   "actions": {
+    "100485": {
+     "reasoning": "100540",
+     "label": "The Board Evaluates Public Criticism of the Proposed Routes",
+     "modality": "context"
+    }
+   },
+   "finding": "The Board evaluated the engineer’s public criticism. The public authority retained responsibility for assessing route D.",
+   "removed_chains": [],
+   "off_timeline": [
+    "Ethical Conduct Determination"
+   ],
+   "changed_rows": [
+    100485
+   ]
+  },
+  "128": {
+   "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+   "case_graph_sha256": "0321aa7d23667b1534b7a42d0ed0df2264aeaf000a406ab73679fb18da0ae655",
+   "actions": {
+    "110476": {
+     "reasoning": "110549",
+     "label": "The Board Distinguishes an Introduction from an Offer",
+     "modality": "context"
+    },
+    "110477": {
+     "reasoning": "110550",
+     "label": "The Board Evaluates Four Separate Situations",
+     "modality": "context"
+    }
+   },
+   "finding": "The exchange of a card alone did not establish an offer. Only Situation 1 violated the Code. The observation about D was separate from all four conclusions about A.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": [
+    110477
+   ]
+  },
+  "130": {
+   "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "case_graph_sha256": "02b02e881829e7496b5964d32679a28f3cffa643d652e61d7b7fbeb45a7a0332",
+   "actions": {
+    "115212": {
+     "reasoning": "115278",
+     "label": "The Board Distinguishes Prudence from Ethical Duty",
+     "modality": "context"
+    }
+   },
+   "finding": "The firm never asked about earlier exam failures. Silence damaged trust but did not violate the Code. The reference to Case 97-11 now matches the opinion.",
+   "removed_chains": [],
+   "off_timeline": [
+    "The Board Distinguishes Prudence from Ethical Duty"
+   ],
+   "changed_rows": [
+    115212
+   ]
+  },
+  "134": {
+   "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+   "case_graph_sha256": "6aa758bccb66a215deb0110a082ca4333f8846120e1190c1f6a20980f8067cd2",
+   "actions": {
+    "110799": {
+     "reasoning": "110861",
+     "label": "The Board Evaluates A’s Statement",
+     "modality": "context"
+    }
+   },
+   "finding": "A used C’s earlier interest to pressure B. The Board expressly said that full disclosure would have changed its conclusion.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": []
+  },
+  "135": {
+   "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+   "case_graph_sha256": "c4eb9af57b2c2563efcee2f1c5ea4649be9e15d8ae83134756e44d5f08a7a742",
+   "actions": {
+    "104907": {
+     "reasoning": "104960",
+     "label": "The Board Evaluates the Implication",
+     "modality": "context"
+    }
+   },
+   "finding": "A implied sole responsibility for a team design. The Board distinguished an intentional implication from an inadvertent error and identified a separate concern about credit.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": []
+  },
+  "141": {
+   "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "case_graph_sha256": "8df80abbe181940dbdf5060f716f0304ba066a04beb4a0737cbde46b5ab25399",
+   "actions": {
+    "112101": {
+     "reasoning": "112154",
+     "label": "NSPE Removes Earlier Restrictions on Advertising and Bidding",
+     "modality": "context"
+    }
+   },
+   "finding": "NSPE removed the earlier restrictions. The opinion gives no basis for saying it would have kept them without intervention. The Board accepted the request and advised B to wait until after submitting qualifications.",
+   "removed_chains": [
+    112110
+   ],
+   "off_timeline": [],
+   "changed_rows": [
+    112101,
+    112154,
+    112110
+   ]
+  },
+  "146": {
+   "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+   "case_graph_sha256": "985354860baef9e706e938175517a4c91478317437340b1989c587c65e5872f8",
+   "actions": {
+    "114708": {
+     "reasoning": "114764",
+     "label": "The Board Distinguishes Personal Privacy from Deception",
+     "modality": "context"
+    }
+   },
+   "finding": "The Board distinguished personal privacy from concealing professional conduct. It left the choice to A. It gave no account of weighing fairness against privacy or of A reaching a final decision.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": [
+    114708,
+    114764
+   ]
+  }
+ },
+ "checks": {
+  "120": {
+   "panes": 8,
+   "timeline_remaining": 2,
+   "pairs": 3,
+   "views": 2
+  },
+  "121": {
+   "panes": 8,
+   "timeline_remaining": 3,
+   "pairs": 1,
+   "views": 2
+  },
+  "123": {
+   "panes": 8,
+   "timeline_remaining": 5,
+   "pairs": 1,
+   "views": 2
+  },
+  "124": {
+   "panes": 8,
+   "timeline_remaining": 7,
+   "pairs": 1,
+   "views": 2
+  },
+  "128": {
+   "panes": 8,
+   "timeline_remaining": 7,
+   "pairs": 2,
+   "views": 2
+  },
+  "130": {
+   "panes": 8,
+   "timeline_remaining": 8,
+   "pairs": 1,
+   "views": 2
+  },
+  "134": {
+   "panes": 8,
+   "timeline_remaining": 4,
+   "pairs": 1,
+   "views": 2
+  },
+  "135": {
+   "panes": 8,
+   "timeline_remaining": 2,
+   "pairs": 1,
+   "views": 2
+  },
+  "141": {
+   "panes": 8,
+   "timeline_remaining": 6,
+   "pairs": 1,
+   "views": 2
+  },
+  "146": {
+   "panes": 8,
+   "timeline_remaining": 6,
+   "pairs": 1,
+   "views": 2
+  }
+ }
+}
