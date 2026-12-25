@@ -1,0 +1,44 @@
+{
+ "batch": 10,
+ "reviewed": 5,
+ "updated": 5,
+ "matches": [],
+ "cases": {
+  "171": {
+   "opinion": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+   "finding": "A approached B’s clients while still employed. B could use the old brochure during that period if the client learned of A’s pending departure in negotiations. The Board rejected its use after A left.",
+   "classes": [
+    {
+     "id": 103864,
+     "term": "EngineerRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 103865,
+     "term": "EmployerRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103866,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 103896,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 103899,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  }
+ }
+}
