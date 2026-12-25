@@ -1,0 +1,559 @@
+{
+ "112": {
+  "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "assessment": "The authorities already knew of the concerns. The Board still required A to report further. The council voted to proceed. The facts establish neither construction nor the absence of a study. The Board distinguished the possibility that formal notice was unnecessary from A’s continuing duty to act.",
+  "classes": [
+   {
+    "record": 114187,
+    "source_cases": [
+     94
+    ],
+    "removed_sha256": "b4dc37771f5d636f40c570719d69d9ad0c5af32aa72960c1b5209c163f2f199e",
+    "previous_heading": "GovernmentalDecisionMakerRole",
+    "heading": "PublicBodyRole",
+    "definition": "A public body acting collectively. The city council voted to proceed with the proposed ordinance change."
+   },
+   {
+    "record": 114195,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "retired": "RegulatoryViolationState",
+    "retained_individual": 114200
+   },
+   {
+    "record": 114196,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "7e298b487c58335758807241156d967cdc9594a602d840703d1265426a449d10",
+    "heading": "StatutoryRequirementState",
+    "definition": "A condition imposed by statute. State law required an engineering study before the city proceeded with the change."
+   },
+   {
+    "record": 114198,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "c714880e93ca371178122007dbe7aea5a200d2d8dc2f805ad2c95f737a091ee1",
+    "retired": "CorrectiveActionRefusalState",
+    "retained_individual": 114203
+   },
+   {
+    "record": 114206,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "d4d23979089bed6ac17b8710eda579f50d2f403231c425112fa5eaf462dac3f9",
+    "heading": "AuthorityAwarenessState",
+    "definition": "Knowledge of circumstances relevant to a public decision. The Board understood that public authorities already knew the concerns."
+   },
+   {
+    "record": 114233,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "The duty to report accurately and include relevant information. A had to explain the safety implications of the proposed change."
+   },
+   {
+    "record": 114240,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "heading": "StakeholderEngagementCapability",
+    "definition": "The ability to discuss technical concerns with affected groups. The Board suggested that engineers explain the situation to civic groups."
+   }
+  ]
+ },
+ "113": {
+  "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+  "assessment": "A and B could participate on the assumption that they sincerely believed the design would protect public health. C could challenge it on engineering grounds. The Board accepted the conduct of all three engineers. It left the technical dispute open. The printed opinion identifies both final statements as conclusions despite the heading in the imported text.",
+  "classes": [
+   {
+    "record": 102830,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "ff9a2ba95f3832f14962db25795fd5b4e0d33941bf3e7a9081edb13261c51217",
+    "heading": "InadequateInfrastructureCapacityState",
+    "definition": "Projected exhaustion of available capacity. At the current rate A and B expected the landfill to run out of space in about three years or soon thereafter."
+   },
+   {
+    "record": 102832,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "fddcf7dffac7d44566811a049964a2f012e43e2ebdb8b485416a58fdf9becfab",
+    "heading": "RegulatoryComplianceState",
+    "definition": "Compliance with specified design limits. The accepted design used minimum setbacks and maximum allowable slopes. The Board left the environmental merits open."
+   },
+   {
+    "record": 102833,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "e400b2e3ba111f7c77c6730f6d66a7ab549f4fea307ce5ab559826a8ad119061",
+    "previous_heading": "PublicCriticismState",
+    "heading": "PublicCriticismOfPeerWorkState",
+    "definition": "Public criticism of another engineer’s work. C questioned the proposed contours and the participation of A and B."
+   },
+   {
+    "record": 102834,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "aa2fde3eeef30d7466089aba925a184b9128bfc824a4fbece3517d57112cb590",
+    "heading": "DivergentExpertOpinionState",
+    "definition": "Different engineering assessments of the same proposal. C predicted harm. The Board assumed that A and B sincerely believed the design would protect public health."
+   },
+   {
+    "record": 102852,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState",
+    "definition": "A sincere belief about the effects of a decision. The Board assumed that A and B believed the design would pose no danger to public health."
+   },
+   {
+    "record": 102853,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "9a8986ffeedb698dd13dfc5a6f0fa3cfe4aa0133d5477b2531e9b3dc6ba841b1",
+    "heading": "MultipleValidSolutionsState",
+    "definition": "An engineering question that admits more than one defensible assessment. The balance between disposal needs and environmental effects depends on local conditions."
+   },
+   {
+    "record": 102854,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState",
+    "definition": "A change in relevant technical or regulatory criteria. The Board cited proposed EPA guidelines to illustrate the need for a separate assessment of each site."
+   },
+   {
+    "record": 102855,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "9463f1bbbd18e1f79b61a63d86bd62b55ee719f1ff353f71b105b7964ce27cce",
+    "heading": "PublicAccountabilityState",
+    "definition": "Public scrutiny of a decision. The appropriate authority could decide whether to proceed after considering the competing views."
+   },
+   {
+    "record": 102868,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to analyze engineering data. A and B estimated how long the existing landfill space would last."
+   },
+   {
+    "record": 102872,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "071593acaec99d0adedde83fd9cae047f86deb38881b0d46fc1c553dade1b3ac",
+    "heading": "RestrainedCriticismCapability",
+    "definition": "The ability to challenge another engineer’s work on technical grounds. C raised concerns about methane migration and groundwater pollution."
+   },
+   {
+    "record": 118037,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "1d9c456d33d554b9a85429075d6a1a84bba68af2a66404694ba38d9527d448a5",
+    "heading": "MaliciousCriticismProhibitionConstraint",
+    "definition": "Former section 12 prohibited malicious or false attempts to damage another engineer’s reputation and indiscriminate criticism. C could raise technical objections."
+   },
+   {
+    "record": 118038,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "5d9836f887ba87de13cb2b6fdea9335c0869217d9525243e54f7aa063e965b98",
+    "heading": "AbusiveCriticismProhibitionConstraint",
+    "definition": "A limit on the manner of criticism. An engineer must address the technical analysis and avoid abuse or personal attacks."
+   }
+  ]
+ },
+ "114": {
+  "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "assessment": "The engineers could offer opposing opinions and criticize each other’s analysis if they exercised professional restraint. The commission’s engineer favored low dams. The company’s engineer favored a high dam. The Board treated disagreement as compatible with professional judgment. The opinion gives no legislative choice.",
+  "classes": [
+   {
+    "record": 100272,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to ground professional testimony in adequate knowledge and honest conviction. Each witness offered engineering data."
+   }
+  ]
+ },
+ "116": {
+  "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+  "assessment": "A could complain anonymously if the licensure board had a procedure for receiving anonymous complaints. A named B and described the allegation. The Board preferred open reporting and required cooperation. The opinion gives no finding against B and leaves the board’s procedure open.",
+  "classes": [
+   {
+    "record": 109940,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "b364bb7dbb9fee864115e76504f861cdd3d0802be35f7a0eb743a7a33c92dcdd",
+    "retired": "AbsentConflictOfInterestState",
+    "retained_individual": 109944
+   },
+   {
+    "record": 109941,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "ae873163cd2138f58d09528322e51b05195fc55dbdf460d37b281597c52b65c2",
+    "heading": "ViolationReportedState",
+    "definition": "A report of alleged misconduct to the responsible body. A identified B and described the circumstances in a letter to the licensure board."
+   },
+   {
+    "record": 109971,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh competing ethical considerations. The Board weighed fairness to B and the strength of the evidence against the benefit of receiving a legitimate complaint."
+   }
+  ]
+ },
+ "117": {
+  "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "assessment": "C acted unethically by promising the firm a future project before qualified firms had an opportunity to compete. The Board assumed that procurement rules applied. It made no finding about payment for the grant work. The firm had mechanical and electrical expertise. A was a principal and helped secure the grant.",
+  "classes": [
+   {
+    "record": 111454,
+    "source_cases": [
+     144
+    ],
+    "removed_sha256": "17e031da50064cf751f0fd68ded18d6e8827d0c51943ba73521e065d9f9a4903",
+    "heading": "FundingAvailabilityState",
+    "previous_match": "http://proethica.org/ontology/intermediate#ContractualArrangementState",
+    "definition": "Funding available for a defined project. City X obtained a federal grant for wastewater treatment equipment upgrades."
+   },
+   {
+    "record": 111455,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "4c345d75c847ecc6b2d4fbec899b685ecac99dd749cde5dbd7883cc746856dc5",
+    "heading": "ActiveClientEngagementState",
+    "definition": "An existing engagement for professional services. B received the design assignment after City X obtained the grant."
+   },
+   {
+    "record": 111464,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "9d67f163f51ec870a9e23681b54d14fd6fa367d34cdef445d3b1293d75977ec5",
+    "heading": "RegulatoryFrameworkInForceState",
+    "previous_match": "http://proethica.org/ontology/intermediate#RegulatoryQualificationRequirementState",
+    "definition": "Public procurement procedures governing the selection of an engineering firm. The Board assumed that such procedures applied in City X."
+   },
+   {
+    "record": 111475,
+    "source_cases": [
+     131
+    ],
+    "removed_sha256": "42ba0d0e5460ff4c8e685e572b8a0c0945aede2cbfa5d28adae9d592707c7aae",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DisciplinaryCompetenceCapability",
+    "definition": "Expertise in an engineering discipline. The opinion attributes mechanical and electrical expertise to A’s firm."
+   }
+  ]
+ },
+ "118": {
+  "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+  "assessment": "The Board found neither the fee proposal nor the protest and request for a hearing unethical. The discussion identifies the middle proposal as B’s through the two price differences. The Board assumed that all three firms knew the assignment and that B and C acted in good faith. It lacked a technical basis to evaluate the fees.",
+  "classes": [
+   {
+    "record": 103214,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "c1ad4c87cce7f5a8cd13922bb55bbda4c6a9d57725bde1ae783d96f773d2ec6a",
+    "previous_heading": "ProcurementDecisionState",
+    "heading": "ProcurementDecisionPendingState",
+    "definition": "An award remains pending after an announcement of intent. The agency announced that it intended to select A. The opinion reports no final award."
+   },
+   {
+    "record": 103217,
+    "source_cases": [
+     168
+    ],
+    "removed_sha256": "f7947f9f16b16bf9ad7e07c55d99d7498570cc5bdf402d92b8a8129327c0a691",
+    "retired": "WhistleblowingState",
+    "retained_individual": 103222
+   },
+   {
+    "record": 103229,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "479f01121201dac7c95b29d9bd78556b51231748f947ef65f6fc15bc9c17e7ab",
+    "previous_heading": "RegulatoryAuthorityRole",
+    "heading": "ProcurementAuthorityRole",
+    "previous_match": "http://proethica.org/ontology/intermediate#PublicAuthorityRole",
+    "definition": "The agency responsible for selecting a firm. B and C addressed their safety concerns to this agency, the proper authority under former section 12."
+   },
+   {
+    "record": 103233,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState",
+    "definition": "An evolving practice that calls for ethical guidance. A few public agencies had begun to consider price after identifying qualified firms."
+   },
+   {
+    "record": 103234,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "31ae24ca024fd50197a4d17f2157ccec329582e0fac2755ef02ef6a955774347",
+    "heading": "EvidentiaryInsufficiencyState",
+    "definition": "Insufficient evidence to resolve a question. The Board lacked a technical analysis of the work required and could not evaluate the adequacy of the fees."
+   },
+   {
+    "record": 103235,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState",
+    "definition": "A sincere reason for acting. The Board assumed that B and C protested out of concern for public safety."
+   },
+   {
+    "record": 103236,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Knowledge of an assignment’s requirements. The Board assumed that all three firms had analyzed the work and understood what it required."
+   },
+   {
+    "record": 103282,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "previous_heading": "AnalysisCapability",
+    "heading": "EngineeringAnalysisCapability",
+    "previous_match": "http://proethica.org/ontology/extracted#EngineeringAnalysisCapability",
+    "definition": "The ability to analyze the requirements of an assignment. The Board assumed each firm had done so."
+   }
+  ]
+ },
+ "120": {
+  "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+  "assessment": "Both engineers could sign and seal the documents. Each had to review the work in some detail and take full responsibility. A prepared his documents with CADD. B directed the people who prepared his. The facts give no account of their job titles, either engineer’s training or the details of the checks. Inadequate review in 86-2 concerned a different engineer.",
+  "classes": [
+   {
+    "record": 105723,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "cbc516e72c00e3767de94a6a5a6a3cc05fdf6385d64ee43ae59e5d458cbe2dfe",
+    "heading": "SealAuthorityState",
+    "definition": "Authority to sign and seal engineering documents. Both engineers had to be competent and review the work in some detail."
+   },
+   {
+    "record": 105733,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState",
+    "definition": "A change in the interpretation of professional practice. The Board clarified that engineers may seal plans that others prepare under their responsible charge after adequate review."
+   },
+   {
+    "record": 105734,
+    "source_cases": [
+     166
+    ],
+    "removed_sha256": "9a2c4127264934fe9a60d0d188911eb5179e92e3bf35e1637fbe8f42842915ae",
+    "heading": "PrecedentAbsenceState",
+    "definition": "The absence of a prior case on the particular question. This was the Board’s first review of computerized design. It drew on Case 86-2 by analogy."
+   },
+   {
+    "record": 105749,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DesignCapability",
+    "definition": "The ability to prepare design documents. A used CADD to prepare the documents he signed and sealed."
+   },
+   {
+    "record": 118028,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "ca3777240378cc483436aceb155fda00381e0964d55c3dceeb80219b5e877c62",
+    "heading": "ToolSubstitutionProhibitionConstraint",
+    "definition": "A limit on reliance on CADD. Engineers must exercise their own judgment and understand the solutions they use."
+   }
+  ]
+ },
+ "121": {
+  "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+  "assessment": "A lacked the experience needed to offer facilities design and construction services. The design library could not confer that competence. Highway design illustrated the vendor’s claim. The facts report an order and an offer of services. The Board discussed use of the product and compared it to self-certification. It described no actual certificate or completed design.",
+  "classes": [
+   {
+    "record": 94761,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "c09b68ec4338299893a17bb2c164c5205497dd4639ca0112160469f4c34c7fd3",
+    "heading": "ToolRelianceState",
+    "definition": "Reliance on a tool in performing a professional task. The Board questioned A’s reliance on a library of standard designs as a basis for offering unfamiliar services."
+   },
+   {
+    "record": 94774,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "c09b68ec4338299893a17bb2c164c5205497dd4639ca0112160469f4c34c7fd3",
+    "retired": "CompetenceGapState",
+    "retained_individual": 94775
+   },
+   {
+    "record": 94787,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "ca3777240378cc483436aceb155fda00381e0964d55c3dceeb80219b5e877c62",
+    "heading": "ToolSubstitutionProhibitionConstraint",
+    "definition": "A limit on reliance on technology. Access to standard designs cannot supply the experience and judgment needed to offer facilities services."
+   }
+  ]
+ },
+ "123": {
+  "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+  "assessment": "A must advise the state on all feasible and reasonable options, including the possibility of moving the farmhouse. The owner said the family had no interest in selling. The Board described condemnation and relocation as possibilities. The opinion identifies no choice of route, agreement to move or advice already given.",
+  "classes": [
+   {
+    "record": 113209,
+    "source_cases": [
+     144
+    ],
+    "removed_sha256": "17e031da50064cf751f0fd68ded18d6e8827d0c51943ba73521e065d9f9a4903",
+    "heading": "ContractualArrangementState",
+    "definition": "A contractual relationship. The state engaged JKL Engineering to specify the route for a road between two towns."
+   },
+   {
+    "record": 113210,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "0917fff13573477c5a7e7e245e2a69ce6be09359514bac677df3a097a203a26f",
+    "retired": "HazardExposureState",
+    "retained_individual": 113215
+   },
+   {
+    "record": 113212,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "heading": "AlternativeAvailabilityState",
+    "definition": "An option available to a decision maker. A knew the state could invoke eminent domain. The Board also suggested considering relocation."
+   },
+   {
+    "record": 113213,
+    "source_cases": [
+     137
+    ],
+    "removed_sha256": "3ec638b4d4d6b67dc97e8dbce4259a2f986f9e1df6a59443a5d0628fbe2db9e2",
+    "heading": "MaterialFactKnowledgeState",
+    "definition": "Knowledge relevant to a decision. A estimated the time savings, spoke with the owner and knew of the state’s power to condemn the property."
+   },
+   {
+    "record": 113252,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh competing interests. A needed to consider the state, the two towns and the farmhouse owners."
+   },
+   {
+    "record": 113253,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "c1c8dde1007dce66b8667eb155127fc89875867224edede791ea8069bdaa78e6",
+    "heading": "AdvisoryCapability",
+    "definition": "The ability to explain feasible options to a client. A’s advice had to include the possibility of moving the house to a suitable site."
+   }
+  ]
+ },
+ "124": {
+  "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+  "assessment": "The consultant could criticize the cost estimates and propose route D. The public authority would decide which route was better. The city official objected to B and favored D. The consultant’s firm had worked on a connecting section. The Board inferred knowledge from that work and found no evidence of malice or private sponsorship.",
+  "classes": [
+   {
+    "record": 100416,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "aa2fde3eeef30d7466089aba925a184b9128bfc824a4fbece3517d57112cb590",
+    "heading": "DivergentExpertOpinionState",
+    "definition": "Different engineering assessments of the same project. The consultant challenged the department’s estimates and proposed route D."
+   },
+   {
+    "record": 100439,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to ground professional statements in the facts. The consultant had to support the letter with accurate information and sound judgment."
+   },
+   {
+    "record": 100449,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to compare engineering alternatives. The department prepared data and cost estimates for three bypass routes."
+   },
+   {
+    "record": 100453,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "071593acaec99d0adedde83fd9cae047f86deb38881b0d46fc1c553dade1b3ac",
+    "heading": "RestrainedCriticismCapability",
+    "definition": "The ability to criticize technical work constructively. The Board found the consultant’s letter temperate and fair."
+   },
+   {
+    "record": 100471,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "4bc3afce1d80262d945c50fa5a9d017a152b53a264c1c2a3642b7134790d1d03",
+    "heading": "ProjectKnowledgeCapability",
+    "definition": "Knowledge of relevant project conditions. The Board inferred the consultant’s knowledge from the firm’s work on a connecting highway section."
+   }
+  ]
+ }
+}
