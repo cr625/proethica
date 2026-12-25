@@ -1,0 +1,462 @@
+{
+ "cases": {
+  "5": {
+   "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+   "case_graph_sha256": "4720b3316036379361d1a8ced1731c1f868d4d9346e38ac3fe36ecbf98a6edbb",
+   "finding": "DBA’s principals supervised the outreach work. The Code and the prohibition against misleading the public both bear on the report. The licensing board that might receive a report is separate from the Board giving this opinion.",
+   "removed_roles": [
+    95956
+   ],
+   "retained_entries": [],
+   "questions": {
+    "98399": {
+     "previous_roles": [
+      95942,
+      95955,
+      95941,
+      95956
+     ],
+     "roles": [
+      95942,
+      95955,
+      95941
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    98399,
+    95956
+   ]
+  },
+  "9": {
+   "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "case_graph_sha256": "63a45500cd26815d8c162bfd6d8e2ee23416815cd15ab193362b9d0b069ac563",
+   "finding": "The Board distinguished hindsight about a safer design from an established error. T could testify truthfully and acknowledge any error the facts supported. The Board did not participate in the deposition.",
+   "removed_roles": [
+    96151
+   ],
+   "retained_entries": [],
+   "questions": {
+    "99565": {
+     "previous_roles": [
+      96136,
+      96137,
+      96141,
+      96140,
+      96151
+     ],
+     "roles": [
+      96136,
+      96137,
+      96141,
+      96140
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    99565,
+    96151
+   ]
+  },
+  "11": {
+   "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "case_graph_sha256": "b850746c90447fc79f98f2bac44b70ecf788abb440dcf93e991761ae03fb31ab",
+   "finding": "The owners questioned J’s prior employment. BWJ’s risk team dealt with R’s separate problem. Disclosure depends on a potential conflict. The Board found none apparent on its assumption about timing, and plan review did not preclude disclosure.",
+   "removed_roles": [],
+   "retained_entries": [
+    117610
+   ],
+   "questions": {
+    "117727": {
+     "previous_roles": [
+      117567,
+      117589,
+      117569
+     ],
+     "roles": [
+      117567,
+      117571,
+      117569
+     ],
+     "previous_pair_count": 1,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    117727
+   ]
+  },
+  "18": {
+   "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "case_graph_sha256": "9df7c05cebde9f0375c0795f8c41b4df192d03f142110afd22d114a63c62fd02",
+   "finding": "Clear notice satisfied B’s professional obligation. The Board weighed public safety against loyalty to ABC only when discussing further steps as a citizen while still employed. It preserved whistleblowing. Employer concurrence is a condition on those steps.",
+   "removed_roles": [],
+   "retained_entries": [
+    116441
+   ],
+   "questions": {
+    "116560": {
+     "previous_roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399
+     ],
+     "roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    },
+    "116561": {
+     "previous_roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399,
+      116425
+     ],
+     "roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399,
+      116425
+     ],
+     "previous_pair_count": 2,
+     "pairs": [
+      [
+       116441,
+       116464
+      ]
+     ],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    116560,
+    116561
+   ]
+  },
+  "71": {
+   "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "case_graph_sha256": "aca23cb465e3426db07e90a17545f8cfa172c0c50cc1ffdc41957adf48cc1ac4",
+   "finding": "The Board said the client needed a complete account. Checking the records independently served that purpose. The third question concerns people on the contractor’s side with firsthand knowledge. The fourth concerns B’s omission from the report to the municipality.",
+   "removed_roles": [],
+   "retained_entries": [
+    107252
+   ],
+   "questions": {
+    "107383": {
+     "previous_roles": [
+      107214,
+      107215,
+      107217
+     ],
+     "roles": [
+      107214,
+      107215,
+      107217
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    },
+    "107384": {
+     "previous_roles": [
+      107214,
+      107213,
+      107238,
+      107217
+     ],
+     "roles": [
+      107214,
+      107213,
+      107238,
+      107217
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    },
+    "107385": {
+     "previous_roles": [
+      107214,
+      null,
+      null,
+      null
+     ],
+     "roles": [
+      107214,
+      107218
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    },
+    "107386": {
+     "previous_roles": [
+      107214,
+      107217,
+      null
+     ],
+     "roles": [
+      107214,
+      107217
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    107383,
+    107384,
+    107385,
+    107386
+   ]
+  },
+  "74": {
+   "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+   "case_graph_sha256": "22e66e9cca2912b4e8c425919d777c911ea131f04b4820b273f215f110cfe66a",
+   "finding": "The question concerns A’s knowledge of methods that had yet to become accepted practice. Staying current supports competent design. The equipment failure alone did not establish fault.",
+   "removed_roles": [
+    109637
+   ],
+   "retained_entries": [],
+   "questions": {
+    "109753": {
+     "previous_roles": [
+      109626,
+      109637
+     ],
+     "roles": [
+      109626
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    109753,
+    109637
+   ]
+  },
+  "79": {
+   "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+   "case_graph_sha256": "74d13eea90e6dd64b337b74e6959deb1503d7b19e8ece6143c9c3e2541971728",
+   "finding": "The chairman offered staff in exchange for accepting older requirements. Inspection and signature duties both protect the public. The separate warning about signing inadequate reports does not establish that A signed one.",
+   "removed_roles": [],
+   "retained_entries": [
+    108617
+   ],
+   "questions": {
+    "108726": {
+     "previous_roles": [
+      108574,
+      108576,
+      108578,
+      108575
+     ],
+     "roles": [
+      108574,
+      108576,
+      108578,
+      108575
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    108726
+   ]
+  },
+  "82": {
+   "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+   "case_graph_sha256": "dae75c0a1aa54a59b956cedfc438d8090a74f10a1b142cb4a29e30199c2451c9",
+   "finding": "B claimed that A’s advocacy embarrassed XYZ. Public service and loyalty explain A’s apparent dilemma. The Board found that A could advocate standards in good faith. The second question concerns B’s threat. A’s loyalty supplies no competing obligation for B.",
+   "removed_roles": [],
+   "retained_entries": [
+    101444
+   ],
+   "questions": {
+    "101523": {
+     "previous_roles": [
+      101413,
+      101414,
+      101416
+     ],
+     "roles": [
+      101413,
+      101414,
+      101416
+     ],
+     "previous_pair_count": 1,
+     "pairs": [
+      [
+       101443,
+       101444
+      ]
+     ],
+     "detached_context": []
+    },
+    "101524": {
+     "previous_roles": [
+      101415,
+      101413,
+      101416
+     ],
+     "roles": [
+      101415,
+      101413,
+      101416
+     ],
+     "previous_pair_count": 1,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    101524
+   ]
+  },
+  "91": {
+   "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+   "case_graph_sha256": "52c6cff01b7549bfb170f19eb7253225f849b45e7aaedd7ac82eaf00536e47fb",
+   "finding": "Local permission to make payments imposed no duty to pay. Competitive disadvantage was a consequence of maintaining the standard. NSPE’s position and the actions of foreign officials are distinct from the Board’s judgment.",
+   "removed_roles": [
+    108295
+   ],
+   "retained_entries": [],
+   "questions": {
+    "108386": {
+     "previous_roles": [
+      108279,
+      108281,
+      108280,
+      108296,
+      108295
+     ],
+     "roles": [
+      108279,
+      108281,
+      108280,
+      108296
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    108386,
+    108295
+   ]
+  },
+  "102": {
+   "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+   "case_graph_sha256": "0598ec943ef3289bd84862182b0658122d3a6f06aca5ca6375ee16a659ed604f",
+   "finding": "The engineers had a right to change jobs. They still owed faithful service and had to observe the Canons. The majority distinguished conduct contrary to their spirit from proof of a specific violation. Nicholson dissented.",
+   "removed_roles": [
+    100006
+   ],
+   "retained_entries": [
+    100011
+   ],
+   "questions": {
+    "100105": {
+     "previous_roles": [
+      99992,
+      99993,
+      99994,
+      99995,
+      100006
+     ],
+     "roles": [
+      99992,
+      99993,
+      99994,
+      99995
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    100105,
+    100006
+   ]
+  }
+ },
+ "checks": {
+  "5": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "9": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "11": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "18": {
+   "panes": 8,
+   "questions": 2,
+   "views": 2
+  },
+  "71": {
+   "panes": 8,
+   "questions": 4,
+   "views": 2
+  },
+  "74": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "79": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "82": {
+   "panes": 8,
+   "questions": 2,
+   "views": 2
+  },
+  "91": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "102": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  }
+ }
+}
