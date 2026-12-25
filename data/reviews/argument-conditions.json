@@ -1,0 +1,38 @@
+{
+ "91": {
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "line": 47,
+  "argument": "membership",
+  "decision": "DP2",
+  "relationship": "dcterms:subject",
+  "state": "Dual_Standard_Erosion_Risk",
+  "triggering_event": "If NSPE let members practicing outside the United States follow only local requirements, the public could lose some of the protections the Code provides.",
+  "application": "The Board rejected a local exception for gifts to public officials to secure business because it could weaken protections for the public. All NSPE members must follow the Code wherever they practice.",
+  "before": "dbae680dd83b2f4cc6858cea46253bb747fb3772366b3faab0c4530038aae7a3",
+  "after": "ca4bb0536957e7437007b2f8fb4192c4118b8cbf18052c8525d875a8a6fc9515"
+ },
+ "108": {
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "line": 33,
+  "argument": "protection",
+  "decision": "DP3",
+  "relationship": "dcterms:subject",
+  "state": "Prohibitive_Insurance_Cost_Condition",
+  "triggering_event": null,
+  "application": "Barring special circumstances, engineers must obtain reasonably available and affordable protection against ordinary negligence. The Board made no finding about what A could afford. It said that lack of insurance alone does not establish an ethical breach.",
+  "before": "79b763fc43d8d747f66c4114125e6e2f4f447d32725d8e6d6503e65b3117e86e",
+  "after": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb"
+ },
+ "141": {
+  "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+  "line": 57,
+  "argument": "caution",
+  "decision": "DP3",
+  "relationship": "dcterms:subject",
+  "state": "Confidential_Information_Public_Submission_Risk",
+  "triggering_event": "If an engineer includes confidential or proprietary information in a submission to a public agency, disclosure laws may make that information public.",
+  "application": "The Board suggested that engineers consider leaving sensitive information out of public submissions. The opinion does not say that A included any such information.",
+  "before": "35ca1f0a5a486f294218ea78fdbff71c24865634b46b39bbd7d28e6911973877",
+  "after": "d0f7a276b7a7582a154e3a4fedd5ea25618ca6d73d5eb1b167356f7948300455"
+ }
+}
