@@ -28,6 +28,7 @@ def test_match_badge(app, kind, method, score, linked):
         )
     view = BeautifulSoup(html, "html.parser")
     badge = view.select_one(".match-status-badge")
+    assert badge.get_text(strip=True) == ("Linked" if linked else "Review")
     assert ("match-linked" in badge["class"]) == linked
     assert badge["data-matched-uri"] == entity["matched_ontology_uri"]
     assert bool(view.select_one(".match-confidence-bar")) == (score is not None)
@@ -35,4 +36,3 @@ def test_match_badge(app, kind, method, score, linked):
         assert "data-confidence" not in badge.attrs
     else:
         assert float(badge["data-confidence"]) == score
-
