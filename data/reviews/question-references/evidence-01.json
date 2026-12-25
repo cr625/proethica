@@ -1,0 +1,167 @@
+{
+ "cases": {
+  "18": {
+   "finding": "Clear notice satisfied B’s professional obligation. The Board weighed public safety against loyalty to ABC only when discussing further steps as a citizen while still employed. It preserved whistleblowing. Employer concurrence is a condition on those steps. B warned the commission in a report, at the meeting and by letter, then sent the report to the state. XYZ’s later report came from the replacement consultant.",
+   "corrections": {
+    "116560": {
+     "previous_roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399
+     ],
+     "roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       116471,
+       116472,
+       116473,
+       116474,
+       116475,
+       116476,
+       116477,
+       116478,
+       116479
+      ]
+     }
+    },
+    "116561": {
+     "previous_roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399,
+      116425
+     ],
+     "roles": [
+      116392,
+      116393,
+      116395,
+      116397,
+      116399,
+      116425
+     ],
+     "previous_pair_count": 2,
+     "pairs": [
+      [
+       116441,
+       116464
+      ]
+     ],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       116471,
+       116472,
+       116473,
+       116474,
+       116475,
+       116476,
+       116477,
+       116478,
+       116479
+      ]
+     }
+    }
+   }
+  },
+  "79": {
+   "finding": "The chairman offered staff in exchange for accepting older requirements. Inspection and signature duties both protect the public. The separate warning about signing inadequate reports does not establish that A signed one. The overflow problem belonged to Case 88-6.",
+   "corrections": {
+    "108726": {
+     "previous_roles": [
+      108574,
+      108576,
+      108578,
+      108575
+     ],
+     "roles": [
+      108574,
+      108576,
+      108578,
+      108575
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      108659
+     ]
+    }
+   }
+  },
+  "91": {
+   "finding": "Local permission to make payments imposed no duty to pay. Competitive disadvantage was a consequence of maintaining the standard. NSPE’s position and the actions of foreign officials are distinct from the Board’s judgment. The discussion of Case 96-5 and the Board’s prediction of competitive disadvantage describe no events in A’s practice.",
+   "corrections": {
+    "108386": {
+     "previous_roles": [
+      108279,
+      108281,
+      108280,
+      108296,
+      108295
+     ],
+     "roles": [
+      108279,
+      108281,
+      108280,
+      108296
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      108331,
+      108332
+     ]
+    }
+   }
+  },
+  "102": {
+   "finding": "The engineers had a right to change jobs. They still owed faithful service and had to observe the Canons. The majority distinguished conduct contrary to their spirit from proof of a specific violation. Nicholson dissented. The majority’s doubt arose in its deliberation.",
+   "corrections": {
+    "100105": {
+     "previous_roles": [
+      99992,
+      99993,
+      99994,
+      99995,
+      100006
+     ],
+     "roles": [
+      99992,
+      99993,
+      99994,
+      99995
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      100048
+     ]
+    }
+   }
+  }
+ },
+ "verified": [
+  "5",
+  "9",
+  "11",
+  "18",
+  "71",
+  "74",
+  "79",
+  "82",
+  "91",
+  "102"
+ ]
+}
