@@ -1,0 +1,411 @@
+{
+ "cases": {
+  "103": {
+   "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+   "case_graph_sha256": "5a63a5c4e665314b488bb309a8aa0c06dc3ae3a37d1ee186a658bd3df16337ea",
+   "finding": "One city employs the engineer. The prospect of a second fee could influence advice, but objective advice serves that same client. The facts allow a design commission. They report no approval of the engineer’s own plans. The Board discussed permission and waiver in its analysis.",
+   "removed_roles": [
+    94623
+   ],
+   "retained_entries": [],
+   "questions": {
+    "99405": {
+     "previous_roles": [
+      94616,
+      94617,
+      94618,
+      94623
+     ],
+     "roles": [
+      94616,
+      94617,
+      94618
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      94658,
+      94659,
+      94661
+     ]
+    }
+   },
+   "changed": [
+    99405,
+    94623
+   ]
+  },
+  "120": {
+   "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "case_graph_sha256": "1968b938485e7ee10eef95dd312c8af80473c62f07af879b8d8e9b64248a983b",
+   "finding": "A prepared the documents personally. Others worked under B’s direction and control. Each engineer’s responsibilities fit together. The difficulties of the engineer in Case 86-2, the history of computer design and the Board’s ruling supply no facts about either engineer’s conduct.",
+   "removed_roles": [
+    105732
+   ],
+   "retained_entries": [],
+   "questions": {
+    "105846": {
+     "previous_roles": [
+      105718,
+      105732
+     ],
+     "roles": [
+      105718
+     ],
+     "previous_pair_count": 1,
+     "pairs": [],
+     "detached_context": [
+      105784,
+      105785
+     ]
+    },
+    "105847": {
+     "previous_roles": [
+      105719,
+      105720,
+      105732
+     ],
+     "roles": [
+      105719,
+      105720
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      105783,
+      105784,
+      105785,
+      105786
+     ]
+    }
+   },
+   "changed": [
+    105846,
+    105847,
+    105732
+   ]
+  },
+  "123": {
+   "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "case_graph_sha256": "c42dd38e2f53604ce894b6b1cfc2311079fe4e753ea9d11c409015e5739c2e34",
+   "finding": "The route offered a public benefit and put a farmhouse at risk. Considering reasonable alternatives served the public. The Board advised A to include relocation among the options. The facts do not say A made that recommendation.",
+   "removed_roles": [],
+   "retained_entries": [
+    113232
+   ],
+   "questions": {
+    "113323": {
+     "previous_roles": [
+      113205,
+      113206,
+      113207,
+      113208,
+      113224
+     ],
+     "roles": [
+      113205,
+      113206,
+      113207,
+      113208,
+      113224
+     ],
+     "previous_pair_count": 3,
+     "pairs": [],
+     "detached_context": [
+      113261
+     ]
+    }
+   },
+   "changed": [
+    113323
+   ]
+  },
+  "125": {
+   "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "case_graph_sha256": "076f89972f81ac447cc5c9c245e226161b7e6d278a9e0a33221e9ba3bc8823cb",
+   "finding": "B asked the chapter to endorse a route. A had studied it for the citizens group. Factual support and disclosure work together. Neither A’s separate obligations nor a pair with two missing references establishes a conflict for B.",
+   "removed_roles": [],
+   "retained_entries": [
+    101903
+   ],
+   "questions": {
+    "101978": {
+     "previous_roles": [
+      101858,
+      101859,
+      101860,
+      101862
+     ],
+     "roles": [
+      101858,
+      101859,
+      101860,
+      101862
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    101978
+   ]
+  },
+  "128": {
+   "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+   "case_graph_sha256": "0321aa7d23667b1534b7a42d0ed0df2264aeaf000a406ab73679fb18da0ae655",
+   "finding": "The State C licensing board received D’s report. It remains a participant. Accuracy, licensure and the information on A’s card bear on the same risk of deception. The Board distinguished the first situation from the other three.",
+   "removed_roles": [
+    110409
+   ],
+   "retained_entries": [],
+   "questions": {
+    "110553": {
+     "previous_roles": [
+      110391,
+      110393,
+      110392,
+      110394,
+      110409
+     ],
+     "roles": [
+      110391,
+      110393,
+      110392,
+      110394
+     ],
+     "previous_pair_count": 3,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    110553,
+    110409
+   ]
+  },
+  "129": {
+   "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+   "case_graph_sha256": "659427af1670cbde6db98e870bec5c47e28cbae6b2db22e59f775d2fab8c2b64",
+   "finding": "A’s chairmanship and B’s subcommittee membership explain why the relationship mattered to X. Disclosure serves the client. Respect for B and independent judgment are compatible. The Board prescribed disclosure and limits on contact. Neither was an act already reported.",
+   "removed_roles": [],
+   "retained_entries": [
+    114826
+   ],
+   "questions": {
+    "114916": {
+     "previous_roles": [
+      114808,
+      114809,
+      114810,
+      114811,
+      114812,
+      114813
+     ],
+     "roles": [
+      114808,
+      114809,
+      114810,
+      114811,
+      114812,
+      114813
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [
+      114854,
+      114855
+     ]
+    }
+   },
+   "changed": [
+    114916
+   ]
+  },
+  "133": {
+   "source_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+   "case_graph_sha256": "92dbff73d2a544b79e46d44686ca15079abcdefc3ed836cf66b6baa50624ab79",
+   "finding": "The Board found that A’s call to the town supervisor satisfied the obligation and recommended a letter to Jones as well. Further monitoring and proportionate follow-up support that advice.",
+   "removed_roles": [
+    111099
+   ],
+   "retained_entries": [],
+   "questions": {
+    "111227": {
+     "previous_roles": [
+      111087,
+      111090,
+      111088,
+      111099
+     ],
+     "roles": [
+      111087,
+      111090,
+      111088
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    111227,
+    111099
+   ]
+  },
+  "143": {
+   "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+   "case_graph_sha256": "3605d714bc2101e4d6a7ae4e941846010557f9ca48a9e390ab7e9dc3c0eff401",
+   "finding": "The county engineer ordinarily had to submit plans with a recommendation. Former Section 8(b) barred Doe from recommending his own private work. The general disclosure provisions could not authorize his vote. The Board’s finding followed the vote.",
+   "removed_roles": [],
+   "retained_entries": [
+    101308,
+    101292,
+    101293
+   ],
+   "questions": {
+    "101376": {
+     "previous_roles": [
+      101275,
+      101276,
+      101277,
+      101278
+     ],
+     "roles": [
+      101275,
+      101276,
+      101277,
+      101278
+     ],
+     "previous_pair_count": 2,
+     "pairs": [
+      [
+       101292,
+       101309
+      ]
+     ],
+     "detached_context": [
+      101320
+     ]
+    }
+   },
+   "changed": [
+    101376
+   ]
+  },
+  "145": {
+   "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+   "case_graph_sha256": "2f8ab911a1444af11b49aa7d451d4a155a9fd0ca96fc68d3210716d3145b96d5",
+   "finding": "The company paid for A’s attendance. A displayed the DOE title and omitted the consulting relationship. Truthful testimony and disclosure both served the hearing. Loyalty did not direct A to withhold the sponsorship.",
+   "removed_roles": [],
+   "retained_entries": [
+    111303
+   ],
+   "questions": {
+    "111408": {
+     "previous_roles": [
+      111275,
+      111276,
+      111277,
+      111279,
+      111280
+     ],
+     "roles": [
+      111275,
+      111276,
+      111277,
+      111279,
+      111280
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    111408
+   ]
+  },
+  "146": {
+   "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+   "case_graph_sha256": "985354860baef9e706e938175517a4c91478317437340b1989c587c65e5872f8",
+   "finding": "A could choose to discuss his autism. The Board found no deception in keeping it private. A general disclosure duty did not require disclosure here, and privacy was a choice.",
+   "removed_roles": [
+    114662
+   ],
+   "retained_entries": [],
+   "questions": {
+    "114765": {
+     "previous_roles": [
+      114654,
+      114655,
+      114662
+     ],
+     "roles": [
+      114654,
+      114655
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": []
+    }
+   },
+   "changed": [
+    114765,
+    114662
+   ]
+  }
+ },
+ "checks": {
+  "103": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "120": {
+   "panes": 8,
+   "questions": 2,
+   "views": 2
+  },
+  "123": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "125": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "128": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "129": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "133": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "143": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "145": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  },
+  "146": {
+   "panes": 8,
+   "questions": 1,
+   "views": 2
+  }
+ }
+}
