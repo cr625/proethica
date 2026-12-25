@@ -1,0 +1,188 @@
+{
+ "batch": 3,
+ "reviewed": 20,
+ "updated": 17,
+ "matches": [],
+ "cases": {
+  "71": {
+   "opinion": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "finding": "B omitted the test equipment failure and failed to consult people with firsthand knowledge. Those omissions matter even without proof of partisan intent.",
+   "classes": [
+    {
+     "id": 107272,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 107273,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 117882,
+     "term": "AdversarialBiasProhibitionConstraint",
+     "previous": "EthicalConstraint",
+     "parent": "EthicalConstraint"
+    }
+   ]
+  },
+  "72": {
+   "opinion": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+   "finding": "Doe learned of the hearing after the client stopped the written report. Loyalty did not excuse silence before the authority.",
+   "classes": [
+    {
+     "id": 100944,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "73": {
+   "opinion": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+   "finding": "A owed the board information about generation, outages, battery costs and the safety consequences of losing reliability.",
+   "classes": [
+    {
+     "id": 115722,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "74": {
+   "opinion": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+   "finding": "The Board distinguished recently published design methods from applicable standards governing approval.",
+   "classes": [
+    {
+     "id": 117910,
+     "term": "NonconformingDocumentSignOffConstraint",
+     "previous": "RegulatoryConstraint",
+     "parent": "RegulatoryConstraint"
+    }
+   ]
+  },
+  "77": {
+   "opinion": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+   "finding": "ENGCO’s brochure would mislead readers about the qualifications of its personnel.",
+   "classes": [
+    {
+     "id": 107453,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "78": {
+   "opinion": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+   "finding": "A’s report to the insurer left the danger unresolved. The Board identified additional people and officials A should contact.",
+   "classes": [
+    {
+     "id": 117921,
+     "term": "CorrectiveActionProportionalityPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "DomainSpecificPrinciple"
+    }
+   ]
+  },
+  "79": {
+   "opinion": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+   "finding": "A had to assess the reports before signing. The Board rejected both the chairman’s proposal and signing inadequate reports.",
+   "classes": [
+    {
+     "id": 108610,
+     "term": "ReviewAdequacyPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 117896,
+     "term": "NonconformingDocumentSignOffConstraint",
+     "previous": "ProceduralConstraint",
+     "parent": "RegulatoryConstraint"
+    }
+   ]
+  },
+  "83": {
+   "opinion": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+   "finding": "The threat to the birds belonged in the report. The relevant duty concerns objective reporting.",
+   "classes": [
+    {
+     "id": 110960,
+     "term": "ObjectivityObligation",
+     "previous": "ReportingObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "84": {
+   "opinion": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+   "finding": "A inspected the structure for a client. The agreement did not excuse withholding safety violations from officials.",
+   "classes": [
+    {
+     "id": 105216,
+     "term": "InspectorEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 105284,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "85": {
+   "opinion": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+   "finding": "A designed the dam, B reviewed the plans for the funding agency and C bid as Hi-Lo’s owner. The Board assessed all three acts separately.",
+   "classes": [
+    {
+     "id": 108896,
+     "term": "DesignEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 108897,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108898,
+     "term": "EngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 108899,
+     "term": "ContractorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108900,
+     "term": "EmployerRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108925,
+     "term": "EthicsReviewBoardRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 108963,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  }
+ }
+}
