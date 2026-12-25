@@ -1,0 +1,550 @@
+{
+ "102": {
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "source_lines": [
+   5,
+   9,
+   13,
+   17,
+   21
+  ],
+  "ontology_sha256": "0598ec943ef3289bd84862182b0658122d3a6f06aca5ca6375ee16a659ed604f",
+  "published_components": 38,
+  "published_class_rows": 18,
+  "unselected_graph_rows": [
+   100003,
+   100006,
+   100011,
+   100013,
+   100036,
+   100042
+  ],
+  "linked_beyond_type": [
+   100042
+  ],
+  "finding": "The engineers had an advantage. The Board found no proof that they used it unfairly.",
+  "review": "The majority found a violation of the spirit of the Canons. Nicholson dissented. The motion to refer a new rule to the committee received a second. The opinion records no vote. Policy 52 concerns new employment. Rule 52 concerns the use of facilities.",
+  "links": "The World Bank financed part of the project. The U.S. agency employed the engineers. The foreign agency invited proposals. The engineers negotiated with a consulting firm and later contracted with the foreign government.",
+  "follow_up": {
+   "99996": "The World Bank financed part of the project. Retain the organizational role unless a shared financing role becomes available."
+  },
+  "notes": [],
+  "applied": "Removed the unsupported direct client relationship between the consulting firm and the foreign agency. Retained the professional collaboration and the contract with the engineers. Corrected the summaries of the firm and the engineers and distinguished the proposed rule from the existing restriction.",
+  "changed_rows": [
+   99985,
+   99987,
+   99991,
+   99993,
+   100000,
+   100001,
+   100002,
+   100004,
+   100012,
+   100014,
+   100015,
+   100021,
+   100022,
+   100032
+  ],
+  "verified": {
+   "version": 25,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 47
+  }
+ },
+ "103": {
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "source_lines": [
+   5,
+   7,
+   11,
+   25,
+   27,
+   29,
+   31,
+   33,
+   37
+  ],
+  "ontology_sha256": "5a63a5c4e665314b488bb309a8aa0c06dc3ae3a37d1ee186a658bd3df16337ea",
+  "published_components": 33,
+  "published_class_rows": 16,
+  "unselected_graph_rows": [
+   94623,
+   94654
+  ],
+  "linked_beyond_type": [],
+  "finding": "The same city could pay for advice and design. The prospect of a design fee called for particular care.",
+  "review": "The city retained the engineer as a consultant. The Board treated independent review as a right the city waived. It found no basis for suspecting biased advice. Rule 13 still required the engineer to warn the city if he thought the project would fail.",
+  "links": "Both capacities concern one client. Case 62-7 involved two clients with potentially opposing interests. The opinion gives no example of the engineer approving his own plans.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Corrected the shared class reference for the dual role. Distinguished the engineer's usual duties from a possible design commission and the Board's interpretation of the waiver.",
+  "changed_rows": [
+   94613,
+   94614,
+   94615,
+   94619,
+   94620,
+   94624,
+   94625,
+   94629,
+   94632,
+   94634,
+   94641,
+   94646,
+   94648
+  ],
+  "verified": {
+   "version": 35,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 45
+  }
+ },
+ "104": {
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "source_lines": [
+   5,
+   9,
+   13,
+   17
+  ],
+  "ontology_sha256": "5f00e3e0f1e2c20016278a599844ec4d180d2104f8953d0ba9e7050565da8f96",
+  "published_components": 28,
+  "published_class_rows": 18,
+  "unselected_graph_rows": [],
+  "linked_beyond_type": [],
+  "finding": "The Board allowed a qualified principal to advise a municipality and provide additional services through the firm when the municipality was a client.",
+  "review": "The Board left legislative intent open. It distinguished appointment as municipal engineer from employment under municipal direction. An editorial note identifies Section 8(b) as a former provision.",
+  "links": "The municipality obtained advice and could accept or reject it. The same principal could provide project services through the firm. The opinion describes usual practice in small communities.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Corrected the municipality and consultant descriptions, identified the statutory requirement and the question of legislative intent, and distinguished typical duties from a particular project.",
+  "changed_rows": [
+   102018,
+   102019,
+   102020,
+   102021,
+   102024,
+   102025,
+   102026,
+   102032,
+   102034,
+   102036,
+   102038,
+   102039,
+   102040,
+   102041,
+   102042,
+   102043,
+   102044,
+   102054,
+   102056
+  ],
+  "verified": {
+   "version": 22,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 37
+  }
+ },
+ "105": {
+  "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+  "source_lines": [
+   5,
+   9,
+   87,
+   91,
+   93,
+   95,
+   97,
+   99,
+   103
+  ],
+  "ontology_sha256": "ef5db1bf9c5df2a91716c9b246298a953c5e654b122e2d34386556bdd00536ae",
+  "published_components": 40,
+  "published_class_rows": 28,
+  "unselected_graph_rows": [
+   112217,
+   112253
+  ],
+  "linked_beyond_type": [],
+  "finding": "A had to report the assessment of B's work. The Board found the later offer and agreement to take over the design unethical.",
+  "review": "The Board inferred A's standing in the firm. Neither compliance with procurement law nor additional disclosure would resolve the conflict. The facts end with the agreement. They identify no completed design by A or review of A's own work.",
+  "links": "The town relied on A's judgment. The opinion identifies no decision maker for B's termination. In 01-11 the Board excluded review of the firm's own work. A faced precisely that risk.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Clarified the prospective design role, the direction of reliance and the risk of self-review. Removed the claim in A's profile that the offer established design competence.",
+  "changed_rows": [
+   112194,
+   112195,
+   112196,
+   112198,
+   112201,
+   112204,
+   112215,
+   112218,
+   112222,
+   112235,
+   112241,
+   112246,
+   112247,
+   112248,
+   112250,
+   117989,
+   117990
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 2,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 66
+  }
+ },
+ "106": {
+  "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+  "source_lines": [
+   5,
+   9,
+   49,
+   51,
+   53,
+   55,
+   57,
+   61
+  ],
+  "ontology_sha256": "bd6c537f4b78a8796cda064e49d552fbead963903a81d5e1c7524c885dacab62",
+  "published_components": 32,
+  "published_class_rows": 22,
+  "unselected_graph_rows": [
+   113073,
+   113103,
+   113108
+  ],
+  "linked_beyond_type": [
+   113108
+  ],
+  "finding": "A could accept employment with Y if she protected X's information and explained that duty to Y before accepting.",
+  "review": "X sought regulatory approval. The agency employed A. The facts establish access to designs and a change of employer. They do not establish disclosure, prior notice or a particular assignment for Y. The earlier case about continuing loyalty left its duration open.",
+  "links": "X submitted designs for approval. Y competed with X and hired A. The obligation arose through the agency that received X's information. The Board distinguished access to information from a general bar on changing jobs.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Removed the implication that X commissioned engineering work or that A had a proven conflict. Corrected the role of Y and the question of duty duration. Removed the stale reference to specialized knowledge from A's profile.",
+  "changed_rows": [
+   113053,
+   113054,
+   113055,
+   113059,
+   113064,
+   113071,
+   113072,
+   113076,
+   113077,
+   113079,
+   113092,
+   113102,
+   117994
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 54
+  }
+ },
+ "107": {
+  "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+  "source_lines": [
+   5,
+   9,
+   15,
+   33,
+   59,
+   69,
+   71,
+   73,
+   77
+  ],
+  "ontology_sha256": "5f3cd0ff6f36f7c8f532b26374cde3d6ec8f75e2bbf96ccaa755391177613ea1",
+  "published_components": 32,
+  "published_class_rows": 23,
+  "unselected_graph_rows": [
+   113673,
+   113684,
+   113707
+  ],
+  "linked_beyond_type": [],
+  "finding": "A discovered an error that changed the report's conclusions while settlement talks were open. The Board required immediate notice to Attorney X.",
+  "review": "The opinion identifies a forensic investigation and report. It gives no account of testimony by A, actual notice to X or a settlement. The pile tests and the selective use of evidence belong to case 95-5.",
+  "links": "X hired A. The injured person was X's client. The defendant's attorney negotiated with X. The Board directed A to notify X. The discovery follows delivery of the report, independently of when the engagement ended.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Retained the forensic assignment in A's description without assuming that X commissioned testimony. Corrected the class links for negotiation, judgment, integrity and accountability. Removed the classification that presumed an undisclosed assumption.",
+  "changed_rows": [
+   113654,
+   113656,
+   113658,
+   113662,
+   113663,
+   113665,
+   113672,
+   113674,
+   113680,
+   113681,
+   113682,
+   113684,
+   113688,
+   113689,
+   113690,
+   113691,
+   113692,
+   113693,
+   113700,
+   113706,
+   118005
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 1,
+   "role_warnings": 0,
+   "decision_argument_links": 1,
+   "class_links": 53
+  }
+ },
+ "108": {
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "source_lines": [
+   5,
+   9,
+   15,
+   25,
+   27,
+   29,
+   31,
+   33,
+   35,
+   39
+  ],
+  "ontology_sha256": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb",
+  "published_components": 28,
+  "published_class_rows": 19,
+  "unselected_graph_rows": [
+   106766,
+   106792,
+   106797,
+   106799
+  ],
+  "linked_beyond_type": [
+   106797,
+   106799
+  ],
+  "finding": "The Board rejected a blanket indemnification clause and called for an assessment of each project.",
+  "review": "The reference list gives a credit rule. The Board applied the historical version of III.9 quoted in its discussion. Ordinary negligence, gross negligence and the availability of other protection have different consequences under that text.",
+  "links": "The decision depends on availability and affordability. The opinion gives no price for A, no purchase and no finding that lack of insurance alone breached the Code. The directors adopted the amendment after 86-4.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Distinguished responsibility for the work from the conditional duty to obtain protection. Corrected the civil engineering and disciplinary competence links and the description of the client's contractual undertaking.",
+  "changed_rows": [
+   106751,
+   106752,
+   106755,
+   106772,
+   106774,
+   106775,
+   106782,
+   106786,
+   106787,
+   106790,
+   106791
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 40
+  }
+ },
+ "109": {
+  "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+  "source_lines": [
+   5,
+   9,
+   39,
+   41,
+   43,
+   45,
+   49,
+   51,
+   53,
+   55,
+   59
+  ],
+  "ontology_sha256": "e2f806e74f75603e603b6f8bdb0eefc9ff21e2b1e2e956ab831141e33d025401",
+  "published_components": 28,
+  "published_class_rows": 21,
+  "unselected_graph_rows": [
+   108775,
+   108806,
+   108811
+  ],
+  "linked_beyond_type": [
+   108811
+  ],
+  "finding": "The Board gave two independent reasons to decline certification. A lacked the relevant expertise and could not verify the requested guarantee.",
+  "review": "The training programs existed. A lacked funding to attend them. Even with the necessary expertise, the Board concluded that A could not perform the exhaustive inspection needed to certify compliance. The Board identified a safety risk without finding a defect in the facility.",
+  "links": "The official requested certification. The facts establish neither coercion nor A's response. The Army requirements and the rules of state licensing boards have different sources.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Separated the gap in expertise from the lack of information needed to guarantee compliance. Distinguished the availability of training from the lack of funding and linked civil engineering competence separately from self-assessment.",
+  "changed_rows": [
+   108763,
+   108764,
+   108768,
+   108769,
+   108770,
+   108772,
+   108783,
+   108784,
+   108786,
+   108792,
+   118020,
+   118021
+  ],
+  "verified": {
+   "version": 16,
+   "board_conclusions": 1,
+   "reader_arguments": 2,
+   "role_warnings": 0,
+   "decision_argument_links": 2,
+   "class_links": 54
+  }
+ },
+ "110": {
+  "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+  "source_lines": [
+   5,
+   9,
+   57,
+   59,
+   67,
+   69,
+   71,
+   75
+  ],
+  "ontology_sha256": "f5f297b50e64cbd38b68f8c7e4220f11e654007bfc08ca20425a41c1d1556f1e",
+  "published_components": 31,
+  "published_class_rows": 19,
+  "unselected_graph_rows": [
+   107072,
+   107095
+  ],
+  "linked_beyond_type": [],
+  "finding": "A had reasonable grounds to question B's qualifications. The Board found that B could not ethically undertake the footing design under these circumstances.",
+  "review": "A could not verify later training in foundation design. B's entire assignment appeared to be the disputed work. The Board questioned the feasibility of delegating all of it. A reported concerns to the contractor. The opinion describes no response by B.",
+  "links": "Distinguish A's assessment of B from self-assessment. Raising concerns with B, recommending B's withdrawal, notifying authorities and A's own withdrawal depend on different conditions.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Replaced classifications for selective reporting, self-assessment and referral of one's own work. Linked A's uncertainty to the information available and the further duties to the conditions the Board specified.",
+  "changed_rows": [
+   107050,
+   107051,
+   107052,
+   107056,
+   107057,
+   107058,
+   107059,
+   107060,
+   107061,
+   107068,
+   107078,
+   107087,
+   107089,
+   107091,
+   107092,
+   107093,
+   107094,
+   118001,
+   118002
+  ],
+  "verified": {
+   "version": 18,
+   "board_conclusions": 2,
+   "reader_arguments": 4,
+   "role_warnings": 0,
+   "decision_argument_links": 4,
+   "class_links": 46
+  }
+ },
+ "111": {
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "source_lines": [
+   5,
+   9,
+   23,
+   57,
+   61,
+   89,
+   91,
+   93,
+   95,
+   99
+  ],
+  "ontology_sha256": "e0a306dec7af41ce5143370b7623d2b98ca7585cdba5811da3aff08f8861896d",
+  "published_components": 42,
+  "published_class_rows": 19,
+  "unselected_graph_rows": [
+   112762
+  ],
+  "linked_beyond_type": [],
+  "finding": "A had to investigate the apparent reversal. If someone tried to misrepresent the findings, A had to seek immediate correction through the appropriate authorities.",
+  "review": "B asked A to change the reports. A refused. B sent the reports to the insurer. The owners reported denied claims. Neither the identity nor the motive of anyone who might have changed the findings is established.",
+  "links": "The seal concerns responsibility for the report. The owners' account prompts inquiry. The duty to seek correction through authorities depends on an effort to misrepresent the findings. Both existing duty records support the arguments.",
+  "follow_up": {},
+  "notes": [],
+  "applied": "Published the existing inquiry and conditional reporting duties in the working records. Retained their links to the decisions and arguments. Removed classifications that assumed an alteration or attributed it to a person without supporting evidence.",
+  "changed_rows": [
+   112748,
+   112749,
+   112750,
+   112751,
+   112752,
+   112753,
+   112754,
+   112755,
+   112761,
+   112768,
+   112769,
+   112772,
+   112776,
+   112778,
+   112789,
+   112792,
+   112793,
+   112794,
+   112801,
+   118016
+  ],
+  "verified": {
+   "version": 20,
+   "board_conclusions": 1,
+   "reader_arguments": 3,
+   "role_warnings": 0,
+   "decision_argument_links": 3,
+   "class_links": 45
+  }
+ }
+}

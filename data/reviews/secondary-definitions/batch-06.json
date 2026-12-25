@@ -1,0 +1,367 @@
+{
+ "102": {
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "assessment": "The engineers had an advantage. The Board found no proof that they used it unfairly. The majority found a violation of the spirit of the Canons. Nicholson dissented. The motion to refer a new rule to the committee received a second. The opinion records no vote. Policy 52 concerns new employment. Rule 52 concerns the use of facilities.",
+  "classes": []
+ },
+ "103": {
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "assessment": "The same city could pay for advice and design. The prospect of a design fee called for particular care. The city retained the engineer as a consultant. The Board treated independent review as a right the city waived. It found no basis for suspecting biased advice. Rule 13 still required the engineer to warn the city if he thought the project would fail.",
+  "classes": [
+   {
+    "record": 94646,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to give impartial advice. The engineer had to evaluate a project independently of any fee he might receive for its design."
+   },
+   {
+    "record": 94648,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "bc7a5072c2e7cc67a89f27210b852fe8b1f70a2cefd9b004852d3575c4e24cb4",
+    "heading": "ConflictOfInterestAvoidanceConstraint",
+    "definition": "A restriction on actions that divide a professional's loyalties. Both engagements involved the city. The engineer still had to guard against the influence of a prospective fee."
+   }
+  ]
+ },
+ "104": {
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "assessment": "The Board allowed a qualified principal to advise a municipality and provide additional services through the firm when the municipality was a client. The Board left legislative intent open. It distinguished appointment as municipal engineer from employment under municipal direction. An editorial note identifies Section 8(b) as a former provision.",
+  "classes": [
+   {
+    "record": 102020,
+    "source_cases": [
+     103
+    ],
+    "removed_sha256": "6044a78e262b94547105f3836e9f29960d3d81f14e3d86ae6023f2cc14964aac",
+    "heading": "DualCapacityState",
+    "definition": "Two professional functions for one client. A principal could advise the municipality and also participate in the firm's work on capital improvements."
+   },
+   {
+    "record": 102026,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "59d81322cae5850f71c0be963b95129d38a101996e3dbd77810502ce8271f785",
+    "previous_heading": "OrganizationEntity",
+    "heading": "MunicipalityRole",
+    "definition": "A local government responsible for arranging municipal services. Many smaller communities retained consulting firms because they could not afford full-time staff."
+   },
+   {
+    "record": 102044,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "heading": "StakeholderEngagementCapability",
+    "definition": "The ability to work with people affected by engineering decisions. Municipal engineers typically handled complaints about drainage, roads and similar problems."
+   },
+   {
+    "record": 102056,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "bc7a5072c2e7cc67a89f27210b852fe8b1f70a2cefd9b004852d3575c4e24cb4",
+    "heading": "ConflictOfInterestAvoidanceConstraint",
+    "definition": "A restriction on participation in public decisions about one's private services. The Board applied former Section 8(b) by distinguishing a municipal employee from a consultant who advised a client."
+   }
+  ]
+ },
+ "105": {
+  "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+  "assessment": "A had to report the assessment of B's work. The Board found the later offer and agreement to take over the design unethical. The Board inferred A's standing in the firm. Neither compliance with procurement law nor additional disclosure would resolve the conflict. The facts end with the agreement. They identify no completed design by A or review of A's own work.",
+  "classes": [
+   {
+    "record": 112201,
+    "source_cases": [
+     103
+    ],
+    "removed_sha256": "6044a78e262b94547105f3836e9f29960d3d81f14e3d86ae6023f2cc14964aac",
+    "heading": "DualCapacityState",
+    "definition": "Two professional capacities involving one client. A advised Smithtown as town engineer and also offered the services of a private practice."
+   },
+   {
+    "record": 112218,
+    "source_cases": [
+     91
+    ],
+    "removed_sha256": "89e7b6562388e102ce2c3856c98f21798a9d71322628db8993a7a40f15a3fb94",
+    "heading": "CompetitiveDisadvantageState",
+    "definition": "A disadvantage in competing for work. The Board observed that advisers to public bodies may lose opportunities to compete for projects."
+   },
+   {
+    "record": 112222,
+    "source_cases": [
+     169
+    ],
+    "removed_sha256": "51d4012e8af99ef02c0d48cab69ded00dc647ec023ffda79979253c90dd08c4d",
+    "heading": "AbsentInjuriousIntentState",
+    "definition": "An assessment of the evidence about intent. The Board found no indication that A tried to harm B's reputation maliciously or falsely."
+   },
+   {
+    "record": 112235,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to assess work impartially. A had to compare B's preliminary design with the contract requirements and report the assessment accurately."
+   },
+   {
+    "record": 112250,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "071593acaec99d0adedde83fd9cae047f86deb38881b0d46fc1c553dade1b3ac",
+    "heading": "RestrainedCriticismCapability",
+    "definition": "The ability to assess another engineer's work fairly. A could report the deficiencies without making a malicious or false attack on B."
+   }
+  ]
+ },
+ "106": {
+  "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+  "assessment": "A could accept employment with Y if she protected X's information and explained that duty to Y before accepting. X sought regulatory approval. The agency employed A. The facts establish access to designs and a change of employer. They do not establish disclosure, prior notice or a particular assignment for Y. The earlier case about continuing loyalty left its duration open.",
+  "classes": [
+   {
+    "record": 113072,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "0df9faac4d55fb35ebb052bd283c023807b555bfdb159581068fa4bf2daa514e",
+    "previous_heading": "StakeholderRole",
+    "heading": "CompetitorRole",
+    "definition": "An organization competing with another in the same market. Y competed directly with X and hired A after she left the agency."
+   },
+   {
+    "record": 113076,
+    "source_cases": [
+     84
+    ],
+    "removed_sha256": "29d7239e2645c59a151b22ad2541d40a4e525e96378884aa5fbe3b5e1ca5628f",
+    "heading": "DutyDurationUncertaintyState",
+    "previous_match": "http://proethica.org/ontology/intermediate#CodeInterpretationAmbiguityState",
+    "definition": "Uncertainty about how long a duty continues. In discussing case 85-4 the Board left the duration of trust and loyalty open. Here it required A to protect X's information after leaving the agency."
+   }
+  ]
+ },
+ "107": {
+  "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+  "assessment": "A discovered an error that changed the report's conclusions while settlement talks were open. The Board required immediate notice to Attorney X. The opinion identifies a forensic investigation and report. It gives no account of testimony by A, actual notice to X or a settlement. The pile tests and the selective use of evidence belong to case 95-5.",
+  "classes": [
+   {
+    "record": 113662,
+    "source_cases": [
+     9
+    ],
+    "removed_sha256": "b9ef2a0273762e0f6afd95b4f3534d55140feeff2da2b82a42eeeca4d0fa4393",
+    "heading": "PostEngagementDiscoveryState",
+    "definition": "Discovery of material information after delivering work. A learned after submitting the report that accurate data would change the conclusions."
+   },
+   {
+    "record": 113663,
+    "source_cases": [
+     134
+    ],
+    "removed_sha256": "4b7f8e03b9b8e12fbfddc1b6ec64bb673e4973f8ae9b4bf5f1c76fbdd0346aa0",
+    "previous_heading": "TemporalContextState",
+    "heading": "PendingNegotiationState",
+    "definition": "Negotiations that have yet to conclude. X and the defendant's attorney were discussing settlement when A discovered the error."
+   },
+   {
+    "record": 113665,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "eb1953c2c2e5475e712c50ea56621979f80d9c88757a6d0244f44014f0a08dd4",
+    "heading": "IncompleteSubmissionState",
+    "definition": "A deficiency in work already submitted. A discovered that the report relied on inaccurate data and that better data would change the conclusions."
+   },
+   {
+    "record": 113682,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to report objectively and truthfully. The Board expected A to disclose the error and its effect on the conclusions."
+   }
+  ]
+ },
+ "108": {
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "assessment": "The Board rejected a blanket indemnification clause and called for an assessment of each project. The reference list gives a credit rule. The Board applied the historical version of III.9 quoted in its discussion. Ordinary negligence, gross negligence and the availability of other protection have different consequences under that text.",
+  "classes": [
+   {
+    "record": 106755,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "heading": "ContractualRequirementState",
+    "definition": "A requirement in an agreement. A's clause placed the cost of damages and legal expenses from his negligence on the client."
+   },
+   {
+    "record": 106775,
+    "source_cases": [
+     131
+    ],
+    "removed_sha256": "42ba0d0e5460ff4c8e685e572b8a0c0945aede2cbfa5d28adae9d592707c7aae",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DisciplinaryCompetenceCapability",
+    "definition": "The ability to provide services in a field of engineering. A provided pollution services as a civil engineer."
+   }
+  ]
+ },
+ "109": {
+  "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+  "assessment": "The Board gave two independent reasons to decline certification. A lacked the relevant expertise and could not verify the requested guarantee. The training programs existed. A lacked funding to attend them. Even with the necessary expertise, the Board concluded that A could not perform the exhaustive inspection needed to certify compliance. The Board identified a safety risk without finding a defect in the facility.",
+  "classes": [
+   {
+    "record": 108764,
+    "source_cases": [
+     167
+    ],
+    "removed_sha256": "41788b877c7460307b7b937bd893438ba25c16d6650f6f789f55708766497d10",
+    "previous_heading": "GovernmentOfficialRole",
+    "heading": "GovernmentRole",
+    "definition": "An official acting for a government body. An Army official asked A to certify compliance with specialized regulations."
+   },
+   {
+    "record": 108769,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState",
+    "definition": "A requirement imposed by regulation. The official asked A to verify compliance with detailed Army requirements for storage rooms and racks."
+   },
+   {
+    "record": 108770,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "e80c52f364f8228218c06a3813930d61b60338af17d49e50297cac26d142a792",
+    "heading": "PendingEngagementState",
+    "definition": "A request for professional services awaiting a response. The facts give the official's request and leave A's response open."
+   },
+   {
+    "record": 108784,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "a13efb996cf8c7dc8238f30e13b0abf5de41f28df81848081c8f5bafc4736cb9",
+    "heading": "EvolvingStandardState",
+    "definition": "A change in professional requirements. The Board encouraged state licensing boards that were beginning to prohibit such certifications."
+   },
+   {
+    "record": 108792,
+    "source_cases": [
+     131
+    ],
+    "removed_sha256": "42ba0d0e5460ff4c8e685e572b8a0c0945aede2cbfa5d28adae9d592707c7aae",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DisciplinaryCompetenceCapability",
+    "definition": "The ability to work in a particular field. A had expertise in civil engineering. The certification required additional knowledge of specialized regulations."
+   },
+   {
+    "record": 118020,
+    "source_cases": [
+     74
+    ],
+    "removed_sha256": "e7e0efa1361eb00766688356bc4df8a068f668f61f28eefadc9c4d741248cb23",
+    "heading": "UnduePressureInfluenceConstraint",
+    "definition": "A restriction on allowing employer or client pressure to override the limits of professional competence. The facts describe a request without indicating coercion."
+   }
+  ]
+ },
+ "110": {
+  "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+  "assessment": "A had reasonable grounds to question B's qualifications. The Board found that B could not ethically undertake the footing design under these circumstances. A could not verify later training in foundation design. B's entire assignment appeared to be the disputed work. The Board questioned the feasibility of delegating all of it. A reported concerns to the contractor. The opinion describes no response by B.",
+  "classes": [
+   {
+    "record": 107068,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState",
+    "definition": "A limit on the work a person undertakes. The Board understood B's assignment to consist entirely of designing the footings."
+   }
+  ]
+ },
+ "111": {
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "assessment": "A had to investigate the apparent reversal. If someone tried to misrepresent the findings, A had to seek immediate correction through the appropriate authorities. B asked A to change the reports. A refused. B sent the reports to the insurer. The owners reported denied claims. Neither the identity nor the motive of anyone who might have changed the findings is established.",
+  "classes": [
+   {
+    "record": 112748,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "7011c63d70814f13a70d069b125cd725db830bca559a9f7a10e5c29213a5aa8c",
+    "previous_heading": "SupervisoryDirectionState",
+    "heading": "DirectiveState",
+    "definition": "A request from a person in authority. B asked A to change the cause of damage in some reports. B was a principal of XYZ and was not a professional engineer."
+   },
+   {
+    "record": 112749,
+    "source_cases": [
+     137
+    ],
+    "removed_sha256": "3ec638b4d4d6b67dc97e8dbce4259a2f986f9e1df6a59443a5d0628fbe2db9e2",
+    "heading": "MaterialFactKnowledgeState",
+    "definition": "Knowledge relevant to a decision. A found no factual or technical basis for changing the findings and refused B's request."
+   },
+   {
+    "record": 112750,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "cbc516e72c00e3767de94a6a5a6a3cc05fdf6385d64ee43ae59e5d458cbe2dfe",
+    "heading": "SealAuthorityState",
+    "definition": "The professional responsibility signified by a signature and seal. A prepared, signed and sealed the reports."
+   },
+   {
+    "record": 112752,
+    "source_cases": [
+     92
+    ],
+    "removed_sha256": "db0ac56d897d74a5a33c838e9e811d58928644ca43fa061f2db5e4d1b344046e",
+    "retired": "DualCapacityState",
+    "retained_individual": 112759
+   },
+   {
+    "record": 112753,
+    "source_cases": [
+     134
+    ],
+    "removed_sha256": "a205b6a8f45d7546b7a3a86459ddfa9ff1b89acfab6c154a63e8762cc0387541",
+    "previous_heading": "PublicSafetyRiskState",
+    "heading": "MaterialHarmRiskState",
+    "definition": "Exposure to material loss. The owners said the insurer denied their claims because reports bearing A's seal attributed the damage to a pre-existing condition."
+   },
+   {
+    "record": 112754,
+    "source_cases": [
+     9
+    ],
+    "removed_sha256": "b9ef2a0273762e0f6afd95b4f3534d55140feeff2da2b82a42eeeca4d0fa4393",
+    "heading": "PostEngagementDiscoveryState",
+    "definition": "Discovery of material information after work has been delivered. The owners described conclusions that contradicted A's findings after B sent the reports to the insurer."
+   },
+   {
+    "record": 112772,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "A duty to report objectively and truthfully. A refused to change the findings because the requested change lacked a factual or technical basis."
+   }
+  ]
+ }
+}
