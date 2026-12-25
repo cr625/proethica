@@ -1,0 +1,549 @@
+{
+ "6": {
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "assessment": "The two later Z contracts bypassed procurement requirements. The City Engineer’s refusal to act is a distinct state. Neither concerns climate resilience.",
+  "classes": [
+   {
+    "record": 93089,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState"
+   },
+   {
+    "record": 93109,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "CorrectiveActionRefusalState",
+    "linked_class": "RegulatoryViolationState"
+   }
+  ]
+ },
+ "7": {
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "assessment": "Local safety requirements applied to the features missing from the plans. The opinion addresses A’s review before sealing them.",
+  "classes": [
+   {
+    "record": 93281,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState"
+   }
+  ]
+ },
+ "9": {
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "assessment": "T identified the constrained access. The Board found no design error. It distinguished alternative reviews and truthful testimony from acknowledging an error.",
+  "classes": [
+   {
+    "record": 96121,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState"
+   },
+   {
+    "record": 96154,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "fddcf7dffac7d44566811a049964a2f012e43e2ebdb8b485416a58fdf9becfab",
+    "retired": "StandardOfCareComplianceState",
+    "retained_individual": 96158
+   },
+   {
+    "record": 96155,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "previous_heading": "AlternativeApproachAvailabilityState",
+    "heading": "AlternativeAvailabilityState"
+   },
+   {
+    "record": 96168,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation"
+   },
+   {
+    "record": 96196,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "b7f6202d524bde3c0059267941f765da52320ad8cebbe61caa9174b29e066966",
+    "heading": "ProfessionalAccountabilityObligation"
+   }
+  ]
+ },
+ "10": {
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "assessment": "The Board allowed D to change employers. It distinguished procurement matters from other work for the City and made the advice depend on the assignment.",
+  "classes": [
+   {
+    "record": 93958,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "9c9009245ff3505187cfeb403bb8c00e7e4b847202a77ddd0058463e5ba5c9ed",
+    "heading": "ComplianceObligation",
+    "linked_class": "RegulatoryComplianceObligation"
+   }
+  ]
+ },
+ "11": {
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "assessment": "The City limited peak flow. IBM’s analysis called for a check by BWJ before a conclusion about error. J’s administrative review differed from R’s design responsibility.",
+  "classes": [
+   {
+    "record": 117573,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState"
+   },
+   {
+    "record": 117575,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState",
+    "definition": "A condition in which a requirement has been violated. Flood damage and IBM’s modeling suggested that the subdivision exceeded City C’s peak flow limit. The Board advised R and BWJ to check IBM’s analysis to confirm whether the design contained an error."
+   },
+   {
+    "record": 117576,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "ff9a2ba95f3832f14962db25795fd5b4e0d33941bf3e7a9081edb13261c51217",
+    "heading": "InadequateInfrastructureCapacityState"
+   },
+   {
+    "record": 117577,
+    "source_cases": [
+     18
+    ],
+    "removed_sha256": "318468fb7f9cc27361a7bfe0f9ff692c11f4d746223dd0fc3c1c23da1a0a54cd",
+    "heading": "RegulatoryApprovalState"
+   },
+   {
+    "record": 117578,
+    "source_cases": [
+     88
+    ],
+    "removed_sha256": "0c7d14fafc2f579b7fc351b5f70e08055e0a976f68a9fb6009563fdd5cc321f2",
+    "heading": "ActiveEngagementState"
+   },
+   {
+    "record": 117598,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "b364bb7dbb9fee864115e76504f861cdd3d0802be35f7a0eb743a7a33c92dcdd",
+    "previous_heading": "ConflictOfInterestAbsenceState",
+    "heading": "AbsentConflictOfInterestState",
+    "definition": "A finding that earlier employment does not compromise an engineer’s judgment. The Board assumed that J had left BWJ at least a year before the subdivision work went under contract. Its finding depends on that assumption."
+   },
+   {
+    "record": 117605,
+    "source_cases": [
+     88
+    ],
+    "removed_sha256": "c4b24c9928c9ebe50d0dea33b3bd056c25850b4ccacdd0e7fba2429b789c7ec3",
+    "previous_heading": "ComplianceObligation",
+    "heading": "DesignStandardComplianceObligation"
+   },
+   {
+    "record": 117607,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "b89bd4b8da8fd1edbcf5e5a1c07774553056368819e3fd3faa6e3574f614cd48",
+    "previous_heading": "DelegatedWorkReviewObligation",
+    "heading": "DutyPerformanceObligation"
+   },
+   {
+    "record": 117615,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "definition": "The ability to model and evaluate stormwater runoff. Firm IBM compared flows for the 25-year storm and examined the capacity of a driveway culvert and changes to the site."
+   },
+   {
+    "record": 117631,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "heading": "StakeholderEngagementCapability"
+   },
+   {
+    "record": 117826,
+    "source_cases": [
+     113
+    ],
+    "removed_sha256": "4b184117dce9891ec3d7c5b41a04177cc33ab469e4552cedaa3ee0200e3882a6",
+    "heading": "DesignParameterLimitConstraint"
+   }
+  ]
+ },
+ "12": {
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "assessment": "B assured the County and lobbied the Commission. The opinion does not establish reliance, a vote or layoffs. The majority and dissent disagreed about competence for this assignment.",
+  "classes": [
+   {
+    "record": 117385,
+    "source_cases": [
+     112
+    ],
+    "removed_sha256": "eaf50bb20e34d79b33f2c966e5f8f295c757766d995e6bc686789ec45bee4d26",
+    "heading": "GovernmentalDecisionMakerRole",
+    "definition": "A governmental body that receives representations about public decisions. Engineer B lobbied the County Commission. The opinion attributes the award to County A."
+   },
+   {
+    "record": 117392,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "2f55512703b56de9abd06087ec5fc9b3d4c87da1325031c3830112306c635119",
+    "heading": "ResourceCapacityShortageState"
+   },
+   {
+    "record": 117393,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryPolicyState",
+    "previous_match": "http://proethica.org/ontology/intermediate#RegulatoryRequirementState",
+    "definition": "A public agency’s policy governing its decisions. County A favored local design services whenever possible and advertised the work locally."
+   },
+   {
+    "record": 117394,
+    "source_cases": [
+     171
+    ],
+    "removed_sha256": "ace508931d05bf9bc9635be82e02dff5e1873232aa02ab206955deba3a5cfd9e",
+    "heading": "WorkShortageState"
+   },
+   {
+    "record": 117396,
+    "source_cases": [
+     130
+    ],
+    "removed_sha256": "e010cac1b6bb6c5d574bec79ec77c67a4a9b01ff4465198ec295f5249e1bfdbf",
+    "retired": "MisrepresentationState",
+    "retained_individual": 117402
+   },
+   {
+    "record": 117406,
+    "source_cases": [
+     84
+    ],
+    "removed_sha256": "29d7239e2645c59a151b22ad2541d40a4e525e96378884aa5fbe3b5e1ca5628f",
+    "previous_heading": "RegulatoryAmbiguityState",
+    "heading": "CodeInterpretationAmbiguityState"
+   },
+   {
+    "record": 117426,
+    "source_cases": [
+     131
+    ],
+    "removed_sha256": "42ba0d0e5460ff4c8e685e572b8a0c0945aede2cbfa5d28adae9d592707c7aae",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DisciplinaryCompetenceCapability",
+    "definition": "The ability to perform engineering work in a field of training and experience. B’s experience was in water and wastewater engineering. The majority questioned whether that experience qualified B for rural roadway design."
+   }
+  ]
+ },
+ "13": {
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "assessment": "Wasser cited a study and objected to traditional irrigation. The Board allowed Jaylani to accept, allowed Wasser to refuse and encouraged alternatives. Job loss remained a risk.",
+  "classes": [
+   {
+    "record": 117190,
+    "source_cases": [
+     88
+    ],
+    "removed_sha256": "0c7d14fafc2f579b7fc351b5f70e08055e0a976f68a9fb6009563fdd5cc321f2",
+    "heading": "ActiveEngagementState"
+   },
+   {
+    "record": 117191,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "heading": "ContractualRequirementState"
+   },
+   {
+    "record": 117192,
+    "source_cases": [
+     83
+    ],
+    "removed_sha256": "160d06413812c1115c54ea7c9f729d64e12d6b4bf4ac42c9386b0d722ff790b9",
+    "heading": "EnvironmentalRiskState",
+    "definition": "A risk of harm to the environment. Wasser cited a study indicating that the proposed irrigation would lower the water table and argued that it would waste fresh water."
+   },
+   {
+    "record": 117194,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "7011c63d70814f13a70d069b125cd725db830bca559a9f7a10e5c29213a5aa8c",
+    "heading": "DirectiveState"
+   },
+   {
+    "record": 117208,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "83b9343af674c578e12ef2dc3d4a15f5acc4d789deb01fb5cb836d1aabc4ca8b",
+    "heading": "LegalPermissibilityState"
+   },
+   {
+    "record": 117209,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "eeb4b6784b2836abb9c5acb239cd6c387d3915869c01be23e2714c52ccc0e2b2",
+    "heading": "EmploymentJeopardyState"
+   },
+   {
+    "record": 117211,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "19b38bcd61cae5b294958ac642f86a4cb631a2bf829da6f43ef5cbc8b3c42ade",
+    "heading": "EthicalAlternativeAvailabilityState"
+   },
+   {
+    "record": 117212,
+    "source_cases": [
+     139
+    ],
+    "removed_sha256": "6da1d96729027c253a19b38be108cc63939bbea2a8d9cb71131992f671ff04d5",
+    "heading": "EthicalObligationAbsenceState"
+   },
+   {
+    "record": 117213,
+    "source_cases": [
+     158
+    ],
+    "removed_sha256": "f180949fea2b258701e8dab0eedd988f35d2692468223e2ac19bdd06c734b462",
+    "heading": "AdjudicativeAuthorityLimitationState"
+   },
+   {
+    "record": 117231,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "heading": "DesignCapability",
+    "definition": "The ability to develop engineering designs and details. Jaylani assigned Wasser to sketch details of the proposed irrigation system."
+   },
+   {
+    "record": 117248,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "c1c8dde1007dce66b8667eb155127fc89875867224edede791ea8069bdaa78e6",
+    "heading": "AdvisoryCapability",
+    "definition": "The ability to advise a client on design options. The Board suggested that Jaylani’s firm could offer the client alternatives to traditional irrigation."
+   },
+   {
+    "record": 117249,
+    "source_cases": [
+     79
+    ],
+    "removed_sha256": "9cded7d1b46226cec23440dd95ec4a124004376f1c0bbf44f72536552fc8bfad",
+    "heading": "EthicalReasoningCapability",
+    "definition": "The ability to weigh professional obligations. The Board weighed the duty to act as a faithful agent under I.4 alongside the encouragement to follow sustainable development principles under III.2.d."
+   },
+   {
+    "record": 117848,
+    "source_cases": [
+     127,
+     178
+    ],
+    "removed_sha256": "d7dfb8377ec3475f98a5e84b9b20736ce0c838e3ea8fe5c77182cf643b015dca",
+    "heading": "ClientChoicePrinciple"
+   }
+  ]
+ },
+ "14": {
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "assessment": "The administrator asked for advice. A presented only two of four approved methods and gave no objective support for the preferred one. The facts leave the administrator’s intent unresolved.",
+  "classes": [
+   {
+    "record": 117014,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState"
+   },
+   {
+    "record": 117016,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState"
+   },
+   {
+    "record": 117018,
+    "source_cases": [
+     105
+    ],
+    "removed_sha256": "32ff2001853c42aeb851b5f4e614721630ef05167504be61d11cda84e1d7e1e6",
+    "retired": "ClientRelianceState",
+    "retained_individual": 117023
+   },
+   {
+    "record": 117030,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "19b38bcd61cae5b294958ac642f86a4cb631a2bf829da6f43ef5cbc8b3c42ade",
+    "heading": "EthicalAlternativeAvailabilityState"
+   },
+   {
+    "record": 117031,
+    "source_cases": [
+     145
+    ],
+    "removed_sha256": "55a822e16d91323891468afaac06b753ff301b53199a97d5fc46ecbd0eac5f8f",
+    "heading": "SolicitationIntentUncertaintyState",
+    "linked_class": "IntentAmbiguityState"
+   },
+   {
+    "record": 117041,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation"
+   },
+   {
+    "record": 117048,
+    "source_cases": [
+     104
+    ],
+    "removed_sha256": "c1c8dde1007dce66b8667eb155127fc89875867224edede791ea8069bdaa78e6",
+    "heading": "AdvisoryCapability",
+    "previous_match": "https://proethica.org/ontology/cases#AdvisoryCapability",
+    "definition": "The ability to advise a client or public body on an engineering question. The City Administrator asked A to recommend a delivery method for the wastewater project."
+   },
+   {
+    "record": 117049,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "cb52640a0adebae3fa5f9f3136d40daa8d72c054068712c908f18f2f6ceff9dc",
+    "heading": "EngineeringAnalysisCapability",
+    "previous_match": "https://proethica.org/ontology/cases#EngineeringAnalysisCapability",
+    "definition": "The ability to evaluate alternative engineering solutions. The Board found that A’s evaluation omitted two approved methods and failed to support the recommendation objectively."
+   },
+   {
+    "record": 117052,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "2552fa99f3e8d18d0759953733a76ddc9e3e08cc78c25c5d5cef02224e8d5ef1",
+    "heading": "ServiceDeliveryCapability",
+    "previous_match": "https://proethica.org/ontology/cases#ServiceDeliveryCapability",
+    "definition": "The ability to provide construction services. A could provide them under Progressive Design Build and Construction Management at Risk."
+   }
+  ]
+ },
+ "15": {
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "assessment": "B had to ensure notice of the peer review or know of A’s termination. A could withhold consent without preventing review of the second tower.",
+  "classes": [
+   {
+    "record": 116844,
+    "source_cases": [
+     169
+    ],
+    "removed_sha256": "d61100ab98ba28227f8dfe6f32e3ca841fe24d5aab12cf50e6a91da327fd0642",
+    "heading": "PeerReviewAwarenessState"
+   },
+   {
+    "record": 116845,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "81bc893fede69bc72f4a6eed3c81e8eb35cec605706f6b4e6abc33ba09058b37",
+    "heading": "PeerReviewConsentState"
+   },
+   {
+    "record": 116846,
+    "source_cases": [
+     88
+    ],
+    "removed_sha256": "0c7d14fafc2f579b7fc351b5f70e08055e0a976f68a9fb6009563fdd5cc321f2",
+    "heading": "ActiveEngagementState"
+   },
+   {
+    "record": 116881,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "b7f6202d524bde3c0059267941f765da52320ad8cebbe61caa9174b29e066966",
+    "heading": "ProfessionalAccountabilityObligation"
+   }
+  ]
+ },
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "assessment": "A and R had reporting duties. B’s impairment affected supervision and sealing. The Board distinguished assistance with B’s consent from the duty to report.",
+  "classes": [
+   {
+    "record": 95358,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "cbc516e72c00e3767de94a6a5a6a3cc05fdf6385d64ee43ae59e5d458cbe2dfe",
+    "heading": "SealAuthorityState"
+   },
+   {
+    "record": 95362,
+    "source_cases": [
+     7
+    ],
+    "removed_sha256": "eb1953c2c2e5475e712c50ea56621979f80d9c88757a6d0244f44014f0a08dd4",
+    "heading": "IncompleteSubmissionState"
+   },
+   {
+    "record": 95386,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState"
+   },
+   {
+    "record": 95387,
+    "source_cases": [
+     58
+    ],
+    "removed_sha256": "19b38bcd61cae5b294958ac642f86a4cb631a2bf829da6f43ef5cbc8b3c42ade",
+    "previous_heading": "AlternativeAvailabilityState",
+    "heading": "EthicalAlternativeAvailabilityState"
+   }
+  ]
+ }
+}
