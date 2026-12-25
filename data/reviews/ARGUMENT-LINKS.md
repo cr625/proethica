@@ -37,7 +37,7 @@ For each material assertion, retain the case, subject, relationship, object, sup
 
 Compare the primary definition with the opinion. For each additional definition, check its source URI against the current OntServe class. If a passage also appears in another case, identify which facts, participants and Code provisions belong to each opinion. A shared principle can apply in both cases while an example belongs in only one. In Case 146 the Board invoked III.1.f when discussing possible bias. In Case 184 the same provision concerns how engineers should treat a colleague who objects to future assignments.
 
-Read the card as it appears in the entity review. Follow both the heading and the matched class link. Compare them with the case individual and its assigned type. Preserve a supported primary definition when removing an unrelated example. Check the saved responses, the rendered card and the graph after editing. The five reviewed cases are recorded in `secondary-definitions.json`.
+Read the card as it appears in the entity review. Follow both the heading and the matched class link. Compare them with the case individual and its assigned type. Preserve a supported primary definition when removing an unrelated example. Check the saved responses, the rendered card and the graph after editing. Record the comparison in `secondary-definitions.json`. In case 5 the firm had to follow the Code. Its licensed supervisors bore responsibility for ethical practice. Those duties have separate class links. Compare the card with the specific individual before changing a heading. Check both the Facts and Discussion views, since each can supply a different definition.
 
 ## Test the classification against the opinion
 

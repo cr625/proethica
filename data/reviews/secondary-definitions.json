@@ -69,12 +69,15 @@
   "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
   "lines": [
    3,
+   55,
    93,
    97,
    101,
-   105
+   105,
+   109,
+   121
   ],
-  "finding": "The meeting arrangements limited participation by Community P. The Board invoked public welfare separately in explaining why the Code applied to Firm DBA.",
+  "finding": "The meeting arrangements limited participation by Community P. Firm DBA claimed community support in its report but omitted when and where it held the meetings and that residents could not submit written comments. The Board invoked public welfare in explaining why the Code applied to DBA. It distinguished the firm’s duty to follow the Code from the responsibility of the licensed engineers who supervised and owned it.",
   "classes": [
    {
     "record": 95958,
@@ -84,6 +87,58 @@
     "source_case": 4,
     "previous_entity": "PublicWelfarePrinciple",
     "instance": "Professional_Dignity_in_Community_P_Outreach"
+   },
+   {
+    "record": 95926,
+    "entity": "SelectiveReportingState",
+    "primary_sha256": "884a145c1ed99f5511d09e31ee2f1acff13fb5f1fd3c9d6cb8cdbf8714760a1b",
+    "removed_secondary_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "source_case": 4
+   },
+   {
+    "record": 95928,
+    "entity": "KnowledgeState",
+    "primary_sha256": "6245eec5cafd58aa3992093ceb4c8346c2e7c23c1771eb47e8cfef8d6998c4fd",
+    "removed_secondary_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "source_case": 16
+   },
+   {
+    "record": 95948,
+    "entity": "RegulatoryViolationState",
+    "primary_sha256": "3afc0a7b5417fcf7b66b542cfe7e9c524f28a23eb62374bf27fa6d7b61b3abc5",
+    "removed_secondary_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "source_case": 4
+   },
+   {
+    "record": 95964,
+    "entity": "ObjectivityObligation",
+    "primary_sha256": "ca571f2211d4b857de1d619a10a1e174d90211c422b5d364fd98c5d448a56ef9",
+    "removed_secondary_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "source_case": 4
+   },
+   {
+    "record": 95973,
+    "entity": "StakeholderEngagementCapability",
+    "primary_sha256": "12fa0a9b077a1b51bcdf531ccbe66866d9fdd2ff01bfd8868694718338f89475",
+    "removed_secondary_sha256": "f56dc9ff8eca4e9748ca36fec16776e700ef79e7fe9e68fd00c076f557ce575e",
+    "source_case": 6,
+    "previous_entity": "FactGatheringDiligenceCapability",
+    "instance": "Firm_DBA_Public_Engagement_Competence"
+   },
+   {
+    "record": 95984,
+    "entity": "EthicalConductObligation",
+    "primary_sha256": "256b4701d1d882b38ffbf0cab8b5d7ce9360f50a65b60146c47b41a6b320f6c1",
+    "removed_secondary_sha256": "fc4197b17ee0075f20433c012162ebbd46b57442bef6767356933b99ea1d5a22",
+    "source_case": 10,
+    "previous_entity": "ProfessionalAccountabilityObligation",
+    "instance": "Firm_DBA_Code_Adherence_Duty"
+   },
+   {
+    "record": 95975,
+    "entity": "DisclosureCapability",
+    "primary_sha256": "71a41529866610dfeb6f9fa77eaa8b026153cc24ff9fb9975eca4b081851db2a",
+    "retained_secondary_sha256": "261fab6e6c6e68c45379ed36557f7092493372893d0ca45c7fff4e386255f517"
    }
   ]
  },
