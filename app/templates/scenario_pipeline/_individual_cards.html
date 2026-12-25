@@ -76,7 +76,8 @@
                 {# -- Match status badge -- #}
                 {% if indiv.matched_ontology_uri %}
                     {% set confidence = indiv.match_confidence or 0 %}
-                    {% if confidence >= 0.90 %}
+                    {% set reviewed = indiv.match_method in ('case_review', 'reviewed') and indiv.match_confidence is none %}
+                    {% if reviewed or confidence >= 0.90 %}
                     <div class="text-end">
                         <span class="badge match-status-badge match-linked"
                               style="background-color: #d4edda !important; color: #155724 !important; border: 1px solid #28a745 !important;"
@@ -85,7 +86,7 @@
                               data-entity-label="{{ indiv.entity_label }}"
                               data-matched-uri="{{ indiv.matched_ontology_uri }}"
                               data-matched-label="{{ indiv.matched_ontology_label or 'Unknown' }}"
-                              data-confidence="{{ confidence }}"
+                              {% if not reviewed %}data-confidence="{{ confidence }}"{% endif %}
                               data-method="{{ indiv.match_method or 'llm' }}"
                               data-reasoning="{{ indiv.match_reasoning or '' }}"
                               title="Linked: {{ indiv.matched_ontology_label or indiv.matched_ontology_uri }}">
@@ -94,9 +95,11 @@
                         <br/>
                         {% set match_path = indiv.matched_ontology_uri | ontserve_entity_path %}
                         <small><a href="{{ ontserve_web_url }}{{ match_path }}" target="_blank" class="text-decoration-none" title="View in OntServe">{{ indiv.matched_ontology_label or indiv.matched_ontology_uri.split('#')[-1] }} <i class="bi bi-box-arrow-up-right" style="font-size: 0.7em;"></i></a></small>
+                        {% if not reviewed %}
                         <div class="match-confidence-bar">
                             <div class="match-confidence-fill confidence-high" style="width: {{ (confidence * 100)|int }}%"></div>
                         </div>
+                        {% endif %}
                     </div>
                     {% else %}
                     <div class="text-end">

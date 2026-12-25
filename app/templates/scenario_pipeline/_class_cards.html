@@ -61,7 +61,8 @@
                 {# -- Match status badge -- #}
                 {% if cls.matched_ontology_uri %}
                     {% set confidence = cls.match_confidence or 0 %}
-                    {% if confidence >= 0.90 %}
+                    {% set reviewed = cls.match_method in ('case_review', 'reviewed') and cls.match_confidence is none %}
+                    {% if reviewed or confidence >= 0.90 %}
                     <div class="text-end">
                         <span class="badge match-status-badge match-linked"
                               style="background-color: #d4edda !important; color: #155724 !important; border: 1px solid #28a745 !important;"
@@ -70,7 +71,7 @@
                               data-entity-label="{{ cls.entity_label }}"
                               data-matched-uri="{{ cls.matched_ontology_uri }}"
                               data-matched-label="{{ cls.matched_ontology_label or 'Unknown' }}"
-                              data-confidence="{{ confidence }}"
+                              {% if not reviewed %}data-confidence="{{ confidence }}"{% endif %}
                               data-method="{{ cls.match_method or 'llm' }}"
                               data-reasoning="{{ cls.match_reasoning or '' }}"
                               title="Linked: {{ cls.matched_ontology_label or cls.matched_ontology_uri }}">
@@ -79,9 +80,11 @@
                         <br/>
                         {% set match_path = cls.matched_ontology_uri | ontserve_entity_path %}
                         <small><a href="{{ ontserve_web_url }}{{ match_path }}" target="_blank" class="text-decoration-none" title="View in OntServe">{{ cls.matched_ontology_label or cls.matched_ontology_uri.split('#')[-1] }} <i class="bi bi-box-arrow-up-right" style="font-size: 0.7em;"></i></a></small>
+                        {% if not reviewed %}
                         <div class="match-confidence-bar">
                             <div class="match-confidence-fill confidence-high" style="width: {{ (confidence * 100)|int }}%"></div>
                         </div>
+                        {% endif %}
                     </div>
                     {% else %}
                     <div class="text-end">

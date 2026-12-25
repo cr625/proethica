@@ -285,6 +285,8 @@ document.addEventListener('DOMContentLoaded', function() {
             const matchedLabel = trigger.dataset.matchedLabel;
             const confidence = parseFloat(trigger.dataset.confidence) || 0;
             const method = trigger.dataset.method || 'unknown';
+            const reviewed = ['case_review', 'reviewed'].includes(method) &&
+                trigger.dataset.confidence === undefined;
             const reasoning = trigger.dataset.reasoning || '';
 
             // Populate modal fields
@@ -302,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Confidence - only show when there's a match
             const confidenceSection = document.getElementById('matchConfidenceSection');
-            if (matchedUri) {
+            if (matchedUri && !reviewed) {
                 confidenceSection.style.display = 'block';
                 const confidencePercent = Math.round(confidence * 100);
                 document.getElementById('matchConfidenceValue').textContent = `${confidencePercent}%`;
@@ -324,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
             // Method - only show when there's a match
             const methodSection = document.getElementById('matchMethodSection');
-            if (matchedUri) {
+            if (matchedUri && !reviewed) {
                 methodSection.style.display = 'block';
                 const methodDisplay = {
                     'llm': 'LLM Extraction',
@@ -340,7 +342,9 @@ document.addEventListener('DOMContentLoaded', function() {
             // Status badge
             const statusBadge = document.getElementById('matchStatusBadge');
             if (matchedUri) {
-                if (confidence >= 0.90) {
+                if (reviewed) {
+                    statusBadge.innerHTML = '<span class="badge bg-success">Linked</span>';
+                } else if (confidence >= 0.90) {
                     statusBadge.innerHTML = '<span class="badge bg-success">Auto-Linked</span>';
                 } else if (confidence >= 0.75) {
                     statusBadge.innerHTML = '<span class="badge bg-warning text-dark">Needs Review</span>';
