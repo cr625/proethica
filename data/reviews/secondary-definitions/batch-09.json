@@ -1,0 +1,556 @@
+{
+ "135": {
+  "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+  "assessment": "The Board found that A intentionally misled Employer Y by implying sole responsibility for designs that six engineers developed together. All six held equal rank at X and received credit. A could acknowledge the team without naming each colleague. The Board found an apparent failure to give credit under former III.10.a.",
+  "classes": [
+   {
+    "record": 104865,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "An account that omits a relevant contribution. A implied sole responsibility for the designs without acknowledging the five colleagues."
+   },
+   {
+    "record": 118060,
+    "source_cases": [
+     19
+    ],
+    "removed_sha256": "1a111952e6e9ba62015cd58d0bcf0c7153b2292ebf8f82bee679f687fd5721db",
+    "heading": "CreditAttributionPrinciple",
+    "definition": "Credit for work belongs to those who performed it. Six staff engineers jointly designed the patented products."
+   }
+  ]
+ },
+ "136": {
+  "source_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+  "assessment": "A acted unethically by failing to warn the tenants and public authorities directly about the immediate danger. The owner’s attorney was A’s client. A reported the defects to the attorney and complied with the instruction to keep them confidential. The tenants’ lawsuit concerned other defects.",
+  "classes": [
+   {
+    "record": 105552,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "112dc2c54bffe020e19438d91779924e77baa1d0f78538930baeb67bf10fda8d",
+    "heading": "RiskFindingState",
+    "definition": "A professional assessment of a danger. A identified serious structural defects that appeared to threaten the tenants immediately."
+   },
+   {
+    "record": 105553,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "1d89db98b8241d8d8d05eb1267fadef0e0ce25e22df25cf0f8cbd931bdf1326d",
+    "heading": "AdversarialEngagementState",
+    "definition": "Professional work for a party to litigation. The attorney retained A to inspect the building and provide expert testimony for the owner."
+   },
+   {
+    "record": 105556,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "Information shared with only some of the people who need it. A reported to the attorney and withheld the warning from tenants and public authorities."
+   },
+   {
+    "record": 105573,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "heading": "AlternativeAvailabilityState",
+    "definition": "An available way to meet a professional duty. The Code allowed A to warn the tenants and authorities directly without waiting for client consent."
+   },
+   {
+    "record": 105574,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "b364bb7dbb9fee864115e76504f861cdd3d0802be35f7a0eb743a7a33c92dcdd",
+    "heading": "AbsentConflictOfInterestState",
+    "definition": "An absence of competing interests on a specific issue. The Board found the owner and attorney had aligned interests concerning the information."
+   },
+   {
+    "record": 105591,
+    "source_cases": [
+     129,
+     170
+    ],
+    "removed_sha256": "2ba166abf5811e992eb7828c58c3f9fa3820ee85b37996e9c767f975da6ba7b5",
+    "previous_heading": "RepresentationAccuracyCapability",
+    "heading": "ExpertTestimonyCapability",
+    "definition": "The ability to explain professional findings as an expert witness. The attorney hired A for this purpose. The opinion gives no account of testimony."
+   }
+  ]
+ },
+ "137": {
+  "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+  "assessment": "A should press the supervisor immediately for strict enforcement of the five-ton limit and contact other authorities if that fails. A should also assess the interim solution with the firm and determine whether grounds exist to report the retired inspector. The commission opposed reopening. The public works director called for an examination by a retired inspector. Neither was an engineer. The opinion does not identify who decided to reopen the bridge or who removed the barricades.",
+  "classes": [
+   {
+    "record": 109114,
+    "source_cases": [
+     92
+    ],
+    "removed_sha256": "103eb140ebbf2853199fbd58d1ab71aa78b2d07e6fe29cc7340e0727677725d9",
+    "previous_heading": "MunicipalEngineerRole",
+    "heading": "GovernmentOfficialRole",
+    "previous_match": "http://proethica.org/ontology/intermediate#MunicipalAdministratorRole",
+    "definition": "A local official responsible for public works. The director asked a retired inspector to examine the bridge. The facts identify both as non-engineers."
+   },
+   {
+    "record": 109125,
+    "source_cases": [
+     89
+    ],
+    "removed_sha256": "e0724166052083cd3ac9db8003c3c1dc30fb5eb73508537f3687c9f4fa45db94",
+    "previous_heading": "SafeguardDeficiencyState",
+    "heading": "SafeguardAbsenceState",
+    "definition": "A protective measure is absent. The original barriers and sign no longer protected the closure on Monday. A separate omission concerned the follow-up inspection."
+   },
+   {
+    "record": 109127,
+    "source_cases": [
+     100
+    ],
+    "removed_sha256": "0d2fc4868c007cbd083f3fe3dc4004c18751c3627e3547cfc61ff936fc4b8727",
+    "heading": "PendingCorrectiveActionState",
+    "definition": "Corrective work that remains pending. A secured authorization for replacement, but the use of funds depended on further reviews."
+   },
+   {
+    "record": 109129,
+    "source_cases": [
+     92
+    ],
+    "removed_sha256": "db0ac56d897d74a5a33c838e9e811d58928644ca43fa061f2db5e4d1b344046e",
+    "retired": "ProfessionalAuthorityCircumventionState",
+    "retained_individual": 109137
+   },
+   {
+    "record": 109130,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "previous_heading": "MaterialFactKnowledgeState",
+    "heading": "KnowledgeState",
+    "definition": "Information available to the engineer. A observed heavy traffic and alarming movement after the bridge reopened."
+   },
+   {
+    "record": 118063,
+    "source_cases": [
+     74
+    ],
+    "removed_sha256": "e7e0efa1361eb00766688356bc4df8a068f668f61f28eefadc9c4d741248cb23",
+    "heading": "UnduePressureInfluenceConstraint",
+    "definition": "Public or workplace pressure cannot justify disregarding a serious danger to bridge users."
+   }
+  ]
+ },
+ "139": {
+  "source_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+  "assessment": "A should tell the supervisor and ES Consulting. Assuming no imminent danger, the Board found no duty to report beyond the firm’s superiors. A observed construction for X and noticed a potential problem on Y’s neighboring site. A, the firm and X had no direct relationship with Y. The opinion gives no account of a report.",
+  "classes": [
+   {
+    "record": 111913,
+    "source_cases": [
+     59
+    ],
+    "removed_sha256": "62fc352f9f9869be483a1171206af148b46d9c76308c6e46c62df7bc3055ef98",
+    "heading": "ScopeLimitationState",
+    "definition": "The boundary of an assignment. The work on Y’s property fell outside A’s services for X."
+   },
+   {
+    "record": 111926,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "0dda54c8d986a1f6245283b32e37e4477653306dc47c8f3f9303663636db27c1",
+    "previous_heading": "AlternativeResponseAvailabilityState",
+    "heading": "AlternativeAvailabilityState",
+    "definition": "A possible response. A could explore with the firm and X whether to contact someone responsible for the adjacent site."
+   }
+  ]
+ },
+ "140": {
+  "source_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+  "assessment": "A should warn the immediate supervisor at OPQ verbally at once and in writing if necessary. A saw illegal commercial traffic on the parkway while commuting. The opinion places no vehicle on the particular ramp. The scaffolding remained a proposed design.",
+  "classes": [
+   {
+    "record": 112380,
+    "source_cases": [
+     177
+    ],
+    "removed_sha256": "0ee65d1b874c9ba26da10e0f1018ed7710001df31b52eaf398e707deea4a3b53",
+    "heading": "RegulatoryRequirementState",
+    "definition": "A restriction on traffic. Commercial vehicles could not lawfully use the parkway."
+   },
+   {
+    "record": 112381,
+    "source_cases": [
+     175
+    ],
+    "removed_sha256": "7011c63d70814f13a70d069b125cd725db830bca559a9f7a10e5c29213a5aa8c",
+    "previous_heading": "SupervisoryDirectionState",
+    "heading": "DirectiveState",
+    "definition": "An assignment from a supervisor. A had to design scaffolding for a ramp with limited clearance."
+   },
+   {
+    "record": 112382,
+    "source_cases": [
+     16
+    ],
+    "removed_sha256": "728588fb8d3b90260b3c2f95eb0467f8900d2536670963e0d0e6bf9df8ac3c84",
+    "heading": "KnowledgeState",
+    "definition": "Knowledge from experience. A had observed commercial vehicles on the parkway despite the prohibition."
+   },
+   {
+    "record": 112405,
+    "source_cases": [
+     139
+    ],
+    "removed_sha256": "fd9acf3068b007cdd5692a3819556d536a446611d0ba1b5f1fb88b75b852ac99",
+    "previous_heading": "CorrectiveActionAvailabilityState",
+    "heading": "AlternativeResponseAvailabilityState",
+    "definition": "Several possible ways to protect workers. The Board suggested greater enforcement, closing affected exits or accommodating commercial vehicles in the design."
+   }
+  ]
+ },
+ "141": {
+  "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+  "assessment": "The Board found B’s FOIA request ethical under the RFQ procedures. It advised B to submit the firm’s qualifications first to avoid an appearance of impropriety. B obtained A’s submission before submitting the competing firm’s qualifications. The opinion identifies no use of A’s information, disclosure of a secret, award or assessment of either firm’s competence.",
+  "classes": [
+   {
+    "record": 112047,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "0df9faac4d55fb35ebb052bd283c023807b555bfdb159581068fa4bf2daa514e",
+    "heading": "CompetitorRole",
+    "definition": "An engineer competing for the same project. B requested A’s submission before submitting the competing firm’s qualifications."
+   },
+   {
+    "record": 112048,
+    "source_cases": [
+     124
+    ],
+    "removed_sha256": "479f01121201dac7c95b29d9bd78556b51231748f947ef65f6fc15bc9c17e7ab",
+    "previous_heading": "ProcurementAuthorityRole",
+    "heading": "PublicAuthorityRole",
+    "definition": "A government agency administering a procurement. The agency received the firms’ submissions and gave B a copy of A’s."
+   },
+   {
+    "record": 112053,
+    "source_cases": [
+     117
+    ],
+    "removed_sha256": "b66d94b96b53eb512f0416bdf0add8c318ff7b3d04daee9718737ab3ce86f7b2",
+    "heading": "RegulatoryFrameworkInForceState",
+    "definition": "A procurement framework in force. Both firms responded to a public RFQ under the state’s procedures."
+   },
+   {
+    "record": 112054,
+    "source_cases": [
+     162
+    ],
+    "removed_sha256": "c1ad4c87cce7f5a8cd13922bb55bbda4c6a9d57725bde1ae783d96f773d2ec6a",
+    "heading": "ProcurementDecisionPendingState",
+    "definition": "A selection process still under way. B made the request before interviews. The opinion gives no selection result."
+   },
+   {
+    "record": 112067,
+    "source_cases": [
+     158
+    ],
+    "removed_sha256": "f180949fea2b258701e8dab0eedd988f35d2692468223e2ac19bdd06c734b462",
+    "heading": "AdjudicativeAuthorityLimitationState",
+    "definition": "A limit on the Board’s assessment. It declined to judge the merits of the state’s rules and considered B’s conduct under them."
+   },
+   {
+    "record": 112087,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "ea42b8c40fbb32efbcb77c3256f66b9bd43bd35cf15693f3130599e778bf5ff4",
+    "heading": "ComplianceObligation",
+    "definition": "A duty to follow the state’s procedures. The Board concluded that B’s request appeared consistent with them."
+   }
+  ]
+ },
+ "142": {
+  "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+  "assessment": "The Board saw no clear bar to A’s testimony provided A had relevant expertise, testified objectively and truthfully and respected any confidentiality agreement. A should report a good faith safety concern to the appropriate authorities. Standard tests produced acceptable results. A observed inconsistent performance. No specific standard covered this product. X declined more testing because of potential cost and delay. A later resigned for reasons the opinion leaves open.",
+  "classes": [
+   {
+    "record": 113812,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "fddcf7dffac7d44566811a049964a2f012e43e2ebdb8b485416a58fdf9becfab",
+    "retired": "RegulatoryComplianceState",
+    "retained_individual": 113819
+   },
+   {
+    "record": 113814,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "6ac5d9e6bb49c01fa64a051be2389cf40a99c0cad031e651d0e05cfec46cead4",
+    "heading": "RegulatoryGapState",
+    "definition": "A gap in applicable standards. Only general testing policies and procedures addressed safety for this new product."
+   },
+   {
+    "record": 113815,
+    "source_cases": [
+     72
+    ],
+    "removed_sha256": "f9863bb3fca0d8a02f26ce92379cd7a1eb539bc658716a779964a6502be736ff",
+    "heading": "CostlyCorrectiveActionState",
+    "definition": "Potential cost and delay from further testing. X considered both in declining A’s recommendation."
+   },
+   {
+    "record": 113816,
+    "source_cases": [
+     6
+    ],
+    "removed_sha256": "c714880e93ca371178122007dbe7aea5a200d2d8dc2f805ad2c95f737a091ee1",
+    "heading": "CorrectiveActionRefusalState",
+    "definition": "A decision against additional testing. X declined the tests that A recommended to Supervisor B."
+   },
+   {
+    "record": 113817,
+    "source_cases": [
+     127
+    ],
+    "removed_sha256": "6925897cecd3ed9ec7c9632c0b3826e1aa5d335e616cb40558dbec38ac9dc950",
+    "heading": "TemporalTransitionState",
+    "definition": "A change in employment status. A resigned a year before the agency announced the hearing."
+   },
+   {
+    "record": 113818,
+    "source_cases": [
+     114
+    ],
+    "removed_sha256": "525b3d17e94cd2dd84826a29559cad5cf2c13fc7f491082c3b4e8ff156577bf5",
+    "retired": "PendingLegislativeDecisionState",
+    "retained_individual": 113825
+   },
+   {
+    "record": 113831,
+    "source_cases": [
+     82
+    ],
+    "removed_sha256": "2fb5df82c40fee776d71b353b1fdeb9c068013f6d0d8df5949e5e077f5361a50",
+    "heading": "GoodFaithBeliefState",
+    "definition": "An honestly held safety concern. The Board explained what A should do if A believed in good faith that products in this industry posed a risk."
+   },
+   {
+    "record": 113845,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "heading": "DesignCapability",
+    "definition": "The ability to contribute to product design. A worked on design and manufacture for X."
+   },
+   {
+    "record": 113847,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "4bc3afce1d80262d945c50fa5a9d017a152b53a264c1c2a3642b7134790d1d03",
+    "heading": "ProjectKnowledgeCapability",
+    "definition": "Knowledge gained through work on the product. The Board separately required relevant technical competence for testimony."
+   },
+   {
+    "record": 113868,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "The duty to testify objectively and truthfully if A participates in the hearing."
+   },
+   {
+    "record": 113876,
+    "source_cases": [
+     129,
+     170
+    ],
+    "removed_sha256": "2ba166abf5811e992eb7828c58c3f9fa3820ee85b37996e9c767f975da6ba7b5",
+    "heading": "ExpertTestimonyCapability",
+    "definition": "The ability to explain the technical evidence to a hearing panel. A was considering participation."
+   },
+   {
+    "record": 118089,
+    "source_cases": [
+     88
+    ],
+    "removed_sha256": "44e6f6ca8e38585826dd53390d9c4723a334a8bed380c1deed86edb29a93aead",
+    "retired": "ClientAnalysisSuppressionConstraint",
+    "retained_individual": 118090
+   }
+  ]
+ },
+ "143": {
+  "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+  "assessment": "Doe acted unethically by recommending and voting to approve plans he had prepared privately. The recommendation alone violated former Section 8(b). Doe acted as a private consultant, county engineer and planning board member. He voted for approval. The opinion gives no result for the board vote.",
+  "classes": [
+   {
+    "record": 101270,
+    "source_cases": [
+     103
+    ],
+    "removed_sha256": "6044a78e262b94547105f3836e9f29960d3d81f14e3d86ae6023f2cc14964aac",
+    "heading": "DualCapacityState",
+    "definition": "A person holds public office and also works in private practice. Doe served as county engineer and planning board member while consulting part time."
+   },
+   {
+    "record": 101279,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "e131f7ca01bbd03974a50aa4fd9f88a291432a3e50b1bd9b60a63256dd309c87",
+    "heading": "RegulatoryViolationState",
+    "definition": "A violation of the Code in force at the time. The Board found that Doe’s recommendation and vote violated Section 8(b)."
+   },
+   {
+    "record": 101297,
+    "source_cases": [
+     160
+    ],
+    "removed_sha256": "d624ccc47e387d997a5aff5ed05b49ec7f0fcc92d8de2113f797ad472a41a2d1",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "DesignCapability",
+    "definition": "The ability to prepare subdivision plans. Doe prepared the plans as a private consultant."
+   }
+  ]
+ },
+ "144": {
+  "source_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+  "assessment": "The Board found that seeking municipal airport contracts for the former firm while working for the State DOT would violate A’s duty of loyalty. A reviews contracts with private engineering firms and traffic signal submissions from developers and municipalities. The state funds airport improvements. Municipalities select their own consultants. A received a proposal and gave no recorded response.",
+  "classes": [
+   {
+    "record": 109796,
+    "source_cases": [
+     161
+    ],
+    "removed_sha256": "e80c52f364f8228218c06a3813930d61b60338af17d49e50297cac26d142a792",
+    "heading": "PendingEngagementState",
+    "definition": "A proposal awaiting a response. A’s former firm asked A to seek municipal airport work while keeping the state position."
+   },
+   {
+    "record": 109797,
+    "source_cases": [
+     5
+    ],
+    "removed_sha256": "7684cb95ccf165eddf83b5869c4a70a975935dbf6ae38089232700f89a667bbe",
+    "previous_heading": "ContractualArrangementState",
+    "heading": "ContractualRequirementState",
+    "definition": "A funding arrangement under grant agreements. The State DOT contracts with municipalities to support airport improvements."
+   },
+   {
+    "record": 109810,
+    "source_cases": [
+     102
+    ],
+    "removed_sha256": "43710f421d211398c26814c60a3500efdda36f1ad754ff2b786646ab51dd024d",
+    "heading": "AppearanceOfImproprietyState",
+    "definition": "A risk that divided responsibilities could appear to compromise judgment. A could represent the firm before municipalities whose traffic signal work A reviews."
+   },
+   {
+    "record": 109826,
+    "source_cases": [
+     10
+    ],
+    "removed_sha256": "ea42b8c40fbb32efbcb77c3256f66b9bd43bd35cf15693f3130599e778bf5ff4",
+    "heading": "ComplianceObligation",
+    "definition": "The duty to follow applicable government procedures and policies. The Board also raised concerns about liability and the use of public resources."
+   }
+  ]
+ },
+ "145": {
+  "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+  "assessment": "The Board found both the engagement and the way A testified unethical. A’s private work overlapped with A’s duties to DOE. A disclosed a State X license and a DOE position at the State Y hearing. A omitted the consulting work and said A spoke for A alone. The company paid for A’s attendance through the consulting business.",
+  "classes": [
+   {
+    "record": 111266,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "87e12120cf708001a590d9c51c06f865282117d7416f040a45f4240cdcd5f52c",
+    "heading": "SelectiveReportingState",
+    "definition": "A partial account of relevant interests. A described the DOE position and omitted the private consulting work."
+   },
+   {
+    "record": 111267,
+    "source_cases": [
+     128
+    ],
+    "removed_sha256": "cb2d2d6583205599f15d20238422bee08e1dfd0102bc34b0cfef3baaf30ec925",
+    "previous_heading": "DisclosureState",
+    "heading": "LicensureDisclosureState",
+    "definition": "A statement of where a professional holds a license. A identified State X as the only licensing jurisdiction."
+   },
+   {
+    "record": 111268,
+    "source_cases": [
+     103
+    ],
+    "removed_sha256": "6044a78e262b94547105f3836e9f29960d3d81f14e3d86ae6023f2cc14964aac",
+    "heading": "DualCapacityState",
+    "definition": "Concurrent professional roles. A worked on coal bed methane for DOE and for private clients."
+   },
+   {
+    "record": 111302,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "86c66e0054c08b4607e57719a0c8ff4b5c0dd794bab238d17dcbd17c67d2ab6f",
+    "heading": "ObjectivityObligation",
+    "definition": "The duty to give objective, truthful testimony and include relevant information about the engagement."
+   },
+   {
+    "record": 111309,
+    "source_cases": [
+     129,
+     170
+    ],
+    "removed_sha256": "2ba166abf5811e992eb7828c58c3f9fa3820ee85b37996e9c767f975da6ba7b5",
+    "previous_heading": "ExpertiseApplicationCapability",
+    "heading": "ExpertTestimonyCapability",
+    "definition": "The ability to present a technical opinion at a hearing. The Board examined A’s affiliations and conduct."
+   },
+   {
+    "record": 111312,
+    "source_cases": [
+     164
+    ],
+    "removed_sha256": "2552fa99f3e8d18d0759953733a76ddc9e3e08cc78c25c5d5cef02224e8d5ef1",
+    "heading": "ServiceDeliveryCapability",
+    "definition": "The ability to provide consulting services. A operated a private consulting business while working for DOE."
+   },
+   {
+    "record": 111313,
+    "source_cases": [
+     170
+    ],
+    "removed_sha256": "8dc9395fb33d223a901a1c0d60049c002da16577e3b40783057a01ff5b874a1e",
+    "previous_heading": "CompetenceSelfAssessmentCapability",
+    "heading": "SpecializedKnowledgeCapability",
+    "definition": "Knowledge of a technical subject. A worked on coal bed methane in both positions."
+   },
+   {
+    "record": 118131,
+    "source_cases": [
+     4
+    ],
+    "removed_sha256": "bc7a5072c2e7cc67a89f27210b852fe8b1f70a2cefd9b004852d3575c4e24cb4",
+    "heading": "ConflictOfInterestAvoidanceConstraint",
+    "definition": "A limit on private work that conflicts with a duty to an employer. A’s two assignments concerned the same field."
+   }
+  ]
+ }
+}
