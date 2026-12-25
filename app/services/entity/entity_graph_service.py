@@ -153,6 +153,8 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     # can also appear in two categories, e.g. a state and a capability.
     # Preserve both views and use the relationship to choose its endpoint.
     by_label = {}
+    temporal_by_label = {}
+    temporal_types = {'events': core.Event, 'actions': core.Action}
     typed_endpoints = {}
     for node in nodes:
         if node.get('entity_uri'):
@@ -161,6 +163,9 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
             if node.get('type') in ('canonical_decision_point', 'constraints', 'agents'):
                 key = (node['type'], node['entity_uri'])
                 typed_endpoints.setdefault(key, []).append(node['id'])
+        elif node.get('entity_type') in temporal_types:
+            key = (node['label'].lower(), temporal_types[node['entity_type']])
+            temporal_by_label.setdefault(key, []).append(node['id'])
 
     # The committed graph has one appliesTo triple per individual. The
     # original provision can cite one or both of its categories.
@@ -198,6 +203,14 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         key = str(label).lower()
         by_uri = by_label.get(key, {})
         candidates = by_uri.get(str(term), [])
+        # A temporal row may lack a URI and share its title with a state.
+        # Resolve the event or action by its committed type before falling
+        # back to the last row indexed under that title.
+        if not candidates and by_uri:
+            matches = [node_id for rdf_type in g.objects(term, RDF.type)
+                       for node_id in temporal_by_label.get((key, rdf_type), ())]
+            if matches:
+                return matches if len(matches) == 1 else []
         if not candidates and any(uri in committed_nodes for uri in by_uri):
             return []
         if len(by_uri) > 1 and not candidates:

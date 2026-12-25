@@ -2,7 +2,7 @@
   "case_id": "148",
   "ber": "03-6",
   "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
-  "questions_sha256": "2ffa617da8a1fe8f6647df8f69c0c958d2f553d55ea0d0e7cf0947980a90a4df",
+  "questions_sha256": "8ee66d39c2d7596f6073a1b89075af6b3d744ff1069f68fdea82c6ac9abe637f",
   "conclusion_sha256": "36bb61c9cf6b0688748a171fc6a0101e65ff46854382f134dd342b1ba8ec1401",
   "opening": "Engineer F applies for an engineering position after owning a fire sprinkler contracting firm. The contractor’s license was revoked because Engineer F allowed an unrelated, unlicensed individual to use its number on another project. The engineering license has never been suspended or revoked.",
   "participants": [
@@ -32,9 +32,9 @@
   "arguments": {
     "report": {
       "title": "Disclosure on the application",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Engineer F had to report the revocation on the application.",
-      "grounds": "The contractor’s license was revoked for established misconduct. The engineering license remained unaffected.",
+      "grounds": "F answered no. The engineering license had never been suspended or revoked, but F had lost a contractor’s license for an adjudicated violation.",
       "warrant": "An employer assessing integrity and credibility has a material interest in an adjudicated violation even when it concerns a different license.",
       "backing": "Sections II.5, III.1 and III.3.a address honesty and material omissions. The Board distinguishes the pending allegation in Case 97-11.",
       "reference": "provisions",
@@ -43,15 +43,54 @@
         "Engineer_F_Disciplinary_Disclosure_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2",
-        "DP5"
+        "DP1"
       ],
-      "rebuttal": "The Board rejected the argument that a narrow reading limited to engineering discipline could excuse the omission."
+      "rebuttal": "The Board rejected the argument that a narrow reading limited to engineering discipline could excuse the omission.",
+      "qualifier": "The Board assumes F understood the firm’s interest in the information. The opinion leaves the hiring decision open.",
+      "evidence": [
+        "Engineer F is a professional engineer and applies for a professional engineering position with an engineering firm. Previously, Engineer F was the owner of a fire sprinkler contracting firm which was required to have a contractor’s license. On the engineering firm employment application, there is a question asking whether the engineer “has ever been disciplined in the practice of professional engineering or had his license suspended or revoked?” Engineer F responds in the negative on the employment application. Later, the engineering firm learns that while Engineer F’s engineering license was never revoked or suspended, Engineer F’s contractor’s license was revoked because he allowed an unlicensed individual who was unrelated to his contracting firm to use the contractor license number on another project.",
+        "Clearly, a major difference between BER Case 97-11 and the present case is that here, Engineer F had his contractor’s license revoked because of actual demonstrated violation on Engineer F’s part. The facts do not suggest a mere allegation, but instead an actual adjudication of wrongdoing. The Board believes that this is a critical issue that makes the need for full disclosure a more important consideration than the circumstances described in BER Case 97-11.",
+        "While it may have appeared that the employer was seeking information related to Engineer F’s practice of engineering, it should have been equally clear to Engineer F that the employer’s questions sought to elicit information concerning Engineer F’s character, integrity, and credibility as a professional engineer. While Engineer F could claim a legalistic rationale for being evasive and not responding to the full implications of the question, as a matter of ethics, Engineer F’s conduct was failing. Engineer F is assumed to have realized that the employer would have wanted to know this information before making the decision to hire Engineer F.",
+        "Engineer F had an ethical obligation to report on the employment application the revocation of his contractor’s license."
+      ],
+      "related_entities": [
+        [
+          "Engineer F Professional Engineer Applicant",
+          "Engineer_F_Professional_Engineer_Applicant"
+        ],
+        [
+          "Engineering Firm Prospective Employer",
+          "Engineering_Firm_Prospective_Employer"
+        ],
+        [
+          "Contractor License Revocation",
+          "Contractor_License_Revocation"
+        ],
+        [
+          "No Suspension or Revocation of the Engineering License",
+          "Clean_Engineering_License_Record"
+        ],
+        [
+          "Adjudicated Contractor Wrongdoing of Engineer F",
+          "Adjudicated_Contractor_Wrongdoing_of_Engineer_F"
+        ],
+        [
+          "The Board's Assumption About F's Understanding",
+          "Engineer_F_Materiality_Awareness"
+        ],
+        [
+          "Engineer F Legalistic Evasion Bar",
+          "Engineer_F_Legalistic_Evasion_Bar"
+        ],
+        [
+          "BER Case 97-11",
+          "BER_Case_97-11"
+        ]
+      ]
     },
     "safety": {
       "title": "Relevance of the contracting work",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board considered the fire protection context particularly relevant to the employer’s assessment.",
       "grounds": "The violation involved use of a license number from a fire sprinkler contracting business.",
       "warrant": "Responsibility for public welfare extends to work engineers perform in other capacities. Conduct affecting safeguards in such work bears on professional trust.",
@@ -63,11 +102,40 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Later, the engineering firm learns that while Engineer F’s engineering license was never revoked or suspended, Engineer F’s contractor’s license was revoked because he allowed an unlicensed individual who was unrelated to his contracting firm to use the contractor license number on another project.",
+        "Further, BER Case 75-5 clearly indicates that the BER must look beyond just the specific practice of engineering to the whole person when addressing ethical issues relating to professional engineers. The present case involves such a situation. Moreover, while any act of the type committed by Engineer F as a contractor under the facts would be entirely unacceptable and deserving of condemnation and punishment, the fact that Engineer F’s services related to fire protection of a facility would seem to be of particular interest to the employer. Holding paramount the safety, health, and welfare of the public is the first Fundamental Canon of the NSPE Code of Ethics that all Engineers should practice at all times, whether in the practice of engineering or whatever practice they perform."
+      ],
+      "related_entities": [
+        [
+          "Engineer F Former Contracting Firm Owner",
+          "Engineer_F_Former_Contracting_Firm_Owner"
+        ],
+        [
+          "Unlicensed License Number Use",
+          "Unlicensed_License_Number_Use"
+        ],
+        [
+          "Engineer F License Number Lending Bar",
+          "Engineer_F_License_Number_Lending_Bar"
+        ],
+        [
+          "Fire Protection Service Materiality",
+          "Fire_Protection_Service_Materiality"
+        ],
+        [
+          "Public Safety Paramount at All Times",
+          "Public_Safety_Paramount_at_All_Times"
+        ],
+        [
+          "BER Case 75-5",
+          "BER_Case_75-5"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "What action the firm should take after learning about the revocation."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

@@ -2,7 +2,7 @@
   "case_id": "164",
   "ber": "01-11",
   "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
-  "questions_sha256": "7627d10d4aa78b7354716c75f6837d379cf8a4d8fa0785b0e8f668fe9826ad71",
+  "questions_sha256": "1a6da60b63079cc35f2c21696e0ca6048b910f07647cbd2b413c205efd41427c",
   "conclusion_sha256": "b679356a98abc9454adb92316eabc47ea93f14aa39a28b733178e1b3240fb1b5",
   "opening": "Engineer B resigns as the full-time engineer for City H. Engineer A presides over WXY Engineers, a longtime consultant with three current contracts for separate city projects.",
   "participants": [
@@ -26,7 +26,7 @@
     {
       "title": "Filling the vacancy",
       "context": "Officials see possible savings and efficiencies in combining general consulting and specific design work. One official questions whether the three existing contracts create a conflict.",
-      "decision": "City H must decide whether to employ another full-time engineer or consider a consultant such as WXY.",
+      "decision": "As City H weighs a full-time replacement against a consultant, Engineer A must consider whether WXY could serve in both the advisory and design roles.",
       "outcome": "The city is still considering its options. WXY performs no private work within City H.",
       "arguments": [
         "appointment"
@@ -46,7 +46,7 @@
   "arguments": {
     "appointment": {
       "title": "The proposed combination",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found that WXY could ethically serve as city engineer, consult generally and hold specific design contracts on these facts.",
       "grounds": "WXY has years of experience with City H, three city contracts and no local private clients.",
       "warrant": "A municipality can benefit from a consultant’s experience in more than one role when the duties preserve undivided service to the city.",
@@ -59,12 +59,51 @@
       "analyses": [
         "DP1"
       ],
-      "qualifier": "The discussion excludes review of WXY’s own work from its consulting duties."
+      "qualifier": "The discussion excludes review of WXY’s own work from its consulting duties.",
+      "evidence": [
+        "Engineer A is the president of WXY Engineers, an engineering firm. For many years, WXY has provided services directly to City H (a small city), and WXY currently has three contracts directly with the city for separate projects with City H. Engineer B, the full-time city engineer, has resigned from his position with City H. City H officials are currently considering whether to replace Engineer B with another full-time city engineer or, as a cost cutting and efficiency measure, to hire a consultant (such as WXY Engineers) as the city engineer to perform general consulting services and be under contract to provide specific design services on individual city projects. One city official has raised a concern that because WXY is under contract with City H, having WXY serve as city engineer would constitute a conflict of interest. WXY does not perform any private work for developers or other private parties within City H and, therefore, if it were designated city engineer for City H, WXY would not be reviewing the work it performed for private clients.",
+        "Turning to the facts, the Board believes many of the same considerations present in BER Case Nos. 63-5 and 74-2 are applicable to the present case. The facts indicate that Engineer A and his firm, WXY Engineering, have provided services to City H for many years and it appears that City H will gain the benefit of that experience and expertise. Moreover, the Board does not concur with City H official’s concern that because WXY is under contract with City H, having WXY serve as city engineer would constitute a conflict of interests. Both the previously cited BER cases, as well as subsequent BER decisions, do not agree with the city official’s conclusion. This view is reinforced by the fact that WXY does not perform any private work within City H and would not be reviewing the work it performed for private clients.",
+        "It would be ethical for Engineer A’s firm, WXY Engineers, to serve as city engineer for City H, perform general consulting services, and be under contract to provide specific design services."
+      ],
+      "related_entities": [
+        [
+          "Engineer A WXY President Engineer",
+          "Engineer_A_WXY_President_Engineer"
+        ],
+        [
+          "WXY Prospective City Engineer Firm",
+          "WXY_Prospective_City_Engineer_Firm"
+        ],
+        [
+          "City H Client Municipality",
+          "City_H_Client_Municipality"
+        ],
+        [
+          "WXY Three Active City Contracts",
+          "WXY_Three_Active_City_Contracts"
+        ],
+        [
+          "One Official's Concern About a Conflict",
+          "Alleged_WXY_City_Engineer_Conflict"
+        ],
+        [
+          "WXY No Private Work Self Review",
+          "WXY_No_Private_Work_Self_Review"
+        ],
+        [
+          "BER Case No. 63-5",
+          "BER_Case_No._63-5"
+        ],
+        [
+          "BER Case No. 74-2",
+          "BER_Case_No._74-2"
+        ]
+      ]
     },
     "review": {
       "title": "Reviewing WXY’s designs",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The Board excludes self-review and specifies no particular substitute procedure.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The Board limits the general consulting role to work that excludes review of WXY’s own designs.",
       "grounds": "WXY would design individual projects while advising the city.",
       "warrant": "A firm assessing its own designs for a public client would be participating in public decisions about its own services.",
       "backing": "Section II.4.d restricts participation in decisions involving services provided by the engineer or firm.",
@@ -73,13 +112,29 @@
         "Limits on self-review",
         "WXY_Self-Review_Prohibition"
       ],
-      "analyses": [
-        "DP2"
+      "analyses": [],
+      "evidence": [
+        "Engineers in public service as members, advisors, or employees of a governmental or quasi-governmental body or department shall not participate in decisions with respect to services solicited or provided by them or their organizations in private or public engineering practice.",
+        "The Board is of the view that it would be ethical for Engineer A and his firm WXY to serve as city engineer for City H, perform general consulting services where these services do not include reviewing the work of Engineer A’s firm and be under contract to provide specific design services on individual city projects."
+      ],
+      "related_entities": [
+        [
+          "Proposed Dual Role for WXY",
+          "WXY_Dual_Capacity_Service_To_City_H"
+        ],
+        [
+          "No Self-Review by WXY",
+          "No_Self-Review_by_WXY"
+        ],
+        [
+          "WXY Self-Review Objectivity Duty",
+          "WXY_Self-Review_Objectivity_Duty"
+        ]
       ]
     },
     "disclosure": {
       "title": "Changed circumstances",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "WXY must disclose later circumstances that could create a conflict.",
       "grounds": "The absence of private work in the city matters to the Board. The opinion identifies new local private work or a prospect of self-review as possible changes.",
       "warrant": "The city needs to know when the basis for accepting the arrangement changes so it can reconsider the conflict.",
@@ -91,12 +146,32 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "Engineers shall disclose all known or potential conflicts of interest that could influence or appear to influence their judgment or the quality of their services.",
+        "The Board is of the view that it would be ethical for Engineer A and his firm WXY to serve as city engineer for City H, perform general consulting services where these services do not include reviewing the work of Engineer A’s firm and be under contract to provide specific design services on individual city projects.  However, the Board would caution that WXY will need to disclose further circumstances (e.g., private work in city, reviewing its own work, etc.) that might create a potential for a conflict of interest. Under different factual circumstances, the city may have to revisit the ethical considerations raised."
+      ],
+      "related_entities": [
+        [
+          "WXY Engineers Consultant Firm",
+          "WXY_Engineers_Consultant_Firm"
+        ],
+        [
+          "Conflict Disclosure in Dual City Service",
+          "Conflict_Disclosure_in_Dual_City_Service"
+        ],
+        [
+          "WXY Future Circumstances Disclosure",
+          "WXY_Future_Circumstances_Disclosure"
+        ],
+        [
+          "WXY Conflict Disclosure Duty",
+          "WXY_Conflict_Disclosure_Duty"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "Whether City H should publish its safeguards.",
-    "DP5": "Which staffing option City H should choose."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

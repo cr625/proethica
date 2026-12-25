@@ -2,7 +2,7 @@
   "case_id": "163",
   "ber": "86-2",
   "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
-  "questions_sha256": "bd65271013fc509b1c4d0a4d6f6c26b5dde252113780fbce011b3be019155930",
+  "questions_sha256": "e2e49429247cdcb86a5c500280cf4891bbb195cbc029a9fca0a927b5837e6d6a",
   "conclusion_sha256": "a2ad44ea95d56d4fd43ca0cf69c11dd4eb3be70b3ecb91540c87d61f5d23bca6",
   "opening": "Engineer A is chief engineer at a large firm, helps establish design concepts and requirements, checks progress and answers technical questions. The number of simultaneous projects prevents detailed review of the designs. Engineer A has confidence in the staff.",
   "participants": [
@@ -20,6 +20,11 @@
       "Graduate engineers",
       "Unregistered staff members preparing other plans",
       "Graduate_Engineers_Subordinate_Engineers"
+    ],
+    [
+      "Engineering firm",
+      "Firm responsible for arranging supervision of work by unlicensed staff",
+      "Engineering_Firm_Employer"
     ]
   ],
   "moments": [
@@ -46,8 +51,8 @@
   "arguments": {
     "chief": {
       "title": "The chief engineer’s seal",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "In this opinion, the Board found it unethical for Engineer A to seal plans that Engineer A had not prepared or had not checked and reviewed in detail.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found it unethical for A to seal plans he had not prepared or had not checked and reviewed in detail.",
       "grounds": "Engineer A supplied guidance but could not examine the designs in detail and relied on confidence in staff.",
       "warrant": "Taking responsibility by seal requires personal understanding of the work. Confidence in a preparer cannot establish that understanding.",
       "backing": "The Board reads competence, direction and control, and coordination together under II.2.a through II.2.c.",
@@ -57,13 +62,57 @@
         "Review_Adequacy_in_Chief_Engineer_Sealing"
       ],
       "analyses": [
-        "DP1",
-        "DP5"
+        "DP1"
+      ],
+      "qualifier": "In Case 85-3 the engineer lacked the relevant qualifications. Here the Board focuses on the extent of A’s supervision of delegated work.",
+      "evidence": [
+        "Because of the size of the organization and the large number of projects being designed at any one time, Engineer A finds it impossible to give a detailed review or check of the design. He believes he is ethically and legally correct in not doing so because of his confidence in the ability of those he has hired and who are working under his general direction and supervision.",
+        "In the present case there is no indication that Engineer A possesses all of the qualifications or the experience to perform all of the requisite services. Rather, the issue here is the extent to which a professional engineer may ethically seal all of the documents the preparation of which he has delegated to subordinates.",
+        "We recognize that the role of the chief engineer in an engineering firm may be that of a \"manager who provides guidance, direction, and counsel to those within his responsible charge.\" Indeed, in a large engineering firm this role is crucial to the successful operation of the firm. As in the facts in the instant case, the chief engineer should be involved at the outset of the project in the establishment of the design concept and the design requirements, as well as in the review of the various elements of the design or project status as the project develops. In addition, the chief engineer should be available to consult on technical questions relating to the project design.",
+        "It is unethical for Engineer A to seal plans that have not been prepared by him, or which he has not checked and reviewed in detail."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Chief Engineer",
+          "Engineer_A_Chief_Engineer"
+        ],
+        [
+          "A's Seal Without Detailed Review",
+          "Seal_On_Unreviewed_Subordinate_Plans"
+        ],
+        [
+          "Review Infeasibility In Large Firm",
+          "Review_Infeasibility_In_Large_Firm"
+        ],
+        [
+          "Belief In Correctness Of Sealing Practice",
+          "Belief_In_Correctness_Of_Sealing_Practice"
+        ],
+        [
+          "General Direction Supervision Arrangement",
+          "General_Direction_Supervision_Arrangement"
+        ],
+        [
+          "Extent of A's Qualifications Unspecified",
+          "Engineer_A_Qualification_Shortfall"
+        ],
+        [
+          "Understanding and Cognizance Before Sealing",
+          "Understanding_and_Cognizance_Before_Sealing"
+        ],
+        [
+          "Engineer A Seal Cognizance Boundary",
+          "Engineer_A_Seal_Cognizance_Boundary"
+        ],
+        [
+          "Case 85-3",
+          "Case_85-3"
+        ]
       ]
     },
     "segments": {
       "title": "Responsibility for technical segments",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Each technical segment should bear the signature and seal of its qualified preparer.",
       "grounds": "Registered engineers prepared plans that the chief engineer sealed in their place.",
       "warrant": "Project coordination leaves responsibility for the technical work with those qualified to prepare it.",
@@ -75,12 +124,31 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Engineer A is the Chief Engineer within a large engineering firm, and affixes his seal to some of the plans prepared by registered engineers working under his general direction who do not affix their seals to the plans.",
+        "Engineers may accept assignments and assume responsibility for coordination of an entire project and sign and seal the engineering documents for the entire project, provided that each technical segment is signed and sealed only by the qualified engineers who prepared the segment.",
+        "To this end, we reiterate the language contained in Section II.2.c. noting that \"each technical segment [shall be] signed and sealed only by the qualified engineers who prepared the segment.\""
+      ],
+      "related_entities": [
+        [
+          "Registered Engineers Subordinate Engineers",
+          "Registered_Engineers_Subordinate_Engineers"
+        ],
+        [
+          "Registered Engineers Design Competence",
+          "Registered_Engineers_Design_Competence"
+        ],
+        [
+          "Engineer A Segment Seal Exclusivity",
+          "Engineer_A_Segment_Seal_Exclusivity"
+        ]
       ]
     },
     "graduates": {
       "title": "Direction of graduate engineers",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
-      "claim": "The firm must ensure that the registered engineers who seal the documents directly control and personally supervise the graduates’ work.",
+      "attribution": "ProEthica's analysis of the Board's discussion",
+      "claim": "The firm must arrange direct control and personal supervision by the registered engineers who will seal the graduates’ work. That responsibility falls to A for plans he seals.",
       "grounds": "Unregistered graduates prepared plans under general supervision with periodic review and access to advice.",
       "warrant": "The seal must correspond to responsibility exercised during preparation. Availability for consultation alone falls short.",
       "backing": "The Board interprets II.2.b using the model law definition of responsible charge as direct control and personal supervision.",
@@ -91,11 +159,41 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "evidence": [
+        "At times Engineer A also seals plans prepared by non-registered, graduate engineers working under his general supervision.",
+        "More pertinent to the engineering profession, however, is the National Council of Engineering Examiners Model Law, which is endorsed by this Board and reads as follows: responsible charge--the term \"responsible charge\" as used in this act shall mean \"direct control and personal supervision of engineering work.\"",
+        "Finally, we would also note that whereas in the instant case the work is being performed by individuals who are not licensed professional engineers, the firm has an ethical obligation that this work be performed under the direct control and personal supervision of registered engineers who would seal the document."
+      ],
+      "related_entities": [
+        [
+          "Graduate Engineers Subordinate Engineers",
+          "Graduate_Engineers_Subordinate_Engineers"
+        ],
+        [
+          "Engineering Firm Employer",
+          "Engineering_Firm_Employer"
+        ],
+        [
+          "Unlicensed Staff Preparation Condition",
+          "Unlicensed_Staff_Preparation_Condition"
+        ],
+        [
+          "NCEE Model Law",
+          "NCEE_Model_Law"
+        ],
+        [
+          "Responsible Charge in Sealing Delegated Plans",
+          "Responsible_Charge_in_Sealing_Delegated_Plans"
+        ],
+        [
+          "Engineer A Supervisory Control",
+          "Engineer_A_Supervisory_Control"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How to organize staffing or project intake to permit adequate supervision."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

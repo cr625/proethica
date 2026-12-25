@@ -2,7 +2,7 @@
   "case_id": "162",
   "ber": "78-5",
   "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
-  "questions_sha256": "bcbbd1f68f14a6b871de1aeb490fa42401f1aa7b07ca368776e14d13c9f6315a",
+  "questions_sha256": "8125468b28a445f637ea718b29bf4d1295b2797d12c5111aa110650e75f80acc",
   "conclusion_sha256": "716840379937c11d474cda4676ecd172e57bc576d2d2e389ce54fae2fb0ebf63",
   "opening": "A public utility authority shortlists seven firms for a complex power facility expansion. Firm A proposes a joint venture. After the initial interview, the screening committee says at a public meeting that the team lacks sufficient experience in certain areas and needs more specialist support.",
   "participants": [
@@ -46,7 +46,7 @@
   "arguments": {
     "qualifications": {
       "title": "Responding to the technical gap",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Firm A had to upgrade qualifications internally or externally or withdraw from consideration.",
       "grounds": "The client’s screening committee identified a need for additional experience and specialist support.",
       "warrant": "Shared responsibility in a joint venture leaves the need for technical competence intact. Remaining a candidate requires a reasonable effort to meet the client’s identified needs.",
@@ -58,11 +58,38 @@
       ],
       "analyses": [
         "DP4"
+      ],
+      "evidence": [
+        "Firm A, one of the seven, following an initial interview, was advised that the screening committee of the authority felt that its joint venture proposal did not indicate sufficient experience in certain technical aspects, nor reflect a desirable backup of specialized technical personnel.",
+        "The earlier case related to a single firm employing other firms as associates for part of the work, with the prime firm retaining full legal responsibility for the project assignment. But we see no real difference in the ethical obligation when instead of one \"prime\" firm the legal entity is to be a joint venture in which all the involved firms are jointly responsible.",
+        "In fact, under the mandate of 6 of the code, Firm A might be held in violation if it did not make a reasonable effort to upgrade the qualifications of the joint venture for the assignment once it was indicated that additional technical support was required by the client. When that aspect was indicated on behalf of the client by the screening committee Firm A had no ethical choice but to upgrade its qualifications through either internal or external revisions in its proposal, or eliminate itself from further consideration."
+      ],
+      "related_entities": [
+        [
+          "Firm A Consultant Engineering Firm",
+          "Firm_A_Consultant_Engineering_Firm"
+        ],
+        [
+          "Joint Venture Participant Firms",
+          "Joint_Venture_Participant_Firms"
+        ],
+        [
+          "Indicated Technical Support Deficiency",
+          "Indicated_Technical_Support_Deficiency"
+        ],
+        [
+          "Joint Venture Joint Responsibility",
+          "Joint_Venture_Joint_Responsibility"
+        ],
+        [
+          "Firm A Unqualified Competition Bar",
+          "Firm_A_Unqualified_Competition_Bar"
+        ]
       ]
     },
     "request": {
       "title": "Asking to revise",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found Firm A’s request ethical.",
       "grounds": "Firm A had arranged for additional expertise and sought permission to reflect the change before selection.",
       "warrant": "Improving the actual team can help a client identify the best qualified firm even when the change also improves the applicant’s prospects.",
@@ -74,11 +101,35 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "Upon learning of this reaction from the screening committee at a public meeting and prior to a selection by the authority, Firm A proceeded to arrange for other participation as part of the joint venture to overcome the apparent deficiencies in its overall ability to provide the total services needed to be selected for negotiations. Firm A requested the utility authority to allow it to modify its qualification statement and proposal in light of the change it had made in the team, with the understanding that all competing firms be allowed to likewise modify their statements of qualification, if desired.",
+        "Turning, however, to the ethical issue, we observed in Case 71-2 that 6 of the code \"...recognizes the propriety and value of the prime professional or client retaining the services of experts and specialists in the interest of the project.\" And further in that case, \". . .Section 6 contemplates that a prime professional will be expected to retain or recommend the retention of experts and specialists in situations in which the prime professional is performing substantial services of a project.\"",
+        "The earlier case related to a single firm employing other firms as associates for part of the work, with the prime firm retaining full legal responsibility for the project assignment. But we see no real difference in the ethical obligation when instead of one \"prime\" firm the legal entity is to be a joint venture in which all the involved firms are jointly responsible.",
+        "It was ethical for Firm A to seek to alter its qualification proposal in order to improve its position to secure the contract."
+      ],
+      "related_entities": [
+        [
+          "Pre-Selection Decision Window",
+          "Pre-Selection_Decision_Window"
+        ],
+        [
+          "Firm A Competence Augmentation Duty",
+          "Firm_A_Competence_Augmentation_Duty"
+        ],
+        [
+          "Firm A Team Assembly",
+          "Firm_A_Team_Assembly"
+        ],
+        [
+          "Case 71-2",
+          "Case_71-2"
+        ]
       ]
     },
     "fairness": {
       "title": "Equal opportunity to revise",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board saw no fairness objection if all competitors had the same opportunity.",
       "grounds": "Firm A proposed that other firms could revise too, and the authority granted the request.",
       "warrant": "Equal access to revision allows firms to respond to the client’s needs without giving one applicant an exclusive advantage.",
@@ -91,11 +142,46 @@
       "analyses": [
         "DP3"
       ],
-      "note": "The Board expressly leaves compliance with procurement law undecided."
+      "note": "The Board expressly leaves compliance with procurement law undecided.",
+      "qualifier": "The Board leaves compliance with procurement law undecided. The objection came from some members of the public and city council.",
+      "evidence": [
+        "Firm A requested the utility authority to allow it to modify its qualification statement and proposal in light of the change it had made in the team, with the understanding that all competing firms be allowed to likewise modify their statements of qualification, if desired.The utility authority, after receiving advice that there was no legal impediment involved, granted the request of Firm A and a revised qualification proposal was submitted to it. Subsequently, some members of the public and of the city council objected to allowing Firm A to alter its qualification proposal, alleging that in doing so it violated the intent of the governing procurement law, and that Firm A had acted unethically in making its request.",
+        "It is beyond our charter to pass judgment on the issue whether the utility authority violated the governing state law or the local ordinance on engineering services procurement.",
+        "The remaining issue, presumably, is whether it is fair to allow a competing firm to revise the elements making up the team of its joint venture in order to meet a higher level of qualification on the basis of public comments made by the screening committee. We do not see any basis to question the fairness of such a procedure when all competing firms are given the same opportunity."
+      ],
+      "related_entities": [
+        [
+          "Public Utility Authority Client",
+          "Public_Utility_Authority_Client"
+        ],
+        [
+          "Competing Qualified Firms",
+          "Competing_Qualified_Firms"
+        ],
+        [
+          "Objecting City Council Members",
+          "Objecting_City_Council_Members"
+        ],
+        [
+          "Objecting Members of the Public",
+          "Objecting_Members_of_the_Public"
+        ],
+        [
+          "Equal Modification Opportunity Condition",
+          "Equal_Modification_Opportunity_Condition"
+        ],
+        [
+          "Utility Authority Procurement Law Intent Boundary",
+          "Utility_Authority_Procurement_Law_Intent_Boundary"
+        ],
+        [
+          "Utility Authority Equal Opportunity Bar",
+          "Utility_Authority_Equal_Opportunity_Bar"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP2": "Whether the committee should have communicated its assessment at a public meeting."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

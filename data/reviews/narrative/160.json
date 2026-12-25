@@ -2,7 +2,7 @@
   "case_id": "160",
   "ber": "65-12",
   "source_sha256": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
-  "questions_sha256": "59f63832a19b7e017aaa00fb39614ea24907ac35fe5f82e201c94523f7622171",
+  "questions_sha256": "70efd4ecc02a991275160f4d8e33936a9ccf0915870588a65a5c7dd666f5f815",
   "conclusion_sha256": "223f34a4d61facbfb0fc4a823c35e06be9cb5a40e7d554082e65acc7ed5fbc7f",
   "opening": "Company A sends machinery plans and specifications to Company B for production. Company B’s engineers review the design and identify what they believe are miscalculations and technical deficiencies.",
   "participants": [
@@ -47,11 +47,11 @@
   "arguments": {
     "warn": {
       "title": "Notice and design changes",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The engineers should warn their employer and seek changes that would make the machinery safe in their judgment. The Board credits their warning.",
       "grounds": "The reviewers identified a possible threat to nearby people and informed their employer.",
       "warrant": "The employer needs to understand the consequences, and communicating a concern alone leaves the underlying design issue unresolved.",
-      "backing": "Former Sections 1(c), 2 and 2(a) address advice to the employer, consequences and priority of public welfare.",
+      "backing": "The Board credits the warning under former Sections 1(c), 2 and 2(a). Its conclusion also calls for efforts to change the design.",
       "reference": "provisions",
       "duty": [
         "Advice to the employer",
@@ -59,11 +59,38 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "The engineers of Company \"B\" called the matter to the attention of appropriate officials of their employer who, in turn, advised Company \"A\" of the concern expressed by the engineers of Company \"B\".",
+        "The engineers of Company \"B\" fulfilled their obligation under Section l(c) of the Code by notifying their employer that they did not believe the project would be successful as designed by the engineers of Company \"A\". They also met the requirements of Section 2 in pointing out the consequences to be expected from proceeding under the original plans and specifications. By their actions the engineers of Company \"B\" regarded their \"duty to the public welfare as paramount,\" as required by Section 2(a).",
+        "The ethical obligations of the engineers of Company \"B\" are to notify their employer of possible dangers to the public safety and seek to have the design and specifications altered to make the machinery safe in their opinion"
+      ],
+      "related_entities": [
+        [
+          "Company B Engineers Reviewing Engineers",
+          "Company_B_Engineers_Reviewing_Engineers"
+        ],
+        [
+          "Equipment Endangerment Risk",
+          "Equipment_Endangerment_Risk"
+        ],
+        [
+          "Persons In Proximity Public",
+          "Persons_In_Proximity_Public"
+        ],
+        [
+          "Company B Engineers Reporting Duty",
+          "Company_B_Engineers_Reporting_Duty"
+        ],
+        [
+          "Company B Engineers Consequence Reporting Duty",
+          "Company_B_Engineers_Consequence_Reporting_Duty"
+        ]
       ]
     },
     "review": {
       "title": "Independent assessment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "If the opinions cannot be reconciled, the reviewers should propose referring the issue to impartial experts.",
       "grounds": "The two engineering groups reached apparently sincere but different judgments about safety.",
       "warrant": "Independent technical judgment can help resolve a safety dispute that instructions from management cannot settle.",
@@ -75,11 +102,33 @@
       ],
       "analyses": [
         "DP5"
+      ],
+      "evidence": [
+        "Where, as in this case, there is an apparent honest difference of opinion as to the safety features of the machinery between the engineers of Company \"A\" and the engineers of Company \"B\" it would be appropriate for the question to be referred to an impartial body of experts, such as a technical engineering society in the particular field of practice, for an independent determination.",
+        "if the opinions cannot be reconciled they should propose submission of the problem to an independent and impartial body of experts"
+      ],
+      "related_entities": [
+        [
+          "Conflicting Engineering Conclusions",
+          "Conflicting_Engineering_Conclusions"
+        ],
+        [
+          "Impartial Expert Referral Availability",
+          "Impartial_Expert_Referral_Availability"
+        ],
+        [
+          "Company A Engineers Design Engineers",
+          "Company_A_Engineers_Design_Engineers"
+        ],
+        [
+          "Company B Engineers Objectivity Maintenance",
+          "Company_B_Engineers_Objectivity_Maintenance"
+        ]
       ]
     },
     "refuse": {
       "title": "Refusal to participate",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "Company B’s engineers should refuse all engineering activity on this project until satisfied that the machinery would be safe.",
       "grounds": "Their employer directed production despite their concerns. Company A’s engineers had prepared the plans.",
       "warrant": "Participation in production can expose people to the danger even when the participating engineers have no role in signing the design.",
@@ -92,28 +141,82 @@
       "analyses": [
         "DP2"
       ],
-      "rebuttal": "The possibility of losing employment does not displace the duty. Refusal need not await an expert review."
+      "rebuttal": "The possibility of losing employment does not displace the duty. Refusal need not await an expert review.",
+      "qualifier": "The duty continues while B’s engineers consider the machinery unsafe. Possible loss of employment does not excuse participation.",
+      "evidence": [
+        "Section 2(c) of the Code is specific in holding that engineers will not complete, sign, or seal plans and/or specifications that are not of a design safe to the public health and welfare. In this situation the engineers of Company \"B\" have not been requested, or required, to \"sign, or seal plans and/or specifications\" at all. This has been clone by the engineers of Company \"A\". A literal construction of the Code language may, therefore, indicate that the engineers of Company \"B\" may ethically proceed with their role in the production process. But we think that this is too narrow a reading of the Code and that the purpose and force of Section 2(c) is that the engineer will not participate in any way in engineering operations which endanger the public health and safety.",
+        "So long as the engineers of Company \"B\" hold to their opinion that the machinery as originally designed and specified would be unsafe to the public they should refuse to participate in its processing or production under the mandate of Section 2(c). While such refusal to comply with the instruction of their employer may cause a most difficult situation, or even lead to the loss of employment, we must conclude that these considerations are subordinate to the requirements of the Code.",
+        "unless and until the engineers of Company \"B\" are satisfied that the machinery would not jeopardize the public safety they should refuse to participate in any engineering activity connected with the project."
+      ],
+      "related_entities": [
+        [
+          "B's Instruction to Proceed",
+          "Proceed_Instruction_Despite_Concern"
+        ],
+        [
+          "No Request for B's Engineers to Sign or Seal",
+          "Company_B_Seal_Request_Absence"
+        ],
+        [
+          "Possible Job Loss if the Engineers Refuse",
+          "Company_B_Employment_Jeopardy"
+        ],
+        [
+          "Company B Engineers Unsafe Production Participation",
+          "Company_B_Engineers_Unsafe_Production_Participation"
+        ],
+        [
+          "Company B Engineers Employment Consideration Subordination",
+          "Company_B_Engineers_Employment_Consideration_Subordination"
+        ],
+        [
+          "Case 61-10",
+          "Case_61-10"
+        ]
+      ]
     },
     "authority": {
       "title": "Notice beyond the employer",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The discussion also calls for notice to the proper authority when the employer insists on proceeding with work the engineers consider unsafe.",
       "grounds": "Management had already heard the objection before directing the engineers to continue.",
       "warrant": "Once an employer insists on proceeding, notice confined to that employer may leave the public exposed.",
       "backing": "The last sentence of former Section 2(c) pairs notice to the proper authority with withdrawal.",
       "reference": "provisions",
       "duty": [
-        "Reporting a danger",
-        "Company_B_Engineers_Reporting_Duty"
+        "Notice and withdrawal under former Section 2(c)",
+        "Company_B_Engineers_Withdrawal_Duty"
       ],
       "analyses": [
         "DP6"
+      ],
+      "note": "The discussion names no specific authority. The facts end with the instruction to proceed.",
+      "evidence": [
+        "The officials of Company \"B\" instructed its engineers to proceed with the work.",
+        "The last sentence of Section 2(c) is likewise clear in requiring that the engineers not only notify proper authority of the dangers which they believe to exist, but that they also \"withdraw from further service on the project.\" This mandate applies to engineers serving clients or employers.",
+        "Section 2(c)-\"He will not complete, sign, or seal plans and/or specifications that are not of a design safe to the public health and welfare and in conformity with accepted engineering standards. If the client or employer insists on such unprofessional conduct, he shall notify the proper authorities and withdraw from further service on the project.\""
+      ],
+      "related_entities": [
+        [
+          "Company B Employer",
+          "Company_B_Employer"
+        ],
+        [
+          "Company B Officials",
+          "Company_B_Officials"
+        ],
+        [
+          "B's Instruction to Proceed",
+          "Proceed_Instruction_Despite_Concern"
+        ],
+        [
+          "Public Safety and the Employer's Instruction",
+          "Employer_Instruction_Duty_Conflict"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "Whether Company A’s engineers should repeat particular calculations.",
-    "DP4": "What internal procedure Company B’s management should follow."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

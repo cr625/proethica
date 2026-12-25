@@ -316,3 +316,34 @@ def test_committed_duty_and_condition_without_working_rows(monkeypatch):
         ('report', duty, 'prevailsOver'), (duty, condition, 'defeasibleUnder'),
         (condition, 'report', 'activatesObligation'),
     }
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_revocation_event_and_license_state_keep_distinct_edges(monkeypatch, reverse):
+    from rdflib import RDF
+
+    case = Namespace("http://proethica.org/ontology/case/148#")
+    core = Namespace("http://proethica.org/ontology/core#")
+    graph = Graph()
+    title = "Contractor License Revocation"
+    event = case.Contractor_License_Revocation_Event
+    state = case.Contractor_License_Revocation
+    for term, kind in [(state, core.State), (event, core.Event)]:
+        graph.add((term, RDF.type, kind))
+        graph.add((term, RDFS.label, Literal(title)))
+    graph.add((state, core.activatedByEvent, event))
+    graph.add((event, core.initiates, state))
+    monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
+    nodes = [
+        dict(id='event', entity_uri='', label=title, entity_type='events'),
+        dict(id='state', entity_uri=str(state), label=title, entity_type='States'),
+    ]
+    if reverse:
+        nodes.reverse()
+    lookup = {n['label'].lower(): n['id'] for n in nodes}
+    edges = []
+    _add_committed_graph_edges(148, nodes, edges, lookup)
+    assert {(e['source'], e['type'], e['target']) for e in edges} == {
+        ('event', 'initiates', 'state'),
+        ('state', 'activatedByEvent', 'event'),
+    }

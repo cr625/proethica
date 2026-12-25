@@ -2,7 +2,7 @@
   "case_id": "150",
   "ber": "08-10",
   "source_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
-  "questions_sha256": "1a952d72cf121a2225011d7f369dadfce2d01aac37bf8d1bc4c9a90d600fbd47",
+  "questions_sha256": "f25404ff6a9360cd987215e8e26247bdc1bdbb66e3b2e98fc439e44261aede3a",
   "conclusion_sha256": "669e5b8b5aa08548f80147032047ab73bd6f9e50d6f120b84da3bf5dd4233727",
   "opening": "Engineer B asks a colleague at MedTech, Engineer A, to evaluate a respirator designed for infants. Engineer A is an experienced professional engineer with no special expertise in respirators.",
   "participants": [
@@ -51,7 +51,7 @@
   "arguments": {
     "raise": {
       "title": "Initial notice",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board considered it proper to raise the safety issue.",
       "grounds": "Engineer A identified a potential danger during a requested evaluation and brought it to management.",
       "warrant": "A concern about potentially serious harm merits attention even while specialists still need to assess it.",
@@ -61,13 +61,35 @@
         "Public safety",
         "Engineer_A_Public_Safety_Duty"
       ],
-      "analyses": []
+      "analyses": [],
+      "evidence": [
+        "Following his review, although not an expert on respirators, Engineer A determines that a relief valve intended to protect against overpressure being applied to the infant’s lungs may have been incorrectly placed so that under certain circumstances, an infant could potentially experience dangerously high pressure levels—although no incidents have been reported. Correcting the error would involve stopping the manufacturing process for part of a week to correct problem. Engineer A brings the issue and his proposed solution to the attention of the appropriate manager, who is not an engineer, and Engineer A assumes that the matter will be taken care of immediately.",
+        "This conclusion does not diminish, in any way, Engineer A’s concern regarding his obligation to hold paramount public safety. As the facts indicate, Engineer A has properly raised the public safety issue, and it appears that MedTech was in the process of investigating the matter and determining whether a basis exists for those concerned. That investigation was presumably being conducted by individuals competent in the design and manufacturing of the respirator device in question."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Employee Engineer",
+          "Engineer_A_Employee_Engineer"
+        ],
+        [
+          "Infant Respirator Overpressure Risk",
+          "Infant_Respirator_Overpressure_Risk"
+        ],
+        [
+          "MedTech Manager",
+          "MedTech_Manager"
+        ],
+        [
+          "Public Safety Paramount in Respirator Case",
+          "Public_Safety_Paramount_in_Respirator_Case"
+        ]
+      ]
     },
     "threat": {
       "title": "The threatened report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found the threat unethical and said Engineer A should first have found out what MedTech was doing.",
-      "grounds": "Engineer A lacked specialist knowledge and had no part in the original design decisions. The manager described an ongoing inquiry despite the absence of a correction.",
+      "grounds": "A had no special expertise in respirators and had played no part in the design decisions. A month had passed without a correction, but the manager said the design team was investigating.",
       "warrant": "A delay in correction alone cannot establish that a review is inadequate. Understanding the work underway would help distinguish investigation from inaction.",
       "backing": "The Board weighs I.1 and II.4 and distinguishes the direct knowledge and scheduled hearing in Case 76-4.",
       "reference": "provisions",
@@ -76,16 +98,53 @@
         "Engineer_A_Internal_Recourse_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP2",
-        "DP3"
+        "DP1"
       ],
-      "note": "The Board names no particular official whom Engineer A had to ask."
+      "note": "The Board names no particular official whom Engineer A had to ask.",
+      "evidence": [
+        "However, a month later Engineer A learns from Engineer B that nothing has been done to correct the issue. Hundreds of new respirators are now on the market, and Engineer A is concerned about the increasing likelihood of a tragic event. Engineer A again urges the manager to take immediate action. When the manager indicates that the matter is still being looked into by a design team, Engineer A indicates that if prompt measures are not taken to correct the problem, he will be compelled to report the matter to an appropriate federal regulatory agency.",
+        "In the present case, unlike the facts in BER Case No. 76-4, Engineer A is not faced with a scheduled public hearing at which he believed he had an obligation to correctly report information that was within his personal knowledge and for which the failure to report could result in a direct and demonstrable harm to the public. In contrast, Engineer A is faced with a situation where, in his personal opinion, a serious risk may exist and the failure to adequately address the risk could result in tragic consequences. But unlike the facts and circumstances involved in BER Case No. 76-4, Engineer A was not personally involved in the engineering decision-making process and did not have any particular expertise in the technical area involved. Although an experienced professional engineer and by all indications a well-intended individual acting in good faith, as is sometimes the case in matters of this type, Engineer A may not be in possession of all of the necessary information to make an informed judgment. Engineer A’s statement—which essentially amounted to a threat to the manager—was not a reasonable or ethical response to the circumstances in question. The Board believes that there were more reasonable and appropriate internal mechanisms within MedTech that could and should have been explored by Engineer A before threatening to report the matter to governmental authorities. While Engineer A may have had legitimate concerns, those concerns should be balanced with other legitimate factors, including the objective consideration of the concerns, the level of potential risk involved, and a review of appropriate “next steps” to address the issue.",
+        "It was not ethical for Engineer A to indicate that if prompt measures are not taken to correct the problem, he will be compelled to report the matter to an appropriate federal regulatory agency. Instead, Engineer A should have sought to determine what internal steps are being taken to address the concerns."
+      ],
+      "related_entities": [
+        [
+          "A's Limited Experience With Respirators",
+          "Engineer_A_Respirator_Expertise_Gap"
+        ],
+        [
+          "Engineer B Colleague Engineer",
+          "Engineer_B_Colleague_Engineer"
+        ],
+        [
+          "Pending Internal Corrective Action",
+          "Pending_Internal_Corrective_Action"
+        ],
+        [
+          "MedTech Design Team",
+          "MedTech_Design_Team"
+        ],
+        [
+          "Possible Limits on A's Information",
+          "Engineer_A_Incomplete_Information"
+        ],
+        [
+          "Engineer A Faithful Agent Duty",
+          "Engineer_A_Faithful_Agent_Duty"
+        ],
+        [
+          "Engineer A Premature External Reporting",
+          "Engineer_A_Premature_External_Reporting"
+        ],
+        [
+          "BER Case No. 76-4",
+          "BER_Case_No._76-4"
+        ]
+      ]
     },
     "follow": {
       "title": "When to consider outside action",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "If inquiry showed no meaningful action, Engineer A should pursue further internal options. Only an unsatisfactory result from those efforts would lead to considering outside action here.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "If inquiries revealed no meaningful action, A should seek further recourse within MedTech. A should consider outside action only if those efforts proved unsatisfactory.",
       "grounds": "The risk remained a concern and the record gives no result of further inquiry.",
       "warrant": "The adequacy of the response determines whether additional channels are needed to protect the public.",
       "backing": "The Board applies public safety and faithful service under I.1 and II.4 to the sequence of further steps.",
@@ -97,11 +156,33 @@
       "analyses": [
         "DP4"
       ],
-      "qualifier": "The Board calls for considering outside action at that stage. It prescribes no automatic report."
+      "qualifier": "The Board calls for considering outside action at that stage. It prescribes no automatic report.",
+      "evidence": [
+        "This conclusion does not diminish, in any way, Engineer A’s concern regarding his obligation to hold paramount public safety. As the facts indicate, Engineer A has properly raised the public safety issue, and it appears that MedTech was in the process of investigating the matter and determining whether a basis exists for those concerned. That investigation was presumably being conducted by individuals competent in the design and manufacturing of the respirator device in question.",
+        "If after making additional inquiries, Engineer A determines that no meaningful actions are being taken to address the issue, Engineer A should explore internal mechanisms within MedTech to seek further recourse regarding this issue. Only if such efforts do not produce satisfactory results should Engineer A consider exploring external avenue for action.",
+        "It was not ethical for Engineer A to indicate that if prompt measures are not taken to correct the problem, he will be compelled to report the matter to an appropriate federal regulatory agency. Instead, Engineer A should have sought to determine what internal steps are being taken to address the concerns. However, if after making additional inquiries, Engineer A determined that no meaningful action was being taken to address the issue, Engineer A should have explored internal mechanisms within MedTech to seek further recourse regarding this issue. Only if such efforts did not produce satisfactory results should Engineer A consider exploring external avenues for action."
+      ],
+      "related_entities": [
+        [
+          "Internal Mechanisms Available MedTech",
+          "Internal_Mechanisms_Available_MedTech"
+        ],
+        [
+          "Conditions for Considering an External Report",
+          "Engineer_A_Conditional_Reporting_Duty"
+        ],
+        [
+          "Federal Regulatory Agency",
+          "Federal_Regulatory_Agency"
+        ],
+        [
+          "Engineer A Reporting Threshold Judgment",
+          "Engineer_A_Reporting_Threshold_Judgment"
+        ]
+      ]
     }
   },
-  "open_issues": {
-    "DP5": "Whether Engineer B should seek a separate internal review."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

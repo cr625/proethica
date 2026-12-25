@@ -2,7 +2,7 @@
   "case_id": "146",
   "ber": "19-1",
   "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
-  "questions_sha256": "498d82964468cb7a96e4046aadf764618695cefd8781cafd0c543126782c6f74",
+  "questions_sha256": "3cb258a08f33a6c3dc72a7c27aa8ad00614e5ea678d02cb9d93ccfba13d66718",
   "conclusion_sha256": "59e2babdd59b9aca07c5fa9c7462a35e528aad89e3a7fddd62a69ab69a04f165",
   "opening": "Engineer A specializes in air pollution control and emissions permitting, holds licenses in four states and has practiced successfully for 25 years. Engineer A has kept his autism private from employers, including the firm where he has worked for five years.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "privacy": {
       "title": "A personal choice",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board leaves disclosure entirely to Engineer A. He is free to advocate for himself or keep the information private.",
       "grounds": "Engineer A has a sustained record of successful practice and is weighing openness against concern about possible career consequences.",
       "warrant": "Respect for privacy allows the individual to choose whether to share personal information that has little if any apparent bearing on professional performance.",
@@ -44,29 +44,81 @@
       ],
       "analyses": [
         "DP1"
+      ],
+      "evidence": [
+        "One of the speakers presented on self-advocacy, which encourages autistic individuals, when able, to share who they are and what they can do.",
+        "Engineer A would like to be open about his autism, but because Engineer A obtained his employment without disclosing his autism, Engineer A is concerned that doing so might place his career in jeopardy. At the least, disclosure could limit his career options if his employer and potential future employers have biases or concerns about client interactions.",
+        "In sum, the essence of this case is more a personal matter than an ethical matter. Engineer A certainly has the right to advocate for himself at his sole discretion. At the same time, Engineer A has a personal right to privacy and, for whatever reason, the right to not communicate aspects of his condition that do not appear to affect his ability to practice engineering. The extent of one’s legitimate right to privacy cannot be measured by language in the NSPE Code of Ethics relating to the “avoidance of deception.” To do so would give an unintended and far too broad meaning to the NSPE Code of Ethics.",
+        "Engineer A is certainly free to disclose his autism if he so chooses. However, the NSPE Code of Ethics does not compel disclosure nor does a failure to disclose somehow constitutes a “deception.”"
+      ],
+      "related_entities": [
+        [
+          "Engineer A Professional Engineer",
+          "Engineer_A_Professional_Engineer"
+        ],
+        [
+          "Current Employer of Engineer A",
+          "Current_Employer_of_Engineer_A"
+        ],
+        [
+          "A’s Concern About Possible Bias",
+          "Career_Jeopardy_From_Disclosure"
+        ],
+        [
+          "A’s Choice About Disclosure",
+          "Personal_Matter_Holding"
+        ],
+        [
+          "Engineer A Full Disclosure Duty",
+          "Engineer_A_Full_Disclosure_Duty"
+        ]
       ]
     },
     "deception": {
       "title": "The meaning of deception",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found no deception in the earlier nondisclosure.",
       "grounds": "The record shows competent practice and no attempt to conceal professional conduct.",
       "warrant": "Extending the prohibition on deception to private information in these circumstances would exceed its purpose.",
-      "backing": "The Board distinguishes I.5 as applied here from Case 03-6, which concerned a revoked contractor’s license and professional conduct.",
+      "backing": "I.5 prohibits deception. In Case 03-6 the employer sought information about professional conduct, including a contractor’s license revocation.",
       "reference": "provisions",
       "duty": [
         "Scope of the rule on deception",
         "Avoidance_of_Deception_Scope"
       ],
       "analyses": [
-        "DP2",
-        "DP4"
+        "DP2"
+      ],
+      "evidence": [
+        "Engineer A, a professional engineer licensed in four states, specializes in air pollution control and air emissions permitting and has practiced professional engineering successfully for 25 years for multiple employers.",
+        "In contrast, the facts of the present case demonstrate no effort to conceal any conduct relating to the practice of engineering or related fields. Instead, the facts relate to a personal condition with little if any apparent impact on the individual’s ability to successfully practice engineering. The facts indicate that Engineer A functioned as a professional engineer and had a successful professional career, practicing competently, as required by the NSPE Code of Ethics.",
+        "Engineer A is certainly free to disclose his autism if he so chooses. However, the NSPE Code of Ethics does not compel disclosure nor does a failure to disclose somehow constitutes a “deception.”"
+      ],
+      "related_entities": [
+        [
+          "Autism Nondisclosure To Employers",
+          "Autism_Nondisclosure_To_Employers"
+        ],
+        [
+          "A’s Record of Competent Practice",
+          "Non-Impairing_Autism_Condition"
+        ],
+        [
+          "Engineer A Deception Avoidance Duty",
+          "Engineer_A_Deception_Avoidance_Duty"
+        ],
+        [
+          "Engineer A Deceptive Acts Prohibition",
+          "Engineer_A_Deceptive_Acts_Prohibition"
+        ],
+        [
+          "BER Case 03-6",
+          "BER_Case_03-6"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP3": "What specific measures an employer should take to address possible bias.",
-    "DP5": "How to answer a direct interview question about autism."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

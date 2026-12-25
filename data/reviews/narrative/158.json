@@ -2,7 +2,7 @@
   "case_id": "158",
   "ber": "85-3",
   "source_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
-  "questions_sha256": "00f582e0146f2395444e76f66b140337b3dfbbe0c18db217beea9302c8e1e2a1",
+  "questions_sha256": "c92016607a6c23b2f420d34b3c50eacb78b6d2ed58e138a03d07034fed53d5c1",
   "conclusion_sha256": "827f331085730c6132bcf62eb75ecd70b4705dffadbec735b0d3ae82ed5ab749",
   "opening": "A county ordinance requires the county surveyor to hold a P.E. license. The first appointee lacks that license and cannot continue. The commissioners select Engineer A, a licensed professional engineer whose education and experience are entirely in chemical engineering.",
   "participants": [
@@ -32,7 +32,7 @@
   "arguments": {
     "accept": {
       "title": "Competence for the appointment",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
       "claim": "The Board found it unethical for Engineer A to accept the position.",
       "grounds": "Engineer A met the stated P.E. requirement but lacked relevant training or experience in surveying and highway improvements.",
       "warrant": "Protecting the public through oversight requires judgment specific to the work being overseen. A general license alone cannot establish that capacity.",
@@ -43,18 +43,58 @@
         "Engineer_A_Competence_Duty"
       ],
       "analyses": [
-        "DP1",
-        "DP3"
+        "DP1"
       ],
-      "qualifier": "The Board addresses the Code and expressly declines to interpret state registration laws."
+      "qualifier": "The Board addresses the Code and expressly declines to interpret state registration laws.",
+      "evidence": [
+        "A local county ordinance requires that the position of county surveyor be filled by a P.E. The first appointee to the position was not a P.E. and was therefore deemed unqualified to continue in the position. The county commissioners met and decided to appoint Engineer A, a P.E. with experience and educational background solely in the field of chemical engineering. Engineer A accepted the position.The duties and responsibilities of the position of county surveyor include oversight of surveying reports and highway improvement projects but do not include actual preparation of engineering or surveying documents.",
+        "The Board notes that its evaluation of the facts of this case is limited to an interpretation of the NSPE Code of Ethics and in no way constitutes an interpretation of any state engineering or surveying registration law in recognition of the great disparity in state registration laws and rules of professional conduct.",
+        "While it is true that Engineer A meets the legal requirements for the position because he is a licensed professional engineer, professional ethics requires an engineer to go beyond what is specifically permitted by the law.",
+        "In Section II.2., the introductory section makes the clear statement that the engineer is obligated to perform services only in his area of competence. We do not think it would be consistent with the Code provision for Engineer A to act as a county surveyor when his expertise is limited to the field of chemical engineering.",
+        "It was unethical for Engineer A to accept the position as county surveyor."
+      ],
+      "related_entities": [
+        [
+          "Engineer A County Surveyor",
+          "Engineer_A_County_Surveyor"
+        ],
+        [
+          "County Surveyor PE Requirement",
+          "County_Surveyor_PE_Requirement"
+        ],
+        [
+          "A Met the County's P.E. Requirement",
+          "Engineer_A_Legally_Qualified_for_Position"
+        ],
+        [
+          "Engineer A Discipline Mismatch",
+          "Engineer_A_Discipline_Mismatch"
+        ],
+        [
+          "Engineer A Chemical Engineering Competence",
+          "Engineer_A_Chemical_Engineering_Competence"
+        ],
+        [
+          "Public Welfare in Surveying Oversight",
+          "Public_Welfare_in_Surveying_Oversight"
+        ],
+        [
+          "Engineer A County Surveyor Competence Boundary",
+          "Engineer_A_County_Surveyor_Competence_Boundary"
+        ],
+        [
+          "Engineer A Legal Sufficiency Bar",
+          "Engineer_A_Legal_Sufficiency_Bar"
+        ]
+      ]
     },
     "staff": {
       "title": "Relying on specialists",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "The Board rejected the suggestion that qualified staff preparing or approving the documents would resolve the problem.",
-      "grounds": "The surveyor would retain responsibility for overseeing the work even if others prepared the documents.",
+      "grounds": "The position involves oversight. The Board considers a possible arrangement in which qualified people prepare or approve the documents.",
       "warrant": "Delegating preparation leaves the surveyor responsible for judgments that require substantive knowledge of the field.",
-      "backing": "The Board reads the coordination provision in II.2.c together with the competence limits in II.2 and II.2.a.",
+      "backing": "The Board reads II.2.c with II.2 and II.2.a. Cases 71-2 and 78-5 illustrate the staffing flexibility of consulting firms.",
       "reference": "provisions",
       "duty": [
         "Qualified oversight",
@@ -62,11 +102,33 @@
       ],
       "analyses": [
         "DP2"
+      ],
+      "evidence": [
+        "Under the facts of this case, the job responsibilities of the county surveyor do not include actual preparation or approval of engineering or surveying documents; however, the job responsibilities do include oversight of surveying reports and highway improvements. Such oversight is important in protecting the interests of the public and must be performed by one with expertise and background in the areas of surveying and highway improvements.",
+        "It could be stated that Engineer A's responsibilities did not include actual preparation or approval of engineering or surveying documents, that instead such documents would be prepared or approved by qualified individuals, and that Engineer A's role would be to oversee those documents and reports. We are convinced that neither is this the intent of the Code provisions nor is this what is commonly understood to be the proper oversight role of a county surveyor.",
+        "First, Section II.2.c. must be read in the context of the other provisions that precede it and that relate to the ethical requirement that one should not perform services in areas where one lacks competence. Second, at a bare minimum, we think that one who is serving in the role as a county surveyor must have at least some substantive degree of background and experience in order to accept such a position. We fail to see how an individual, without such background or experience, could properly perform and exercise the judgment and discretion required by the job."
+      ],
+      "related_entities": [
+        [
+          "Oversight-Only Surveyor Duty Scope",
+          "Oversight-Only_Surveyor_Duty_Scope"
+        ],
+        [
+          "Engineer A Delegation Avenue Bar",
+          "Engineer_A_Delegation_Avenue_Bar"
+        ],
+        [
+          "BER Case 71-2",
+          "BER_Case_71-2"
+        ],
+        [
+          "Case 78-5",
+          "Case_78-5"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "How to assess the commissioners’ own selection process."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }

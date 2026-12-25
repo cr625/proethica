@@ -2,7 +2,7 @@
   "case_id": "147",
   "ber": "97-11",
   "source_sha256": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
-  "questions_sha256": "fed1e8bea040d97ad0fccee82ec1bb4baa26e44b98441d46da4bc53213b7d273",
+  "questions_sha256": "126f0f325ec47b1098e959d5e9a439f91dd6bd742fe9396373b3a37a130be775",
   "conclusion_sha256": "63f33e06437f1e91ecd6578860eef345076564e59140be9a7a0c359cb67f6484",
   "opening": "Engineer A prepares plans, specifications and a Critical Path Method schedule for Client B’s manufacturing facility. During the engagement, the state engineering board contacts Engineer A about an ethics complaint by Client C alleging a lack of competence on another project involving similar services.",
   "participants": [
@@ -37,8 +37,8 @@
   "arguments": {
     "report": {
       "title": "No automatic duty to report",
-      "attribution": "ProEthica’s analysis of the Board’s conclusion",
-      "claim": "The Board found it ethical for Engineer A to withhold notice of this complaint from Client B.",
+      "attribution": "ProEthica's analysis of the Board's conclusion",
+      "claim": "The Board found it ethical for Engineer A to leave the pending complaint unreported to Client B.",
       "grounds": "Client C alleged incompetence on similar work. The state board had contacted Engineer A about the complaint.",
       "warrant": "A pending allegation establishes no deficiency in the engineer’s qualifications. Similarity of the work alone does not make silence about the allegation deceptive.",
       "backing": "The Board applies II.3.a and III.3.a by considering whether the omission misled the client.",
@@ -48,13 +48,48 @@
         "Honesty_toward_Client_B"
       ],
       "analyses": [
-        "DP1",
-        "DP2"
+        "DP1"
+      ],
+      "evidence": [
+        "Client C alleges that Engineer A lacked the competence to perform the services in question. Engineer A does not believe it is necessary to notify Client B of the pending complaint.",
+        "The facts in the present case are somewhat different than those involved in BER Case Nos. 83-1 and 90-4, because the earlier cases involved efforts by an engineering firm to enhance the firm’s credentials by implying that the firm had a higher level of expertise than it actually had. In contrast, the present case involves a situation that could reflect negatively on Engineer A and his firm. However, the Board does not believe the nature of the information -- whether positive or negative -- is at issue. The issue of greatest importance in each of these cases appears not to be whether a client would be pleased or disappointed with the information, but whether the information communicated (or in the present case not communicated) amounts to an act that misleads or deceives the client.",
+        "The Board is of the opinion that while an engineer clearly has an ethical obligation to act as a faithful agent and trustee for the benefit of a client, avoid deceptive acts, be objective and truthful, avoid conflicts, etc., such obligations would not compel an engineer to automatically disclose that a complaint had been filed against the engineer with the state engineering licensure board. A complaint is a mere allegation and does not amount to a finding of fact or conclusion of law. No engineer should be compelled to disclose potentially damaging allegations about his professional practice -- allegations that could be false, baseless, and motivated by some malicious intent. Instead, Engineer A should weigh all factors and, depending upon the nature and seriousness of the charges, take prudent action, which might include providing Client B with appropriate background information.",
+        "It was ethical for Engineer A not to report to Client B the ethics complaint filed against Engineer A by Client C."
+      ],
+      "related_entities": [
+        [
+          "Engineer A Design Engineer",
+          "Engineer_A_Design_Engineer"
+        ],
+        [
+          "Client C Complainant Client",
+          "Client_C_Complainant_Client"
+        ],
+        [
+          "State Board Regulatory Authority",
+          "State_Board_Regulatory_Authority"
+        ],
+        [
+          "Unproven Ethics Complaint Allegation",
+          "Unproven_Ethics_Complaint_Allegation"
+        ],
+        [
+          "Complaint Nondisclosure To Client B",
+          "Complaint_Nondisclosure_To_Client_B"
+        ],
+        [
+          "Engineer A Client Deception Prohibition",
+          "Engineer_A_Client_Deception_Prohibition"
+        ],
+        [
+          "Engineer A Compelled Disclosure Limit",
+          "Engineer_A_Compelled_Disclosure_Limit"
+        ]
       ]
     },
     "background": {
       "title": "Prudence of limited notice",
-      "attribution": "ProEthica’s analysis of the Board’s discussion",
+      "attribution": "ProEthica's analysis of the Board's discussion",
       "claim": "Engineer A should have weighed giving Client B limited, impartial background information in light of the nature and seriousness of the charge.",
       "grounds": "The complaint concerned similar services and eventually reached Client B through a third party.",
       "warrant": "Advance information could help the client respond to questions without prejudging the complaint.",
@@ -66,13 +101,33 @@
       ],
       "analyses": [
         "DP3"
+      ],
+      "qualifier": "The Board recommends considering limited notice. It leaves the decision to A.",
+      "evidence": [
+        "Later, through another party, Client B learns of the ethics complaint filed against Engineer A and tells Engineer A that he is upset by the allegations and that Engineer A should have brought the matter to Client B’s attention.",
+        "On this last point, while the Board is not suggesting that Engineer A had an ethical obligation to report to Client B the ethics complaint filed against him by Client C, the Board believes Engineer A should have weighed providing Client B with some limited background information in a dispassionate and nonprejudicial matter for the benefit of all concerned. By doing so, Engineer A would be providing Client B with early notice of the pending matter so that Client B will be able to respond to comments or questions by third parties and would be demonstrating to Client B that Engineer A is acting in a professional and responsible manner and has nothing to hide or fear concerning the complaint."
+      ],
+      "related_entities": [
+        [
+          "Client B Client",
+          "Client_B_Client"
+        ],
+        [
+          "Client B Indirect Discovery",
+          "Client_B_Indirect_Discovery"
+        ],
+        [
+          "Engineer A Prudent Disclosure Judgment",
+          "Engineer_A_Prudent_Disclosure_Judgment"
+        ],
+        [
+          "Engineer A Background Information Disclosure",
+          "Engineer_A_Background_Information_Disclosure"
+        ]
       ]
     }
   },
-  "open_issues": {
-    "DP4": "What disclosure a complaint about Client B’s own project might require.",
-    "DP5": "How an actual finding of incompetence would affect disclosure.",
-    "DP6": "How to answer a direct question about pending complaints."
-  },
-  "status": "reviewed"
+  "open_issues": {},
+  "status": "reviewed",
+  "reader_version": 2
 }
