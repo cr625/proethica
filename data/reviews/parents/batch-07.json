@@ -1,0 +1,236 @@
+{
+ "batch": 7,
+ "reviewed": 28,
+ "updated": 26,
+ "matches": [],
+ "cases": {
+  "127": {
+   "opinion": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+   "finding": "A could offer C a position. The Board separately faulted the misleading statements about C’s plans and Firm X.",
+   "classes": [
+    {
+     "id": 109298,
+     "term": "EngineerRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 109329,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 109353,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "128": {
+   "opinion": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+   "finding": "Only the first card failed the Board’s test. The stated licenses, place of use and social handoff distinguish the four situations.",
+   "classes": [
+    {
+     "id": 110408,
+     "term": "EngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 110433,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "129": {
+   "opinion": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+   "finding": "A’s forensic work and committee chairmanship were distinct. B served on a subcommittee and testified for the plaintiff. A owed B respect.",
+   "classes": [
+    {
+     "id": 114804,
+     "term": "ForensicExpertWitnessEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 114805,
+     "term": "EngineerRole",
+     "previous": "ProfessionalPeerRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 114807,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 114821,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    },
+    {
+     "id": 114833,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 114836,
+     "term": "ProfessionalDignityPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    }
+   ]
+  },
+  "130": {
+   "opinion": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "finding": "The intern disclosed the lack of a license. The Board called failure to volunteer the two exam failures imprudent and damaging to trust, yet ethical in the circumstances.",
+   "classes": [
+    {
+     "id": 115141,
+     "term": "EngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 115175,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 115176,
+     "term": "PrivacyPrinciple",
+     "previous": "RelationalPrinciple",
+     "parent": "FundamentalEthicalPrinciple"
+    },
+    {
+     "id": 115192,
+     "term": "ObjectivityPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 115197,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "131": {
+   "opinion": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+   "finding": "A had to raise the error in the employer’s marketing material with a principal.",
+   "classes": [
+    {
+     "id": 105887,
+     "term": "EmployerRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 105908,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 105926,
+     "term": "ObjectivityPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "132": {
+   "opinion": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+   "finding": "A had to continue working with B and contact an appropriate authority in writing about the deficiencies.",
+   "classes": [
+    {
+     "id": 115009,
+     "term": "CorrectiveActionMonitoringObligation",
+     "previous": "SafetyObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "133": {
+   "opinion": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+   "finding": "The Board credited notice to the supervisor, recommended written notice to the new owner and described further action if the problem persisted.",
+   "classes": [
+    {
+     "id": 111121,
+     "term": "CorrectiveActionMonitoringPrinciple",
+     "previous": "ProfessionalVirtuePrinciple",
+     "parent": "DomainSpecificPrinciple"
+    },
+    {
+     "id": 111125,
+     "term": "CorrectiveActionMonitoringObligation",
+     "previous": "SafetyObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "134": {
+   "opinion": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+   "finding": "C had declined. A’s statement to B left out information material to the negotiation.",
+   "classes": [
+    {
+     "id": 110756,
+     "term": "EngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 110777,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 110779,
+     "term": "DisclosureObligation",
+     "previous": "EthicalObligation",
+     "parent": "Obligation"
+    }
+   ]
+  },
+  "135": {
+   "opinion": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+   "finding": "A’s résumé implied personal responsibility for design work involving the other staff engineers.",
+   "classes": [
+    {
+     "id": 104860,
+     "term": "EngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 104885,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "136": {
+   "opinion": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+   "finding": "The owner’s lawyer retained A for inspection and testimony. A still had to notify the tenants and public authorities directly.",
+   "classes": [
+    {
+     "id": 105544,
+     "term": "ForensicExpertWitnessEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    }
+   ]
+  }
+ }
+}
