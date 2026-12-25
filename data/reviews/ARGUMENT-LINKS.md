@@ -139,6 +139,16 @@ Check a job title, a professional qualification and a work assignment separately
 
 Compare the working class URI, the individual’s type and the current OntServe class and definition. A SHACL warning about a broad participant calls for a source check. Keep that classification when a narrower one would add a fact, as with the mixed group of witnesses in Case 94. Record why and cite the passage in the review log. Revisit the finding when the source, role or shared definition changes.
 
+After a validation run, compare the full set of findings with the reviewed cases. Supply the fresh output of `scripts/review_argument_links.py` and a directory with one validation report per case. Each report records the case file hash in `after.sha` and the SHACL findings in `after.violations`.
+
+```sh
+python scripts/review_role_warnings.py --inventory inventory.json --validation validation
+```
+
+The comparison leaves all SHACL results intact. A finding counts as reviewed only when the case, message, opinion, role, bearer links, role hierarchy and engineering shapes agree with the review. Read the original passage again for a new or changed finding. If a finding disappears, check that a correction accounts for its absence before closing it. Record the decision and evidence in `data/reviews/role-warnings.json`. Run the source review before changing that file.
+
+When following a decision to an argument, check whether the decision describes the choice that the argument analyzes. Follow each link back to the decision. Compare the text on each entity link with the current definition. A name derived from an older identifier can misstate the conditions even when the link resolves. In case 7 the duty to cite technical work and a contractual duty to disclose AI use require different descriptions.
+
 ## Record the review
 
 From the ProEthica root, run `python scripts/review_argument_links.py 118` for one case. Supply several case numbers for a batch or omit them for the collection. Use `--ontology-dir` to select a different directory of case ontologies. The command reads the saved reader records and case graphs. It inventories paths, checks for missing entity targets and groups explicit fulfillment and violation links by joint action. A null value for `outside_linked_duties` means the action has neither kind of link. An empty list means the combined links account for all performers. Neither result establishes that the duties are correct.

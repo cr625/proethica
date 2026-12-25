@@ -1,0 +1,135 @@
+{
+ "rule": "193d80a82d630a2d44461e1788959bcba761c5aaeb5ebbd849393babd8f00325",
+ "roles": {
+  "http://proethica.org/ontology/case/6#Private_Developers_Participants": {
+   "case": "6",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The developers submitted traffic studies. The city retained Firm X. The opinion gives no basis for making the developers clients of X.",
+   "evidence": {
+    "source": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+    "hierarchy": "7d85b7a13495366599d6c13ba013f52593197eea26cc93cc3cc634c1ddba380b",
+    "role": "9f7f40ebed02fdf69ee0c0f196868d22b3f12cc7ede3381bf438706cff4c4040"
+   }
+  },
+  "http://proethica.org/ontology/case/10#Firm_AER_Principals": {
+   "case": "10",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The Board considers improper inducement by the principals and finds no evidence of it. A principal need not hold the engineering position in question.",
+   "evidence": {
+    "source": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+    "hierarchy": "a1b9c7b9571310ad6d5f0549acd0695d75cfd323b914cdd1245b59fc6cc8ec4d",
+    "role": "34aae34d2384cbfddcfb723b888fea03c62b49503979b76daf37b05b227934d5"
+   }
+  },
+  "http://proethica.org/ontology/case/12#County_Staff_Construction_Services": {
+   "case": "12",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The county used its own staff during construction. The employment relationship is explicit. The opinion assigns no particular trade or profession to the group.",
+   "evidence": {
+    "source": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+    "hierarchy": "f2d0c882b02e103478e15c19687fb658e76c2be40a221e68ad4393cce57c47e9",
+    "role": "21828817ba54e52cf6666a7171cb192d3b55ecec748ada68747be881c935bc3e"
+   }
+  },
+  "http://proethica.org/ontology/case/17#Person_B_ZZZ_Representative": {
+   "case": "17",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "B spoke for ZZZ and proposed consulting the environmental team. A site representative has duties at the work site that the facts do not give B.",
+   "evidence": {
+    "source": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+    "hierarchy": "ca7a1ad2c44e2d24b30973dda71f7c4a5e7fbf4a66deaf244f2f5b0cca654146",
+    "role": "33577b5129d76b5b26b43badb9f3d6bf6ced2569a59b8074db7efb2cbfe18e5e"
+   }
+  },
+  "http://proethica.org/ontology/case/79#Developers_Regulated_Parties": {
+   "case": "79",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The developers would benefit from a concession on the code. Compliance with a municipal requirement does not make the developer a client of the official.",
+   "evidence": {
+    "source": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+    "hierarchy": "e6f9148fee4b3ec035fbb984af229bd1232793e30d834da33900f35af3f27deb",
+    "role": "a48c5d744ec2ab03a49c9ae960abd1ad234f7caf27fda613e7ea8ddb494602ca"
+   }
+  },
+  "http://proethica.org/ontology/case/92#Food_Processing_Plants_Dischargers": {
+   "case": "92",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The plants discharge vegetable waste into the city system. The opinion assigns no further role to their operators.",
+   "evidence": {
+    "source": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+    "hierarchy": "96d1cd4f01a37e21a3ae68db225f34eda7978b2e78ef5800b4af08232e5d10a4",
+    "role": "89753d364f978136c7c0e618a0a0c1d75c3a88bb23d13d9cc660d6a3a4434938"
+   }
+  },
+  "http://proethica.org/ontology/case/94#Other_Engineer_Witnesses": {
+   "case": "94",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The hearing witnesses included engineers. The opinion does not identify the whole group as engineers or as expert witnesses.",
+   "evidence": {
+    "source": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+    "hierarchy": "2f540674b0ee89f58ceec33af760b3062cf87ab9bd99ecdeb14dda75052ae8dd",
+    "role": "bcafdd717df6abc1f3a590f889fff4dee2a2b18d450eb7bacaf084ce20a50cc4"
+   }
+  },
+  "http://proethica.org/ontology/case/128#Friend_X_Non-Engineer_Friend": {
+   "case": "128",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "Friend X received and passed on a business card in a social setting. The Board gives no professional engagement or client relationship.",
+   "evidence": {
+    "source": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+    "hierarchy": "ae6066639a02cf7680523dbaeef274184ca25c83673e2f0921af0e8b32e094f0",
+    "role": "0a19c7f25fd3c9c8a8eb72eb9f79711b1eafcd769dbd408b1043a41412ae8809"
+   }
+  },
+  "http://proethica.org/ontology/case/129#Plaintiff_Injured_Party": {
+   "case": "129",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "B is the plaintiff’s expert in a personal injury case. The opinion does not establish who suffered the injury.",
+   "evidence": {
+    "source": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+    "hierarchy": "49ab442fa2605e7603473b6e7aff8911681e05aa159fd81361a3a8d959b29c40",
+    "role": "744424056503ddd27a6e7bbe718eb1bb09469b91f0665578ee1bc61caf828c37"
+   }
+  },
+  "http://proethica.org/ontology/case/131#Firm_Principal_Escalation_Recipient": {
+   "case": "131",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The Board recommends that A raise the error with a principal. It gives no indication that A did so or that the principal held an engineering position.",
+   "evidence": {
+    "source": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+    "hierarchy": "d8e6fbe88d6f460d8795299edbf3444af1d3a246c06c3825c7a799a10626dce2",
+    "role": "58ac60140e65c46d58d57d73e31993c143224733b63186817ce7732bf611feb6"
+   }
+  },
+  "http://proethica.org/ontology/case/166#Employment_Counselor_Advisor": {
+   "case": "166",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The opinion identifies an employment counselor. The adviser participates in Doe’s job search. No engineering qualification or employment relationship with Doe is stated. Check a specific occupational class if the vocabulary adds one.",
+   "evidence": {
+    "source": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+    "hierarchy": "892c195a6f13c23cfb8b46d8d27c49eab204e14a004e0ddc0e00c256dac4dcdd",
+    "role": "b2029c6b67e7c4f6becd59077d9034a7434d760be519465726e5c3f46c76cb59"
+   }
+  },
+  "http://proethica.org/ontology/case/177#Private_Developers_Regulated_Party": {
+   "case": "177",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "The ordinance requires the developers to submit plans and pay for municipal review. Their separate private engagement of Firm A has its own client role.",
+   "evidence": {
+    "source": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+    "hierarchy": "6b88ec3b2268d0e0c16126ea1b26544f39084117be2352dd8bb65f07d240de14",
+    "role": "70ca44758e008510a8a9b9b884177845908efa10323667204b9c1d94b8bee79c"
+   }
+  },
+  "http://proethica.org/ontology/case/179#Plaintiff_Product_Liability_Litigant": {
+   "case": "179",
+   "message": "Review http://proethica.org/ontology/intermediate#ParticipantRole. Verify the occupational parent if the case identifies an occupation. Otherwise, identify the specific function or relationship the case supports.",
+   "reason": "Attorney X represented the plaintiff in the product liability case. X retained A. The plaintiff’s role concerns that proceeding alone.",
+   "evidence": {
+    "source": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+    "hierarchy": "12eb168f77bdc75975498bdc258563bd0abd6a3c14c60220009443dff104d67a",
+    "role": "b2f06403b3496163ada1dc02ea3325d47217f7fcb6c6d31ffd09e7e9ec9183a2"
+   }
+  }
+ }
+}
