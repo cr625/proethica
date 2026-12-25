@@ -1,0 +1,49 @@
+{
+ "112": {
+  "opinion_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "finding": "A might need to make an unpopular recommendation. The Board described a professional capability. The city attorney’s explanation to the council was a separate act.",
+  "classes": [
+   {
+    "id": 114241,
+    "prior": "http://proethica.org/ontology/intermediate#DisclosureCapability",
+    "target": "http://proethica.org/ontology/intermediate#UnwelcomeRecommendationDeliveryCapability",
+    "individuals": [
+     114245
+    ]
+   }
+  ],
+  "ontology_version": 26,
+  "ontology_sha256": "c8a2267e98d78898d69231cf7edc4acfe230eba6d748495705e132ed6f2bbe86"
+ },
+ "114": {
+  "opinion_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "finding": "Both professional engineers testified before the legislative committee. One supported a series of low dams and the other a single high dam. Each offered technical evidence and criticized the other’s analysis.",
+  "classes": [
+   {
+    "id": 100248,
+    "prior": "http://proethica.org/ontology/intermediate#EngineerRole",
+    "target": "http://proethica.org/ontology/intermediate#ExpertWitnessRole",
+    "individuals": [
+     100250,
+     118627
+    ]
+   }
+  ],
+  "ontology_version": 24,
+  "ontology_sha256": "a7a09827d63c6c7567711839dfdc9884ea2b6a9d079efcc00abb3c18c36e94dc"
+ },
+ "130": {
+  "opinion_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+  "finding": "XYZ required a State X license at hire or within 90 days after hire. The Board found the omission of past exam failures imprudent and stopped short of calling it unethical.",
+  "classes": [
+   {
+    "id": 115151,
+    "prior": "http://proethica.org/ontology/intermediate#TemporalState",
+    "target": "http://proethica.org/ontology/intermediate#LicensureDeadlineState",
+    "individuals": []
+   }
+  ],
+  "ontology_version": 15,
+  "ontology_sha256": "02b02e881829e7496b5964d32679a28f3cffa643d652e61d7b7fbeb45a7a0332"
+ }
+}

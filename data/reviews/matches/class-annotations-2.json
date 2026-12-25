@@ -1,0 +1,8 @@
+{
+ "version": 386,
+ "sha256": "80ff679bb79736ea9ec412ccd5af5564e78d4c8c44d9e0bb255c408a636df999",
+ "reviewed": [
+  "LicensureDeadlineState",
+  "UnwelcomeRecommendationDeliveryCapability"
+ ]
+}
