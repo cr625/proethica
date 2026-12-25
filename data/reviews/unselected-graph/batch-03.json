@@ -1,0 +1,214 @@
+{
+ "cases": {
+  "151": {
+   "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+   "case_graph_sha256": "7bde3d7cf263b9ee1f3fe228f5c80048f2c8a4f20270b87cfd34535a1f77e7ea",
+   "actions": {
+    "102206": {
+     "reasoning": "102262",
+     "label": "Case 62-14 on Advertising for Patent Business",
+     "modality": "cited"
+    },
+    "102207": {
+     "reasoning": "102263",
+     "label": "Case 68-7 on Intoxication at Work",
+     "modality": "cited"
+    },
+    "102208": {
+     "reasoning": "102267",
+     "label": "The Board Applies the Code to Both Examples of Personal Misconduct",
+     "modality": "context"
+    }
+   },
+   "finding": "The Board left the question of personal conduct outside professional services open in Cases 62-14 and 68-7. It answered that question for the two examples here. We kept the limits it placed on disciplinary authority.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": [
+    102206,
+    102262,
+    102207,
+    102263,
+    102208,
+    102267
+   ]
+  },
+  "163": {
+   "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+   "case_graph_sha256": "a13680d4cd4c8f295ded1b6ac0137b4c38f27e76bf21e8582270ae0248348c48",
+   "actions": {
+    "104584": {
+     "reasoning": "104640",
+     "label": "The Board Evaluates A’s Sealing Practice",
+     "modality": "context"
+    }
+   },
+   "finding": "The Board found general supervision insufficient for sealing the plans. We kept the finding in Case 86-2 separate from the later clarification in the CADD opinion, case 120.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": []
+  },
+  "164": {
+   "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+   "case_graph_sha256": "e24796f32bf618e8a0e72271ba275a75c3acd348b5d90ea113934697f90b8246",
+   "actions": {
+    "109536": {
+     "reasoning": "109589",
+     "label": "The Board Explains the Limits of the Proposed Role",
+     "modality": "context"
+    }
+   },
+   "finding": "The Board limited its approval to consulting services that excluded WXY’s review of its own work. It identified circumstances that would require disclosure. The opinion leaves the appointment open.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": []
+  },
+  "166": {
+   "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+   "case_graph_sha256": "7c503793228fac316c6a0851a159b949e30907631374f8da7447dd914ecdc866",
+   "actions": {
+    "101775": {
+     "reasoning": "101830",
+     "label": "The Board Distinguishes Emphasis from Falsehood",
+     "modality": "context"
+    }
+   },
+   "finding": "Doe emphasized actual experience. The Board distinguished that emphasis from a deliberate falsehood about a prior job.",
+   "removed_chains": [],
+   "off_timeline": [
+    "The Board Distinguishes Emphasis from Falsehood"
+   ],
+   "changed_rows": [
+    101775
+   ]
+  },
+  "167": {
+   "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+   "case_graph_sha256": "3a313a7dcb03c733c40f97c225fcc9b8e3ee9f3dc9797be8a1bf5655b6a52eb4",
+   "actions": {
+    "102360": {
+     "reasoning": "102426",
+     "label": "Case 60-9 on Meals, Cash and an Automobile",
+     "modality": "cited"
+    },
+    "102365": {
+     "reasoning": "102428",
+     "label": "The Board Evaluates the Proposed Gifts",
+     "modality": "context"
+    }
+   },
+   "finding": "The meals, cash and automobile belonged to Case 60-9. The later opinion addressed the proposed gifts and the contract. The official described the consequences of declining. The opinion reports no gift by Roe.",
+   "removed_chains": [],
+   "off_timeline": [
+    "The Board Evaluates the Proposed Gifts"
+   ],
+   "changed_rows": [
+    102360,
+    102426,
+    102365
+   ]
+  },
+  "177": {
+   "source_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+   "case_graph_sha256": "baa32443d82db7fa89bf029d50d8716d48ce0d687b14301cf61e554ce56cdb29",
+   "actions": {
+    "106943": {
+     "reasoning": "107008",
+     "label": "Case 62-7 on Reviewing One’s Own Work",
+     "modality": "cited"
+    },
+    "106944": {
+     "reasoning": "107009",
+     "label": "Case 74-2 on Consulting for a Municipality",
+     "modality": "cited"
+    },
+    "106946": {
+     "reasoning": "107010",
+     "label": "Case 75-7 on Abstention from a Permit Decision",
+     "modality": "cited"
+    },
+    "106947": {
+     "reasoning": "107011",
+     "label": "Case 82-4 on Participation in Decisions",
+     "modality": "cited"
+    },
+    "106948": {
+     "reasoning": "107012",
+     "label": "The Board Finds a Conflict",
+     "modality": "context"
+    }
+   },
+   "finding": "The four precedents turn on self-review, the consultant’s position, abstention and participation in decisions. Here the firm reviewed its own drawings for the city at the developers’ expense. We kept the municipal and private roles distinct.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": [
+    106943,
+    107008,
+    106944,
+    107009,
+    106946,
+    107010,
+    106947,
+    107011
+   ]
+  },
+  "179": {
+   "source_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+   "case_graph_sha256": "b56da5a2d6ecf674fea49a8e1ef67cebcb2a8ba1d9db1d50aebf7b7f7de0bfa1",
+   "actions": {
+    "108473": {
+     "reasoning": "108533",
+     "label": "The Board Finds No Conflict",
+     "modality": "context"
+    }
+   },
+   "finding": "The three engagements concerned unrelated matters years apart. The Board acknowledged concerns about appearances and found no prohibited conflict.",
+   "removed_chains": [],
+   "off_timeline": [],
+   "changed_rows": []
+  }
+ },
+ "checks": {
+  "151": {
+   "panes": 8,
+   "timeline_remaining": 8,
+   "pairs": 3,
+   "views": 2
+  },
+  "163": {
+   "panes": 8,
+   "timeline_remaining": 6,
+   "pairs": 1,
+   "views": 2
+  },
+  "164": {
+   "panes": 8,
+   "timeline_remaining": 5,
+   "pairs": 1,
+   "views": 2
+  },
+  "166": {
+   "panes": 8,
+   "timeline_remaining": 9,
+   "pairs": 1,
+   "views": 2
+  },
+  "167": {
+   "panes": 8,
+   "timeline_remaining": 2,
+   "pairs": 2,
+   "views": 2
+  },
+  "177": {
+   "panes": 8,
+   "timeline_remaining": 5,
+   "pairs": 5,
+   "views": 2
+  },
+  "179": {
+   "panes": 8,
+   "timeline_remaining": 7,
+   "pairs": 1,
+   "views": 2
+  }
+ }
+}
