@@ -1,0 +1,86 @@
+{
+ "cases": {
+  "178": {
+   "source_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+   "case_graph_sha256": "7b7c1b9734034ff38637ae0f1f00b111b752fab660dec6cf3cf4f582959e2cdb",
+   "finding": "City officials suggested the new firm. A waited six months to establish it and a year to solicit work. Freedom to compete and client choice were interests. The Board imposed no minimum wait. We kept 107754 for faithful service during employment and 107755 for the Board’s consideration of fairness to ABC after A left.",
+   "removed_roles": [
+    107734
+   ],
+   "removed_expectation": [],
+   "retained_entries": [],
+   "questions": {
+    "107866": {
+     "previous_roles": [
+      107716,
+      107717,
+      107718,
+      107720,
+      107734
+     ],
+     "roles": [
+      107716,
+      107717,
+      107718,
+      107720
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       107787,
+       107788,
+       107793,
+       107790
+      ],
+      "events": [
+       107794,
+       107795,
+       107796
+      ]
+     }
+    },
+    "107867": {
+     "previous_roles": [
+      107717,
+      107718,
+      107720
+     ],
+     "roles": [
+      107717,
+      107718,
+      107720
+     ],
+     "previous_pair_count": 2,
+     "pairs": [],
+     "detached_context": [],
+     "source_sequence": {
+      "actions": [
+       107788,
+       107790,
+       107791,
+       107792
+      ],
+      "events": [
+       107796,
+       107797
+      ]
+     }
+    }
+   },
+   "changed": [
+    107866,
+    107867,
+    107734
+   ]
+  }
+ },
+ "checks": {
+  "178": {
+   "panes": 8,
+   "questions": 2,
+   "views": 2
+  }
+ }
+}
