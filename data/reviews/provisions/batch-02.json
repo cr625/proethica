@@ -1,0 +1,331 @@
+{
+ "97": {
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "applications": {
+   "II.1.c": [
+    {
+     "line": 33,
+     "entity": "Engineer_A_Report_Confidentiality_Duty",
+     "reasoning": "The buyers commissioned the inspection and had the right to control release of A’s findings. A needed their consent before sending a copy to the sellers’ real estate firm."
+    }
+   ],
+   "II.4": [
+    {
+     "line": 33,
+     "entity": "Engineer_A_Faithful_Agent_Duty",
+     "reasoning": "The Board assumed A wanted both sides to have the same facts. Loyalty to the buyers still precluded giving their report to a party with potentially adverse interests, even without proof of economic harm."
+    }
+   ]
+  },
+  "before": "5c0b8ee36034b20dffb6aafca5077238eadce54aa33aa559c7729641dd00d7a4",
+  "after": "087657d84f8cc86ff7ec73f37cac67578fa918cbb6e7ed2dd8bbcd19e1f90ac6"
+ },
+ "100": {
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "applications": {
+   "II.1.c": [
+    {
+     "line": 59,
+     "entity": "Confidentiality_Expectation_in_Present_Case",
+     "reasoning": "Engineer A observed the wall during the inspection. Neither VWX nor the public agency supplied the information in confidence, and the record shows no confidentiality agreement."
+    },
+    {
+     "line": 71,
+     "entity": "Engineer_A_Corrective_Action_Follow-Through_Duty",
+     "reasoning": "A alerted VWX, which informed the public agency. The Board accepted withholding notice to other authorities only if A followed up and the agency took corrective action promptly."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 67,
+     "entity": "Expertise-Calibrated_Reporting_of_Defect",
+     "reasoning": "A had inspected the pavement. A visual observation alone could not establish whether the wall defect contributed to the crash, so the Board opposed including that speculation in the final report."
+    }
+   ],
+   "III.1.a": [
+    {
+     "line": 67,
+     "entity": "Engineer_A_Field_Notes_Alteration_Ban",
+     "reasoning": "A could omit the untested inference from the report but had to preserve the original field notes."
+    }
+   ],
+   "III.2.b": [
+    {
+     "line": 41,
+     "note": "VWX asked A to limit the inspection report to its assigned scope. The opinion describes no request to approve plans or specifications that failed to meet engineering standards."
+    }
+   ]
+  },
+  "before": "7f08e728280552b337b7a1e163e0879a044e4cb5ea1940ed4007f0f714d96685",
+  "after": "48622e922f482514cd121b9857808f15d197dc5679ef8c756e9790cf34c1918f"
+ },
+ "102": {
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "references": {
+   "Former Canon 19": {
+    "line": 13,
+    "sha256": "c9c3477c340bf87dea7223c535a222cf30276bb89294ce585912e0d158327d4c"
+   },
+   "Former Canon 27": {
+    "line": 9,
+    "sha256": "791a6162df07dee89fc15ef0bc298ce72d108cb6455ad657e13d068eb5bc732f"
+   },
+   "Former rule 51": {
+    "line": 9,
+    "sha256": "0ee6e3d3d21f79d475a5a243b597545f23124a4068894bd66c03bb0eba57a27c"
+   },
+   "Former rule 52": {
+    "line": 9,
+    "sha256": "97937cd6f56d0cf0b50ea42e9e71607f93f036a0ede99dcf00e8644cd9be859f"
+   }
+  },
+  "scope": "The majority found a violation of the spirit of the rules. The dissent opposed that inference. Professional Policy 52 and the proposed rule are distinct from the existing rules.",
+  "before": "cacec2ee96585cf07bbf773f194aa43b7de66b85c2435af7d282f0366c206c79",
+  "after": "cacec2ee96585cf07bbf773f194aa43b7de66b85c2435af7d282f0366c206c79"
+ },
+ "103": {
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "applications": {
+   "Canon 15": [
+    {
+     "line": 31,
+     "entity": "Client_Consent_to_Dual_Capacity",
+     "reasoning": "The city consented to both engagements. The retainer and the design fee came from the same client, so the restriction on compensation from multiple parties did not bar the arrangement."
+    }
+   ],
+   "Canon 27": [
+    {
+     "line": 31,
+     "entity": "Part-Time_Retention_Acceptance",
+     "reasoning": "The city retained a part-time consultant. The Board distinguished that arrangement from the salaried position to which Canon 27 applied."
+    }
+   ],
+   "Rule 13": [
+    {
+     "line": 33,
+     "entity": "City_Engineer_Advice_Objectivity_Duty",
+     "reasoning": "The prospect of a design commission could influence the engineer’s recommendation. The engineer still had to warn the city about a project likely to fail. The Board found no evidence of biased advice."
+    }
+   ],
+   "Rule 17": [
+    {
+     "line": 31,
+     "entity": "Undivided_Loyalty_in_Dual_Capacity",
+     "reasoning": "The engineer served the city in two capacities. Rule 17 concerned service to more than one party."
+    }
+   ]
+  },
+  "reference_correction": {
+   "Canon 27": {
+    "line": 17,
+    "text": "He will not use the advantages of a salaried position to compete unfairly with another engineer."
+   }
+  },
+  "before": "bb448805bdfa55a08c8235c1d53b2e659c3d5fe6fec647ee4f048574710d02e0",
+  "after": "520337e66908d6e9aa04c679babc306b8bfde2cbc3839cbf54c84540c93923e2"
+ },
+ "104": {
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "references": {
+   "Former section 8(b)": {
+    "line": 13,
+    "sha256": "1bba0f22dc1322895faafee2570b71bf9b9ae820521fea8f602ab9c7a44316db"
+   }
+  },
+  "scope": "The Board treated the municipality as a client. The engineer’s title alone does not establish employment.",
+  "before": "6bacc1baac313bb3cf4f9786464bcb174375c42df9315f68828b0db22b32748a",
+  "after": "6bacc1baac313bb3cf4f9786464bcb174375c42df9315f68828b0db22b32748a"
+ },
+ "111": {
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "applications": {
+   "I.1": [
+    {
+     "line": 95,
+     "entity": "Engineer_A_Findings_Inquiry_Duty",
+     "reasoning": "The owners’ accounts raised doubt about the findings attributed to Engineer A. A had to find out what happened to the assessments on which others relied."
+    }
+   ],
+   "II.1.a": [
+    {
+     "line": 23,
+     "note": "Supervisor B asked A to change the findings. The Board identified a possible misrepresentation but did not establish that an override endangered life or property."
+    }
+   ],
+   "II.1.b": [
+    {
+     "line": 93,
+     "entity": "Report_Signing_and_Sealing",
+     "reasoning": "A’s seal identified the findings A prepared and approved. A later change by someone outside that process would undermine the assurance the seal provides."
+    }
+   ],
+   "II.1.d": [
+    {
+     "line": 95,
+     "entity": "Non-Engineer_Authority_Circumvention",
+     "reasoning": "The discrepancy gave A reason to investigate the use of A’s name. The Board left the company’s motives open."
+    }
+   ],
+   "II.1.e": [
+    {
+     "line": 49,
+     "note": "B was not a professional engineer. The opinion does not identify who changed any report or establish that A helped anyone practice unlawfully."
+    }
+   ],
+   "II.1.f": [
+    {
+     "line": 99,
+     "entity": "Engineer_A_Correction_Requirement_Duty",
+     "reasoning": "If the company sought to misrepresent A’s findings, A had to seek immediate correction through the licensure board and other appropriate enforcement officials."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 5,
+     "entity": "Refusal_to_Alter_Reports",
+     "reasoning": "A refused to attribute the damage to pre-existing conditions because the requested changes lacked factual or technical support."
+    }
+   ],
+   "III.2.b": [
+    {
+     "line": 71,
+     "note": "The Board drew on the responsibility that accompanies a seal. The documents here were assessment reports. The Board did not direct A to withdraw from a design project."
+    }
+   ],
+   "III.3": [
+    {
+     "line": 5,
+     "entity": "Alteration_Discovery_By_Engineer_A",
+     "reasoning": "The owners said the insurer attributed the denials to findings opposite to A’s own. That discrepancy called for inquiry before A could determine whether anyone had misrepresented the reports."
+    }
+   ]
+  },
+  "before": "1015101b2a2ba35f18a93bbbbcbe39f07933a969dba2ffffabddc4ee9252c43a",
+  "after": "7462be286c0bc573f2ad11b85a5424e4146633f6436ecea2e56b8c4b0ecda68d"
+ },
+ "112": {
+  "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "applications": {
+   "I.1": [
+    {
+     "line": 69,
+     "entity": "Engineer_A_Public_Safety_Duty",
+     "reasoning": "The council voted to proceed despite safety concerns about the traffic changes. Its vote did not end Engineer A’s responsibility to protect the public."
+    }
+   ],
+   "II.1.f": [
+    {
+     "line": 69,
+     "entity": "Engineer_A_Further_Reporting_Duty",
+     "reasoning": "The authorities already knew about the proposal, so a formal report might be unnecessary. The Board still required A to take the concern to appropriate local, state or federal authorities."
+    }
+   ],
+   "II.3.a": [
+    {
+     "line": 67,
+     "entity": "Engineer_A_Honest_Reporting_Duty",
+     "reasoning": "A should report the engineering objections accurately, including the concern that the change would proceed without the required study."
+    }
+   ],
+   "II.3.b": [
+    {
+     "line": 67,
+     "entity": "Engineer_A_Safety_Concern_Belief",
+     "reasoning": "A needed a command of the facts and relevant technical information to explain why the proposed traffic changes appeared unsafe."
+    }
+   ],
+   "III.2.a": [
+    {
+     "line": 67,
+     "entity": "Very_Public_Ordinance_Dispute",
+     "reasoning": "The dispute gave A an opportunity to engage civic groups. The Board placed the duty to report to authorities separately from this encouragement to participate."
+    }
+   ],
+   "III.2.c": [
+    {
+     "line": 67,
+     "entity": "Public_Safety_in_Ordinance_Change",
+     "reasoning": "Explaining why an engineering study matters could help residents understand the safety implications of the proposed ordinance."
+    }
+   ]
+  },
+  "before": "ffe9fb4dca65a7453ff77714a6f404fbe6be98441e2f9c98d87cf372ecd23ff0",
+  "after": "5e15cf77d6a2675a8e8f9dc0f69781c9739f0e3eb3b51d4b1e60cf8a712bdf4e"
+ },
+ "114": {
+  "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "references": {
+   "Former Canon 5": {
+    "line": 13,
+    "sha256": "b01bbfccc6661484b8b73f37279e9f68846f01d232dbb30528637334fd84a290"
+   },
+   "Former Canon 7": {
+    "line": 13,
+    "sha256": "623b84fa68d94627556c43b9d8485ae402d5c7bf8dd91b209e6365f679276f13"
+   },
+   "Former Canon 24": {
+    "line": 13,
+    "sha256": "01f7f0ab14cf6846817ca46b647dc40e1e3aefd1dd07e37baad0e95d893e1dac"
+   },
+   "Former rule 10": {
+    "line": 13,
+    "sha256": "3bc9ada8f30c75a97a87953249b0d568a5aea206dac1346d235cdeaf28909eec"
+   }
+  },
+  "scope": "The Board permitted conflicting professional opinions and technical criticism at the hearing. It required restraint.",
+  "before": "df9c906fed2c9087ff463d4776df151a99f90d37aa1ace8b453beb8cb4d13707",
+  "after": "df9c906fed2c9087ff463d4776df151a99f90d37aa1ace8b453beb8cb4d13707"
+ },
+ "117": {
+  "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "applications": {
+   "I.6": [
+    {
+     "line": 31,
+     "entity": "City_X_Procurement_Laws_In_Force",
+     "reasoning": "The Board assumed City X had procurement rules that gave qualified firms an open opportunity to compete. Engineer C’s advance promise would undermine that process."
+    }
+   ],
+   "II.4.b": [
+    {
+     "line": 19,
+     "note": "Engineer B retained A’s firm to help secure the grant. C promised a future project. The facts do not establish that A’s firm accepted compensation from two parties for the same project."
+    }
+   ],
+   "III.1": [
+    {
+     "line": 31,
+     "entity": "Verbal_Selection_Promise",
+     "reasoning": "By promising selection for a future project as a reward for earlier work, C committed to A’s firm before considering qualifications and experience for the future project."
+    }
+   ]
+  },
+  "before": "008b83447d6e65c9d12854fa8732768487ff002a38358d97ac602800a50f4c1a",
+  "after": "1035be5994f9bec1725c3797d57bab939b3747fae82ec3a98d572b2bd8286667"
+ },
+ "118": {
+  "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+  "applications": {
+   "II.2": [
+    {
+     "line": 29,
+     "entity": "Firm_A_Fee_Cutting_Boundary",
+     "reasoning": "Firm A’s principals could propose a low fee or even accept a loss. The ethical limit was a fee that would lead to incompetent and dangerous work. The price difference alone established no such result."
+    }
+   ],
+   "II.2.a": [
+    {
+     "line": 5,
+     "entity": "Three_Firm_Shortlist_Qualification",
+     "reasoning": "The agency reviewed competence before it shortlisted all three firms. The Board had no technical analysis from which to judge whether any bid could support an adequate design."
+    }
+   ]
+  },
+  "notes": {
+   "II.2": "The reference list gives the competence rule. The Board discusses public safety under sections 2 and 2(a) and the conduct of the competing firms under former sections 11 and 12.",
+   "II.2.a": "The Board assumed the principals of B and C protested out of genuine concern for safety. Its conclusion about the protest depended on that assumption."
+  },
+  "before": "0257ef4e247cbf72980e7f2b05d20cb933649fe0c0c23f38773f3ba9b184dc2c",
+  "after": "6543acf0d02b4d6b54f2437c6108cdc844b8666e7344d0a6ad639a1fe75db57e"
+ }
+}
