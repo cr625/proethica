@@ -1,0 +1,151 @@
+{
+ "original_records": 245,
+ "cases": 91,
+ "changed_parent": 213,
+ "replaced_class": 2,
+ "retained": 30,
+ "shared_changes": 10,
+ "additional_parents": 15,
+ "linked_individuals": [
+  6,
+  15,
+  58,
+  163
+ ],
+ "secondary": {
+  "checked": 260,
+  "ontology_definitions": 150,
+  "updated": {
+   "92727": {
+    "case": 4,
+    "term": "FaithfulAgentObligation"
+   },
+   "93267": {
+    "case": 7,
+    "term": "EnvironmentalEngineerRole"
+   },
+   "93268": {
+    "case": 7,
+    "term": "DesignEngineerRole"
+   },
+   "93269": {
+    "case": 7,
+    "term": "ClientRole"
+   },
+   "93929": {
+    "case": 10,
+    "term": "FaithfulAgentObligation"
+   },
+   "94442": {
+    "case": 58,
+    "term": "MunicipalityRole"
+   },
+   "94480": {
+    "case": 58,
+    "term": "FaithfulAgentObligation"
+   },
+   "95055": {
+    "case": 59,
+    "term": "FaithfulAgentObligation"
+   },
+   "95214": {
+    "case": 57,
+    "term": "ObjectivityObligation"
+   },
+   "95227": {
+    "case": 57,
+    "term": "ScopeOfPracticeCompetenceConstraint"
+   },
+   "95636": {
+    "case": 8,
+    "term": "FaithfulAgentLimitConstraint"
+   },
+   "100910": {
+    "case": 72,
+    "term": "ClientDirectiveState"
+   },
+   "108925": {
+    "case": 85,
+    "term": "EthicsReviewBoardRole"
+   },
+   "115498": {
+    "case": 88,
+    "term": "ClientDirectiveState"
+   },
+   "116888": {
+    "case": 15,
+    "term": "ProceduralConstraint"
+   },
+   "117882": {
+    "case": 71,
+    "term": "AdversarialBiasProhibitionConstraint"
+   },
+   "117960": {
+    "case": 88,
+    "term": "FaithfulAgentLimitConstraint"
+   }
+  }
+ },
+ "refusal": {
+  "case": 6,
+  "records": [
+   93109,
+   93111
+  ],
+  "prior": "RegulatoryViolationState",
+  "current": "CorrectiveActionRefusalState",
+  "reason": "The City Engineer declined to change the arrangement after acknowledging the two improper awards. The refusal triggered A’s duty to act.",
+  "version": {
+   "id": 360,
+   "vid": 5164,
+   "version_number": 40,
+   "content_hash": "ba4d9073a8c1bd836daea9c3d95bfdb27fb7d781ed5ff9088d77b3c4b2b01754"
+  }
+ },
+ "versions": {
+  "6": {
+   "version": 40,
+   "sha256": "ba4d9073a8c1bd836daea9c3d95bfdb27fb7d781ed5ff9088d77b3c4b2b01754",
+   "folder": "components-pass/parent-review"
+  },
+  "15": {
+   "version": 19,
+   "sha256": "30495406b5d7387f3e44095b30c75be5e6a40008088d2f720b08c7502862aa24",
+   "folder": "components-pass/parent-review"
+  },
+  "58": {
+   "version": 34,
+   "sha256": "a5f3c5baba160d1cde88445cf9c095b9633a2c35b4500945c6b5c7779caa63a3",
+   "folder": "components-pass/parent-review"
+  },
+  "163": {
+   "version": 22,
+   "sha256": "a13680d4cd4c8f295ded1b6ac0137b4c38f27e76bf21e8582270ae0248348c48",
+   "folder": "components-pass/parent-review"
+  }
+ },
+ "checked_argument_dependencies": 36,
+ "verified_opinions": 120,
+ "compared_classes": 2582,
+ "compared_individuals": 3984,
+ "shared_class_index": {
+  "shared_classes": 724,
+  "disagreements": []
+ },
+ "additional_parent_index_repairs": [
+  "DignityandRespectObligation",
+  "ObjectivityObligation"
+ ],
+ "reader_and_graph_differences": 0,
+ "card_checks": {
+  "views": 333,
+  "records": 260,
+  "cases": 95,
+  "additional": []
+ },
+ "class_destinations": 82,
+ "role_warnings": 13,
+ "withdrawals_restored": 0,
+ "remaining_match_comparisons": 49,
+ "distinct_candidate_ids": 226
+}
