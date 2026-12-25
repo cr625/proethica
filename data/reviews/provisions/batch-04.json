@@ -1,0 +1,37 @@
+{
+ "176": {
+  "source_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+  "applications": {
+   "II.3.a": [
+    {
+     "line": 5,
+     "entity": "Impartial_Dispute_Finding",
+     "reasoning": "Engineer A checked the concrete work against the changes the Owner had approved. The Contractor had complied, so the evidence supported the Contractor’s position."
+    }
+   ],
+   "II.4": [
+    {
+     "line": 49,
+     "entity": "Loyalty_to_Owner_via_Impartiality",
+     "reasoning": "A fulfilled the duty of loyalty by giving the Owner the impartial interpretation the contract required."
+    }
+   ],
+   "III.1": [
+    {
+     "line": 53,
+     "entity": "Engineer_A_Loyalty_Outer_Limit",
+     "reasoning": "The Board said A would have acted unethically by favoring the Owner against A’s considered professional findings."
+    }
+   ],
+   "III.3": [
+    {
+     "line": 49,
+     "entity": "Collusion_Charge_Exposure_Avoided",
+     "reasoning": "An impartial review helped A and the Owner avoid an accusation of collusion against the Contractor. The Board described a risk that A avoided and found no deception."
+    }
+   ]
+  },
+  "before": "c8dbd3c966eca624be3f37ae98a2a241023365d6295162063b46e4c163924268",
+  "after": "0bdce331332dd4c976dffb29198429a88513a3071bd4f4ab44ac994c5c8ca558"
+ }
+}
