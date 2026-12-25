@@ -35,7 +35,7 @@
     {
       "title": "The designer objects",
       "context": "Engineer A learns of the planned review. The errors identified so far concern the first tower.",
-      "decision": "Engineer A must decide whether to cooperate with the review of the second tower.",
+      "decision": "Engineer A must decide whether to object to the proposed review and whether to help Engineer B assess the second tower’s design.",
       "outcome": "Engineer A objects and refuses consent. The case describes no completed review or findings about the second tower.",
       "arguments": [
         "consent",

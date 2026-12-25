@@ -1,0 +1,37 @@
+{
+ "source_review_cases": 120,
+ "earlier_opinions": {
+  "decisions": 43,
+  "arguments": 62,
+  "destinations": 328,
+  "cases": 19,
+  "pairs": 63
+ },
+ "viewport_widths": [
+  390,
+  1360
+ ],
+ "caption_edits": 11,
+ "decision_edits": 4,
+ "graph_labels": {
+  "22": {
+   "entity": "http://proethica.org/ontology/case/22#Engineer_D_Pre-Bid_Selective_Sharing",
+   "label": "Prohibition on Selective Pre-Bid Sharing",
+   "version": 20,
+   "sha256": "532acc3fbe86851c23a086b13dbbb49da9293fb84868125280d4219a3339f2bb"
+  },
+  "56": {
+   "entity": "http://proethica.org/ontology/case/56#Engineer_A_Aiding_Unlawful_Practice",
+   "label": "Prohibition on Aiding Unlicensed Practice",
+   "version": 35,
+   "sha256": "f597c523cdf867cd8993ff87c4284f632f3835253f319e3c41a165bfe5293a21"
+  }
+ },
+ "consistent_graphs": 120,
+ "reviewed_role_warnings": 13,
+ "pending_role_warnings": 0,
+ "individual_types_compared": 3984,
+ "type_differences": 0,
+ "active_withdrawals": 0,
+ "tests_passed": 228
+}

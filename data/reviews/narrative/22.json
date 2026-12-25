@@ -36,7 +36,7 @@
     {
       "title": "Requests during bidding",
       "context": "On later projects, contractors who received drawings in the past start asking for them as soon as the agency advertises the work.",
-      "decision": "Engineer D must decide how to respond while other contractors are still preparing their bids.",
+      "decision": "Engineer D must decide how to handle these requests during bidding and how to give all bidders access on future projects.",
       "outcome": "The case reports the requests and leaves Engineer D’s response open.",
       "arguments": [
         "selection",
@@ -148,7 +148,7 @@
           "Pre-Bid_Selective_Sharing_Award_Risk"
         ],
         [
-          "Engineer D Pre-Bid Selective Sharing",
+          "Prohibition on selective pre-bid sharing",
           "Engineer_D_Pre-Bid_Selective_Sharing"
         ],
         [
@@ -179,7 +179,7 @@
       ],
       "related_entities": [
         [
-          "Engineer D Process Initiation",
+          "A proposed process for future bids",
           "Engineer_D_Process_Initiation"
         ],
         [

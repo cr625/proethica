@@ -64,7 +64,7 @@
     {
       "title": "The independent reviewer’s responsibility",
       "context": "Engineer R personally discovered the defects. The Board considers it reasonable to suppose that Engineer R also learned of the arrangement with the intern.",
-      "decision": "Engineer R must decide how to fulfill a separate reporting responsibility if Engineer A takes no action.",
+      "decision": "Engineer R must decide how to fulfill an independent duty to report, given that Engineer A has made no report.",
       "outcome": "The facts give no account of a report by Engineer R.",
       "arguments": [
         "reviewer"

@@ -1,0 +1,221 @@
+{
+ "14": {
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "reader_sha256": "2a272c40585624ab680c088c5f15172954e737465f4f683eafa60891298bc44f",
+  "graph_sha256": "e4047d77d3b6901df93e4f3fc8cd051a29e50b4199d5b715e24d79a7d2afcab5",
+  "decisions": 2,
+  "arguments": 4,
+  "pairs": [
+   [
+    1,
+    "scope"
+   ],
+   [
+    1,
+    "services"
+   ],
+   [
+    2,
+    "recommendation"
+   ],
+   [
+    2,
+    "marketing"
+   ]
+  ],
+  "destinations": 17,
+  "finding": "A could recommend a method on objective grounds. The Board distinguished the free evaluation from the materials showing A’s qualifications. The link now identifies the evaluation."
+ },
+ "15": {
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "reader_sha256": "edfef911b284fd68cf75ba6a14fa689189097bfbf6437308db76b118b56340ec",
+  "graph_sha256": "30495406b5d7387f3e44095b30c75be5e6a40008088d2f720b08c7502862aa24",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "notice"
+   ],
+   [
+    2,
+    "consent"
+   ],
+   [
+    2,
+    "cooperation"
+   ]
+  ],
+  "destinations": 15,
+  "finding": "B needed to establish notice or termination. A had no veto over the review. The second decision now covers both A’s objection and the separate duty to cooperate."
+ },
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "reader_sha256": "9d82f6afb0783161c216bcb36f4e2663b0ffd960efdcf483d00dbe8e87a9aac6",
+  "graph_sha256": "9d27540be48a85385e07b7836dc05b2fd0b6e944359a6eda0ef377b5d790dd4e",
+  "decisions": 4,
+  "arguments": 5,
+  "pairs": [
+   [
+    1,
+    "charge"
+   ],
+   [
+    2,
+    "participation"
+   ],
+   [
+    3,
+    "report"
+   ],
+   [
+    3,
+    "assistance"
+   ],
+   [
+    4,
+    "reviewer"
+   ]
+  ],
+  "destinations": 24,
+  "finding": "B lacked control over C’s work and C knowingly participated. A had to report before offering help. R had an independent duty to report and could have joined A’s report if A had made one."
+ },
+ "18": {
+  "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+  "reader_sha256": "e56358a3cdf49cdb43ce5cd5278833e1826f0aac2eaa958b08acfc59bcd3d432",
+  "graph_sha256": "9df7c05cebde9f0375c0795f8c41b4df192d03f142110afd22d114a63c62fd02",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "notice"
+   ],
+   [
+    2,
+    "clarity"
+   ],
+   [
+    2,
+    "citizen"
+   ]
+  ],
+  "destinations": 21,
+  "finding": "B notified the commission and the state. Whether B fulfilled the duty depended on how clearly B explained the risk. Further action as a citizen remained optional. The Board also discussed employer concurrence and whistleblowing."
+ },
+ "19": {
+  "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+  "reader_sha256": "f4ff5d6d8215a576ea229327a2e06ba0ad3ca695b8e2c5a78fd5a5beb49312e8",
+  "graph_sha256": "a09c5613fdf130b2a4066fdf91cd4e44b96360cadeed62943253acfe9eecf219",
+  "decisions": 2,
+  "arguments": 4,
+  "pairs": [
+   [
+    1,
+    "credit"
+   ],
+   [
+    2,
+    "rules"
+   ],
+   [
+    2,
+    "state-q"
+   ],
+   [
+    2,
+    "state-z"
+   ]
+  ],
+  "destinations": 22,
+  "finding": "The attribution met the NSPE standard. State Q required no report. State Z required specific credit beside each project, which explains why A had to report B and XYZ in writing there."
+ },
+ "20": {
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "reader_sha256": "981737d26950a997611250723085414b524ca2a47ce52db6f9626ae3f9b1343e",
+  "graph_sha256": "6be61c0766a2bf886b57e6c052fe45b9960b96527d28ce2ea10d6fdf2303fae5",
+  "decisions": 1,
+  "arguments": 2,
+  "pairs": [
+   [
+    1,
+    "specifics"
+   ],
+   [
+    1,
+    "review"
+   ]
+  ],
+  "destinations": 11,
+  "finding": "C could speak in general terms. The arguments address the risk of unfair criticism and the separate problem of reviewing B’s work without B’s knowledge while the City still retained B."
+ },
+ "22": {
+  "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "reader_sha256": "cdc187984f9b8d72ada34401eb7ea764f3383f5c3358151f98bc3460928fc114",
+  "graph_sha256": "532acc3fbe86851c23a086b13dbbb49da9293fb84868125280d4219a3339f2bb",
+  "decisions": 2,
+  "arguments": 4,
+  "pairs": [
+   [
+    1,
+    "access"
+   ],
+   [
+    1,
+    "permission"
+   ],
+   [
+    2,
+    "selection"
+   ],
+   [
+    2,
+    "future"
+   ]
+  ],
+  "destinations": 20,
+  "finding": "D gave the successful contractor drawings after award. The later requests came before bidding. The decision now includes access on future projects. The opinion leaves D’s response to the later requests open."
+ },
+ "56": {
+  "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "reader_sha256": "4aa356e6be3ab1c14a15d687bcff041d07d05a350da1f5d33cf310c250a754b3",
+  "graph_sha256": "f597c523cdf867cd8993ff87c4284f632f3835253f319e3c41a165bfe5293a21",
+  "decisions": 2,
+  "arguments": 3,
+  "pairs": [
+   [
+    1,
+    "authority"
+   ],
+   [
+    2,
+    "report"
+   ],
+   [
+    2,
+    "association"
+   ]
+  ],
+  "destinations": 16,
+  "finding": "B’s review and directions constituted engineering under the state rule. A had to report the unlicensed practice and avoid assisting B. The opinion describes no response by A."
+ },
+ "57": {
+  "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+  "reader_sha256": "f0347ec8bb96982c0776f95eb2c1862f1880b2ff8a0b88c92a08b9a2b52a5758",
+  "graph_sha256": "aba670862d7f6cf5e85da71ef17ff0f935530112f7246bf3db5a86044d5e7a56",
+  "decisions": 1,
+  "arguments": 2,
+  "pairs": [
+   [
+    1,
+    "history"
+   ],
+   [
+    1,
+    "urgency"
+   ]
+  ],
+  "destinations": 8,
+  "finding": "The intern reported the defect and omitted that the inspector had missed it in at least five annual inspections. That history could affect urgency, a judgment for the supervising engineer."
+ }
+}
