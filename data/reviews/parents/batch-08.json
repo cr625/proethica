@@ -1,0 +1,218 @@
+{
+ "batch": 8,
+ "reviewed": 25,
+ "updated": 22,
+ "matches": [],
+ "cases": {
+  "140": {
+   "opinion": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+   "finding": "A designed the inspection arrangements for OPQ. The parkway barred commercial vehicles, and A had to warn the supervisor immediately about the hazards.",
+   "classes": [
+    {
+     "id": 112388,
+     "term": "DesignEngineerRole",
+     "previous": "EmployerRelationshipRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 112389,
+     "term": "ContractorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 112390,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 118085,
+     "term": "RegulatoryComplianceConstraint",
+     "previous": "LegalConstraint",
+     "parent": "RegulatoryConstraint"
+    }
+   ]
+  },
+  "141": {
+   "opinion": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "finding": "B could request the records. The Board preferred a later request and cautioned about possible exposure of confidential material. It identified no actual disclosure.",
+   "classes": [
+    {
+     "id": 112046,
+     "term": "EngineerRole",
+     "previous": "Role",
+     "parent": "ProfessionalRole"
+    },
+    {
+     "id": 112047,
+     "term": "CompetitorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 112068,
+     "term": "ConfidentialInformationExposureState",
+     "previous": "RiskState",
+     "parent": "DisclosureState"
+    }
+   ]
+  },
+  "142": {
+   "opinion": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+   "finding": "X declined testing. A’s testimony depended on expertise, objectivity and confidentiality. The Board separately addressed good faith safety concerns.",
+   "classes": [
+    {
+     "id": 113816,
+     "term": "CorrectiveActionRefusalState",
+     "previous": "RiskState",
+     "parent": "State"
+    },
+    {
+     "id": 113868,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "144": {
+   "opinion": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+   "finding": "A’s review duties for the DOT conflicted with seeking related municipal design contracts.",
+   "classes": [
+    {
+     "id": 109813,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "145": {
+   "opinion": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+   "finding": "A’s testimony raised separate issues about the information presented and the decision to testify while employed by the Department of Energy.",
+   "classes": [
+    {
+     "id": 111295,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 111321,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  },
+  "146": {
+   "opinion": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+   "finding": "A could choose whether to disclose autism. The Board found no duty to disclose and no deception in remaining silent. III.1.f extends to all persons.",
+   "classes": [
+    {
+     "id": 114674,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 114693,
+     "term": "DignityandRespectObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "147": {
+   "opinion": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+   "finding": "A owed B honesty and faithful service. The Board found no obligation to tell B about C’s complaint.",
+   "classes": [
+    {
+     "id": 107908,
+     "term": "DesignEngineerRole",
+     "previous": "ProviderClientRole",
+     "parent": "EngineerRole"
+    },
+    {
+     "id": 107909,
+     "term": "ClientRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 107949,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    },
+    {
+     "id": 107954,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 107955,
+     "term": "ObjectivityObligation",
+     "previous": "EthicalObligation",
+     "parent": "EthicalObligation"
+    }
+   ]
+  },
+  "148": {
+   "opinion": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+   "finding": "F had to disclose the revocation of the contractor’s license on the employment application.",
+   "classes": [
+    {
+     "id": 110066,
+     "term": "ContractorRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 110100,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "149": {
+   "opinion": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+   "finding": "B had to disclose the suspected hazard and recommend proper removal and disposal. Mentioning the drums alone fell short.",
+   "classes": [
+    {
+     "id": 106265,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    },
+    {
+     "id": 106282,
+     "term": "HonestyPrinciple",
+     "previous": "FundamentalEthicalPrinciple",
+     "parent": "ProfessionalVirtuePrinciple"
+    }
+   ]
+  },
+  "150": {
+   "opinion": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+   "finding": "A should have checked what MedTech was doing and pursued internal remedies before considering external action.",
+   "classes": [
+    {
+     "id": 111593,
+     "term": "ManagementRole",
+     "previous": "Role",
+     "parent": "ParticipantRole"
+    },
+    {
+     "id": 111647,
+     "term": "FaithfulAgentObligation",
+     "previous": "EthicalObligation",
+     "parent": "ProfessionalObligation"
+    }
+   ]
+  }
+ }
+}
