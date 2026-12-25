@@ -1,0 +1,64 @@
+{
+ "version": 384,
+ "sha256": "b74a5ac89a4434152e3a416153f1547fc76091efa58e4738cef0ac2faabe2866",
+ "terms": {
+  "AIToolDisclosureObligation": {
+   "before": [
+    "AttributionObligation"
+   ],
+   "parent": "DisclosureObligation",
+   "reason": "Case 7 distinguishes telling the client about AI use from citing technical sources. The agreement would have to require disclosure."
+  },
+  "RegulatoryGapState": {
+   "before": [
+    "RegulatoryState"
+   ],
+   "parent": "State",
+   "reason": "Cases 10, 17, 87, 127 and 142 concern the absence of a particular provision or standard. Other obligations can still apply."
+  },
+  "JointFindingsPresentationState": {
+   "before": [
+    "RegulatoryState"
+   ],
+   "parent": "State",
+   "reason": "In 76 the engineers presented findings together. Each retained a separate duty to report."
+  }
+ },
+ "dependencies": {
+  "7": [
+   93320,
+   "AIToolDisclosureObligation",
+   "DisclosureObligation"
+  ],
+  "10": [
+   93904,
+   "RegulatoryGapState",
+   "State"
+  ],
+  "127": [
+   109324,
+   "RegulatoryGapState",
+   "State"
+  ],
+  "142": [
+   113814,
+   "RegulatoryGapState",
+   "State"
+  ],
+  "87": [
+   114351,
+   "RegulatoryGapState",
+   "State"
+  ],
+  "76": [
+   115333,
+   "JointFindingsPresentationState",
+   "State"
+  ],
+  "17": [
+   116614,
+   "RegulatoryGapState",
+   "State"
+  ]
+ }
+}

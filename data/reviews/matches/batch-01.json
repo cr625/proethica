@@ -1,0 +1,281 @@
+{
+ "4": {
+  "opinion_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "finding": "K identified a possible flood diversion and presented two alternatives. The City made the choice and remained accountable to the public. III.1.f concerns fair treatment of the affected community.",
+  "classes": [
+   {
+    "id": 92691,
+    "prior": "PublicSafetyRiskState",
+    "target": "http://proethica.org/ontology/intermediate#PublicSafetyRiskState",
+    "individuals": [
+     92696,
+     92697
+    ]
+   },
+   {
+    "id": 92715,
+    "prior": "http://proethica.org/ontology/intermediate#TemporalState",
+    "target": "http://proethica.org/ontology/intermediate#PendingClientDecisionState",
+    "individuals": [
+     92717
+    ]
+   },
+   {
+    "id": 92716,
+    "prior": "http://proethica.org/ontology/intermediate#RegulatoryState",
+    "target": "http://proethica.org/ontology/intermediate#PublicAccountabilityState",
+    "individuals": [
+     92718
+    ]
+   },
+   {
+    "id": 92748,
+    "prior": "http://proethica.org/ontology/principles#Professional_Dignity",
+    "target": "http://proethica.org/ontology/intermediate#RespectAndDignityPrinciple",
+    "individuals": []
+   }
+  ],
+  "ontology_version": 38,
+  "ontology_sha256": "55f399dc40383bb43c19fbe289fa037a697db748b49cf767b109a7b98f846b11"
+ },
+ "6": {
+  "opinion_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "finding": "B reported a suspected violation. A had to avoid assisting unlawful practice. The procurement threshold and the later refusal to act remain separate.",
+  "classes": [
+   {
+    "id": 93110,
+    "prior": "http://proethica.org/ontology/intermediate#DisclosureState",
+    "target": "http://proethica.org/ontology/intermediate#ViolationReportedState",
+    "individuals": [
+     93112
+    ]
+   },
+   {
+    "id": 93140,
+    "prior": "http://proethica.org/ontology/intermediate#LegalConstraint",
+    "target": "http://proethica.org/ontology/intermediate#UnlawfulPracticeAidingProhibitionConstraint",
+    "individuals": [
+     93141
+    ]
+   }
+  ],
+  "ontology_version": 41,
+  "ontology_sha256": "e05c93a6e109afa0aaf49d155fd092861c6e7cb08b7d3da398ac8be48b498ce4"
+ },
+ "7": {
+  "opinion_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "finding": "B retired. A reviewed the report thoroughly and the plans only briefly. The Board distinguished citing technical sources from telling W about AI use, which the contract could require.",
+  "classes": [
+   {
+    "id": 93275,
+    "prior": "MentorUnavailabilityState",
+    "target": "http://proethica.org/ontology/intermediate#MentorUnavailabilityState",
+    "individuals": [
+     93284
+    ]
+   },
+   {
+    "id": 93277,
+    "prior": "ToolRelianceState",
+    "target": "http://proethica.org/ontology/intermediate#ToolRelianceState",
+    "individuals": [
+     93286
+    ]
+   },
+   {
+    "id": 93280,
+    "prior": "InadequateToolReviewState",
+    "target": "http://proethica.org/ontology/intermediate#InadequateToolReviewState",
+    "individuals": [
+     93289
+    ]
+   },
+   {
+    "id": 93282,
+    "prior": "SealAuthorityState",
+    "target": "http://proethica.org/ontology/intermediate#SealAuthorityState",
+    "individuals": [
+     93291
+    ]
+   },
+   {
+    "id": 93320,
+    "prior": "http://proethica.org/ontology/intermediate#AttributionObligation",
+    "target": "http://proethica.org/ontology/intermediate#AIToolDisclosureObligation",
+    "individuals": []
+   },
+   {
+    "id": 93338,
+    "prior": "http://proethica.org/ontology/intermediate#CompetenceConstraint",
+    "target": "http://proethica.org/ontology/intermediate#ToolSubstitutionProhibitionConstraint",
+    "individuals": [
+     93342
+    ]
+   }
+  ],
+  "ontology_version": 37,
+  "ontology_sha256": "edbaa5832455c7893c94ba20adf67fa14aca9372668fdaf6b91460502f7cd9ba"
+ },
+ "10": {
+  "opinion_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "finding": "The City had no revolving door clause. D could change jobs, but the circumstances of later City work called for disclosure and attention to procurement requirements. The Board separately cautioned against exploiting public contacts.",
+  "classes": [
+   {
+    "id": 93904,
+    "prior": "http://proethica.org/ontology/intermediate#RegulatoryState",
+    "target": "http://proethica.org/ontology/intermediate#RegulatoryGapState",
+    "individuals": [
+     93907
+    ]
+   },
+   {
+    "id": 93905,
+    "prior": "http://proethica.org/ontology/intermediate#TemporalState",
+    "target": "http://proethica.org/ontology/intermediate#EmploymentTransitionState",
+    "individuals": [
+     93908
+    ]
+   },
+   {
+    "id": 93946,
+    "prior": "http://proethica.org/ontology/intermediate#ConflictOfInterestDisclosurePrinciple",
+    "target": "http://proethica.org/ontology/intermediate#ConflictOfInterestDisclosurePrinciple",
+    "individuals": []
+   },
+   {
+    "id": 93957,
+    "prior": "http://proethica.org/ontology/concepts#Ethical_Conduct",
+    "target": "http://proethica.org/ontology/intermediate#EthicalConductObligation",
+    "individuals": [
+     93960
+    ]
+   },
+   {
+    "id": 93958,
+    "prior": "http://proethica.org/ontology/intermediate#RegulatoryComplianceObligation",
+    "target": "http://proethica.org/ontology/intermediate#ComplianceObligation",
+    "individuals": [
+     93961
+    ]
+   },
+   {
+    "id": 93949,
+    "prior": null,
+    "target": "http://proethica.org/ontology/intermediate#RelationalPrinciple",
+    "individuals": [
+     93953
+    ]
+   }
+  ],
+  "ontology_version": 39,
+  "ontology_sha256": "b0a6ab5967c6f2d621ee4d250c5101b869e644d5bbd049ee38b83bcb6112e9d9"
+ },
+ "12": {
+  "opinion_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "finding": "The majority tied professional honor to the decision to accept the roadway contract. The dissent disputed the assessment of B's qualifications.",
+  "classes": [
+   {
+    "id": 117836,
+    "prior": "http://proethica.org/ontology/intermediate#PublicConfidencePrinciple",
+    "target": "http://proethica.org/ontology/intermediate#ProfessionHonorPrinciple",
+    "individuals": [
+     117838
+    ]
+   }
+  ],
+  "ontology_version": 18,
+  "ontology_sha256": "b129d6680f572e31d4ddc9bfd20e756226919e8a83d379f7e925090668b8d822"
+ },
+ "13": {
+  "opinion_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "finding": "The Board allowed Wasser to refuse the irrigation design as a personal choice. The sustainability provision did not require refusal.",
+  "classes": [
+   {
+    "id": 117843,
+    "prior": "http://proethica.org/ontology/intermediate#CodeInterpretationBoundaryConstraint",
+    "target": "http://proethica.org/ontology/intermediate#SustainabilityAdherenceScopeConstraint",
+    "individuals": [
+     117846
+    ]
+   }
+  ],
+  "ontology_version": 19,
+  "ontology_sha256": "71ba932ee02a96e2e83b0cb9b6d99aab163d67e055346fa9289a1bb63cb396ea"
+ },
+ "14": {
+  "opinion_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "finding": "The administrator's intent remained unclear. A had to present the four options and assess them objectively. A could recommend a method with adequate support. The Board found that A failed to provide it.",
+  "classes": [
+   {
+    "id": 117031,
+    "prior": "http://proethica.org/ontology/intermediate#IntentAmbiguityState",
+    "target": "http://proethica.org/ontology/intermediate#SolicitationIntentUncertaintyState",
+    "individuals": [
+     117034
+    ]
+   },
+   {
+    "id": 117050,
+    "prior": "https://proethica.org/ontology/intermediate#DisclosureCapability",
+    "target": "http://proethica.org/ontology/intermediate#DisclosureCapability",
+    "individuals": [
+     117055
+    ]
+   },
+   {
+    "id": 117051,
+    "prior": "https://proethica.org/ontology/intermediate#ObjectivityMaintenanceCapability",
+    "target": "http://proethica.org/ontology/intermediate#ObjectivityMaintenanceCapability",
+    "individuals": [
+     117056
+    ]
+   }
+  ],
+  "ontology_version": 17,
+  "ontology_sha256": "e4047d77d3b6901df93e4f3fc8cd051a29e50b4199d5b715e24d79a7d2afcab5"
+ },
+ "16": {
+  "opinion_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "finding": "A retained R to redesign the structure after the independent review. The facts establish the assignment and leave the outcome of the redesign open.",
+  "classes": [
+   {
+    "id": 95408,
+    "prior": "http://proethica.org/ontology/extracted#DesignCapability",
+    "target": "http://proethica.org/ontology/intermediate#EngineeringDesignCapability",
+    "individuals": []
+   }
+  ],
+  "ontology_version": 37,
+  "ontology_sha256": "9d27540be48a85385e07b7836dc05b2fd0b6e944359a6eda0ef377b5d790dd4e"
+ },
+ "22": {
+  "opinion_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "finding": "D could announce that drawings were available. The agency had to authorize distribution and give all bidders equal access.",
+  "classes": [
+   {
+    "id": 117878,
+    "prior": "http://proethica.org/ontology/intermediate#ProceduralConstraint",
+    "target": "http://proethica.org/ontology/intermediate#UnauthorizedEmployerDocumentReleaseConstraint",
+    "individuals": [
+     117880
+    ]
+   }
+  ],
+  "ontology_version": 19,
+  "ontology_sha256": "6bb313cc03feaee2326f7b2b0d1bc9083b96e51281b5a9cead23207d536dacb5"
+ },
+ "56": {
+  "opinion_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "finding": "B reviewed the design and directed changes. The Board considered those acts engineering practice under the state requirements. A had to report the unlicensed practice.",
+  "classes": [
+   {
+    "id": 94925,
+    "prior": "http://proethica.org/ontology/intermediate#LegalConstraint",
+    "target": "http://proethica.org/ontology/intermediate#UnlicensedPracticeProhibitionConstraint",
+    "individuals": []
+   }
+  ],
+  "ontology_version": 34,
+  "ontology_sha256": "b988bd965264ac4e387389805bef85478cb8f09bb399019d6504c303bbec0652"
+ }
+}
