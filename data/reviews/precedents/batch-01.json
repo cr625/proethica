@@ -1,0 +1,1172 @@
+{
+  "batch": 1,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 130,
+      "ber": "20-1",
+      "source": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+      "finding": "The medical privacy example is 19-1 in line 65. The later reference to 19-11 in line 77 cannot establish a second identity. Quote the unambiguous passage. The Board favored the pending complaint comparison over the adjudicated violation in 03-6.",
+      "citations": [
+        {
+          "id": 115240,
+          "resource": 118340,
+          "number": "19-1",
+          "link": 146,
+          "treatment": "analogizing",
+          "lines": [
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "be2beef5c480cbbe6e78b674e8809a358f3b307102a988f52da6e86ad402b1f3",
+          "passages": "65a 65e-f"
+        },
+        {
+          "id": 115241,
+          "resource": 115163,
+          "number": "97-11",
+          "link": 147,
+          "treatment": "supporting",
+          "lines": [
+            69,
+            79
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8a8b45122f1e82ade3ea750db14a943cf644e23a958031d836eec50b35a72bc1",
+          "passages": "69b 79a-b"
+        },
+        {
+          "id": 115242,
+          "resource": 115164,
+          "number": "03-6",
+          "link": 148,
+          "treatment": "distinguishing",
+          "lines": [
+            75
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0aebadd60d8d255ac72980053337f0334ad2da83fe88d902bee7209286d3b7e6",
+          "passages": "75a-b"
+        }
+      ],
+      "related": [
+        118080
+      ],
+      "ontology": "4c82f6a3d292dfeeae69fb4471a50409ed344ab9fd63e14a940a435355717760",
+      "verified": {
+        "case": 130,
+        "cards": 3,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            71,
+            113
+          ],
+          "full": [
+            82,
+            167
+          ]
+        }
+      }
+    },
+    {
+      "case": 4,
+      "ber": "24-5",
+      "source": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+      "finding": "The Board compared design alternatives and encouraged disclosure. Case 22-10 expressly allowed refusal on grounds of personal conviction. The two routing opinions inform the comparison collectively. Neither decided the flood-control question.",
+      "citations": [
+        {
+          "id": 98254,
+          "resource": 118247,
+          "number": "21-7",
+          "link": 73,
+          "treatment": "analogizing",
+          "lines": [
+            97
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1b3ebcdea584c7713b3e4a1e10b0c2de884161b538d372fc33c5ec1cc22dff02",
+          "passages": "97a 97c-d",
+          "citationContext": "The Board compared the flood-control options with the choice of a solar power system in Case 21-7. In both reports the engineer had to explain the risks and the cost of reducing them.",
+          "principleEstablished": "Decision makers needed to know about possible blackouts, the cost of storage and the consequences of omitting it."
+        },
+        {
+          "id": 98255,
+          "resource": 118248,
+          "number": "22-10",
+          "link": 13,
+          "treatment": "supporting",
+          "lines": [
+            99,
+            101
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished"
+          ],
+          "reviewed": "939174468db5954ba786c5cf19bf3713566e024e8101c758879340514e24ad87",
+          "passages": "99a 101d-e",
+          "citationContext": "In Case 22-10 the Board endorsed offering sustainable irrigation options. It considered Wasser’s refusal permissible but extreme. Here it advised K to present both viable designs.",
+          "principleEstablished": "Offering sustainable alternatives can inform the client and fulfill the engineer’s duty to the client."
+        },
+        {
+          "id": 98256,
+          "resource": 118246,
+          "number": "15-12",
+          "link": 123,
+          "treatment": "analogizing",
+          "lines": [
+            103,
+            105
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "f2eba917190c2fa03500a19ec37ff225444c860d514f336969f63feb212e9ef9",
+          "passages": "103e 105a",
+          "citationContext": "In Case 15-12 the Board considered moving a farmhouse to accommodate a highway. It asked K to consider a combination of approaches to protect the underserved community.",
+          "principleEstablished": "An engineer should consider feasible alternatives beyond the two initially proposed."
+        },
+        {
+          "id": 98257,
+          "resource": 118249,
+          "number": "65-9",
+          "link": 124,
+          "treatment": "analogizing",
+          "lines": [
+            103
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "e81b4efd783ee6efdabd285d896c5961b7a5a8c50b2f224dfe2301b2db90ab68",
+          "passages": "103c-d",
+          "citationContext": "The Board cited Case 65-9 alongside 73-9 as highway routing examples. In 65-9 the engineer could publicly criticize a proposed route and suggest another.",
+          "principleEstablished": "The Board drew a lesson from the routing cases together. Engineers should look for alternatives when a route affects a community."
+        },
+        {
+          "id": 98258,
+          "resource": 118250,
+          "number": "73-9",
+          "link": 125,
+          "treatment": "analogizing",
+          "lines": [
+            103
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "0fecfdb8d33ac82fb071deaa0e93d3b537a2d634a0c878cf06bc10c6bf274a60",
+          "passages": "103c-d",
+          "citationContext": "The Board grouped Case 73-9 with other highway routing cases. That opinion concerned a local engineering chapter’s public position on a proposed route.",
+          "principleEstablished": "The routing cases illustrate why engineers should consider several ways to address a project’s effects on the community."
+        }
+      ],
+      "related": [],
+      "ontology": "2f27c05b4b9c748d787c77b3e292f4e446d8ee0758747d17d46d6f4f77a5651c",
+      "verified": {
+        "case": 4,
+        "cards": 5,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            107,
+            227
+          ],
+          "full": [
+            118,
+            310
+          ]
+        }
+      }
+    },
+    {
+      "case": 5,
+      "ber": "24-4",
+      "source": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+      "finding": "The Board distinguished 60-3 under a revised Code and used 98-2 by analogy. It did not disapprove 60-3 under the earlier rules. Clarification preceded possible reporting. The original 88-6 also records notice to council members.",
+      "citations": [
+        {
+          "id": 98347,
+          "resource": 118253,
+          "number": "60-3",
+          "link": 90,
+          "treatment": "distinguishing",
+          "lines": [
+            95,
+            97
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "0b9518e0568e157a9fca0d91acd716427415880267aef6a90c6e4b13fcd465d5",
+          "passages": "95d-e 97c-d 97f"
+        },
+        {
+          "id": 98348,
+          "resource": 118255,
+          "number": "98-2",
+          "link": 91,
+          "treatment": "analogizing",
+          "lines": [
+            99
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "0bba77bad9ab33aeaa051bbc7a0dd460e24f00aa0c6e728070b56c4bfbc6cf6d",
+          "passages": "99b"
+        },
+        {
+          "id": 98349,
+          "resource": 118254,
+          "number": "88-6",
+          "link": 92,
+          "treatment": "analogizing",
+          "lines": [
+            101
+          ],
+          "changed": [
+            "citationContext"
+          ],
+          "reviewed": "75144195193588a377f31e26c18c5932ade7e62726efa15f91f07b632a93731b",
+          "passages": "101f-g",
+          "citationContext": "In Case 88-6 the engineer’s warnings to city officials about a disposal plant did not satisfy the duty to protect the public. The Board invoked the same duty for M when considering DBA’s report."
+        },
+        {
+          "id": 98350,
+          "resource": 118251,
+          "number": "09-10",
+          "link": 93,
+          "treatment": "analogizing",
+          "lines": [
+            103,
+            113
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e10a4a060d302ed64ab7f4f01731debb7db47e1a6154a91892ddbf9c18845b05",
+          "passages": "103g-h 113b"
+        },
+        {
+          "id": 98351,
+          "resource": 118252,
+          "number": "21-7",
+          "link": 73,
+          "treatment": "supporting",
+          "lines": [
+            105
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "abde654863ed564eefffbba1c71abe6fb08bed8f127093e6e1df2c41d43b3b04",
+          "passages": "105b-d"
+        }
+      ],
+      "related": [],
+      "ontology": "493974cceabb5b4d2a05f9ecf77804a6a6296c640d92a1a425a671f2272348ba",
+      "verified": {
+        "case": 5,
+        "cards": 5,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            114,
+            215
+          ],
+          "full": [
+            125,
+            298
+          ]
+        }
+      }
+    },
+    {
+      "case": 6,
+      "ber": "24-3",
+      "source": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+      "finding": "The Board drew the procurement point from 08-8. The court citation supplies history. The caution in 80-1 came from Additional Views. Case 58-1 appears within the discussion of 23-3.",
+      "citations": [
+        {
+          "id": 98447,
+          "resource": 118256,
+          "number": "08-8",
+          "link": 117,
+          "treatment": "supporting",
+          "lines": [
+            71
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7098e21180178912e67825beee98d76860ba83c6a1550f51e175648432692921",
+          "passages": "71d",
+          "citationContext": "The Board relied on the discussion in Case 08-8 to explain why changes to the Code left City D’s procurement obligations in place.",
+          "principleEstablished": "The antitrust changes to the Code left federal, state and local procurement laws in force."
+        },
+        {
+          "id": 98448,
+          "resource": 118262,
+          "number": "435 U.S. 679 (1978)",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            71
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "e98168ddc6aeb7ae4a9bd296c3dadade54e919068526fe6379c4a3e6488ba61c",
+          "passages": "71b-d",
+          "citationContext": "The Board mentioned the Supreme Court decision while recounting the antitrust history discussed in Case 08-8.",
+          "principleEstablished": "The Board attributed the point about continuing procurement requirements to Case 08-8."
+        },
+        {
+          "id": 98449,
+          "resource": 118261,
+          "number": "80-1",
+          "link": 118,
+          "treatment": "analogizing",
+          "lines": [
+            73
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "9ba99e6f3091d3ce7aa568b0cca1839655c3aa30607d9e4a8737daa697ff3ddc",
+          "passages": "73b-d",
+          "citationContext": "In Case 80-1 the Board allowed a protest over a contract award. The authors of the Additional Views cautioned against public statements about another firm’s fees and prospects for success.",
+          "principleEstablished": "The firms could challenge the award over safety concerns. The Board did not find the low bid unsafe."
+        },
+        {
+          "id": 98450,
+          "resource": 118258,
+          "number": "22-1",
+          "link": 56,
+          "treatment": "analogizing",
+          "lines": [
+            75
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "eb713fd663ec31d48051561e21135a06d23edf004cc0a9385084f0ab41880f44",
+          "passages": "75e-f",
+          "citationContext": "In Case 22-1 the manager’s review and direction of design changes constituted engineering practice under state law. The Board compared the duty to report that conduct with B’s procurement complaint.",
+          "principleEstablished": "Engineer A had to report the manager’s unlicensed practice."
+        },
+        {
+          "id": 98451,
+          "resource": 118259,
+          "number": "23-3",
+          "link": 10,
+          "treatment": "analogizing",
+          "lines": [
+            77,
+            79
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "afa5ab861b24d6c91191383ad7d63d3b6e6f39c439f0f4657fe0830b4baecbd2",
+          "passages": "77d 79a-b",
+          "citationContext": "In Case 23-3 the Board examined a city engineer’s move to a private firm even though the employment contract contained no restriction on the move.",
+          "principleEstablished": "Permission to take the job left open the question of immediate involvement in the firm’s projects for the city."
+        },
+        {
+          "id": 98452,
+          "resource": 118260,
+          "number": "58-1",
+          "link": 102,
+          "treatment": "supporting",
+          "lines": [
+            79
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "2055f45ff4748b646b57055291ccb742103607a48f5133228aeb3f83cfe84d33",
+          "passages": "79c",
+          "citationContext": "The Board quoted the discussion of Case 58-1 in Case 23-3 to explain why ethical scrutiny extended beyond the employment contract.",
+          "principleEstablished": "Conduct could violate the spirit of the Canons even when the evidence did not establish a breach of a specific provision."
+        },
+        {
+          "id": 98453,
+          "resource": 118257,
+          "number": "21-9",
+          "link": 60,
+          "treatment": "analogizing",
+          "lines": [
+            81
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "d4449cd82d534b1f5445addc37541db7f0e14b02da56803ee6df99dd9bea5c27",
+          "passages": "81f-g",
+          "citationContext": "Case 21-9 illustrated how the credentials an expert invoked mattered under the state’s licensing requirements.",
+          "principleEstablished": "The consultant could qualify independently of engineering credentials. The claim to be a forensic engineering diplomate changed the Board’s assessment."
+        }
+      ],
+      "related": [],
+      "ontology": "88093e24c37a41055afe88307ced39278b933fa9c8c9259d9b0075bbddb79b6b",
+      "verified": {
+        "case": 6,
+        "cards": 7,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            128,
+            243
+          ],
+          "full": [
+            139,
+            336
+          ]
+        }
+      }
+    },
+    {
+      "case": 7,
+      "ber": "24-2",
+      "source": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+      "finding": "Case 90-6 supplies an analogy about direction and control. The Board distinguished A’s experience from the lack of competence in 98-3 and retained the warning about judgment. The text of 98-3 supplies no separate holding on AI attribution.",
+      "citations": [
+        {
+          "id": 98551,
+          "resource": 93299,
+          "number": "90-6",
+          "link": 120,
+          "treatment": "analogizing",
+          "lines": [
+            95,
+            99
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "28202480eb0a7741b609487c4b4bf4c50e62cce099edcefdc4f621ad7959ff00",
+          "passages": "95a 99a",
+          "citationContext": "The Board compared AI-assisted drafting with the use of CADD in Case 90-6. The comparison concerns the engineer’s responsibility for the work.",
+          "principleEstablished": "An engineer could seal CADD documents prepared personally or by others working under the engineer’s direction and control."
+        },
+        {
+          "id": 98552,
+          "resource": 93300,
+          "number": "98-3",
+          "link": 121,
+          "treatment": "distinguishing",
+          "lines": [
+            111,
+            117,
+            123
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "a41db226fb5c5fd7d8cafc69b2f1dac8f9038891c5f2a2724ef8de2c6d46b3fd",
+          "passages": "111g-h 117a-c 123b",
+          "citationContext": "The engineer in Case 98-3 lacked experience in the work offered. Here A had the technical expertise but failed to exercise adequate oversight of the AI-generated plans.",
+          "principleEstablished": "Technology cannot take the place of engineering judgment. The Board distinguished lack of competence from inadequate review."
+        }
+      ],
+      "related": [],
+      "ontology": "b7ac18ca631c18e466d90ff422c7bcfd8ceb51f3ea0701a4739e923e723e7c20",
+      "verified": {
+        "case": 7,
+        "cards": 2,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            124,
+            271
+          ],
+          "full": [
+            135,
+            372
+          ]
+        }
+      }
+    },
+    {
+      "case": 8,
+      "ber": "24-1",
+      "source": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+      "finding": "The drinking water cases support the duty to protect the public. Six disclosure comparisons address L’s initial concern. Case 84-5 bears on continuing the project after L identified the risk. Case 67-10 is quoted through 76-4.",
+      "citations": [
+        {
+          "id": 98659,
+          "resource": 95607,
+          "number": "22-5",
+          "link": 18,
+          "treatment": "supporting",
+          "lines": [
+            77
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "e1a76a1e1c92c7ec28a66a06892f46826914785c6024f504377a08777bd407e0",
+          "passages": "77b",
+          "citationContext": "The Board paired Case 22-5 with 20-4 to emphasize the public health implications of threats to drinking water.",
+          "principleEstablished": "In Case 22-5 clear reporting of unresolved risks to the appropriate authorities satisfied the engineer’s duty."
+        },
+        {
+          "id": 98660,
+          "resource": 117766,
+          "number": "20-4",
+          "link": 76,
+          "treatment": "supporting",
+          "lines": [
+            77
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7457a3324dae5d83efcdd49f14c7f9e8603a5713f0cc4fbc70f2f597d5e0f178",
+          "passages": "77b",
+          "citationContext": "The Board paired Case 20-4 with 22-5 to frame L’s responsibility to protect the community’s water supply.",
+          "principleEstablished": "The engineers in 20-4 had to warn the water commission and other appropriate authorities about a premature change of water source."
+        },
+        {
+          "id": 98661,
+          "resource": 95608,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "supporting",
+          "lines": [
+            79,
+            81
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "0e6cab14a886e80b567021ace4032257b6be354220e622b8651ca3cfa88fef09",
+          "passages": "79b-d 81e",
+          "citationContext": "The Board began with Case 76-4. Doe learned that the client would present evidence of compliance at a public hearing despite Doe’s contrary findings.",
+          "principleEstablished": "Once Doe learned of the hearing, the duty to the public required reporting the findings to the pollution control authority."
+        },
+        {
+          "id": 98662,
+          "resource": 117767,
+          "number": "67-10",
+          "link": 82,
+          "treatment": "supporting",
+          "lines": [
+            81
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "e72e8373454283e664de17fc86f80fa54fe2b7b4e621dd1703895428add28a37",
+          "passages": "81e",
+          "citationContext": "The Board repeated a passage from Case 67-10 that the Board in 76-4 had quoted to explain Doe’s public duty.",
+          "principleEstablished": "The profession requires its members to serve the public welfare."
+        },
+        {
+          "id": 98663,
+          "resource": 95609,
+          "number": "07-6",
+          "link": 83,
+          "treatment": "distinguishing",
+          "lines": [
+            85,
+            87,
+            89
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "01af41c0c2586345000b68d0ef711889062b6f70ebf0d6f3409437645c5627d5",
+          "passages": "85f-g 87a 89a",
+          "citationContext": "The biologist had identified a threat to a bird species in Case 07-6. L initially lacked the information to assess the runoff risk.",
+          "principleEstablished": "The engineer in 07-6 had to include the threat in the written report to the public authority."
+        },
+        {
+          "id": 98664,
+          "resource": 95610,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "distinguishing",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "753ad2d8a58f26e5144f702aa5e8ba9dba080b0a3b6ed4c63e423f0854ff6563",
+          "passages": "87b 89a",
+          "citationContext": "The client had disclosed safety violations in Case 89-7. L had only an unassessed concern when the client suspended work.",
+          "principleEstablished": "The engineer in 89-7 had to report known safety violations to the appropriate public authorities."
+        },
+        {
+          "id": 98665,
+          "resource": 95611,
+          "number": "99-8",
+          "link": 85,
+          "treatment": "distinguishing",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "19dbccda1af562d0fbf3721eff07d10bf7fbd1dea85c6187c8183462e21bd0fc",
+          "passages": "87b 89a",
+          "citationContext": "Case 99-8 involved documents the engineer knew were incomplete. When work stopped, L lacked a comparable factual basis for assessing runoff.",
+          "principleEstablished": "The engineer in 99-8 could not ethically submit the incomplete drawings and specifications for approval."
+        },
+        {
+          "id": 98666,
+          "resource": 95612,
+          "number": "04-8",
+          "link": 86,
+          "treatment": "distinguishing",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1e0c45bcf873ca8a5901af0fa1dff3becc3a2cf4f0a51aef01514a6c3c39a72c",
+          "passages": "87b 89a",
+          "citationContext": "The Board contrasted the violations in Case 04-8 with the concern L had yet to assess when work stopped.",
+          "principleEstablished": "In Case 04-8 the engineer was to contact the client about the violation and explain the need for a remedy or a variance."
+        },
+        {
+          "id": 98667,
+          "resource": 95613,
+          "number": "18-9",
+          "link": 87,
+          "treatment": "distinguishing",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "d7f7a1a1d882f239155c04d0356a0e6b9b1aca273d3c118def7f57a649455a17",
+          "passages": "87b 89a",
+          "citationContext": "In Case 18-9 the engineer had identified a danger from rising surge levels. L had yet to assess the risk when work stopped.",
+          "principleEstablished": "The engineer in 18-9 should pursue discussions and withdraw if the client rejected the design standard."
+        },
+        {
+          "id": 98668,
+          "resource": 95614,
+          "number": "21-2",
+          "link": 88,
+          "treatment": "distinguishing",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "4c7982c84006444255510ed31696b36044c582220b2abaff147ea0d71d6e911a",
+          "passages": "87b 89a",
+          "citationContext": "Case 21-2 addressed sea level rise and changing precipitation. The Board contrasted the information available there with L’s preliminary concern.",
+          "principleEstablished": "The engineer in 21-2 had to consider potential effects on public safety even if the law did not require that evaluation."
+        },
+        {
+          "id": 98669,
+          "resource": 95615,
+          "number": "84-5",
+          "link": 89,
+          "treatment": "analogizing",
+          "lines": [
+            101,
+            103
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "481d6bb121a9423fe8706b94ce64f41e2eca632981fe5c015cfdda83af9b9c2c",
+          "passages": "101a 101d 103a",
+          "citationContext": "The Board drew a direct parallel with Case 84-5. Each client resisted paying for a safeguard the engineer had recommended.",
+          "principleEstablished": "In Case 84-5 the warning satisfied the duty to advise the client. Continuing without the on-site representative violated the duty to protect the public."
+        }
+      ],
+      "related": [],
+      "ontology": "3284730caa2cf96d18543d1d021dffe557ea98de892cae1b209384e23b685e33",
+      "verified": {
+        "case": 8,
+        "cards": 11,
+        "excerpts": 21,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            111,
+            228
+          ],
+          "full": [
+            122,
+            310
+          ]
+        }
+      }
+    },
+    {
+      "case": 9,
+      "ber": "23-4",
+      "source": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+      "finding": "Keep the distinction between an alternative discovered in hindsight and an error. The upstream risk comparison requires both reasonable certainty and the client’s refusal. The journal method had yet to become standard.",
+      "citations": [
+        {
+          "id": 99524,
+          "resource": 96146,
+          "number": "97-13",
+          "link": 100,
+          "treatment": "analogizing",
+          "lines": [
+            97,
+            103
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "67480f33ebb4cc579def22ee3c638ad5f343c71e15c130fc88064b0c276a83bf",
+          "passages": "97f 103o"
+        },
+        {
+          "id": 99525,
+          "resource": 96147,
+          "number": "21-2",
+          "link": 88,
+          "treatment": "distinguishing",
+          "lines": [
+            99,
+            105
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "66dd16e7d787918b2c480fd9bd8bbeaf75888bf10640cc150a88838f6ce171ff",
+          "passages": "99g 105d"
+        },
+        {
+          "id": 99526,
+          "resource": 96148,
+          "number": "02-5",
+          "link": 74,
+          "treatment": "supporting",
+          "lines": [
+            101,
+            107
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ed9396994c3b4a16cc261f74a824c0235f5ae312ac4e6c016c9f308a86527f22",
+          "passages": "101f 101h-i 107d"
+        }
+      ],
+      "related": [],
+      "ontology": "89ad43e9c555f17fd3e0dc0a841d4f185d6863aa6e373edd72b7f4b378597194",
+      "verified": {
+        "case": 9,
+        "cards": 3,
+        "excerpts": 7,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            114,
+            240
+          ],
+          "full": [
+            125,
+            327
+          ]
+        }
+      }
+    },
+    {
+      "case": 10,
+      "ber": "23-3",
+      "source": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+      "finding": "Separate the freedom to change jobs from work on particular projects. The source expressly links to the confidentiality opinion 15-8 but describes a different situation involving P. Preserve the recorded citation, identify the discrepancy and withhold the unsupported treatment. No automatic restriction applied to D.",
+      "citations": [
+        {
+          "id": 98760,
+          "resource": 93912,
+          "number": "58-1",
+          "link": 102,
+          "treatment": "supporting",
+          "lines": [
+            89,
+            93,
+            117
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "66f41fac7641d0818a39706fe91a4dca9327554353ccae7c5f458c8b1eb6510e",
+          "passages": "89a 93a 117d",
+          "citationContext": "The majority in Case 58-1 recognized the freedom to change jobs while questioning how government engineers pursued private work on the same project. The Board applied that distinction to D.",
+          "principleEstablished": "Engineers may change jobs. The majority found a violation of the spirit of the Canons without proof of a specific breach."
+        },
+        {
+          "id": 98761,
+          "resource": 118265,
+          "number": "63-5",
+          "link": 103,
+          "treatment": "analogizing",
+          "lines": [
+            101
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "d55cd92c90c8ee31f888f63312df160a6a853ad6b82b8164e67cd32feb20021a",
+          "passages": "101e 101i",
+          "citationContext": "Case 63-5 illustrated how a part-time city engineer could prepare plans for the same city while maintaining impartiality.",
+          "principleEstablished": "The prospect of design work could not influence the engineer’s advice to the city."
+        },
+        {
+          "id": 98762,
+          "resource": 118266,
+          "number": "74-2",
+          "link": 104,
+          "treatment": "analogizing",
+          "lines": [
+            103
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7106de4360ad7237723a23d08063e98f5072babf4c04f7402d6c85cebc22d6ef",
+          "passages": "103f",
+          "citationContext": "The Board compared D’s situation with a municipality that retained a consultant as its municipal engineer and also hired the consultant’s firm.",
+          "principleEstablished": "In Case 74-2 the arrangement gave small communities access to competent services. The engineer served as a consultant."
+        },
+        {
+          "id": 98763,
+          "resource": 118263,
+          "number": "11-12",
+          "link": 105,
+          "treatment": "distinguishing",
+          "lines": [
+            105
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "24f5726741e94477a522c1aaf585878e9a1454b870de1434af291ece76ed2089",
+          "passages": "105e-h",
+          "citationContext": "In 11-12 the part-time town engineer reviewed the original designer’s work and then offered to take over the project. D had left the city position.",
+          "principleEstablished": "Disclosure could not cure the conflict in 11-12. The Board found that Section II.4.e precluded the town engineer’s firm from taking over."
+        },
+        {
+          "id": 98764,
+          "resource": 118264,
+          "number": "14-8",
+          "link": 75,
+          "treatment": "supporting",
+          "lines": [
+            109,
+            123
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "28124dda6ef094c86340e0b12886ade83413179335bbdcad25f77a69b52036a3",
+          "passages": "109a 123c-d",
+          "citationContext": "Case 14-8 concerned a move from private practice to public employment. The Board suggested that D could follow its recommendation and stay off former projects until the contracts expired.",
+          "principleEstablished": "Changing employers left duties to the former employer and client intact. The Board recommended reassignment in 14-8."
+        },
+        {
+          "id": 98765,
+          "resource": 93913,
+          "number": "15-8",
+          "link": 106,
+          "treatment": null,
+          "lines": [
+            111,
+            113,
+            131
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "3a54c85b97b84f1cb7ca146ae1ee533618fa3d51e89dbc93443f89c3aa1f813c",
+          "passages": "111a 113c 131c",
+          "citationContext": "Case 23-3 cites 15-8 when describing a highway official’s attempt to evade a waiting period. The linked opinion addresses confidential design information. In 23-3 the Board suggested that D could voluntarily abstain from procurement matters.",
+          "principleEstablished": "Case 15-8 addresses confidentiality. The waiting period appears in the example in Case 23-3."
+        }
+      ],
+      "related": [
+        93949
+      ],
+      "ontology": "a834b64e837747f485c8d6aee1311d3743bdc56299acf3833c96b75019b68409",
+      "verified": {
+        "case": 10,
+        "cards": 6,
+        "excerpts": 12,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            97,
+            142
+          ],
+          "full": [
+            108,
+            218
+          ]
+        }
+      }
+    },
+    {
+      "case": 11,
+      "ber": "23-2",
+      "source": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+      "finding": "The Board assumed the timing of J’s move. The inaccurate data were known in 16-7. R still had to confirm an error. Case 95-5 involved omitted evidence, while 93-8 supplied the responsibility principle.",
+      "citations": [
+        {
+          "id": 117682,
+          "resource": 117594,
+          "number": "14-8",
+          "link": 75,
+          "treatment": "distinguishing",
+          "lines": [
+            75,
+            77
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "26ed920c48beef5a82de78ddbc42c6d43418fd4b27fe93530c0498418a0a43a6",
+          "passages": "75g 77b 77e"
+        },
+        {
+          "id": 117683,
+          "resource": 118267,
+          "number": "16-7",
+          "link": 107,
+          "treatment": "supporting",
+          "lines": [
+            79,
+            95
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8a78d22fe1930003fa55434da8710e1035b0abd4954273cfb50825b584bd057c",
+          "passages": "79b-d 95b"
+        },
+        {
+          "id": 117684,
+          "resource": 118269,
+          "number": "95-5",
+          "link": 71,
+          "treatment": "supporting",
+          "lines": [
+            79
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "688880a17e89d477976233c9d444c9964e9c2b048930cce02520516b0c8a5110",
+          "passages": "79d"
+        },
+        {
+          "id": 117685,
+          "resource": 118268,
+          "number": "93-8",
+          "link": 108,
+          "treatment": "supporting",
+          "lines": [
+            83,
+            85
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "73a64f014e10fd717456f9e627b41ad78222282a538cadb9f330658ab7dccd6f",
+          "passages": "83a 85a"
+        }
+      ],
+      "related": [],
+      "ontology": "aabdbe1a812139763ca666df78a885ce3a5c7e8786db35a718f78cc57288344b",
+      "verified": {
+        "case": 11,
+        "cards": 4,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            110,
+            202
+          ],
+          "full": [
+            121,
+            286
+          ]
+        }
+      }
+    },
+    {
+      "case": 12,
+      "ber": "23-1",
+      "source": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+      "finding": "The majority distinguished new design guidance from lack of competence. It drew a parallel to certification of arms storage and used the structural footings as an extreme example. The dissent’s doubts concern the evidence about B, not a separate precedent.",
+      "citations": [
+        {
+          "id": 117488,
+          "resource": 118270,
+          "number": "02-5",
+          "link": 74,
+          "treatment": "distinguishing",
+          "lines": [
+            49
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "731e5be016c3dfd7da81b1d3ccda6970613842e7f158337a3eb4d217af1f1e5a",
+          "passages": "49c-e"
+        },
+        {
+          "id": 117489,
+          "resource": 118272,
+          "number": "98-8",
+          "link": 109,
+          "treatment": "analogizing",
+          "lines": [
+            51
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "7e4abcb0f4109b806e83293f6171748efc140d87ca71631b2ff3ecda25942fb4",
+          "passages": "51b-d"
+        },
+        {
+          "id": 117490,
+          "resource": 118271,
+          "number": "94-8",
+          "link": 110,
+          "treatment": "supporting",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "1490798ca01a5c3a0aa8cc32bff9ca81174e6a8076415e8d35227678f443b1c5",
+          "passages": "53a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "7a0e610720a26b89b3b87c0db6f1a66c9f332881a3a73a7ae0822bb75da84e45",
+      "verified": {
+        "case": 12,
+        "cards": 3,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            89,
+            150
+          ],
+          "full": [
+            100,
+            218
+          ]
+        }
+      }
+    }
+  ]
+}
