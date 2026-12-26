@@ -1,0 +1,411 @@
+{
+ "cases": {
+  "18": {
+   "finding": "B owed a public safety duty. Clear notice to the commission and state agency could discharge it. Further personal action was optional. Keep this duty opposite B’s duty to ABC.",
+   "selected": [
+    116441
+   ],
+   "removed": [],
+   "capabilities": [],
+   "questions": [
+    [
+     "116561",
+     "Engineer_B_Public_Safety_Duty",
+     "Engineer_B_Faithful_Agent_Duty"
+    ]
+   ],
+   "edges": [
+    [
+     "Engineer_B_Public_Safety_Duty",
+     "obligatedParty",
+     "Agent_Engineer_B"
+    ],
+    [
+     "Engineer_B_Consulting_Engineer",
+     "hasObligation",
+     "Engineer_B_Public_Safety_Duty"
+    ],
+    [
+     "Engineer_B_Public_Safety_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_Paramount_in_Lead_Risk"
+    ]
+   ],
+   "opinion_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "version": 20,
+   "sha256": "c093675ba3ac3cf9ac1b28b4f0ad727e6db191f8617a31ca1f92a843402d81b2"
+  },
+  "71": {
+   "finding": "The two references concern B’s assessment of the driving evidence. Both capabilities already support the duty to gather facts in 107274. The opinion addresses selective reporting separately. Keep the two decision links and the violation.",
+   "selected": [],
+   "removed": [
+    107252
+   ],
+   "capabilities": [
+    [
+     "107267",
+     "107252",
+     "107274"
+    ],
+    [
+     "107277",
+     "107252",
+     "107274"
+    ]
+   ],
+   "questions": [],
+   "edges": [],
+   "opinion_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "version": 21,
+   "sha256": "aca23cb465e3426db07e90a17545f8cfa172c0c50cc1ffdc41957adf48cc1ac4"
+  },
+  "82": {
+   "finding": "Former Section 1 supplies the duty to XYZ. A spoke about product quality in general. The Board did not require silence or make avoiding company names a condition of loyalty.",
+   "selected": [
+    101444
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "101451",
+     "101444",
+     null
+    ]
+   ],
+   "questions": [
+    [
+     "101523",
+     "Engineer_A_Public_Welfare_Duty",
+     "Engineer_A_Faithful_Agent_Duty"
+    ]
+   ],
+   "edges": [
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Employed_Engineer",
+     "hasObligation",
+     "Engineer_A_Faithful_Agent_Duty"
+    ]
+   ],
+   "opinion_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+   "version": 26,
+   "sha256": "6d40a6df43c1629de26da418013243680768caab374ba918f4c740612f1d0fd8"
+  },
+  "102": {
+   "finding": "Professional Policy 52 allowed a change of employment within the Canons. The duty in 100029 already covers the limits on using advantages of public employment. The majority could not establish unfair use.",
+   "selected": [],
+   "removed": [
+    100011
+   ],
+   "capabilities": [
+    [
+     "100020",
+     "100011",
+     "100029"
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineers_Employment_Mobility_Canon_Consistency_Duty",
+     "requiresCapability",
+     "Agency_Engineers_Situation_Recognition"
+    ]
+   ],
+   "opinion_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+   "version": 26,
+   "sha256": "14689ad16a0128c98b99dc35118aa96ebddffe7bf900ba144c10081601f1ac34"
+  },
+  "123": {
+   "finding": "Assessing the route and learning the owners’ position helped A advise the state in the public interest. The Board left the choice of route open.",
+   "selected": [
+    113232
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "113239",
+     "113232",
+     "113232"
+    ],
+    [
+     "113240",
+     "113232",
+     "113232"
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineer_A_Public_Welfare_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Public_Responsibility",
+     "hasObligation",
+     "Engineer_A_Public_Welfare_Duty"
+    ],
+    [
+     "Engineer_A_Public_Welfare_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_in_Route_Advice"
+    ],
+    [
+     "Engineer_A_Public_Welfare_Duty",
+     "requiresCapability",
+     "Engineer_A_Route_Analysis"
+    ],
+    [
+     "Engineer_A_Public_Welfare_Duty",
+     "requiresCapability",
+     "Engineer_A_Owner_Consultation"
+    ]
+   ],
+   "opinion_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "version": 18,
+   "sha256": "e9f72454a0e5d27683264c37088e9ab61c254299d2880e87c91154ff06c623d7"
+  },
+  "129": {
+   "finding": "The discussion of divided employment concerns precedents. A received a request to investigate. Keep the link to independent assessment. The request alone establishes no engagement with the manufacturer.",
+   "selected": [],
+   "removed": [
+    114826
+   ],
+   "capabilities": [
+    [
+     "114830",
+     "114826",
+     null
+    ]
+   ],
+   "questions": [],
+   "edges": [],
+   "opinion_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+   "version": 19,
+   "sha256": "659427af1670cbde6db98e870bec5c47e28cbae6b2db22e59f775d2fab8c2b64"
+  },
+  "143": {
+   "finding": "Former Section 8(b) barred both an official recommendation and a vote on Doe’s own work. The ordinary advisory function explains the conflict. Neither objectivity nor disclosure would have authorized participation.",
+   "selected": [
+    101292,
+    101293,
+    101308
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "101302",
+     "101292",
+     "101309"
+    ],
+    [
+     "101303",
+     "101292",
+     null
+    ],
+    [
+     "101303",
+     "101293",
+     null
+    ],
+    [
+     "101304",
+     "101308",
+     "101308"
+    ]
+   ],
+   "questions": [
+    [
+     "101376",
+     "John_Doe_Duty_to_Refrain_from_Recommending_Own_Plans",
+     "John_Doe_Plan_Submission_Duty"
+    ]
+   ],
+   "edges": [
+    [
+     "John_Doe_Duty_to_Refrain_from_Recommending_Own_Plans",
+     "obligatedParty",
+     "Agent_John_Doe"
+    ],
+    [
+     "John_Doe_County_Engineer",
+     "hasObligation",
+     "John_Doe_Duty_to_Refrain_from_Recommending_Own_Plans"
+    ],
+    [
+     "John_Doe_Duty_to_Refrain_from_Recommending_Own_Plans",
+     "derivedFromPrinciple",
+     "Undivided_Loyalty_in_Dual_Capacity"
+    ],
+    [
+     "John_Doe_Duty_to_Refrain_from_Voting_on_Own_Plans",
+     "obligatedParty",
+     "Agent_John_Doe"
+    ],
+    [
+     "John_Doe_Planning_Board_Member",
+     "hasObligation",
+     "John_Doe_Duty_to_Refrain_from_Voting_on_Own_Plans"
+    ],
+    [
+     "John_Doe_Duty_to_Refrain_from_Voting_on_Own_Plans",
+     "derivedFromPrinciple",
+     "Undivided_Loyalty_in_Dual_Capacity"
+    ],
+    [
+     "John_Doe_Conflict_Disclosure_Duty",
+     "obligatedParty",
+     "Agent_John_Doe"
+    ],
+    [
+     "John_Doe_Conflict_Disclosure_Duty",
+     "derivedFromPrinciple",
+     "Conflict_Disclosure_in_Public_Service"
+    ],
+    [
+     "John_Doe_Plan_Submission_Duty",
+     "requiresCapability",
+     "John_Doe_Plan_Approval_Advisory"
+    ],
+    [
+     "John_Doe_Conflict_Disclosure_Duty",
+     "requiresCapability",
+     "John_Doe_Dual_Role_Disclosure"
+    ]
+   ],
+   "opinion_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+   "version": 23,
+   "sha256": "8f8162bc2296fd77548e232ee7659162d0079a9b3966626682301ad0ff3ada0f"
+  },
+  "145": {
+   "finding": "The testimony called for identification of the interested company and disclosure of A’s consulting interests. A described the DOE position and omitted the private work.",
+   "selected": [
+    111303
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "111315",
+     "111303",
+     "111303"
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineer_A_Sponsorship_Disclosure_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Expert_Witness",
+     "hasObligation",
+     "Engineer_A_Sponsorship_Disclosure_Duty"
+    ],
+    [
+     "Engineer_A_Sponsorship_Disclosure_Duty",
+     "derivedFromPrinciple",
+     "Conflict_Disclosure_at_Hearing"
+    ],
+    [
+     "Engineer_A_Sponsorship_Disclosure_Duty",
+     "requiresCapability",
+     "Engineer_A_Affiliation_Disclosure"
+    ]
+   ],
+   "opinion_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+   "version": 20,
+   "sha256": "f51bfc866d20bffc44251d95a5d384d9361f609fe842d299a5e3e9c4e591850a"
+  },
+  "163": {
+   "finding": "A needed to review the designs in detail. The ability to supervise staff relates to responsible charge. The Board expressly distinguished giving general guidance from checking the designs.",
+   "selected": [
+    104554
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "104561",
+     "104554",
+     null
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineer_A_Sealing_Review_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Chief_Engineer",
+     "hasObligation",
+     "Engineer_A_Sealing_Review_Duty"
+    ],
+    [
+     "Engineer_A_Sealing_Review_Duty",
+     "derivedFromPrinciple",
+     "Review_Adequacy_in_Chief_Engineer_Sealing"
+    ]
+   ],
+   "opinion_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+   "version": 23,
+   "sha256": "3842aa94539e3b5f979a4c260e3871bb2c343cdfb7a47a8d37e9c03bcb7bf1a5"
+  },
+  "170": {
+   "finding": "A had to protect information learned in the government study. Specialized knowledge was what A risked revealing. The Board addressed accepting the engagement and did not find an actual disclosure.",
+   "selected": [
+    103756
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "103774",
+     "103756",
+     null
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineer_A_Government_Confidentiality_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Failure_Study_Consultant",
+     "hasObligation",
+     "Engineer_A_Government_Confidentiality_Duty"
+    ],
+    [
+     "Engineer_A_Government_Confidentiality_Duty",
+     "derivedFromPrinciple",
+     "Confidentiality_of_Former_Client_Knowledge"
+    ]
+   ],
+   "opinion_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+   "version": 23,
+   "sha256": "7ec790d71e6634d87b908c6775f2577377d6285e3bf417ceb24e657072a8ed3a"
+  }
+ },
+ "checks": {
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "18",
+   "82",
+   "102",
+   "123",
+   "143",
+   "145",
+   "163",
+   "170"
+  ]
+ }
+}
