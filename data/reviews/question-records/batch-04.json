@@ -1,0 +1,423 @@
+{
+ "cases": {
+  "104": {
+   "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+   "case_graph_sha256": "5f00e3e0f1e2c20016278a599844ec4d180d2104f8953d0ba9e7050565da8f96",
+   "finding": "The town retained a consultant on a fee or retainer. The principal could work on capital projects for the same client. The later repeal and the Board’s ruling do not describe the engagement.",
+   "questions": {
+    "102111": {
+     "question": "case-104#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      102028,
+      102033,
+      102027
+     ],
+     "actions": [
+      102058,
+      102059,
+      102060
+     ],
+     "events": [
+      102063
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "105": {
+   "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+   "case_graph_sha256": "ef5db1bf9c5df2a91716c9b246298a953c5e654b122e2d34386556bdd00536ae",
+   "finding": "A reviewed B’s work and reported deficiencies. That served the town. After B’s contract ended A offered to have A’s own firm do the design. The opinion distinguishes the offer from the review without saying A caused the termination.",
+   "questions": {
+    "112339": {
+     "question": "case-105#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      112197,
+      112199,
+      112200
+     ],
+     "actions": [
+      112258,
+      112259,
+      112260
+     ],
+     "events": [
+      112264,
+      112265
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "112340": {
+     "question": "case-105#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      112197,
+      112198,
+      112199,
+      112200,
+      112216
+     ],
+     "actions": [
+      112259,
+      112260,
+      112262,
+      112263
+     ],
+     "events": [
+      112265,
+      112266
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "106": {
+   "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+   "case_graph_sha256": "bd6c537f4b78a8796cda064e49d552fbead963903a81d5e1c7524c885dacab62",
+   "finding": "A could join Y while protecting X’s designs. The duty continued across the change of employer and A needed to tell Y about it before accepting.",
+   "questions": {
+    "113168": {
+     "question": "case-106#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      113060,
+      113061,
+      113063,
+      113064,
+      113074
+     ],
+     "actions": [
+      113105,
+      113106,
+      113107
+     ],
+     "events": [
+      113109
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "107": {
+   "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+   "case_graph_sha256": "5f3cd0ff6f36f7c8f532b26374cde3d6ec8f75e2bbf96ccaa755391177613ea1",
+   "finding": "A discovered the bad data during negotiations. Truthful reporting required an immediate correction. The opinion did not say A had already told X.",
+   "questions": {
+    "113770": {
+     "question": "case-107#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      113658,
+      113659,
+      113661
+     ],
+     "actions": [
+      113708,
+      113709,
+      113710
+     ],
+     "events": [
+      113712,
+      113713,
+      113714
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "108": {
+   "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "case_graph_sha256": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb",
+   "finding": "A chose a contract term shifting costs to clients. Limited insurance later became available. The term did not require A to keep imposing it. Accepting reasonable liability and seeking affordable coverage went together.",
+   "questions": {
+    "106850": {
+     "question": "case-108#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      106753,
+      106754
+     ],
+     "actions": [
+      106795,
+      106796
+     ],
+     "events": [
+      106800,
+      106801
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "110": {
+   "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+   "case_graph_sha256": "f5f297b50e64cbd38b68f8c7e4220f11e654007bfc08ca20425a41c1d1556f1e",
+   "finding": "The contractor retained B. A could not verify relevant training and reported the concern. The Board assessed whether B could perform the design. The acceptance entry describes the ruling.",
+   "questions": {
+    "107162": {
+     "question": "case-110#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      107053,
+      107054,
+      107073,
+      107055
+     ],
+     "actions": [
+      107096,
+      107098
+     ],
+     "events": [
+      107100,
+      107101
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "107163": {
+     "question": "case-110#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      107053,
+      107054,
+      107055
+     ],
+     "actions": [
+      107096,
+      107098,
+      107099
+     ],
+     "events": [
+      107100,
+      107101
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "112": {
+   "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+   "case_graph_sha256": "c8a2267e98d78898d69231cf7edc4acfe230eba6d748495705e132ed6f2bbe86",
+   "finding": "The city attorney explained the objections before the council vote. A shared the safety concerns. The Board called for further reporting. The facts leave open whether A filed a report.",
+   "questions": {
+    "114311": {
+     "question": "case-112#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      114188,
+      114189,
+      114190,
+      114191,
+      114192,
+      114193,
+      114211
+     ],
+     "actions": [
+      114247,
+      114248,
+      114249,
+      114250
+     ],
+     "events": [
+      114252
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "118": {
+   "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+   "case_graph_sha256": "6543acf0d02b4d6b54f2437c6108cdc844b8666e7344d0a6ad639a1fe75db57e",
+   "finding": "A submitted the low fee. B and C protested after the agency announced the proposed award. A challenged the protest and B and C questioned A’s fee. The disparity alone did not establish unsafe work or improper criticism.",
+   "questions": {
+    "103376": {
+     "question": "case-118#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      103209,
+      103211,
+      103213,
+      103232,
+      103212,
+      118628
+     ],
+     "actions": [
+      103293,
+      103294,
+      103295,
+      103296,
+      103297,
+      103299
+     ],
+     "events": [
+      103301,
+      103302,
+      103303,
+      103305
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "103377": {
+     "question": "case-118#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      103232,
+      103213,
+      103211,
+      103231,
+      103212,
+      118628
+     ],
+     "actions": [
+      103294,
+      103295,
+      103296,
+      103297,
+      103298
+     ],
+     "events": [
+      103303,
+      103304
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "124": {
+   "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+   "case_graph_sha256": "d9cd9dc0dbb5564f1fad015586ddc27ebe93394e12107a6fbe3e6af33781d90e",
+   "finding": "A city official criticized the preferred route before the consultant’s letter. The consultant’s proposal for D appeared with the official’s endorsement. Civic comment and accuracy were compatible.",
+   "questions": {
+    "100545": {
+     "question": "case-124#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      100413,
+      100414,
+      100415,
+      100436
+     ],
+     "actions": [
+      100479,
+      100480,
+      100481,
+      100482,
+      100483,
+      100484
+     ],
+     "events": [
+      100486,
+      100487,
+      100488
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "125": {
+   "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "case_graph_sha256": "076f89972f81ac447cc5c9c245e226161b7e6d278a9e0a33221e9ba3bc8823cb",
+   "finding": "The members knew of the citizens group’s interest. B answered questions and requested endorsement. This question concerns the chapter’s freedom to take a position. The earlier review concerned B’s request.",
+   "questions": {
+    "101979": {
+     "question": "case-125#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      101859,
+      101862,
+      101874,
+      101860
+     ],
+     "actions": [
+      101917,
+      101918,
+      101919
+     ],
+     "events": [
+      101920,
+      101921
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
