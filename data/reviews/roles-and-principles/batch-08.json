@@ -1,0 +1,397 @@
+{
+ "cases": {
+  "123": {
+   "finding": "The Board advised A to present all reasonable options to the state, including relocating the historic farmhouse.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board advised A to present all reasonable options to the state, including relocating the historic farmhouse."
+   },
+   "review": "Serving the public called for considering all reasonable options. The possible utilitarian argument for condemnation did not make it the only solution.",
+   "checks": [
+    [
+     "Engineer_A_Public_Responsibility",
+     "adheresToPrinciple",
+     [
+      "Greatest_Good_in_Route_Selection",
+      "Public_Welfare_in_Route_Advice"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "effects": {
+    "full": [
+     75,
+     158
+    ],
+    "board": [
+     64,
+     110
+    ]
+   },
+   "version": 19,
+   "sha256": "9a8835e3a8445d0da56d4b8664def54163d365bfcf59d5f6e109bd3971520a21"
+  },
+  "124": {
+   "finding": "The Board found it ethical under the circumstances to criticize the proposed routes publicly and propose an alternative.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found it ethical under the circumstances to criticize the proposed routes publicly and propose an alternative."
+   },
+   "review": "The Board found it ethical under the circumstances to criticize the proposed routes publicly and propose an alternative.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+   "effects": {
+    "full": [
+     78,
+     190
+    ],
+    "board": [
+     68,
+     139
+    ]
+   },
+   "version": 26,
+   "sha256": "2a28ea6cb010a33fe3de8133b1623466a946840b6215fa87814cc47e82b86866"
+  },
+  "125": {
+   "finding": "The Board allowed B to seek an endorsement and chapter members to take a public position on the route.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 6,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board allowed B to seek an endorsement and chapter members to take a public position on the route."
+   },
+   "review": "B presented the proposal and answered questions. Disclosure of the engagement was a separate assumption in the discussion. Nothing in the facts reports a vote.",
+   "checks": [
+    [
+     "Engineer_B_Advocate_Engineer",
+     "adheresToPrinciple",
+     [
+      "Disclosure_of_Retaining_Party",
+      "Transparency_in_Chapter_Endorsement_Request"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "effects": {
+    "full": [
+     84,
+     204
+    ],
+    "board": [
+     74,
+     149
+    ]
+   },
+   "version": 21,
+   "sha256": "bdb1c8a7d7ec856c604617c643a8fc00317976e94323bbc7513c70472acc2047"
+  },
+  "126": {
+   "finding": "The Board found B’s disclosure to A inconsistent with the Code. It could not agree on whether B should have proceeded with the review at that time.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found B’s disclosure to A inconsistent with the Code. It could not agree on whether B should have proceeded with the review at that time."
+   },
+   "review": "The specific instruction concerns the relationship with the franchiser. The Board interprets the trustee provision as loyalty and fair dealing. Neither principle resolves the split about timing.",
+   "checks": [
+    [
+     "Engineer_B_Reviewing_Engineer",
+     "adheresToPrinciple",
+     [
+      "Client_Loyalty_in_Nondisclosure_Instruction",
+      "Loyalty_as_Faithful_Agent_and_Trustee"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+   "effects": {
+    "full": [
+     82,
+     206
+    ],
+    "board": [
+     71,
+     155
+    ]
+   },
+   "version": 22,
+   "sha256": "2b432b6e39a6d719b56ccb7b10fbbdb193b49b281c05e198dd1e5792b0894f1e"
+  },
+  "127": {
+   "finding": "The Board allowed A to offer C a job and condemned A’s misleading statements to X’s clients about C’s plans and X’s ability to perform.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board allowed A to offer C a job and condemned A’s misleading statements to X’s clients about C’s plans and X’s ability to perform."
+   },
+   "review": "The Board allowed A to offer C a job and condemned A’s misleading statements to X’s clients about C’s plans and X’s ability to perform.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+   "effects": {
+    "full": [
+     84,
+     186
+    ],
+    "board": [
+     73,
+     134
+    ]
+   },
+   "version": 18,
+   "sha256": "80a2b1ede1b125c41044b257d0e8b3980991193c7fab8f3089bf812287d43213"
+  },
+  "128": {
+   "finding": "The Board found the first business card potentially misleading and accepted A’s conduct in the other three situations.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "110450": [
+     "definition",
+     "The Board distinguished distributing a card from offering to perform work and stressed compliance with state registration rules.",
+     "A had to comply with state registration rules when advertising services. In a separate example, the Board required the firm seeking business to have locally licensed engineers who would represent it there."
+    ]
+   },
+   "agents": 4,
+   "revised": {
+    "http://proethica.org/ontology/case/128#Licensure_Compliance_in_Advertising": "A had to comply with state registration rules when advertising services. In a separate example, the Board required the firm seeking business to have locally licensed engineers who would represent it there."
+   },
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found the first business card potentially misleading and accepted A’s conduct in the other three situations."
+   },
+   "review": "The information printed on the cards explains the risk of deception. The Board distinguished a social exchange from an offer. The discussion of registration also addresses a firm’s ability to provide services through locally licensed engineers.",
+   "checks": [
+    [
+     "Engineer_A_Licensure_Compliance_Duty",
+     "derivedFromPrinciple",
+     [
+      "Licensure_Compliance_in_Advertising",
+      "Licensure_Compliance_in_Card_Distribution"
+     ]
+    ],
+    [
+     "Engineer_A_Licensed_Engineer",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Business_Card_Advertising",
+      "Honesty_in_Licensure_Representation"
+     ]
+    ],
+    [
+     "Engineer_A_Licensed_Engineer",
+     "adheresToPrinciple",
+     [
+      "Licensure_Compliance_in_Advertising",
+      "Licensure_Compliance_in_Card_Distribution"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+   "effects": {
+    "full": [
+     96,
+     207
+    ],
+    "board": [
+     85,
+     144
+    ]
+   },
+   "version": 20,
+   "sha256": "d22d9e08839623694350070b9551c294e526cdc262bc14fc6bb986e27a27fec3"
+  },
+  "129": {
+   "finding": "The Board advised A to disclose both committee roles to X and avoid discussing the litigation with B without direction from counsel.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board advised A to disclose both committee roles to X and avoid discussing the litigation with B without direction from counsel."
+   },
+   "review": "The Board advised A to disclose both committee roles to X and avoid discussing the litigation with B without direction from counsel.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+   "effects": {
+    "full": [
+     77,
+     177
+    ],
+    "board": [
+     66,
+     131
+    ]
+   },
+   "version": 20,
+   "sha256": "4b4622eef71ce3033430c471e31478bdb61c35e2211b8c3d64fa803c8f854c4d"
+  },
+  "130": {
+   "finding": "The Board found the omission imprudent and damaging to trust. It found no ethical violation because XYZ had not asked about prior failures.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found the omission imprudent and damaging to trust. It found no ethical violation because XYZ had not asked about prior failures."
+   },
+   "review": "The Board found the omission imprudent and damaging to trust. It found no ethical violation because XYZ had not asked about prior failures.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "effects": {
+    "full": [
+     82,
+     167
+    ],
+    "board": [
+     71,
+     113
+    ]
+   },
+   "version": 16,
+   "sha256": "f44451e517c23dde1bb0a8a0f30237e9368f37b2acf99ab5c1dae4a5d5af7a54"
+  },
+  "131": {
+   "finding": "The Board advised A to approach a principal about the incorrect listing and identify the applicable state rules in writing.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "105931": [
+     "definition",
+     "The director owed A and current and prospective clients a prompt correction.",
+     "The marketing director owed A and clients a prompt correction. After six months without one, A should raise the error with a principal."
+    ]
+   },
+   "agents": 4,
+   "revised": {
+    "http://proethica.org/ontology/case/131#Honesty_in_Brochure_Correction": "The marketing director owed A and clients a prompt correction. After six months without one, A should raise the error with a principal."
+   },
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board advised A to approach a principal about the incorrect listing and identify the applicable state rules in writing."
+   },
+   "review": "A’s alert and the failure to correct establish the sequence. Prompt correction fell to the director. A’s responsibility after six months was to escalate, rather than to edit the firm’s brochure personally.",
+   "checks": [
+    [
+     "Marketing_Director_Expeditious_Correction_Duty",
+     "derivedFromPrinciple",
+     [
+      "Honesty_in_Brochure_Correction",
+      "Honesty_in_Marketing_Credentials"
+     ]
+    ],
+    [
+     "Engineer_A_Mechanical_Engineer",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Brochure_Correction",
+      "Honesty_in_Marketing_Credentials"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+   "effects": {
+    "full": [
+     75,
+     169
+    ],
+    "board": [
+     64,
+     122
+    ]
+   },
+   "version": 18,
+   "sha256": "3e9cffaf67deb79e95f7672c017e84cbbe088ec1a1a954c9f20372cd24ec1ce4"
+  },
+  "132": {
+   "finding": "The Board required A to follow up with B and notify the county official’s supervisor, the fire marshal or another responsible agency in writing.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board required A to follow up with B and notify the county official’s supervisor, the fire marshal or another responsible agency in writing."
+   },
+   "review": "The Board required A to follow up with B and notify the county official’s supervisor, the fire marshal or another responsible agency in writing.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+   "effects": {
+    "full": [
+     92,
+     198
+    ],
+    "board": [
+     81,
+     137
+    ]
+   },
+   "version": 16,
+   "sha256": "85433fb3c6e893f574aab4bd97910b6dcec8da554a06becc8214b65f499288af"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 73,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "123",
+   "124",
+   "125",
+   "126",
+   "127",
+   "128",
+   "129",
+   "130",
+   "131",
+   "132"
+  ]
+ }
+}
