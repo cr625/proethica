@@ -1,0 +1,161 @@
+{
+ "162": {
+  "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+  "quoted_text": "seek to alter its qualification proposal",
+  "ontology_sha256": "9017c179da669d061bb9e5e7ce8f1f8cc26be3634ad7eb9a3de6c97ac8dcef05",
+  "entities": {
+   "Utility_Authority_Procurement_Compliance_Duty": "Utility Authority Procurement Compliance Duty",
+   "Firm_A_Competence_Augmentation_Duty": "Firm A Competence Augmentation Duty",
+   "Firm_A_Fair_Competition_Duty": "Firm A Fair Competition Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board permits Firm A to seek a change. The authority’s procurement role is distinct from the firm’s responsibility for the proposed team.",
+  "applied": false,
+  "prompt": 9190
+ },
+ "163": {
+  "source_sha256": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+  "quoted_text": "checked and reviewed in detail",
+  "ontology_sha256": "297fd92ae4bd4cb9e3c4a5758958cc1d252eb338046c4aba4a67ea248eec989d",
+  "entities": {
+   "Engineer_A_Sealing_Review_Duty": "Engineer A Sealing Review Duty",
+   "Engineer_A_Seal_Cognizance_Duty": "Engineer A Seal Cognizance Duty",
+   "Engineer_A_Segment_Sealing_Duty": "Engineer A Segment Sealing Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board sets requirements for sealing and supervision. It does not report that a qualified engineer took over any particular segment.",
+  "applied": false,
+  "prompt": 9462
+ },
+ "169": {
+  "source_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+  "quoted_text": "original sizing of the equipment",
+  "ontology_sha256": "758a03cc94a2d4a07e4f88a4b13fe9b868eee23c28cd81e80be105ce1bdbd423",
+  "entities": {
+   "Engineer_B_Report_Objectivity_Duty": "Engineer B Report Objectivity Duty",
+   "Engineer_B_Complete_Reporting_Duty": "Engineer B Complete Reporting Duty",
+   "Engineer_B_Peer_Review_Cooperation_Duty": "Engineer B Peer Review Cooperation Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "partial",
+  "reason": "B finds a sizing problem years after occupancy. The Board evaluates B’s independent review for the new owner. It identifies no new duty of A arising from the later finding.",
+  "applied": false,
+  "prompt": 9238
+ },
+ "170": {
+  "source_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+  "quoted_text": "confidential knowledge gained",
+  "ontology_sha256": "2f681ff0950816266d72497d746febccf92b895cecc8914060327ebede8dcf36",
+  "entities": {
+   "Engineer_A_Government_Confidentiality_Duty": "Engineer A Government Confidentiality Duty",
+   "Engineer_A_Adverse_Interest_Consent_Duty": "Engineer A Adverse Interest Consent Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "The contractor’s later engagement conflicts with A’s continuing obligations concerning the same dam. No new discovery creates the confidentiality duty.",
+  "applied": false,
+  "prompt": 9340
+ },
+ "171": {
+  "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+  "quoted_text": "after Engineer A's actual termination",
+  "ontology_sha256": "1442c3414c72e81ad9b8d120a4407af3365060983222db0a8d979f5f06fae390",
+  "entities": {
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty",
+   "Engineer_B_Brochure_Accuracy_Duty": "Engineer B Brochure Accuracy Duty",
+   "Engineer_B_Pending_Termination_Disclosure_Duty": "Engineer B Pending Termination Disclosure Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "B can explain the pending termination while A is still employed. Afterward B must no longer list A as a key employee. B remains responsible for the brochure.",
+  "applied": false,
+  "prompt": 9364
+ },
+ "174": {
+  "source_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+  "quoted_text": "within a reasonable period of time",
+  "ontology_sha256": "f700ad6fadf4f38191551871adeada6a50261bfc3b1b6858ceb355987f29aab0",
+  "entities": {
+   "Engineer_Z_Brochure_Accuracy_Duty": "Engineer Z Brochure Accuracy Duty",
+   "Firm_Y_Brochure_Correction_Duty": "Firm Y Brochure Correction Duty",
+   "Engineer_Z_Material_Correction_Duty": "Engineer Z Material Correction Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "partial",
+  "reason": "The Board allows reasonable time to update materials and considers the risk of misleading readers. The need for accuracy was already apparent when X gave notice.",
+  "applied": false,
+  "prompt": 9581
+ },
+ "175": {
+  "source_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+  "quoted_text": "The department authorized the issuance",
+  "ontology_sha256": "e65b3bdb79f12caf9bfb28d84d1d6a47b89f5426eb028185cb979959695e8f67",
+  "entities": {
+   "Engineer_A_Regulatory_Compliance_Duty": "Engineer A Regulatory Compliance Duty",
+   "Engineer_A_Accountability_Under_Pressure": "Engineer A Accountability Under Pressure",
+   "Engineer_A_Stand_By_Position_Duty": "Engineer A Stand By Position Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "partial",
+  "reason": "The department authorized the permit after A refused. The Board still required A to stand by the findings and opposed withdrawal. The override leaves A’s professional duty intact.",
+  "applied": false,
+  "prompt": 9683
+ },
+ "176": {
+  "source_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+  "quoted_text": "considered professional findings",
+  "ontology_sha256": "27932c1af694d4ac2c5880455ff327ebcb2b29f6362c901a2bc384ba5497732d",
+  "entities": {
+   "Engineer_A_Impartial_Judgment_Duty": "Engineer A Impartial Judgment Duty",
+   "Engineer_A_Contract_Interpretation_Duty": "Engineer A Contract Interpretation Duty",
+   "Engineer_A_Objectivity_Duty": "Engineer A Objectivity Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A must interpret the contract impartially despite the relationship with the owner. A remains responsible for the finding.",
+  "applied": false,
+  "prompt": 9755
+ },
+ "178": {
+  "source_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+  "quoted_text": "after a year had passed",
+  "ontology_sha256": "3363f019d165520e7372629b3252f3c63f1b6a84c40267679e2b7ac7f91263e8",
+  "entities": {
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty",
+   "Engineer_A_Former_Employer_Loyalty_Duty": "Engineer A Former Employer Loyalty Duty",
+   "Engineer_A_Confidentiality_Duty": "Engineer A Confidentiality Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board permits the former employee to solicit work on these facts. The change in employment and passage of time do not identify a duty taken over by another party.",
+  "applied": false,
+  "prompt": 9925
+ },
+ "181": {
+  "source_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+  "quoted_text": "seek clarification and early resolution",
+  "ontology_sha256": "2543d8c5d129a046885211b61271fa0a91369c836855369c4b1d1d48fa6e7bd0",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Peer_Notification_Duty": "Engineer A Peer Notification Duty",
+   "Engineer_A_Escalation_Warning_Duty": "Engineer A Escalation Warning Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A should first discuss the potential violations with B, then warn B about reporting if the problem persists. Each step remains A’s obligation.",
+  "applied": false,
+  "prompt": 9901
+ }
+}
