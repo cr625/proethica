@@ -1,0 +1,150 @@
+{
+ "113": {
+  "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+  "quoted_text": "publicly challenging the design",
+  "ontology_sha256": "47a766488ef5a364a84802be8fafdd9bd6581811a0bfd3682fcd9ac63f62064f",
+  "entities": {
+   "Engineer_A_Environmental_Consideration_Duty": "Engineer A Environmental Consideration Duty",
+   "Engineer_A_Public_Welfare_Paramount_Duty": "Engineer A Public Welfare Paramount Duty",
+   "Engineer_C_Restrained_Criticism_Duty": "Engineer C Restrained Criticism Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The designers can exercise professional judgment and C can challenge their assumptions. The earlier PDF check confirms both findings. Disagreement over the landfill does not prevent ethical conduct.",
+  "applied": false,
+  "prompt": 9215
+ },
+ "114": {
+  "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+  "quoted_text": "high level of professional deportment",
+  "ontology_sha256": "f8678e331bf16b3d0b6b8b56428a512bdb6b4b9b2801ca34a3b28be0e9066cc6",
+  "entities": {
+   "State_Commission_Engineer_Objectivity_Duty": "State Commission Engineer Objectivity Duty",
+   "Private_Company_Engineer_Objectivity_Duty": "Private Company Engineer Objectivity Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Both witnesses can support different dam designs with evidence and observe professional restraint. The unresolved question concerns which design works best.",
+  "applied": false,
+  "prompt": 8829
+ },
+ "117": {
+  "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "quoted_text": "promise to select",
+  "ontology_sha256": "628b2492779596b4ac1cbe151f9c08627223c2ee5fbfe9efc6ec128396a205a2",
+  "entities": {
+   "Engineer_C_Procurement_Compliance_Duty": "Engineer C Procurement Compliance Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "C should consider qualifications before selection. Gratitude for A’s help with the grant imposes no obligation to promise another contract.",
+  "applied": false,
+  "prompt": 10465
+ },
+ "118": {
+  "source_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+  "quoted_text": "calling for a public hearing",
+  "ontology_sha256": "ae96512c108f02e71cf8f596467f015f8631a9e66c2290052658b7398a4aa3ae",
+  "entities": {
+   "Firm_A_Public_Safety_Duty": "Firm A Public Safety Duty",
+   "Firms_B_and_C_Conditional_Reporting_Duty": "Conditional Reporting Duty of Firms B and C"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A’s principals could submit the proposal and B’s and C’s principals could protest. The adequacy of the fee remains a technical question. The Board permits both actions.",
+  "applied": false,
+  "prompt": 9262
+ },
+ "123": {
+  "source_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+  "quoted_text": "all feasible and reasonable solutions",
+  "ontology_sha256": "9a8835e3a8445d0da56d4b8664def54163d365bfcf59d5f6e109bd3971520a21",
+  "entities": {
+   "Engineer_A_Interest_Balancing_Duty": "Engineer A Interest Balancing Duty",
+   "Engineer_A_Solutions_Advisory_Duty": "Engineer A Solutions Advisory Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A should present alternatives to the state, including relocation of the farmhouse. The eventual route choice is open. The advisory duty is clear.",
+  "applied": false,
+  "prompt": 10734
+ },
+ "124": {
+  "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+  "quoted_text": "propose an alternative route",
+  "ontology_sha256": "2a28ea6cb010a33fe3de8133b1623466a946840b6215fa87814cc47e82b86866",
+  "entities": {
+   "Consulting_Engineer_Public_Statement_Objectivity_Duty": "Consulting Engineer Public Statement Objectivity Duty",
+   "Consulting_Engineer_Informed_Comment_Duty": "Consulting Engineer Informed Comment Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The consultant could question the estimates based on engineering knowledge and propose route D. The Board requires care in criticism and permits public comment.",
+  "applied": false,
+  "prompt": 8853
+ },
+ "129": {
+  "source_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+  "quoted_text": "fully disclose to Attorney X",
+  "ontology_sha256": "4b4622eef71ce3033430c471e31478bdb61c35e2211b8c3d64fa803c8f854c4d",
+  "entities": {
+   "Engineer_A_Committee_Relationship_Disclosure_Duty": "Engineer A Committee Relationship Disclosure Duty",
+   "Engineer_A_Respect_Engineer_B_Duty": "Engineer A Respect Engineer B Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A can disclose both committee roles, respect B and avoid unauthorized discussion of the suit. The Board finds no apparent conflict in taking the engagement.",
+  "applied": false,
+  "prompt": 10977
+ },
+ "135": {
+  "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+  "quoted_text": "joint efforts of the members",
+  "ontology_sha256": "06bc7a22e252b586512d66fd67b609abce64966c0de6642128c1844893538df2",
+  "entities": {
+   "Engineer_A_Team_Credit_Duty": "Engineer A Team Credit Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The obligation to credit the team is clear. A’s interest in the job supplies no duty to imply sole authorship.",
+  "applied": false,
+  "prompt": 9509
+ },
+ "137": {
+  "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+  "quoted_text": "strict enforcement of the five-ton limit",
+  "ontology_sha256": "d8d8d3dac19b5c1acbd2e049496ec630a6b665aa5f34b465d884e774d7672aa3",
+  "entities": {
+   "Engineer_A_Bridge_Closure_Safety_Duty": "Engineer A Bridge Closure Safety Duty",
+   "Engineer_A_Authority_Notification_Duty": "Engineer A Authority Notification Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A should press for enforcement, check the repair and contact further authorities if necessary. Reopening under pressure leaves a safety problem, but it does not prevent A from taking those steps.",
+  "applied": false,
+  "prompt": 10121
+ },
+ "141": {
+  "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+  "quoted_text": "subsequent to Engineer B",
+  "ontology_sha256": "da0a72a15696f826cfef433e4181cfce09923f4dd1031084e24cdee3cb2a26b7",
+  "entities": {
+   "Engineer_B_Procurement_Compliance_Duty": "Engineer B Procurement Compliance Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "B could seek public records after submitting the firm’s qualifications. Timing reconciles access with the concern about apparent unfairness.",
+  "applied": false,
+  "prompt": 10563
+ }
+}
