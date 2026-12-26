@@ -1,0 +1,389 @@
+{
+ "cases": {
+  "133": {
+   "finding": "The Board found that A had fulfilled the obligation to alert the town and advised A to warn Jones in writing as well.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found that A had fulfilled the obligation to alert the town and advised A to warn Jones in writing as well."
+   },
+   "review": "A reported a possible collapse to the supervisor. The Board also recommended written notice to Jones, a distinct recipient.",
+   "checks": [
+    [
+     "Engineer_A_Reporting_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_in_Barn_Collapse_Concern",
+      "Public_Welfare_in_Barn_Danger"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+   "effects": {
+    "full": [
+     84,
+     182
+    ],
+    "board": [
+     73,
+     130
+    ]
+   },
+   "version": 19,
+   "sha256": "987491619d526d6f888326c057c900f9ed238b815e9bd1c58390bacda3a6633c"
+  },
+  "134": {
+   "finding": "The Board found that A misled B by using C’s earlier interest to press for a sale after C had decided against buying.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found that A misled B by using C’s earlier interest to press for a sale after C had decided against buying."
+   },
+   "review": "C had once expressed interest and had decided against the purchase. The Board explains how the omission of that change misled B.",
+   "checks": [
+    [
+     "Engineer_A_Negotiation_Truthfulness_Duty",
+     "derivedFromPrinciple",
+     [
+      "Honesty_in_Sale_Negotiation",
+      "Honesty_in_Subsidiary_Sale_Negotiation"
+     ]
+    ],
+    [
+     "Engineer_A_Chief_Negotiator",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Sale_Negotiation",
+      "Honesty_in_Subsidiary_Sale_Negotiation"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+   "effects": {
+    "full": [
+     67,
+     129
+    ],
+    "board": [
+     56,
+     88
+    ]
+   },
+   "version": 17,
+   "sha256": "040686768ce57760694082916adb091a7517d50b5fc342e5c882bafe28bd1140"
+  },
+  "135": {
+   "finding": "The Board found it unethical for A to imply sole responsibility for designs that six engineers produced together.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found it unethical for A to imply sole responsibility for designs that six engineers produced together."
+   },
+   "review": "Joint design credit establishes what A omitted. The Board explains how the implication can mislead even without an express assertion.",
+   "checks": [
+    [
+     "Engineer_A_Team_Credit_Duty",
+     "derivedFromPrinciple",
+     [
+      "Honesty_in_Resume_Credit_Claims",
+      "Honesty_in_Resume_Representations"
+     ]
+    ],
+    [
+     "Engineer_A_Staff_Engineer",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Resume_Credit_Claims",
+      "Honesty_in_Resume_Representations"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+   "effects": {
+    "full": [
+     61,
+     120
+    ],
+    "board": [
+     50,
+     85
+    ]
+   },
+   "version": 19,
+   "sha256": "06bc7a22e252b586512d66fd67b609abce64966c0de6642128c1844893538df2"
+  },
+  "136": {
+   "finding": "The Board held that A had to warn tenants and public authorities directly about the immediate structural danger.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board held that A had to warn tenants and public authorities directly about the immediate structural danger."
+   },
+   "review": "The attorney instructed silence. The ordinary consent requirement is the starting point. A’s observation of imminent danger and the resulting obligation to warn tenants and public authorities are separate issues.",
+   "checks": [
+    [
+     "Engineer_A_Confidentiality_Duty",
+     "derivedFromPrinciple",
+     [
+      "Client_Confidentiality_Versus_Public_Danger",
+      "Confidentiality_of_Litigation_Findings"
+     ]
+    ],
+    [
+     "Engineer_A_Forensic_Expert_Witness",
+     "adheresToPrinciple",
+     [
+      "Client_Confidentiality_Versus_Public_Danger",
+      "Confidentiality_of_Litigation_Findings"
+     ]
+    ],
+    [
+     "Engineer_A_Public_Safety_Duty_Bearer",
+     "adheresToPrinciple",
+     [
+      "Public_Safety_in_Imminent_Structural_Danger",
+      "Public_Safety_of_Tenants"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+   "effects": {
+    "full": [
+     90,
+     249
+    ],
+    "board": [
+     80,
+     189
+    ]
+   },
+   "version": 23,
+   "sha256": "af1bfa91eb51e947f1da35bd9191a8a2f90a68e9bbeae23444781ff78ac0c096"
+  },
+  "137": {
+   "finding": "The Board called for immediate enforcement of the weight limit, an assessment of the repairs with the consulting firm and further reporting if necessary.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 9,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board called for immediate enforcement of the weight limit, an assessment of the repairs with the consulting firm and further reporting if necessary."
+   },
+   "review": "The Board called for immediate enforcement of the weight limit, an assessment of the repairs with the consulting firm and further reporting if necessary.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+   "effects": {
+    "full": [
+     116,
+     270
+    ],
+    "board": [
+     105,
+     194
+    ]
+   },
+   "version": 20,
+   "sha256": "d8d8d3dac19b5c1acbd2e049496ec630a6b665aa5f34b465d884e774d7672aa3"
+  },
+  "139": {
+   "finding": "The Board advised A to raise the issue within ES Consulting. It assumed the danger was not imminent and required no further report.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board advised A to raise the issue within ES Consulting. It assumed the danger was not imminent and required no further report."
+   },
+   "review": "The Board advised A to raise the issue within ES Consulting. It assumed the danger was not imminent and required no further report.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+   "effects": {
+    "full": [
+     59,
+     107
+    ],
+    "board": [
+     48,
+     74
+    ]
+   },
+   "version": 20,
+   "sha256": "221bb16b9eb02df9bad56463fe73f9895d65c4178657b09805a25064adbb54b8"
+  },
+  "140": {
+   "finding": "The Board advised A to alert the supervisor immediately to the danger from passing commercial vehicles and follow up in writing if necessary.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board advised A to alert the supervisor immediately to the danger from passing commercial vehicles and follow up in writing if necessary."
+   },
+   "review": "A observed prohibited traffic. The resulting risk explains why precautions and immediate notice were needed despite the ban.",
+   "checks": [
+    [
+     "Engineer_A_Design_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Safety_in_Scaffolding_Design",
+      "Public_Welfare_in_Ramp_Scaffolding_Hazard"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+   "effects": {
+    "full": [
+     96,
+     175
+    ],
+    "board": [
+     85,
+     116
+    ]
+   },
+   "version": 20,
+   "sha256": "58b34f8262e7f7789bf69c9ccca9e7e8e414702fbc2fa8d235a1c0e6d0219c6e"
+  },
+  "141": {
+   "finding": "The Board allowed B’s records request but advised B to submit the firm’s own qualifications first to avoid an appearance of impropriety.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board allowed B’s records request but advised B to submit the firm’s own qualifications first to avoid an appearance of impropriety."
+   },
+   "review": "The Board allowed B’s records request but advised B to submit the firm’s own qualifications first to avoid an appearance of impropriety.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "effects": {
+    "full": [
+     76,
+     158
+    ],
+    "board": [
+     65,
+     107
+    ]
+   },
+   "version": 23,
+   "sha256": "da0a72a15696f826cfef433e4181cfce09923f4dd1031084e24cdee3cb2a26b7"
+  },
+  "142": {
+   "finding": "The Board allowed competent, truthful testimony consistent with confidentiality agreements. A should bring good faith safety concerns to the authorities.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 6,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board allowed competent, truthful testimony consistent with confidentiality agreements. A should bring good faith safety concerns to the authorities."
+   },
+   "review": "The Board allowed competent, truthful testimony consistent with confidentiality agreements. A should bring good faith safety concerns to the authorities.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+   "effects": {
+    "full": [
+     98,
+     247
+    ],
+    "board": [
+     87,
+     179
+    ]
+   },
+   "version": 21,
+   "sha256": "cd0f241903be095680291cf9a9254bf28ffd6c32f9c2a10164bdec7764213d05"
+  },
+  "143": {
+   "finding": "The Board found a conflict when Doe recommended and voted on plans he had prepared in private practice.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found a conflict when Doe recommended and voted on plans he had prepared in private practice."
+   },
+   "review": "The Board found a conflict when Doe recommended and voted on plans he had prepared in private practice.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+   "effects": {
+    "full": [
+     61,
+     122
+    ],
+    "board": [
+     51,
+     87
+    ]
+   },
+   "version": 25,
+   "sha256": "ebb69baad6830b3ae1060b8dfea21652dc26bc41a52e37c33384a72395c6d911"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 77,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "133",
+   "134",
+   "135",
+   "136",
+   "137",
+   "139",
+   "140",
+   "141",
+   "142",
+   "143"
+  ]
+ }
+}
