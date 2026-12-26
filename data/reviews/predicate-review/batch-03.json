@@ -1,0 +1,294 @@
+{
+ "cases": {
+  "114": {
+   "finding": "The two engineers submitted data for different dam designs. Each challenged the other’s analysis. Both witnesses remain linked to the use of evidence. The Board required professional restraint in criticism. The opinion leaves the manner of that criticism open.",
+   "edges": [],
+   "removed_edges": [
+    [
+     "Public_Peer_Criticism",
+     "guidedByPrinciple",
+     "Due_Restraint_in_Public_Criticism"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Public_Peer_Criticism_guidedByPrinciple_Due_Restraint_in_Public_Criticism",
+    "participant_edge_provenance_Objectivity_in_Dam_Testimony_invokedBy_Agent_State_Power_Commission_Engineer"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Objectivity_in_Dam_Testimony_invokedBy_Agent_State_Power_Commission_Engineer": "Each engineering witness submits voluminous engineering data in support of his position, and freely criticizes the analysis and findings of the other."
+   },
+   "fields": {
+    "100313": [
+     "proeth:guidedByPrinciple",
+     [
+      "Due Restraint in Public Criticism"
+     ],
+     []
+    ],
+    "100372": [
+     "guided_by_principles",
+     [
+      "Due Restraint in Public Criticism"
+     ],
+     []
+    ],
+    "100271": [
+     "invokedBy",
+     [
+      "State Commission Engineer Engineering Witness",
+      "Private Power Company Engineer Engineering Witness"
+     ],
+     [
+      "Private Power Company Engineer",
+      "State Power Commission Engineer"
+     ]
+    ],
+    "100291": [
+     "derivedFromPrinciple",
+     [
+      "Due Restraint in Criticism Principle"
+     ],
+     [
+      "Due Restraint in Public Criticism"
+     ]
+    ],
+    "100292": [
+     "derivedFromPrinciple",
+     [
+      "Due Restraint in Criticism Principle"
+     ],
+     [
+      "Due Restraint in Public Criticism"
+     ]
+    ],
+    "100293": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Public Testimony"
+     ]
+    ],
+    "100294": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Public Testimony"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 8,
+    "derivedFromPrinciple": 6,
+    "guidedByPrinciple": 1,
+    "appliesTo": 0
+   },
+   "retired_literals": [
+    "Private Power Company Engineer Engineering Witness",
+    "State Commission Engineer Engineering Witness"
+   ],
+   "source": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+   "effects": {
+    "full": [
+     83,
+     214
+    ],
+    "board": [
+     73,
+     159
+    ]
+   },
+   "version": 25,
+   "sha256": "2d90134b3a6abbdb3ea21818d0f3094b2d9a75b282a373b3c72c9c69ec568ecc"
+  },
+  "128": {
+   "finding": "The Board applied honesty and registration requirements to A’s four cards. The first card lacked a physical address. The next two identified the relevant licenses. The social exchange in Situation 4 made no claim to a State C license. The Board’s comment about D’s judgment concerned reporting.",
+   "edges": [
+    [
+     "Licensure_Compliance_in_Card_Distribution",
+     "invokedBy",
+     "Agent_NSPE_Board_of_Ethical_Review"
+    ],
+    [
+     "Honesty_in_Licensure_Representation",
+     "invokedBy",
+     "Agent_NSPE_Board_of_Ethical_Review"
+    ],
+    [
+     "Engineer_A_Licensed_Engineer",
+     "adheresToPrinciple",
+     "Honesty_in_Business_Card_Advertising"
+    ],
+    [
+     "Engineer_A_Licensed_Engineer",
+     "adheresToPrinciple",
+     "Licensure_Compliance_in_Advertising"
+    ],
+    [
+     "Engineer_A_Licensed_Engineer",
+     "adheresToPrinciple",
+     "Professional_Dignity_in_Code_Spirit"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Licensure_Compliance_in_Card_Distribution",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Honesty_in_Licensure_Representation",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_D_Reporting_Judgment_Duty",
+     "derivedFromPrinciple",
+     "Professional_Dignity_in_Code_Spirit"
+    ],
+    [
+     "Social_Card_Distribution",
+     "guidedByPrinciple",
+     "Honesty_in_Business_Card_Advertising"
+    ]
+   ],
+   "retired": [
+    "facts_edge_provenance_Licensure_Compliance_in_Card_Distribution_invokedBy_Agent_Engineer_A",
+    "participant_edge_provenance_Honesty_in_Licensure_Representation_invokedBy_Agent_Engineer_A",
+    "rpo_edge_provenance_Engineer_D_Reporting_Judgment_Duty_derivedFromPrinciple_Professional_Dignity_in_Code_Spirit",
+    "normative_edge_provenance_Social_Card_Distribution_guidedByPrinciple_Honesty_in_Business_Card_Advertising"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Licensure_Compliance_in_Card_Distribution_invokedBy_Agent_NSPE_Board_of_Ethical_Review": "Second, such activities must conform to state registration laws and rules of practice.",
+    "case_evidence_provenance_Honesty_in_Licensure_Representation_invokedBy_Agent_NSPE_Board_of_Ethical_Review": "First, a fundamental principle is that such advertising must be conducted in a manner that is truthful and not misleading or deceptive.",
+    "case_evidence_provenance_Engineer_A_Licensed_Engineer_adheresToPrinciple_Honesty_in_Business_Card_Advertising": "the information they use to market and communicate services to their clients and to the public",
+    "case_evidence_provenance_Engineer_A_Licensed_Engineer_adheresToPrinciple_Licensure_Compliance_in_Advertising": "Second, such activities must conform to state registration laws and rules of practice.",
+    "case_evidence_provenance_Engineer_A_Licensed_Engineer_adheresToPrinciple_Professional_Dignity_in_Code_Spirit": "the engineer’s obligation is not just to satisfy the letter but also the spirit of the Code"
+   },
+   "fields": {
+    "110473": [
+     "proeth:guidedByPrinciple",
+     [
+      "Honesty in Business Card Advertising"
+     ],
+     []
+    ],
+    "110546": [
+     "guided_by_principles",
+     [
+      "Honesty in Business Card Advertising"
+     ],
+     []
+    ],
+    "110434": [
+     "invokedBy",
+     [
+      "Engineer A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "110435": [
+     "invokedBy",
+     [
+      "Engineer A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "110439": [
+     "derivedFromPrinciple",
+     [
+      "Jurisdictional Licensure Compliance Principle"
+     ],
+     [
+      "Licensure Compliance in Advertising",
+      "Licensure Compliance in Card Distribution"
+     ]
+    ],
+    "110454": [
+     "derivedFromPrinciple",
+     [
+      "Honesty Principle"
+     ],
+     [
+      "Honesty in Business Card Advertising"
+     ]
+    ],
+    "110455": [
+     "derivedFromPrinciple",
+     [
+      "Professional Dignity Principle"
+     ],
+     [
+      "Professional Dignity in Code Spirit"
+     ]
+    ],
+    "110456": [
+     "derivedFromPrinciple",
+     [
+      "Honesty Principle"
+     ],
+     [
+      "Honesty in Business Card Advertising"
+     ]
+    ],
+    "110457": [
+     "derivedFromPrinciple",
+     [
+      "Jurisdictional Licensure Compliance Principle"
+     ],
+     [
+      "Licensure Compliance in Advertising"
+     ]
+    ],
+    "110458": [
+     "derivedFromPrinciple",
+     [
+      "Professional Dignity Principle"
+     ],
+     []
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 2,
+    "derivedFromPrinciple": 7,
+    "guidedByPrinciple": 3,
+    "appliesTo": 0
+   },
+   "retired_literals": [
+    "Engineer A"
+   ],
+   "source": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+   "effects": {
+    "full": [
+     96,
+     207
+    ],
+    "board": [
+     85,
+     144
+    ]
+   },
+   "version": 19,
+   "sha256": "f4cdba8348e0d84d8393eb0b7217498cd9bc93f82c6f564c54228c30f759239c"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 22,
+  "tabs": 16,
+  "graphs": 4,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "114",
+   "128"
+  ]
+ }
+}
