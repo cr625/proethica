@@ -1,0 +1,316 @@
+{
+ "batch": 1,
+ "cases": {
+  "91": {
+   "opinion_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+   "finding": "NSPE applies one standard to members. A faced the question about payments. The Board compared the proposed association in 96-5 and the direct kickback in 76-6. The duty and the three reasoning records cover those distinctions.",
+   "retired": {
+    "108317": {
+     "type": "Capabilities",
+     "label": "Board Normative Framework Assessment"
+    },
+    "117952": {
+     "type": "Constraints",
+     "label": "NSPE Dual Standard Prohibition"
+    },
+    "108316": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "108313": "NSPE Uniform Standards Duty",
+    "108414": "One Standard for NSPE Members",
+    "108383": "Case 96-5 on a Proposed Association (Reasoning)",
+    "108384": "Case 76-6 on a Direct Kickback (Reasoning)",
+    "108385": "The Board Applies the Same Standard Across Borders (Reasoning)"
+   },
+   "ontology_sha256": "52c6cff01b7549bfb170f19eb7253225f849b45e7aaedd7ac82eaf00536e47fb",
+   "checks": {
+    "full": {
+     "nodes": 77,
+     "links": 88
+    },
+    "board": {
+     "nodes": 66,
+     "links": 88
+    }
+   }
+  },
+  "8": {
+   "opinion_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "finding": "L could stop before assessing runoff. The later assessment supported notice and the decision against proceeding without protection. The design role, both principles and the limit on acquiescence survive under their reviewed identifiers.",
+   "retired": {
+    "95653": {
+     "type": "Capabilities",
+     "label": "BER Concern Versus Fact Distinction"
+    },
+    "95652": {
+     "type": "Capabilities",
+     "label": "BER Precedent Reasoning"
+    },
+    "95637": {
+     "type": "Constraints",
+     "label": "Engineer L Faithful Agent Limit"
+    },
+    "95618": {
+     "type": "Principles",
+     "label": "Public Welfare in Watershed Protection"
+    },
+    "95619": {
+     "type": "Principles",
+     "label": "Transparency in Risk Disclosure"
+    },
+    "95599": {
+     "type": "Roles",
+     "label": "Engineer L Faithful Agent"
+    }
+   },
+   "retained": {
+    "95581": "Engineer L Design Engineer",
+    "95640": "Public Welfare in Stormwater Design",
+    "95642": "Transparency of Risk to Client",
+    "95648": "Engineer L Acquiescence Prohibition",
+    "98746": "Suspension Before L Could Assess the Risk"
+   },
+   "ontology_sha256": "dd3b8d5093aa4f7c6dc57d56b55f6e70d309250defaad75c820723fd6f1192e0",
+   "checks": {
+    "full": {
+     "nodes": 122,
+     "links": 229
+    },
+    "board": {
+     "nodes": 111,
+     "links": 229
+    }
+   }
+  },
+  "9": {
+   "opinion_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "finding": "The Board distinguished an alternative design from an error and required truthful testimony. The three cited opinions support that comparison.",
+   "retired": {
+    "96206": {
+     "type": "Capabilities",
+     "label": "BER Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "99524": "BER Case 97-13",
+    "99525": "BER Case 21-2",
+    "99526": "BER Case 02-5",
+    "99596": "Testimony About Other Designs"
+   },
+   "ontology_sha256": "d1602bf167b3190ef41af9f82f38027b05ec825e6645855d01e54bc7c7e15f69",
+   "checks": {
+    "full": {
+     "nodes": 125,
+     "links": 241
+    },
+    "board": {
+     "nodes": 114,
+     "links": 241
+    }
+   }
+  },
+  "10": {
+   "opinion_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "finding": "D could change employers. Limits on participation in particular City projects remained. The separate decisions and earlier opinions preserve the distinction.",
+   "retired": {
+    "93970": {
+     "type": "Capabilities",
+     "label": "BER Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "98837": "Employment With AE&R",
+    "98838": "Participation in City Projects",
+    "98760": "BER Case 58-1"
+   },
+   "ontology_sha256": "187b4e6a76da499a78732f9d3a26b04c5bd5501e54a89cc5d6019c8154fac257",
+   "checks": {
+    "full": {
+     "nodes": 108,
+     "links": 141
+    },
+    "board": {
+     "nodes": 97,
+     "links": 141
+    }
+   }
+  },
+  "11": {
+   "opinion_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "finding": "The Board assumed at least a year between the move from BWJ and the subdivision contract. The first conclusion qualifies the timing. The facts supply no date.",
+   "retired": {
+    "117600": {
+     "type": "States",
+     "label": "Engineer J Transition Timing Uncertainty"
+    }
+   },
+   "retained": {
+    "117702": "Conclusion_1",
+    "117609": "City Engineer J Plan Review Duty"
+   },
+   "ontology_sha256": "47f4d7c8cf0bca35c48141561b0c44a80da0999e7d1da2177089962bba4997ed",
+   "checks": {
+    "full": {
+     "nodes": 121,
+     "links": 199
+    },
+    "board": {
+     "nodes": 110,
+     "links": 199
+    }
+   }
+  },
+  "12": {
+   "opinion_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+   "finding": "The majority questioned competence for the rural road assignment. The dissent challenged that inference. The record gives no separate finding about what B disclosed.",
+   "retired": {
+    "117420": {
+     "type": "Obligations",
+     "label": "Engineer B Qualification Disclosure Duty"
+    },
+    "117441": {
+     "type": "Capabilities",
+     "label": "BER Code Application"
+    },
+    "117442": {
+     "type": "Capabilities",
+     "label": "BER Precedent Review"
+    },
+    "117407": {
+     "type": "States",
+     "label": "II.2.a Education Or Experience Ambiguity"
+    }
+   },
+   "retained": {
+    "117419": "Engineer B Competence Duty",
+    "117558": "Competence to Undertake Rural Roadway Design",
+    "117505": "Conclusion_1",
+    "117488": "BER Case 02-5"
+   },
+   "ontology_sha256": "b129d6680f572e31d4ddc9bfd20e756226919e8a83d379f7e925090668b8d822",
+   "checks": {
+    "full": {
+     "nodes": 100,
+     "links": 151
+    },
+    "board": {
+     "nodes": 89,
+     "links": 151
+    }
+   }
+  },
+  "13": {
+   "opinion_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "finding": "Wasser invoked the UN goals. The Board applied the NSPE Code and allowed a choice of conscience. The analysis covers the scope of the sustainability provision.",
+   "retired": {
+    "117220": {
+     "type": "States",
+     "label": "BER Code-Specific Interpretation Limit"
+    }
+   },
+   "retained": {
+    "117380": "Wasser’s Response to the Irrigation Assignment",
+    "117846": "Wasser Sustainability Adherence Scope Limit"
+   },
+   "ontology_sha256": "71ba932ee02a96e2e83b0cb9b6d99aab163d67e055346fa9289a1bb63cb396ea",
+   "checks": {
+    "full": {
+     "nodes": 116,
+     "links": 179
+    },
+    "board": {
+     "nodes": 105,
+     "links": 179
+    }
+   }
+  },
+  "15": {
+   "opinion_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "finding": "The Owner agreed to notify A. The Board distinguished the refusal in 93-3. B had to ensure notice and could rely on the Owner to deliver it.",
+   "retired": {
+    "116893": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "117000": "Notice Before the Peer Review",
+    "116928": "93-3"
+   },
+   "ontology_sha256": "0e160c550479ce94e19cc9b5d64ea8d5b217c06cde45c689ef270e629870693d",
+   "checks": {
+    "full": {
+     "nodes": 88,
+     "links": 155
+    },
+    "board": {
+     "nodes": 77,
+     "links": 155
+    }
+   }
+  },
+  "16": {
+   "opinion_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+   "finding": "A had to report B despite their friendship. The reporting decision and the two earlier opinions preserve the analysis of impairment and professional responsibility.",
+   "retired": {
+    "95429": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Normative Assessment"
+    },
+    "95430": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "98952": "Reporting a Friend’s Practice",
+    "98848": "BER Case 15-2",
+    "98849": "BER Case 17-7"
+   },
+   "ontology_sha256": "9d27540be48a85385e07b7836dc05b2fd0b6e944359a6eda0ef377b5d790dd4e",
+   "checks": {
+    "full": {
+     "nodes": 151,
+     "links": 302
+    },
+    "board": {
+     "nodes": 140,
+     "links": 302
+    }
+   }
+  },
+  "18": {
+   "opinion_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "finding": "Clear warnings to authorities could satisfy the professional duty. Additional action as a citizen remained a personal choice. The duty and the decisions preserve that condition.",
+   "retired": {
+    "116432": {
+     "type": "States",
+     "label": "BER Conditional Fulfillment Finding"
+    }
+   },
+   "retained": {
+    "116598": "Checking Whether the Reports Were Clear",
+    "116463": "Engineer B Risk Communication Clarity Duty",
+    "116599": "State Approval After B’s Report"
+   },
+   "ontology_sha256": "51e7a3a045139b54b0d0ca4dac3c0c830e6abd35ecbc641a93b9de390ff75718",
+   "checks": {
+    "full": {
+     "nodes": 117,
+     "links": 237
+    },
+    "board": {
+     "nodes": 106,
+     "links": 237
+    }
+   }
+  }
+ },
+ "removed": 21,
+ "tabs": 80,
+ "graphs": 20,
+ "other_links_changed": 0
+}
