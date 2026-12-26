@@ -1,0 +1,391 @@
+{
+ "cases": {
+  "126": {
+   "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+   "case_graph_sha256": "5f8bae7a1eb15da60ca793369b286a5726bd07cae9449dadcad8f7661e3c4dae",
+   "finding": "B owed the client loyalty and ordinarily owed A notice. The instruction against disclosure mattered while A’s contract was still active. The Board rejected disclosure, accepted the short delay and split on proceeding with the review.",
+   "questions": {
+    "106554": {
+     "question": "case-126#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      106419,
+      106420,
+      106422
+     ],
+     "actions": [
+      106482,
+      106483,
+      106484,
+      106485,
+      106486,
+      106487
+     ],
+     "events": [
+      106490
+     ],
+     "pairs": [
+      [
+       106457,
+       106458
+      ]
+     ],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "106555": {
+     "question": "case-126#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      106420,
+      106419,
+      106422
+     ],
+     "actions": [
+      106482,
+      106483,
+      106484,
+      106485,
+      106486
+     ],
+     "events": [
+      106490
+     ],
+     "pairs": [
+      [
+       106471,
+       106458
+      ]
+     ],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "127": {
+   "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+   "case_graph_sha256": "b194a5fce07b36f154af37504d5f4c369d038395d1749beba6d2d3b934b49119",
+   "finding": "An offer to C did not establish C would leave X. A’s claim to clients went further and questioned X’s ability to perform. Honest representation and proper solicitation supported the same restriction.",
+   "questions": {
+    "109434": {
+     "question": "case-127#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      109299,
+      109301,
+      109302,
+      109315
+     ],
+     "actions": [
+      109363,
+      109364,
+      109365
+     ],
+     "events": [
+      109367
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "109435": {
+     "question": "case-127#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      109299,
+      109315,
+      109301,
+      109302,
+      109303
+     ],
+     "actions": [
+      109365,
+      109366
+     ],
+     "events": [
+      109367,
+      109368
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "130": {
+   "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "case_graph_sha256": "02b02e881829e7496b5964d32679a28f3cffa643d652e61d7b7fbeb45a7a0332",
+   "finding": "A told XYZ about the pending exam result. XYZ did not ask about earlier failures. The Board distinguished impaired trust from an ethical violation at interview.",
+   "questions": {
+    "115280": {
+     "question": "case-130#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      115142,
+      115143
+     ],
+     "actions": [
+      115207,
+      115208,
+      115209
+     ],
+     "events": [
+      115213
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "131": {
+   "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+   "case_graph_sha256": "ac72ea9f845008cea6e714994d178b2ee4de4b959b5bfab80650220d2362dbff",
+   "finding": "The director promised a correction and the error remained six months later. A’s initial warning and the director’s responsibility fit together. The Board then recommended writing to a principal.",
+   "questions": {
+    "106010": {
+     "question": "case-131#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      105888,
+      105905,
+      105889
+     ],
+     "actions": [
+      105943,
+      105944,
+      105945,
+      105946
+     ],
+     "events": [
+      105948,
+      105949,
+      105950
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "132": {
+   "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+   "case_graph_sha256": "0a9943e3ca8e939fbf5e8eaa26835d862658ed344fdfdf8679f4e9b8acbc7218",
+   "finding": "The fire led A to investigate. A warned B and the official, recommended bracing and received no return call. The absence of a response called for further action.",
+   "questions": {
+    "115109": {
+     "question": "case-132#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      114955,
+      114956,
+      114957,
+      114958,
+      114959,
+      114982
+     ],
+     "actions": [
+      115019,
+      115020,
+      115021,
+      115022,
+      115023
+     ],
+     "events": [
+      115024,
+      115025,
+      115026,
+      115027
+     ],
+     "pairs": [],
+     "changed": [
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "134": {
+   "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+   "case_graph_sha256": "6aa758bccb66a215deb0110a082ca4333f8846120e1190c1f6a20980f8067cd2",
+   "finding": "C had shown interest and then decided against buying. A omitted the change to hurry B. The issue was the misleading implication. The facts give no resulting loss.",
+   "questions": {
+    "110864": {
+     "question": "case-134#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      110758,
+      110759,
+      110760
+     ],
+     "actions": [
+      110798,
+      110796,
+      110797,
+      110794,
+      110795
+     ],
+     "events": [],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "135": {
+   "source_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+   "case_graph_sha256": "c4eb9af57b2c2563efcee2f1c5ea4649be9e15d8ae83134756e44d5f08a7a742",
+   "finding": "A shared credit with five other engineers at X and implied sole responsibility on the résumé for Y. The patent information describes the products. The opinion supplies no separate patent event.",
+   "questions": {
+    "104964": {
+     "question": "case-135#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      104861,
+      104862,
+      104863,
+      104864
+     ],
+     "actions": [
+      104904,
+      104905,
+      104906
+     ],
+     "events": [],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "137": {
+   "source_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+   "case_graph_sha256": "52b5aa6108b3637ea8cb7fa47c068f2b3aecd92bc4818032ae5d41f2aaf331bd",
+   "finding": "The director sought a retired inspector’s assessment. The bridge reopened under a five-ton limit without follow-up inspection. Truck traffic and movement raised the safety issue. The facts leave the identity of the decision maker open.",
+   "questions": {
+    "109270": {
+     "question": "case-137#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      109115,
+      109122,
+      109119,
+      118629,
+      109118,
+      109120
+     ],
+     "actions": [
+      109183,
+      109190,
+      109191,
+      109192
+     ],
+     "events": [
+      109193,
+      109196,
+      109198,
+      109199,
+      109200
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "139": {
+   "source_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+   "case_graph_sha256": "b0396b1409e45b0f0cf70a15b84e7616af3e2d7ccda5c893938fa29ac9aa981b",
+   "finding": "A observed a possible problem while working for ES on X’s project. ES had no direct connection to Y’s site. The Board assumed no imminent danger and limited the reporting requirement to the firm.",
+   "questions": {
+    "112007": {
+     "question": "case-139#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      111906,
+      111907,
+      111908,
+      111909,
+      111910
+     ],
+     "actions": [
+      111948
+     ],
+     "events": [
+      111950
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "140": {
+   "source_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+   "case_graph_sha256": "473447f24c2df178f54d14d5f70bdf0eaa789d922c7578b56a7481a040b82b03",
+   "finding": "The supervisor assigned the scaffolding design. A observed commercial vehicles despite the prohibition. The Board recommended notifying the supervisor. The bridge and barn events concerned other opinions.",
+   "questions": {
+    "112540": {
+     "question": "case-140#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      112392,
+      112395,
+      112393,
+      112394
+     ],
+     "actions": [
+      112438
+     ],
+     "events": [
+      112450
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
