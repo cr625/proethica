@@ -1,0 +1,513 @@
+{
+ "cases": {
+  "167": {
+   "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+   "case_graph_sha256": "3a313a7dcb03c733c40f97c225fcc9b8e3ee9f3dc9797be8a1bf5655b6a52eb4",
+   "finding": "An official described local practice and warned Roe about cooperation and future contracts. The pressure to give gifts created no competing duty. The facts leave Roe’s choice open.",
+   "questions": {
+    "102429": {
+     "question": "case-167#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      102301,
+      102303,
+      102302
+     ],
+     "actions": [
+      102358,
+      102359
+     ],
+     "events": [
+      102366
+     ],
+     "pairs": [],
+     "changed": [
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "168": {
+   "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+   "case_graph_sha256": "115f3490fa78d4494d1c7147b072b4adc29fa533a893326d149fffeb641df6a6",
+   "finding": "The four engineers formed B and approached former clients. The Board distinguished general solicitation from seeking particular projects they knew through A. The criticism of competitors raised separate questions.",
+   "questions": {
+    "102608": {
+     "question": "case-168#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      102485,
+      102467,
+      102468,
+      102469,
+      102470
+     ],
+     "actions": [
+      102522,
+      102523,
+      102524
+     ],
+     "events": [
+      102529,
+      102530,
+      102531
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "171": {
+   "source_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+   "case_graph_sha256": "51634c935909698b6d2860f32e79fee54ea9eb378ea654e300f5b20153e807a0",
+   "finding": "A remained employed when soliciting current clients. The brochure question here covers the notice period, when disclosure of A’s pending departure could avoid misleading prospective clients. Actual termination belongs to the next question.",
+   "questions": {
+    "104007": {
+     "question": "case-171#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      103867,
+      103868,
+      103869,
+      103870,
+      103885
+     ],
+     "actions": [
+      103931,
+      103934,
+      103932
+     ],
+     "events": [
+      103937
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "104008": {
+     "question": "case-171#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      103868,
+      103869,
+      103867,
+      103886
+     ],
+     "actions": [
+      103931,
+      103934,
+      103935
+     ],
+     "events": [
+      103937
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "172": {
+   "source_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+   "case_graph_sha256": "26045fb5e0caedc749b329d8f777690c66ada3d220a30bc4d2d256a2de362ac6",
+   "finding": "A’s adverse finding for Z demonstrated objectivity. That duty did not require accepting the later engagement for X. The Board said A should have consulted Z. The question concerns acceptance, before any second report.",
+   "questions": {
+    "104487": {
+     "question": "case-172#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      104347,
+      104348,
+      104366,
+      104349
+     ],
+     "actions": [
+      104413,
+      104414,
+      104415,
+      104416,
+      104417
+     ],
+     "events": [
+      104419,
+      104420,
+      104421,
+      104422
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "173": {
+   "source_sha256": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+   "case_graph_sha256": "dc03ab6261c199cc0252c9c02fda75ce9b8eaf00e4a610f31fc7aad55c1002fb",
+   "finding": "The client discharged A and transferred the drawings. The majority distinguished notice, identifying edits and taking responsibility for the whole design. Its judgment that the note was misleading followed B’s changes. The dissent disputed the extent of responsibility.",
+   "questions": {
+    "104818": {
+     "question": "case-173#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      104693,
+      104678,
+      104680
+     ],
+     "actions": [
+      104734,
+      104735,
+      104736,
+      104737,
+      104738,
+      104739
+     ],
+     "events": [
+      104743,
+      104744,
+      104745
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "104819": {
+     "question": "case-173#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      104678,
+      104679,
+      104693,
+      104680
+     ],
+     "actions": [
+      104734,
+      104736,
+      104737,
+      104740,
+      104741,
+      104742
+     ],
+     "events": [
+      104744,
+      104745
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "104820": {
+     "question": "case-173#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      104678,
+      104679,
+      104693,
+      104680
+     ],
+     "actions": [
+      104734,
+      104736,
+      104737,
+      104740,
+      104741,
+      104742
+     ],
+     "events": [
+      104744,
+      104745
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "174": {
+   "source_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+   "case_graph_sha256": "15c71547abbb02ab0b0121ee46b05e7f0df7c8b53807654190d860f623a503f7",
+   "finding": "X gave notice of intended departure. Z continued using existing material. The Board’s advice to correct it promptly and the history of advertising rules do not describe what Z did.",
+   "questions": {
+    "105508": {
+     "question": "case-174#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      105413,
+      105414,
+      105415
+     ],
+     "actions": [
+      105452,
+      105453,
+      105454
+     ],
+     "events": [
+      105456
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "175": {
+   "source_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+   "case_graph_sha256": "7b1b6817229cf917f6f8d4bd24c1270f5905c4b50150b35e9b916b1c4b0c332c",
+   "finding": "A’s assessment and consultation with the registration board preceded the refusal. The department then authorized issuance. A supervisor’s order created pressure. Compliance and safety both supported maintaining the objection.",
+   "questions": {
+    "106193": {
+     "question": "case-175#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      106047,
+      106048,
+      106049,
+      106050,
+      106051
+     ],
+     "actions": [
+      106118,
+      106119,
+      106120,
+      106121,
+      106122,
+      106123,
+      106124
+     ],
+     "events": [
+      106125,
+      106126
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "106194": {
+     "question": "case-175#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      106047,
+      106048,
+      106049,
+      106050
+     ],
+     "actions": [
+      106118,
+      106119,
+      106120
+     ],
+     "events": [
+      106125
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "106195": {
+     "question": "case-175#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      106047,
+      106048,
+      106049,
+      106050
+     ],
+     "actions": [
+      106118,
+      106119,
+      106120,
+      106121,
+      106122
+     ],
+     "events": [
+      106125
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "177": {
+   "source_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+   "case_graph_sha256": "baa32443d82db7fa89bf029d50d8716d48ce0d687b14301cf61e554ce56cdb29",
+   "finding": "The firm had to serve both the city reviewing plans and the developers whose work it reviewed. The Board found those loyalties incompatible here. The developers’ payment obligation helps explain the arrangement but does not represent the firm’s duty to them.",
+   "questions": {
+    "107016": {
+     "question": "case-177#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      106890,
+      106891,
+      106892,
+      106893,
+      106894
+     ],
+     "actions": [
+      106939,
+      106940,
+      106941,
+      106942
+     ],
+     "events": [
+      106949,
+      106950
+     ],
+     "pairs": [
+      [
+       106915,
+       118641
+      ]
+     ],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "181": {
+   "source_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+   "case_graph_sha256": "294dc58136baebdcf38e4ed377b70f3e663c60d5ecd341b611be429866998440",
+   "finding": "The confidentiality agreement and potential danger to the public pull in different directions. The Board advised immediate discussion and a conditional warning. The opinion reports neither a failed correction nor actual notification.",
+   "questions": {
+    "107680": {
+     "question": "case-181#Question_1",
+     "previous_pairs": 3,
+     "roles": [
+      107562,
+      107563,
+      107576
+     ],
+     "actions": [
+      107616,
+      107618,
+      107617
+     ],
+     "events": [
+      107622,
+      107623
+     ],
+     "pairs": [
+      [
+       107587,
+       107588
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "184": {
+   "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+   "case_graph_sha256": "8f7c36d482ef5c6b0ae072f388e0a0051a1be6252712073807e8fe7f99d4e14c",
+   "finding": "Z considered two purposes of the equipment and asked for a transfer after the present assignment. The Board allowed conscientious refusal. Z’s promise concerned current work. The opinion gives no completed delivery or employer response.",
+   "questions": {
+    "118572": {
+     "question": "case-184#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      118397,
+      118398,
+      118399,
+      118400,
+      118401
+     ],
+     "actions": [
+      118481,
+      118482,
+      118483
+     ],
+     "events": [
+      118489,
+      118490,
+      118491,
+      118492
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "118573": {
+     "question": "case-184#Question_2",
+     "previous_pairs": 3,
+     "roles": [
+      118397,
+      118398,
+      118399
+     ],
+     "actions": [
+      118481,
+      118482,
+      118483,
+      118484,
+      118485
+     ],
+     "events": [
+      118489,
+      118490,
+      118491,
+      118492,
+      118493
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
