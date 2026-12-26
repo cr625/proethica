@@ -1,0 +1,301 @@
+{
+ "batch": 5,
+ "cases": {
+  "130": {
+   "opinion_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "finding": "The employer did not ask about the failed exams. The Board distinguished prudence and trust from an ethical violation. Case 97-11 remains available for comparison.",
+   "retired": {
+    "115201": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "115202": {
+     "type": "Capabilities",
+     "label": "NSPE Board Ethical Reasoning"
+    }
+   },
+   "retained": {
+    "115311": "Two Earlier Exam Failures",
+    "115241": "BER Case 97-11"
+   },
+   "ontology_sha256": "02b02e881829e7496b5964d32679a28f3cffa643d652e61d7b7fbeb45a7a0332",
+   "checks": {
+    "full": {
+     "nodes": 82,
+     "links": 113
+    },
+    "board": {
+     "nodes": 71,
+     "links": 113
+    }
+   }
+  },
+  "131": {
+   "opinion_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+   "finding": "A should follow up in writing with a principal about correcting the brochure. The earlier opinions distinguish an apparent oversight from deliberate misrepresentation.",
+   "retired": {
+    "105938": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "106042": "Follow-Up With a Principal",
+    "106041": "Prompt Correction of the Brochure",
+    "105975": "BER Case 90-4"
+   },
+   "ontology_sha256": "ac72ea9f845008cea6e714994d178b2ee4de4b959b5bfab80650220d2362dbff",
+   "checks": {
+    "full": {
+     "nodes": 75,
+     "links": 122
+    },
+    "board": {
+     "nodes": 64,
+     "links": 122
+    }
+   }
+  },
+  "133": {
+   "opinion_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+   "finding": "A warned the supervisor about the barn. The Board recommended written notice to Jones and monitoring. The comparison with the bridge explains the different urgency.",
+   "retired": {
+    "111133": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "111134": {
+     "type": "Capabilities",
+     "label": "NSPE Board Threshold Distinction"
+    }
+   },
+   "retained": {
+    "111260": "Written Notice to Jones",
+    "111262": "Monitoring and Further Notice",
+    "111186": "BER Case No. 00-5"
+   },
+   "ontology_sha256": "92dbff73d2a544b79e46d44686ca15079abcdefc3ed836cf66b6baa50624ab79",
+   "checks": {
+    "full": {
+     "nodes": 84,
+     "links": 130
+    },
+    "board": {
+     "nodes": 73,
+     "links": 130
+    }
+   }
+  },
+  "134": {
+   "opinion_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+   "finding": "A gave B a misleading impression about another prospective purchaser to advance the sale. The negotiation decision and the two comparisons retain the distinction between emphasis and deception.",
+   "retired": {
+    "110792": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "110892": "Pressure to Complete the Sale",
+    "110829": "BER Case No. 86-6",
+    "110828": "BER Case No. 72-11"
+   },
+   "ontology_sha256": "6aa758bccb66a215deb0110a082ca4333f8846120e1190c1f6a20980f8067cd2",
+   "checks": {
+    "full": {
+     "nodes": 67,
+     "links": 88
+    },
+    "board": {
+     "nodes": 56,
+     "links": 88
+    }
+   }
+  },
+  "135": {
+   "opinion_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+   "finding": "The products resulted from joint work. A could describe the individual contribution but could not imply sole credit. The decision and the historical provision retain the analysis.",
+   "retired": {
+    "104902": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "104903": {
+     "type": "Capabilities",
+     "label": "Board Code Interpretation"
+    }
+   },
+   "retained": {
+    "104994": "How to Credit the Team",
+    "104991": "Credit for Joint Design Work",
+    "104931": "Case 72-11"
+   },
+   "ontology_sha256": "c4eb9af57b2c2563efcee2f1c5ea4649be9e15d8ae83134756e44d5f08a7a742",
+   "checks": {
+    "full": {
+     "nodes": 61,
+     "links": 85
+    },
+    "board": {
+     "nodes": 50,
+     "links": 85
+    }
+   }
+  },
+  "136": {
+   "opinion_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+   "finding": "The attorney instructed A to keep silent. The event preserves that instruction. The duty states the consent rule and its exception. The immediate danger required direct notice to the tenants and public authorities.",
+   "retired": {
+    "105588": {
+     "type": "Constraints",
+     "label": "Engineer A Litigation Confidentiality Directive"
+    },
+    "105604": {
+     "type": "Constraints",
+     "label": "Engineer A Client Consent Disclosure Bar"
+    }
+   },
+   "retained": {
+    "105612": "The Attorney Instructs A to Keep Silent",
+    "105585": "Engineer A Confidentiality Duty",
+    "105602": "Engineer A Imminent Danger Notification Duty",
+    "105603": "Engineer A Safety Disclosure Override Duty"
+   },
+   "ontology_sha256": "fafa23baaf094d170966d40e4875221e5501799571f2e35855af083887c148fd",
+   "checks": {
+    "full": {
+     "nodes": 90,
+     "links": 189
+    },
+    "board": {
+     "nodes": 80,
+     "links": 189
+    }
+   }
+  },
+  "137": {
+   "opinion_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+   "finding": "Reopening the bridge left a duty to press for enforcement of the five-ton limit. The earlier opinions support further notice if the supervisor fails to act.",
+   "retired": {
+    "109180": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "109142": {
+     "type": "States",
+     "label": "Precedent Guidance in Engineer A Matter"
+    }
+   },
+   "retained": {
+    "109293": "Enforcing the Five-Ton Limit",
+    "109297": "Pressure to Reopen",
+    "109234": "BER Case No. 92-6"
+   },
+   "ontology_sha256": "52b5aa6108b3637ea8cb7fa47c068f2b3aecd92bc4818032ae5d41f2aaf331bd",
+   "checks": {
+    "full": {
+     "nodes": 116,
+     "links": 194
+    },
+    "board": {
+     "nodes": 105,
+     "links": 194
+    }
+   }
+  },
+  "139": {
+   "opinion_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+   "finding": "The Board assumed no imminent danger on the adjacent site. A should report internally. Responsibility for further contact remained a matter of judgment under those facts.",
+   "retired": {
+    "111947": {
+     "type": "Constraints",
+     "label": "Unreasonable Duty Imposition Limit"
+    }
+   },
+   "retained": {
+    "112038": "Safety Concern on the Adjacent Site",
+    "112040": "Direct Contact With the Adjacent Project",
+    "111941": "Engineer A Paramount Public Safety Duty"
+   },
+   "ontology_sha256": "b0396b1409e45b0f0cf70a15b84e7616af3e2d7ccda5c893938fa29ac9aa981b",
+   "checks": {
+    "full": {
+     "nodes": 59,
+     "links": 74
+    },
+    "board": {
+     "nodes": 48,
+     "links": 74
+    }
+   }
+  },
+  "140": {
+   "opinion_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+   "finding": "A should immediately alert the supervisor at OPQ. The Board expected OPQ to consider precautions before scaffolding and left the choice of measure open.",
+   "retired": {
+    "112437": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "118096": {
+     "type": "Constraints",
+     "label": "Engineer A Scaffolding Design Precedence"
+    }
+   },
+   "retained": {
+    "112572": "Immediate Notice at OPQ",
+    "112408": "Pre-Scaffolding Corrective Window",
+    "112491": "BER Case No. 00-5"
+   },
+   "ontology_sha256": "473447f24c2df178f54d14d5f70bdf0eaa789d922c7578b56a7481a040b82b03",
+   "checks": {
+    "full": {
+     "nodes": 96,
+     "links": 116
+    },
+    "board": {
+     "nodes": 85,
+     "links": 116
+    }
+   }
+  },
+  "141": {
+   "opinion_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "finding": "B could request the submission under the applicable procedures. The Board advised filing after submitting the competing proposal to avoid an appearance of impropriety. It left the merits of the rules open.",
+   "retired": {
+    "112091": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "112071": {
+     "type": "States",
+     "label": "Board Authority Limit On Procurement Rules"
+    },
+    "112073": {
+     "type": "States",
+     "label": "Board Concern Over Request Timing"
+    }
+   },
+   "retained": {
+    "112188": "Timing of the FOIA Request",
+    "112190": "Sensitive Information in a Public Submission",
+    "112124": "BER Case No. 93-3"
+   },
+   "ontology_sha256": "8df80abbe181940dbdf5060f716f0304ba066a04beb4a0737cbde46b5ab25399",
+   "checks": {
+    "full": {
+     "nodes": 76,
+     "links": 112
+    },
+    "board": {
+     "nodes": 65,
+     "links": 112
+    }
+   }
+  }
+ },
+ "removed": 18,
+ "tabs": 80,
+ "graphs": 20,
+ "other_links_changed": 0
+}
