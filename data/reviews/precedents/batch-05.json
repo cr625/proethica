@@ -1,0 +1,573 @@
+{
+  "batch": 5,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 93,
+      "ber": "09-10",
+      "source": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+      "finding": "The Board drew on the reviewer’s effort to resolve the concern promptly. Reporting to the licensing board depended on the adequacy of X’s explanation.",
+      "citations": [
+        {
+          "id": 111840,
+          "resource": 111774,
+          "number": "96-8",
+          "link": 181,
+          "treatment": "supporting",
+          "lines": [
+            51,
+            57,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "9e2c257505af2012a614d7a8c12de18e8f3756e970b4453c97deaf8e88e3616e",
+          "passages": "51b 57c-d 65a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "fed8897dcff2869b4f0ff40a20fa1bf0aafe232dafc2d548eb66cae3d3720037",
+      "verified": {
+        "case": 93,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            59,
+            112
+          ],
+          "full": [
+            70,
+            156
+          ]
+        }
+      }
+    },
+    {
+      "case": 94,
+      "ber": "05-4",
+      "source": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+      "finding": "Two opinions illustrate reasonable disagreement. The Board quoted 63-6 through 65-9. The present duty turns on the relevance of the information to one engineer’s presentation.",
+      "citations": [
+        {
+          "id": 110680,
+          "resource": 110613,
+          "number": "65-9",
+          "link": 124,
+          "treatment": "analogizing",
+          "lines": [
+            63,
+            69
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "2794461f94cd1b5ccf71988934375436f7af7f9e03b73790c92d11bfa95ca003",
+          "passages": "63j 69a-b"
+        },
+        {
+          "id": 110681,
+          "resource": 110614,
+          "number": "63-6",
+          "link": 114,
+          "treatment": "supporting",
+          "lines": [
+            63
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "7264558e578f3fc18405c490ec9b0e93f18e53284bf72c43412fb7c5bae6a498",
+          "passages": "63k-m"
+        },
+        {
+          "id": 110682,
+          "resource": 110615,
+          "number": "79-2",
+          "link": 113,
+          "treatment": "analogizing",
+          "lines": [
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "667c03107a802955ce9857fa018c98dc71bc981134363b9f012717db29f24fcb",
+          "passages": "65k-l 67c"
+        }
+      ],
+      "related": [],
+      "ontology": "7b377b0e72879535c7e0695c0f2470a6d9b5905babaa36afcb2cafe65035077d",
+      "verified": {
+        "case": 94,
+        "cards": 3,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            65,
+            115
+          ],
+          "full": [
+            76,
+            163
+          ]
+        }
+      }
+    },
+    {
+      "case": 96,
+      "ber": "18-10",
+      "source": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+      "finding": "Case 96-8 illustrates confidentiality during peer review. The conflict analysis turns on the contrast with simultaneous city and developer work in 94-5.",
+      "citations": [
+        {
+          "id": 114587,
+          "resource": 114531,
+          "number": "96-8",
+          "link": 181,
+          "treatment": null,
+          "lines": [
+            61,
+            63
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "ac21892fc36fbf8ab928286acce851d5428f547c39843c7af95db5b8b0b950b9",
+          "passages": "61c 61e 63a-b"
+        },
+        {
+          "id": 114588,
+          "resource": 114532,
+          "number": "94-5",
+          "link": 177,
+          "treatment": "distinguishing",
+          "lines": [
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "760d92e00ab65550783fa87a4b327c70626f717c7723c179a4447c540fc48d81",
+          "passages": "65k-l 67a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "3e0a0d0fb2b6cedc9bec066f7537c9b17f7086f7c641abb096c4a98b2d2990b0",
+      "verified": {
+        "case": 96,
+        "cards": 2,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            60,
+            117
+          ],
+          "full": [
+            71,
+            161
+          ]
+        }
+      }
+    },
+    {
+      "case": 98,
+      "ber": "15-7",
+      "source": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+      "finding": "The Board expressly carried the faithful-agent principle into the bidding question. Impartial contract interpretation and fair contractor access served the client in different circumstances.",
+      "citations": [
+        {
+          "id": 112976,
+          "resource": 112931,
+          "number": "93-4",
+          "link": 176,
+          "treatment": "supporting",
+          "lines": [
+            51,
+            53
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "f6f7a028ad76a7e5f06999eb5e6e65a109d37f3a3b013455513d688c3076c7ff",
+          "passages": "51h-j 53a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "69346facf691dac8a24905813ca5c7abf4283c36fcc1b239a06e5426aef80018",
+      "verified": {
+        "case": 98,
+        "cards": 1,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            48,
+            92
+          ],
+          "full": [
+            59,
+            126
+          ]
+        }
+      }
+    },
+    {
+      "case": 99,
+      "ber": "16-3",
+      "source": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+      "finding": "The request in 10-8 was ethical, though its timing raised concerns. Here the procurement rules required returning the late submission unopened.",
+      "citations": [
+        {
+          "id": 113449,
+          "resource": 113380,
+          "number": "10-8",
+          "link": 141,
+          "treatment": "supporting",
+          "lines": [
+            41,
+            43
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "3d494852228ec9599d936e32374fafa7d2326c16ab4945eb63e6a4cfd2a02f9b",
+          "passages": "41a 43a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "1296097b74c91790b499fd99f59793722daeddbd632f266e133297afa7bbb8d0",
+      "verified": {
+        "case": 99,
+        "cards": 1,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            68,
+            133
+          ],
+          "full": [
+            79,
+            185
+          ]
+        }
+      }
+    },
+    {
+      "case": 100,
+      "ber": "97-13",
+      "source": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+      "finding": "The Board distinguished admitted violations from a possible bridge defect. Case 97-5 appears only in a parenthetical about application of 89-7.",
+      "citations": [
+        {
+          "id": 108189,
+          "resource": 118317,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "distinguishing",
+          "lines": [
+            55,
+            63,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "dba49e30f461fda3f30646dbf2e3a70c2ce4d4015b68b81a1a7bc3cf32042e54",
+          "passages": "55a 63b 65a"
+        },
+        {
+          "id": 108190,
+          "resource": 118318,
+          "number": "97-5",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            53
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "44cd4bfb7523a9a004d59e682be1f3e9381e7b091884347ede996726d5441a34",
+          "passages": "53a"
+        }
+      ],
+      "related": [],
+      "ontology": "1879dce5e33405369e7e8f1ed2ee6cc6fca242f81d359f602c330f31e1dee88a",
+      "verified": {
+        "case": 100,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            96,
+            198
+          ],
+          "full": [
+            107,
+            271
+          ]
+        }
+      }
+    },
+    {
+      "case": 103,
+      "ber": "63-5",
+      "source": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+      "finding": "The Board used 60-5 to explain divided loyalty and distinguished 62-7 because the city alone retained the engineer for both roles.",
+      "citations": [
+        {
+          "id": 99366,
+          "resource": 94621,
+          "number": "60-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            25
+          ],
+          "changed": [],
+          "reviewed": "1c76874e171a002d6fdac86ac0704b99d0c7012d64689e2280275eb5b5c629aa",
+          "passages": "25a-b"
+        },
+        {
+          "id": 99367,
+          "resource": 94622,
+          "number": "62-7",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            27,
+            29
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "92e58ef0606e4be467e108d0778ac198fc25b09c61798772f093e05754a9f5f9",
+          "passages": "27b 29a"
+        }
+      ],
+      "related": [],
+      "ontology": "5cc8a9c8bd558a3cea0043f2bb2878d36ada4f9c0b05891b1b88246052c20507",
+      "verified": {
+        "case": 103,
+        "cards": 2,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            58,
+            101
+          ],
+          "full": [
+            69,
+            141
+          ]
+        }
+      }
+    },
+    {
+      "case": 105,
+      "ber": "11-12",
+      "source": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+      "finding": "The earlier arrangements illustrate dual roles. Smithtown presented a risk of self-review and a separate restriction under II.4.e. The Board allowed reporting the performance concern but precluded taking over the work.",
+      "citations": [
+        {
+          "id": 112295,
+          "resource": 112212,
+          "number": "63-5",
+          "link": 103,
+          "treatment": "analogizing",
+          "lines": [
+            91
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "46bc552d785b2df74b5914cecdef5acec4290319878b198a602a5f110c8554e4",
+          "passages": "91f 91j-k"
+        },
+        {
+          "id": 112296,
+          "resource": 112213,
+          "number": "74-2",
+          "link": 104,
+          "treatment": "analogizing",
+          "lines": [
+            93
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "788b4851c87460ce9fd0c9e472a5a46c6d6d1c1c9bc41941b4ad49c2f06611cd",
+          "passages": "93d 93g"
+        },
+        {
+          "id": 112297,
+          "resource": 112214,
+          "number": "01-11",
+          "link": 164,
+          "treatment": "distinguishing",
+          "lines": [
+            95,
+            99
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "1e4252c4e087ef8f4ff7845ee5052404c5883368561fca8e65f5a52c73bb991b",
+          "passages": "95i-j 99d-e"
+        }
+      ],
+      "related": [],
+      "ontology": "0c89046e69374651249d0642126af924fc2616e357c98a54f8358e7e6c1b8632",
+      "verified": {
+        "case": 105,
+        "cards": 3,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            77,
+            138
+          ],
+          "full": [
+            88,
+            196
+          ]
+        }
+      }
+    },
+    {
+      "case": 106,
+      "ber": "15-8",
+      "source": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+      "finding": "The Board considered divided loyalties, consent and prior access to confidential information. Employment with Y was conditional on protecting X’s information and informing Y beforehand. No waiting period appears.",
+      "citations": [
+        {
+          "id": 113128,
+          "resource": 113068,
+          "number": "74-2",
+          "link": 104,
+          "treatment": "analogizing",
+          "lines": [
+            51
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "884e59093a48d35e149b39d456237b03d3f33e6813b1b535287ce675d0456fb0",
+          "passages": "51b-c"
+        },
+        {
+          "id": 113129,
+          "resource": 113069,
+          "number": "82-6",
+          "link": 170,
+          "treatment": "analogizing",
+          "lines": [
+            51
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "cdfcbb9110c2844c788e7f0c79068d4481a0c8832bba7abc7be134582fc1018a",
+          "passages": "51d-f"
+        },
+        {
+          "id": 113130,
+          "resource": 113070,
+          "number": "85-4",
+          "link": 172,
+          "treatment": "analogizing",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "040228fc25d98262a73b1801c87edf3989b771d3469e2888d6b395dbb263c9b7",
+          "passages": "53i-j 53r-s"
+        }
+      ],
+      "related": [],
+      "ontology": "c5544e74083bf23956284c4ee2581059a37e99cb297043742c9f945e06752eda",
+      "verified": {
+        "case": 106,
+        "cards": 3,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            60,
+            114
+          ],
+          "full": [
+            71,
+            157
+          ]
+        }
+      }
+    },
+    {
+      "case": 107,
+      "ber": "16-7",
+      "source": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+      "finding": "The Board compared selective use of test evidence with discovering inaccurate data after submission. The negotiations made immediate notice to Attorney X important.",
+      "citations": [
+        {
+          "id": 113736,
+          "resource": 118319,
+          "number": "95-5",
+          "link": 71,
+          "treatment": "analogizing",
+          "lines": [
+            69,
+            71,
+            73
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "5cdfc39103b7983ea29071cd0ea26b225fa320b1e4acee0f75b565323a5e6d45",
+          "passages": "69d 71a-b 73b"
+        }
+      ],
+      "related": [],
+      "ontology": "b22873f4b6e9b00619c4af5504a603cbfb9bbb709d6013df3d7025a6878713df",
+      "verified": {
+        "case": 107,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            57,
+            109
+          ],
+          "full": [
+            68,
+            153
+          ]
+        }
+      }
+    }
+  ]
+}
