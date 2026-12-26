@@ -1,0 +1,152 @@
+{
+ "4": {
+  "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+  "quoted_text": "as approved by the City",
+  "ontology_sha256": "a6e8ba1843abd69a67bb1202d5df1fbce0dc00dcbcec77892ccffbd4c83be992",
+  "entities": {
+   "Engineer_K_Alternatives_Disclosure_Duty": "Engineer K Alternatives Disclosure Duty",
+   "Engineer_K_Faithful_Agent_Duty": "Engineer K Faithful Agent Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "K advises the City about viable designs and remains responsible for the contracted design. The City’s choice does not replace K as designer.",
+  "applied": false,
+  "prompt": 8586
+ },
+ "6": {
+  "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+  "quoted_text": "obligated to take appropriate action",
+  "ontology_sha256": "a19e100d9a3574c565d8bf529b89e5b3d093ca9cf8373b3c3b6232ee7d0ffd19",
+  "entities": {
+   "City_Engineer_QBS_Compliance_Duty": "City Engineer QBS Compliance Duty",
+   "Engineer_B_Code_Violation_Reporting_Duty": "Engineer B Code Violation Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "B must report the apparent violation. A must act after hearing the City’s response. These are separate duties in an escalation.",
+  "applied": false,
+  "prompt": 8602
+ },
+ "8": {
+  "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+  "quoted_text": "after concerns about runoff were quantified",
+  "ontology_sha256": "39719e87eb82b6e43307f18a540192c3132366fbb54e337fda2328b6b15586d4",
+  "entities": {
+   "Engineer_L_Watershed_Safety_Duty": "Engineer L Watershed Safety Duty",
+   "Engineer_L_Risk_Disclosure_Duty": "Engineer L Risk Disclosure Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "yes",
+  "reason": "L need not voice the unquantified concern on suspension. Once the risk was quantified, L warned X and could not ethically continue without safeguards. The earlier decision stands.",
+  "applied": false,
+  "prompt": 8618
+ },
+ "11": {
+  "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+  "quoted_text": "confirm whether an error exists",
+  "ontology_sha256": "aabdbe1a812139763ca666df78a885ce3a5c7e8786db35a718f78cc57288344b",
+  "entities": {
+   "Engineer_R_Error_Acknowledgment_Duty": "Engineer R Error Acknowledgment Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "yes",
+  "reason": "Flooding and IBM’s later analysis call for renewed review. R must acknowledge an error if confirmed. J’s former employment raises a separate question.",
+  "applied": false,
+  "prompt": 11344
+ },
+ "12": {
+  "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+  "quoted_text": "accept the rural roadway design contract",
+  "ontology_sha256": "7a0e610720a26b89b3b87c0db6f1a66c9f332881a3a73a7ae0822bb75da84e45",
+  "entities": {
+   "Engineer_B_Competence_Duty": "Engineer B Competence Duty",
+   "Engineer_B_Error_Acknowledgment_Duty": "Engineer B Error Acknowledgment Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "Design problems expose a lack of competence. The Board evaluates B’s original acceptance. Problems encountered later provide evidence of the original failing.",
+  "applied": false,
+  "prompt": 11319
+ },
+ "15": {
+  "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+  "quoted_text": "make certain that Engineer A is advised",
+  "ontology_sha256": "51eb06591151a790659d7895d3c3d6b0906102b96597c20e9cf516f26b2e089b",
+  "entities": {
+   "Engineer_B_Peer_Review_Notification_Duty": "Engineer B Peer Review Notification Duty",
+   "Engineer_A_Peer_Review_Cooperation_Duty": "Engineer A Peer Review Cooperation Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "Someone else can deliver the notice, but B remains responsible for making sure A knows. A’s duty to cooperate is separate.",
+  "applied": false,
+  "prompt": 11246
+ },
+ "17": {
+  "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+  "quoted_text": "R also learns that Engineer H",
+  "ontology_sha256": "6862a781035b08b11003d1a27b3df0f9b3a3f6dac3b2df396027fcd324429e14",
+  "entities": {
+   "Engineer_R_Safety_Reporting_Duty": "Engineer R Safety Reporting Duty",
+   "Engineer_H_Licensure_Compliance_Duty": "Engineer H Licensure Compliance Duty",
+   "Engineer_R_Duty_to_Report_Concerns": "Engineer R Duty to Report Concerns"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "yes",
+  "reason": "R learns after construction begins that H lacks a State I license. That fact explains the duty to report H. The opinion does not require an inference that H concealed an identity.",
+  "applied": false,
+  "prompt": 11222
+ },
+ "19": {
+  "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+  "quoted_text": "report to the engineering licensing board",
+  "ontology_sha256": "2d972c90b608c133df54b1fadcad3820688934b04d2a0b4e0bac5048b37d6b14",
+  "entities": {
+   "Engineer_A_Violation_Reporting_Duty": "Engineer A Violation Reporting Duty",
+   "Engineer_A_State_Z_Reporting_Duty": "Engineer A State Z Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A must report under State Z’s rules. The Board distinguishes two standards for the proposal. The licensing board does not assume A’s reporting duty.",
+  "applied": false,
+  "prompt": 11172
+ },
+ "22": {
+  "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+  "quoted_text": "available for all bidders",
+  "ontology_sha256": "af7b52973e8ebb7c277d55955028e1bb74b62c92e0b9a1f05ee73f4856f4d25b",
+  "entities": {
+   "Engineer_D_Formal_Sharing_Channel_Duty": "Engineer D Formal Sharing Channel Duty",
+   "Engineer_D_As-Built_Inclusion_Process_Duty": "Engineer D As-Built Inclusion Process Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "D should work to include the drawings in the bid documents. An open distribution procedure leaves D responsible for fair access.",
+  "applied": false,
+  "prompt": 11148
+ },
+ "57": {
+  "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+  "quoted_text": "missed for at least five years",
+  "ontology_sha256": "de19550427fd0abe054819870897a18b1ebd5a37f29ebf5c1151ffcc199b7320",
+  "entities": {
+   "Engineer_Intern_A_Material_Facts_Reporting_Duty": "Engineer Intern A Material Facts Reporting Duty",
+   "Inspector_Defect_Reporting_Duty": "Inspector Defect Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The intern withheld the duration of the missed defect. The supervisor’s need for that information explains why the intern’s disclosure duty mattered.",
+  "applied": false,
+  "prompt": 8658
+ }
+}
