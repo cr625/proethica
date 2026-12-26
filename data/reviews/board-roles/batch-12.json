@@ -1,0 +1,21 @@
+{
+ "cases": {
+  "13": {
+   "role": 117203,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 5,
+   "finding": "Jaylani and Wasser considered the irrigation assignment. The Board judged the refusal permissible but extreme and recommended offering alternatives. Its five principle links remain, including the two that also identify Wasser.",
+   "opinion_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "version": 19,
+   "sha256": "71ba932ee02a96e2e83b0cb9b6d99aab163d67e055346fa9289a1bb63cb396ea"
+  }
+ },
+ "checks": {
+  "tabs": 8,
+  "graphs": 2,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
