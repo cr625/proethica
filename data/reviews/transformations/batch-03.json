@@ -1,0 +1,150 @@
+{
+ "89": {
+  "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+  "quoted_text": "refuse to continue",
+  "ontology_sha256": "429352c0ae331a6d4ae3f351b556b20081f705c45d9ec9bbd0857e05b6722f1b",
+  "entities": {
+   "Engineer_A_On-Site_Representative_Recommendation_Duty": "Engineer A On-Site Representative Recommendation Duty",
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The client’s cost objection does not bind A to proceed. The Board says A should insist on coverage or refuse to continue.",
+  "applied": false,
+  "prompt": 9390
+ },
+ "90": {
+  "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+  "quoted_text": "solely of a sub-professional nature",
+  "ontology_sha256": "ab7bd35df1c3c60ff0c1bbf2c0733345855c7d9e6d2d1782138cbcfed06ac15d",
+  "entities": {
+   "Engineer_Work_Distinction_Disclosure_Duty": "Engineer Work Distinction Disclosure Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board limits the reach of the Canons and Rules and advises engineers to distinguish the two kinds of work. That distinction is compatible with protecting the profession.",
+  "applied": false,
+  "prompt": 8807
+ },
+ "91": {
+  "source_sha256": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+  "quoted_text": "obtain and retain business",
+  "ontology_sha256": "24919d6f945cd9725909068b3e58bbf8728f9506d8696ea8b69c17531561d367",
+  "entities": {
+   "Engineer_A_NSPE_Code_Conformance_Duty": "Engineer A NSPE Code Conformance Duty",
+   "Engineer_A_NSPE_Code_Adherence_Duty": "Engineer A NSPE Code Adherence Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The home country permits the payments. It imposes no obligation to make them. The Code prohibits A from offering them for work.",
+  "applied": false,
+  "prompt": 10000
+ },
+ "94": {
+  "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+  "quoted_text": "relevant and pertinent",
+  "ontology_sha256": "7b377b0e72879535c7e0695c0f2470a6d9b5905babaa36afcb2cafe65035077d",
+  "entities": {
+   "Engineer_A_Truthful_Testimony_Duty": "Engineer A Truthful Testimony Duty",
+   "Engineer_A_Relevant_Information_Disclosure_Duty": "Engineer A Relevant Information Disclosure Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board asks the presenter to judge relevance. It imposes no separate obligation to hide material information. The published conclusion switches the initial from A to X.",
+  "applied": false,
+  "prompt": 10341
+ },
+ "97": {
+  "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+  "quoted_text": "confidentiality on behalf of the client predominates",
+  "ontology_sha256": "88d7fb52139929525dd5ad53135c36b68b9c2172c2e81c07573114c59e4dbc04",
+  "entities": {
+   "Engineer_A_Report_Confidentiality_Duty": "Engineer A Report Confidentiality Duty",
+   "Engineer_A_Client_Confidentiality_Duty": "Engineer A Client Confidentiality Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The report was for the prospective buyers. The Board resolves the conflict in favor of confidentiality even if the actual harm from copying the sellers’ agent was slight.",
+  "applied": false,
+  "prompt": 9287
+ },
+ "102": {
+  "source_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+  "quoted_text": "violated the spirit",
+  "ontology_sha256": "04754dbcbfd532b123b0ca24a9b032f2a508f6c716533006a92a4d7e06efed02",
+  "entities": {
+   "Agency_Engineers_Profession_Protection_Duty": "Agency Engineers Profession Protection Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The disagreement concerns the scope of the existing Canons. An interest in future employment creates no requirement to exploit information obtained on the project.",
+  "applied": false,
+  "prompt": 8783
+ },
+ "103": {
+  "source_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+  "quoted_text": "scrupulously careful",
+  "ontology_sha256": "5cc8a9c8bd558a3cea0043f2bb2878d36ada4f9c0b05891b1b88246052c20507",
+  "entities": {
+   "City_Engineer_Faithful_Client_Service_Duty": "City Engineer Faithful Client Service Duty",
+   "City_Engineer_Advice_Objectivity_Duty": "City Engineer Advice Objectivity Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The engineer owes the city independent advice. A possible design fee gives the engineer an incentive and creates no professional duty to recommend the work.",
+  "applied": false,
+  "prompt": 8682
+ },
+ "104": {
+  "source_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+  "quoted_text": "on a retainer or fee basis",
+  "ontology_sha256": "7d40968f73a01b569b0fa8e5e725bf156b2aeb222f699cdb2ee5ba7967117e0a",
+  "entities": {
+   "Municipal_Engineer_Ordinance_Duties": "Municipal Engineer Ordinance Duties",
+   "Firm_Principal_Qualification_Duty": "Firm Principal Qualification Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board allows the combination under the consultant arrangement it describes. An interest in more fees does not require the principal to compromise advice.",
+  "applied": false,
+  "prompt": 9096
+ },
+ "105": {
+  "source_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+  "quoted_text": "offer and agree to perform",
+  "ontology_sha256": "0c89046e69374651249d0642126af924fc2616e357c98a54f8358e7e6c1b8632",
+  "entities": {
+   "Engineer_A_Objective_Review_Duty": "Engineer A Objective Review Duty",
+   "Engineer_A_Peer_Deficiency_Reporting_Duty": "Engineer A Peer Deficiency Reporting Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A could report the deficiencies to Smithtown and refrain from taking over B’s contract. Both findings apply together.",
+  "applied": false,
+  "prompt": 10588
+ },
+ "106": {
+  "source_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+  "quoted_text": "before accepting employment",
+  "ontology_sha256": "c5544e74083bf23956284c4ee2581059a37e99cb297043742c9f945e06752eda",
+  "entities": {
+   "Engineer_A_Confidentiality_Duty": "Engineer A Confidentiality Duty",
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A may join Y if she explains and observes her obligation to protect X’s designs. Y has no right to require disclosure of X’s confidential information.",
+  "applied": false,
+  "prompt": 10709
+ }
+}
