@@ -1,0 +1,155 @@
+{
+ "92": {
+  "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+  "quoted_text": "take responsible charge of the sanitary system",
+  "ontology_sha256": "17a3777d06dde2848e2f92512eb3723beb4cdbfe9d68d9e8a0813c34938c063d",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "City_Statutory_Overflow_Reporting_Duty": "City Statutory Overflow Reporting Duty",
+   "Engineer_A_Proper_Authority_Reporting_Duty": "Engineer A Proper Authority Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "partial",
+  "reason": "C assigns B responsibility for the system. That administrative change leaves A responsible for reporting the danger. The claimed second transfer confuses the recipient with the person who must report.",
+  "applied": false,
+  "prompt": 9532
+ },
+ "93": {
+  "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+  "quoted_text": "obtain clarification",
+  "ontology_sha256": "fed8897dcff2869b4f0ff40a20fa1bf0aafe232dafc2d548eb66cae3d3720037",
+  "entities": {
+   "Engineer_A_Licensure_Violation_Reporting_Duty": "Engineer A Licensure Violation Reporting Duty",
+   "Engineer_A_Collegial_Consultation_Duty": "Engineer A Collegial Consultation Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A must first seek clarification from X. The possibility that A will need to report to the licensure board leaves both steps with A.",
+  "applied": false,
+  "prompt": 10514
+ },
+ "96": {
+  "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+  "quoted_text": "as long as the state agency approves",
+  "ontology_sha256": "9ce5be9efa94f969d02bed5a741da90e4b08f1f0fe62cdb600699561cbd1b6d2",
+  "entities": {
+   "Engineer_A_Peer_Review_Objectivity_Duty": "Engineer A Peer Review Objectivity Duty",
+   "Engineer_A_Peer_Review_Confidentiality_Duty": "Engineer A Peer Review Confidentiality Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "Agency approval and legal compliance are conditions on bidding. The opinion does not assign A’s confidentiality or objectivity duties to the agency.",
+  "applied": false,
+  "prompt": 10929
+ },
+ "98": {
+  "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+  "quoted_text": "inviting all interested contractors",
+  "ontology_sha256": "aabf1e16b5c67e233fda958faf8f1edd0356a2bf37b5e17fd9098b97f5ea77b4",
+  "entities": {
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A can seek input at an open meeting or consider a consultant. Both alternatives leave A responsible for a fair process.",
+  "applied": false,
+  "prompt": 10686
+ },
+ "99": {
+  "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+  "quoted_text": "return the submittal to Firm B unopened",
+  "ontology_sha256": "1296097b74c91790b499fd99f59793722daeddbd632f266e133297afa7bbb8d0",
+  "entities": {
+   "Firm_B_Submittal_Deadline_Duty": "Firm B Submittal Deadline Duty",
+   "Engineer_A_Procurement_Rules_Adherence_Duty": "Engineer A Procurement Rules Adherence Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "Returning the late submission applies the deadline. Firm B does not take over A’s duty to enforce it.",
+  "applied": false,
+  "prompt": 10759
+ },
+ "100": {
+  "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+  "quoted_text": "as long as corrective action is taken",
+  "ontology_sha256": "b3583f66407d5570ee36c2926f7efc443cc754ab8523990be0e56a38750b1634",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Defect_Disclosure_Duty": "Engineer A Defect Disclosure Duty",
+   "Engineer_A_Corrective_Action_Follow-Through_Duty": "Engineer A Corrective Action Follow-Through Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "partial",
+  "reason": "The answer depends on prompt corrective action. The facts end before the agency’s response is known, so the opinion leaves future reporting conditional.",
+  "applied": false,
+  "prompt": 9975
+ },
+ "108": {
+  "source_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+  "quoted_text": "current availability of professional liability insurance",
+  "ontology_sha256": "699b6ec2605f2c7e36a9990247175766955937448742a8e03aba076a61e74756",
+  "entities": {
+   "Engineer_A_Responsibility_Acceptance_Duty": "Engineer A Responsibility Acceptance Duty",
+   "Engineer_A_Liability_Protection_Duty": "Engineer A Liability Protection Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "partial",
+  "reason": "The return of limited coverage matters when tailoring the clause. Market conditions changed. The opinion evaluates current terms and leaves the original agreement’s ethical status open.",
+  "applied": false,
+  "prompt": 9780
+ },
+ "109": {
+  "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+  "quoted_text": "arms storage rooms and arms storage racks",
+  "ontology_sha256": "07720cba8439ebdd2fbff38e0e102453b4471649b3ef822becb07b9848cd5889",
+  "entities": {
+   "Engineer_A_Competence_Duty": "Engineer A Competence Duty",
+   "Engineer_A_Competence_Practice_Duty": "Engineer A Competence Practice Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board rules out A’s certification. It identifies no existing obligation to certify that passed from A to a successor.",
+  "applied": false,
+  "prompt": 10073
+ },
+ "110": {
+  "source_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+  "quoted_text": "report his concerns to the contractor",
+  "ontology_sha256": "882f9c727f524dde20d5932ea974c9d9794cf7b483efd122c7b6c91875938434",
+  "entities": {
+   "Engineer_B_Footing_Competence_Duty": "Engineer B Footing Competence Duty",
+   "Engineer_A_Competence_Concern_Report": "Engineer A Competence Concern Report",
+   "Engineer_A_Peer_Confrontation_Duty": "Engineer A Peer Confrontation Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "B must refrain from work outside B’s competence. A must question that competence and report concerns. Those responsibilities belong to different people throughout.",
+  "applied": false,
+  "prompt": 9828
+ },
+ "111": {
+  "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+  "quoted_text": "seek an understanding",
+  "ontology_sha256": "822dc2b1f07ea118107b98a8a2623e031896ff807b8556205330815e4c8737e1",
+  "entities": {
+   "Engineer_A_Truthful_Reporting_Duty": "Engineer A Truthful Reporting Duty",
+   "Engineer_A_Findings_Inquiry_Duty": "Engineer A Findings Inquiry Duty",
+   "Engineer_A_Correction_Requirement_Duty": "Engineer A Correction Requirement Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The owners’ account gives A reason to investigate. A must seek correction if the report was misrepresented. Alerting an authority does not transfer that duty.",
+  "applied": false,
+  "prompt": 10662
+ }
+}
