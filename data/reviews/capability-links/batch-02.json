@@ -1,0 +1,766 @@
+{
+ "cases": {
+  "7": {
+   "opinion_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "finding": "A told W the report was a draft. The separate question of disclosing AI use depended on the contract. Identifying the draft does not meet that condition.",
+   "reviewed": 1,
+   "capabilities": {
+    "93333": {
+     "label": "Engineer A Draft Status Disclosure",
+     "previous": [
+      "Engineer A Draft Disclosure Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 37,
+   "sha256": "edbaa5832455c7893c94ba20adf67fa14aca9372668fdaf6b91460502f7cd9ba"
+  },
+  "8": {
+   "opinion_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "finding": "L assessed runoff, advised X and identified protective measures. The later assessment supported the warning and the decision to stop. The initial unquantified concern called for a different judgment.",
+   "reviewed": 7,
+   "capabilities": {
+    "95631": {
+     "label": "Engineer L Stormwater Design",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      95623
+     ],
+     "duties": [
+      95623
+     ]
+    },
+    "95632": {
+     "label": "Engineer L Risk Assessment",
+     "previous": [
+      "Safety Obligation",
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      95623,
+      95624
+     ],
+     "duties": [
+      95623,
+      95624
+     ]
+    },
+    "95633": {
+     "label": "Engineer L Risk Disclosure",
+     "previous": [
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      95624
+     ],
+     "duties": [
+      95624
+     ]
+    },
+    "95634": {
+     "label": "Engineer L Standards Assessment",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      95623
+     ],
+     "duties": [
+      95623
+     ]
+    },
+    "95635": {
+     "label": "Engineer L Protective Measures Advisory",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      95623
+     ],
+     "duties": [
+      95623
+     ]
+    },
+    "95654": {
+     "label": "Engineer L Work Refusal Judgment",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      95623
+     ],
+     "duties": [
+      95623
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 42,
+   "sha256": "dd3b8d5093aa4f7c6dc57d56b55f6e70d309250defaad75c820723fd6f1192e0"
+  },
+  "9": {
+   "opinion_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "finding": "T could distinguish a design alternative from an error. The Board found no error to acknowledge. Truthful testimony required factual answers, including relevant alternatives when asked.",
+   "reviewed": 3,
+   "capabilities": {
+    "96183": {
+     "label": "Engineer T Error Situation Recognition",
+     "previous": [
+      "Error Acknowledgment Obligation"
+     ],
+     "prior_links": [
+      96169
+     ],
+     "duties": [
+      96169
+     ]
+    },
+    "96185": {
+     "label": "Engineer T Factual Deposition Testimony",
+     "previous": [
+      "Objectivity Obligation"
+     ],
+     "prior_links": [],
+     "duties": [
+      96170,
+      96200
+     ]
+    },
+    "96186": {
+     "label": "Engineer T Code Applicability Assessment",
+     "previous": [
+      "Error Acknowledgment Obligation"
+     ],
+     "prior_links": [
+      96169
+     ],
+     "duties": [
+      96169
+     ]
+    }
+   },
+   "added": [
+    [
+     "96170",
+     "96185"
+    ],
+    [
+     "96200",
+     "96185"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 36,
+   "sha256": "d1602bf167b3190ef41af9f82f38027b05ec825e6645855d01e54bc7c7e15f69"
+  },
+  "10": {
+   "opinion_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "finding": "D’s City duties involved negotiations and project review. Disclosure and confidentiality continued to matter after leaving. The Board suggested voluntary abstention as one option for a difficult conflict.",
+   "reviewed": 8,
+   "capabilities": {
+    "93940": {
+     "label": "Engineer D Contract Negotiation",
+     "previous": [
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      93931
+     ],
+     "duties": [
+      93931
+     ]
+    },
+    "93941": {
+     "label": "Engineer D Project Issue Review",
+     "previous": [
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      93931
+     ],
+     "duties": [
+      93931
+     ]
+    },
+    "93942": {
+     "label": "Engineer D Transition Disclosure",
+     "previous": [
+      "Conflict of Interest Disclosure Obligation"
+     ],
+     "prior_links": [
+      93930
+     ],
+     "duties": [
+      93930
+     ]
+    },
+    "93943": {
+     "label": "Engineer D Conflict Recognition",
+     "previous": [
+      "Conflict of Interest Disclosure Obligation"
+     ],
+     "prior_links": [
+      93930
+     ],
+     "duties": [
+      93930
+     ]
+    },
+    "93966": {
+     "label": "Engineer D Confidentiality Judgment",
+     "previous": [
+      "Confidentiality Obligation"
+     ],
+     "prior_links": [
+      93959
+     ],
+     "duties": [
+      93959
+     ]
+    },
+    "93967": {
+     "label": "Engineer D Conflict Cure Disclosure",
+     "previous": [
+      "Conflict of Interest Disclosure Obligation"
+     ],
+     "prior_links": [
+      93930
+     ],
+     "duties": [
+      93930
+     ]
+    },
+    "93968": {
+     "label": "Engineer D Procurement Abstention Judgment",
+     "previous": [
+      "Procurement Compliance Obligation"
+     ],
+     "prior_links": [
+      93961
+     ],
+     "duties": []
+    },
+    "93969": {
+     "label": "Engineer D Objectivity Maintenance",
+     "previous": [
+      "Ethical Conduct Obligation"
+     ],
+     "prior_links": [
+      93960
+     ],
+     "duties": [
+      93960
+     ]
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "93961",
+     "93968"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [
+     [
+      "93961",
+      "Engineer D Procurement Compliance Duty",
+      [
+       "Engineer_D"
+      ]
+     ]
+    ],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "93968",
+      "Engineer D Procurement Abstention Judgment",
+      [
+       "Engineer_D"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 40,
+   "sha256": "187b4e6a76da499a78732f9d3a26b04c5bd5501e54a89cc5d6019c8154fac257"
+  },
+  "11": {
+   "opinion_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "finding": "R and BWJ first had to verify IBM’s analysis. R would acknowledge a confirmed error. The Board suggested that R convene the team. BWJ’s design capability bears on the corrective work.",
+   "reviewed": 7,
+   "capabilities": {
+    "117633": {
+     "label": "Engineer R Professional Accountability",
+     "previous": [
+      "Error Acknowledgment Obligation",
+      "Professional Accountability Obligation"
+     ],
+     "prior_links": [
+      117625,
+      117626
+     ],
+     "duties": [
+      117625,
+      117626
+     ]
+    },
+    "117634": {
+     "label": "Engineer R Analysis Verification",
+     "previous": [
+      "Error Acknowledgment Obligation"
+     ],
+     "prior_links": [],
+     "duties": [
+      117625
+     ]
+    },
+    "117635": {
+     "label": "Engineer R Team Convening",
+     "previous": [
+      "Corrective Design Obligation"
+     ],
+     "prior_links": [
+      117627
+     ],
+     "duties": []
+    },
+    "117636": {
+     "label": "Engineer R Normative Assessment",
+     "previous": [
+      "Error Acknowledgment Obligation",
+      "Professional Accountability Obligation"
+     ],
+     "prior_links": [
+      117625,
+      117626
+     ],
+     "duties": [
+      117625,
+      117626
+     ]
+    },
+    "117637": {
+     "label": "Firm BWJ Corrective Design",
+     "previous": [
+      "Corrective Design Obligation"
+     ],
+     "prior_links": [
+      117627
+     ],
+     "duties": [
+      117627
+     ]
+    }
+   },
+   "added": [
+    [
+     "117625",
+     "117634"
+    ]
+   ],
+   "removed": [
+    [
+     "117627",
+     "117635"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "117635",
+      "Engineer R Team Convening",
+      [
+       "Principal_Engineer_R"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "47f4d7c8cf0bca35c48141561b0c44a80da0999e7d1da2177089962bba4997ed"
+  },
+  "15": {
+   "opinion_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "finding": "B had to reject the secrecy condition and ensure that A knew of the review or had left the project. The Owner could give notice. The Board required no consent from A.",
+   "reviewed": 3,
+   "capabilities": {
+    "116870": {
+     "label": "Engineer B Work Refusal Judgment",
+     "previous": [
+      "Peer Review Cooperation Obligation"
+     ],
+     "prior_links": [
+      116863
+     ],
+     "duties": [
+      116863
+     ]
+    },
+    "116871": {
+     "label": "Engineer B Normative Framework Assessment",
+     "previous": [
+      "Peer Review Cooperation Obligation"
+     ],
+     "prior_links": [
+      116863
+     ],
+     "duties": [
+      116863
+     ]
+    },
+    "116872": {
+     "label": "Engineer B Disclosure",
+     "previous": [
+      "Peer Review Cooperation Obligation"
+     ],
+     "prior_links": [
+      116863
+     ],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "116863",
+     "116872"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "116872",
+      "Engineer B Disclosure",
+      [
+       "Engineer_B"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "0e160c550479ce94e19cc9b5d64ea8d5b217c06cde45c689ef270e629870693d"
+  },
+  "18": {
+   "opinion_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "finding": "B needed to assess the engineering risk and explain it to the commission and state agency. Clear notice could satisfy the professional duty. Further action as a citizen was optional.",
+   "reviewed": 7,
+   "capabilities": {
+    "116451": {
+     "label": "Engineer B Engineering Analysis",
+     "previous": [
+      "Public Safety Obligation"
+     ],
+     "prior_links": [],
+     "duties": [
+      116441
+     ]
+    },
+    "116452": {
+     "label": "Engineer B Risk Assessment",
+     "previous": [
+      "Public Safety Obligation",
+      "Disclosure Obligation"
+     ],
+     "prior_links": [
+      116442
+     ],
+     "duties": [
+      116441,
+      116442
+     ]
+    },
+    "116453": {
+     "label": "Engineer B Risk Disclosure",
+     "previous": [
+      "Disclosure Obligation"
+     ],
+     "prior_links": [
+      116442
+     ],
+     "duties": [
+      116442
+     ]
+    },
+    "116454": {
+     "label": "Engineer B Regulatory Reporting",
+     "previous": [
+      "Reporting Obligation"
+     ],
+     "prior_links": [
+      116443
+     ],
+     "duties": [
+      116443
+     ]
+    },
+    "116455": {
+     "label": "Engineer B Ethical Reasoning",
+     "previous": [
+      "Continued Pursuit Obligation"
+     ],
+     "prior_links": [],
+     "duties": []
+    },
+    "116466": {
+     "label": "Engineer B Report Clarity Assessment",
+     "previous": [
+      "Risk Communication Clarity Obligation"
+     ],
+     "prior_links": [
+      116463
+     ],
+     "duties": [
+      116463
+     ]
+    }
+   },
+   "added": [
+    [
+     "116441",
+     "116451"
+    ],
+    [
+     "116441",
+     "116452"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 21,
+   "sha256": "51e7a3a045139b54b0d0ca4dac3c0c830e6abd35ecbc641a93b9de390ff75718"
+  },
+  "22": {
+   "opinion_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+   "finding": "D could announce the availability of the drawings and direct requests to the formal channel. Including the drawings in later contracts required a change to the delivery process.",
+   "reviewed": 3,
+   "capabilities": {
+    "116081": {
+     "label": "Engineer D Process Initiation",
+     "previous": [
+      "Formal Document Inclusion Obligation"
+     ],
+     "prior_links": [
+      116076
+     ],
+     "duties": [
+      116076
+     ]
+    },
+    "116082": {
+     "label": "Engineer D Formal Channel Disclosure",
+     "previous": [
+      "Formal Information Sharing Obligation"
+     ],
+     "prior_links": [
+      116075
+     ],
+     "duties": [
+      116075
+     ]
+    },
+    "116083": {
+     "label": "Engineer D Employer Information Judgment",
+     "previous": [
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      116058
+     ],
+     "duties": [
+      116058
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "532acc3fbe86851c23a086b13dbbb49da9293fb84868125280d4219a3339f2bb"
+  },
+  "56": {
+   "opinion_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+   "finding": "A’s design and seal identify the work B reviewed. The license made A accountable under the Code. Neither design work nor sealing was a prerequisite for compliance or reporting B.",
+   "reviewed": 2,
+   "capabilities": {
+    "94923": {
+     "label": "Engineer A Engineering Design",
+     "previous": [
+      "Competence Obligation"
+     ],
+     "prior_links": [
+      94937
+     ],
+     "duties": []
+    },
+    "94924": {
+     "label": "Engineer A Sealing Authority",
+     "previous": [
+      "Licensure Compliance Obligation"
+     ],
+     "prior_links": [
+      94937
+     ],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "94937",
+     "94923"
+    ],
+    [
+     "94937",
+     "94924"
+    ]
+   ],
+   "retired_derivations": 2,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "94924",
+      "Engineer A Sealing Authority",
+      [
+       "Engineer_A"
+      ]
+     ],
+     [
+      "94923",
+      "Engineer A Engineering Design",
+      [
+       "Engineer_A"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 36,
+   "sha256": "c2ec5144954893cda83d0170468b6f0c3239696ebcac8932657ca9be6d2df736"
+  },
+  "59": {
+   "opinion_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+   "finding": "The retaining wall explains why A visited the property. A’s duty to advise the owner turned on the sprinkler risk. It did not depend on retaining wall design.",
+   "reviewed": 1,
+   "capabilities": {
+    "95064": {
+     "label": "Engineer A Engineering Design",
+     "previous": [
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      95058
+     ],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "95058",
+     "95064"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [
+     [
+      "95058",
+      "Engineer A Faithful Agent Duty",
+      [
+       "Engineer_A"
+      ]
+     ]
+    ],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "95064",
+      "Engineer A Engineering Design",
+      [
+       "Engineer_A"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 39,
+   "sha256": "3b661a8db5b69a3bd130510ce0163f4581c38e482dba14c55fb1266591e81a71"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 61,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "9",
+   "10",
+   "11",
+   "15",
+   "18",
+   "56",
+   "59"
+  ]
+ }
+}
