@@ -1,0 +1,155 @@
+{
+ "112": {
+  "source_sha256": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+  "quoted_text": "obligation to further report",
+  "ontology_sha256": "7837c41143df9d2ff4601487b0cd0998e8fa21e471620956c25729df46c2aab5",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Further_Reporting_Duty": "Engineer A Further Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board calls for further reporting by A. It does not establish a completed report to a particular agency or a handoff of responsibility.",
+  "applied": false,
+  "prompt": 10881
+ },
+ "116": {
+  "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+  "quoted_text": "procedure for accepting anonymous complaints",
+  "ontology_sha256": "091b2efa28668b6a11c2dbcde78a6dc4499bb69ccd50eefdecdcc5cda6075c01",
+  "entities": {
+   "Engineer_A_Misconduct_Reporting_Duty": "Engineer A Misconduct Reporting Duty",
+   "Engineer_A_Board_Cooperation_Duty": "Engineer A Board Cooperation Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A may file anonymously if the board accepts those complaints. The licensure board’s role in handling complaints differs from A’s role in reporting.",
+  "applied": false,
+  "prompt": 10242
+ },
+ "120": {
+  "source_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+  "quoted_text": "under his direction and control",
+  "ontology_sha256": "620e7c7ffccaec6561585303784a17381f91a0f54778141dfb40c75952ec30e5",
+  "entities": {
+   "Engineer_A_Sealing_Accountability_Duty": "Engineer A Sealing Accountability Duty",
+   "Engineer_B_Direction_and_Control_Duty": "Engineer B Direction and Control Duty",
+   "Engineer_B_Full_Responsibility_Duty": "Engineer B Full Responsibility Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A prepared the work personally. B supervised others throughout preparation. The two examples describe responsibility for sealing documents, with no change of bearer.",
+  "applied": false,
+  "prompt": 9630
+ },
+ "121": {
+  "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+  "quoted_text": "offer facilities design and construction services",
+  "ontology_sha256": "fce555b19978a73df90eac22b0e827d870d3a3e1d927c791d2e171f38ff2cacd",
+  "entities": {
+   "Engineer_A_Competence_Duty": "Engineer A Competence Duty",
+   "Engineer_A_Practice_Within_Competence_Duty": "Engineer A Practice Within Competence Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "Buying the CD-ROM does not qualify A for the work. The opinion establishes no assignment of the design services to another engineer.",
+  "applied": false,
+  "prompt": 8690
+ },
+ "125": {
+  "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+  "quoted_text": "take a public position",
+  "ontology_sha256": "bdb1c8a7d7ec856c604617c643a8fc00317976e94323bbc7513c70472acc2047",
+  "entities": {
+   "Engineer_B_Retaining_Party_Disclosure_Duty": "Engineer B Retaining Party Disclosure Duty",
+   "Engineer_B_Fact-Based_Comment_Duty": "Engineer B Fact-Based Comment Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "B may request endorsement and the chapter may take a public position. Permission for a group to speak carries no transfer of B’s duty of disclosure.",
+  "applied": false,
+  "prompt": 9073
+ },
+ "127": {
+  "source_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+  "quoted_text": "misleading statements about Engineer C",
+  "ontology_sha256": "80a2b1ede1b125c41044b257d0e8b3980991193c7fab8f3089bf812287d43213",
+  "entities": {
+   "Engineer_A_Truthful_Representation_Duty": "Engineer A Truthful Representation Duty",
+   "Engineer_A_Proper_Solicitation_Duty": "Engineer A Proper Solicitation Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "A can offer C a job. The objection concerns what A said to clients about C and Firm X. B learns of that conduct later, but A owed candor at the time.",
+  "applied": false,
+  "prompt": 10145
+ },
+ "128": {
+  "source_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+  "quoted_text": "Friend X shares the card",
+  "ontology_sha256": "d22d9e08839623694350070b9551c294e526cdc262bc14fc6bb986e27a27fec3",
+  "entities": {
+   "Engineer_A_Licensure_Compliance_Duty": "Engineer A Licensure Compliance Duty",
+   "Engineer_A_Marketing_Accuracy_Duty": "Engineer A Marketing Accuracy Duty",
+   "Engineer_A_Business_Card_Address_Duty": "Engineer A Business Card Address Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The four situations are alternatives. In the fourth, passing the card along and reporting A do not shift responsibility for what A represented.",
+  "applied": false,
+  "prompt": 10316
+ },
+ "130": {
+  "source_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+  "quoted_text": "A month after starting work",
+  "ontology_sha256": "f44451e517c23dde1bb0a8a0f30237e9368f37b2acf99ab5c1dae4a5d5af7a54",
+  "entities": {
+   "Engineer_Intern_A_Licensure_Attainment_Duty": "Engineer Intern A Licensure Attainment Duty",
+   "Engineer_Intern_A_Objectivity_Duty": "Engineer Intern A Objectivity Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "The month runs from hiring to disclosure. The facts do not establish a month of withholding the result. The Board distinguishes imprudence and harm to trust from an ethics violation.",
+  "applied": false,
+  "prompt": 11026
+ },
+ "132": {
+  "source_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+  "quoted_text": "continue to pursue a resolution",
+  "ontology_sha256": "85433fb3c6e893f574aab4bd97910b6dcec8da554a06becc8214b65f499288af",
+  "entities": {
+   "Engineer_A_Authority_Notification_Duty": "Engineer A Authority Notification Duty",
+   "Engineer_A_Continued_Pursuit_Duty": "Engineer A Continued Pursuit Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The phone call leaves A with further work. The Board expects continued contact with B and written notice to officials with jurisdiction.",
+  "applied": false,
+  "prompt": 11001
+ },
+ "133": {
+  "source_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+  "quoted_text": "also notify the new owner in writing",
+  "ontology_sha256": "987491619d526d6f888326c057c900f9ed238b815e9bd1c58390bacda3a6633c",
+  "entities": {
+   "Engineer_A_Danger_Reporting_Duty": "Engineer A Danger Reporting Duty",
+   "Engineer_A_Written_Notification_Duty": "Engineer A Written Notification Duty",
+   "Engineer_A_Owner_Notification_Duty": "Engineer A Owner Notification Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "partial",
+  "reason": "A fulfilled a reporting obligation by notifying the supervisor. A should still write to the owner. Neither recipient assumes A’s notification duty.",
+  "applied": false,
+  "prompt": 10415
+ }
+}
