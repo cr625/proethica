@@ -1,0 +1,669 @@
+{
+ "cases": {
+  "73": {
+   "opinion_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+   "finding": "A had to compare output and reliability, explain the risk to the grid and report the implications of omitting storage. The conversation with the utility supplied evidence. The Board did not prescribe that particular way of obtaining it. The welfare judgment applies to the reliability comparison as well as the safety duty.",
+   "reviewed": 8,
+   "capabilities": {
+    "115734": {
+     "label": "Engineer A Solar Feasibility Analysis",
+     "previous": [
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      115725
+     ],
+     "duties": [
+      115725
+     ]
+    },
+    "115735": {
+     "label": "Engineer A Blackout Risk Assessment",
+     "previous": [
+      "Safety Obligation",
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      115726,
+      115727
+     ],
+     "duties": [
+      115726,
+      115727,
+      115747
+     ]
+    },
+    "115736": {
+     "label": "Engineer A Report Disclosure",
+     "previous": [
+      "Proactive Risk Disclosure Obligation",
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      115725,
+      115726
+     ],
+     "duties": [
+      115725,
+      115726,
+      115747
+     ]
+    },
+    "115737": {
+     "label": "Engineer A Utility Consultation",
+     "previous": [
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      115726
+     ],
+     "duties": []
+    },
+    "115749": {
+     "label": "Engineer A Ethical Reasoning",
+     "previous": [
+      "Safety Obligation",
+      "Complete Reporting Obligation"
+     ],
+     "prior_links": [
+      115726,
+      115727
+     ],
+     "duties": [
+      115727,
+      115747
+     ]
+    }
+   },
+   "added": [
+    [
+     "115747",
+     "115735"
+    ],
+    [
+     "115747",
+     "115736"
+    ],
+    [
+     "115747",
+     "115749"
+    ]
+   ],
+   "removed": [
+    [
+     "115726",
+     "115737"
+    ],
+    [
+     "115726",
+     "115749"
+    ]
+   ],
+   "retired_derivations": 2,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "115737",
+      "Engineer A Utility Consultation",
+      [
+       "Engineer_A"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 25,
+   "sha256": "51262e7302f897906af26d09cd3d328625a46c20acf70baacf291e753ceb24fc"
+  },
+  "75": {
+   "opinion_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+   "finding": "A recognized the conflict between supporting his earlier work and participating for the State. That recognition bears on staying out of this water rights case. Assignment of other work rests with the State.",
+   "reviewed": 1,
+   "capabilities": {
+    "112630": {
+     "label": "Engineer A Conflict Recognition",
+     "previous": [
+      "Conflict of Interest Avoidance Obligation"
+     ],
+     "prior_links": [
+      112619
+     ],
+     "duties": [
+      112619
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "ffa913300c4940ebdd8a9889a21843f014a9c44e45f92af77628c16589bccfe7"
+  },
+  "76": {
+   "opinion_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+   "finding": "B would have to decide how to pursue the danger if the commission persisted after formal notice. The Board left the means open and preserved each engineer’s independent responsibility.",
+   "reviewed": 1,
+   "capabilities": {
+    "115366": {
+     "label": "Engineer B Further Pursuit",
+     "previous": [
+      "Continued Pursuit Obligation"
+     ],
+     "prior_links": [
+      118620
+     ],
+     "duties": [
+      118620
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "115366",
+      118620
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "928ee267b9d9d08f6dde4e0452dc46fd2914ff9197c050b60bb82c28ff6513f8"
+  },
+  "86": {
+   "opinion_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+   "finding": "A first had to explain the violation to the client and follow up on a promise to correct it. Disclosing the violation to authorities would require A to distinguish the observed fill from a confidential disclosure and judge whether the client had acted. The opinion gives no outcome.",
+   "reviewed": 4,
+   "capabilities": {
+    "110277": {
+     "label": "Engineer A Violation Disclosure",
+     "previous": [
+      "Client Violation Notification Obligation",
+      "Reporting Obligation"
+     ],
+     "prior_links": [
+      110267
+     ],
+     "duties": [
+      110267,
+      110270
+     ]
+    },
+    "110278": {
+     "label": "Engineer A Remediation Monitoring",
+     "previous": [
+      "Corrective Action Monitoring Obligation"
+     ],
+     "prior_links": [
+      110268
+     ],
+     "duties": [
+      110268
+     ]
+    },
+    "110280": {
+     "label": "Engineer A Ethical Balancing",
+     "previous": [
+      "Reporting Obligation"
+     ],
+     "prior_links": [],
+     "duties": [
+      110270
+     ]
+    }
+   },
+   "added": [
+    [
+     "110270",
+     "110277"
+    ],
+    [
+     "110270",
+     "110280"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "110277",
+      110267
+     ],
+     [
+      "110277",
+      110270
+     ],
+     [
+      "110278",
+      110268
+     ],
+     [
+      "110280",
+      110270
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 19,
+   "sha256": "7aaec1b596f7bd5e9a81bde3853ba565b2a2c2688413d89857e0a7da1c45943d"
+  },
+  "87": {
+   "opinion_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+   "finding": "Weighing the coastal danger against cost informs the safety judgment. A should explain that danger to the developer and judge whether refusal persists before withdrawing. No withdrawal is reported.",
+   "reviewed": 3,
+   "capabilities": {
+    "114407": {
+     "label": "Engineer A Ethical Reasoning",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      114379
+     ],
+     "duties": [
+      114379
+     ]
+    },
+    "114408": {
+     "label": "Engineer A Risk Persuasion",
+     "previous": [
+      "Client Risk Persuasion Obligation"
+     ],
+     "prior_links": [
+      114399
+     ],
+     "duties": [
+      114399
+     ]
+    },
+    "114409": {
+     "label": "Engineer A Withdrawal Judgment",
+     "previous": [
+      "Safety Withdrawal Obligation"
+     ],
+     "prior_links": [
+      114400
+     ],
+     "duties": [
+      114400
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "114407",
+      114379
+     ],
+     [
+      "114408",
+      114399
+     ],
+     [
+      "114409",
+      114400
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "48cccf54d723187847d8c8d007c1bb9ba39a17b54c1ba7d865163c4d9a4d2990"
+  },
+  "88": {
+   "opinion_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+   "finding": "The design assignment specifies the local storm standard. A’s safety judgment also requires assessing possible harm to upstream homes and explaining it to B. Reporting remains subject to the Board’s stated conditions, including reasonable certainty of harm.",
+   "reviewed": 6,
+   "capabilities": {
+    "115536": {
+     "label": "Engineer A Engineering Design",
+     "previous": [
+      "Design Standard Compliance Obligation",
+      "Public Safety Obligation"
+     ],
+     "prior_links": [
+      115527,
+      115528
+     ],
+     "duties": [
+      115528
+     ]
+    },
+    "115537": {
+     "label": "Engineer A Risk Assessment",
+     "previous": [
+      "Public Safety Obligation",
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      115527,
+      115551
+     ],
+     "duties": [
+      115527,
+      115551
+     ]
+    },
+    "115538": {
+     "label": "Engineer A Risk Disclosure",
+     "previous": [
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      115551,
+      115552
+     ],
+     "duties": [
+      115551,
+      115552
+     ]
+    },
+    "115540": {
+     "label": "Engineer A Professional Judgment",
+     "previous": [
+      "Public Safety Obligation"
+     ],
+     "prior_links": [
+      115527
+     ],
+     "duties": [
+      115527
+     ]
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "115527",
+     "115536"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "115538",
+      115551
+     ],
+     [
+      "115538",
+      115552
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 22,
+   "sha256": "1fdb063d5e2e48d01dded0d9f4ae71db4588dfafcd407c10805c431bbd1566d7"
+  },
+  "99": {
+   "opinion_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+   "finding": "A had to compare the stamp with the specified place and time of delivery. Firm B bore the separate obligation to deliver the submission on time.",
+   "reviewed": 1,
+   "capabilities": {
+    "113419": {
+     "label": "Engineer A Procurement Rules Application",
+     "previous": [
+      "Procurement Rules Adherence Obligation"
+     ],
+     "prior_links": [
+      113411
+     ],
+     "duties": [
+      113411
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "113419",
+      113411
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 21,
+   "sha256": "ba024275f070e6d062b2dbbb54f7e0e85801317f165dfb377a545786f6c19fab"
+  },
+  "100": {
+   "opinion_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+   "finding": "The pavement inspection explains how A noticed the wall. Loyalty to VWX required judgment about disclosure, independent of the ability to inspect pavement. Recognition, assessment and disclosure concern a possible defect. The Board approved oral notice and field notes without determining causation.",
+   "reviewed": 5,
+   "capabilities": {
+    "108118": {
+     "label": "Engineer A Bridge Inspection",
+     "previous": [
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      108113
+     ],
+     "duties": []
+    },
+    "108119": {
+     "label": "Engineer A Defect Recognition",
+     "previous": [
+      "Public Safety Obligation",
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      108111,
+      108112,
+      108134
+     ],
+     "duties": [
+      108111,
+      108112,
+      108134
+     ]
+    },
+    "108120": {
+     "label": "Engineer A Failure Risk Judgment",
+     "previous": [
+      "Public Safety Obligation"
+     ],
+     "prior_links": [
+      108111
+     ],
+     "duties": [
+      108111
+     ]
+    },
+    "108121": {
+     "label": "Engineer A Defect Disclosure",
+     "previous": [
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      108112,
+      108134
+     ],
+     "duties": [
+      108112,
+      108134
+     ]
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "108113",
+     "108118"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [
+     [
+      "108118",
+      "Engineer A Bridge Inspection",
+      [
+       "Engineer_A"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 24,
+   "sha256": "e3b5b590db918ba6df920087805d07c98df72ce23294bf9ff05da5e5a292e160"
+  },
+  "104": {
+   "opinion_sha256": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+   "finding": "The four activities are typical municipal engineering duties in the facts. Their scope depends on the local ordinance. The principal’s qualification to provide complete consulting services is a separate matter.",
+   "reviewed": 4,
+   "capabilities": {
+    "102045": {
+     "label": "Municipal Engineer Advisory Competence",
+     "previous": [
+      "Municipal Engineer Duty Performance Obligation"
+     ],
+     "prior_links": [
+      102040
+     ],
+     "duties": [
+      102040
+     ]
+    },
+    "102046": {
+     "label": "Municipal Engineer Plan Review Competence",
+     "previous": [
+      "Municipal Engineer Duty Performance Obligation"
+     ],
+     "prior_links": [
+      102040
+     ],
+     "duties": [
+      102040
+     ]
+    },
+    "102047": {
+     "label": "Municipal Engineer Cost Estimation Competence",
+     "previous": [
+      "Municipal Engineer Duty Performance Obligation"
+     ],
+     "prior_links": [
+      102040
+     ],
+     "duties": [
+      102040
+     ]
+    },
+    "102048": {
+     "label": "Municipal Engineer Citizen Complaint Handling",
+     "previous": [
+      "Municipal Engineer Duty Performance Obligation"
+     ],
+     "prior_links": [
+      102040
+     ],
+     "duties": [
+      102040
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 22,
+   "sha256": "5f00e3e0f1e2c20016278a599844ec4d180d2104f8953d0ba9e7050565da8f96"
+  },
+  "108": {
+   "opinion_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "finding": "A had to consider available protection for each project and accept reasonable responsibility for specialized work. The opinion describes limited coverage at a premium and gives no evidence of a purchase.",
+   "reviewed": 2,
+   "capabilities": {
+    "106793": {
+     "label": "Engineer A Liability Protection Procurement",
+     "previous": [
+      "Professional Liability Protection Obligation"
+     ],
+     "prior_links": [
+      106785
+     ],
+     "duties": [
+      106785
+     ]
+    },
+    "106794": {
+     "label": "Engineer A Professional Expertise",
+     "previous": [
+      "Responsibility Acceptance Obligation"
+     ],
+     "prior_links": [
+      106784
+     ],
+     "duties": [
+      106784
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 18,
+   "sha256": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 52,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "73",
+   "86",
+   "88",
+   "100"
+  ]
+ }
+}
