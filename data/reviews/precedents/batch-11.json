@@ -1,0 +1,599 @@
+{
+  "batch": 11,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 174,
+      "ber": "90-4",
+      "source": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+      "finding": "The earlier brochure featured a key employee. The Board saw an apparent oversight here and still urged prompt correction of false impressions.",
+      "citations": [
+        {
+          "id": 105471,
+          "resource": 105419,
+          "number": "83-1",
+          "link": 171,
+          "treatment": "distinguishing",
+          "lines": [
+            37,
+            41,
+            43,
+            45
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "25901e9ebcada3a2d3ad783d5ef39227bb4ab2857c0959fa15c34320978ccf73",
+          "passages": "37a-b 41b-f 43a-c 45b"
+        }
+      ],
+      "related": [],
+      "ontology": "f700ad6fadf4f38191551871adeada6a50261bfc3b1b6858ceb355987f29aab0",
+      "verified": {
+        "case": 174,
+        "cards": 1,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            47,
+            72
+          ],
+          "full": [
+            58,
+            106
+          ]
+        }
+      }
+    },
+    {
+      "case": 175,
+      "ber": "92-4",
+      "source": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+      "finding": "The Board called for refusal of the permit and continued involvement. It distinguished concerns over spending and found that officials already investigating needed no additional notice.",
+      "citations": [
+        {
+          "id": 106149,
+          "resource": 106069,
+          "number": "65-12",
+          "link": 160,
+          "treatment": "supporting",
+          "lines": [
+            55,
+            63
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "179c5b4d8583590763a3d5f972d98978a1c2191ae4cf44da40a2ea7287d9cb3d",
+          "passages": "55b-d 63a",
+          "principleEstablished": "The earlier engineers refused unsafe work. Here the Board called on A to remain involved and refuse to issue the permit."
+        },
+        {
+          "id": 106150,
+          "resource": 106070,
+          "number": "82-5",
+          "link": 157,
+          "treatment": "distinguishing",
+          "lines": [
+            57,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e2991fb0b5c8c1146e70eb5ee63fde7b3ef3c2e95d08ec6f14a25bed16eba729",
+          "passages": "57a-b 61a-b"
+        },
+        {
+          "id": 106151,
+          "resource": 106071,
+          "number": "88-6",
+          "link": 92,
+          "treatment": "analogizing",
+          "lines": [
+            59,
+            61
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "6d3cab184a8a5448a4d9c3b46e8f816b2c1390d40345818cb03048225156dd39",
+          "passages": "59c-d 61a-e",
+          "principleEstablished": "Both cases involved public safety. In 88-6 local officials disregarded the problem. Here the Board understood that authorities had already begun investigating, so it required no further notice."
+        }
+      ],
+      "related": [],
+      "ontology": "e65b3bdb79f12caf9bfb28d84d1d6a47b89f5426eb028185cb979959695e8f67",
+      "verified": {
+        "case": 175,
+        "cards": 3,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            85,
+            176
+          ],
+          "full": [
+            96,
+            236
+          ]
+        }
+      }
+    },
+    {
+      "case": 176,
+      "ber": "93-4",
+      "source": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+      "finding": "The Board applied the research opinion’s principle of objectivity to contract interpretation. It conditioned its ruling on the engineer’s considered findings.",
+      "citations": [
+        {
+          "id": 106681,
+          "resource": 106610,
+          "number": "85-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            47,
+            53
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "bf5131feb5e377db6fcfba70ec5f03d8ea2755716ef2117bc0c75f0517f50b4a",
+          "passages": "47a-b 47h-l 53a"
+        }
+      ],
+      "related": [],
+      "ontology": "80ddb1765c3ce4d2a4e6212b3d4291676565c685bcacfd53b12ef948874fb1ac",
+      "verified": {
+        "case": 176,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            61,
+            147
+          ],
+          "full": [
+            72,
+            192
+          ]
+        }
+      }
+    },
+    {
+      "case": 177,
+      "ber": "94-5",
+      "source": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+      "finding": "The Board acknowledged tension between 62-7 and 74-2. It examined who decided or influenced approval and objected to developer-funded review of the firm’s own work.",
+      "citations": [
+        {
+          "id": 106971,
+          "resource": 106900,
+          "number": "62-7",
+          "link": null,
+          "treatment": "analogizing",
+          "lines": [
+            31,
+            33,
+            45
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a51dcabe4ae805ff49231b27078f3f14fbd79a09714b426ddcd602622bd7cada",
+          "passages": "31b-d 33a-d 45c"
+        },
+        {
+          "id": 106972,
+          "resource": 106901,
+          "number": "74-2",
+          "link": 104,
+          "treatment": "distinguishing",
+          "lines": [
+            35,
+            45
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "f641fdadb22891ca57bcc52aec79fb58e9fdd4d35b5844e0e7145d8c595d986a",
+          "passages": "35a-e 45c-e",
+          "principleEstablished": "The Board acknowledged difficulty reconciling 74-2 with 62-7. Here developers paid the firm to review its own drawings for the city."
+        },
+        {
+          "id": 106973,
+          "resource": 106902,
+          "number": "82-4",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            37,
+            39,
+            43,
+            45
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "25b7021a29da4c34374c3c4a1af2569fe201a30e3118d0cb0ad79573e58cf2b9",
+          "passages": "37a-b 39d-f 43a 45c"
+        },
+        {
+          "id": 106974,
+          "resource": 106903,
+          "number": "75-7",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            41,
+            45
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7f97691c01681de8ab11560e529da10aeb9e021d20464841796a9e4f078345e6",
+          "passages": "41a-c 45c"
+        },
+        {
+          "id": 106975,
+          "resource": 106904,
+          "number": "67-12",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            43,
+            45
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e07afdcdcc09eee43c5b746297954bef4bdac480b416ed988b98775a8ee78463",
+          "passages": "43b-c 45c-d"
+        }
+      ],
+      "related": [],
+      "ontology": "83f5c27bf5b1aca4fa5248043ad1b76d8d9ba35e870e0221d7460101a27fa33d",
+      "verified": {
+        "case": 177,
+        "cards": 5,
+        "excerpts": 13,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            75,
+            112
+          ],
+          "full": [
+            86,
+            164
+          ]
+        }
+      }
+    },
+    {
+      "case": 178,
+      "ber": "97-2",
+      "source": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+      "finding": "The city approached the engineers. The Board distinguished disclosure from consent and considered A’s delay as one fact. It imposed no general one-year rule.",
+      "citations": [
+        {
+          "id": 107819,
+          "resource": 118387,
+          "number": "86-5",
+          "link": null,
+          "treatment": "analogizing",
+          "lines": [
+            53,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0e438cec5a1aad79dabfffebcd6ae00e1a5f52bcd45ad92adfcf78ce367f1d13",
+          "passages": "53f-h 61a-d"
+        },
+        {
+          "id": 107820,
+          "resource": 118385,
+          "number": "77-11",
+          "link": 168,
+          "treatment": "distinguishing",
+          "lines": [
+            55,
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "45416be69d619c6d05f7159123ec539d29b295f4d3954770dadd853e17c9f953",
+          "passages": "55a-c 57g-i"
+        },
+        {
+          "id": 107821,
+          "resource": 118386,
+          "number": "79-10",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            55
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a17de05b824506df7c35709dfee1a9f4922f76dfab9768109fc8a389bc80a66d",
+          "passages": "55a 55d-e"
+        }
+      ],
+      "related": [],
+      "ontology": "3363f019d165520e7372629b3252f3c63f1b6a84c40267679e2b7ac7f91263e8",
+      "verified": {
+        "case": 178,
+        "cards": 3,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            80,
+            148
+          ],
+          "full": [
+            91,
+            207
+          ]
+        }
+      }
+    },
+    {
+      "case": 179,
+      "ber": "98-4",
+      "source": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+      "finding": "The three citations are collective background. The Board found no conflict in these separate engagements. It gave no individual comparisons in that passage.",
+      "citations": [
+        {
+          "id": 108495,
+          "resource": 118390,
+          "number": "92-5",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            25
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7709db7c1a1e8fb4c71838a88d308b9e8e57b3187ceec9e7484864f5d8658751",
+          "passages": "25b-c"
+        },
+        {
+          "id": 108496,
+          "resource": 118389,
+          "number": "82-6",
+          "link": 170,
+          "treatment": null,
+          "lines": [
+            25,
+            33
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "223c6767cd12f94e30b4d96c7ccbeedd7cf648665ccff69313a71d7b7f0782ae",
+          "passages": "25b-c 33d",
+          "principleEstablished": "In 82-6 both engagements involved the same dam. The assignments here involved unrelated matters."
+        },
+        {
+          "id": 108497,
+          "resource": 118388,
+          "number": "76-3",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            25
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b2a6c09a756804c27f616d027bc31e001accc00a6cc40421fb81c3fd44a401a4",
+          "passages": "25b-c"
+        }
+      ],
+      "related": [],
+      "ontology": "327fbae4a1bd2895eb9c78b31cd5546590d1e685233a6cc3e15c4f471cb5e78a",
+      "verified": {
+        "case": 179,
+        "cards": 3,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            60,
+            95
+          ],
+          "full": [
+            71,
+            136
+          ]
+        }
+      }
+    },
+    {
+      "case": 181,
+      "ber": "96-8",
+      "source": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+      "finding": "The conflict with confidentiality is the point of comparison. This opinion requires discussion with B first and notice of the need to inform authorities if the matter remains unresolved.",
+      "citations": [
+        {
+          "id": 107646,
+          "resource": 107573,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "analogizing",
+          "lines": [
+            35,
+            45
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "6171ea8a0b5ca4594e2b704b797ddf907a36db5294bce244621da08861b5c0bd",
+          "passages": "35c-e 45a-b",
+          "principleEstablished": "In 76-4 a hearing triggered the duty to report. Here the reviewer should first discuss the danger with B and seek prompt resolution."
+        }
+      ],
+      "related": [],
+      "ontology": "2543d8c5d129a046885211b61271fa0a91369c836855369c4b1d1d48fa6e7bd0",
+      "verified": {
+        "case": 181,
+        "cards": 1,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            67,
+            135
+          ],
+          "full": [
+            78,
+            185
+          ]
+        }
+      }
+    },
+    {
+      "case": 184,
+      "ber": "25-1",
+      "source": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+      "finding": "The first three comparisons concern employment, competence and testing. Case 06-8 supplies the conscience principle. Case 22-10 illustrates both refusal and constructive participation.",
+      "citations": [
+        {
+          "id": 118529,
+          "resource": 118419,
+          "number": "82-5",
+          "link": 157,
+          "treatment": "analogizing",
+          "lines": [
+            21,
+            27
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "2d2b22aa65d60a7c135d1e080cf5222f4db3e3af20c28a1b588d918e024c0d3f",
+          "passages": "21a 21c-d 27a-c",
+          "principleEstablished": "The parallel is employment by a private defense contractor. The earlier engineer raised concerns about a subcontractor’s performance. Z questioned the purpose of the work."
+        },
+        {
+          "id": 118530,
+          "resource": 118420,
+          "number": "98-8",
+          "link": 109,
+          "treatment": "distinguishing",
+          "lines": [
+            23,
+            27
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "3767ffb7a7dd98aeb77be219b81e0166af7d4d4489f095566ff4e6d0ab93bc4e",
+          "passages": "23a-c 27a-c",
+          "principleEstablished": "The Board found that the engineer could not ethically certify the facilities as requested. Z’s concern was the intended use of the equipment."
+        },
+        {
+          "id": 118531,
+          "resource": 118421,
+          "number": "09-4",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            25,
+            27
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ee61ff462a8cf2e3fe21c6d9f2f57604c7032ad9c3b61f4459de3f5fe2ffb698",
+          "passages": "25a-d 27a-c"
+        },
+        {
+          "id": 118532,
+          "resource": 118422,
+          "number": "06-8",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            29,
+            43
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8f39fdfd50af82cedb00c3494f61ba64060deadb57afb0604b5dd0248802d477",
+          "passages": "29a 29g-h 43c-e"
+        },
+        {
+          "id": 118533,
+          "resource": 118423,
+          "number": "22-10",
+          "link": 13,
+          "treatment": "analogizing",
+          "lines": [
+            39,
+            41,
+            43
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "bea1ad2e7efec1e216367b3b17f6ae7fc8b3f8f5eca0420e54f455e49ce02a5e",
+          "passages": "39a-c 41a-d 43f",
+          "citationContext": "In Case 22-10 the Board found Wasser’s refusal of an irrigation assignment permissible on grounds of conviction, though extreme. It recommended offering sustainable alternatives. The Board considered how continued participation might likewise help Z save lives.",
+          "principleEstablished": "Z could decline work on grounds of conscience. The Board also saw a possible way for Z to protect lives by continuing with the project."
+        }
+      ],
+      "related": [],
+      "ontology": "19bcefb2492ed39a65a4481dd936aa15ad063dbb7342a227b333bf17f7426af4",
+      "verified": {
+        "case": 184,
+        "cards": 5,
+        "excerpts": 13,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            108,
+            189
+          ],
+          "full": [
+            119,
+            269
+          ]
+        }
+      }
+    }
+  ]
+}
