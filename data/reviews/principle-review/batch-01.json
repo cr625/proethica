@@ -1,0 +1,884 @@
+{
+ "cases": {
+  "4": {
+   "finding": "K developed a sustainable alternative and disclosed both designs and the risk to the underserved community. The City directed the meetings. The contract accounts for K continuing with the approved design even though the risk remained.",
+   "actions": {
+    "Project_Engagement_Acceptance": {
+     "action": "92774",
+     "reasoning": "98295",
+     "from": [],
+     "to": []
+    },
+    "Design_Alternatives_Development": {
+     "action": "92775",
+     "reasoning": "98296",
+     "from": [
+      "Sustainability_in_Flood_Control_Design"
+     ],
+     "to": [
+      "Sustainability_in_Flood_Control_Design"
+     ]
+    },
+    "Stakeholder_Meeting_Facilitation": {
+     "action": "92776",
+     "reasoning": "98297",
+     "from": [
+      "Dignity_and_Fairness_to_Underserved_Community"
+     ],
+     "to": []
+    },
+    "Full_Information_Disclosure": {
+     "action": "92777",
+     "reasoning": "98294",
+     "from": [
+      "Dignity_and_Fairness_to_Underserved_Community"
+     ],
+     "to": [
+      "Complete_Disclosure_of_Design_Alternatives",
+      "Public_Welfare_of_Underserved_Community",
+      "Objective_Truthful_Reporting_on_Design",
+      "Dignity_and_Fairness_to_Underserved_Community"
+     ]
+    },
+    "Implementation_Continuation": {
+     "action": "92779",
+     "reasoning": "98298",
+     "from": [],
+     "to": [
+      "Faithful_Agent_Loyalty_to_City"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_92777",
+     "guidedByPrinciple",
+     "principles_92723"
+    ],
+    [
+     "temporal_dynamics_enhanced_92777",
+     "guidedByPrinciple",
+     "principles_92751"
+    ],
+    [
+     "temporal_dynamics_enhanced_92777",
+     "guidedByPrinciple",
+     "principles_92724"
+    ],
+    [
+     "temporal_dynamics_enhanced_92779",
+     "guidedByPrinciple",
+     "principles_92750"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_92776",
+     "guidedByPrinciple",
+     "principles_92753"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Stakeholder_Meeting_Facilitation_guidedByPrinciple_Dignity_and_Fairness_to_Underserved_Community"
+   ],
+   "source": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "effects": {
+    "full": [
+     118,
+     310
+    ],
+    "board": [
+     107,
+     227
+    ]
+   },
+   "version": 40,
+   "sha256": "c29e205067b54504c22d077d3cdc54054359e0f7876a4809ddb3ae19adb0cbce"
+  },
+  "5": {
+   "finding": "M first questioned access to the meetings. The recommended conference concerns the accuracy of the report and the responsibility of DBA’s supervising engineers. M should raise the discrepancies with the City if they persist. The Board left the licensing report open. Its argument for applying the Code to DBA concerns a different issue.",
+   "actions": {
+    "Concern_Expression": {
+     "action": "96002",
+     "reasoning": "98389",
+     "from": [
+      "Public_Welfare_Applying_Code_to_DBA"
+     ],
+     "to": [
+      "Professional_Dignity_in_Community_P_Outreach"
+     ]
+    },
+    "Ethics_Conference_With_Firm": {
+     "action": "96005",
+     "reasoning": "98395",
+     "from": [
+      "Firm_Principals_Accountability_for_Ethical_Practice",
+      "Public_Welfare_Applying_Code_to_DBA"
+     ],
+     "to": [
+      "Objectivity_in_DBA_Report",
+      "Firm_Principals_Accountability_for_Ethical_Practice"
+     ]
+    },
+    "Escalation_to_Client": {
+     "action": "96006",
+     "reasoning": "98390",
+     "from": [
+      "Public_Welfare_Applying_Code_to_DBA"
+     ],
+     "to": [
+      "Objectivity_in_DBA_Report"
+     ]
+    },
+    "Licensure_Board_Reporting_Decision": {
+     "action": "96007",
+     "reasoning": "98396",
+     "from": [
+      "Public_Welfare_Applying_Code_to_DBA"
+     ],
+     "to": []
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_96002",
+     "guidedByPrinciple",
+     "principles_95961"
+    ],
+    [
+     "temporal_dynamics_enhanced_96005",
+     "guidedByPrinciple",
+     "principles_95979"
+    ],
+    [
+     "temporal_dynamics_enhanced_96006",
+     "guidedByPrinciple",
+     "principles_95979"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_96002",
+     "guidedByPrinciple",
+     "principles_95980"
+    ],
+    [
+     "temporal_dynamics_enhanced_96005",
+     "guidedByPrinciple",
+     "principles_95980"
+    ],
+    [
+     "temporal_dynamics_enhanced_96006",
+     "guidedByPrinciple",
+     "principles_95980"
+    ],
+    [
+     "temporal_dynamics_enhanced_96007",
+     "guidedByPrinciple",
+     "principles_95980"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Concern_Expression_guidedByPrinciple_Public_Welfare_Applying_Code_to_DBA",
+    "normative_edge_provenance_Ethics_Conference_With_Firm_guidedByPrinciple_Public_Welfare_Applying_Code_to_DBA",
+    "normative_edge_provenance_Escalation_to_Client_guidedByPrinciple_Public_Welfare_Applying_Code_to_DBA",
+    "normative_edge_provenance_Licensure_Board_Reporting_Decision_guidedByPrinciple_Public_Welfare_Applying_Code_to_DBA"
+   ],
+   "source": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+   "effects": {
+    "full": [
+     125,
+     300
+    ],
+    "board": [
+     114,
+     217
+    ]
+   },
+   "version": 34,
+   "sha256": "89e9319f46a2aa013064cee00d4134e21b8227eda8f846d7664f303eae96fa59"
+  },
+  "6": {
+   "finding": "The RFQs covered the original Firm X award and the first three Firm Z awards. B reported a suspected breach of the procurement laws. A served City D by investigating the awards and recommending compliance. The Board distinguished the last two awards to Z.",
+   "actions": {
+    "Compliant_RFQ_Contract_Award": {
+     "action": "93144",
+     "reasoning": "98492",
+     "from": [
+      "Integrity_in_Procurement_Conduct",
+      "QBS_Compliance_in_City_D_Contracting"
+     ],
+     "to": [
+      "QBS_Compliance_in_City_D_Contracting"
+     ]
+    },
+    "Compliant_Contract_Awards": {
+     "action": "93145",
+     "reasoning": "98493",
+     "from": [
+      "Integrity_in_Procurement_Conduct",
+      "QBS_Compliance_in_City_D_Contracting"
+     ],
+     "to": [
+      "QBS_Compliance_in_City_D_Contracting"
+     ]
+    },
+    "Violation_Reporting": {
+     "action": "93147",
+     "reasoning": "98495",
+     "from": [
+      "Integrity_in_Procurement_Conduct",
+      "QBS_Compliance_in_City_D_Contracting"
+     ],
+     "to": [
+      "Registration_Law_Compliance_in_City_D_Procurement"
+     ]
+    },
+    "Compliance_Investigation": {
+     "action": "93148",
+     "reasoning": "98496",
+     "from": [
+      "Integrity_in_Procurement_Conduct",
+      "QBS_Compliance_in_City_D_Contracting"
+     ],
+     "to": [
+      "Loyalty_as_Faithful_Agent_to_City_D",
+      "QBS_Compliance_in_City_D_Contracting"
+     ]
+    },
+    "Findings_Reporting": {
+     "action": "93149",
+     "reasoning": "98497",
+     "from": [
+      "Integrity_in_Procurement_Conduct",
+      "QBS_Compliance_in_City_D_Contracting"
+     ],
+     "to": [
+      "Loyalty_as_Faithful_Agent_to_City_D",
+      "QBS_Compliance_in_City_D_Contracting"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_93147",
+     "guidedByPrinciple",
+     "principles_93129"
+    ],
+    [
+     "temporal_dynamics_enhanced_93148",
+     "guidedByPrinciple",
+     "principles_93130"
+    ],
+    [
+     "temporal_dynamics_enhanced_93149",
+     "guidedByPrinciple",
+     "principles_93130"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_93144",
+     "guidedByPrinciple",
+     "principles_93131"
+    ],
+    [
+     "temporal_dynamics_enhanced_93145",
+     "guidedByPrinciple",
+     "principles_93131"
+    ],
+    [
+     "temporal_dynamics_enhanced_93147",
+     "guidedByPrinciple",
+     "principles_93131"
+    ],
+    [
+     "temporal_dynamics_enhanced_93147",
+     "guidedByPrinciple",
+     "principles_93114"
+    ],
+    [
+     "temporal_dynamics_enhanced_93148",
+     "guidedByPrinciple",
+     "principles_93131"
+    ],
+    [
+     "temporal_dynamics_enhanced_93149",
+     "guidedByPrinciple",
+     "principles_93131"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Compliant_RFQ_Contract_Award_guidedByPrinciple_Integrity_in_Procurement_Conduct",
+    "normative_edge_provenance_Compliant_Contract_Awards_guidedByPrinciple_Integrity_in_Procurement_Conduct",
+    "normative_edge_provenance_Violation_Reporting_guidedByPrinciple_Integrity_in_Procurement_Conduct",
+    "normative_edge_provenance_Violation_Reporting_guidedByPrinciple_QBS_Compliance_in_City_D_Contracting",
+    "normative_edge_provenance_Compliance_Investigation_guidedByPrinciple_Integrity_in_Procurement_Conduct",
+    "normative_edge_provenance_Findings_Reporting_guidedByPrinciple_Integrity_in_Procurement_Conduct"
+   ],
+   "source": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+   "effects": {
+    "full": [
+     139,
+     334
+    ],
+    "board": [
+     128,
+     241
+    ]
+   },
+   "version": 42,
+   "sha256": "663075bb8ab6c9c783965172439deefde86ac4ae692bea6f43865cbf488bb224"
+  },
+  "7": {
+   "finding": "A checked the report for accuracy and matching language and retained control of it. The choice of a tool alone says little about competence. The cursory design review missed safety omissions. W identified them and required revisions.",
+   "actions": {
+    "AI_Tool_Adoption": {
+     "action": "93373",
+     "reasoning": "98596",
+     "from": [],
+     "to": []
+    },
+    "Thorough_Report_Review": {
+     "action": "93375",
+     "reasoning": "98599",
+     "from": [
+      "Honesty_in_AI-Assisted_Report_Writing"
+     ],
+     "to": [
+      "Review_Adequacy_of_AI_Output",
+      "Intellectual_Honesty_in_AI_Text",
+      "Responsible_Charge_in_Sealing"
+     ]
+    },
+    "Cursory_Design_Review": {
+     "action": "93377",
+     "reasoning": "98601",
+     "from": [
+      "Public_Welfare_in_AI_Design_Errors"
+     ],
+     "to": []
+    },
+    "Revision_Instruction": {
+     "action": "93379",
+     "reasoning": "98597",
+     "from": [
+      "Public_Welfare_in_AI_Design_Errors"
+     ],
+     "to": [
+      "Public_Welfare_in_Design_Documents"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_93375",
+     "guidedByPrinciple",
+     "principles_93316"
+    ],
+    [
+     "temporal_dynamics_enhanced_93375",
+     "guidedByPrinciple",
+     "principles_93319"
+    ],
+    [
+     "temporal_dynamics_enhanced_93375",
+     "guidedByPrinciple",
+     "principles_93315"
+    ],
+    [
+     "temporal_dynamics_enhanced_93379",
+     "guidedByPrinciple",
+     "principles_93318"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_93375",
+     "guidedByPrinciple",
+     "principles_93349"
+    ],
+    [
+     "temporal_dynamics_enhanced_93377",
+     "guidedByPrinciple",
+     "principles_93353"
+    ],
+    [
+     "temporal_dynamics_enhanced_93379",
+     "guidedByPrinciple",
+     "principles_93353"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Thorough_Report_Review_guidedByPrinciple_Honesty_in_AI_Assisted_Report_Writing",
+    "normative_edge_provenance_Cursory_Design_Review_guidedByPrinciple_Public_Welfare_in_AI_Design_Errors",
+    "normative_edge_provenance_Revision_Instruction_guidedByPrinciple_Public_Welfare_in_AI_Design_Errors"
+   ],
+   "source": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "effects": {
+    "full": [
+     135,
+     370
+    ],
+    "board": [
+     124,
+     269
+    ]
+   },
+   "version": 38,
+   "sha256": "0ca7045b328fa49609c180be34e7116ff3e783fffa1b5f46cc31eac64321f00e"
+  },
+  "8": {
+   "finding": "The preliminary concern and X’s request to stop explain the first suspension. X requested the restart. L studied the risk to drinking water and warned X. The refusal to proceed represents the Board’s direction. The facts end with X insisting on proceeding.",
+   "actions": {
+    "Contract_Acceptance": {
+     "action": "95655",
+     "reasoning": "98709",
+     "from": [
+      "Public_Welfare_in_Stormwater_Design"
+     ],
+     "to": []
+    },
+    "Nondisclosure_at_Suspension": {
+     "action": "95657",
+     "reasoning": "98710",
+     "from": [
+      "Loyalty_to_Client_X"
+     ],
+     "to": [
+      "Loyalty_to_Client_X",
+      "Fact-Based_Opinion_by_Engineer_L"
+     ]
+    },
+    "Work_Resumption": {
+     "action": "95658",
+     "reasoning": "98711",
+     "from": [
+      "Loyalty_to_Client_X"
+     ],
+     "to": []
+    },
+    "Risk_Study_Conduct": {
+     "action": "95659",
+     "reasoning": "98706",
+     "from": [
+      "Public_Welfare_in_Stormwater_Design"
+     ],
+     "to": [
+      "Public_Welfare_in_Stormwater_Design"
+     ]
+    },
+    "Risk_Notification": {
+     "action": "95660",
+     "reasoning": "98705",
+     "from": [
+      "Public_Welfare_in_Stormwater_Design"
+     ],
+     "to": [
+      "Public_Welfare_in_Stormwater_Design",
+      "Transparency_of_Risk_to_Client"
+     ]
+    },
+    "Refusal_to_Acquiesce": {
+     "action": "95662",
+     "reasoning": "98708",
+     "from": [
+      "Public_Welfare_in_Stormwater_Design"
+     ],
+     "to": [
+      "Public_Welfare_in_Stormwater_Design"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_95657",
+     "guidedByPrinciple",
+     "principles_95643"
+    ],
+    [
+     "temporal_dynamics_enhanced_95660",
+     "guidedByPrinciple",
+     "principles_95642"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_95655",
+     "guidedByPrinciple",
+     "principles_95640"
+    ],
+    [
+     "temporal_dynamics_enhanced_95658",
+     "guidedByPrinciple",
+     "principles_95641"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Contract_Acceptance_guidedByPrinciple_Public_Welfare_in_Stormwater_Design",
+    "normative_edge_provenance_Work_Resumption_guidedByPrinciple_Loyalty_to_Client_X"
+   ],
+   "source": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "effects": {
+    "full": [
+     122,
+     311
+    ],
+    "board": [
+     111,
+     229
+    ]
+   },
+   "version": 43,
+   "sha256": "63b2ed4c0dfb68eeaa6446441e13f617abd2ffdf2827ec3a908546d0d7ac2067"
+  },
+  "9": {
+   "finding": "T identified limited access on the drawings. After the injury T raised a possible error with B. Both concluded there was none to acknowledge. Counsel advised full disclosure. T gave factual answers without volunteering an error nobody asked about.",
+   "actions": {
+    "Design_Approach_Selection": {
+     "action": "96207",
+     "reasoning": "99561",
+     "from": [
+      "Competence_in_Structural_Design"
+     ],
+     "to": [
+      "Competence_in_Structural_Design"
+     ]
+    },
+    "Construction_Documents_Issuance": {
+     "action": "96208",
+     "reasoning": "99557",
+     "from": [
+      "Competence_in_Structural_Design",
+      "Public_Welfare_in_Design_Safety"
+     ],
+     "to": [
+      "Public_Welfare_in_Design_Safety",
+      "Competence_in_Structural_Design"
+     ]
+    },
+    "Error_Concern_Raising": {
+     "action": "96209",
+     "reasoning": "99562",
+     "from": [
+      "Error_Acknowledgment_by_Engineer_T",
+      "Public_Welfare_in_Design_Safety"
+     ],
+     "to": [
+      "Error_Acknowledgment_by_Engineer_T",
+      "Public_Welfare_in_Design_Safety"
+     ]
+    },
+    "Error_Acknowledgement_Decision": {
+     "action": "96210",
+     "reasoning": "99560",
+     "from": [
+      "Competence_in_Structural_Design",
+      "Error_Acknowledgment_by_Engineer_T"
+     ],
+     "to": [
+      "Error_Acknowledgment_by_Engineer_T"
+     ]
+    },
+    "Legal_Counsel_Advising": {
+     "action": "96211",
+     "reasoning": "99559",
+     "from": [
+      "Objectivity_in_Statements_and_Testimony"
+     ],
+     "to": [
+      "Complete_Transparency_in_Deposition"
+     ]
+    },
+    "Factual_Deposition_Testimony": {
+     "action": "96212",
+     "reasoning": "99563",
+     "from": [
+      "Objectivity_in_Statements_and_Testimony"
+     ],
+     "to": [
+      "Factual_Truthfulness_in_Deposition",
+      "Complete_Transparency_in_Deposition"
+     ]
+    },
+    "Error_Acknowledgement_Withholding": {
+     "action": "96213",
+     "reasoning": "99558",
+     "from": [
+      "Error_Acknowledgment_by_Engineer_T",
+      "Objectivity_in_Statements_and_Testimony"
+     ],
+     "to": [
+      "Error_Acknowledgment_by_Engineer_T",
+      "Objectivity_in_Statements_and_Testimony"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_96211",
+     "guidedByPrinciple",
+     "principles_96166"
+    ],
+    [
+     "temporal_dynamics_enhanced_96212",
+     "guidedByPrinciple",
+     "principles_96166"
+    ],
+    [
+     "temporal_dynamics_enhanced_96212",
+     "guidedByPrinciple",
+     "principles_96165"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_96210",
+     "guidedByPrinciple",
+     "principles_96192"
+    ],
+    [
+     "temporal_dynamics_enhanced_96211",
+     "guidedByPrinciple",
+     "principles_96193"
+    ],
+    [
+     "temporal_dynamics_enhanced_96212",
+     "guidedByPrinciple",
+     "principles_96193"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Error_Acknowledgement_Decision_guidedByPrinciple_Competence_in_Structural_Design",
+    "normative_edge_provenance_Legal_Counsel_Advising_guidedByPrinciple_Objectivity_in_Statements_and_Testimony",
+    "normative_edge_provenance_Factual_Deposition_Testimony_guidedByPrinciple_Objectivity_in_Statements_and_Testimony"
+   ],
+   "source": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "effects": {
+    "full": [
+     125,
+     328
+    ],
+    "board": [
+     114,
+     241
+    ]
+   },
+   "version": 37,
+   "sha256": "b95fa027dcdd1f18e97888b6beb85e8493b98ff5e153d56dc2026732f82b384f"
+  },
+  "13": {
+   "finding": "Wasser cited water use and sustainability in refusing the task and writing to Jaylani. The Board recommended offering alternatives as a way to serve the client. The 2007 amendment supplies the history of the rule.",
+   "actions": {
+    "Ethics_Code_Amendment": {
+     "action": "117253",
+     "reasoning": "117333",
+     "from": [
+      "Sustainable_Development_in_Irrigation_Design"
+     ],
+     "to": []
+    },
+    "Task_Refusal": {
+     "action": "117257",
+     "reasoning": "117338",
+     "from": [
+      "Sustainable_Development_in_Irrigation_Design"
+     ],
+     "to": [
+      "Sustainable_Development_in_Irrigation_Design"
+     ]
+    },
+    "Formal_Dissent_Memorandum": {
+     "action": "117258",
+     "reasoning": "117336",
+     "from": [
+      "Sustainable_Development_in_Irrigation_Design"
+     ],
+     "to": [
+      "Sustainable_Development_in_Irrigation_Design"
+     ]
+    },
+    "Proposing_Sustainable_Alternatives": {
+     "action": "117259",
+     "reasoning": "117339",
+     "from": [
+      "Sustainable_Development_in_Irrigation_Design"
+     ],
+     "to": [
+      "Integrating_Code_Provisions_in_Resolution"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_117259",
+     "guidedByPrinciple",
+     "principles_117854"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_117253",
+     "guidedByPrinciple",
+     "principles_117222"
+    ],
+    [
+     "temporal_dynamics_enhanced_117259",
+     "guidedByPrinciple",
+     "principles_117222"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Ethics_Code_Amendment_guidedByPrinciple_Sustainable_Development_in_Irrigation_Design",
+    "normative_edge_provenance_Proposing_Sustainable_Alternatives_guidedByPrinciple_Sustainable_Development_in_Irrigation_Design"
+   ],
+   "source": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "effects": {
+    "full": [
+     116,
+     258
+    ],
+    "board": [
+     105,
+     178
+    ]
+   },
+   "version": 20,
+   "sha256": "eb96f8b14edaee97062383c6278981f60a18a8680deb8bb15eaeffe9c4da3198"
+  },
+  "17": {
+   "finding": "The surveyor confirmed when the fill occurred. At the hearing R acknowledged compliance, cited data on leaks and asked for another tank location to protect the creek. The Board discussed sustainable development in assessing H’s response.",
+   "actions": {
+    "Pre-Hearing_Investigation": {
+     "action": "116698",
+     "reasoning": "116786",
+     "from": [],
+     "to": []
+    },
+    "Public_Hearing_Testimony": {
+     "action": "116700",
+     "reasoning": "116790",
+     "from": [
+      "Public_Welfare_in_Truck_Stop_Siting"
+     ],
+     "to": [
+      "Public_Welfare_in_Truck_Stop_Siting",
+      "Environmental_Stewardship_near_Creek",
+      "Honesty_in_Rs_Public_Testimony"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_116700",
+     "guidedByPrinciple",
+     "principles_116645"
+    ],
+    [
+     "temporal_dynamics_enhanced_116700",
+     "guidedByPrinciple",
+     "principles_116647"
+    ]
+   ],
+   "removed_edges": [],
+   "retired": [],
+   "source": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+   "effects": {
+    "full": [
+     146,
+     369
+    ],
+    "board": [
+     135,
+     267
+    ]
+   },
+   "version": 22,
+   "sha256": "816a911eb60639db0a14919af2e0f73e73bceb1f6d6816e71d8c718482cbb4ec"
+  },
+  "71": {
+   "finding": "A explained the design basis and hired a consultant who described test deficiencies. The case principles about completeness and objectivity address B’s later report. They cannot explain the actions of A or the consultant.",
+   "actions": {
+    "Design_Basis_Testimony": {
+     "action": "107281",
+     "reasoning": "107377",
+     "from": [],
+     "to": []
+    },
+    "Independent_Observer_Retention": {
+     "action": "107283",
+     "reasoning": "107376",
+     "from": [],
+     "to": []
+    },
+    "Test_Deficiency_Testimony": {
+     "action": "107285",
+     "reasoning": "107379",
+     "from": [],
+     "to": []
+    }
+   },
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "source": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "effects": {
+    "full": [
+     137,
+     316
+    ],
+    "board": [
+     126,
+     223
+    ]
+   },
+   "version": 22,
+   "sha256": "0f76a993346d5576db36dcd9c5b04140dddbdcef06370183964479792c8f21d2"
+  },
+  "75": {
+   "finding": "A changed employers after stamping the analysis. The opinion addresses A’s continuing duties and isolation from the State’s objection. It gives no ethical reason for A taking the job.",
+   "actions": {
+    "Resignation_and_Employment_Change": {
+     "action": "112646",
+     "reasoning": "112704",
+     "from": [],
+     "to": []
+    }
+   },
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "source": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+   "effects": {
+    "full": [
+     91,
+     224
+    ],
+    "board": [
+     80,
+     163
+    ]
+   },
+   "version": 21,
+   "sha256": "d9d53ddeebef23db3b68e7eab9f9285b21235283640334cb1c3a0aec4f89de3a"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 76,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "13",
+   "17",
+   "71",
+   "75"
+  ]
+ }
+}
