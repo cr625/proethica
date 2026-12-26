@@ -1,0 +1,717 @@
+{
+  "batch": 2,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 13,
+      "ber": "22-10",
+      "source": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+      "finding": "The Board used both 05-04 and 05-4 for the waterfront development opinion. Its facts and result match case 94. The comparison with 07-6 describes a shift in emphasis, and 15-12 illustrates competing interests.",
+      "citations": [
+        {
+          "id": 117291,
+          "resource": 118273,
+          "number": "05-4",
+          "link": 94,
+          "treatment": "distinguishing",
+          "lines": [
+            95,
+            97
+          ],
+          "changed": [
+            "caseNumber",
+            "citationContext",
+            "internalCaseId",
+            "relevantExcerpts",
+            "resolved"
+          ],
+          "reviewed": "691f999ec785d0221eb27a597f63f30bf04195c3e578b9b3b3426f97efd5a8c5",
+          "passages": "95a-c 97a",
+          "citationContext": "The Board contrasted the approach to traffic, noise and air pollution in Case 05-4, also printed here as 05-04, with its later treatment of environmental risks in Case 07-6."
+        },
+        {
+          "id": 117292,
+          "resource": 118274,
+          "number": "07-6",
+          "link": 83,
+          "treatment": "supporting",
+          "lines": [
+            95,
+            97
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "a284a331d70690ce3cdd9262659c2d4aa2cd869bcd90280b37271bfed805c7e7",
+          "passages": "95e-h 97a",
+          "citationContext": "The Board used Case 07-6 to illustrate the growing attention to sustainability after the Code changed. The engineer had to include the threat to a bird species in the report and tell the client."
+        },
+        {
+          "id": 117293,
+          "resource": 118275,
+          "number": "15-12",
+          "link": 123,
+          "treatment": "analogizing",
+          "lines": [
+            101
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0fa461dae8163ace3068ead96b35737d2b92c36ebf1485ded37d2f09ee722585",
+          "passages": "101a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "1b125e48effb29474044f54472f3865246056c16711e33e852f183b68260a99e",
+      "verified": {
+        "case": 13,
+        "cards": 3,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            105,
+            180
+          ],
+          "full": [
+            116,
+            260
+          ]
+        }
+      }
+    },
+    {
+      "case": 14,
+      "ber": "22-9",
+      "source": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+      "finding": "The Board compared incomplete information and set aside fraud and possible perjury. Disclosure alone would not have fulfilled the earlier obligation to provide complete plans.",
+      "citations": [
+        {
+          "id": 117096,
+          "resource": 117028,
+          "number": "95-5",
+          "link": 71,
+          "treatment": "analogizing",
+          "lines": [
+            45,
+            49
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "4dc4c53f6478730263314a3856a3a23b5c4a832ca7332a65646ad4b3a9c3f9ad",
+          "passages": "45a 45d 49g-h"
+        },
+        {
+          "id": 117097,
+          "resource": 117029,
+          "number": "99-8",
+          "link": 85,
+          "treatment": "analogizing",
+          "lines": [
+            47,
+            49
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b8a042fd3040a5d31f38508d0dbc4490c4bf68e9a837200afc27b83e96095408",
+          "passages": "47e-g 49g",
+          "principleEstablished": "The engineer had to submit complete plans and specifications and could not knowingly submit incomplete work for approval."
+        }
+      ],
+      "related": [],
+      "ontology": "a62eb30a8d1444dfb4b0cd33d001e7a4daa60a2bec7089eb6fb81c0c6da0f0b1",
+      "verified": {
+        "case": 14,
+        "cards": 2,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            81,
+            151
+          ],
+          "full": [
+            92,
+            210
+          ]
+        }
+      }
+    },
+    {
+      "case": 15,
+      "ber": "22-8",
+      "source": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+      "finding": "The first two opinions supply background on peer review. The owner’s refusal in 93-3 contrasts with the notice here. The earlier Board split on proceeding. Notice and consent are distinct.",
+      "citations": [
+        {
+          "id": 116926,
+          "resource": 118277,
+          "number": "18-10",
+          "link": 96,
+          "treatment": null,
+          "lines": [
+            79
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "318fa460126bd2f4715522e9225e851996006c91a64a217ebec408fe11bda92b",
+          "passages": "79b-c 79f"
+        },
+        {
+          "id": 116927,
+          "resource": 118278,
+          "number": "96-8",
+          "link": 181,
+          "treatment": null,
+          "lines": [
+            81
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "93be18c1dd805dbf40b33d19169d38adbcc4dcda2b54b17581dd876a74e975a3",
+          "passages": "81d-e 81g"
+        },
+        {
+          "id": 116928,
+          "resource": 118276,
+          "number": "93-3",
+          "link": 126,
+          "treatment": "distinguishing",
+          "lines": [
+            83,
+            91
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b348e81db11ed03ef87483b6d0b8cab60ab503c62676eba9dab0bc9cf46924e3",
+          "passages": "83b-c 91a",
+          "citationContext": "The franchiser in Case 93-3 instructed B to keep the engagement confidential. Here the owner agreed to notify A.",
+          "principleEstablished": "The Board in 93-3 split on whether B could proceed with the review at that time. Here the Board required notice and allowed review without A’s consent."
+        }
+      ],
+      "related": [],
+      "ontology": "2431515a92a7b851f6182ffc49563976f37fdbcf7b0ad7bb108ec0dc9c276a74",
+      "verified": {
+        "case": 15,
+        "cards": 3,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            77,
+            155
+          ],
+          "full": [
+            88,
+            213
+          ]
+        }
+      }
+    },
+    {
+      "case": 16,
+      "ber": "22-7",
+      "source": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+      "finding": "Case 15-2 required inquiry before correction if misrepresentation was involved. Case 17-7 concerned an ordinance. The Board applied the reporting duty to A despite the friendship.",
+      "citations": [
+        {
+          "id": 98848,
+          "resource": 95384,
+          "number": "15-2",
+          "link": 111,
+          "treatment": "analogizing",
+          "lines": [
+            79
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "af8f898ed80a10e4477f63849658316e52582616d39187ae8049edbc966c3b0d",
+          "passages": "79f-h",
+          "citationContext": "The Board compared C’s cooperation in the sealing arrangement with an altered report in Case 15-2. That opinion required the engineer to investigate the employer’s actions.",
+          "principleEstablished": "If the company sought to misrepresent the report’s conclusion, the engineer had to seek immediate correction through the appropriate authorities."
+        },
+        {
+          "id": 98849,
+          "resource": 95385,
+          "number": "17-7",
+          "link": 112,
+          "treatment": "supporting",
+          "lines": [
+            81,
+            83
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "824b767b01e583f030334adfaccefea2a84c29da03a3356fe235eec50503a0e9",
+          "passages": "81c-e 83a",
+          "citationContext": "The Board drew on Case 17-7, where a proposed ordinance conflicted with engineering standards, to explain why A needed to report B.",
+          "principleEstablished": "In Case 17-7 the engineer had to alert the appropriate authorities to protect public safety."
+        }
+      ],
+      "related": [],
+      "ontology": "8a52ba30297c95736ffa3422f8bb8143d1777473dfe81d13521b5bdd995232b1",
+      "verified": {
+        "case": 16,
+        "cards": 2,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            140,
+            299
+          ],
+          "full": [
+            151,
+            404
+          ]
+        }
+      }
+    },
+    {
+      "case": 17,
+      "ber": "22-6",
+      "source": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+      "finding": "Professional criticism at a hearing and reporting an unlicensed practitioner answer different questions. Further environmental reporting was optional for R. The comparison with 20-4 expressly retains the greater danger there.",
+      "citations": [
+        {
+          "id": 116742,
+          "resource": 118280,
+          "number": "79-2",
+          "link": 113,
+          "treatment": "supporting",
+          "lines": [
+            67,
+            73
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "6045c3047e86ff20639a695fc5e272224856c7b9cf8e4573f0f831267da2c0b9",
+          "passages": "67b 67e 73a"
+        },
+        {
+          "id": 116743,
+          "resource": 118279,
+          "number": "63-6",
+          "link": 114,
+          "treatment": "supporting",
+          "lines": [
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "72d3bf68bbf1ec1425a8d3499554bb9d73df16461c010042e75857eeca8a4909",
+          "passages": "67f-g"
+        },
+        {
+          "id": 116744,
+          "resource": 116630,
+          "number": "20-4",
+          "link": 76,
+          "treatment": "supporting",
+          "lines": [
+            71,
+            73
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "70ec2b7d1e18233a795d6b8dad4eba7d8f33eff960a9922c9a437b3e1ab84f9f",
+          "passages": "71a-b 73b-c"
+        },
+        {
+          "id": 116745,
+          "resource": 118281,
+          "number": "95-5",
+          "link": 71,
+          "treatment": "supporting",
+          "lines": [
+            77
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "6cf89b764ff4716bd2a9dc7e0cd2ccb63affe5d9c777fea0174dc5c0fdc4d0b7",
+          "passages": "77c-e"
+        }
+      ],
+      "related": [],
+      "ontology": "6862a781035b08b11003d1a27b3df0f9b3a3f6dac3b2df396027fcd324429e14",
+      "verified": {
+        "case": 17,
+        "cards": 4,
+        "excerpts": 7,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            135,
+            266
+          ],
+          "full": [
+            146,
+            368
+          ]
+        }
+      }
+    },
+    {
+      "case": 18,
+      "ber": "22-5",
+      "source": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+      "finding": "The duty in 76-4 arose on learning of the hearing. The three opinions support notice to the authorities. B had already reported the risk. Clear communication fulfilled the duty.",
+      "citations": [
+        {
+          "id": 116513,
+          "resource": 118283,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "supporting",
+          "lines": [
+            39
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "dcc222eadb33cd69cef771d58def94c319a7609c7378e099483a956cab04a62b",
+          "passages": "39c-d 39f",
+          "citationContext": "In Case 76-4 the client ended Doe’s engagement after learning that the discharge would fall below water quality standards. When Doe learned of the hearing, the Board required notice to the authority."
+        },
+        {
+          "id": 116514,
+          "resource": 118284,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            41
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "4bbd8b968c3ba941b27eca16b2fb1c5b0bcd88c2e6bff7c975058f8cfaab4016",
+          "passages": "41b-d"
+        },
+        {
+          "id": 116515,
+          "resource": 118282,
+          "number": "20-4",
+          "link": 76,
+          "treatment": "supporting",
+          "lines": [
+            43
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "5674aa3c08efa0b6d2ef556c12d225780b43b7c9f07c962c12956e4cdf9b853e",
+          "passages": "43b 43e-f"
+        }
+      ],
+      "related": [],
+      "ontology": "a1aaafe22c4a1174e05f476f0ce9f19ce1febb865a67ca0c74c5552010512c97",
+      "verified": {
+        "case": 18,
+        "cards": 3,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            106,
+            236
+          ],
+          "full": [
+            117,
+            312
+          ]
+        }
+      }
+    },
+    {
+      "case": 19,
+      "ber": "22-4",
+      "source": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+      "finding": "The duty depends on the applicable jurisdiction. The Board favored a signed complaint in 02-11 and accepted anonymity only where the licensing board had a procedure for it.",
+      "citations": [
+        {
+          "id": 116301,
+          "resource": 118286,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "analogizing",
+          "lines": [
+            67
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "159b05032d320592c9d215a593b4dd6f80c94bcfebbb2fce2aea5612395f1562",
+          "passages": "67a 67f",
+          "principleEstablished": "In Case 76-4 Doe’s duty to notify the authority arose on learning of the hearing, despite termination of the engagement."
+        },
+        {
+          "id": 116302,
+          "resource": 118285,
+          "number": "02-11",
+          "link": 116,
+          "treatment": "supporting",
+          "lines": [
+            69,
+            77
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "8b1404d5af2761e95eb9fbbcda2550a3b62bdd3d81c41ed5de5ac559e13624de",
+          "passages": "69c-d 77a",
+          "principleEstablished": "The Board accepted an anonymous letter in Case 02-11 provided the licensing board had a procedure for anonymous complaints."
+        }
+      ],
+      "related": [],
+      "ontology": "2d972c90b608c133df54b1fadcad3820688934b04d2a0b4e0bac5048b37d6b14",
+      "verified": {
+        "case": 19,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            109,
+            222
+          ],
+          "full": [
+            120,
+            304
+          ]
+        }
+      }
+    },
+    {
+      "case": 20,
+      "ber": "22-3",
+      "source": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+      "finding": "The instruction in 93-3 concerned a particular engagement. C had no such contract. The Board raised a possible advantage to C without finding a proven intent to win business.",
+      "citations": [
+        {
+          "id": 98960,
+          "resource": 118288,
+          "number": "93-3",
+          "link": 126,
+          "treatment": "distinguishing",
+          "lines": [
+            45
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b83b33045d25f197bcd361780ceae382968c6f2f7c68884009288782707a6022",
+          "passages": "45d-g",
+          "citationContext": "In Case 93-3 the franchiser instructed B to keep their relationship confidential. Here C had no contract with the client.",
+          "principleEstablished": "The Board found that B’s disclosure contravened a specific client instruction. It split on whether B could proceed with the review."
+        },
+        {
+          "id": 98961,
+          "resource": 118287,
+          "number": "01-1",
+          "link": 127,
+          "treatment": "analogizing",
+          "lines": [
+            47
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "09dab4c068ae428154d2c237ea908666f229165389237fb77ef692a61b1b7af6",
+          "passages": "47c-f",
+          "citationContext": "The Board compared the possible advantage C might gain by criticizing B with the representations a departing engineer made to clients of the former firm in 01-1.",
+          "principleEstablished": "In Case 01-1 the engineer could offer a colleague a job. Claiming the former firm would struggle without them to induce clients to move was unethical."
+        }
+      ],
+      "related": [],
+      "ontology": "6242313210fe0c05a79f8061ee46c7163d7abad382d1ddd02bc58717c6000bd4",
+      "verified": {
+        "case": 20,
+        "cards": 2,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            61,
+            125
+          ],
+          "full": [
+            72,
+            170
+          ]
+        }
+      }
+    },
+    {
+      "case": 22,
+      "ber": "22-2",
+      "source": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+      "finding": "The engineer’s motives do not settle the disclosure issue. The meeting example addresses fair access. The late submission illustrates the value of following the same procedures for all bidders.",
+      "citations": [
+        {
+          "id": 116113,
+          "resource": 116048,
+          "number": "82-2",
+          "link": 97,
+          "treatment": "analogizing",
+          "lines": [
+            61,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a2b87cc322d5015b75732b4ed2c5149be826b5912bb9ce2ba661420888c294ec",
+          "passages": "61b-c 67a"
+        },
+        {
+          "id": 116114,
+          "resource": 118289,
+          "number": "15-7",
+          "link": 98,
+          "treatment": "supporting",
+          "lines": [
+            63,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "27852380bea6cc108494c72a778c94c1db90d40490eb5299dee17aae907ca21b",
+          "passages": "63e-f 67g"
+        },
+        {
+          "id": 116115,
+          "resource": 118290,
+          "number": "16-3",
+          "link": 99,
+          "treatment": "supporting",
+          "lines": [
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e008b6b2d11300947dc10c09e6fd252db003e6aad21141bd655a2428260b22b7",
+          "passages": "65b-e 67c"
+        }
+      ],
+      "related": [],
+      "ontology": "af7b52973e8ebb7c277d55955028e1bb74b62c92e0b9a1f05ee73f4856f4d25b",
+      "verified": {
+        "case": 22,
+        "cards": 3,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            80,
+            148
+          ],
+          "full": [
+            91,
+            206
+          ]
+        }
+      }
+    },
+    {
+      "case": 56,
+      "ber": "22-1",
+      "source": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+      "finding": "Case 92-2 went on to advise written escalation. Case 95-10 preserves the licensing exception in 77. B’s actual review and direction of changes triggered the reporting issue here.",
+      "citations": [
+        {
+          "id": 99035,
+          "resource": 118291,
+          "number": "92-2",
+          "link": 131,
+          "treatment": "analogizing",
+          "lines": [
+            59
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "2bf11b525f107a2a073bb1a2dd682fab649e8d6ac70208737443ba129e61e251",
+          "passages": "59b-d",
+          "principleEstablished": "After the error persisted, the Board in 92-2 advised raising it with a firm principal and identifying the applicable rules in writing."
+        },
+        {
+          "id": 99036,
+          "resource": 94906,
+          "number": "95-10",
+          "link": 77,
+          "treatment": "analogizing",
+          "lines": [
+            61
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "48adca04b8da2b61d8ee06decb6edbf468c40998ca80b46ae3f14ff0d3afef75",
+          "passages": "61a 61c 61f-g"
+        }
+      ],
+      "related": [],
+      "ontology": "d75975621e0deb62f007c833dca5332367bad0a640ffb0635e328704760b683e",
+      "verified": {
+        "case": 56,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            63,
+            103
+          ],
+          "full": [
+            74,
+            150
+          ]
+        }
+      }
+    }
+  ]
+}
