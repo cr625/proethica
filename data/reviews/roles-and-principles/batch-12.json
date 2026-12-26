@@ -1,0 +1,433 @@
+{
+ "cases": {
+  "170": {
+   "finding": "The Board found it unethical for A to serve as the contractor’s expert against the government on the same project in these circumstances.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found it unethical for A to serve as the contractor’s expert against the government on the same project in these circumstances."
+   },
+   "review": "The Board found it unethical for A to serve as the contractor’s expert against the government on the same project in these circumstances.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+   "effects": {
+    "full": [
+     61,
+     127
+    ],
+    "board": [
+     50,
+     91
+    ]
+   },
+   "version": 24,
+   "sha256": "2f681ff0950816266d72497d746febccf92b895cecc8914060327ebede8dcf36"
+  },
+  "171": {
+   "finding": "The Board faulted A for soliciting B’s clients while still employed. B had to disclose A’s impending departure during negotiations and stop using the listing once A left.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "103897": [
+     "definition",
+     "A still owed B loyalty, good faith and disclosure while working for B.",
+     "B gave notice in November, but A continued to work for B for several months. A still owed B loyalty and good faith throughout that period."
+    ],
+    "103914": [
+     "definition",
+     "A still owed B loyalty, good faith and disclosure while working for B.",
+     "The Board found that A breached the duty of loyalty by soliciting B’s current clients for a new firm while employed by B."
+    ]
+   },
+   "agents": 4,
+   "revised": {
+    "http://proethica.org/ontology/case/171#Loyalty_in_Client_Solicitation_While_Employed": "B gave notice in November, but A continued to work for B for several months. A still owed B loyalty and good faith throughout that period.",
+    "http://proethica.org/ontology/case/171#Loyalty_of_Engineer_A_to_Employer": "The Board found that A breached the duty of loyalty by soliciting B’s current clients for a new firm while employed by B."
+   },
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board faulted A for soliciting B’s clients while still employed. B had to disclose A’s impending departure during negotiations and stop using the listing once A left."
+   },
+   "review": "The notice did not end employment. The separate application concerns solicitation of B’s current clients. The facts leave the use of specialized knowledge open.",
+   "checks": [
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "derivedFromPrinciple",
+     [
+      "Loyalty_in_Client_Solicitation_While_Employed",
+      "Loyalty_of_Engineer_A_to_Employer"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+   "effects": {
+    "full": [
+     90,
+     218
+    ],
+    "board": [
+     79,
+     160
+    ]
+   },
+   "version": 18,
+   "sha256": "1442c3414c72e81ad9b8d120a4407af3365060983222db0a8d979f5f06fae390"
+  },
+  "173": {
+   "finding": "The majority allowed review without prior notice after A’s discharge. It faulted B for failing to identify changes and acknowledge responsibility for the entire set.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The majority allowed review without prior notice after A’s discharge. It faulted B for failing to identify changes and acknowledge responsibility for the entire set."
+   },
+   "review": "The client discharged A before B’s review. Consultation was advisable but prior notice was not required. B’s limited note and the majority’s broader responsibility finding must remain distinct from the dissents.",
+   "checks": [
+    [
+     "Engineer_B_Peer_Review_Notification_Duty",
+     "derivedFromPrinciple",
+     [
+      "Peer_Review_Consultation_with_Engineer_A",
+      "Peer_Review_Without_Notification"
+     ]
+    ],
+    [
+     "Engineer_B_Reviewing_Engineer",
+     "adheresToPrinciple",
+     [
+      "Peer_Review_Consultation_with_Engineer_A",
+      "Peer_Review_Without_Notification"
+     ]
+    ],
+    [
+     "Engineer_B_Redesign_Engineer",
+     "adheresToPrinciple",
+     [
+      "Accountability_for_Full_Design",
+      "Accountability_for_Plan_Revisions"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+   "effects": {
+    "full": [
+     109,
+     282
+    ],
+    "board": [
+     98,
+     208
+    ]
+   },
+   "version": 22,
+   "sha256": "3541d1675df0713396e78d311d2acaeabbbd389b79f0a0a2a159f31a7795f13f"
+  },
+  "174": {
+   "finding": "The Board found no ethical violation in Z’s continued listing of X on these facts and urged firms to correct inaccuracies promptly.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found no ethical violation in Z’s continued listing of X on these facts and urged firms to correct inaccuracies promptly."
+   },
+   "review": "The duty to maintain accurate information applies generally. The finding depends on the prominence of X in the brochure and the limited importance of hydrology to the firm.",
+   "checks": [
+    [
+     "Engineer_Z_Principal_Engineer",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Firm_Brochure_Personnel_Listing",
+      "Honesty_in_Firm_Promotional_Materials"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+   "effects": {
+    "full": [
+     58,
+     106
+    ],
+    "board": [
+     47,
+     72
+    ]
+   },
+   "version": 18,
+   "sha256": "f700ad6fadf4f38191551871adeada6a50261bfc3b1b6858ceb355987f29aab0"
+  },
+  "175": {
+   "finding": "The Board approved A’s refusal to issue the permit. It found both issuing the permit and withdrawing from the work unethical.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "106083": [
+     "definition",
+     "A had to put public health, safety and welfare first. A refuses to issue the permit.",
+     "A judged the proposed controls inadequate to meet the emissions requirements, refused to issue the permit and gave the findings to the superior."
+    ],
+    "106104": [
+     "definition",
+     "A had to put public health, safety and welfare first. The Board said A had to maintain his position and refuse to issue the permit.",
+     "The Board concluded that protecting the public required A to maintain the objection and remain involved in the work."
+    ]
+   },
+   "agents": 5,
+   "revised": {
+    "http://proethica.org/ontology/case/175#Public_Welfare_in_Permit_Refusal": "A judged the proposed controls inadequate to meet the emissions requirements, refused to issue the permit and gave the findings to the superior.",
+    "http://proethica.org/ontology/case/175#Public_Welfare_in_Permit_Issuance": "The Board concluded that protecting the public required A to maintain the objection and remain involved in the work."
+   },
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board approved A’s refusal to issue the permit. It found both issuing the permit and withdrawing from the work unethical."
+   },
+   "review": "A’s engineering judgment and report explain the refusal. The separate requirement to remain engaged rules out withdrawal. The department later authorized issuance.",
+   "checks": [
+    [
+     "Engineer_A_Environmental_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_in_Permit_Issuance",
+      "Public_Welfare_in_Permit_Refusal"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+   "effects": {
+    "full": [
+     96,
+     236
+    ],
+    "board": [
+     85,
+     176
+    ]
+   },
+   "version": 21,
+   "sha256": "e65b3bdb79f12caf9bfb28d84d1d6a47b89f5426eb028185cb979959695e8f67"
+  },
+  "176": {
+   "finding": "The Board found that A would have acted unethically by favoring the Owner against A’s professional judgment about the concrete work.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found that A would have acted unethically by favoring the Owner against A’s professional judgment about the concrete work."
+   },
+   "review": "The contract required an impartial interpreter. The Owner’s approval of the changes and the Contractor’s compliance explain the result of A’s review.",
+   "checks": [
+    [
+     "Engineer_A_Contract_Interpreter",
+     "adheresToPrinciple",
+     [
+      "Objectivity_in_Concrete_Pour_Dispute",
+      "Objectivity_in_Contract_Dispute"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+   "effects": {
+    "full": [
+     72,
+     192
+    ],
+    "board": [
+     61,
+     147
+    ]
+   },
+   "version": 23,
+   "sha256": "27932c1af694d4ac2c5880455ff327ebcb2b29f6362c901a2bc384ba5497732d"
+  },
+  "177": {
+   "finding": "The Board found that the city engineer could not ethically provide the overlapping review and inspection services for private developers.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "106912": [
+     "definition",
+     "Firm A uses its position as city engineer to tell prospective clients they can save 50% on inspection costs by hiring the firm. The Board questioned the use of the city appointment to attract private clients.",
+     "Firm A marketed its services to developers by using its position as city engineer to promise a 50 percent saving on inspection costs."
+    ],
+    "106932": [
+     "definition",
+     "The Board questioned the use of the city appointment to attract private clients. The Board questioned whether Firm A might offer enough inspection to secure city approval while providing less service than developers needed.",
+     "The Board questioned whether the city engineer’s offer would give developers enough inspection to secure approval but less than they needed to protect their interests."
+    ]
+   },
+   "agents": 3,
+   "revised": {
+    "http://proethica.org/ontology/case/177#Proper_Solicitation_in_City_Engineer_Marketing": "Firm A marketed its services to developers by using its position as city engineer to promise a 50 percent saving on inspection costs.",
+    "http://proethica.org/ontology/case/177#Proper_Solicitation_via_City_Position": "The Board questioned whether the city engineer’s offer would give developers enough inspection to secure approval but less than they needed to protect their interests."
+   },
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found that the city engineer could not ethically provide the overlapping review and inspection services for private developers."
+   },
+   "review": "A 50 percent inspection savings claim used the city position to solicit private clients. The Board separately questioned whether that arrangement could shortchange the developer.",
+   "checks": [
+    [
+     "Firm_A_Proper_Solicitation_Duty",
+     "derivedFromPrinciple",
+     [
+      "Proper_Solicitation_in_City_Engineer_Marketing",
+      "Proper_Solicitation_via_City_Position"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+   "effects": {
+    "full": [
+     86,
+     164
+    ],
+    "board": [
+     75,
+     112
+    ]
+   },
+   "version": 20,
+   "sha256": "d29950cce7e258b029bfa64a5d1053f85c4b5b593d68d97ceb231775942933c1"
+  },
+  "178": {
+   "finding": "The Board allowed A to establish a firm in Clover City and seek work from ABC’s clients after a year had passed.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board allowed A to establish a firm in Clover City and seek work from ABC’s clients after a year had passed."
+   },
+   "review": "The Board allowed A to establish a firm in Clover City and seek work from ABC’s clients after a year had passed.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+   "effects": {
+    "full": [
+     91,
+     207
+    ],
+    "board": [
+     80,
+     148
+    ]
+   },
+   "version": 19,
+   "sha256": "3363f019d165520e7372629b3252f3c63f1b6a84c40267679e2b7ac7f91263e8"
+  },
+  "181": {
+   "finding": "The Board advised A to discuss the safety concern with B immediately and explain the need to notify authorities if they could not resolve it.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board advised A to discuss the safety concern with B immediately and explain the need to notify authorities if they could not resolve it."
+   },
+   "review": "A discovered a possible violation in peer review. The Board distinguishes immediate danger from uncertainty and explains when unresolved concerns require external notice.",
+   "checks": [
+    [
+     "Engineer_A_Peer_Reviewer",
+     "adheresToPrinciple",
+     [
+      "Public_Safety_Paramount_in_Peer_Review",
+      "Public_Welfare_in_Peer_Review"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+   "effects": {
+    "full": [
+     78,
+     185
+    ],
+    "board": [
+     67,
+     135
+    ]
+   },
+   "version": 25,
+   "sha256": "2543d8c5d129a046885211b61271fa0a91369c836855369c4b1d1d48fa6e7bd0"
+  },
+  "184": {
+   "finding": "The Board allowed Z to work on equipment that protects personnel, to decline participation on grounds of conscience and to finish this project while declining future munitions work.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board": "The Board allowed Z to work on equipment that protects personnel, to decline participation on grounds of conscience and to finish this project while declining future munitions work."
+   },
+   "review": "The Board allowed Z to work on equipment that protects personnel, to decline participation on grounds of conscience and to finish this project while declining future munitions work.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+   "effects": {
+    "full": [
+     119,
+     269
+    ],
+    "board": [
+     108,
+     189
+    ]
+   },
+   "version": 13,
+   "sha256": "843bc69d90d99d8094f24fd13d6dc29687dc67b46f7587881be78ac882dd1781"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 70,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "170",
+   "171",
+   "173",
+   "174",
+   "175",
+   "176",
+   "177",
+   "178",
+   "181",
+   "184"
+  ]
+ }
+}
