@@ -1,0 +1,26 @@
+{
+ "cases": 120,
+ "consistent": 120,
+ "rule": "193d80a82d630a2d44461e1788959bcba761c5aaeb5ebbd849393babd8f00325",
+ "findings": {
+  "RoleArchetypeShape": 13
+ },
+ "reviewed": [
+  "http://proethica.org/ontology/case/6#Private_Developers_Participants",
+  "http://proethica.org/ontology/case/10#Firm_AER_Principals",
+  "http://proethica.org/ontology/case/12#County_Staff_Construction_Services",
+  "http://proethica.org/ontology/case/17#Person_B_ZZZ_Representative",
+  "http://proethica.org/ontology/case/79#Developers_Regulated_Parties",
+  "http://proethica.org/ontology/case/92#Food_Processing_Plants_Dischargers",
+  "http://proethica.org/ontology/case/94#Other_Engineer_Witnesses",
+  "http://proethica.org/ontology/case/128#Friend_X_Non-Engineer_Friend",
+  "http://proethica.org/ontology/case/129#Plaintiff_Injured_Party",
+  "http://proethica.org/ontology/case/131#Firm_Principal_Escalation_Recipient",
+  "http://proethica.org/ontology/case/166#Employment_Counselor_Advisor",
+  "http://proethica.org/ontology/case/177#Private_Developers_Regulated_Party",
+  "http://proethica.org/ontology/case/179#Plaintiff_Product_Liability_Litigant"
+ ],
+ "new": 0,
+ "changed": 0,
+ "absent": 0
+}
