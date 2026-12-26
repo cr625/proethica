@@ -1,0 +1,724 @@
+{
+  "batch": 8,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 136,
+      "ber": "90-5",
+      "source": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+      "finding": "The Board used 84-5 for public safety and distinguished the inspection report in 82-2. The tenants faced an immediate threat.",
+      "citations": [
+        {
+          "id": 105638,
+          "resource": 105567,
+          "number": "84-5",
+          "link": 89,
+          "treatment": "supporting",
+          "lines": [
+            33,
+            35,
+            49
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "be5064b1c734f4b7cbdab73f6bfe00480633f83471fc678b0a1debe63c17f944",
+          "passages": "33b-e 35e-g 49c"
+        },
+        {
+          "id": 105639,
+          "resource": 105568,
+          "number": "82-2",
+          "link": 97,
+          "treatment": "distinguishing",
+          "lines": [
+            41,
+            47,
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "5fa2c895b25fb1a2a201965a7b06326725cf0d2476cf516831903ad95d95d4a9",
+          "passages": "41d 47a-c 53a"
+        }
+      ],
+      "related": [],
+      "ontology": "af1bfa91eb51e947f1da35bd9191a8a2f90a68e9bbeae23444781ff78ac0c096",
+      "verified": {
+        "case": 136,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            80,
+            189
+          ],
+          "full": [
+            90,
+            249
+          ]
+        }
+      }
+    },
+    {
+      "case": 137,
+      "ber": "00-5",
+      "source": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+      "finding": "Each example required a response to a specific hazard. The bridge conclusion calls for enforcing the five-ton limit, escalating if ineffective, assessing the support and considering a licensing report.",
+      "citations": [
+        {
+          "id": 109234,
+          "resource": 109146,
+          "number": "92-6",
+          "link": 149,
+          "treatment": "supporting",
+          "lines": [
+            45,
+            49,
+            55
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "0478d43dab8ed80c4f9597f1dfd1ccc5be97f8db1639d7d02c4120574de132b5",
+          "passages": "45a-c 49a-c 55a-c",
+          "citationContext": "In 92-6 the Board said B had to recommend analysis of material that might be hazardous.",
+          "principleEstablished": "B had to explain the suspicion to the client. If testing confirmed a hazard, the client had to follow the applicable disposal rules."
+        },
+        {
+          "id": 109235,
+          "resource": 109147,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            51,
+            55
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1f117893bb80f7663b6769cd2fe9fd9593a8c2f466a998fbf247d0b0ff4179fa",
+          "passages": "51a-b 51g-j 55a-c",
+          "citationContext": "In 89-7 the Board required notice to public authorities about unsafe building systems despite a confidentiality agreement.",
+          "principleEstablished": "Mentioning the electrical and mechanical defects in the structural report left the danger to occupants unaddressed."
+        },
+        {
+          "id": 109236,
+          "resource": 109148,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "supporting",
+          "lines": [
+            53,
+            59
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "91c33eb9a83c5f5020e594c32002d7b8e6e163edcbd97a04f78e131117af5586",
+          "passages": "53a 53h-i 59a-b",
+          "citationContext": "In 90-5 immediate danger to tenants required direct warning despite the attorney’s instruction to keep the findings confidential.",
+          "principleEstablished": "The engineer had to warn tenants and public authorities directly. The bridge decision calls for immediate action on the five-ton limit and further notice if enforcement fails."
+        }
+      ],
+      "related": [],
+      "ontology": "f88d21f2323d2872078589973df7d998a86e246e141f7ab51a861c05100372ac",
+      "verified": {
+        "case": 137,
+        "cards": 3,
+        "excerpts": 9,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            105,
+            194
+          ],
+          "full": [
+            116,
+            270
+          ]
+        }
+      }
+    },
+    {
+      "case": 139,
+      "ber": "10-5",
+      "source": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+      "finding": "The off-site issue fell outside A’s assignment. The Board limited the duty to internal notice on the express assumption of no imminent danger.",
+      "citations": [
+        {
+          "id": 111971,
+          "resource": 111920,
+          "number": "65-12",
+          "link": 160,
+          "treatment": "distinguishing",
+          "lines": [
+            39,
+            49
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7561e2005820de2277ac4927595bd814fd30052ee85837b19f0294fe0b2bfe3f",
+          "passages": "39a-c 49a-b",
+          "principleEstablished": "In 65-12 the engineers were responsible for the machinery. The Board said they should seek changes and refuse further participation until satisfied it was safe."
+        },
+        {
+          "id": 111972,
+          "resource": 111921,
+          "number": "82-5",
+          "link": 157,
+          "treatment": "distinguishing",
+          "lines": [
+            41,
+            43,
+            49
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "10fca23c7d1dc4978bab1ced3cf88f5335729eba9cbbbfb13050f783f17592c4",
+          "passages": "41a 43a 49a",
+          "principleEstablished": "The Board identified no public safety danger in 82-5. Here it required internal notice of a potential danger outside A’s assignment."
+        },
+        {
+          "id": 111973,
+          "resource": 111922,
+          "number": "88-6",
+          "link": 92,
+          "treatment": "distinguishing",
+          "lines": [
+            45,
+            47,
+            55
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "bed75feacda207ef297b6a8f6cb7e896eb0da7f40d661400ef86810990ea9e9b",
+          "passages": "45a 47a-b 55a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "221bb16b9eb02df9bad56463fe73f9895d65c4178657b09805a25064adbb54b8",
+      "verified": {
+        "case": 139,
+        "cards": 3,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            48,
+            74
+          ],
+          "full": [
+            59,
+            107
+          ]
+        }
+      }
+    },
+    {
+      "case": 140,
+      "ber": "12-11",
+      "source": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+      "finding": "The bridge and barn illustrate different levels of response. For the ramp the Board required immediate verbal notice to the supervisor and writing if necessary.",
+      "citations": [
+        {
+          "id": 112491,
+          "resource": 112397,
+          "number": "00-5",
+          "link": 137,
+          "treatment": "distinguishing",
+          "lines": [
+            37,
+            39,
+            43
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "336dea2c49c59206b73c501794eb5e4dc03b11a8a266817fe0a600002ceb2fd1",
+          "passages": "37a 39a-d 43a-e"
+        },
+        {
+          "id": 112492,
+          "resource": 118351,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            39
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "16e7dd2e3470abe87c45d72d3a4b049bdd1ac7adb726ec6f175ed7657b464ed3",
+          "passages": "39f-g"
+        },
+        {
+          "id": 112493,
+          "resource": 118349,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "supporting",
+          "lines": [
+            39
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "c9eea2fbe2f5d57ae4af29ddde800f1ce784fb54b8079cfe0e1ecbd6b3435a94",
+          "passages": "39f-g"
+        },
+        {
+          "id": 112494,
+          "resource": 118350,
+          "number": "92-6",
+          "link": 149,
+          "treatment": "supporting",
+          "lines": [
+            39
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "2ad21595e7a262a6c888d93711466f7f020a5183bb714288dc5dbe497b911138",
+          "passages": "39f-g"
+        },
+        {
+          "id": 112495,
+          "resource": 112398,
+          "number": "07-10",
+          "link": 133,
+          "treatment": "analogizing",
+          "lines": [
+            41,
+            45
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1071119d013918203fabba32a9c9be8cff10f0cfc3da84c50df6d7c8c51f9061",
+          "passages": "41a 41e-g 45a",
+          "principleEstablished": "The barn decision recommended written follow-up. For the ramp the Board required immediate verbal notice to the supervisor, followed by written notice if necessary."
+        }
+      ],
+      "related": [],
+      "ontology": "58b34f8262e7f7789bf69c9ccca9e7e8e414702fbc2fa8d235a1c0e6d0219c6e",
+      "verified": {
+        "case": 140,
+        "cards": 5,
+        "excerpts": 9,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            85,
+            116
+          ],
+          "full": [
+            96,
+            175
+          ]
+        }
+      }
+    },
+    {
+      "case": 141,
+      "ber": "10-8",
+      "source": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+      "finding": "The Board borrowed the loyalty principle. It allowed the request under the state’s procedures and recommended waiting until after submission.",
+      "citations": [
+        {
+          "id": 112124,
+          "resource": 112064,
+          "number": "93-3",
+          "link": 126,
+          "treatment": "supporting",
+          "lines": [
+            51,
+            53,
+            61
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "8f21f68f7582bd2dfbd599900a71e6a40cf9acab7141df2a159c963e396dfaf1",
+          "passages": "51a 51c-d 53a 61a-b",
+          "principleEstablished": "The Board applied the duty to serve legitimate client interests. It allowed the records request here and advised waiting until after the firm submitted its qualifications."
+        }
+      ],
+      "related": [],
+      "ontology": "6ec107cfa18c841127a00cbd160d1a026893516a73c6fea938ba7c5754e47f81",
+      "verified": {
+        "case": 141,
+        "cards": 1,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            65,
+            107
+          ],
+          "full": [
+            76,
+            158
+          ]
+        }
+      }
+    },
+    {
+      "case": 142,
+      "ber": "16-10",
+      "source": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+      "finding": "Existing discharge limits and a specific suspected respirator defect differed from general safety concerns in a field without standards. The Board permitted testimony subject to conditions.",
+      "citations": [
+        {
+          "id": 113913,
+          "resource": 118353,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "distinguishing",
+          "lines": [
+            69,
+            75
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "d4e1b9ac21b7b895e689335635ff5c3fe104ef0eef9f64ed7399c839bae8b263",
+          "passages": "69a 69h-k 75a-c"
+        },
+        {
+          "id": 113914,
+          "resource": 118352,
+          "number": "08-10",
+          "link": 150,
+          "treatment": "distinguishing",
+          "lines": [
+            71,
+            73,
+            77
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "bc34d14d7ab92bdeaac54d25a57ac319fb90472730257123889b9e32ca8ec0ca",
+          "passages": "71a 73a-d 77b",
+          "principleEstablished": "The respirator case called for internal inquiries first. Here the Board advised a former employee to bring a good-faith safety concern to the appropriate authorities."
+        }
+      ],
+      "related": [],
+      "ontology": "3f8fa8a6e6c0f432b4eab4814cb14b18975d64e09b862fa7d41063c77037d68e",
+      "verified": {
+        "case": 142,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            87,
+            179
+          ],
+          "full": [
+            98,
+            247
+          ]
+        }
+      }
+    },
+    {
+      "case": 143,
+      "ber": "67-1",
+      "source": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+      "finding": "Only 60-5 supplies the quotation. The earlier opinions illustrate divided loyalties under the Canons and Rules. The later Code addressed this conflict explicitly.",
+      "citations": [
+        {
+          "id": 101337,
+          "resource": 118354,
+          "number": "60-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13,
+            15
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "cc24079646f4c0ed4be75525e92d11f54d17d4d21f280b034684cbf1f232ebb2",
+          "passages": "13a-b 15a"
+        },
+        {
+          "id": 101338,
+          "resource": 118356,
+          "number": "62-7",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13,
+            15
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "cf395bde0af3762ee26fe2cbffcc18171682cf5ca9556178d9176905904ec605",
+          "passages": "13a-b 15a"
+        },
+        {
+          "id": 101339,
+          "resource": 118355,
+          "number": "62-21",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13,
+            15
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "f28aa47eb9d0049e0d1948a5fb836ffe1496caddf67eea51b9f5aacb9998932a",
+          "passages": "13a-b 15a"
+        },
+        {
+          "id": 101340,
+          "resource": 118357,
+          "number": "63-5",
+          "link": 103,
+          "treatment": "supporting",
+          "lines": [
+            13,
+            15
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "a8c466866508cf4d0e4def455f543163d7d962cd89b3068c69228d0e31f4d244",
+          "passages": "13a-b 15a",
+          "principleEstablished": "Case 63-5 permitted a part-time city engineer to design for the city with safeguards against divided loyalty. Here Doe reviewed and voted on his own private plans."
+        }
+      ],
+      "related": [],
+      "ontology": "ebb69baad6830b3ae1060b8dfea21652dc26bc41a52e37c33384a72395c6d911",
+      "verified": {
+        "case": 143,
+        "cards": 4,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            51,
+            87
+          ],
+          "full": [
+            61,
+            122
+          ]
+        }
+      }
+    },
+    {
+      "case": 144,
+      "ber": "02-8",
+      "source": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+      "finding": "Employer knowledge was a fact in 97-1 and an assumption here. The potential for compromised decisions involving the same municipalities remained.",
+      "citations": [
+        {
+          "id": 109862,
+          "resource": 118358,
+          "number": "97-1",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            51,
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "2e8120f12c9eedea9b00241ebbdbc6b4290aa1e5b7a792ef057b76d68d3bcfc2",
+          "passages": "51b-d 53a-b 53f"
+        }
+      ],
+      "related": [],
+      "ontology": "75968ed1d6f6d557f37e594f20a3549560fe2fd8315ed532895e0524e4a00fba",
+      "verified": {
+        "case": 144,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            54,
+            91
+          ],
+          "full": [
+            65,
+            131
+          ]
+        }
+      }
+    },
+    {
+      "case": 145,
+      "ber": "07-12",
+      "source": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+      "finding": "The Board applied both comparisons to a stronger overlap in the same field. It left open whether the use of a government presentation was intentional.",
+      "citations": [
+        {
+          "id": 111365,
+          "resource": 111285,
+          "number": "67-1",
+          "link": 143,
+          "treatment": "analogizing",
+          "lines": [
+            95,
+            99
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "79c169cc21efdbeb30b6162d8a6d0df61fbdc209d33a8c36515d0a66d94266af",
+          "passages": "95b-f 95h 99a-c"
+        },
+        {
+          "id": 111366,
+          "resource": 111286,
+          "number": "02-8",
+          "link": 144,
+          "treatment": "analogizing",
+          "lines": [
+            97,
+            99
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "d86feb19a3040fa5ae1651e8b866a1ed28fb951768d754d6a6177251bc12e159",
+          "passages": "97a 97g-h 99a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "e0ea50e0b71bfcdae86560e114bf1a28900115b5b03a97d114525ce0832f879b",
+      "verified": {
+        "case": 145,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            77,
+            132
+          ],
+          "full": [
+            88,
+            191
+          ]
+        }
+      }
+    },
+    {
+      "case": 146,
+      "ber": "19-1",
+      "source": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+      "finding": "The opinion distinguishes a private condition from misconduct. The earlier complaint was an allegation. Only the contractor’s license case required disclosure on the application.",
+      "citations": [
+        {
+          "id": 114731,
+          "resource": 118361,
+          "number": "97-11",
+          "link": 147,
+          "treatment": "distinguishing",
+          "lines": [
+            37,
+            39,
+            41
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "59278968aea2ccfc27c895bbeebb9acab6f5fec4d1c0eb737e4aad9bf24cfe59",
+          "passages": "37a-b 39a-c 41a"
+        },
+        {
+          "id": 114732,
+          "resource": 118360,
+          "number": "75-5",
+          "link": 151,
+          "treatment": "distinguishing",
+          "lines": [
+            43,
+            49
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "8e9888e2f13cec6e7665741ed811f68cc859cd36fd4b5303815ac4dda1f105fe",
+          "passages": "43a 43e 49a-c",
+          "citationContext": "In Case 75-5 the Board found the specific personal misconduct violated the Code even outside engineering practice. It explained why public confidence in professional integrity mattered."
+        },
+        {
+          "id": 114733,
+          "resource": 118359,
+          "number": "03-6",
+          "link": 148,
+          "treatment": "distinguishing",
+          "lines": [
+            45,
+            47
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "da39ed281aa75ab94892bd8698b435cf04759ffe33509ac0b8a5f7b72303c329",
+          "passages": "45a 45f-h 47a-d"
+        }
+      ],
+      "related": [],
+      "ontology": "62ba90e42f476ebde1b5797fd6e620656e97aeb644b8cac37f3bca2b8fa2acf0",
+      "verified": {
+        "case": 146,
+        "cards": 3,
+        "excerpts": 9,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            56,
+            87
+          ],
+          "full": [
+            67,
+            128
+          ]
+        }
+      }
+    }
+  ]
+}
