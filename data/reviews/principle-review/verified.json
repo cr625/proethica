@@ -1,0 +1,75 @@
+{
+ "cases": [
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "11",
+  "13",
+  "17",
+  "60",
+  "71",
+  "75",
+  "76",
+  "77",
+  "82",
+  "83",
+  "113",
+  "117",
+  "120",
+  "125",
+  "141",
+  "143",
+  "163",
+  "166",
+  "173",
+  "181"
+ ],
+ "review": {
+  "flagged": 133,
+  "opinions": 20,
+  "companion_updates": 6,
+  "page_checks": 158,
+  "added": 28,
+  "removed": 41,
+  "retired_derivations": 41,
+  "extra_analyses": 9
+ },
+ "totals": {
+  "working": 151,
+  "duties": 488,
+  "capabilities": 620,
+  "principles": 539,
+  "duty_capabilities": 553,
+  "guidance": 268,
+  "resolved": 558,
+  "pairs": 71,
+  "paired_links": 63,
+  "paired_actions_with_links": 43,
+  "prompts": 3145
+ },
+ "checks": {
+  "cases": 120,
+  "tabs": 960,
+  "graphs": 240,
+  "unchanged_role_warnings": {
+   "6": [
+    "Private_Developers_Participants"
+   ],
+   "17": [
+    "Person_B_ZZZ_Representative"
+   ],
+   "166": [
+    "Employment_Counselor_Advisor"
+   ]
+  },
+  "unresolved_guidance": 0,
+  "tests_passed": 350,
+  "argument_reviews": 120,
+  "active_withdrawals": 0,
+  "types": 3998
+ },
+ "working_only": "Five actions in 120, 141, 146 and 151 have matching analysis records. They remain outside the published case graphs."
+}
