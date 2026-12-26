@@ -1,0 +1,161 @@
+{
+ "72": {
+  "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+  "quoted_text": "upon learning of the hearing",
+  "ontology_sha256": "01f55de148c7fdc092b5fad2208d14cd1838ee2b5312404692be72039aec5197",
+  "entities": {
+   "Engineer_Doe_Faithful_Agent_Duty": "Engineer Doe Faithful Agent Duty",
+   "Engineer_Doe_Public_Safety_Duty": "Engineer Doe Public Safety Duty",
+   "Engineer_Doe_Authority_Reporting_Duty": "Engineer Doe Authority Reporting Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "yes",
+  "reason": "After the contract ends Doe learns of the hearing and XYZ’s contrary data. The Board dates Doe’s duty to inform the authority to that discovery. XYZ had asked for no written report.",
+  "applied": false,
+  "prompt": 8933
+ },
+ "73": {
+  "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+  "quoted_text": "potential rolling blackouts",
+  "ontology_sha256": "f6e89e0f50d64428cdce648075485c810a025ff37c5de41e76726b3028476b10",
+  "entities": {
+   "Engineer_A_Blackout_Risk_Disclosure_Duty": "Engineer A Blackout Risk Disclosure Duty",
+   "Engineer_A_Reliability_Reporting_Duty": "Engineer A Reliability Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A must give the board information about generation, storage costs and reliability. The board receives the report. A still owes the disclosure.",
+  "applied": false,
+  "prompt": 11099
+ },
+ "78": {
+  "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+  "quoted_text": "only providing the report",
+  "ontology_sha256": "445a3026213b73927867591114721b247b08fe03ae6360f073ad2f71fab9dace",
+  "entities": {
+   "Engineer_A_Client_Defect_Reporting_Duty": "Engineer A Client Defect Reporting Duty",
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Corrective_Action_Escalation_Duty": "Engineer A Corrective Action Escalation Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board expressly says the report to the insurer was insufficient. A must pursue further means of warning those affected.",
+  "applied": false,
+  "prompt": 10857
+ },
+ "82": {
+  "source_sha256": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+  "quoted_text": "on behalf of the Citizens Committee",
+  "ontology_sha256": "cdb963ca965f00cb1e392622563c88fec3ebd9f2955f08a5a492845211e10f09",
+  "entities": {
+   "Engineer_A_Public_Welfare_Duty": "Engineer A Public Welfare Duty",
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty",
+   "Engineer_A_Civic_Service_Duty": "Engineer A Civic Service Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A may advocate minimum standards through the committee. The supervisor’s threat of dismissal raises a separate issue. The committee does not assume A’s duty.",
+  "applied": false,
+  "prompt": 9003
+ },
+ "83": {
+  "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+  "quoted_text": "advised the client of its inclusion",
+  "ontology_sha256": "35b5f05fd885f0e65f9e1d0cd91866219a87499de470d0218fa8925866d6a566",
+  "entities": {
+   "Engineer_A_Complete_Report_Duty": "Engineer A Complete Report Duty",
+   "Engineer_A_Report_Inclusion_Duty": "Engineer A Report Inclusion Duty",
+   "Engineer_A_Client_Advisement_Duty": "Engineer A Client Advisement Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A must include the threat to the species in the written report and advise the client. A owes both communications.",
+  "applied": false,
+  "prompt": 10390
+ },
+ "84": {
+  "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+  "quoted_text": "appropriate public authorities",
+  "ontology_sha256": "9292781da05a4e09682e704d0c7d944ae9571b7aa9c2514f0eed73dd00e17e71",
+  "entities": {
+   "Engineer_A_Occupant_Safety_Duty": "Engineer A Occupant Safety Duty",
+   "Engineer_A_Safety_Violation_Reporting_Duty": "Engineer A Safety Violation Reporting Duty",
+   "Engineer_A_Authority_Notification_Duty": "Engineer A Authority Notification Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board faults A for failing to report the violations. The intended recipients never take over A’s responsibility to notify them.",
+  "applied": false,
+  "prompt": 9556
+ },
+ "85": {
+  "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+  "quoted_text": "he knew were incomplete",
+  "ontology_sha256": "5d020bddbd383fd3a290cafa36b6910c51aca346ca5d4c81e66969f9cbb53d89",
+  "entities": {
+   "Engineer_A_Incompleteness_Disclosure_Duty": "Engineer A Incompleteness Disclosure Duty",
+   "Engineer_A_Complete_Design_Delivery_Duty": "Engineer A Complete Design Delivery Duty",
+   "Engineer_C_Informed_Bid_Duty": "Engineer C Informed Bid Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "The Board evaluates the original submission, approval and bid. Later construction difficulties show the consequences of decisions made with incomplete plans.",
+  "applied": false,
+  "prompt": 10097
+ },
+ "86": {
+  "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+  "quoted_text": "If appropriate steps are not taken",
+  "ontology_sha256": "27d7dd11c0703843c1d1b6abd231537b17e402ca812551158a604a577dbe42d3",
+  "entities": {
+   "Engineer_A_Client_Notification_Duty": "Engineer A Client Notification Duty",
+   "Engineer_A_Remediation_Monitoring_Duty": "Engineer A Remediation Monitoring Duty",
+   "Engineer_A_Authority_Reporting_Duty": "Engineer A Authority Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A should contact the client and must bring the issue to the authorities if the client fails to respond adequately. A performs both steps.",
+  "applied": false,
+  "prompt": 10291
+ },
+ "87": {
+  "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+  "quoted_text": "withdraw from the project",
+  "ontology_sha256": "dea072d4d772fed6944cead1f1637b1b98d42c9db1e47014733bc8bf905b86b7",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Client_Persuasion_Duty": "Engineer A Client Persuasion Duty",
+   "Engineer_A_Conditional_Withdrawal_Duty": "Engineer A Conditional Withdrawal Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "If persuasion fails, A should withdraw. The opinion does not identify a successor who takes responsibility for A’s work.",
+  "applied": false,
+  "prompt": 10905
+ },
+ "88": {
+  "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+  "quoted_text": "if the Client B denies",
+  "ontology_sha256": "f8ab89c6d3fd9be9f38e39c15e6244bbe0b99261da3e17ce29d25fe7dd4fbdce",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Public_Safety_Duty_Beyond_Law": "Engineer A Public Safety Duty Beyond Law",
+   "Engineer_A_Future_Conditions_Duty": "Engineer A Future Conditions Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board describes when A should put the concern in a report. Regulatory agencies and the public consider it. A retains responsibility for the warning.",
+  "applied": false,
+  "prompt": 11074
+ }
+}
