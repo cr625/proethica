@@ -1,0 +1,205 @@
+{
+ "cases": {
+  "60": {
+   "finding": "A accepted the engagement. The Board’s conditional permission depended on qualifications independent of engineering. It concerned how A could present expertise.",
+   "checked": {
+    "Engagement_Acceptance": {
+     "analysis": "CausalLink_Engagement_Acceptance",
+     "record": "115989",
+     "action": "115930",
+     "evaluation": [
+      "Non-Engineering_Expert_Services_Permission"
+     ]
+    }
+   },
+   "actions": {},
+   "source": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+   "effects": {
+    "full": [
+     78,
+     172
+    ],
+    "board": [
+     67,
+     121
+    ]
+   },
+   "version": 22,
+   "sha256": "2a0e845a900f98b1046edce75797dfa2fb8f6bcde73bc60e53111432ee12c343"
+  },
+  "71": {
+   "finding": "The Board applied objectivity and completeness to evaluate B’s omissions. B made no inquiries of the people on site and left the equipment failure and evidence of refusal out of the report.",
+   "checked": {
+    "Consultation_Omission": {
+     "analysis": "CausalLink_Consultation_Omission",
+     "record": "107380",
+     "action": "107286",
+     "evaluation": [
+      "Objectivity_in_Adversarial_Setting"
+     ]
+    },
+    "Selective_Report_Issuance": {
+     "analysis": "CausalLink_Selective_Report_Issuance",
+     "record": "107381",
+     "action": "107287",
+     "evaluation": [
+      "Complete_Reporting_in_Pile_Report"
+     ]
+    }
+   },
+   "actions": {},
+   "source": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "effects": {
+    "full": [
+     137,
+     316
+    ],
+    "board": [
+     126,
+     223
+    ]
+   },
+   "version": 22,
+   "sha256": "0f76a993346d5576db36dcd9c5b04140dddbdcef06370183964479792c8f21d2"
+  },
+  "77": {
+   "finding": "Federal contracts supplied the titles ENGCO used. Honesty explains the later concern about the impression the brochure conveyed. The Board used the same principle to criticize the original practice.",
+   "checked": {
+    "Personnel_Title_Assignment": {
+     "analysis": "CausalLink_Personnel_Title_Assignment",
+     "record": "107526",
+     "action": "107474",
+     "evaluation": [
+      "Honesty_in_Brochure_Titling"
+     ]
+    },
+    "Brochure_Distribution": {
+     "analysis": "CausalLink_Brochure_Distribution",
+     "record": "107528",
+     "action": "107475",
+     "evaluation": [
+      "Honesty_in_Brochure_Titling"
+     ]
+    }
+   },
+   "actions": {},
+   "source": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+   "effects": {
+    "full": [
+     69,
+     154
+    ],
+    "board": [
+     58,
+     111
+    ]
+   },
+   "version": 23,
+   "sha256": "8d2e0a0962e43f513af953674c873c98e91487254b552d17addd86a1c67b4588"
+  },
+  "117": {
+   "finding": "C promised selection in recognition of A’s help. Procurement integrity explains the Board’s objection to that promise.",
+   "checked": {
+    "Verbal_Selection_Promise": {
+     "analysis": "CausalLink_Verbal_Selection_Promise",
+     "record": "111558",
+     "action": "111501",
+     "evaluation": [
+      "Procurement_Integrity_in_City_X_Selection"
+     ]
+    }
+   },
+   "actions": {},
+   "source": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+   "effects": {
+    "full": [
+     60,
+     119
+    ],
+    "board": [
+     49,
+     84
+    ]
+   },
+   "version": 20,
+   "sha256": "9546aec1062bf35b0f3c3294226a358b4990fb8250e94aad82428fb3c026bd45"
+  },
+  "143": {
+   "finding": "Doe recommended and voted to approve plans he had prepared privately. The requirements for independent review and loyalty explain why Section 8(b) barred those acts.",
+   "checked": {
+    "Approval_Recommendation": {
+     "analysis": "CausalLink_Approval_Recommendation",
+     "record": "101374",
+     "action": "101316",
+     "evaluation": [
+      "Independent_Review_in_Subdivision_Approvals",
+      "Undivided_Loyalty_in_Dual_Capacity"
+     ]
+    },
+    "Approval_Vote": {
+     "analysis": "CausalLink_Approval_Vote",
+     "record": "101375",
+     "action": "101317",
+     "evaluation": [
+      "Independent_Review_in_Subdivision_Approvals",
+      "Undivided_Loyalty_in_Dual_Capacity"
+     ]
+    }
+   },
+   "actions": {},
+   "source": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+   "effects": {
+    "full": [
+     61,
+     122
+    ],
+    "board": [
+     51,
+     87
+    ]
+   },
+   "version": 24,
+   "sha256": "090e985ffc60f749a3d740ef00f69c668a7fb14caa272a3e8ba92480e146a5b1"
+  },
+  "166": {
+   "finding": "Doe wanted a job. The Board applied the rule against exaggerated claims when assessing the revised resume and found no violation. That result does not establish Doe’s motive.",
+   "checked": {
+    "Resume_Revision": {
+     "analysis": "CausalLink_Resume_Revision",
+     "record": "101828",
+     "action": "101773",
+     "evaluation": [
+      "Honesty_in_Employment_Qualifications",
+      "Honesty_in_Resume_Presentation"
+     ]
+    }
+   },
+   "actions": {},
+   "source": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+   "effects": {
+    "full": [
+     59,
+     116
+    ],
+    "board": [
+     49,
+     83
+    ]
+   },
+   "version": 21,
+   "sha256": "23331929d9953315862ecdc4e3d51549687f89af6c56914dcfaef73f81b319d4"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 18,
+  "tabs": 48,
+  "graphs": 12,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "60",
+   "117",
+   "143",
+   "166"
+  ]
+ }
+}
