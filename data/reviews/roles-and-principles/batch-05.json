@@ -1,0 +1,398 @@
+{
+ "cases": {
+  "87": {
+   "finding": "The Board advised A to explain the danger to the developer and withdraw if the developer continued to reject the design standard.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Future_Residents_and_General_Public": "A’s assessment identified a risk to future residents and others from coastal storm surge.",
+    "Agent_Local_Government_Officials": "The Board suggested that A consider approaching local officials about regional building codes.",
+    "Agent_NSPE_Board": "The Board advised A to explain the danger to the developer and withdraw if the developer continued to reject the design standard."
+   },
+   "review": "The projected surge informed the safety recommendation. The Board’s treatment of the cost objection explains why A could not simply defer to the client.",
+   "checks": [
+    [
+     "Engineer_A_Public_Safety_Duty",
+     "derivedFromPrinciple",
+     [
+      "Public_Welfare_in_Coastal_Design",
+      "Public_Welfare_in_Storm_Surge_Design"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+   "effects": {
+    "full": [
+     80,
+     190
+    ],
+    "board": [
+     69,
+     138
+    ]
+   },
+   "version": 21,
+   "sha256": "dea072d4d772fed6944cead1f1637b1b98d42c9db1e47014733bc8bf905b86b7"
+  },
+  "88": {
+   "finding": "The Board required A to consider climate risks and explained when A should report the concern to regulators and the public.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Applicable_Regulatory_Authorities": "B would authorize further analysis if regulators requested it. The Board described conditions for disclosing A’s concern to them.",
+    "Agent_Client_B": "B proposed a health care facility and directed A to proceed without a costly study unless regulators requested it.",
+    "Agent_Engineer_A": "A designed the access road and proposed a specialist study of flooding from the upgraded tidal crossing.",
+    "Agent_Upstream_Homeowners": "The proposed study would assess flood damage to a neighborhood of twenty homes upstream.",
+    "Agent_Board_of_Ethical_Review": "The Board required A to consider climate risks and explained when A should report the concern to regulators and the public."
+   },
+   "review": "The newer hydraulic information and the limits of historical data bear on design. The proposed study concerns upstream damage. The duty to consider significant foreseeable effects extends beyond the written rules.",
+   "checks": [
+    [
+     "Engineer_A_Consulting_Engineer",
+     "adheresToPrinciple",
+     [
+      "Climate_Change_Standards_Responsiveness",
+      "Evolving_Standards_in_Hydraulic_Evaluation"
+     ]
+    ],
+    [
+     "Engineer_A_Consulting_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_Paramount_Beyond_Law",
+      "Public_Welfare_in_Tidal_Crossing"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+   "effects": {
+    "full": [
+     104,
+     267
+    ],
+    "board": [
+     93,
+     197
+    ]
+   },
+   "version": 23,
+   "sha256": "f8ab89c6d3fd9be9f38e39c15e6244bbe0b99261da3e17ce29d25fe7dd4fbdce"
+  },
+  "89": {
+   "finding": "The Board found that A acted unethically by continuing when the client declined full-time representation on site.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Client": "The client declined to hire the recommended representative because of the cost.",
+    "Agent_Engineer_A": "A identified construction dangers and recommended a full-time on-site representative but proceeded without one.",
+    "Agent_State_Engineering_Registration_Board": "The opinion considers whether the state board’s rules would specifically require A’s determination.",
+    "Agent_Board_of_Ethical_Review": "The Board found that A acted unethically by continuing when the client declined full-time representation on site."
+   },
+   "review": "A’s technical judgment about the need for supervision and the decision to proceed despite the refusal are separate grounds for the Board’s finding.",
+   "checks": [
+    [
+     "Engineer_A_Consulting_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Safety_Over_Client_Cost",
+      "Public_Safety_in_On-Site_Representation"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+   "effects": {
+    "full": [
+     71,
+     178
+    ],
+    "board": [
+     60,
+     132
+    ]
+   },
+   "version": 20,
+   "sha256": "429352c0ae331a6d4ae3f351b556b20081f705c45d9ec9bbd0857e05b6722f1b"
+  },
+  "90": {
+   "finding": "The Board held that the Canons and Rules did not apply to the exclusively sub-professional services in the invitation to bid.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Clients": "The Board said clients should be able to distinguish a firm’s professional services from its other work.",
+    "Agent_Engineering_Firm": "The firm’s principals were professional engineers. The invitation concerned only work the opinion describes as sub-professional.",
+    "Agent_Public": "The Board considered the public interest in distinguishing these services from professional engineering.",
+    "Agent_NSPE_Board": "The Board held that the Canons and Rules did not apply to the exclusively sub-professional services in the invitation to bid."
+   },
+   "review": "The Board held that the Canons and Rules did not apply to the exclusively sub-professional services in the invitation to bid.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+   "effects": {
+    "full": [
+     52,
+     107
+    ],
+    "board": [
+     42,
+     78
+    ]
+   },
+   "version": 23,
+   "sha256": "ab7bd35df1c3c60ff0c1bbf2c0733345855c7d9e6d2d1782138cbcfed06ac15d"
+  },
+  "91": {
+   "finding": "The Board found that A’s obligations as an NSPE member prohibited the proposed payments despite their treatment under home-country law.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Foreign_National_and_Local_Governments": "A provided consulting, engineering and construction services to these governments.",
+    "Agent_Foreign_Public_Officials": "The question concerns offering officials cash or property to obtain or retain business. The facts describe no completed payment.",
+    "Agent_Board_of_Ethical_Review": "The Board found that A’s obligations as an NSPE member prohibited the proposed payments despite their treatment under home-country law."
+   },
+   "review": "The Board found that A’s obligations as an NSPE member prohibited the proposed payments despite their treatment under home-country law.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+   "effects": {
+    "full": [
+     77,
+     134
+    ],
+    "board": [
+     66,
+     88
+    ]
+   },
+   "version": 20,
+   "sha256": "24919d6f945cd9725909068b3e58bbf8728f9506d8696ea8b69c17531561d367"
+  },
+  "92": {
+   "finding": "The Board found A’s warnings within city government insufficient to discharge her duty to protect the public.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_City": "The City employed A as city engineer and director of public works and operated the sanitary system.",
+    "Agent_City_Council_Members": "A spoke privately with some council members about the risk of overflow.",
+    "Agent_Food_Processing_Plants": "The plants discharged vegetable waste during the canning season, which partly coincided with the rainy season.",
+    "Agent_State_Water_Pollution_Control_Authority": "The Board identified this authority as a likely recipient of A’s concerns beyond city government.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found A’s warnings within city government insufficient to discharge her duty to protect the public."
+   },
+   "review": "A owed loyalty to the City. The administrator’s directive could not prevent her from protecting the public when internal notice proved insufficient.",
+   "checks": [
+    [
+     "Engineer_A_City_Engineer",
+     "adheresToPrinciple",
+     [
+      "Employer_Loyalty_in_Chain_of_Command",
+      "Loyalty_Subordinated_to_Public_Safety"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+   "effects": {
+    "full": [
+     123,
+     352
+    ],
+    "board": [
+     112,
+     263
+    ]
+   },
+   "version": 23,
+   "sha256": "17a3777d06dde2848e2f92512eb3723beb4cdbfe9d68d9e8a0813c34938c063d"
+  },
+  "93": {
+   "finding": "The Board advised A to seek clarification from X first. An unsatisfactory explanation could require a report to the licensing board.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Client_L": "L had been a client of A’s firm and retained X for a project in State P.",
+    "Agent_Engineer_A": "A owned ABC Engineering in State P and learned that X’s firm lacked a current certificate there.",
+    "Agent_Engineer_X": "X owned XYZ Engineering in State Q and accepted the assignment in State P.",
+    "Agent_XYZ_Engineering": "The firm lacked a current certificate of authority to practice engineering in State P.",
+    "Agent_NSPE_Board": "The Board advised A to seek clarification from X first. An unsatisfactory explanation could require a report to the licensing board."
+   },
+   "review": "The Board advised A to seek clarification from X first. An unsatisfactory explanation could require a report to the licensing board.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+   "effects": {
+    "full": [
+     70,
+     156
+    ],
+    "board": [
+     59,
+     112
+    ]
+   },
+   "version": 16,
+   "sha256": "fed8897dcff2869b4f0ff40a20fa1bf0aafe232dafc2d548eb66cae3d3720037"
+  },
+  "94": {
+   "finding": "The Board found no violation in the omission and explained the engineer’s responsibility to judge relevance when testifying.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_City_Planning_Board": "The Planning Board heard the waterfront proposal, questioned A and received testimony from others about possible adverse effects.",
+    "Agent_Developer_F": "F engaged A for the proposed waterfront development in City X.",
+    "Agent_Engineer_A": "A discussed the benefits of parkland and answered the Planning Board’s questions without volunteering the potential traffic, air and noise effects.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found no violation in the omission and explained the engineer’s responsibility to judge relevance when testifying."
+   },
+   "review": "The facts and question name A. The published conclusion uses X. Preserve the original quotation and describe the finding without inventing another witness.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+   "effects": {
+    "full": [
+     76,
+     163
+    ],
+    "board": [
+     65,
+     115
+    ]
+   },
+   "version": 20,
+   "sha256": "7b377b0e72879535c7e0695c0f2470a6d9b5905babaa36afcb2cafe65035077d"
+  },
+  "96": {
+   "finding": "The Board allowed participation in the joint proposal subject to agency approval and compliance with state law.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_ABC_Engineering": "The agency retained ABC for a limited peer review. XYZ later invited the firm to join a design-build proposal.",
+    "Agent_Engineer_A": "A owned ABC and led the review of the agency’s plans and specifications.",
+    "Agent_State_Agency": "The agency prepared the design and later sought proposals based on plans that incorporated the review.",
+    "Agent_XYZ_Construction": "XYZ invited ABC to form a joint venture to bid on the transportation project.",
+    "Agent_Board_of_Ethical_Review": "The Board allowed participation in the joint proposal subject to agency approval and compliance with state law."
+   },
+   "review": "The Board allowed participation in the joint proposal subject to agency approval and compliance with state law.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+   "effects": {
+    "full": [
+     71,
+     161
+    ],
+    "board": [
+     60,
+     117
+    ]
+   },
+   "version": 19,
+   "sha256": "9ce5be9efa94f969d02bed5a741da90e4b08f1f0fe62cdb600699561cbd1b6d2"
+  },
+  "97": {
+   "finding": "The Board found that A breached confidentiality by sending the buyers’ report to the sellers’ real estate firm.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Client": "The prospective buyers paid for the inspection and objected that wider distribution could weaken their bargaining position.",
+    "Agent_Engineer_A": "A inspected the home for the buyers and sent a copy of the report to the firm handling the sale.",
+    "Agent_Owners": "The owners were the sellers with whom the buyers expected to negotiate.",
+    "Agent_Real_Estate_Firm": "The firm represented the owners and received the report prepared for the buyers.",
+    "Agent_Board_of_Ethical_Review": "The Board found that A breached confidentiality by sending the buyers’ report to the sellers’ real estate firm."
+   },
+   "review": "The buyers objected to distribution outside the agreement. The Board separately explained their right to confidentiality even if the damage was slight.",
+   "checks": [
+    [
+     "Engineer_A_Inspection_Engineer",
+     "adheresToPrinciple",
+     [
+      "Client_Confidentiality_in_Report_Disclosure",
+      "Confidentiality_in_Inspection_Report_Distribution"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+   "effects": {
+    "full": [
+     69,
+     156
+    ],
+    "board": [
+     59,
+     114
+    ]
+   },
+   "version": 26,
+   "sha256": "88d7fb52139929525dd5ad53135c36b68b9c2172c2e81c07573114c59e4dbc04"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 68,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94",
+   "96",
+   "97"
+  ]
+ }
+}
