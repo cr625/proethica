@@ -1,0 +1,550 @@
+{
+ "cases": {
+  "110": {
+   "opinion_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+   "finding": "A recognized the gap between B’s chemical engineering background and the footing assignment and explained it to the contractor. The Board distinguished that report from the steps A should take if B refuses to withdraw.",
+   "reviewed": 2,
+   "capabilities": {
+    "107085": {
+     "label": "Engineer A Peer Competence Reporting",
+     "previous": [
+      "Reporting Obligation"
+     ],
+     "prior_links": [
+      107080
+     ],
+     "duties": [
+      107080
+     ]
+    },
+    "107086": {
+     "label": "Engineer A Competence Concern Recognition",
+     "previous": [
+      "Reporting Obligation"
+     ],
+     "prior_links": [
+      107080
+     ],
+     "duties": [
+      107080
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 18,
+   "sha256": "f5f297b50e64cbd38b68f8c7e4220f11e654007bfc08ca20425a41c1d1556f1e"
+  },
+  "123": {
+   "opinion_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "finding": "A must weigh the time saved against the effect on the family and objectively explain the alternatives. Moving the farmhouse is an option for the state to consider. JKL holds the route contract.",
+   "reviewed": 3,
+   "capabilities": {
+    "113255": {
+     "label": "Engineer A Interest Balancing Reasoning",
+     "previous": [
+      "Interest Balancing Obligation"
+     ],
+     "prior_links": [
+      113249
+     ],
+     "duties": [
+      113249
+     ]
+    },
+    "113256": {
+     "label": "Engineer A Solutions Advisory",
+     "previous": [
+      "Feasible Solutions Advisory Obligation"
+     ],
+     "prior_links": [
+      113250
+     ],
+     "duties": [
+      113250
+     ]
+    },
+    "113257": {
+     "label": "Engineer A Objectivity Maintenance",
+     "previous": [
+      "Objectivity Obligation"
+     ],
+     "prior_links": [
+      113251
+     ],
+     "duties": [
+      113251
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "113255",
+      113249
+     ],
+     [
+      "113256",
+      113250
+     ],
+     [
+      "113257",
+      113251
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 18,
+   "sha256": "e9f72454a0e5d27683264c37088e9ab61c254299d2880e87c91154ff06c623d7"
+  },
+  "124": {
+   "opinion_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+   "finding": "The Board inferred knowledge of the project from the firm’s work on the connecting road. That knowledge bears on informed comment and the possible civic responsibility of a qualified engineer. It does not require public criticism.",
+   "reviewed": 2,
+   "capabilities": {
+    "100473": {
+     "label": "Consulting Engineer Project Knowledge",
+     "previous": [
+      "Informed Public Comment Obligation",
+      "Civic Public Comment Obligation"
+     ],
+     "prior_links": [
+      100468,
+      100469
+     ],
+     "duties": [
+      100468,
+      100469
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 25,
+   "sha256": "d9cd9dc0dbb5564f1fad015586ddc27ebe93394e12107a6fbe3e6af33781d90e"
+  },
+  "132": {
+   "opinion_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+   "finding": "A identified a danger of collapse, alerted B and recommended bracing. Bracing was A’s suggestion. The Board called for continued work with B and written notice of the deficiencies to an authority after the unanswered call. Both steps require engagement and the notice requires disclosure.",
+   "reviewed": 8,
+   "capabilities": {
+    "114998": {
+     "label": "Engineer A Structural Assessment",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      114988
+     ],
+     "duties": [
+      114988
+     ]
+    },
+    "114999": {
+     "label": "Engineer A Collapse Risk Assessment",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      114988
+     ],
+     "duties": [
+      114988
+     ]
+    },
+    "115000": {
+     "label": "Engineer A Instability Recognition",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      114988
+     ],
+     "duties": [
+      114988
+     ]
+    },
+    "115001": {
+     "label": "Engineer A Risk Disclosure",
+     "previous": [
+      "Reporting Obligation",
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      114990
+     ],
+     "duties": [
+      114989,
+      114990
+     ]
+    },
+    "115002": {
+     "label": "Engineer A Bracing Advice",
+     "previous": [
+      "Safety Obligation"
+     ],
+     "prior_links": [
+      114988
+     ],
+     "duties": []
+    },
+    "115013": {
+     "label": "Engineer A Corrective Action Reach Judgment",
+     "previous": [
+      "Corrective Action Monitoring Obligation"
+     ],
+     "prior_links": [
+      115010
+     ],
+     "duties": [
+      115010
+     ]
+    },
+    "115014": {
+     "label": "Engineer A Resolution Pursuit Engagement",
+     "previous": [
+      "Corrective Action Monitoring Obligation"
+     ],
+     "prior_links": [
+      115010
+     ],
+     "duties": [
+      114989,
+      115010
+     ]
+    }
+   },
+   "added": [
+    [
+     "114989",
+     "115001"
+    ],
+    [
+     "114989",
+     "115014"
+    ]
+   ],
+   "removed": [
+    [
+     "114988",
+     "115002"
+    ]
+   ],
+   "retired_derivations": 1,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "115013",
+      115010
+     ],
+     [
+      "115014",
+      114989
+     ],
+     [
+      "115014",
+      115010
+     ]
+    ],
+    "no_longer_required": [
+     [
+      "115002",
+      "Engineer A Bracing Advice",
+      [
+       "Engineer_A"
+      ]
+     ]
+    ],
+    "overrides_unchanged": true
+   },
+   "version": 15,
+   "sha256": "418284176e85a6b9391c0bc70c67f4c4d5147ad34898272639c40c51c6604a47"
+  },
+  "133": {
+   "opinion_sha256": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+   "finding": "A notified the supervisor. Monitoring means judging whether enough time has passed for another letter. The Board also advised written notice to Jones. The facts give no elapsed period.",
+   "reviewed": 1,
+   "capabilities": {
+    "111135": {
+     "label": "Engineer A Corrective Action Monitoring",
+     "previous": [
+      "Corrective Action Monitoring Obligation"
+     ],
+     "prior_links": [
+      111129
+     ],
+     "duties": [
+      111129
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "111135",
+      111129
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 18,
+   "sha256": "92dbff73d2a544b79e46d44686ca15079abcdefc3ed836cf66b6baa50624ab79"
+  },
+  "141": {
+   "opinion_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "finding": "The agency supplied A’s qualifications. B made the request. The Board addressed B’s conduct and the timing of the request. It made no determination about the agency’s disclosure duties.",
+   "reviewed": 1,
+   "capabilities": {
+    "112082": {
+     "label": "State Agency Records Provision",
+     "previous": [
+      "State Agency FOIA Compliance Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 21,
+   "sha256": "8df80abbe181940dbdf5060f716f0304ba066a04beb4a0737cbde46b5ab25399"
+  },
+  "149": {
+   "opinion_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+   "finding": "B had to tell the client about the suspected hazard and recommend analysis. Inadequate advice endangered the public and the client’s interests. Disposal depended on confirmation. The Board did not direct B to notify a regulator.",
+   "reviewed": 1,
+   "capabilities": {
+    "106278": {
+     "label": "Engineer B Client Disclosure",
+     "previous": [
+      "Engineer B Faithful Agent Duty",
+      "Engineer B Hazardous Waste Notification Duty"
+     ],
+     "prior_links": [
+      106267
+     ],
+     "duties": [
+      106267,
+      106289,
+      106290
+     ]
+    }
+   },
+   "added": [
+    [
+     "106289",
+     "106278"
+    ],
+    [
+     "106290",
+     "106278"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 19,
+   "sha256": "bcdf5ef99d7453a1cc444037ccbfe4311b4dba17acfc99dea73bb85aab33eb66"
+  },
+  "150": {
+   "opinion_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+   "finding": "The Board weighed infant safety and loyalty to MedTech when explaining why A should inquire about internal action. External recourse remained conditional. A’s concern did not establish a defect.",
+   "reviewed": 2,
+   "capabilities": {
+    "111657": {
+     "label": "Engineer A Ethical Balancing",
+     "previous": [
+      "Internal Recourse Exhaustion Obligation",
+      "Faithful Agent Obligation"
+     ],
+     "prior_links": [
+      111648,
+      111649
+     ],
+     "duties": [
+      111648,
+      111649
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "111657",
+      111648
+     ],
+     [
+      "111657",
+      111649
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 19,
+   "sha256": "9cf810bb1cbf7bfcc3c540fe9f85b8725ead752b22b4f974d0b2c8fc420a3c8c"
+  },
+  "160": {
+   "opinion_sha256": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+   "finding": "B’s engineers warned their employer. Company B officials relayed the concern to A. The Board addressed the engineers’ responsibilities and assigned no separate duty to those officials.",
+   "reviewed": 1,
+   "capabilities": {
+    "101131": {
+     "label": "Company B Officials Concern Disclosure",
+     "previous": [
+      "Company B Officials Disclosure Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 23,
+   "sha256": "8fe59d3cacf09ffead1fcdd04b760ae5dd49070b181df7903d2d9adeff282c93"
+  },
+  "162": {
+   "opinion_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+   "finding": "The authority needed to screen firms and apply procurement rules. It received advice that it could allow a revision. The Board left the legal question open. Firm A assembled a stronger team, and fairness depended on competitors having the same chance to revise.",
+   "reviewed": 4,
+   "capabilities": {
+    "102694": {
+     "label": "Utility Authority Qualification Screening",
+     "previous": [
+      "Regulatory Compliance Obligation"
+     ],
+     "prior_links": [
+      102687
+     ],
+     "duties": [
+      102687
+     ]
+    },
+    "102695": {
+     "label": "Applying Procurement Rules to Proposals",
+     "previous": [
+      "Regulatory Compliance Obligation"
+     ],
+     "prior_links": [
+      102687
+     ],
+     "duties": [
+      102687
+     ],
+     "previous_label": "Authority’s Use of Legal Advice",
+     "previous_definition": "The authority received advice that the change faced no legal impediment. The opinion does not say the authority performed its own legal analysis.",
+     "definition": "The authority needed to apply the state law and local ordinance when evaluating proposals. It received advice that it could allow the revision. The Board declined to decide whether the authority complied with the law."
+    },
+    "102696": {
+     "label": "Firm A Team Assembly",
+     "previous": [
+      "Competence Referral Obligation"
+     ],
+     "prior_links": [
+      102688
+     ],
+     "duties": [
+      102688
+     ]
+    },
+    "102697": {
+     "label": "Firm A Fair Competition Conditioning",
+     "previous": [
+      "Fair Competition Obligation"
+     ],
+     "prior_links": [
+      102689
+     ],
+     "duties": [
+      102689
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "102695",
+      102687
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 22,
+   "sha256": "1903c3444211e9e376bd397880b8a6650bdb0e69ac16b57ab2653590745022cd"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 41,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "132",
+   "149",
+   "162"
+  ]
+ }
+}
