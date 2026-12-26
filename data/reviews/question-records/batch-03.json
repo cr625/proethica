@@ -1,0 +1,377 @@
+{
+ "cases": {
+  "83": {
+   "source_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+   "case_graph_sha256": "42728e8cd2364fad6077a8e4abeed1d5234d5a63ff264caec64cda5011f63548",
+   "finding": "The biologist brought the risk to A’s attention. A advised the developer orally and omitted the risk from the written report. The Board required inclusion and notice to the client.",
+   "questions": {
+    "111049": {
+     "question": "case-83#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      110900,
+      110901,
+      110903,
+      110902
+     ],
+     "actions": [
+      110971,
+      110972,
+      110973,
+      110974
+     ],
+     "events": [
+      110982
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "85": {
+   "source_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+   "case_graph_sha256": "bfada4c41458c4dba3f6b72f4ae2b176699131b7de817a545894c88fabd88669",
+   "finding": "A submitted incomplete plans, B approved them and C bid. C identified the deficiencies at the conference. A cited pressure to deliver. Neither the deadline nor the later admission supplied a competing duty for C.",
+   "questions": {
+    "109068": {
+     "question": "case-85#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      108901,
+      108902,
+      108903
+     ],
+     "actions": [
+      108981,
+      108982
+     ],
+     "events": [
+      108987,
+      108988
+     ],
+     "pairs": [],
+     "changed": [
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "109069": {
+     "question": "case-85#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      108903,
+      108901,
+      108906,
+      108902
+     ],
+     "actions": [
+      108981,
+      108982,
+      108983
+     ],
+     "events": [
+      108989
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "109070": {
+     "question": "case-85#Question_3",
+     "previous_pairs": 1,
+     "roles": [
+      108904,
+      108927,
+      108905,
+      108902
+     ],
+     "actions": [
+      108984,
+      108985
+     ],
+     "events": [
+      108989,
+      108990,
+      108991,
+      108992
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "86": {
+   "source_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+   "case_graph_sha256": "a01b3c8cb4020dabb3200c0143c1a802a7f357e9074ee7b42a02bf64c7c438fe",
+   "finding": "A discovered the fill after finishing work. The Board recommended contacting the client and required notice to authorities if the client failed to act. Neither step had happened.",
+   "questions": {
+    "110356": {
+     "question": "case-86#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      110231,
+      110232
+     ],
+     "actions": [
+      110281,
+      110282
+     ],
+     "events": [
+      110286,
+      110287
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "89": {
+   "source_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+   "case_graph_sha256": "94a9baeafaca7ed379882ba118d5ce1c0e96ed28ef4027e08e2aedf47047069e",
+   "finding": "A recommended a representative, accepted the client’s cost objection and proceeded. The Board required insistence or refusal. A’s earlier notice and the later need to insist had different functions.",
+   "questions": {
+    "104164": {
+     "question": "case-89#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      104054,
+      104055
+     ],
+     "actions": [
+      104102,
+      104103,
+      104104,
+      104106,
+      104105
+     ],
+     "events": [
+      104107,
+      104108
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "90": {
+   "source_sha256": "3d88ed38d33ae4880d3b42dfbf985b9cf4347377470fae3b1c75f13f33e7226e",
+   "case_graph_sha256": "e2494c52122a800a81cc4e5cf70a5fd18c6e212ad1e2548e0c20031993624997",
+   "finding": "The firm received an invitation concerning subprofessional work alone. The facts identify no bid submission. The later removal of Code sections played no part in the invitation.",
+   "questions": {
+    "100216": {
+     "question": "case-90#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      100143
+     ],
+     "actions": [
+      100173
+     ],
+     "events": [
+      100176
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "93": {
+   "source_sha256": "a34d1c69f6dbf325fff2404a8fe3e133e1f1371b342d3ee51e6b616c762ff339",
+   "case_graph_sha256": "fc902ae4c7a0f13c32e1ce2ff2074174021943a724bccbb09993445ed7846f57",
+   "finding": "A learned that the firm retained by former client L lacked a current certificate. The Board called for clarification before deciding whether to report. It did not say A had already approached X.",
+   "questions": {
+    "111873": {
+     "question": "case-93#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      111760,
+      111761,
+      111762,
+      111763
+     ],
+     "actions": [
+      111812,
+      111813
+     ],
+     "events": [
+      111817,
+      111816
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "94": {
+   "source_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+   "case_graph_sha256": "1ece7c500e2e970f9a6a0a9ce6a13838afa8c52eb7464cbde53ea036b078859e",
+   "finding": "A spoke about parkland. Other witnesses later raised adverse effects. Disclosure depended on professional judgment about relevance. The opinion calls the engineer X only in its conclusion.",
+   "questions": {
+    "110720": {
+     "question": "case-94#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      110605,
+      110606,
+      110607,
+      110608
+     ],
+     "actions": [
+      110648,
+      110649,
+      110650,
+      110651,
+      110652
+     ],
+     "events": [
+      110654,
+      110655,
+      110656
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "96": {
+   "source_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+   "case_graph_sha256": "0b11300d286b30d37297562605083e06e53c14bb5309265e17cda7efbb65a646",
+   "finding": "The review ended before the agency requested proposals. XYZ invited ABC to join. Approval and compliance were conditions for participation. The Board identified no misuse of confidential information.",
+   "questions": {
+    "114620": {
+     "question": "case-96#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      114515,
+      114516,
+      114517,
+      114518,
+      114519
+     ],
+     "actions": [
+      114560,
+      114561,
+      114562,
+      114563,
+      114564
+     ],
+     "events": [
+      114566,
+      114567
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "98": {
+   "source_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+   "case_graph_sha256": "11bca7fa73d41388c12ad950a88996f00a148326b6f4743447b2a40d9bef6bdd",
+   "finding": "A considered a private discussion with a potential bidder. The public meeting was an alternative the Board proposed. Fairness helps explain the problem even though the case supplies one duty record.",
+   "questions": {
+    "113014": {
+     "question": "case-98#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      112918,
+      112919,
+      112920,
+      112921,
+      112939
+     ],
+     "actions": [
+      112961,
+      112962,
+      112963
+     ],
+     "events": [],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "99": {
+   "source_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+   "case_graph_sha256": "ba024275f070e6d062b2dbbb54f7e0e85801317f165dfb377a545786f6c19fab",
+   "finding": "The administrative assistant handed A Firm B’s envelope. The published deadline and the time stamp establish the delay. The Board advised returning it unopened. The opinion gives no account of A doing so.",
+   "questions": {
+    "113489": {
+     "question": "case-99#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      113361,
+      113362,
+      113363,
+      113364
+     ],
+     "actions": [
+      113421,
+      113422,
+      113423,
+      113424
+     ],
+     "events": [
+      113427,
+      113428,
+      113429
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
