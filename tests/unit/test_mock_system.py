@@ -20,7 +20,7 @@ class TestMockLLMClient:
             'obligations_facts', 'obligations_discussion',
             'constraints_facts', 'constraints_discussion',
             'capabilities_facts', 'capabilities_discussion',
-            'provisions', 'questions', 'conclusions', 'transformation',
+            'provisions', 'questions', 'conclusions',
             'participants', 'decision_points'
         ]
 

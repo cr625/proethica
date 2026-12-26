@@ -1,4 +1,4 @@
-"""Rich Analysis Service for Step 4 Phase 2E.
+"""Rich Analysis Service for Step 4 Phase 2D.
 
 Three LLM-driven analyses that reveal relationships between extracted entities:
 1. Causal-Normative Links: How actions relate to obligations/principles
@@ -101,7 +101,7 @@ def check_resolution_pattern_consistency(patterns, holding_key=None) -> List[str
 
 
 class RichAnalyzer:
-    """Performs 2E rich analysis: causal links, question emergence, resolution patterns."""
+    """Performs 2D rich analysis: causal links, question emergence, resolution patterns."""
 
     BATCH_SIZE = 5
 
@@ -130,19 +130,19 @@ class RichAnalyzer:
         Returns:
             Tuple of (causal_links, question_analyses, resolution_patterns, llm_traces)
         """
-        logger.info(f"Phase 2E: Running rich analysis for case {case_id}")
+        logger.info(f"Phase 2D: Running rich analysis for case {case_id}")
         llm_traces = []
 
         causal_links = self.analyze_causal_normative_links(foundation, llm_traces)
-        logger.info(f"Phase 2E: {len(causal_links)} causal-normative links")
+        logger.info(f"Phase 2D: {len(causal_links)} causal-normative links")
 
         question_analysis = self.analyze_question_emergence(questions, foundation, llm_traces)
-        logger.info(f"Phase 2E: {len(question_analysis)} question emergence patterns")
+        logger.info(f"Phase 2D: {len(question_analysis)} question emergence patterns")
 
         resolution_analysis = self.analyze_resolution_patterns(
             conclusions, questions, provisions, foundation, llm_traces
         )
-        logger.info(f"Phase 2E: {len(resolution_analysis)} resolution patterns")
+        logger.info(f"Phase 2D: {len(resolution_analysis)} resolution patterns")
 
         self.store_rich_analysis(case_id, causal_links, question_analysis, resolution_analysis)
 

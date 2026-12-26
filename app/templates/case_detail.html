@@ -44,7 +44,7 @@
     </h1>
 
     <!-- Case context bar: entities, structure, provenance -->
-    {% if ontserve_individual_count or (entity_count is defined and entity_count > 0) or (transformation_type is defined and transformation_type) or case.document_id %}
+    {% if ontserve_individual_count or (entity_count is defined and entity_count > 0) or case.document_id %}
     <div class="card mb-3 border-primary border-opacity-25">
         <div class="card-body py-2 px-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
             <div class="d-flex align-items-center gap-2 flex-wrap">
@@ -56,15 +56,6 @@
                 {% elif entities_typed_total is defined and entities_typed_total > 0 %}
                 <span class="badge bg-secondary fs-6 py-2 px-3">
                     <i class="bi bi-diagram-3 me-1"></i>{{ entities_typed_total }} Entities (not yet committed)
-                </span>
-                {% endif %}
-                {% if transformation_type is defined and transformation_type %}
-                <span class="badge rounded-pill text-white" title="Transformation Type" style="background-color: #6f42c1;">
-                    {% if transformation_type == 'transfer' %}Transfer
-                    {% elif transformation_type == 'stalemate' %}Stalemate
-                    {% elif transformation_type == 'oscillation' %}Oscillation
-                    {% elif transformation_type == 'phase_lag' %}Phase Lag
-                    {% else %}{{ transformation_type|title }}{% endif %}
                 </span>
                 {% endif %}
             </div>

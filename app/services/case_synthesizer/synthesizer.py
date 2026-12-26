@@ -3,7 +3,7 @@ Case Synthesizer Service
 
 Unified synthesis pipeline that:
 1. Gathers ALL extracted entities from Passes 1-3 (Entity Foundation)
-2. Loads analytical extraction from Parts A-D (Provisions, Q&C, Transformation)
+2. Loads analytical extraction from provisions and the Board’s questions and conclusions
 3. Synthesizes decision points using E1-E3 + LLM refinement
 4. Constructs narrative elements for case explanation
 
@@ -27,7 +27,7 @@ from model_config import ModelConfig
 from app.services.step4_synthesis.case_synthesis_models import (  # noqa: F401 -- re-exported for backward compatibility
     EntitySummary, EntityFoundation, TimelineEvent,
     CaseNarrative, LLMTrace, CausalNormativeLink, QuestionEmergenceAnalysis,
-    ResolutionPatternAnalysis, TransformationAnalysis, CaseSynthesisModel,
+    ResolutionPatternAnalysis, CaseSynthesisModel,
     SynthesisResult
 )
 
@@ -83,7 +83,7 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
 
     Four-phase synthesis:
     1. Entity Foundation - gather all entities from Passes 1-3
-    2. Analytical Extraction - load provisions, Q&C, transformation type
+    2. Analytical Extraction - load provisions, Q&C
     3. Decision Point Synthesis - E1-E3 composition + LLM refinement
     4. Narrative Construction - build timeline and narrative opening
     """
@@ -149,7 +149,6 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
         logger.info("Phase 2: Loading/running analytical extraction")
         provisions = self._load_provisions(case_id)
         questions, conclusions = self._load_qc(case_id)
-        transformation = self._get_transformation_type(case_id)
         phase2_ran_extraction = False
 
         # Check if extraction needed
@@ -217,7 +216,6 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
             foundation=foundation,
             canonical_points=canonical_points,
             conclusions=conclusions,
-            transformation_type=transformation,
             causal_normative_links=causal_links_for_narrative,
             use_llm=not skip_llm_synthesis
         )
@@ -278,13 +276,6 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
             provisions=provisions,
             questions=questions,
             conclusions=conclusions,
-            transformation=TransformationAnalysis(
-                transformation_type=transformation,
-                confidence=0.8,  # TODO: Load from case_precedent_features
-                reasoning="",
-                pattern_description="",
-                evidence=[]
-            ) if transformation else None,
             phase2_ran_extraction=phase2_ran_extraction,
             # Phase 2B: Rich Analysis
             causal_normative_links=causal_links,
@@ -416,7 +407,7 @@ class CaseSynthesizer(NarrativeConstructionMixin, Phase2ExtractionMixin):
 
 
     # =========================================================================
-    # PHASE 2E: RICH ANALYSIS (delegated to RichAnalyzer)
+    # PHASE 2D: RICH ANALYSIS (delegated to RichAnalyzer)
     # =========================================================================
 
     def _run_rich_analysis(self, case_id, foundation, provisions, questions, conclusions):

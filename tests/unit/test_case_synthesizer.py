@@ -24,7 +24,6 @@ from app.services.case_synthesizer import (
     CausalNormativeLink,
     QuestionEmergenceAnalysis,
     ResolutionPatternAnalysis,
-    TransformationAnalysis,
     CaseSynthesisModel
 )
 
@@ -151,18 +150,6 @@ def resolution_pattern():
         resolution_conditions="Holds when AI use materially affects the work; would not hold if the client had been informed",
         resolution_narrative="The Board weighed transparency against efficiency",
         confidence=0.95
-    )
-
-
-@pytest.fixture
-def transformation_analysis():
-    """Sample transformation analysis."""
-    return TransformationAnalysis(
-        transformation_type="transfer",
-        confidence=0.88,
-        reasoning="Responsibility transferred from Engineer A to Board",
-        pattern_description="Classic transfer pattern where individual ethics become institutional",
-        evidence=["Board took over ethical determination", "Engineer deferred to institutional judgment"]
     )
 
 
@@ -415,25 +402,6 @@ class TestResolutionPatternAnalysis:
         assert 'determinative_facts' in d
 
 
-# =============================================================================
-# TRANSFORMATION ANALYSIS TESTS
-# =============================================================================
-
-class TestTransformationAnalysis:
-    """Tests for TransformationAnalysis dataclass."""
-
-    def test_transformation_analysis_fields(self, transformation_analysis):
-        """Test TransformationAnalysis fields."""
-        assert transformation_analysis.transformation_type == "transfer"
-        assert transformation_analysis.confidence == 0.88
-        assert len(transformation_analysis.evidence) == 2
-
-    def test_transformation_analysis_to_dict(self, transformation_analysis):
-        """Test TransformationAnalysis serialization."""
-        d = transformation_analysis.to_dict()
-        assert d['transformation_type'] == "transfer"
-        assert 'pattern_description' in d
-
 
 # =============================================================================
 # CASE SYNTHESIS MODEL TESTS
@@ -442,17 +410,15 @@ class TestTransformationAnalysis:
 class TestCaseSynthesisModel:
     """Tests for CaseSynthesisModel dataclass."""
 
-    def test_synthesis_model_basic(self, entity_foundation, transformation_analysis):
+    def test_synthesis_model_basic(self, entity_foundation):
         """Test CaseSynthesisModel basic construction."""
         model = CaseSynthesisModel(
             case_id=7,
             case_title="AI in Engineering Practice",
             entity_foundation=entity_foundation,
-            transformation=transformation_analysis
         )
         assert model.case_id == 7
         assert model.entity_foundation is not None
-        assert model.transformation_type == "transfer"
 
     def test_synthesis_model_summary(self, entity_foundation):
         """Test CaseSynthesisModel provides summary."""
@@ -468,7 +434,7 @@ class TestCaseSynthesisModel:
         summary = model.summary()
         assert 'entity_counts' in summary or summary is not None
 
-    def test_synthesis_model_phases(self, entity_foundation, transformation_analysis, resolution_pattern, causal_normative_link):
+    def test_synthesis_model_phases(self, entity_foundation, resolution_pattern, causal_normative_link):
         """Test CaseSynthesisModel contains all phases."""
         model = CaseSynthesisModel(
             case_id=7,
@@ -477,14 +443,12 @@ class TestCaseSynthesisModel:
             provisions=[],  # Phase 2
             questions=[],
             conclusions=[],
-            transformation=transformation_analysis,
             causal_normative_links=[causal_normative_link],  # Phase 2b
             resolution_patterns=[resolution_pattern],
             canonical_decision_points=[],  # Phase 3
             narrative=None  # Phase 4
         )
         assert model.entity_foundation is not None  # Phase 1
-        assert model.transformation is not None  # Phase 2
         assert len(model.causal_normative_links) == 1  # Phase 2b
 
     def test_synthesis_model_defaults(self):
@@ -497,33 +461,12 @@ class TestCaseSynthesisModel:
         assert model.provisions == []
         assert model.questions == []
         assert model.conclusions == []
-        assert model.transformation is None
         assert model.causal_normative_links == []
         assert model.question_emergence == []
         assert model.resolution_patterns == []
         assert model.canonical_decision_points == []
         assert model.narrative is None
         assert model.llm_traces == []
-
-    def test_synthesis_model_transformation_type_property(self, entity_foundation, transformation_analysis):
-        """Test transformation_type backwards compatibility property."""
-        # With transformation
-        model = CaseSynthesisModel(
-            case_id=7,
-            case_title="Test",
-            entity_foundation=entity_foundation,
-            transformation=transformation_analysis
-        )
-        assert model.transformation_type == "transfer"
-
-        # Without transformation
-        model_no_trans = CaseSynthesisModel(
-            case_id=7,
-            case_title="Test",
-            entity_foundation=entity_foundation
-        )
-        assert model_no_trans.transformation_type == ""
-
 
 # =============================================================================
 # EDGE CASE TESTS

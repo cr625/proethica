@@ -128,24 +128,16 @@
                         {% set is_step4_only = run.config and run.config.get('step4_only') %}
                         {% if is_step4_only %}
                         <!-- Step 4 Progress: 7 phases -->
-                        {% set step4_phases = ['CLEAR', 'PROVISIONS', 'QC', 'TRANSFORMATION', 'RICH_ANALYSIS', 'PHASE3', 'PHASE4'] %}
-                        {% set step4_labels = {'CLEAR': 'Clear', 'PROVISIONS': 'Provisions', 'QC': 'Q&C', 'TRANSFORMATION': 'Transform', 'RICH_ANALYSIS': 'Analysis', 'PHASE3': 'Decisions', 'PHASE4': 'Narrative'} %}
+                        {% set step4_phases = ['CLEAR', 'PROVISIONS', 'PRECEDENTS', 'QC', 'RICH_ANALYSIS', 'PHASE3', 'PHASE4'] %}
+                        {% set step4_labels = {'CLEAR': 'Clear', 'PROVISIONS': 'Provisions', 'PRECEDENTS': 'Precedents', 'QC': 'Q&C', 'RICH_ANALYSIS': 'Analysis', 'PHASE3': 'Decisions', 'PHASE4': 'Narrative'} %}
                         {% set current_step_upper = run.current_step.split(':')[0] if run.current_step else '' %}
-                        {% set ns = namespace(progress=0, completed_phases=[]) %}
-                        {% for phase in step4_phases %}
-                            {% if run.status == 'completed' %}
-                                {% set ns.progress = 7 %}
-                                {% set ns.completed_phases = step4_phases %}
-                            {% elif phase == current_step_upper %}
-                                {% set ns.progress = loop.index %}
-                            {% elif ns.progress > 0 and loop.index < ns.progress %}
-                                {% set _ = ns.completed_phases.append(phase) %}
-                            {% endif %}
-                        {% endfor %}
-                        {% set step4_pct = 15 + ((ns.progress / 7) * 85)|int %}
+                        {% set step4_total = step4_phases|length %}
+                        {% set step4_progress = step4_total if run.status == 'completed' else
+                            (step4_phases.index(current_step_upper) + 1 if current_step_upper in step4_phases else 0) %}
+                        {% set step4_pct = 15 + ((step4_progress / step4_total) * 85)|int %}
                         <div class="progress mb-2" style="height: 30px;">
                             <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" style="width: {{ step4_pct }}%; min-width: 220px; padding-left: 10px; text-align: left;">
-                                Step 4: {{ step4_labels.get(current_step_upper, 'Starting') }} ({{ ns.progress }}/7)
+                                Step 4: {{ step4_labels.get(current_step_upper, 'Starting') }} ({{ step4_progress }}/{{ step4_total }})
                             </div>
                         </div>
                         {% else %}
@@ -169,17 +161,14 @@
                                 <small class="text-muted d-block mb-1">Completed:</small>
                                 {% if is_step4_only %}
                                     {# Show completed Step 4 phases #}
-                                    {% set step4_phase_order = ['CLEAR', 'PROVISIONS', 'QC', 'TRANSFORMATION', 'RICH_ANALYSIS', 'PHASE3', 'PHASE4'] %}
-                                    {% set phase_labels = {'CLEAR': 'Clear', 'PROVISIONS': 'Provisions', 'QC': 'Q&C', 'TRANSFORMATION': 'Transform', 'RICH_ANALYSIS': 'Analysis', 'PHASE3': 'Decisions', 'PHASE4': 'Narrative'} %}
-                                    {% set curr_step = run.current_step.split(':')[0] if run.current_step else '' %}
-                                    {% set curr_idx = step4_phase_order.index(curr_step) if curr_step in step4_phase_order else -1 %}
-                                    {% for phase in step4_phase_order %}
-                                        {% if run.status == 'completed' or (curr_idx >= 0 and loop.index0 < curr_idx) %}
-                                        <span class="badge bg-success me-1 mb-1">{{ phase_labels.get(phase, phase) }}</span>
+                                    {% set curr_step = current_step_upper %}
+                                    {% for phase in step4_phases %}
+                                        {% if run.status == 'completed' or loop.index < step4_progress %}
+                                        <span class="badge bg-success me-1 mb-1">{{ step4_labels.get(phase, phase) }}</span>
                                         {% endif %}
                                     {% endfor %}
                                     {% if run.status not in ['pending', 'completed', 'failed'] and curr_step %}
-                                    <span class="badge bg-warning text-dark me-1 mb-1">{{ phase_labels.get(curr_step, curr_step) }} (running...)</span>
+                                    <span class="badge bg-warning text-dark me-1 mb-1">{{ step4_labels.get(curr_step, "Analysis") }} (running...)</span>
                                     {% endif %}
                                 {% else %}
                                     {# Show pipeline steps with proper terminology names #}

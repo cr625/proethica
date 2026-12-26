@@ -1,5 +1,5 @@
 """
-Tests for PipelineStateManager -- validates the 15-substep workflow definition,
+Tests for PipelineStateManager -- validates the 14-substep workflow definition,
 completion checks, prerequisite enforcement, and cross-validates against
 PipelineStatusService (the battle-tested oracle).
 """
@@ -22,8 +22,8 @@ from app.services.pipeline_state_manager import (
 class TestWorkflowDefinition:
     """Validate the WORKFLOW_DEFINITION structure without touching the DB."""
 
-    def test_has_15_substeps(self):
-        assert len(WORKFLOW_DEFINITION) == 15
+    def test_has_14_substeps(self):
+        assert len(WORKFLOW_DEFINITION) == 14
 
     def test_all_substep_names(self):
         expected = {
@@ -32,7 +32,7 @@ class TestWorkflowDefinition:
             'pass3',
             'reconcile', 'commit_extraction',
             'step4_provisions', 'step4_precedents', 'step4_qc',
-            'step4_transformation', 'step4_rich_analysis',
+            'step4_rich_analysis',
             'step4_phase3', 'step4_phase4',
             'commit_synthesis',
         }
@@ -102,7 +102,7 @@ class TestWorkflowDefinition:
         no_section_steps = [
             'pass3', 'reconcile', 'commit_extraction',
             'step4_provisions', 'step4_precedents', 'step4_qc',
-            'step4_transformation', 'step4_rich_analysis',
+            'step4_rich_analysis',
             'step4_phase3', 'step4_phase4', 'commit_synthesis',
         ]
         for name in no_section_steps:
@@ -122,8 +122,9 @@ class TestWorkflowDefinition:
     def test_narrative_uses_prompts_check(self):
         assert WORKFLOW_DEFINITION['step4_phase4'].check_type == CheckType.EXTRACTION_PROMPTS
 
-    def test_transformation_uses_prompts_check(self):
-        assert WORKFLOW_DEFINITION['step4_transformation'].check_type == CheckType.EXTRACTION_PROMPTS
+    def test_rich_analysis_follows_questions_and_conclusions(self):
+        assert 'step4_transformation' not in WORKFLOW_DEFINITION
+        assert WORKFLOW_DEFINITION['step4_rich_analysis'].prerequisites == ['step4_qc']
 
     def test_commit_synthesis_has_published_types(self):
         defn = WORKFLOW_DEFINITION['commit_synthesis']
@@ -184,9 +185,9 @@ class TestToDict:
         assert 'steps' in d
         assert 'step_groups' in d
 
-    def test_to_dict_has_15_steps(self):
+    def test_to_dict_has_14_steps(self):
         d = self.state.to_dict()
-        assert len(d['steps']) == 15
+        assert len(d['steps']) == 14
 
     def test_to_dict_step_has_required_fields(self):
         d = self.state.to_dict()
@@ -271,13 +272,9 @@ class TestPSMvsPSSAgreement:
         assert psm.is_complete('commit_extraction') == pss['reconcile']['committed']
 
     def test_phase2_complete_agreement(self):
-        """PSS phase2_complete requires both transformation AND rich_analysis."""
+        """PSS phase2_complete requires rich analysis."""
         psm, pss = self._get_both(7)
-        psm_phase2 = (
-            psm.is_complete('step4_transformation')
-            and psm.is_complete('step4_rich_analysis')
-        )
-        assert psm_phase2 == pss['step4']['phase2_complete']
+        assert psm.is_complete('step4_rich_analysis') == pss['step4']['phase2_complete']
 
     def test_phase3_complete_agreement(self):
         psm, pss = self._get_both(7)

@@ -32,7 +32,7 @@ class TestGetDownstreamSubsteps:
         assert 'commit_extraction' in downstream
         assert 'step4_provisions' in downstream
         assert 'commit_synthesis' in downstream
-        assert len(downstream) == 14  # All 15 substeps minus pass1_facts itself
+        assert len(downstream) == 13  # All 14 substeps minus pass1_facts itself
 
     def test_pass1_discussion_downstream(self):
         """pass1_discussion feeds into pass2_discussion only (and transitive)."""
@@ -61,11 +61,10 @@ class TestGetDownstreamSubsteps:
         assert 'pass3' not in downstream
 
     def test_step4_qc_downstream(self):
-        """step4_qc feeds into transformation -> rich_analysis -> phase3 -> phase4."""
+        """step4_qc feeds into rich_analysis -> phase3 -> phase4."""
         from app.services.cascade_clearing_service import get_downstream_substeps
         downstream = get_downstream_substeps('step4_qc')
 
-        assert 'step4_transformation' in downstream
         assert 'step4_rich_analysis' in downstream
         assert 'step4_phase3' in downstream
         assert 'step4_phase4' in downstream
@@ -120,7 +119,6 @@ class TestGetDownstreamSubsteps:
 
         assert 'step4_precedents' in downstream
         assert 'step4_qc' in downstream
-        assert 'step4_transformation' in downstream
         assert 'commit_synthesis' in downstream
 
 
@@ -135,7 +133,7 @@ class TestCascadePreview:
 
         assert preview['target'] == 'pass1_facts'
         assert preview['target_display'] == 'Pass 1 - Facts'
-        assert preview['affected_count'] == 15  # All substeps
+        assert preview['affected_count'] == 14  # All substeps
         assert preview['will_clear_reconciliation'] is True
         assert preview['will_clear_commits'] is True
 

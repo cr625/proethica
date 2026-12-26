@@ -35,6 +35,18 @@ from app.routes.scenario_pipeline.step4.helpers import (
 logger = logging.getLogger(__name__)
 
 
+def _cited_cases(cited_ids):
+    """Show each resolved case once, in the order saved with the opinion."""
+    if not cited_ids:
+        return []
+    docs = {doc.id: doc for doc in Document.query.filter(Document.id.in_(cited_ids))}
+    return [
+        {'id': doc.id, 'title': doc.title, 'case_number': (doc.doc_metadata or {}).get('case_number', '')}
+        for case_id in dict.fromkeys(cited_ids)
+        if (doc := docs.get(case_id)) is not None
+    ]
+
+
 def register_view_routes(bp):
     """Register all page-rendering routes on the blueprint."""
 
@@ -299,8 +311,7 @@ def register_view_routes(bp):
                 from sqlalchemy import text
                 result = db.session.execute(
                     text("""
-                        SELECT transformation_type, transformation_pattern,
-                               outcome_type, outcome_confidence, outcome_reasoning,
+                        SELECT outcome_type, outcome_confidence, outcome_reasoning,
                                provisions_cited, subject_tags,
                                principle_tensions, obligation_conflicts,
                                features_version, extracted_at,
@@ -312,28 +323,19 @@ def register_view_routes(bp):
                 ).fetchone()
                 if result:
                     precedent_features = {
-                        'transformation_type': result[0],
-                        'transformation_pattern': result[1],
-                        'outcome_type': result[2],
-                        'outcome_confidence': result[3],
-                        'outcome_reasoning': result[4],
-                        'provisions_cited': result[5] or [],
-                        'subject_tags': result[6] or [],
-                        'principle_tensions': result[7] or [],
-                        'obligation_conflicts': result[8] or [],
-                        'features_version': result[9],
-                        'extracted_at': result[10],
-                        'cited_case_ids': result[11] or []
+                        'outcome_type': result[0],
+                        'outcome_confidence': result[1],
+                        'outcome_reasoning': result[2],
+                        'provisions_cited': result[3] or [],
+                        'subject_tags': result[4] or [],
+                        'principle_tensions': result[5] or [],
+                        'obligation_conflicts': result[6] or [],
+                        'features_version': result[7],
+                        'extracted_at': result[8],
+                        'cited_case_ids': result[9] or []
                     }
             except Exception as e:
                 logger.debug(f"No precedent features found for case {case_id}: {e}")
-
-            # Transformation classification for the review page reads the live
-            # synthesis-pipeline record (extraction_prompts), not the
-            # case_precedent_features.transformation_type summary column, which the
-            # precedent feature extractor resets to NULL on re-run.
-            from app.services.case_analysis.transformation_classifier import load_latest_transformation
-            transformation_data = load_latest_transformation(case_id)
 
             # Cross-case context for Precedents tab
             cited_cases = []
@@ -341,15 +343,7 @@ def register_view_routes(bp):
             try:
                 # Resolve cited case IDs to titles
                 cited_ids = precedent_features.get('cited_case_ids', []) if precedent_features else []
-                if cited_ids:
-                    cited_docs = Document.query.filter(Document.id.in_(cited_ids)).all()
-                    for doc in cited_docs:
-                        case_number = (doc.doc_metadata or {}).get('case_number', '')
-                        cited_cases.append({
-                            'id': doc.id,
-                            'title': doc.title,
-                            'case_number': case_number
-                        })
+                cited_cases = _cited_cases(cited_ids)
 
                 # Top 10 similar cases using the four-feature component-aware
                 # configuration (single source of truth in
@@ -392,7 +386,6 @@ def register_view_routes(bp):
                         'is_cited_by': case_id in target_cited_ids,
                         'overlapping_tags': [],
                         'overlapping_citations': [],
-                        'transformation_match': False,
                     })
             except Exception as e:
                 logger.debug(f"Cross-case context unavailable for case {case_id}: {e}")
@@ -419,7 +412,6 @@ def register_view_routes(bp):
                 'precedent_features': {
                     'has_features': precedent_features is not None,
                     'outcome_type': precedent_features.get('outcome_type') if precedent_features else None,
-                    'transformation_type': precedent_features.get('transformation_type') if precedent_features else None,
                     'provisions_count': len(precedent_features.get('provisions_cited', [])) if precedent_features else 0,
                     'subject_tags_count': len(precedent_features.get('subject_tags', [])) if precedent_features else 0,
                     'has_principle_tensions': bool(precedent_features.get('principle_tensions')) if precedent_features else False,
@@ -598,7 +590,6 @@ def register_view_routes(bp):
                 'has_synthesis_annotations': len(existing_annotations) > 0,
                 'annotation_count': len(existing_annotations),
                 'annotation_breakdown': annotation_counts,
-                'transformation_data': transformation_data,
                 'precedent_features': precedent_features,
                 'cited_cases': cited_cases,
                 'similar_cases': similar_cases,

@@ -11,13 +11,10 @@ hardening invariants:
     one robust reader (its own docstring in llm_utils.py is the single allowed mention);
 (b) ``direct_call_params`` floors ``max_tokens`` at 16000 for thinking-by-default models
     and includes ``temperature`` only when the model supports it;
-(c) ``text_from_message`` reads the text through a thinking-first content list;
-(d) the transformation classifier resolves the DEFAULT tier (all Step-4 synthesis
-    phases ride the default model; the powerful tier is steps 1-3 extraction).
+(c) ``text_from_message`` reads the text through a thinking-first content list.
 
 DB/LLM-free.
 """
-import json
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -100,73 +97,3 @@ def test_text_from_message_skips_thinking_first_block():
         SimpleNamespace(type="text", text="the answer"),
     ])
     assert text_from_message(message) == "the answer"
-
-
-# ---------------------------------------------------------------------------
-# (d) transformation classifier resolves the default tier
-# ---------------------------------------------------------------------------
-
-def test_transformation_classifier_resolves_default_tier(monkeypatch):
-    from app.services.case_analysis.transformation_classifier import TransformationClassifier
-    import app.services.step4_synthesis.template_loader as template_loader
-    import app.utils.llm_utils as llm_utils
-
-    captured = {}
-
-    # Since the step4-template migration the builder fetches the seeded
-    # step4_transformation template; stub the loader so this stays DB-free
-    # (the assertion is about the model tier, not the prompt text).
-    monkeypatch.setattr(
-        template_loader, "get_step4_template",
-        lambda concept_type: SimpleNamespace(render=lambda **variables: "PROMPT"),
-    )
-
-    def fake_streaming_completion(client, model, max_tokens, prompt, temperature=0.1):
-        captured["model"] = model
-        return json.dumps({
-            "transformation_type": "transfer",
-            "confidence": 0.9,
-            "reasoning": "test",
-            "pattern_description": "test pattern",
-            "supporting_evidence": [],
-            "involved_roles": [],
-            "obligation_shifts": [],
-        })
-
-    monkeypatch.setattr(llm_utils, "streaming_completion", fake_streaming_completion)
-    # Sentinel tier map: the assertion is about WHICH tier is asked for, not the env value.
-    # get_claude_model reads CLAUDE_<TIER>_MODEL first, at call time, so clear those too: an
-    # earlier test that loads the local .env would otherwise answer with the real model.
-    monkeypatch.setattr(ModelConfig, "CLAUDE_MODELS", {
-        "default": "sentinel-default-model",
-        "powerful": "sentinel-powerful-model",
-        "fast": "sentinel-fast-model",
-    })
-    for env_name in ModelConfig._TIER_LEGACY_ENV.values():
-        monkeypatch.delenv(env_name, raising=False)
-
-    # Dummy client: streaming_completion is patched, and a real client would need
-    # a Flask app context (get_llm_client reads current_app config).
-    classifier = TransformationClassifier(llm_client=SimpleNamespace())
-    result = classifier.classify(
-        case_id=0,
-        questions=[{"entity_definition": "Was it ethical to proceed?", "rdf_json_ld": {}}],
-        conclusions=[{"entity_definition": "It was not ethical.", "rdf_json_ld": {}}],
-        resolution_patterns=[],
-        use_llm=True,
-        case_title="Test Case",
-        case_facts="Engineer A proceeded without review.",
-        all_entities={},
-    )
-
-    assert captured["model"] == "sentinel-default-model", (
-        "transformation classifier must ride the default tier "
-        "(synthesis runs on the default model)"
-    )
-    assert result.transformation_type == "transfer"
-
-
-def test_transformation_classifier_source_has_no_powerful_tier_reference():
-    src = (_APP_DIR / "services" / "case_analysis" / "transformation_classifier.py").read_text()
-    assert 'get_claude_model("powerful")' not in src
-    assert 'get_claude_model("default")' in src

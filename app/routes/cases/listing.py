@@ -9,6 +9,7 @@ from app.models import Document
 from app.models.world import World
 from app.services.embedding.section_embedding_service import SectionEmbeddingService
 from app.services.pipeline_state_manager import get_bulk_progress
+from app.services.pipeline_state_manager.definitions import WORKFLOW_DEFINITION
 from app.concept_meta import COMPONENT_COLORS, COMPONENT_LABELS
 from app.services.search.deep_search_service import DeepSearchService, component_display
 from app.services.search.unified_search_service import (
@@ -117,7 +118,7 @@ def register_listing_routes(bp):
             # Get all case IDs for bulk status checking
             case_ids = [doc.id for doc in document_cases]
 
-            # Get pipeline progress for all cases (15-substep completion + active runs)
+            # Get pipeline progress for all cases (14-substep completion + active runs)
             pipeline_progress_map = get_bulk_progress(case_ids)
 
             # Convert documents to case format
@@ -151,7 +152,7 @@ def register_listing_routes(bp):
 
                 # Get pipeline progress from bulk query
                 progress = pipeline_progress_map.get(doc.id, {
-                    'complete': 0, 'total': 15, 'pct': 0,
+                    'complete': 0, 'total': len(WORKFLOW_DEFINITION), 'pct': 0,
                     'status': 'not_started', 'active_run': None,
                 })
 

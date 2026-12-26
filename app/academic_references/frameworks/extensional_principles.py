@@ -204,7 +204,7 @@ def get_question_emergence_context() -> str:
     """
     Get specialized context for analyzing WHY ethical questions emerge.
 
-    This is used in Step 2E Question Emergence Analysis.
+    This is used in Step 2D Question Emergence Analysis.
     """
     return f"""QUESTION EMERGENCE ANALYSIS (based on {CITATION_SHORT})
 
@@ -230,7 +230,7 @@ def get_resolution_pattern_context() -> str:
     """
     Get specialized context for analyzing HOW ethical questions are resolved.
 
-    This is used in Step 2E Resolution Pattern Analysis.
+    This is used in Step 2D Resolution Pattern Analysis.
     """
     return f"""RESOLUTION PATTERN ANALYSIS (based on {CITATION_SHORT})
 

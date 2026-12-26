@@ -56,7 +56,6 @@ def _features(case_id, tags, provisions=None, outcome='mixed'):
         'feature_subject_tags': [],
         'principle_tensions': [],
         'obligation_conflicts': [],
-        'transformation_type': None,
         'facts_embedding': None,
         'discussion_embedding': None,
         'conclusion_embedding': None,
@@ -107,22 +106,21 @@ class TestPageDisplaysTheScoredTags:
             matching_provisions=['II.1.A', 'II.4'],
             outcome_match=True,
             target_outcome='mixed',
-            target_transformation='transfer',
             matching_tags=['Public Health and Safety', 'Stormwater'],
             weights_used=dict(PrecedentSimilarityService.COMPONENT_AWARE_WEIGHTS),
         )
         discovery = SimpleNamespace(find_precedents=lambda **kwargs: [match])
         case_features = {
-            'principle_tensions': [], 'obligation_conflicts': [], 'transformation_type': 'phase_lag',
+            'principle_tensions': [], 'obligation_conflicts': [],
             'cited_case_numbers': [], 'cited_case_ids': [], 'outcome_type': 'mixed',
         }
         with patch('app.services.precedent.PrecedentDiscoveryService', return_value=discovery), \
-             patch.object(helpers, '_get_case_features', return_value=case_features), \
-             patch.object(helpers, '_resolve_transformation_type', side_effect=lambda cid, col: col):
+             patch.object(helpers, '_get_case_features', return_value=case_features):
             payload = _find_precedents_for_case(8)
 
         assert payload['success'] is True
         precedent = payload['precedents'][0]
+        assert not any('transformation' in key for key in precedent)
         # The topics shown are exactly the set tag_overlap was scored on.
         assert precedent['overlapping_tags'] == match.matching_tags
         assert precedent['component_scores']['tag_overlap'] == 0.4

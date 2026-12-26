@@ -128,7 +128,6 @@ class InsightDeriver:
         case_id: int,
         narrative_elements,  # NarrativeElements from Stage 4.1
         timeline=None,  # EntityGroundedTimeline from Stage 4.2
-        transformation_type: str = None
     ) -> CaseInsights:
         """
         Derive insights from case analysis.
@@ -137,7 +136,6 @@ class InsightDeriver:
             case_id: Case ID
             narrative_elements: NarrativeElements from Stage 4.1
             timeline: EntityGroundedTimeline from Stage 4.2
-            transformation_type: Case transformation classification
 
         Returns:
             CaseInsights with patterns and generalizable principles
@@ -147,12 +145,12 @@ class InsightDeriver:
 
         # Identify patterns
         patterns = self._identify_patterns(
-            narrative_elements, transformation_type
+            narrative_elements
         )
 
         # Build precedent features
         precedent_features = self._build_precedent_features(
-            narrative_elements, patterns, transformation_type
+            narrative_elements, patterns
         )
 
         # Collect LLM traces
@@ -162,7 +160,7 @@ class InsightDeriver:
         key_takeaways = []
         if self.use_llm and self.llm_client:
             insights_result, insight_trace = self._generate_insights_with_llm(
-                narrative_elements, principles, patterns, transformation_type
+                narrative_elements, principles, patterns
             )
             key_takeaways = insights_result.get('takeaways', [])
             novel_aspects = insights_result.get('novel_aspects', [])
@@ -216,7 +214,6 @@ class InsightDeriver:
     def _identify_patterns(
         self,
         narrative_elements,
-        transformation_type: str
     ) -> List[CasePattern]:
         """Identify patterns in the case."""
         patterns = []
@@ -233,16 +230,6 @@ class InsightDeriver:
                 entity_uris=[c.entity1_uri for c in narrative_elements.conflicts[:2]],
                 generalizability='high',
                 similar_cases_hint=f"Cases with {primary_conflict} conflicts"
-            ))
-
-        # Transformation pattern
-        if transformation_type:
-            patterns.append(CasePattern(
-                pattern_id="transformation_pattern",
-                pattern_type="resolution_strategy",
-                description=f"Resolution follows {transformation_type} pattern",
-                generalizability='high',
-                similar_cases_hint=f"Cases resolved via {transformation_type}"
             ))
 
         # Decision maker pattern
@@ -262,11 +249,9 @@ class InsightDeriver:
         self,
         narrative_elements,
         patterns: List[CasePattern],
-        transformation_type: str
     ) -> Dict[str, Any]:
         """Build features for precedent discovery."""
         features = {
-            'transformation_type': transformation_type or 'unknown',
             'conflict_types': [],
             'stakeholder_roles': [],
             'obligation_categories': [],
@@ -303,12 +288,6 @@ class InsightDeriver:
                 f"Applied principle: {principle.principle_label}"
             )
 
-        # From resolution
-        if narrative_elements.resolution:
-            takeaways.append(
-                f"Resolution type: {narrative_elements.resolution.resolution_type}"
-            )
-
         # From conflicts
         if narrative_elements.conflicts:
             primary_conflict = narrative_elements.conflicts[0]
@@ -323,7 +302,6 @@ class InsightDeriver:
         narrative_elements,
         principles: List[EthicalPrincipleApplied],
         patterns: List[CasePattern],
-        transformation_type: str
     ) -> Tuple[Dict, Optional[Dict]]:
         """Use LLM to generate detailed insights. Returns (insights_dict, llm_trace)."""
         if not self.llm_client:
@@ -347,7 +325,6 @@ class InsightDeriver:
         variables = {
             'conflicts_desc': conflicts_desc,
             'resolution_desc': resolution_desc,
-            'transformation_type': transformation_type or 'unknown',
             'principles_desc': principles_desc,
             'style_formatting_line': STYLE_FORMATTING_LINE,
         }
@@ -418,7 +395,6 @@ def derive_insights(
     case_id: int,
     narrative_elements,
     timeline=None,
-    transformation_type: str = None,
     use_llm: bool = True
 ) -> CaseInsights:
     """
@@ -428,7 +404,6 @@ def derive_insights(
         case_id: Case ID
         narrative_elements: NarrativeElements from Stage 4.1
         timeline: EntityGroundedTimeline from Stage 4.2
-        transformation_type: Case transformation classification
         use_llm: Whether to use LLM for enhancement
 
     Returns:
@@ -439,5 +414,4 @@ def derive_insights(
         case_id=case_id,
         narrative_elements=narrative_elements,
         timeline=timeline,
-        transformation_type=transformation_type
     )

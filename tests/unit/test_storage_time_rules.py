@@ -333,7 +333,7 @@ def test_precedent_features_metadata_is_a_tracked_mutable_dict():
 
 def test_phase4_connector_rewrites_metadata_on_rerun():
     features = CasePrecedentFeatures(
-        case_id=8, transformation_type="transfer",
+        case_id=8,
         extraction_metadata={"phase4_connected_at": "2025-12-21T00:00:00",
                              "narrative_elements": {"characters": 2, "events": 1,
                                                     "conflicts": 0, "decision_moments": 0}})

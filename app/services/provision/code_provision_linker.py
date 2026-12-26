@@ -19,6 +19,23 @@ logger = logging.getLogger(__name__)
 DISCUSSION_CONTEXT_LIMIT = 4000
 
 
+def truncate_at_boundary(text: str, limit: int) -> str:
+    """Cut ``text`` to at most ``limit`` characters at a sentence end when one
+    lies in the second half of the budget, else at a word boundary, never in
+    the middle of a word. Short text is returned unchanged."""
+    if not text or len(text) <= limit:
+        return text or ''
+    head = text[:limit]
+    for mark in ('. ', '.\n', '! ', '? '):
+        cut = head.rfind(mark)
+        if cut >= limit // 2:
+            return head[:cut + 1].rstrip()
+    cut = head.rfind(' ')
+    if cut > 0:
+        return head[:cut].rstrip()
+    return head
+
+
 def agent_of_row(row) -> str:
     """The agent of a stored Step-3 action/event row (proeth:hasAgent), '' when
     the row carries none."""
@@ -35,8 +52,6 @@ def build_provision_link_context(case_title: str, sections_dual: Optional[Dict],
     conclusions (Conclusion section verbatim) and the Discussion (bounded).
     With only "Case N: <title>" as context, the linker can read the Board's
     silence on a phase of the case as a violation."""
-    from app.services.case_analysis.transformation_classifier import truncate_at_boundary
-
     def _text(key):
         data = (sections_dual or {}).get(key, '')
         return (data.get('text', '') if isinstance(data, dict) else str(data or '')).strip()

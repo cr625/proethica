@@ -18,9 +18,9 @@ STEP4_EXTRACTION_TYPES = [
     'precedent_case_reference',       # 2B
     'ethical_question',               # 2C
     'ethical_conclusion',             # 2C
-    'causal_normative_link',          # 2E
-    'question_emergence',             # 2E
-    'resolution_pattern',             # 2E
+    'causal_normative_link',          # 2D
+    'question_emergence',             # 2D
+    'resolution_pattern',             # 2D
     'canonical_decision_point',       # Phase 3
     'argument_generated',             # Phase 3
     'argument_validation',            # Phase 3
@@ -33,16 +33,13 @@ def reset_step4_case_features(case_id: int):
     Fields populated at ingestion (outcome_type, provisions_cited, subject_tags,
     etc.) are NOT cleared -- only fields written by Step 4 tasks:
       - cited_case_numbers, cited_case_ids (2B)
-      - transformation_type/pattern (2D)
-      - principle_tensions, obligation_conflicts (2E)
+      - principle_tensions, obligation_conflicts (2D)
 
     Called by both clear_step4_data() and step4_run_all._clear_step4_data().
     """
     from app.models import CasePrecedentFeatures
     features = CasePrecedentFeatures.query.filter_by(case_id=case_id).first()
     if features:
-        features.transformation_type = None
-        features.transformation_pattern = None
         features.principle_tensions = None
         features.obligation_conflicts = None
         features.cited_case_numbers = None

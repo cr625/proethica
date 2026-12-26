@@ -38,8 +38,6 @@ Required context variables:
                     <i class="bi bi-node-plus"></i> {{ entities_typed_total }}
                 </a>
                 {% endif %}
-                {# Transformation-type badge intentionally lives only in the case
-                   context bar above. #}
             </div>
             <div class="d-flex align-items-center gap-2 flex-wrap pipeline-steps-row">
                 {# Step 1: Contextual Framework #}
@@ -86,7 +84,7 @@ Required context variables:
                 {% if step4_available %}
                 <a href="{{ step4_url }}"
                    class="btn pipeline-step-btn pipeline-step-primary {% if step4_complete %}pipeline-step-complete{% endif %}"
-                   title="Code Provisions, Questions, Conclusions, Transformation">
+                   title="Code Provisions, Questions, Conclusions, Rich Analysis">
                     <i class="bi bi-stars me-1"></i>
                     <span class="step-num">4</span>
                     <span class="step-name d-none d-md-inline">Synthesis</span>

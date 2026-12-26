@@ -65,7 +65,6 @@ SAVE_SITES = [
     "app/routes/scenario_pipeline/step4/phase3.py",
     "app/routes/scenario_pipeline/step4/phase4.py",
     "app/routes/scenario_pipeline/step4/rich_analysis.py",
-    "app/routes/scenario_pipeline/step4/transformation.py",
     "app/routes/scenario_pipeline/step4/provisions.py",
     "app/routes/scenario_pipeline/step4/precedents.py",
 ]

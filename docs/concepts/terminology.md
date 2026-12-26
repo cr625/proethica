@@ -24,16 +24,11 @@ The case pipeline runs seven phases to produce the whole-case synthesis.
 | --- | --- |
 | 2A, **Provisions** | Code provisions and their connections to the case. |
 | 2B, **Precedents** | Earlier opinions cited in the discussion. |
-| 2C, **Questions & Conclusions** | Questions and conclusions from the Board, alongside questions and conclusions generated during analysis. |
-| 2D, **Transformation** | A classification of how responsibilities or circumstances changed. |
-| <span id="rich-analysis"></span>2E, **Rich Analysis** | Links from actions to duties, explanations of how questions arose and patterns in their resolution. |
+| 2C, **Questions & Conclusions** | The Board’s questions and conclusions, with ProEthica’s analysis of the answers. |
+| <span id="rich-analysis"></span>2D, **Rich Analysis** | Links from actions to duties, explanations of how questions arose and patterns in their resolution. |
 | 3, **Decision Points** | Choices faced by the people in the case, with supporting facts and reasoning. |
 | 4, **Narrative** | A timeline of case events and a narrative about the participants and the tensions they faced. |
 
 Open **Synthesis** on a completed case to read the results across eight tabs. In **Q&C**, the **Board conclusion** and **Analytical** labels identify the source of each conclusion. [Viewing Extractions](../viewing/viewing-extractions.md)
 
 When signed in, select **Whole-Case Synthesis** in the pipeline sidebar. Choose **Extraction** for the synthesis controls, **Review** for the entity review or **Full View** for the eight results tabs.
-
-### Transformation labels
-
-ProEthica assigns **Transfer** when responsibility shifts to another party and **Stalemate** when competing duties remain unresolved. **Oscillation** describes repeated shifts in responsibility. **Phase Lag** means later consequences reveal a duty that was unclear at the time of the decision. **Unclear** means the analysis could not identify a pattern. [Original terms in scenario design](../references.md#changes-in-strategic-scenarios)

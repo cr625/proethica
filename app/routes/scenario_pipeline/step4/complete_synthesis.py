@@ -2,7 +2,7 @@
 Step 4 Complete Synthesis - Streaming Endpoint
 
 Runs all 4 phases of case synthesis with SSE streaming:
-- Phase 2: Analytical Extraction (provisions, Q&C, transformation, rich analysis)
+- Phase 2: Analytical Extraction (provisions, Q&C, rich analysis)
 - Phase 3: Decision Point Synthesis (E1-E3 + LLM refinement)
 - Phase 4: Narrative Construction (timeline, the narrative opening, insights)
 
@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonical_points,
-                                       load_conclusions, get_transformation_type, load_causal_links):
+                                       load_conclusions, load_causal_links):
     """
     Register complete synthesis streaming route.
 
@@ -38,7 +38,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
         build_entity_foundation: Function to build EntityFoundation
         load_canonical_points: Function to load Phase 3 decision points
         load_conclusions: Function to load conclusions
-        get_transformation_type: Function to get transformation classification
         load_causal_links: Function to load causal-normative links
     """
 
@@ -53,7 +52,7 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
 
         Phases:
         1. Entity Foundation - verify entities from Passes 1-3
-        2. Analytical Extraction - provisions, Q&C, transformation, rich analysis
+        2. Analytical Extraction - provisions, Q&C, rich analysis
         3. Decision Point Synthesis - E1-E3 composition + LLM refinement
         4. Narrative Construction - timeline and the narrative opening
         """
@@ -149,7 +148,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                 provisions = phase2_result.provisions
                 questions = phase2_result.questions
                 conclusions = phase2_result.conclusions
-                transformation_type = phase2_result.transformation_type
                 causal_links = phase2_result.causal_links
                 question_emergence = phase2_result.question_emergence
                 resolution_patterns = phase2_result.resolution_patterns
@@ -296,7 +294,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                     foundation=foundation,
                     canonical_points=canonical_points,
                     conclusions=conclusions,
-                    transformation_type=transformation_type,
                     causal_normative_links=causal_links_for_narrative,
                     use_llm=True
                 )
@@ -328,7 +325,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                     'provisions_count': len(provisions),
                     'questions_count': len(questions),
                     'conclusions_count': len(conclusions),
-                    'transformation_type': transformation_type,
                     'decision_points_count': len(canonical_points),
                     'characters_count': len(phase4_result.narrative_elements.characters),
                     'timeline_events_count': len(phase4_result.timeline.events),
@@ -353,7 +349,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                     update_precedent_features_from_phase4(
                         case_id=case_id,
                         narrative_result=phase4_result,
-                        transformation_type=transformation_type
                     )
                 except Exception as e:
                     logger.warning(f"Failed to update precedent features: {e}")
@@ -397,7 +392,6 @@ def register_complete_synthesis_routes(bp, build_entity_foundation, load_canonic
                         'provisions': len(provisions),
                         'questions': len(questions),
                         'conclusions': len(conclusions),
-                        'transformation_type': transformation_type,
                         'decision_points': len(canonical_points),
                         'characters': len(phase4_result.narrative_elements.characters),
                         'timeline_events': len(phase4_result.timeline.events)

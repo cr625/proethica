@@ -101,7 +101,7 @@ def register_synthesis_routes(bp):
 
         Phases:
         1. Entity Foundation - gather all entities from Passes 1-3
-        2. Analytical Extraction - load provisions, Q&C, transformation type
+        2. Analytical Extraction - load provisions, Q&C
         3. Decision Point Synthesis - E1-E3 composition + LLM refinement
         4. Narrative Construction - build timeline and narrative opening
 
@@ -150,7 +150,7 @@ def register_synthesis_routes(bp):
         try:
             from app.services.case_synthesizer import (
                 CaseSynthesizer, CaseSynthesisModel, EntityFoundation,
-                CaseNarrative, TimelineEvent, TransformationAnalysis
+                CaseNarrative, TimelineEvent
             )
 
             # Get case
@@ -162,7 +162,6 @@ def register_synthesis_routes(bp):
             foundation = synthesizer._build_entity_foundation(case_id)
             provisions = synthesizer._load_provisions(case_id)
             questions, conclusions = synthesizer._load_qc(case_id)
-            transformation = synthesizer._get_transformation_type(case_id)
             canonical_points = synthesizer.load_canonical_points(case_id)
 
             # Load rich analysis from database
@@ -184,13 +183,6 @@ def register_synthesis_routes(bp):
                 provisions=provisions,
                 questions=questions,
                 conclusions=conclusions,
-                transformation=TransformationAnalysis(
-                    transformation_type=transformation,
-                    confidence=0.8,
-                    reasoning="",
-                    pattern_description="",
-                    evidence=[]
-                ) if transformation else None,
                 # Rich analysis from database
                 causal_normative_links=causal_links,
                 question_emergence=question_emergence,

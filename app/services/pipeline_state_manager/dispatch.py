@@ -27,7 +27,6 @@ SUBSTEP_DISPATCH = {
     'step4_provisions':     ('run_step4_substep_task', {'substep': 'step4_provisions'}),
     'step4_precedents':     ('run_step4_substep_task', {'substep': 'step4_precedents'}),
     'step4_qc':             ('run_step4_substep_task', {'substep': 'step4_qc'}),
-    'step4_transformation': ('run_step4_substep_task', {'substep': 'step4_transformation'}),
     'step4_rich_analysis':  ('run_step4_substep_task', {'substep': 'step4_rich_analysis'}),
     'step4_phase3':         ('run_step4_substep_task', {'substep': 'step4_phase3'}),
     'step4_phase4':         ('run_step4_substep_task', {'substep': 'step4_phase4'}),

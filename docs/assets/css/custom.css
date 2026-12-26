@@ -56,12 +56,6 @@
     font-size: 0.72em;
 }
 
-/* Transformation type indicators */
-.transformation-transfer { color: #4CAF50; }
-.transformation-stalemate { color: #FF9800; }
-.transformation-oscillation { color: #2196F3; }
-.transformation-phase-lag { color: #9C27B0; }
-
 /* Concept type colors - matches docs/concepts/color-scheme.md */
 .concept-role { color: #0d6efd; }        /* Blue - Step 1 */
 .concept-state { color: #6f42c1; }       /* Purple - Step 1 */

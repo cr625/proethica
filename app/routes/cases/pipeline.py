@@ -1,6 +1,6 @@
 """Pipeline view routes -- per-case extraction pipeline dashboard.
 
-Phase 1: Read-only status display (15 substeps).
+Phase 1: Read-only status display (14 substeps).
 Phase 2: Execution controls (Run single substep, Run All).
 Phase 3: Interactive mode (pause after each substep for review).
 Phase 5: Rollback and re-extraction (cascade clearing + re-run).

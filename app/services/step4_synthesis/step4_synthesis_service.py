@@ -43,7 +43,6 @@ class Step4SynthesisResult:
     provisions_count: int = 0
     questions_count: int = 0
     conclusions_count: int = 0
-    transformation_type: str = ''
     causal_links_count: int = 0
     decision_points_count: int = 0
     narrative_complete: bool = False
@@ -58,7 +57,6 @@ class Step4SynthesisResult:
             'provisions_count': self.provisions_count,
             'questions_count': self.questions_count,
             'conclusions_count': self.conclusions_count,
-            'transformation_type': self.transformation_type,
             'causal_links_count': self.causal_links_count,
             'decision_points_count': self.decision_points_count,
             'narrative_complete': self.narrative_complete,
@@ -178,15 +176,7 @@ def run_step4_synthesis(
         result.stages_completed.append('QC')
 
         # =====================================================================
-        # STEP 2D: Transformation
-        # =====================================================================
-        notify('TRANSFORMATION', 'Classifying transformation type')
-        transformation_result = _run_transformation(case_id, llm_client, get_all_case_entities)
-        result.transformation_type = transformation_result.get('transformation_type', 'unknown')
-        result.stages_completed.append('TRANSFORMATION')
-
-        # =====================================================================
-        # STEP 2E: Rich Analysis
+        # STEP 2D: Rich Analysis
         # =====================================================================
         notify('RICH_ANALYSIS', 'Running rich analysis')
         rich_result = _run_rich_analysis(case_id, llm_client)
@@ -240,7 +230,6 @@ SUBSTEP_RUNNERS = {
     'step4_provisions':     ('_run_provisions',     True, True),
     'step4_precedents':     ('_run_precedents',     True, False),
     'step4_qc':             ('_run_qc_unified',     True, True),
-    'step4_transformation': ('_run_transformation', True, True),
     'step4_rich_analysis':  ('_run_rich_analysis',  True, False),
     'step4_phase3':         ('_run_phase3',         True, False),
     'step4_phase4':         ('_run_phase4',         True, False),
@@ -355,10 +344,6 @@ def _clear_step4_data(case_id: int) -> dict:
         step_number=4
     ).delete(synchronize_session=False)
 
-    # Reset the case_precedent_features columns Step 4 writes (transformation
-    # type and pattern, tensions, conflicts, citations), as the route-level
-    # clear does. Otherwise the retrieval row would keep a classification the
-    # re-run did not produce.
     from app.services.step4_synthesis.config import reset_step4_case_features
     reset_step4_case_features(case_id)
 
@@ -816,103 +801,6 @@ def _run_qc_unified(case_id: int, llm_client, get_all_case_entities) -> dict:
         return {'error': str(e)}
 
 
-def _run_transformation(case_id: int, llm_client, get_all_case_entities) -> dict:
-    """
-    Run transformation classification - SAME code as step4_run_all.py.
-    """
-    from app.services.case_analysis.transformation_classifier import TransformationClassifier
-
-    try:
-        case = Document.query.get_or_404(case_id)
-
-        # Load Q&C
-        questions = TemporaryRDFStorage.query.filter_by(
-            case_id=case_id,
-            extraction_type='ethical_question'
-        ).all()
-        conclusions = TemporaryRDFStorage.query.filter_by(
-            case_id=case_id,
-            extraction_type='ethical_conclusion'
-        ).all()
-
-        if not questions or not conclusions:
-            return {'error': 'No Q&C found - run Q&C extraction first'}
-
-        # Convert to format expected by classifier
-        q_list = [
-            {
-                'question_number': r.rdf_json_ld.get('questionNumber', 0),
-                'question_text': r.rdf_json_ld.get('questionText', r.entity_definition),
-                'question_type': r.rdf_json_ld.get('questionType', 'unknown')
-            }
-            for r in questions if r.rdf_json_ld
-        ]
-        c_list = [
-            {
-                'conclusion_number': r.rdf_json_ld.get('conclusionNumber', 0),
-                'conclusion_text': r.rdf_json_ld.get('conclusionText', r.entity_definition),
-                'conclusion_type': r.rdf_json_ld.get('conclusionType', 'unknown')
-            }
-            for r in conclusions if r.rdf_json_ld
-        ]
-
-        # Get facts section
-        facts_text = ""
-        if case.doc_metadata and 'sections_dual' in case.doc_metadata:
-            sections = case.doc_metadata['sections_dual']
-            if 'facts' in sections:
-                f_data = sections['facts']
-                facts_text = f_data.get('text', '') if isinstance(f_data, dict) else str(f_data)
-
-        # Get all entities for context
-        all_entities = get_all_case_entities(case_id)
-
-        # Classify transformation
-        classifier = TransformationClassifier(llm_client)
-        result = classifier.classify(
-            case_id=case_id,
-            questions=q_list,
-            conclusions=c_list,
-            case_title=case.title,
-            case_facts=facts_text,
-            all_entities=all_entities
-        )
-
-        logger.info(f"[Step4Synthesis] Transformation type: {result.transformation_type} (confidence: {result.confidence})")
-
-        # Save ExtractionPrompt
-        session_id = str(uuid.uuid4())
-        if hasattr(classifier, 'last_prompt') and classifier.last_prompt:
-            try:
-                transformation_prompt = ExtractionPrompt(
-                    case_id=case_id,
-                    concept_type='transformation_classification',
-                    step_number=4,
-                    section_type='synthesis',
-                    prompt_text=classifier.last_prompt,
-                    # The classifier itself calls the powerful tier; record the model actually used.
-                    llm_model=ModelConfig.get_claude_model("powerful"),
-                    extraction_session_id=session_id,
-                    raw_response=getattr(classifier, 'last_response', ''),
-                    results_summary=json.dumps({'transformation_type': result.transformation_type, 'confidence': result.confidence})
-                )
-                db.session.add(transformation_prompt)
-                db.session.commit()
-            except Exception as e:
-                logger.warning(f"[Step4Synthesis] Could not save transformation prompt: {e}")
-
-        return {
-            'transformation_type': result.transformation_type,
-            'confidence': result.confidence
-        }
-
-    except Exception as e:
-        logger.error(f"[Step4Synthesis] Transformation error: {e}")
-        import traceback
-        traceback.print_exc()
-        return {'error': str(e)}
-
-
 def _run_rich_analysis(case_id: int, llm_client) -> dict:
     """
     Run rich analysis - SAME code as step4_run_all.py.
@@ -1108,19 +996,6 @@ def _run_phase4(case_id: int, llm_client) -> dict:
         canonical_points = synthesizer.load_canonical_points(case_id)
         _, conclusions = synthesizer._load_qc(case_id)
 
-        # Get transformation type
-        transformation_record = ExtractionPrompt.query.filter_by(
-            case_id=case_id,
-            concept_type='transformation_classification'
-        ).order_by(ExtractionPrompt.created_at.desc()).first()
-        transformation_type = None
-        if transformation_record and transformation_record.results_summary:
-            try:
-                summary = json.loads(transformation_record.results_summary) if isinstance(transformation_record.results_summary, str) else transformation_record.results_summary
-                transformation_type = summary.get('transformation_type')
-            except Exception:
-                logger.warning("Failed to parse transformation_record results_summary", exc_info=True)
-
         # Load causal links (from database, as dicts)
         links_raw = TemporaryRDFStorage.query.filter_by(
             case_id=case_id,
@@ -1142,7 +1017,6 @@ def _run_phase4(case_id: int, llm_client) -> dict:
             foundation=foundation,
             canonical_points=canonical_points,
             conclusions=conclusions,
-            transformation_type=transformation_type,
             causal_normative_links=causal_links,
             use_llm=True
         )
@@ -1201,7 +1075,6 @@ def _run_phase4(case_id: int, llm_client) -> dict:
             update_precedent_features_from_phase4(
                 case_id=case_id,
                 narrative_result=result,
-                transformation_type=transformation_type
             )
             logger.info(f"[Step4Synthesis] Updated precedent features from Phase 4")
         except Exception as e:

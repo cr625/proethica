@@ -7,8 +7,6 @@ CONFLICTS:
 RESOLUTION:
 The Board concluded that Engineer A must notify the responsible authorities because public safety takes precedence over client confidentiality
 
-TRANSFORMATION TYPE: transfer
-
 PRINCIPLES IDENTIFIED:
 - Public Safety Paramountcy: Overrode the confidentiality directive once a danger to the public was identified
 - Truthfulness in Professional Reporting: Required accurate reporting of the inspection findings

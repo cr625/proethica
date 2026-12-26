@@ -1085,28 +1085,6 @@ function renderAlgorithmicTrace(trace) {
         }
         break;
 
-    case 'transformation_classification':
-        html += '<h6><i class="bi bi-shuffle me-2"></i>Transformation Classification</h6>';
-        html += `<div class="d-flex align-items-center gap-2 flex-wrap mb-2 small">
-            <span class="badge" style="background: #fef3c7; color: #92400e;"><i class="bi bi-cpu me-1"></i>LLM classification</span>
-        </div>`;
-        if (trace.transformation_type) {
-            const typeLabels = {
-                'transfer': 'Transfer -- resolution transfers obligation to another party',
-                'stalemate': 'Stalemate -- competing obligations remain in tension',
-                'oscillation': 'Oscillation -- duties shift between parties over time',
-                'phase_lag': 'Phase Lag -- delayed consequences reveal hidden obligations'
-            };
-            html += `<div class="small">
-                <span class="badge bg-purple" style="background: #6f42c1; font-size: 0.85em;">${escapeHtml(trace.transformation_type)}</span>`;
-            if (trace.confidence) {
-                html += ` <span class="badge bg-secondary" style="font-size: 0.75em;">${(trace.confidence * 100).toFixed(0)}% confidence</span>`;
-            }
-            html += `<div class="text-muted mt-1">${typeLabels[trace.transformation_type] || ''}</div>`;
-            html += '</div>';
-        }
-        break;
-
     case 'rich_analysis':
         html += '<h6><i class="bi bi-diagram-3 me-2"></i>Cross-Entity Analysis</h6>';
         html += `<div class="d-flex align-items-center gap-2 flex-wrap mb-2 small">
@@ -1350,7 +1328,6 @@ function formatActivityName(name) {
         'step4_provisions': 'Phase 2A: Code Provisions',
         'step4_questions': 'Phase 2B: Ethical Questions',
         'step4_conclusions': 'Phase 2B: Ethical Conclusions',
-        'step4_transformation': 'Phase 2C: Transformation',
         'step4_rich_analysis': 'Phase 2D: Rich Analysis',
         'step4_phase3_decision': 'Phase 3: Decision Points',
         'step4_phase4_narrative': 'Phase 4: Narrative'

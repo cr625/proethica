@@ -1,7 +1,7 @@
 """
-Case Synthesizer (Step 4) -- Phase-2 transformation + normative extraction.
+Case Synthesizer (Step 4) -- Phase-2 normative extraction.
 
-The transformation-type + Phase-2 (P/O/Cs/Ca) extraction/storage methods, split out of
+The Phase-2 (P/O/Cs/Ca) extraction/storage methods, split out of
 case_synthesizer.py as a mixin. Mixed into CaseSynthesizer; `self.` resolution preserved by MRO.
 Import header mirrors synthesizer.py so relocated bodies resolve every name.
 """
@@ -22,7 +22,7 @@ from model_config import ModelConfig
 from app.services.step4_synthesis.case_synthesis_models import (  # noqa: F401 -- re-exported for backward compatibility
     EntitySummary, EntityFoundation, TimelineEvent,
     CaseNarrative, LLMTrace, CausalNormativeLink, QuestionEmergenceAnalysis,
-    ResolutionPatternAnalysis, TransformationAnalysis, CaseSynthesisModel,
+    ResolutionPatternAnalysis, CaseSynthesisModel,
     SynthesisResult
 )
 
@@ -67,18 +67,7 @@ logger = logging.getLogger(__name__)
 
 
 class Phase2ExtractionMixin:
-    """Transformation classification + Phase-2 extraction/storage. Mixed into CaseSynthesizer."""
-
-    def _get_transformation_type(self, case_id: int) -> str:
-        """Get transformation type from case_precedent_features."""
-        try:
-            result = db.session.execute(
-                text("SELECT transformation_type FROM case_precedent_features WHERE case_id = :case_id"),
-                {'case_id': case_id}
-            ).fetchone()
-            return result[0] if result else ''
-        except Exception:
-            return ''
+    """Phase-2 extraction/storage. Mixed into CaseSynthesizer."""
 
     def _run_phase2_extraction(
         self,
@@ -93,7 +82,6 @@ class Phase2ExtractionMixin:
         - Part A: Code provisions with LLM validation and entity linking
         - Part B: Questions and conclusions with entity mentions
         - Part C: Entity graph cross-referencing
-        - Part D: Transformation classification with LLM reasoning
 
         Returns:
             Tuple of (provisions, questions, conclusions, llm_traces)
@@ -368,110 +356,12 @@ class Phase2ExtractionMixin:
                 logger.warning(f"Q&C linking failed: {e}")
 
         # =================================================================
-        # PART D: Transformation Classification
-        # =================================================================
-        logger.info("Phase 2D: Classifying transformation type")
-        transformation_type = ''
-
-        try:
-            from app.services.case_analysis import TransformationClassifier
-
-            classifier = TransformationClassifier(self.llm_client)
-
-            # Format for classifier
-            questions_for_classifier = [
-                {'entity_definition': q.get('text', ''), 'rdf_json_ld': {}}
-                for q in questions
-            ]
-            conclusions_for_classifier = [
-                {
-                    'entity_definition': c.get('text', ''),
-                    'rdf_json_ld': {'conclusionType': c.get('conclusion_type', 'unknown')}
-                }
-                for c in conclusions
-            ]
-
-            transformation_result = classifier.classify(
-                case_id=case_id,
-                questions=questions_for_classifier,
-                conclusions=conclusions_for_classifier,
-                resolution_patterns=[],
-                use_llm=True,
-                case_title=case.title
-            )
-
-            transformation_type = transformation_result.transformation_type
-
-            # Capture LLM trace
-            if hasattr(classifier, 'last_prompt') and classifier.last_prompt:
-                llm_traces.append(LLMTrace(
-                    phase=2,
-                    phase_name="Analytical Extraction",
-                    stage="Transformation Classification",
-                    prompt=classifier.last_prompt,
-                    response=getattr(classifier, 'last_response', ''),
-                    model=ModelConfig.get_claude_model("default")
-                ))
-
-            logger.info(f"Phase 2D: Transformation type = {transformation_type} (confidence: {transformation_result.confidence:.0%})")
-
-            # Store transformation type
-            self._store_transformation_type(case_id, transformation_result)
-
-        except Exception as e:
-            logger.warning(f"Transformation classification failed: {e}")
-
-        # =================================================================
         # Store to database
         # =================================================================
         self._store_phase2_results(case_id, session_id, provision_dicts, questions, conclusions)
 
         logger.info(f"Phase 2 complete: {len(provision_dicts)} provisions, {len(questions)} Q, {len(conclusions)} C, {len(llm_traces)} LLM traces")
         return provision_dicts, questions, conclusions, llm_traces
-
-    def _store_transformation_type(self, case_id: int, result) -> None:
-        """Store transformation classification result."""
-        try:
-            # Check if record exists
-            existing = db.session.execute(
-                text("SELECT id FROM case_precedent_features WHERE case_id = :case_id"),
-                {'case_id': case_id}
-            ).fetchone()
-
-            # Use pattern_description for transformation_pattern column
-            pattern = getattr(result, 'pattern_description', '') or getattr(result, 'reasoning', '')
-
-            if existing:
-                db.session.execute(
-                    text("""
-                        UPDATE case_precedent_features
-                        SET transformation_type = :type,
-                            transformation_pattern = :pattern
-                        WHERE case_id = :case_id
-                    """),
-                    {
-                        'case_id': case_id,
-                        'type': result.transformation_type,
-                        'pattern': pattern
-                    }
-                )
-            else:
-                db.session.execute(
-                    text("""
-                        INSERT INTO case_precedent_features (case_id, transformation_type, transformation_pattern)
-                        VALUES (:case_id, :type, :pattern)
-                    """),
-                    {
-                        'case_id': case_id,
-                        'type': result.transformation_type,
-                        'pattern': pattern
-                    }
-                )
-            db.session.commit()
-            logger.info(f"Stored transformation type '{result.transformation_type}' for case {case_id}")
-        except Exception as e:
-            logger.warning(f"Failed to store transformation type: {e}")
-            db.session.rollback()
 
     def _store_phase2_results(
         self,

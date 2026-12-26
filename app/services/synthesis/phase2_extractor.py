@@ -4,8 +4,7 @@ Phase 2 Extractor
 Unified extraction for Phase 2 (Analytical Extraction):
 - Part A: Code Provisions
 - Part B: Ethical Questions & Conclusions
-- Part C: Transformation Classification
-- Part D: Rich Analysis (Causal Links, Question Emergence, Resolution Patterns)
+- Part C: Rich Analysis (Causal Links, Question Emergence, Resolution Patterns)
 
 Based on the working individual SSE endpoints in step4_*.py files.
 """
@@ -33,7 +32,6 @@ from app.services.provision.code_provision_linker import CodeProvisionLinker
 from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer
 from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer
 from app.services.step4_synthesis.question_conclusion_linker import QuestionConclusionLinker
-from app.services.case_analysis.transformation_classifier import TransformationClassifier
 from app.services.entity.entity_grounding_service import EntityGroundingService
 # Rich analysis is handled by CaseSynthesizer._run_rich_analysis()
 
@@ -46,8 +44,6 @@ class Phase2Result(SynthesisResult):
     provisions: List[Dict] = field(default_factory=list)
     questions: List[Dict] = field(default_factory=list)
     conclusions: List[Dict] = field(default_factory=list)
-    transformation_type: Optional[str] = None
-    transformation_confidence: float = 0.0
     causal_links: List[Dict] = field(default_factory=list)
     question_emergence: List[Dict] = field(default_factory=list)
     resolution_patterns: List[Dict] = field(default_factory=list)
@@ -58,8 +54,6 @@ class Phase2Result(SynthesisResult):
             'provisions_count': len(self.provisions),
             'questions_count': len(self.questions),
             'conclusions_count': len(self.conclusions),
-            'transformation_type': self.transformation_type,
-            'transformation_confidence': self.transformation_confidence,
             'causal_links_count': len(self.causal_links),
             'question_emergence_count': len(self.question_emergence),
             'resolution_patterns_count': len(self.resolution_patterns)
@@ -176,10 +170,7 @@ class Phase2Extractor(BaseSynthesizer):
             # Part B: Questions & Conclusions
             yield from self._extract_questions_conclusions()
 
-            # Part C: Transformation Classification
-            yield from self._classify_transformation()
-
-            # Part D: Rich Analysis
+            # Part C: Rich Analysis
             yield from self._run_rich_analysis()
 
             # Store all results
@@ -191,7 +182,6 @@ class Phase2Extractor(BaseSynthesizer):
                 f'Provisions: {len(self._result.provisions)}',
                 f'Questions: {len(self._result.questions)}',
                 f'Conclusions: {len(self._result.conclusions)}',
-                f'Transformation: {self._result.transformation_type or "unclassified"}'
             ], result=self._result.to_dict())
 
         except Exception as e:
@@ -496,71 +486,9 @@ class Phase2Extractor(BaseSynthesizer):
             f'Q->C links established: {len(qc_links)}'
         ])
 
-    def _classify_transformation(self) -> Generator[SynthesisEvent, None, None]:
-        """Part C: Classify transformation type."""
-        yield self._emit('PART_C_START', 62, ['Part C: Classifying Transformation Type...'])
-
-        try:
-            classifier = TransformationClassifier(self.llm_client)
-
-            # Get facts for context
-            facts_text = self._get_section_text('facts')
-
-            result = classifier.classify(
-                case_id=self.case_id,
-                questions=self._result.questions,
-                conclusions=self._result.conclusions,
-                use_llm=True,
-                case_title=self._case.title,
-                case_facts=facts_text
-            )
-
-            self._result.transformation_type = result.transformation_type
-            self._result.transformation_confidence = result.confidence
-
-            # Store transformation type
-            self._store_transformation(result)
-
-            # Capture LLM trace
-            if hasattr(classifier, 'last_prompt') and classifier.last_prompt:
-                self._result.llm_traces.append({
-                    'stage': 'TRANSFORMATION_CLASSIFICATION',
-                    'prompt': classifier.last_prompt,
-                    'response': getattr(classifier, 'last_response', ''),
-                    'model': ModelConfig.get_claude_model("default"),
-                    'timestamp': datetime.utcnow().isoformat()
-                })
-
-                # Save ExtractionPrompt for UI display (must match get_saved_step4_prompt lookup)
-                try:
-                    transformation_prompt = ExtractionPrompt(
-                        case_id=self.case_id,
-                        concept_type='transformation_classification',
-                        step_number=4,
-                        section_type='synthesis',
-                        prompt_text=classifier.last_prompt,
-                        llm_model=ModelConfig.get_claude_model("default"),
-                        extraction_session_id=self.session_id,
-                        raw_response=getattr(classifier, 'last_response', ''),
-                        results_summary={'transformation_type': result.transformation_type, 'confidence': result.confidence}
-                    )
-                    db.session.add(transformation_prompt)
-                    db.session.commit()
-                except Exception as e:
-                    logger.warning(f"Could not save transformation prompt: {e}")
-
-            yield self._emit('PART_C_COMPLETE', 68, [
-                f'Part C complete: Transformation type = {result.transformation_type}',
-                f'Confidence: {result.confidence:.2f}'
-            ], result={'transformation_type': result.transformation_type})
-
-        except Exception as e:
-            logger.warning(f"Transformation classification failed: {e}")
-            yield self._emit('PART_C_WARNING', 68, ['Transformation classification failed.'])
-
     def _run_rich_analysis(self) -> Generator[SynthesisEvent, None, None]:
-        """Part D: Run rich analysis (causal links, question emergence, resolution patterns)."""
-        yield self._emit('PART_D_START', 70, ['Part D: Running Rich Analysis...'])
+        """Part C: Run rich analysis (causal links, question emergence, resolution patterns)."""
+        yield self._emit('PART_C_START', 70, ['Part C: Running Rich Analysis...'])
 
         try:
             # Use CaseSynthesizer for rich analysis (it has the actual implementation)
@@ -568,14 +496,14 @@ class Phase2Extractor(BaseSynthesizer):
 
             synthesizer = CaseSynthesizer(llm_client=self.llm_client)
 
-            yield self._emit('PART_D_CAUSAL', 72, ['Analyzing causal-normative links...'])
+            yield self._emit('PART_C_CAUSAL', 72, ['Analyzing causal-normative links...'])
 
             # Build entity foundation for rich analysis
             foundation = synthesizer._build_entity_foundation(self.case_id)
 
-            yield self._emit('PART_D_QUESTIONS', 78, ['Analyzing question emergence...'])
+            yield self._emit('PART_C_QUESTIONS', 78, ['Analyzing question emergence...'])
 
-            yield self._emit('PART_D_RESOLUTION', 84, ['Analyzing resolution patterns...'])
+            yield self._emit('PART_C_RESOLUTION', 84, ['Analyzing resolution patterns...'])
 
             # Run rich analysis via CaseSynthesizer
             causal_links, question_emergence, resolution_patterns, llm_traces = synthesizer._run_rich_analysis(
@@ -620,8 +548,8 @@ class Phase2Extractor(BaseSynthesizer):
             except Exception as e:
                 logger.warning(f"Could not save rich_analysis prompt: {e}")
 
-            yield self._emit('PART_D_COMPLETE', 90, [
-                f'Part D complete:',
+            yield self._emit('PART_C_COMPLETE', 90, [
+                f'Part C complete:',
                 f'  - {len(self._result.causal_links)} causal-normative links',
                 f'  - {len(self._result.question_emergence)} question emergence patterns',
                 f'  - {len(self._result.resolution_patterns)} resolution patterns'
@@ -631,49 +559,7 @@ class Phase2Extractor(BaseSynthesizer):
             logger.warning(f"Rich analysis failed: {e}")
             import traceback
             traceback.print_exc()
-            yield self._emit('PART_D_WARNING', 90, ['Some rich analysis results are unavailable.'])
-
-    def _store_transformation(self, result) -> None:
-        """Store transformation classification to database."""
-        try:
-            existing = db.session.execute(
-                text("SELECT id FROM case_precedent_features WHERE case_id = :case_id"),
-                {'case_id': self.case_id}
-            ).fetchone()
-
-            pattern = getattr(result, 'pattern_description', '') or getattr(result, 'reasoning', '')
-
-            if existing:
-                db.session.execute(
-                    text("""
-                        UPDATE case_precedent_features
-                        SET transformation_type = :type,
-                            transformation_pattern = :pattern
-                        WHERE case_id = :case_id
-                    """),
-                    {
-                        'case_id': self.case_id,
-                        'type': result.transformation_type,
-                        'pattern': pattern
-                    }
-                )
-            else:
-                db.session.execute(
-                    text("""
-                        INSERT INTO case_precedent_features (case_id, transformation_type, transformation_pattern)
-                        VALUES (:case_id, :type, :pattern)
-                    """),
-                    {
-                        'case_id': self.case_id,
-                        'type': result.transformation_type,
-                        'pattern': pattern
-                    }
-                )
-            db.session.commit()
-            logger.info(f"Stored transformation type '{result.transformation_type}' for case {self.case_id}")
-        except Exception as e:
-            logger.warning(f"Failed to store transformation type: {e}")
-            db.session.rollback()
+            yield self._emit('PART_C_WARNING', 90, ['Some rich analysis results are unavailable.'])
 
     def _store_results(self) -> None:
         """Store all Phase 2 extraction results to database."""
@@ -810,7 +696,6 @@ class Phase2Extractor(BaseSynthesizer):
             'provisions_count': len(self._result.provisions),
             'questions_count': len(self._result.questions),
             'conclusions_count': len(self._result.conclusions),
-            'transformation_type': self._result.transformation_type,
             'causal_links_count': len(self._result.causal_links),
             'question_emergence_count': len(self._result.question_emergence),
             'resolution_patterns_count': len(self._result.resolution_patterns),

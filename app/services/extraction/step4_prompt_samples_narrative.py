@@ -84,7 +84,6 @@ def _insights_sample() -> Dict[str, object]:
             'The Board concluded that Engineer A must notify the responsible '
             'authorities because public safety takes precedence over client '
             'confidentiality'),
-        'transformation_type': 'transfer',
         'principles_desc': (
             '- Public Safety Paramountcy: Overrode the confidentiality directive '
             'once a danger to the public was identified\n'

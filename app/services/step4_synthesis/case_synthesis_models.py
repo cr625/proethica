@@ -254,19 +254,6 @@ class ResolutionPatternAnalysis:
         return asdict(self)
 
 
-@dataclass
-class TransformationAnalysis:
-    """Analysis of the case transformation type with reasoning."""
-    transformation_type: str  # transfer, stalemate, oscillation, phase_lag
-    confidence: float = 0.0
-    reasoning: str = ""
-    pattern_description: str = ""
-    evidence: List[str] = field(default_factory=list)
-
-    def to_dict(self) -> Dict:
-        return asdict(self)
-
-
 # =============================================================================
 # COMPLETE CASE SYNTHESIS MODEL
 # =============================================================================
@@ -284,7 +271,6 @@ class CaseSynthesisModel:
     provisions: List[Dict] = field(default_factory=list)  # Each has validation, excerpts, linked_entities
     questions: List[Dict] = field(default_factory=list)  # Each has mentioned_entities, related_provisions
     conclusions: List[Dict] = field(default_factory=list)  # Each has cited_provisions, answers_questions
-    transformation: Optional[TransformationAnalysis] = None
     phase2_ran_extraction: bool = False
 
     # Phase 2b: Rich Analysis (from CaseSynthesisService)
@@ -307,11 +293,6 @@ class CaseSynthesisModel:
     synthesis_timestamp: Optional[datetime] = None
     extraction_session_id: Optional[str] = None
 
-    # Backwards compatibility
-    @property
-    def transformation_type(self) -> str:
-        return self.transformation.transformation_type if self.transformation else ""
-
     def summary(self) -> Dict:
         """Summary for display."""
         return {
@@ -320,8 +301,6 @@ class CaseSynthesisModel:
                 'provisions': len(self.provisions),
                 'questions': len(self.questions),
                 'conclusions': len(self.conclusions),
-                'transformation_type': self.transformation_type,
-                'transformation_confidence': self.transformation.confidence if self.transformation else 0,
                 'ran_extraction': self.phase2_ran_extraction
             },
             'rich_analysis': {
@@ -354,8 +333,6 @@ class CaseSynthesisModel:
             'provisions': self.provisions,
             'questions': self.questions,
             'conclusions': self.conclusions,
-            'transformation': self.transformation.to_dict() if self.transformation else None,
-            'transformation_type': self.transformation_type,  # Backwards compat
             'phase2_ran_extraction': self.phase2_ran_extraction,
             'causal_normative_links': [c.to_dict() for c in self.causal_normative_links],
             'question_emergence': [q.to_dict() for q in self.question_emergence],

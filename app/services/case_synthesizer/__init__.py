@@ -15,7 +15,7 @@ Internals:
 from app.services.step4_synthesis.case_synthesis_models import (  # noqa: F401 -- re-exported for backward compatibility
     EntitySummary, EntityFoundation, TimelineEvent,
     CaseNarrative, LLMTrace, CausalNormativeLink, QuestionEmergenceAnalysis,
-    ResolutionPatternAnalysis, TransformationAnalysis, CaseSynthesisModel,
+    ResolutionPatternAnalysis, CaseSynthesisModel,
     SynthesisResult,
 )
 from .synthesizer import CaseSynthesizer, synthesize_case
@@ -31,7 +31,6 @@ __all__ = [
     "CausalNormativeLink",
     "QuestionEmergenceAnalysis",
     "ResolutionPatternAnalysis",
-    "TransformationAnalysis",
     "CaseSynthesisModel",
     "SynthesisResult",
 ]

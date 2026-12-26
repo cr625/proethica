@@ -40,7 +40,7 @@ def register_registry_routes(bp):
                 'pass1': {'name': 'Pass 1: Contextual Framework', 'description': 'WHO-WHEN-WHAT: Roles, States, Resources', 'prompts': []},
                 'pass2': {'name': 'Pass 2: Normative Requirements', 'description': 'Abstract to Concrete: Principles, Obligations, Constraints, Capabilities', 'prompts': []},
                 'pass3': {'name': 'Pass 3: Temporal Dynamics', 'description': 'Actions and Events with Event Calculus', 'prompts': []},
-                'step4': {'name': 'Step 4: Case Analysis', 'description': 'Provisions, Questions, Conclusions, Transformation, Arguments', 'prompts': []},
+                'step4': {'name': 'Step 4: Case Analysis', 'description': 'Provisions, Questions, Conclusions, Arguments', 'prompts': []},
             }
 
             for prompt in prompts:

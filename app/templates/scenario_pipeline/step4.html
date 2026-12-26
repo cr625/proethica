@@ -29,15 +29,14 @@
                 <div id="phase2-indicator" class="phase-indicator{% if p2_done %} phase-complete{% endif %}">
                     <span class="phase-number">2</span>
                     <div class="phase-label">Analytical Extraction</div>
-                    <small class="text-muted">2A-2E</small>
+                    <small class="text-muted">2A-2D</small>
                     <div class="phase2-progress mt-1">
                         <div class="d-flex justify-content-center gap-1">
                             <span id="p2-provisions" class="substep-dot" title="2A: Provisions"></span>
                             <span id="p2-precedents" class="substep-dot" title="2B: Precedents"></span>
                             <span id="p2-questions" class="substep-dot" title="2C: Questions"></span>
                             <span id="p2-conclusions" class="substep-dot" title="2C: Conclusions"></span>
-                            <span id="p2-transformation" class="substep-dot" title="2D: Transformation"></span>
-                            <span id="p2-rich" class="substep-dot" title="2E: Rich Analysis"></span>
+                            <span id="p2-rich" class="substep-dot" title="2D: Rich Analysis"></span>
                         </div>
                     </div>
                 </div>
@@ -292,64 +291,18 @@
             </div>
         </div>
 
-        <!-- 2D: Transformation Classification -->
-        <div class="extractor-section mb-4" id="transformationSection">
-            <div class="step-card border-purple">
-                <div class="step-header bg-purple-light">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="mb-0">
-                                <i class="bi bi-shuffle text-purple"></i> 2D: Transformation Classification
-                                <a href="{{ url_for('docs.index', path='concepts/terminology/', _anchor='transformation-labels') }}" class="ms-1" title="Transformation Labels" target="_blank"><i class="bi bi-info-circle text-muted"></i></a>
-                            </h6>
-                        </div>
-                        <div class="d-flex align-items-center gap-2">
-                            <span id="transformationType" class="badge bg-purple" style="font-size: 0.85em;">{{ synthesis_status.transformation_type or 'Not classified' }}</span>
-                            {% if synthesis_status.transformation_detail and synthesis_status.transformation_detail.confidence %}
-                            <span class="badge bg-secondary" style="font-size: 0.75em;">{{ (synthesis_status.transformation_detail.confidence * 100)|int }}%</span>
-                            {% endif %}
-                            {% if current_user.is_authenticated %}
-                            <button class="btn btn-outline-secondary btn-sm" onclick="extractTask('transformation')" id="extractTransformationBtn">
-                                <i class="bi bi-play-fill"></i> Classify
-                            </button>
-                            {% endif %}
-                        </div>
-                    </div>
-                </div>
-                <div class="step-content">
-                    <div class="pipeline-lineage mb-2">
-                        <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM classification</span>
-                        <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
-                        <small class="text-muted">Phase 1 entities + 2C Q&C</small>
-                    </div>
-                    <div id="transformationStreamStatus" style="display: none;"></div>
-                    {% if synthesis_status.transformation_detail and synthesis_status.transformation_detail.pattern_description %}
-                    <div id="transformationDetail" class="mt-1">
-                        <p class="small mb-2">{{ synthesis_status.transformation_detail.pattern_description }}</p>
-                        {% if synthesis_status.transformation_detail.reasoning %}
-                        <details class="small">
-                            <summary class="text-muted" style="cursor: pointer;">Reasoning</summary>
-                            <p class="text-muted mt-1 mb-0">{{ synthesis_status.transformation_detail.reasoning }}</p>
-                        </details>
-                        {% endif %}
-                    </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-
-        <!-- 2E: Rich Analysis -->
+        <!-- 2D: Rich Analysis -->
         <div class="extractor-section mb-4" id="rich_analysisSection">
             <div class="step-card border-info">
                 <div class="step-header bg-info bg-opacity-10">
                     <div class="d-flex justify-content-between align-items-center">
                         <h6 class="mb-0">
-                            <i class="bi bi-diagram-3 text-info"></i> 2E: Rich Analysis
+                            <i class="bi bi-diagram-3 text-info"></i> 2D: Rich Analysis
                             <a href="{{ url_for('docs.index', path='concepts/terminology/', _anchor='rich-analysis') }}" class="ms-1" title="Rich Analysis" target="_blank"><i class="bi bi-info-circle text-muted"></i></a>
                             <small class="text-muted">(Causal Links, Question Emergence, Resolution Patterns)</small>
                         </h6>
                         {% if current_user.is_authenticated %}
-                        <button class="btn btn-outline-info btn-sm" onclick="extractTask('rich_analysis')" id="extractRich_analysisBtn">
+                        <button class="btn btn-outline-info btn-sm" onclick="extractTask('rich_analysis')" id="extractRichAnalysisBtn">
                             <i class="bi bi-play-fill"></i> Analyze
                         </button>
                         {% endif %}
@@ -442,7 +395,7 @@
                         <span class="badge bg-light text-dark border"><i class="bi bi-cpu"></i> Q&C scoring</span>
                         <span class="badge bg-light text-dark border"><i class="bi bi-chat-dots"></i> LLM refinement</span>
                         <span class="pipeline-arrow"><i class="bi bi-arrow-left"></i></span>
-                        <small class="text-muted">Phase 1 entities + 2C Q&C + 2E rich analysis</small>
+                        <small class="text-muted">Phase 1 entities + 2C Q&C + 2D rich analysis</small>
                     </div>
 
                     <!-- Synthesis Pipeline Stages -->

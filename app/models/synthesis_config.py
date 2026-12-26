@@ -33,7 +33,6 @@ class SynthesisConfig(db.Model):
     enable_provisions = db.Column(db.Boolean, default=True)
     enable_questions = db.Column(db.Boolean, default=True)
     enable_conclusions = db.Column(db.Boolean, default=True)
-    enable_transformation = db.Column(db.Boolean, default=True)
     enable_rich_analysis = db.Column(db.Boolean, default=True)
     enable_decision_synthesis = db.Column(db.Boolean, default=True)
 
@@ -87,7 +86,6 @@ class SynthesisConfig(db.Model):
             'enable_provisions': self.enable_provisions,
             'enable_questions': self.enable_questions,
             'enable_conclusions': self.enable_conclusions,
-            'enable_transformation': self.enable_transformation,
             'enable_rich_analysis': self.enable_rich_analysis,
             'enable_decision_synthesis': self.enable_decision_synthesis,
             # Meta
@@ -117,7 +115,7 @@ class SynthesisConfig(db.Model):
             self.llm_max_tokens = int(data['llm_max_tokens'])
 
         # Phase control
-        for phase in ['provisions', 'questions', 'conclusions', 'transformation', 'rich_analysis', 'decision_synthesis']:
+        for phase in ['provisions', 'questions', 'conclusions', 'rich_analysis', 'decision_synthesis']:
             key = f'enable_{phase}'
             if key in data:
                 setattr(self, key, bool(data[key]))

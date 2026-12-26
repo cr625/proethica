@@ -40,8 +40,7 @@ class PipelineStatusService:
         'precedent_case_reference',       # 2B precedent cases
         'ethical_question',               # 2C questions
         'ethical_conclusion',             # 2C conclusions
-        'transformation_classification',  # 2D transformation
-        'rich_analysis',                  # 2E rich analysis
+        'rich_analysis',                  # 2D rich analysis
     )
 
     @classmethod
@@ -185,7 +184,7 @@ class PipelineStatusService:
         """Check if Step 4 (Whole-Case Synthesis) phases have been run.
 
         Checks:
-        - Phase 2: Analytical Extraction (provisions, precedents, Q&C, transformation, rich_analysis)
+        - Phase 2: Analytical Extraction (provisions, precedents, Q&C, rich_analysis)
         - Phase 3: Decision Point Synthesis (canonical_decision_point entities)
         - Phase 4: Narrative Construction (phase4 prompts)
         """
@@ -195,10 +194,10 @@ class PipelineStatusService:
         phase2_tasks_done = 0
 
         # Check Phase 2: extraction_prompts for each concept_type
-        # Core tasks that indicate Phase 2 completion: transformation_classification and rich_analysis
         try:
             phase2_query = text("""
-                SELECT COUNT(DISTINCT concept_type) as count
+                SELECT COUNT(DISTINCT concept_type) as count,
+                       bool_or(concept_type = 'rich_analysis') AS has_analysis
                 FROM extraction_prompts
                 WHERE case_id = :case_id
                 AND concept_type IN :types
@@ -209,22 +208,8 @@ class PipelineStatusService:
                 {'case_id': case_id, 'types': cls.STEP4_PHASE2_TYPES}
             ).fetchone()
             phase2_tasks_done = phase2_result.count if phase2_result else 0
+            phase2_complete = bool(phase2_result and phase2_result.has_analysis)
 
-            # Check core tasks (2C transformation + 2D rich_analysis = Phase 2 done)
-            core_types = ('transformation_classification', 'rich_analysis')
-            core_query = text("""
-                SELECT COUNT(DISTINCT concept_type) as count
-                FROM extraction_prompts
-                WHERE case_id = :case_id
-                AND concept_type IN :types
-                AND prompt_text IS NOT NULL
-            """)
-            core_result = db.session.execute(
-                core_query,
-                {'case_id': case_id, 'types': core_types}
-            ).fetchone()
-            core_tasks_done = core_result.count if core_result else 0
-            phase2_complete = core_tasks_done == len(core_types)
         except Exception:
             db.session.rollback()
 

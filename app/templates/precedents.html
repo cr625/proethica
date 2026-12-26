@@ -301,18 +301,6 @@
                             <span class="text-muted small">{{ precedent.source_outcome|default('?')|title }} vs {{ precedent.target_outcome|default('?')|title }}</span>
                             {% endif %}
                         </p>
-
-                        <p class="mb-2">
-                            <strong>Pattern:</strong>
-                            {% if precedent.transformation_match %}
-                            <span class="text-success"><i class="bi bi-check-circle"></i> Both {{ precedent.target_transformation|default('unknown')|replace('_', ' ')|title }}</span>
-                            {% elif precedent.source_transformation or precedent.target_transformation %}
-                            <span class="text-muted small">{{ precedent.source_transformation|default('?')|replace('_', ' ')|title }} vs {{ precedent.target_transformation|default('?')|replace('_', ' ')|title }}</span>
-                            {% else %}
-                            <span class="text-muted small">Not analyzed</span>
-                            {% endif %}
-                        </p>
-
                     </div>
                 </div>
             </div>

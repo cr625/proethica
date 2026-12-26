@@ -179,8 +179,6 @@ class ExtractedFeatures:
     subject_tags: List[str] = field(default_factory=list)
     principle_tensions: List[Dict] = field(default_factory=list)
     obligation_conflicts: List[Dict] = field(default_factory=list)
-    transformation_type: Optional[str] = None
-    transformation_pattern: Optional[str] = None
     facts_embedding: Optional[List[float]] = None
     discussion_embedding: Optional[List[float]] = None
     conclusion_embedding: Optional[List[float]] = None
@@ -198,7 +196,6 @@ class CaseFeatureExtractor:
     - Subject tags
     - Principle tensions (from Step 4)
     - Obligation conflicts (from Step 4)
-    - Transformation type (from Step 4)
     - Section-level embeddings
     """
 
@@ -278,8 +275,7 @@ class CaseFeatureExtractor:
             subject_tags = doc_structure.get('subject_tags', [])
 
         # Get Step 4 analysis data
-        principle_tensions, obligation_conflicts, transformation_type, transformation_pattern = \
-            self._get_step4_data(case_id)
+        principle_tensions, obligation_conflicts = self._get_step4_data(case_id)
 
         # Generate embeddings
         embeddings = self.generate_hierarchical_embeddings(case_id, sections, doc_sections)
@@ -293,8 +289,6 @@ class CaseFeatureExtractor:
             subject_tags=subject_tags,
             principle_tensions=principle_tensions,
             obligation_conflicts=obligation_conflicts,
-            transformation_type=transformation_type,
-            transformation_pattern=transformation_pattern,
             facts_embedding=embeddings.get('facts'),
             discussion_embedding=embeddings.get('discussion'),
             conclusion_embedding=embeddings.get('conclusion'),
@@ -678,8 +672,6 @@ Return ONLY valid JSON in this format:
                 subject_tags,
                 principle_tensions,
                 obligation_conflicts,
-                transformation_type,
-                transformation_pattern,
                 facts_embedding,
                 discussion_embedding,
                 conclusion_embedding,
@@ -696,8 +688,6 @@ Return ONLY valid JSON in this format:
                 :subject_tags,
                 :principle_tensions,
                 :obligation_conflicts,
-                :transformation_type,
-                :transformation_pattern,
                 :facts_embedding,
                 :discussion_embedding,
                 :conclusion_embedding,
@@ -714,8 +704,6 @@ Return ONLY valid JSON in this format:
                 subject_tags = EXCLUDED.subject_tags,
                 principle_tensions = EXCLUDED.principle_tensions,
                 obligation_conflicts = EXCLUDED.obligation_conflicts,
-                transformation_type = EXCLUDED.transformation_type,
-                transformation_pattern = EXCLUDED.transformation_pattern,
                 facts_embedding = EXCLUDED.facts_embedding,
                 discussion_embedding = EXCLUDED.discussion_embedding,
                 conclusion_embedding = EXCLUDED.conclusion_embedding,
@@ -744,8 +732,6 @@ Return ONLY valid JSON in this format:
             'subject_tags': features.subject_tags,
             'principle_tensions': json.dumps(features.principle_tensions) if features.principle_tensions else None,
             'obligation_conflicts': json.dumps(features.obligation_conflicts) if features.obligation_conflicts else None,
-            'transformation_type': features.transformation_type,
-            'transformation_pattern': features.transformation_pattern,
             'facts_embedding': None,  # Using document_sections embeddings instead
             'discussion_embedding': None,
             'conclusion_embedding': None,
@@ -825,17 +811,15 @@ Return ONLY valid JSON in this format:
 
         return ''
 
-    def _get_step4_data(self, case_id: int) -> Tuple[List[Dict], List[Dict], Optional[str], Optional[str]]:
+    def _get_step4_data(self, case_id: int) -> Tuple[List[Dict], List[Dict]]:
         """
         Get Step 4 analysis data for a case.
 
         Returns:
-            Tuple of (principle_tensions, obligation_conflicts, transformation_type, transformation_pattern)
+            Tuple of (principle_tensions, obligation_conflicts)
         """
         principle_tensions = []
         obligation_conflicts = []
-        transformation_type = None
-        transformation_pattern = None
 
         try:
             # Get institutional analysis (principle tensions, obligation conflicts)
@@ -858,20 +842,10 @@ Return ONLY valid JSON in this format:
                     import json
                     obligation_conflicts = json.loads(result[1]) if isinstance(result[1], str) else result[1]
 
-            # Get transformation classification from the live synthesis-pipeline
-            # record (extraction_prompts). The legacy case_transformation table is
-            # not populated by the current pipeline; reading it here would reset the
-            # summary column to NULL for every freshly extracted case.
-            from app.services.case_analysis.transformation_classifier import load_latest_transformation
-            trans = load_latest_transformation(case_id)
-            if trans:
-                transformation_type = trans['type']
-                transformation_pattern = trans['pattern']
-
         except Exception as e:
             logger.warning(f"Could not retrieve Step 4 data for case {case_id}: {e}")
 
-        return principle_tensions, obligation_conflicts, transformation_type, transformation_pattern
+        return principle_tensions, obligation_conflicts
 
     # =========================================================================
     # Component-Level Embedding Aggregation

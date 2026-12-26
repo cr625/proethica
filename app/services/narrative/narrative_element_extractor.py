@@ -213,7 +213,6 @@ class DecisionMoment:
 @dataclass
 class NarrativeResolution:
     """How the case was resolved."""
-    resolution_type: str  # 'transfer', 'stalemate', 'oscillation', 'phase_lag'
     summary: str
 
     # Board conclusions
@@ -293,7 +292,6 @@ class NarrativeElementExtractor:
         foundation: Any,  # EntityFoundation from case_synthesizer
         canonical_points: List[Any] = None,  # CanonicalDecisionPoint list
         conclusions: List[Dict] = None,
-        transformation_type: str = None
     ) -> NarrativeElements:
         """
         Extract narrative elements from case entities.
@@ -303,7 +301,6 @@ class NarrativeElementExtractor:
             foundation: EntityFoundation with all Pass 1-3 entities
             canonical_points: Decision points from Phase 3
             conclusions: Board conclusions
-            transformation_type: Case transformation type
 
         Returns:
             NarrativeElements with full entity grounding
@@ -317,7 +314,7 @@ class NarrativeElementExtractor:
         events = self._extract_events(foundation)
         conflicts = self._extract_conflicts(foundation, canonical_points)
         decision_moments = self._extract_decision_moments(canonical_points)
-        resolution = self._extract_resolution(conclusions, transformation_type)
+        resolution = self._extract_resolution(conclusions)
 
         # Collect LLM traces
         llm_traces = []
@@ -349,7 +346,6 @@ class NarrativeElementExtractor:
                 'source_entities': foundation.summary() if hasattr(foundation, 'summary') else {},
                 'decision_points_count': len(canonical_points),
                 'conclusions_count': len(conclusions),
-                'transformation_type': transformation_type,
                 'llm_enhanced': self.use_llm
             },
             llm_traces=llm_traces
@@ -895,9 +891,8 @@ class NarrativeElementExtractor:
     def _extract_resolution(
         self,
         conclusions: List[Dict],
-        transformation_type: str = None
     ) -> NarrativeResolution:
-        """Extract resolution from conclusions and transformation type."""
+        """Extract resolution from conclusions."""
         # Build conclusions list
         conclusion_data = []
         key_findings = []
@@ -925,7 +920,6 @@ class NarrativeElementExtractor:
             summary = "Case resolution pending analysis"
 
         return NarrativeResolution(
-            resolution_type=transformation_type or 'unknown',
             summary=summary,
             conclusions=conclusion_data,
             key_findings=key_findings[:5],
@@ -1249,7 +1243,6 @@ def extract_narrative_elements(
     foundation,
     canonical_points: List = None,
     conclusions: List[Dict] = None,
-    transformation_type: str = None,
     use_llm: bool = True
 ) -> NarrativeElements:
     """
@@ -1260,7 +1253,6 @@ def extract_narrative_elements(
         foundation: EntityFoundation from case_synthesizer
         canonical_points: Decision points from Phase 3
         conclusions: Board conclusions
-        transformation_type: Case transformation type
         use_llm: Whether to use LLM for enhancement
 
     Returns:
@@ -1272,5 +1264,4 @@ def extract_narrative_elements(
         foundation=foundation,
         canonical_points=canonical_points,
         conclusions=conclusions,
-        transformation_type=transformation_type
     )

@@ -108,12 +108,6 @@ Almpani and colleagues use an extension of the Event Calculus to model choices a
 - Kowalski, R., and Sergot, M. (1986). A logic-based calculus of events. *New Generation Computing*, 4, 67–95. [Article](https://doi.org/10.1007/BF03037383)
 - Almpani, S., Stefaneas, P., and Frangos, P. (2023). Formalization of ethical decision making: Implementation in the data privacy of wearable robots. *International Journal of Extreme Automation and Connectivity in Healthcare*, 5(1), 1–13. [Article](https://doi.org/10.4018/ijeach.320488)
 
-<span id="transformation"></span><span id="transformation-classification"></span>
-
-### Changes in strategic scenarios
-
-Marchais-Roubelat and Roubelat describe four patterns in strategic scenarios. In a transfer, stakeholders move to another scenario. In a stalemate, they remain under the same rules. Oscillation involves alternating between scenarios. In a phase lag, some stakeholders follow a parallel scenario. [Marchais-Roubelat and Roubelat (2015), p. 550](https://doi.org/10.1108/FS-12-2014-0085)
-
 <span id="rs-resources"></span><span id="precedent-discovery"></span>
 
 ## Cases, precedents and analogy

@@ -36,7 +36,7 @@ class TestDispatchTables:
         from app.routes.cases.pipeline import SUBSTEP_DISPATCH
         step4_substeps = [
             'step4_provisions', 'step4_precedents', 'step4_qc',
-            'step4_transformation', 'step4_rich_analysis',
+            'step4_rich_analysis',
             'step4_phase3', 'step4_phase4',
         ]
         for name in step4_substeps:
@@ -77,7 +77,7 @@ class TestSubstepRunners:
         from app.services.step4_synthesis.step4_synthesis_service import SUBSTEP_RUNNERS
         expected = {
             'step4_provisions', 'step4_precedents', 'step4_qc',
-            'step4_transformation', 'step4_rich_analysis',
+            'step4_rich_analysis',
             'step4_phase3', 'step4_phase4',
         }
         assert set(SUBSTEP_RUNNERS.keys()) == expected

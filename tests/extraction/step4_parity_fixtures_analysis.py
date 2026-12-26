@@ -7,7 +7,6 @@ Editing an input here invalidates its golden files.
 
 Covers step4_provision_validate, step4_provision_link (two variants:
 different entity type and empty case summary), step4_precedents,
-step4_transformation (full and reduced variants), and
 step4_obligation_relevance.
 """
 
@@ -101,55 +100,6 @@ def precedents_inputs():
             'The Board discussed Cases 65-9 and 73-9 jointly, distinguishing both '
             'on their facts.'
         ),
-    }
-
-
-def transformation_inputs(variant='full'):
-    if variant == 'full':
-        return {
-            'case_id': 9,
-            'case_title': 'Case 24-02: AI in Engineering Practice',
-            'case_facts': (
-                'Engineer A used an AI system to produce design documents and sealed '
-                'them without a full personal review.'
-            ),
-            'questions': [
-                {
-                    'entity_definition': 'Was it ethical for Engineer A to seal drawings produced by the AI system?',
-                    'rdf_json_ld': {},
-                },
-                {'text': 'Did Engineer B have a duty to report the practice?', 'type': 'board'},
-            ],
-            'conclusions': [
-                {
-                    'entity_definition': 'It was not ethical to seal the drawings without full review.',
-                    'rdf_json_ld': {'conclusionType': 'violation'},
-                },
-            ],
-            'resolution_patterns': [
-                {
-                    'pattern_type': 'duty_reassertion',
-                    'resolution_narrative': 'The Board reasserted the personal-review duty over delegation to tools.',
-                },
-            ],
-            'all_entities': {
-                'roles': [{'label': 'Engineer A'}, {'label': 'Client'}],
-                'obligations': [{'label': 'Duty of competent practice'}],
-                'actions': [{'label': 'Sealing the drawings'}],
-                'constraints': [{'label': 'License scope'}],
-            },
-        }
-    # Reduced variant: every optional block absent, exercising the
-    # facts-unavailable fallback, the omitted entities/patterns blocks, and
-    # the no-questions/no-conclusions placeholders.
-    return {
-        'case_id': 9,
-        'case_title': 'Case 24-02: AI in Engineering Practice',
-        'case_facts': '',
-        'questions': [],
-        'conclusions': [],
-        'resolution_patterns': [],
-        'all_entities': {},
     }
 
 

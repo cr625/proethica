@@ -94,7 +94,6 @@ def register_view_routes(bp):
         entity_count = 0
         question_count = 0
         conclusion_count = 0
-        transformation_type = None
         entities_typed_total = 0
         try:
             from app.models import TemporaryRDFStorage
@@ -113,15 +112,6 @@ def register_view_routes(bp):
 
                 conclusion_items = metadata.get('conclusion_items', [])
                 conclusion_count = len(conclusion_items) if conclusion_items else 0
-
-            if pipeline_status.get('step4', {}).get('complete'):
-                # raw_response is JSON text, so the record is read through
-                # load_latest_transformation, which parses it and returns the
-                # most recent classification.
-                from app.services.case_analysis.transformation_classifier import load_latest_transformation
-                latest_transformation = load_latest_transformation(document.id)
-                if latest_transformation:
-                    transformation_type = latest_transformation.get('type')
         except Exception as e:
             logger.warning(f"Could not get summary counts for case {document.id}: {str(e)}")
 
@@ -181,7 +171,6 @@ def register_view_routes(bp):
                               entities_typed_total=entities_typed_total,
                               question_count=question_count,
                               conclusion_count=conclusion_count,
-                              transformation_type=transformation_type,
                               entity_lookup=entity_lookup,
                               entity_lookup_by_label=entity_lookup_by_label,
                               ontserve_individual_count=ontserve_individual_count,

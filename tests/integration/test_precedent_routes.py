@@ -73,7 +73,6 @@ class MockPrecedentMatch:
     llm_analysis: Optional[str] = None
     relevance_explanation: Optional[str] = None
     target_outcome: Optional[str] = None
-    target_transformation: Optional[str] = None
 
 
 @dataclass

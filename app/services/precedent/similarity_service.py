@@ -436,7 +436,6 @@ class PrecedentSimilarityService:
                 f.subject_tags,
                 f.principle_tensions,
                 f.obligation_conflicts,
-                f.transformation_type,
                 f.facts_embedding,
                 f.discussion_embedding,
                 f.conclusion_embedding,
@@ -467,25 +466,24 @@ class PrecedentSimilarityService:
             'outcome_type': result[1],
             'outcome_confidence': result[2],
             'provisions_cited': result[3] or [],
-            'subject_tags': resolve_subject_tags(result[22], result[4]),
+            'subject_tags': resolve_subject_tags(result[21], result[4]),
             'feature_subject_tags': result[4] or [],
             'principle_tensions': result[5] or [],
             'obligation_conflicts': result[6] or [],
-            'transformation_type': result[7],
-            'facts_embedding': self._parse_embedding(result[8]),
-            'discussion_embedding': self._parse_embedding(result[9]),
-            'conclusion_embedding': self._parse_embedding(result[10]),
-            'combined_embedding': self._parse_embedding(result[11]),
-            'embedding_R': self._parse_embedding(result[12]),
-            'embedding_P': self._parse_embedding(result[13]),
-            'embedding_O': self._parse_embedding(result[14]),
-            'embedding_S': self._parse_embedding(result[15]),
-            'embedding_Rs': self._parse_embedding(result[16]),
-            'embedding_A': self._parse_embedding(result[17]),
-            'embedding_E': self._parse_embedding(result[18]),
-            'embedding_Ca': self._parse_embedding(result[19]),
-            'embedding_Cs': self._parse_embedding(result[20]),
-            'embedding_tension': self._parse_embedding(result[21]),
+            'facts_embedding': self._parse_embedding(result[7]),
+            'discussion_embedding': self._parse_embedding(result[8]),
+            'conclusion_embedding': self._parse_embedding(result[9]),
+            'combined_embedding': self._parse_embedding(result[10]),
+            'embedding_R': self._parse_embedding(result[11]),
+            'embedding_P': self._parse_embedding(result[12]),
+            'embedding_O': self._parse_embedding(result[13]),
+            'embedding_S': self._parse_embedding(result[14]),
+            'embedding_Rs': self._parse_embedding(result[15]),
+            'embedding_A': self._parse_embedding(result[16]),
+            'embedding_E': self._parse_embedding(result[17]),
+            'embedding_Ca': self._parse_embedding(result[18]),
+            'embedding_Cs': self._parse_embedding(result[19]),
+            'embedding_tension': self._parse_embedding(result[20]),
         }
 
     def _get_all_case_ids_with_features(self) -> List[int]:
@@ -650,7 +648,6 @@ Case characteristics:
 - Outcome: {features.get('outcome_type', 'unknown')}
 - Provisions cited: {len(features.get('provisions_cited', []))} ({', '.join(features.get('provisions_cited', [])[:5])})
 - Subject tags: {', '.join(features.get('subject_tags', [])[:5])}
-- Transformation type: {features.get('transformation_type', 'unknown')}
 - Principle tensions: {len(features.get('principle_tensions', []))}
 
 User focus: {focus or 'general precedent matching'}

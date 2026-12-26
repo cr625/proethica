@@ -8,7 +8,7 @@ Each phase has extractors that can:
 - Store to database
 
 Architecture:
-- Phase 2: Provisions, Questions, Conclusions, Transformation, Rich Analysis
+- Phase 2: Provisions, Questions, Conclusions, Rich Analysis
 - Phase 3: Decision Point Synthesis
 - Phase 4: Narrative Construction (delegates to app/services/narrative/)
 """

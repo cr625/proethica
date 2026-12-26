@@ -5,7 +5,10 @@ existence, reconciliation records, published-entity flags).
 """
 
 import logging
-from typing import Dict, List, Optional, Any
+from typing import TYPE_CHECKING, Dict, List, Optional, Any
+
+if TYPE_CHECKING:
+    from .read_model import PipelineState
 
 from .definitions import WORKFLOW_DEFINITION, CheckType, TaskStatus
 
@@ -25,7 +28,7 @@ class PipelineStateManager:
             # Enable Q&C extraction button
 
         # Get blockers for tooltip
-        blockers = state.get_blockers('step4_transformation')
+        blockers = state.get_blockers('step4_rich_analysis')
         # -> ['Questions & Conclusions not complete']
     """
 

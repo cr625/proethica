@@ -131,7 +131,6 @@ def construct_phase4_narrative(
     foundation,  # EntityFoundation from case_synthesizer
     canonical_points: List = None,
     conclusions: List[Dict] = None,
-    transformation_type: str = None,
     causal_normative_links: List[Dict] = None,
     use_llm: bool = True
 ) -> Phase4NarrativeResult:
@@ -149,7 +148,6 @@ def construct_phase4_narrative(
         foundation: EntityFoundation with all Pass 1-3 entities
         canonical_points: Decision points from Phase 3
         conclusions: Board conclusions
-        transformation_type: Case transformation classification
         causal_normative_links: Causal links from Phase 2B
         use_llm: Whether to use LLM for enhancement
 
@@ -168,7 +166,6 @@ def construct_phase4_narrative(
         foundation=foundation,
         canonical_points=canonical_points,
         conclusions=conclusions,
-        transformation_type=transformation_type,
         use_llm=use_llm
     )
     stages_completed.append('4.1_narrative_elements')
@@ -200,7 +197,6 @@ def construct_phase4_narrative(
         case_id=case_id,
         narrative_elements=narrative_elements,
         timeline=timeline,
-        transformation_type=transformation_type,
         use_llm=use_llm
     )
     stages_completed.append('4.4_insights')

@@ -1,7 +1,7 @@
 """
 Pipeline workflow definitions.
 
-The 15-substep pipeline model, the per-substep completion-check types, and the
+The 14-substep pipeline model, the per-substep completion-check types, and the
 dashboard display grouping (the public API is re-exported from the package
 ``__init__``).
 """
@@ -80,7 +80,7 @@ class WorkflowStepDefinition:
     published_types: Optional[List[str]] = None
 
 
-# Complete 15-substep pipeline definition.
+# Complete 14-substep pipeline definition.
 #
 # IMPORTANT: artifact_types must match EXACTLY the extraction_type values
 # stored in temporary_rdf_storage. Check with:
@@ -179,7 +179,7 @@ WORKFLOW_DEFINITION: Dict[str, WorkflowStepDefinition] = {
         prerequisites=['reconcile'],
     ),
 
-    # --- Step 4: Case Analysis (7 substeps) ---
+    # --- Step 4: Case Analysis (6 substeps) ---
     'step4_provisions': WorkflowStepDefinition(
         name='step4_provisions',
         display_name='Provisions',
@@ -208,18 +208,6 @@ WORKFLOW_DEFINITION: Dict[str, WorkflowStepDefinition] = {
         ],
         prerequisites=['step4_provisions'],
     ),
-    'step4_transformation': WorkflowStepDefinition(
-        name='step4_transformation',
-        display_name='Transformation',
-        step_group='Case Analysis',
-        check_type=CheckType.EXTRACTION_PROMPTS,
-        tasks=[
-            TaskDefinition('transformation', 'Transformation Classification',
-                           [], 'transformation_classification',
-                           check_type=CheckType.EXTRACTION_PROMPTS, min_artifacts=0),
-        ],
-        prerequisites=['step4_qc'],
-    ),
     'step4_rich_analysis': WorkflowStepDefinition(
         name='step4_rich_analysis',
         display_name='Rich Analysis',
@@ -232,7 +220,7 @@ WORKFLOW_DEFINITION: Dict[str, WorkflowStepDefinition] = {
             TaskDefinition('resolution_patterns', 'Resolution Patterns',
                            ['resolution_pattern'], 'rich_analysis'),
         ],
-        prerequisites=['step4_transformation'],
+        prerequisites=['step4_qc'],
     ),
     'step4_phase3': WorkflowStepDefinition(
         name='step4_phase3',
@@ -265,7 +253,7 @@ WORKFLOW_DEFINITION: Dict[str, WorkflowStepDefinition] = {
         published_types=[
             'code_provision_reference', 'precedent_case_reference',
             'ethical_question', 'ethical_conclusion',
-            'transformation_result', 'causal_normative_link',
+            'causal_normative_link',
             'question_emergence', 'resolution_pattern',
             'canonical_decision_point',
         ],

@@ -125,9 +125,7 @@ function resetStep4UI() {
         { id: 'extractProvisionsBtn', color: 'secondary', label: 'Extract' },
         { id: 'extractPrecedentsBtn', color: 'dark', label: 'Extract' },
         { id: 'extractQuestionsBtn', color: 'warning', label: 'Extract' },
-        { id: 'extractConclusionsBtn', color: 'success', label: 'Extract' },
-        { id: 'extractTransformationBtn', color: 'secondary', label: 'Classify' },
-        { id: 'extractRich_analysisBtn', color: 'info', label: 'Analyze' }
+        { id: 'extractRichAnalysisBtn', color: 'info', label: 'Analyze' }
     ];
     phase2Buttons.forEach(({ id, color, label }) => {
         const btn = document.getElementById(id);
@@ -149,23 +147,9 @@ function resetStep4UI() {
         phase3Btn.title = 'Complete Phase 2 first';
     }
 
-    // Reset Phase 2 indicator
-    const phase2Indicator = document.getElementById('phase2-indicator');
-    if (phase2Indicator) {
-        phase2Indicator.classList.remove('phase-complete');
-    }
-
-    // Reset substep dots
-    ['p2-provisions', 'p2-questions', 'p2-conclusions', 'p2-transformation', 'p2-rich'].forEach(id => {
-        const dot = document.getElementById(id);
-        if (dot) {
-            dot.classList.remove('active', 'complete');
-        }
+    document.querySelectorAll('#phase2-indicator .substep-dot').forEach(dot => {
+        dot.classList.remove('active', 'complete');
     });
-
-    // Reset transformation type badge
-    const transformType = document.getElementById('transformationType');
-    if (transformType) transformType.textContent = 'Not classified';
 
     // Clear entity list card contents
     const emptyMessages = {
@@ -178,10 +162,6 @@ function resetStep4UI() {
         const el = document.getElementById(id);
         if (el) el.innerHTML = '<div class="text-muted small">' + msg + '</div>';
     });
-
-    // Clear transformation detail
-    const transformDetail = document.getElementById('transformationDetail');
-    if (transformDetail) transformDetail.innerHTML = '';
 
     // Clear decision points list
     const dpList = document.getElementById('decisionPointsList');
@@ -206,7 +186,7 @@ function extractTask(taskType) {
     const streamStatus = document.getElementById(`${domTaskType}StreamStatus`);
 
     // Use streaming for Phase 2 tasks (shows real-time progress)
-    const useStreaming = ['provisions', 'precedents', 'qc_unified', 'questions', 'conclusions', 'transformation', 'rich_analysis'];
+    const useStreaming = ['provisions', 'precedents', 'qc_unified', 'questions', 'conclusions', 'rich_analysis'];
     if (useStreaming.includes(taskType)) {
         extractTaskStreaming(taskType, button, streamStatus);
         return;
@@ -290,27 +270,6 @@ function updateCountBadges(taskType, result) {
             break;
         case 'conclusions':
             document.getElementById('conclusionsCount').textContent = result.count || 0;
-            break;
-        case 'transformation':
-            document.getElementById('transformationType').textContent = result.type || 'classified';
-            // Populate detail section dynamically
-            var detailDiv = document.getElementById('transformationDetail');
-            if (!detailDiv) {
-                detailDiv = document.createElement('div');
-                detailDiv.id = 'transformationDetail';
-                detailDiv.className = 'mt-1';
-                var stepContent = document.querySelector('#transformationSection .step-content');
-                if (stepContent) stepContent.appendChild(detailDiv);
-            }
-            var detailHtml = '';
-            if (result.pattern) {
-                detailHtml += '<p class="small mb-2">' + escapeHtml(result.pattern) + '</p>';
-            }
-            if (result.reasoning) {
-                detailHtml += '<details class="small"><summary class="text-muted" style="cursor: pointer;">Reasoning</summary>'
-                    + '<p class="text-muted mt-1 mb-0">' + escapeHtml(result.reasoning) + '</p></details>';
-            }
-            if (detailHtml) detailDiv.innerHTML = detailHtml;
             break;
     }
 }
@@ -487,12 +446,6 @@ function clearEntityLists() {
         if (el) el.textContent = '...';
     });
 
-    // Reset transformation display
-    var typeEl = document.getElementById('transformationType');
-    if (typeEl) typeEl.textContent = '...';
-    var detailEl = document.getElementById('transformationDetail');
-    if (detailEl) detailEl.innerHTML = '';
-
     // Hide Phase 3 results
     var dp = document.getElementById('decisionPointsResults');
     if (dp) dp.style.display = 'none';
@@ -506,7 +459,7 @@ function clearEntityLists() {
     if (p4) p4.style.display = 'none';
 
     // Reset all substep dots
-    ['provisions', 'precedents', 'questions', 'conclusions', 'transformation', 'rich_analysis'].forEach(function(t) {
+    ['provisions', 'precedents', 'questions', 'conclusions', 'rich_analysis'].forEach(function(t) {
         updateSubstepDot(t, '');
     });
 
@@ -586,10 +539,6 @@ function handleCompleteSynthesisEvent(data) {
                 var cc = document.getElementById('conclusionsCount');
                 if (cc) cc.textContent = data.result.conclusions_count || 0;
                 refreshPhase2Cards('ethical_question');
-                break;
-            case 'TRANSFORMATION_DONE':
-                var tt = document.getElementById('transformationType');
-                if (tt) tt.textContent = data.result.transformation_type || 'classified';
                 break;
             case 'RICH_DONE':
                 // Mark Phase 2 complete
@@ -1336,7 +1285,7 @@ function handleStreamingData(data) {
     // Update top-level phase indicators (the 1-2-3-4 boxes)
     if (data.stage) {
         if (data.stage === 'PHASE_2_INDICATOR' || data.stage.startsWith('PART_A') || data.stage.startsWith('PART_B') ||
-            data.stage.startsWith('PART_C') || data.stage.includes('TRANSFORMATION') || data.stage.includes('RICH')) {
+            data.stage.startsWith('PART_C') || data.stage.includes('RICH')) {
             setPhaseActive('phase2-indicator');
         } else if (data.stage === 'PHASE_3_INDICATOR' || data.stage.includes('DECISION')) {
             setPhaseActive('phase3-indicator');
@@ -1357,11 +1306,9 @@ function handleStreamingData(data) {
         } else if (data.stage.startsWith('PART_B')) {
             updatePhaseIndicator('questions');
             updatePromptSection('questions', data);
-        } else if (data.stage.startsWith('PART_C') || data.stage.startsWith('PART_D') || data.stage.includes('TRANSFORMATION')) {
-            updatePhaseIndicator('transformation');
-            updatePromptSection('transformation', data);
-        } else if (data.stage.includes('RICH') || data.stage.includes('ANALYSIS')) {
+        } else if (data.stage.startsWith('PART_C') || data.stage.includes('RICH') || data.stage.includes('ANALYSIS')) {
             updatePhaseIndicator('rich_analysis');
+            updatePromptSection('rich_analysis', data);
         } else if (data.stage.includes('DECISION')) {
             updatePhaseIndicator('decision_synthesis');
         } else if (data.stage.includes('NARRATIVE')) {
@@ -1378,15 +1325,8 @@ function handleStreamingData(data) {
         document.getElementById('conclusionsCount').textContent = data.result.conclusion_count || 0;
         markTaskComplete('questions');
         markTaskComplete('conclusions');
-    } else if (data.stage === 'PART_D_COMPLETE' || data.stage === 'TRANSFORMATION_COMPLETE') {
-        if (data.result && data.result.transformation_type) {
-            document.getElementById('transformationType').textContent = data.result.transformation_type;
-        } else if (data.messages && data.messages.length > 0) {
-            // Run-all sends type in messages: "Transformation: stalemate"
-            var match = data.messages[0].match(/Transformation:\s*(\w+)/);
-            if (match) document.getElementById('transformationType').textContent = match[1];
-        }
-        markTaskComplete('transformation');
+    } else if (data.stage === 'PART_C_COMPLETE') {
+        markTaskComplete('rich_analysis');
     } else if (data.stage === 'COMPLETE') {
         // Final completion
         markTaskComplete('rich_analysis');
@@ -1405,7 +1345,6 @@ const streamingMessages = {
     provisions: [],
     questions: [],
     conclusions: [],
-    transformation: [],
     rich_analysis: [],
     decision_synthesis: [],
     narrative: []
@@ -1458,7 +1397,6 @@ async function runSingleTask(taskType) {
             'questions': 'extract_questions',
             'conclusions': 'extract_conclusions',
             'qc_unified': 'extract_qc_unified',  // Q + C + Link atomically
-            'transformation': 'extract_transformation',
             'rich_analysis': 'extract_rich_analysis',
             'decision_synthesis': 'extract_decision_synthesis',
             'narrative': 'extract_narrative'
@@ -1519,7 +1457,6 @@ function updatePhaseIndicator(currentTask) {
         'provisions': 'phase2',
         'questions': 'phase2',
         'conclusions': 'phase2',
-        'transformation': 'phase2',
         'rich_analysis': 'phase2',
         'decision_synthesis': 'phase3',
         'narrative': 'phase4'
@@ -1763,7 +1700,6 @@ function updateSubstepDot(taskType, status) {
         'precedents': 'p2-precedents',
         'questions': 'p2-questions',
         'conclusions': 'p2-conclusions',
-        'transformation': 'p2-transformation',
         'rich_analysis': 'p2-rich'
     };
     const dotId = dotMapping[taskType];
@@ -1781,24 +1717,7 @@ function updateSubstepDot(taskType, status) {
 }
 
 function loadSavedPrompts() {
-    const tasks = ['provisions', 'precedents', 'questions', 'conclusions', 'transformation', 'rich_analysis'];
-    const completedTasks = new Set();
-
-    // Track completed tasks and update phase2 indicator when core tasks complete
-    // Core tasks: transformation (2D) and rich_analysis (2E) indicate Phase 2 is done
-    function checkPhase2Complete() {
-        const coreTasks = ['transformation', 'rich_analysis'];
-        const coreComplete = coreTasks.every(t => completedTasks.has(t));
-        if (coreComplete) {
-            const phase2Indicator = document.getElementById('phase2-indicator');
-            if (phase2Indicator) {
-                phase2Indicator.classList.add('phase-complete');
-            }
-            // Enable Phase 3 now that Phase 2 is complete
-            enablePhase3();
-            console.log('Phase 2 (Analytical Extraction) complete - Phase 3 unlocked');
-        }
-    }
+    const tasks = ['provisions', 'precedents', 'questions', 'conclusions', 'rich_analysis'];
 
     tasks.forEach(task => {
         fetch(`/scenario_pipeline/case/${currentCaseId}/get_saved_step4_prompt?task_type=${task}`)
@@ -1813,10 +1732,11 @@ function loadSavedPrompts() {
                         button.classList.add('btn-outline-success');
                     }
 
-                    // Track this task as complete and update substep dot
-                    completedTasks.add(task);
                     updateSubstepDot(task, 'complete');
-                    checkPhase2Complete();
+                    if (task === 'rich_analysis') {
+                        document.getElementById('phase2-indicator')?.classList.add('phase-complete');
+                        enablePhase3();
+                    }
                 }
             })
             .catch(error => console.log(`No saved prompt for ${task}`));

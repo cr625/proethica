@@ -167,7 +167,7 @@ def test_insights_prompt_parity(monkeypatch):
     ins = mod.InsightDeriver.__new__(mod.InsightDeriver)
     ins.llm_client = object()
     _, trace = ins._generate_insights_with_llm(
-        fx.narrative_elements_for_insights(), fx.principles(), [], fx.TRANSFORMATION_TYPE)
+        fx.narrative_elements_for_insights(), fx.principles(), [])
 
     assert trace is not None
     assert captured['prompt'] == golden('step4_narrative_insights')

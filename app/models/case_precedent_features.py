@@ -29,7 +29,6 @@ class CasePrecedentFeatures(db.Model):
 
     Populated from:
     - Case ingestion (provisions, tags, outcome)
-    - Step 4 Phase 2 (transformation classification)
     - Step 4 Phase 4 (principle tensions, obligation conflicts)
     """
     __tablename__ = 'case_precedent_features'
@@ -53,10 +52,6 @@ class CasePrecedentFeatures(db.Model):
     principle_tensions = db.Column(db.JSON)  # [{"principle1": "...", "principle2": "...", "tension_type": "..."}]
     obligation_conflicts = db.Column(db.JSON)  # [{"obligation1": "...", "obligation2": "...", "conflict_type": "..."}]
 
-    # Transformation classification from Step 4
-    transformation_type = db.Column(db.String(50))  # 'transfer', 'stalemate', 'oscillation', 'phase_lag'
-    transformation_pattern = db.Column(db.Text)
-
     # Cited cases (for precedent chain tracking)
     cited_case_numbers = db.Column(db.ARRAY(db.String))  # ['Case 92-1', 'Case 88-4']
     cited_case_ids = db.Column(db.ARRAY(db.Integer))  # Resolved document IDs
@@ -75,7 +70,7 @@ class CasePrecedentFeatures(db.Model):
     case = db.relationship('Document', backref=db.backref('precedent_features', uselist=False))
 
     def __repr__(self):
-        return f'<CasePrecedentFeatures case_id={self.case_id} transformation={self.transformation_type}>'
+        return f'<CasePrecedentFeatures case_id={self.case_id}>'
 
     def to_dict(self):
         """Convert to dictionary for API responses."""
@@ -89,7 +84,6 @@ class CasePrecedentFeatures(db.Model):
             'subject_tags': self.subject_tags or [],
             'principle_tensions': self.principle_tensions or [],
             'obligation_conflicts': self.obligation_conflicts or [],
-            'transformation_type': self.transformation_type,
             'cited_case_numbers': self.cited_case_numbers or [],
             'cited_case_ids': self.cited_case_ids or [],
             'extracted_at': self.extracted_at.isoformat() if self.extracted_at else None,

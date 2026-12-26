@@ -97,33 +97,6 @@
     </div>
 </div>
 
-<!-- Transformation Status (Phase 2D) -->
-{% if synthesis_status and synthesis_status.transformation_type and synthesis_status.transformation_type != 'unclear' %}
-<div class="alert alert-light border mb-4">
-    <div class="d-flex align-items-center">
-        <span class="me-2 text-muted">Phase 2D:</span>
-        <span class="badge me-2" style="background-color: #6f42c1;">
-            {% if synthesis_status.transformation_type == 'transfer' %}Transfer
-            {% elif synthesis_status.transformation_type == 'stalemate' %}Stalemate
-            {% elif synthesis_status.transformation_type == 'oscillation' %}Oscillation
-            {% elif synthesis_status.transformation_type == 'phase_lag' %}Phase Lag
-            {% else %}{{ synthesis_status.transformation_type|title }}{% endif %}
-        </span>
-        <span class="text-muted small">
-            {% if synthesis_status.transformation_type == 'transfer' %}
-            Resolution transfers obligation/responsibility to another party
-            {% elif synthesis_status.transformation_type == 'stalemate' %}
-            Competing obligations remain in tension without clear resolution
-            {% elif synthesis_status.transformation_type == 'oscillation' %}
-            Duties shift back and forth between parties over time
-            {% elif synthesis_status.transformation_type == 'phase_lag' %}
-            Delayed consequences reveal obligations not initially apparent
-            {% endif %}
-        </span>
-    </div>
-</div>
-{% endif %}
-
 <!-- Entity Groups by Phase -->
 {% for group in phase_groups %}
 <div class="card mb-3 phase-card" id="phase-{{ group.phase }}-card">

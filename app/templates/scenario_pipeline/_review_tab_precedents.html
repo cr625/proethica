@@ -241,9 +241,6 @@
                         {% if sim.outcome_match %}
                         <small class="d-block mb-1"><span class="badge bg-success" title="Both cases carry the same board-outcome polarity classification (ethical, unethical, mixed, or unclear; BoardOutcomeScheme in proethica-cases). Sameness of polarity, not of the specific holdings.">Same outcome</span> {{ sim.target_outcome|default('') }}</small>
                         {% endif %}
-                        {% if sim.transformation_match %}
-                        <small class="d-block mb-1"><span class="badge bg-purple text-white">Same transformation</span> {{ sim.target_transformation|default('') }}</small>
-                        {% endif %}
 
                         <a href="{{ url_for('step4.step4_review', case_id=sim.case_id) }}" class="btn btn-sm btn-outline-primary mt-2">
                             <i class="bi bi-box-arrow-up-right"></i> View Synthesis

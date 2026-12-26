@@ -44,7 +44,6 @@ def register_entity_mgmt_routes(bp):
                 'canonical_decision_point',
                 'decision_point',
                 'decision_option',
-                'transformation_analysis',
                 'case_summary',
                 'timeline_event',
                 'narrative_element',
@@ -239,7 +238,6 @@ def register_entity_mgmt_routes(bp):
                 'code_provision_reference',
                 'ethical_question',
                 'ethical_conclusion',
-                'transformation_classification',
                 'rich_analysis',
                 'phase3_decision_synthesis',
                 'phase4_narrative',
@@ -343,7 +341,6 @@ def register_entity_mgmt_routes(bp):
                 'precedents': 'precedent_case_reference',
                 'questions': 'ethical_question',
                 'conclusions': 'ethical_conclusion',
-                'transformation': 'transformation_classification',
                 'rich_analysis': 'rich_analysis',
                 'decision_synthesis': 'phase3_decision_synthesis',
                 'narrative': 'phase4_narrative'

@@ -1,6 +1,6 @@
 """Byte-parity tests for the batch-analysis Step-4 prompt migration:
 step4_provision_validate, step4_provision_link, step4_precedents,
-step4_transformation, step4_obligation_relevance.
+step4_obligation_relevance.
 
 The golden files in tests/fixtures/step4_prompt_golden/ were captured from the
 PRE-migration inline builders with the shared fixture inputs
@@ -17,9 +17,7 @@ golden is the old constant's .format output verbatim.
 
 Conditional-assembly coverage: step4_provision_link runs a full variant (role type, case
 summary present) and a reduced variant (obligation type, empty summary ->
-default-context branch, different applicability sentence); step4_transformation runs a full
-variant and a reduced variant (no facts/entities/patterns/questions/
-conclusions -> every fallback branch).
+default-context branch, different applicability sentence).
 
 DB/LLM-free.
 """
@@ -39,7 +37,6 @@ BATCH_CONCEPT_TYPES = [
     'step4_provision_validate',
     'step4_provision_link',
     'step4_precedents',
-    'step4_transformation',
     'step4_obligation_relevance',
 ]
 
@@ -108,29 +105,6 @@ def test_precedents_parity(sidecar_templates):
 
     inp = fx.precedents_inputs()
     assert build_precedent_prompt(inp['case_text']) == _golden('step4_precedents')
-
-
-@pytest.mark.parametrize('variant,golden_name', [
-    ('full', 'step4_transformation'),
-    ('reduced', 'step4_transformation_reduced'),
-])
-def test_transformation_parity(sidecar_templates, monkeypatch, variant, golden_name):
-    from app.services.case_analysis.transformation_classifier import TransformationClassifier
-    import app.utils.llm_utils as llm_utils
-
-    def _no_llm(*args, **kwargs):
-        raise RuntimeError('parity test: no LLM call')
-
-    monkeypatch.setattr(llm_utils, 'streaming_completion', _no_llm)
-
-    inp = fx.transformation_inputs(variant)
-    classifier = TransformationClassifier(llm_client=object())
-    with pytest.raises(RuntimeError):
-        classifier._llm_classification(
-            inp['case_id'], inp['questions'], inp['conclusions'],
-            inp['resolution_patterns'], case_title=inp['case_title'],
-            case_facts=inp['case_facts'], all_entities=inp['all_entities'])
-    assert classifier.last_prompt == _golden(golden_name)
 
 
 def test_obligation_relevance_parity(sidecar_templates, monkeypatch):

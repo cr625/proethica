@@ -46,7 +46,7 @@ class PipelineRun(db.Model):
     - Step 1: Pass 1 extraction (roles, states, resources) for facts and discussion
     - Step 2: Pass 2 extraction (principles, obligations, constraints, capabilities)
     - Step 3: Pass 3 extraction (actions, events)
-    - Step 4: Synthesis (provisions, questions, conclusions, transformation)
+    - Step 4: Synthesis (provisions, questions, conclusions, rich analysis)
     """
     __tablename__ = 'pipeline_runs'
 

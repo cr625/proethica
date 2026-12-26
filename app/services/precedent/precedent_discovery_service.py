@@ -41,7 +41,6 @@ class PrecedentMatch:
     llm_analysis: Optional[str] = None
     relevance_explanation: Optional[str] = None
     target_outcome: Optional[str] = None
-    target_transformation: Optional[str] = None
     per_component_scores: Optional[Dict[str, float]] = None
     matching_tags: List[str] = field(default_factory=list)  # the scorer's shared subject tags
     weights_used: Optional[Dict[str, float]] = None  # weights behind overall_score
@@ -416,7 +415,7 @@ class PrecedentDiscoveryService:
 
         # Get features for additional info
         query = text("""
-            SELECT outcome_type, transformation_type
+            SELECT outcome_type
             FROM case_precedent_features
             WHERE case_id = :case_id
         """)
@@ -431,7 +430,6 @@ class PrecedentDiscoveryService:
             matching_provisions=similarity.matching_provisions,
             outcome_match=similarity.outcome_match,
             target_outcome=features[0] if features else None,
-            target_transformation=features[1] if features else None,
             per_component_scores=similarity.per_component_scores,
             matching_tags=list(similarity.matching_tags or []),
             weights_used=dict(similarity.weights_used or {}),

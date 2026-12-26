@@ -47,32 +47,6 @@
 </div>
 {% endif %}
 
-<!-- Transformation Details (if available) -->
-{% if not trial and transformation_data and transformation_data.type %}
-<div class="alert alert-light border mb-4">
-    <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="fw-semibold">Transformation
-            <a href="{{ url_for('docs.index', path='concepts/terminology/', _anchor='transformation-labels') }}" class="info-link text-muted" title="Transformation Labels" aria-label="Transformation Labels"><i class="bi bi-info-circle"></i></a>
-        </span>
-        <span class="badge bg-purple">{{ transformation_data.type|replace('_', ' ')|title }}</span>
-        <span>
-            {% if transformation_data.type == 'transfer' %}
-            Resolution transfers obligation/responsibility to another party
-            {% elif transformation_data.type == 'stalemate' %}
-            Competing obligations remain in tension without clear resolution
-            {% elif transformation_data.type == 'oscillation' %}
-            Duties shift back and forth between parties over time
-            {% elif transformation_data.type == 'phase_lag' %}
-            Delayed consequences reveal obligations not initially apparent
-            {% endif %}
-        </span>
-    </div>
-    {% if transformation_data.type != 'unclear' and transformation_data.pattern %}
-    <small class="text-muted d-block mt-1">{{ transformation_data.pattern }}</small>
-    {% endif %}
-</div>
-{% endif %}
-
 <!-- Tab Navigation -->
 {# The Board citations include any extracted references without an internal case link. #}
 {% set standalone_precedents = precedents|rejectattr('rdf_json_ld.internalCaseId')|list if cited_cases else precedents %}

@@ -26,7 +26,6 @@ from app.routes.scenario_pipeline.step4.helpers import (  # noqa: E402
     build_entity_foundation_for_phase4,
     load_canonical_points_for_phase4,
     load_conclusions_for_phase4,
-    get_transformation_type_for_phase4,
     load_causal_links_for_phase4,
 )
 
@@ -50,7 +49,6 @@ register_synthesis_routes(bp)
 # --- Register callback-based sub-modules (existing step4_*.py files, now in step4/) ---
 from app.routes.scenario_pipeline.step4.questions import register_question_routes  # noqa: E402
 from app.routes.scenario_pipeline.step4.conclusions import register_conclusion_routes  # noqa: E402
-from app.routes.scenario_pipeline.step4.transformation import register_transformation_routes  # noqa: E402
 from app.routes.scenario_pipeline.step4.rich_analysis import register_rich_analysis_routes  # noqa: E402
 from app.routes.scenario_pipeline.step4.phase3 import register_phase3_routes  # noqa: E402
 from app.routes.scenario_pipeline.step4.phase4 import register_phase4_routes  # noqa: E402
@@ -58,7 +56,6 @@ from app.routes.scenario_pipeline.step4.complete_synthesis import register_compl
 
 register_question_routes(bp, get_all_case_entities)
 register_conclusion_routes(bp, get_all_case_entities)
-register_transformation_routes(bp, get_all_case_entities)
 register_rich_analysis_routes(bp, get_all_case_entities)
 register_phase3_routes(bp, get_all_case_entities, load_phase2_data)
 register_phase4_routes(
@@ -66,7 +63,6 @@ register_phase4_routes(
     build_entity_foundation_for_phase4,
     load_canonical_points_for_phase4,
     load_conclusions_for_phase4,
-    get_transformation_type_for_phase4,
     load_causal_links_for_phase4
 )
 register_complete_synthesis_routes(
@@ -74,6 +70,5 @@ register_complete_synthesis_routes(
     build_entity_foundation_for_phase4,
     load_canonical_points_for_phase4,
     load_conclusions_for_phase4,
-    get_transformation_type_for_phase4,
     load_causal_links_for_phase4
 )

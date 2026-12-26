@@ -57,13 +57,13 @@ class TestGetBulkProgress:
 
     @patch(RUN_PATCH)
     @patch(DB_PATCH)
-    def test_total_is_always_15(self, mock_db, mock_run_cls):
-        """Total substeps should always be 15 (matching WORKFLOW_DEFINITION)."""
+    def test_total_is_always_14(self, mock_db, mock_run_cls):
+        """Total substeps should always be 14 (matching WORKFLOW_DEFINITION)."""
         mock_db.session.execute.return_value.fetchall.return_value = []
         mock_run_cls.query.filter.return_value.order_by.return_value.all.return_value = []
 
         result = get_bulk_progress([42])
-        assert result[42]['total'] == 15
+        assert result[42]['total'] == 14
         assert result[42]['total'] == len(WORKFLOW_DEFINITION)
 
     @patch(RUN_PATCH)
@@ -147,7 +147,7 @@ class TestGetBulkProgress:
         assert len(result) == 2
         for cid in [1, 2]:
             assert result[cid]['complete'] == 0
-            assert result[cid]['total'] == 15
+            assert result[cid]['total'] == 14
             assert result[cid]['status'] == 'not_started'
 
     @patch(RUN_PATCH)
@@ -243,15 +243,6 @@ class TestCheckSubstepBulk:
         assert _check_substep_bulk(
             step_def, {}, {}, False, {'code_provision_reference'}
         ) is True
-
-    def test_extraction_prompts_check(self):
-        """Prompt-based substeps check extraction_prompts existence."""
-        step_def = WORKFLOW_DEFINITION['step4_transformation']
-
-        assert _check_substep_bulk(step_def, {}, {}, False, set()) is False
-
-        prompts = {'transformation_classification': {None}}
-        assert _check_substep_bulk(step_def, {}, prompts, False, set()) is True
 
     def test_phase4_like_pattern(self):
         """step4_phase4 uses startswith('phase4') check."""

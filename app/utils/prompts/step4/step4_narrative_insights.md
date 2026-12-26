@@ -1,7 +1,7 @@
 ---
 {
   "name": "Case Insight Derivation",
-  "description": "Phase 4.4: derives 3 key takeaways, 1-2 novel aspects, and 1-2 limitations of the board's reasoning from the conflicts, resolution, transformation type, and applied principles.",
+  "description": "Phase 4.4: derives 3 key takeaways, 1-2 novel aspects, and 1-2 limitations of the board's reasoning from the conflicts, resolution, and applied principles.",
   "phase": "4",
   "extractor_file": "app/services/narrative/insight_deriver.py",
   "prompt_method": "_generate_insights_with_llm",
@@ -28,10 +28,6 @@
       "description": "Resolution summary (empty string when no resolution)",
       "source": "NarrativeElements.resolution.summary"
     },
-    "transformation_type": {
-      "description": "Phase 2 transformation classification, or 'unknown'",
-      "source": "TransformationAnalysis.transformation_type"
-    },
     "principles_desc": {
       "description": "Bulleted '- label: how_applied' lines for the first 3 applied principles",
       "source": "EthicalPrincipleApplied list"
@@ -50,8 +46,6 @@ CONFLICTS:
 
 RESOLUTION:
 {{ resolution_desc }}
-
-TRANSFORMATION TYPE: {{ transformation_type }}
 
 PRINCIPLES IDENTIFIED:
 {{ principles_desc }}

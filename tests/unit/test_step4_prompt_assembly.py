@@ -3,7 +3,7 @@ record from Step-4 generated analysis, grounds the generated questions in the
 facts, and validates every label the analysis names against the extracted
 entities.
 
-- DP-refine, resolution-pattern and transformation prompts: generated
+- DP-refine and resolution-pattern prompts: generated
   conclusions and questions are tagged and leave the Board headings.
 - Emergence prompt receives the facts text.
 - Implicit questions need a grounding_fact quote found in the facts.
@@ -29,9 +29,7 @@ from app.services.step4_synthesis.rich_analysis import (
 )
 from app.services.step4_synthesis.question_analyzer import QuestionAnalyzer, quote_appears_in
 from app.services.step4_synthesis.conclusion_analyzer import ConclusionAnalyzer, attributes_to_board
-from app.services.case_analysis.transformation_classifier import (
-    TransformationClassifier, truncate_at_boundary,
-)
+from app.services.provision.code_provision_linker import truncate_at_boundary
 
 
 def _sidecar_template(concept_type):
@@ -300,51 +298,6 @@ def test_extension_block_in_prompt_asks_for_discussion_quote():
     variables = ConclusionAnalyzer()._analytical_prompt_variables(**fx.c_analytical_variants()['single'])
     block = variables['categories'][0]
     assert "discussion_quote" in block['block'] and "discussion_quote" in block['example']
-
-
-# ---------------------------------------------------------------------------
-# Transformation prompt
-# ---------------------------------------------------------------------------
-
-def _classify_prompt(questions, conclusions, facts):
-    classifier = TransformationClassifier(llm_client=object())
-
-    def _no_llm(*args, **kwargs):
-        raise RuntimeError("no LLM in tests")
-    import app.utils.llm_utils as llm_utils
-    import app.services.step4_synthesis.template_loader as template_loader
-    with patch.object(llm_utils, 'streaming_completion', _no_llm), \
-         patch.object(template_loader, 'get_step4_template', _sidecar_template), \
-         pytest.raises(RuntimeError):
-        classifier._llm_classification(8, questions, conclusions, [], case_title="Case 8",
-                                       case_facts=facts, all_entities={})
-    return classifier.last_prompt
-
-
-def test_transformation_prompt_tags_generated_records_and_keeps_board_headings_clean():
-    questions = [{"question_number": 1, "question_text": "Was suspension ethical?", "question_type": "board_explicit"},
-                 {"question_number": 103, "question_text": "Should monitoring continue?", "question_type": "implicit"}]
-    conclusions = [{"conclusion_number": 1, "conclusion_text": "Suspension was ethical.", "conclusion_type": "board_explicit"},
-                   {"conclusion_number": 101, "conclusion_text": "A passive-awareness duty follows.",
-                    "conclusion_type": "analytical_extension"}]
-    prompt = _classify_prompt(questions, conclusions, "Short facts.")
-    board_q = prompt.split("ETHICAL QUESTIONS POSED TO THE BOARD:")[1].split("BOARD'S CONCLUSIONS:")[0]
-    board_c = prompt.split("BOARD'S CONCLUSIONS:")[1].split("GENERATED ANALYSIS")[0]
-    generated = prompt.split("GENERATED ANALYSIS")[1].split("ANALYSIS TASK:")[0]
-    assert "Q1: Was suspension ethical?" in board_q and "monitoring" not in board_q
-    assert "C1: Suspension was ethical." in board_c and "passive-awareness" not in board_c
-    assert "Q2: [GENERATED implicit question, not posed to the Board]" in generated
-    assert "C2: [GENERATED analytical_extension conclusion, not a Board determination]" in generated
-    assert "context only" in generated
-
-
-def test_transformation_prompt_facts_are_cut_at_a_boundary():
-    facts = ("The retaining wall was designed in spring. " * 60).strip()   # > 2000 chars
-    prompt = _classify_prompt([], [], facts)
-    facts_block = prompt.split("CASE FACTS:\n")[1].split("\n\n")[0]
-    assert len(facts_block) <= 2000
-    assert facts_block.endswith("spring.")
-    assert "GENERATED ANALYSIS" not in prompt
 
 
 def test_truncate_at_boundary_rules():

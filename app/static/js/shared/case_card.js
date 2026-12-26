@@ -6,7 +6,7 @@
  * in the same order everywhere:
  *
  *   heading (case label, outcome-colored border)
- *   badges  (outcome, optional transformation)
+ *   badges  (outcome)
  *   full title (prominent, not muted -- it is the primary identifier)
  *   meta line (year, outcome)
  *   "View case detail" link to /cases/<id>
@@ -23,7 +23,7 @@
  * plumbing is absent the tag degrades to a plain link to OntServe.
  *
  * Data contract (all optional except id/label):
- *   { id, label, full_title, year, outcome, transformation,
+ *   { id, label, full_title, year, outcome,
  *     provisions: [code], entity_count }
  * Options:
  *   { outcomeColors: {outcome: cssColor}, caseUrl: (id) => url,
@@ -57,9 +57,6 @@
         if (data.outcome) {
             badges += '<span class="badge" style="background-color:' + esc(color) + '">'
                    + esc(data.outcome) + '</span> ';
-        }
-        if (data.transformation) {
-            badges += '<span class="badge bg-secondary">' + esc(data.transformation) + '</span>';
         }
         if (badges) html += '<p class="mb-2">' + badges + '</p>';
 

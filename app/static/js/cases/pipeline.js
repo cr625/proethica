@@ -126,7 +126,7 @@ const PSM_SUBSTEP_NAMES = new Set([
     'pass1_facts', 'pass1_discussion', 'pass2_facts', 'pass2_discussion',
     'pass3', 'reconcile', 'commit_extraction',
     'step4_provisions', 'step4_precedents', 'step4_qc',
-    'step4_transformation', 'step4_rich_analysis', 'step4_phase3', 'step4_phase4',
+    'step4_rich_analysis', 'step4_phase3', 'step4_phase4',
     'commit_synthesis',
 ]);
 
@@ -151,7 +151,7 @@ function resolveRunningStep(currentStep) {
     // Step 4 sub-phases from legacy monolithic task: "PROVISIONS: ..." -> step4_provisions
     const legacyMap = {
         'PROVISIONS': 'step4_provisions', 'PRECEDENTS': 'step4_precedents',
-        'QC': 'step4_qc', 'TRANSFORMATION': 'step4_transformation',
+        'QC': 'step4_qc',
         'RICH_ANALYSIS': 'step4_rich_analysis', 'PHASE3': 'step4_phase3',
         'PHASE4': 'step4_phase4',
     };

@@ -4,16 +4,13 @@ Phase 4 to Precedent Features Connector
 Updates case_precedent_features with Phase 4 analysis results:
 - Principle tensions from narrative conflicts
 - Obligation conflicts from decision moments
-- Transformation type (the latest Step 4 classification, always written)
 - Outcome polarity from the typed board_explicit conclusions
 
 This connects Step 4 synthesis to precedent discovery, enabling:
 - Matching cases by conflict patterns
 - Finding cases with similar obligation tensions
-- Clustering by transformation type
 
-References:
-    Marchais-Roubelat & Roubelat (2015) - Transformation Classification
+Reference:
     Wiratunga et al. (2024) - CBR-RAG Case-Based Reasoning
 """
 
@@ -33,7 +30,6 @@ logger = logging.getLogger(__name__)
 def update_precedent_features_from_phase4(
     case_id: int,
     narrative_result: Optional[Any] = None,
-    transformation_type: Optional[str] = None,
     narrative_elements: Optional[Any] = None,
     insights: Optional[Any] = None
 ) -> bool:
@@ -46,7 +42,6 @@ def update_precedent_features_from_phase4(
     Args:
         case_id: Case ID to update
         narrative_result: Phase4NarrativeResult (if available)
-        transformation_type: Transformation classification type
         narrative_elements: NarrativeElements (if narrative_result not provided)
         insights: CaseInsights (if narrative_result not provided)
 
@@ -65,16 +60,6 @@ def update_precedent_features_from_phase4(
         if narrative_result is not None:
             narrative_elements = narrative_result.narrative_elements
             insights = getattr(narrative_result, 'insights', None)
-
-        # The Step 4 classification always wins: the column is a denormalized
-        # summary, and an only-if-empty write would leave it stale after a
-        # re-run.
-        if transformation_type:
-            if features.transformation_type and features.transformation_type != transformation_type:
-                logger.info(f"Replacing stale transformation_type {features.transformation_type} "
-                            f"with {transformation_type} for case {case_id}")
-            features.transformation_type = transformation_type
-            logger.debug(f"Set transformation_type: {transformation_type}")
 
         # Outcome polarity from the typed board_explicit conclusions (Step 4
         # Q&C), replacing the ingestion-time text classification.
@@ -276,7 +261,6 @@ def get_phase4_features_summary(case_id: int) -> Optional[Dict]:
 
         return {
             'case_id': case_id,
-            'transformation_type': features.transformation_type,
             'principle_tensions_count': len(features.principle_tensions or []),
             'obligation_conflicts_count': len(features.obligation_conflicts or []),
             'principle_tensions': features.principle_tensions or [],

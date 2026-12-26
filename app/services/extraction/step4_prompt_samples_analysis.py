@@ -2,7 +2,7 @@
 
 Used by the /tools/prompts Preview path for case-less rendering of the seeded
 step4_provision_validate, step4_provision_link, step4_precedents,
-step4_transformation, and step4_obligation_relevance templates. Each provider
+and step4_obligation_relevance templates. Each provider
 returns a full variables dict with realistic values for every variable the
 template body references (shape mirrors shared_prompt_samples.py providers;
 the orchestrator wires the import).
@@ -66,37 +66,6 @@ def _precedents_sample():
     }
 
 
-def _transformation_sample():
-    try:
-        from app.academic_references.frameworks.transformation_classification import (
-            get_prompt_context,
-        )
-        framework_context = get_prompt_context(include_examples=True, include_mapping=False)
-    except ImportError:
-        framework_context = 'TRANSFORMATION CLASSIFICATION FRAMEWORK (module unavailable)'
-
-    return {
-        'framework_context': framework_context,
-        'case_title': 'Case 24-02: AI in Engineering Practice',
-        'case_facts': (
-            'Engineer A used an AI system to produce design documents and sealed '
-            'them without a full personal review.'
-        ),
-        'entities_context': (
-            'ROLES: Engineer A, Client\n'
-            'OBLIGATIONS: Duty of competent practice\n'
-            'KEY ACTIONS: Sealing the drawings\n'
-            'CONSTRAINTS: License scope'
-        ),
-        'questions_text': (
-            'Q1: Was it ethical for Engineer A to seal drawings produced by the AI system?\n'
-            'Q2: Did Engineer B have a duty to report the practice? [board]'
-        ),
-        'conclusions_text': 'C1: It was not ethical to seal the drawings without full review. [violation]',
-        'patterns_text': '- duty_reassertion: The Board reasserted the personal-review duty over delegation to tools.',
-    }
-
-
 def _obligation_relevance_sample():
     return {
         'obligations_text': (
@@ -115,6 +84,5 @@ PROVIDERS = {
     'step4_provision_validate': _provision_validate_sample,
     'step4_provision_link': _provision_link_sample,
     'step4_precedents': _precedents_sample,
-    'step4_transformation': _transformation_sample,
     'step4_obligation_relevance': _obligation_relevance_sample,
 }

@@ -8,7 +8,7 @@ Pipeline Steps:
 - Step 1: Pass 1 extraction (roles, states, resources) for facts/discussion
 - Step 2: Pass 2 extraction (principles, obligations, constraints, capabilities)
 - Step 3: Pass 3 extraction (actions, events)
-- Step 4: Synthesis (provisions, questions, conclusions, transformation)
+- Step 4: Synthesis (provisions, questions, conclusions, rich analysis)
 
 Usage:
     # Queue a single case
@@ -1088,7 +1088,7 @@ def resume_pipeline_task(self, run_id: int):
 def run_step4_substep_task(self, run_id: int, substep: str):
     """Execute a single Step 4 sub-phase for a case.
 
-    Each Step 4 sub-phase (provisions, precedents, qc, transformation,
+    Each Step 4 sub-phase (provisions, precedents, qc,
     rich_analysis, phase3, phase4) can be triggered individually from
     the pipeline view.
 
@@ -1161,8 +1161,7 @@ def run_step4_task(self, run_id: int):
     - Phase 2A: Code Provisions
     - Phase 2B: Precedent Cases
     - Phase 2C: Questions & Conclusions
-    - Phase 2D: Transformation Classification
-    - Phase 2E: Rich Analysis (causal links, question emergence, resolution)
+    - Phase 2D: Rich Analysis (causal links, question emergence, resolution)
     - Phase 3: Decision Point Synthesis (E1-E3 + LLM fallback)
     - Phase 4: Narrative Construction (characters, timeline)
 
@@ -1208,7 +1207,6 @@ def run_step4_task(self, run_id: int):
             'provisions_count': result.provisions_count,
             'questions_count': result.questions_count,
             'conclusions_count': result.conclusions_count,
-            'transformation_type': result.transformation_type,
             'decision_points_count': result.decision_points_count,
             'causal_links_count': result.causal_links_count,
             'narrative_complete': result.narrative_complete,

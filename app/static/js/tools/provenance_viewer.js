@@ -407,7 +407,6 @@ function formatActivityName(name) {
         'step4_provisions': 'Phase 2A: Code Provisions',
         'step4_questions': 'Phase 2B: Ethical Questions',
         'step4_conclusions': 'Phase 2B: Ethical Conclusions',
-        'step4_transformation': 'Phase 2C: Transformation',
         'step4_rich_analysis': 'Phase 2D: Rich Analysis',
         'step4_phase3_decision': 'Phase 3: Decision Points',
         'step4_phase4_narrative': 'Phase 4: Narrative',

@@ -59,7 +59,6 @@ def register_similarity_routes(bp):
                     cpf.case_id,
                     d.title,
                     cpf.outcome_type,
-                    cpf.transformation_type,
                     cpf.provisions_cited,
                     cpf.subject_tags,
                     (SELECT COUNT(*) FROM temporary_rdf_storage WHERE case_id = cpf.case_id) as entity_count
@@ -75,7 +74,6 @@ def register_similarity_routes(bp):
                     cpf.case_id,
                     d.title,
                     cpf.outcome_type,
-                    cpf.transformation_type,
                     cpf.provisions_cited,
                     cpf.subject_tags,
                     (SELECT COUNT(*) FROM temporary_rdf_storage WHERE case_id = cpf.case_id) as entity_count
@@ -97,7 +95,7 @@ def register_similarity_routes(bp):
             nodes = []
             case_ids = []
             for case in cases:
-                case_id, title, outcome, transformation, provisions, subject_tags, entity_count = case
+                case_id, title, outcome, provisions, subject_tags, entity_count = case
                 case_ids.append(case_id)
 
                 # Extract case number from title if present
@@ -114,7 +112,6 @@ def register_similarity_routes(bp):
                     'label': case_label,
                     'full_title': title,
                     'outcome': outcome or 'unknown',
-                    'transformation': transformation,
                     'provisions': provisions or [],
                     'subject_tags': subject_tags or [],
                     'entity_count': entity_count or 0,

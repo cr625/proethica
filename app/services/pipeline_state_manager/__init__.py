@@ -2,7 +2,7 @@
 Pipeline State Manager - Data-Driven State for Extraction Pipeline
 
 Derives pipeline completion state from actual data artifacts in the database.
-Each of the 15 pipeline substeps has a defined completion check (artifact counts,
+Each of the 14 pipeline substeps has a defined completion check (artifact counts,
 extraction prompt existence, reconciliation records, or published entity flags).
 
 Usage:

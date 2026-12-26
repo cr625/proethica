@@ -326,7 +326,7 @@ PIPELINE_STEPS = [
         'color': '#ec4899',
         # Phase keys into STEP4_PHASES (the step-4 nav links to view_step4_phase);
         # each phase's prompts are editable DB templates.
-        'concepts': ['provisions', 'precedents', 'questions', 'conclusions', 'transformation',
+        'concepts': ['provisions', 'precedents', 'questions', 'conclusions',
                      'rich_analysis', 'decision_synthesis', 'narrative'],
     }
 ]
@@ -465,16 +465,6 @@ STEP4_PHASES = {
              'template': 'step4_qc_link'}
         ]
     },
-    'transformation': {
-        'name': 'Transformation',
-        'description': 'Case transformation type classification',
-        'service_file': 'app/services/case_analysis/transformation_classifier.py',
-        'color': '#8b5cf6',
-        'prompts': [
-            {'name': 'Transformation Classification', 'method': 'classify',
-             'template': 'step4_transformation'}
-        ]
-    },
     'rich_analysis': {
         'name': 'Rich Analysis',
         'description': 'Causal-normative links, question emergence, resolution patterns',
@@ -547,7 +537,6 @@ CONCEPT_COLORS = {
     'questions': '#0dcaf0',          # Cyan (same as Capabilities)
     'conclusions': '#198754',        # Green (same as Actions)
     # Step 4 internal phases (not user-facing entity colors)
-    'transformation': '#64748b',     # Slate (Step 4 color)
     'rich_analysis': '#64748b',      # Slate (Step 4 color)
     'decision_synthesis': '#64748b'  # Slate (Step 4 color)
 }

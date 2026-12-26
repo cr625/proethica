@@ -159,7 +159,7 @@ class TestNineComponentTerminology:
         html = markdown(path.read_text(encoding='utf-8'), extensions=['attr_list', 'toc'])
         page = BeautifulSoup(html, 'html.parser')
         for anchor in ('nine-component', 's-states', 'argument-mining', 'ethical-tensions',
-                       'jones-moral-intensity', 'transformation', 'ethical-frameworks'):
+                       'jones-moral-intensity', 'ethical-frameworks'):
             assert len(page.find_all(id=anchor)) == 1, anchor
         assert page.find(id='nine-concept') is None
         framework = page.find(id='nine-component').find_next_sibling('p')

@@ -39,7 +39,7 @@ from app.services.precedent import update_precedent_features_from_phase4
 logger = logging.getLogger(__name__)
 
 
-def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, load_conclusions, get_transformation_type, load_causal_links):
+def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, load_conclusions, load_causal_links):
     """Register Phase 4 narrative construction routes on the blueprint.
 
     Args:
@@ -47,7 +47,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
         build_entity_foundation: Function to build EntityFoundation
         load_canonical_points: Function to load Phase 3 decision points
         load_conclusions: Function to load conclusions
-        get_transformation_type: Function to get transformation classification
         load_causal_links: Function to load causal-normative links
     """
 
@@ -65,7 +64,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
             foundation = build_entity_foundation(case_id)
             canonical_points = load_canonical_points(case_id)
             conclusions = load_conclusions(case_id)
-            transformation_type = get_transformation_type(case_id)
             causal_links = load_causal_links(case_id)
 
             if not foundation or foundation.summary()['total'] == 0:
@@ -80,7 +78,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                 foundation=foundation,
                 canonical_points=canonical_points,
                 conclusions=conclusions,
-                transformation_type=transformation_type,
                 causal_normative_links=causal_links,
                 use_llm=True
             )
@@ -116,7 +113,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                 update_precedent_features_from_phase4(
                     case_id=case_id,
                     narrative_result=result,
-                    transformation_type=transformation_type
                 )
                 logger.info(f"Updated precedent features from Phase 4 for case {case_id}")
             except Exception as e:
@@ -182,7 +178,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                 foundation = build_entity_foundation(case_id)
                 canonical_points = load_canonical_points(case_id)
                 conclusions = load_conclusions(case_id)
-                transformation_type = get_transformation_type(case_id)
                 causal_links = load_causal_links(case_id)
 
                 entity_count = foundation.summary()['total'] if foundation else 0
@@ -217,7 +212,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     foundation=foundation,
                     canonical_points=canonical_points,
                     conclusions=conclusions,
-                    transformation_type=transformation_type,
                     use_llm=True
                 )
 
@@ -303,7 +297,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     case_id=case_id,
                     narrative_elements=narrative_elements,
                     timeline=timeline,
-                    transformation_type=transformation_type,
                     use_llm=True
                 )
 
@@ -365,7 +358,6 @@ def register_phase4_routes(bp, build_entity_foundation, load_canonical_points, l
                     update_precedent_features_from_phase4(
                         case_id=case_id,
                         narrative_result=result,
-                        transformation_type=transformation_type
                     )
                     logger.info(f"Updated precedent features from Phase 4 for case {case_id}")
                 except Exception as e:

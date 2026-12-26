@@ -36,7 +36,6 @@ COMPETING_OBLIGATIONS = [
     'Maintain client confidentiality',
 ]
 
-TRANSFORMATION_TYPE = 'transfer'
 
 
 def _ns(**kwargs):

@@ -69,43 +69,12 @@ def get_synthesis_status(case_id: int) -> Dict:
 
     completed = provisions > 0 or questions > 0 or conclusions > 0
 
-    # Get transformation type from case_precedent_features
-    from app.models import CasePrecedentFeatures
-    transformation_type = None
-    transformation_detail = {}
-    features = CasePrecedentFeatures.query.filter_by(case_id=case_id).first()
-    if features and features.transformation_type:
-        transformation_type = features.transformation_type
-        # Pull richer detail from the extraction prompt response
-        trans_prompt = ExtractionPrompt.query.filter_by(
-            case_id=case_id, concept_type='transformation_classification'
-        ).order_by(ExtractionPrompt.created_at.desc()).first()
-        if trans_prompt and trans_prompt.raw_response:
-            try:
-                import json as _json
-                raw = trans_prompt.raw_response.strip()
-                # Strip markdown code fence if present
-                if raw.startswith('```'):
-                    raw = raw.split('\n', 1)[1] if '\n' in raw else raw[3:]
-                    if raw.endswith('```'):
-                        raw = raw[:-3]
-                parsed = _json.loads(raw.strip())
-                transformation_detail = {
-                    'reasoning': parsed.get('reasoning', ''),
-                    'pattern_description': parsed.get('pattern_description', ''),
-                    'confidence': parsed.get('confidence'),
-                }
-            except (ValueError, KeyError):
-                pass
-
     return {
         'completed': completed,
         'provisions_count': provisions,
         'questions_count': questions,
         'conclusions_count': conclusions,
         'precedents_count': precedents,
-        'transformation_type': transformation_type,
-        'transformation_detail': transformation_detail,
     }
 
 
@@ -351,30 +320,6 @@ def load_conclusions_for_phase4(case_id: int) -> List[Dict]:
     return results
 
 
-def get_transformation_type_for_phase4(case_id: int) -> Optional[str]:
-    """Get transformation classification for Phase 4."""
-    from app.models import CasePrecedentFeatures
-
-    # Try to get from case_precedent_features table
-    try:
-        features = CasePrecedentFeatures.query.filter_by(case_id=case_id).first()
-        if features and features.transformation_type:
-            return features.transformation_type
-    except Exception:
-        pass  # Table may not exist or other error
-
-    # Fall back to extraction in temporary_rdf_storage
-    trans_raw = TemporaryRDFStorage.query.filter_by(
-        case_id=case_id,
-        extraction_type='transformation_analysis'
-    ).first()
-
-    if trans_raw and trans_raw.rdf_json_ld:
-        return trans_raw.rdf_json_ld.get('transformation_type', 'unknown')
-
-    return None
-
-
 def load_causal_links_for_phase4(case_id: int) -> List[Dict]:
     """Load causal-normative links for Phase 4."""
     links_raw = TemporaryRDFStorage.query.filter_by(
@@ -420,7 +365,7 @@ def _build_step4_entity_groups(case_id: int, *, board_only=False) -> List[Dict]:
             'types': ['ethical_question', 'ethical_conclusion'],
         },
         {
-            'phase': '2E', 'label': 'Rich Analysis',
+            'phase': '2D', 'label': 'Rich Analysis',
             'icon': 'bi-diagram-3',
             'types': ['causal_normative_link', 'question_emergence', 'resolution_pattern'],
         },

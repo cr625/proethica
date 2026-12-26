@@ -168,7 +168,7 @@ class TestNonPolarBoardTypesKeepTheTextOutcome:
 
     def test_connector_leaves_the_stored_outcome_alone(self):
         features = CasePrecedentFeatures(
-            case_id=8, transformation_type='stalemate', outcome_type='ethical',
+            case_id=8, outcome_type='ethical',
             outcome_confidence=0.65, outcome_reasoning='Ethical indicators: explicit ethical statement')
         model = MagicMock()
         model.query.filter_by.return_value.first.return_value = features
@@ -176,8 +176,7 @@ class TestNonPolarBoardTypesKeepTheTextOutcome:
         with patch.object(phase4_connector, 'CasePrecedentFeatures', model), \
              patch.object(phase4_connector, 'db', MagicMock()), \
              patch.object(cfe, 'TemporaryRDFStorage', _storage(rows)):
-            assert update_precedent_features_from_phase4(case_id=8, transformation_type='phase_lag') is True
-        assert features.transformation_type == 'phase_lag'
+            assert update_precedent_features_from_phase4(case_id=8) is True
         assert (features.outcome_type, features.outcome_confidence) == ('ethical', 0.65)
         assert features.outcome_reasoning == 'Ethical indicators: explicit ethical statement'
 

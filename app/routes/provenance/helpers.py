@@ -63,8 +63,7 @@ PIPELINE_STRUCTURE = {
         {'phase': '2B', 'name': 'Precedent Cases', 'concept_type': 'precedent_case_reference'},
         {'phase': '2C-Q', 'name': 'Ethical Questions', 'concept_type': 'ethical_question'},
         {'phase': '2C-C', 'name': 'Ethical Conclusions', 'concept_type': 'ethical_conclusion'},
-        {'phase': '2D', 'name': 'Transformation Analysis', 'concept_type': 'transformation_classification'},
-        {'phase': '2E', 'name': 'Rich Analysis', 'concept_type': 'rich_analysis'},
+        {'phase': '2D', 'name': 'Rich Analysis', 'concept_type': 'rich_analysis'},
         {'phase': '3', 'name': 'Decision Point Synthesis', 'concept_type': 'phase3_decision_synthesis'},
         {'phase': '4', 'name': 'Narrative Construction', 'concept_type': 'phase4_narrative'}
     ],
@@ -521,13 +520,6 @@ def _build_algorithmic_trace(case_id: int, concept_type: str, prompt) -> dict:
             'board_explicit': rs.get('board_explicit', 0),
             'analytical': rs.get('analytical', 0),
             'qc_links': rs.get('qc_links', 0),
-        }
-
-    if concept_type == 'transformation_classification' and rs:
-        return {
-            'type': 'transformation_classification',
-            'transformation_type': rs.get('transformation_type'),
-            'confidence': rs.get('confidence'),
         }
 
     if concept_type == 'rich_analysis':
