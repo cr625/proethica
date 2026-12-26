@@ -1,0 +1,120 @@
+{
+ "cases": {
+  "135": {
+   "role": 104871,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "The Board considered whether A’s résumé gave A sole credit for the team’s design.",
+   "opinion_sha256": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+   "version": 18,
+   "sha256": "c4eb9af57b2c2563efcee2f1c5ea4649be9e15d8ae83134756e44d5f08a7a742"
+  },
+  "136": {
+   "role": 105571,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "Tenants and authorities should have received A’s warning. The Board explained the effect of the immediate danger.",
+   "opinion_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+   "version": 21,
+   "sha256": "6a571aba4202b8b191368f6b3d0f30ac9f5914aa65420ccd49a083616939954d"
+  },
+  "137": {
+   "role": 109150,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 7,
+   "verified_targets": 5,
+   "finding": "The County Commission had a local function. The Board addressed enforcement of the five-ton limit and escalation if needed.",
+   "opinion_sha256": "51ffa97becdca6f07403bb54bf115345a4fd5d4c114c6da7c86f8ca634d7dcde",
+   "version": 19,
+   "sha256": "52b5aa6108b3637ea8cb7fa47c068f2b3aecd92bc4818032ae5d41f2aaf331bd"
+  },
+  "139": {
+   "role": 111924,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 7,
+   "verified_targets": 6,
+   "finding": "The Board limited the duty on the assumption of no imminent danger. A should have raised the issue with the supervisor and ES Consulting.",
+   "opinion_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+   "version": 19,
+   "sha256": "b0396b1409e45b0f0cf70a15b84e7616af3e2d7ccda5c893938fa29ac9aa981b"
+  },
+  "140": {
+   "role": 112403,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 9,
+   "verified_targets": 8,
+   "finding": "A had to warn the supervisor at OPQ immediately. The Board distinguished this hazard from possible bridge collapse.",
+   "opinion_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+   "version": 19,
+   "sha256": "473447f24c2df178f54d14d5f70bdf0eaa789d922c7578b56a7481a040b82b03"
+  },
+  "141": {
+   "role": 112061,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 10,
+   "verified_targets": 7,
+   "finding": "B submitted a request for information in a procurement. The Board evaluated its propriety under the state’s procedures.",
+   "opinion_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "version": 21,
+   "sha256": "8df80abbe181940dbdf5060f716f0304ba066a04beb4a0737cbde46b5ab25399"
+  },
+  "142": {
+   "role": 113828,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 9,
+   "verified_targets": 8,
+   "finding": "The conclusion names the NSPE Board as the speaker. A was the prospective witness at the standards hearing.",
+   "opinion_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+   "version": 20,
+   "sha256": "4bf4599df4a634dae675bee0ea2c37a2b9984bfe3bbf8d91fffbe87f9021abb6"
+  },
+  "143": {
+   "role": 101283,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 3,
+   "finding": "Doe advised the planning board and voted as a member. The separate ethics opinion applied former Section 8(b) to both acts.",
+   "opinion_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+   "version": 22,
+   "sha256": "3605d714bc2101e4d6a7ae4e941846010557f9ca48a9e390ab7e9dc3c0eff401"
+  },
+  "144": {
+   "role": 109808,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "The Board evaluated the conflict in soliciting airport contracts while A held a public position.",
+   "opinion_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+   "version": 19,
+   "sha256": "0ab7df6b83c0180c5c3cae02d70fbca5ebc4ae64520b39ba90627d9660b5d54c"
+  },
+  "145": {
+   "role": 111281,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 1,
+   "finding": "A testified before the council. The Board evaluated both the manner of testifying and the engagement itself.",
+   "opinion_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+   "version": 19,
+   "sha256": "2f8ab911a1444af11b49aa7d451d4a155a9fd0ca96fc68d3210716d3145b96d5"
+  }
+ },
+ "checks": {
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
