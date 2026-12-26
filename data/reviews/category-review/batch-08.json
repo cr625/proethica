@@ -1,0 +1,148 @@
+{
+ "batch": 8,
+ "cases": {
+  "174": {
+   "opinion_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+   "finding": "The Board allowed Z to continue listing X on these facts and still recommended timely correction of misleading information. The comparison with the key employee in 83-1 remains.",
+   "retired": {
+    "105447": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "105540": "Listing X After Her Notice",
+    "105541": "Correcting Misleading Information",
+    "105471": "BER Case 83-1"
+   },
+   "ontology_sha256": "15c71547abbb02ab0b0121ee46b05e7f0df7c8b53807654190d860f623a503f7",
+   "checks": {
+    "full": {
+     "nodes": 58,
+     "links": 72
+    },
+    "board": {
+     "nodes": 47,
+     "links": 72
+    }
+   }
+  },
+  "175": {
+   "opinion_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+   "finding": "The discussion acknowledged that withdrawal could spare A a compromise. The express conclusions rejected withdrawal and issuance and approved refusal. The decisions keep these choices distinct.",
+   "retired": {
+    "106112": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "106227": "Issuing or Refusing the Permit",
+    "106228": "Withdrawal From the Project",
+    "106229": "Notice to State Authorities"
+   },
+   "ontology_sha256": "7b1b6817229cf917f6f8d4bd24c1270f5905c4b50150b35e9b916b1c4b0c332c",
+   "checks": {
+    "full": {
+     "nodes": 96,
+     "links": 176
+    },
+    "board": {
+     "nodes": 85,
+     "links": 176
+    }
+   }
+  },
+  "176": {
+   "opinion_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+   "finding": "A served the Owner by judging the concrete work impartially under the contract. The comparison with 85-5 concerns reporting relevant evidence. Loyalty required no favorable finding.",
+   "retired": {
+    "106645": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "106646": {
+     "type": "Capabilities",
+     "label": "Board Code Application"
+    }
+   },
+   "retained": {
+    "106746": "Reviewing the Concrete Pour Dispute",
+    "106747": "The Finding on the Contractor’s Work",
+    "106748": "Loyalty to the Owner",
+    "106681": "BER Case 85-5"
+   },
+   "ontology_sha256": "d54daea851d868c2814a544cb39b280a6660f38a25aef137ec20da03eedc8f40",
+   "checks": {
+    "full": {
+     "nodes": 72,
+     "links": 147
+    },
+    "board": {
+     "nodes": 61,
+     "links": 147
+    }
+   }
+  },
+  "177": {
+   "opinion_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+   "finding": "The firm served both the City and private developers. Its inspection role put those interests in conflict. The decisions distinguish the arrangement and the advertised savings.",
+   "retired": {
+    "106935": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "107046": "Serving the City and Private Developers",
+    "107047": "Marketing the Inspection Savings",
+    "106971": "BER Case 62-7"
+   },
+   "ontology_sha256": "baa32443d82db7fa89bf029d50d8716d48ce0d687b14301cf61e554ce56cdb29",
+   "checks": {
+    "full": {
+     "nodes": 86,
+     "links": 112
+    },
+    "board": {
+     "nodes": 75,
+     "links": 112
+    }
+   }
+  },
+  "178": {
+   "opinion_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+   "finding": "The Board allowed A to establish the firm and solicit clients after a year. It considered client choice and goodwill. The comparison with 86-5 preserves the different circumstances of departure.",
+   "retired": {
+    "107780": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Interest Balancing"
+    },
+    "107779": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "107903": "Establishing a Firm in Clover City",
+    "107904": "Soliciting ABC’s Clients",
+    "107819": "Case No. 86-5"
+   },
+   "ontology_sha256": "cbcac4251e8a0250909097d62eaa4ed274bb7432fb33ad4e3c487e55f04a4a3e",
+   "checks": {
+    "full": {
+     "nodes": 91,
+     "links": 148
+    },
+    "board": {
+     "nodes": 80,
+     "links": 148
+    }
+   }
+  }
+ },
+ "removed": 7,
+ "tabs": 40,
+ "graphs": 10,
+ "other_links_changed": 0
+}
