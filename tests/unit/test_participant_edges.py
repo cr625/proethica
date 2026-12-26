@@ -192,4 +192,6 @@ def test_organization_board_keeps_its_participant_role():
     assert (case.Board, RDF.type, es.CASES.DeliberativeBody) not in g
     assert es._is_board_literal("BER Ethics Review Board")
     assert es._is_board_literal("NSPE BER Ethics Review Board")
+    assert es._is_board_literal("NSPE BER Adjudicating Board")
+    assert not es._is_board_literal("NSPE Board of Directors")
     assert not es._is_board_literal("State Ethics Review Board")

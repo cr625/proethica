@@ -276,7 +276,9 @@ def _is_board_literal(text: str) -> bool:
     "the Board" / "Board" / "NSPE Board" / "the NSPE Board" only as the WHOLE
     literal, so "State Licensing Board" does not match."""
     s = re.sub(r"\s+", " ", (text or "")).strip().lower().rstrip(".")
-    if "board of ethical review" in s or s in {"ber ethics review board", "nspe ber ethics review board"}:
+    if "board of ethical review" in s or s in {
+        "ber ethics review board", "nspe ber ethics review board", "nspe ber adjudicating board",
+    }:
         return True
     return re.fullmatch(r"(?:the )?(?:nspe )?board", s) is not None
 
