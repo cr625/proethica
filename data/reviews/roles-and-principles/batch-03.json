@@ -1,0 +1,459 @@
+{
+ "cases": {
+  "22": {
+   "finding": "The Board favored equal access to the drawings and found selective disclosure before bids unethical.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_D": "D worked for the state agency and provided drawings of an existing system after the contract award.",
+    "Agent_Sprinkler_Contractors_Requesting_Before_Bids": "Contractors who had received drawings on past projects began requesting them before submitting bids.",
+    "Agent_State_Agency": "The agency sought bids for renovations without mentioning existing drawings in the bid documents.",
+    "Agent_Successful_Sprinkler_Contractor": "After the award the contractor asked D for the existing sprinkler drawings and received them.",
+    "Agent_NSPE_Board": "The Board favored equal access to the drawings and found selective disclosure before bids unethical."
+   },
+   "review": "The Board favored equal access to the drawings and found selective disclosure before bids unethical.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+   "effects": {
+    "full": [
+     91,
+     206
+    ],
+    "board": [
+     80,
+     148
+    ]
+   },
+   "version": 22,
+   "sha256": "af7b52973e8ebb7c277d55955028e1bb74b62c92e0b9a1f05ee73f4856f4d25b"
+  },
+  "56": {
+   "finding": "The Board found that B practiced without a license under the state’s definition and that A had to report B.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_A": "A submitted signed and sealed designs to B and learned that B lacked an engineering degree and a license.",
+    "Agent_State_Agency": "The agency employed B as a manager with the title of Transportation Engineer.",
+    "Agent_The_Public": "The public relies on the qualifications of those who review and approve engineering designs for the agency.",
+    "Agent_Transportation_Engineer_B": "B reviewed contract documents for final approval and directed changes without an engineering license.",
+    "Agent_NSPE_Board": "The Board found that B practiced without a license under the state’s definition and that A had to report B."
+   },
+   "review": "The Board found that B practiced without a license under the state’s definition and that A had to report B.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+   "effects": {
+    "full": [
+     74,
+     150
+    ],
+    "board": [
+     63,
+     103
+    ]
+   },
+   "version": 38,
+   "sha256": "d75975621e0deb62f007c833dca5332367bad0a640ffb0635e328704760b683e"
+  },
+  "57": {
+   "finding": "The Board found A’s omission unethical because the inspection history could have affected B’s decision.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_B": "B directed the state DOT and supervised A in the bridge inspection program.",
+    "Agent_Engineer_Intern_A": "A supervised the inspector, checked five years of records and reported the defect to B without its history.",
+    "Agent_Inspector": "The inspector’s reports omitted a visible defect in the concrete member for at least five years.",
+    "Agent_State_DOT": "The department operated the bridge inspection program in which A worked under B.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found A’s omission unethical because the inspection history could have affected B’s decision."
+   },
+   "review": "A’s duty and role cover both the omitted history and the limit of an intern’s authority to assess its importance. B needed the history to decide.",
+   "checks": [
+    [
+     "Engineer_Intern_A_Material_Facts_Reporting_Duty",
+     "derivedFromPrinciple",
+     [
+      "Complete_Reporting_of_Bridge_Defect",
+      "Complete_Reporting_of_Defect_History"
+     ]
+    ],
+    [
+     "Engineer_Intern_A_Engineer_Intern",
+     "adheresToPrinciple",
+     [
+      "Complete_Reporting_of_Bridge_Defect",
+      "Complete_Reporting_of_Defect_History"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+   "effects": {
+    "full": [
+     92,
+     188
+    ],
+    "board": [
+     81,
+     124
+    ]
+   },
+   "version": 36,
+   "sha256": "de19550427fd0abe054819870897a18b1ebd5a37f29ebf5c1151ffcc199b7320"
+  },
+  "58": {
+   "finding": "The Board found that neither D nor W could ethically create a utility conflict to shift costs to the DOT.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Consultant": "The consultant found that the old water main was generally sound but too small.",
+    "Agent_Engineer_Intern_D": "D laid out the drainage system to avoid the main and then received an indirect request to change the design.",
+    "Agent_Engineer_W": "W supervised the highway project and offered to approve a revision that would affect the water main.",
+    "Agent_Shadyvale": "Shadyvale could afford the extra cost of a larger pipe but could not afford to replace the main on its own.",
+    "Agent_State_DOT": "The department covered unavoidable conflicts. Its policy assigned the cost of other utility improvements to the municipality.",
+    "Agent_Board_of_Ethical_Review": "The Board found that neither D nor W could ethically create a utility conflict to shift costs to the DOT."
+   },
+   "review": "The town’s shortfall explains the apparent purpose of W’s proposal. The Board recognized that concern without allowing W to misrepresent the conflict.",
+   "checks": [
+    [
+     "Engineer_W_Senior_DOT_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_in_Shadyvale_Water",
+      "Public_Welfare_of_Shadyvale_Residents"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+   "effects": {
+    "full": [
+     104,
+     268
+    ],
+    "board": [
+     93,
+     198
+    ]
+   },
+   "version": 36,
+   "sha256": "d17b176a43bf630b6773be5b65906b2876ea9ca457aa887441bdf3bd27083d97"
+  },
+  "59": {
+   "finding": "The Board explained when the risk of property damage or loss of fire protection would require A to warn the homeowner.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Builder": "The builder ran the new sprinkler pipes through the unheated garage.",
+    "Agent_City": "The City extended its sprinkler requirement to qualifying projects still awaiting occupancy permits.",
+    "Agent_Engineer_A": "A had structural and fire protection credentials and noticed the exposed piping while engaged to design a retaining wall.",
+    "Agent_Homeowner": "The homeowner retained A for the wall design and let A store equipment in the garage.",
+    "Agent_Board_of_Ethical_Review": "The Board explained when the risk of property damage or loss of fire protection would require A to warn the homeowner."
+   },
+   "review": "A saw the exposure to freezing. Loss of protection is the separate, conditional consequence for occupants. Neither record establishes that the pipes actually froze.",
+   "checks": [
+    [
+     "Engineer_A_Design_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_in_Frozen_Sprinkler_Pipes",
+      "Public_Welfare_in_Frozen_Sprinkler_Piping"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+   "effects": {
+    "full": [
+     83,
+     185
+    ],
+    "board": [
+     73,
+     131
+    ]
+   },
+   "version": 40,
+   "sha256": "d2420fdf64456b603e89f1faa49dbdabdb29898a88d17152d54aa17df04f4c82"
+  },
+  "60": {
+   "finding": "The Board allowed a consultant title if A qualified independently. It found the use of the forensic engineering credential unethical.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_Attorney_X": "X sought a non-engineering expert to evaluate a case and testify in State M.",
+    "Agent_NSPE_Board": "The Board allowed a consultant title if A qualified independently. It found the use of the forensic engineering credential unethical."
+   },
+   "review": "The jurisdictional rule and A’s use of the credential both bear on licensure. The consultant title depends on independent qualifications. The signature invokes engineering expertise. X’s assignment and the limits of permission are distinct.",
+   "checks": [
+    [
+     "Engineer_A_Licensure_Compliance_Duty",
+     "derivedFromPrinciple",
+     [
+      "Licensure_Compliance_in_State_M",
+      "Licensure_Compliance_in_State_M_Testimony"
+     ]
+    ],
+    [
+     "Engineer_A_Forensic_Expert_Witness",
+     "adheresToPrinciple",
+     [
+      "Credential_Honesty_in_Report_Signing",
+      "Honesty_in_Title_Credential_Claim"
+     ]
+    ],
+    [
+     "Engineer_A_Forensic_Expert_Witness",
+     "adheresToPrinciple",
+     [
+      "Licensure_Compliance_in_State_M",
+      "Licensure_Compliance_in_State_M_Testimony"
+     ]
+    ],
+    [
+     "Engineer_A_Forensic_Expert_Witness",
+     "adheresToPrinciple",
+     [
+      "Non-Engineering_Expert_Engagement_in_State_M",
+      "Non-Engineering_Expert_Services_Permission"
+     ]
+    ]
+   ],
+   "previously_discarded": 4,
+   "source": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+   "effects": {
+    "full": [
+     78,
+     172
+    ],
+    "board": [
+     67,
+     121
+    ]
+   },
+   "version": 23,
+   "sha256": "8913b56ba4faa7f8ecd05029cac44f0026273b8d2d35f781fc7eb9170c7d0ed6"
+  },
+  "71": {
+   "finding": "The Board faulted B for omitting the test failure and evidence of refusal and for failing to consult people on the project.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 8,
+   "revised": {},
+   "descriptions": {
+    "Agent_Contractor": "The contractor sued the municipality and A over a claim for additional payment. Mediation settled the claim.",
+    "Agent_Engineer_A": "A designed the dock and retained an independent consultant to observe the test piles.",
+    "Agent_Engineer_As_On-Site_Representative": "A’s representatives were available to discuss the accuracy of the driving records. B did not consult them.",
+    "Agent_Engineer_B": "B supervised the pile tests for the municipality and reported that about 19 piles fell short of the required safety factor.",
+    "Agent_Geotechnical_Consultant": "A’s consultant observed the equipment failure and questioned how closely the test reproduced the original driving conditions.",
+    "Agent_Geotechnical_Firm": "The firm’s report anticipated that the piles would gain strength within 30 days.",
+    "Agent_Municipality": "The municipality retained A to design the dock and later asked B to test the anticipated gain in pile strength.",
+    "Agent_Municipalitys_Expert_Witness": "The witness testified that many piles initially showed insufficient driving resistance.",
+    "Agent_NSPE_Board": "The Board faulted B for omitting the test failure and evidence of refusal and for failing to consult people on the project."
+   },
+   "review": "B’s report omitted facts affecting capacity. The omissions also impeded review. The disputed test methods and the parties’ opposing interests explain why B had to evaluate conflicting evidence independently.",
+   "checks": [
+    [
+     "Engineer_B_Complete_Reporting_Duty",
+     "derivedFromPrinciple",
+     [
+      "Complete_Reporting_in_Pile_Report",
+      "Complete_Reporting_in_Test_Pile_Report"
+     ]
+    ],
+    [
+     "Engineer_B_Forensic_Test_Engineer",
+     "adheresToPrinciple",
+     [
+      "Complete_Reporting_in_Pile_Report",
+      "Complete_Reporting_in_Test_Pile_Report"
+     ]
+    ],
+    [
+     "Engineer_B_Forensic_Test_Engineer",
+     "adheresToPrinciple",
+     [
+      "Objectivity_in_Adversarial_Setting",
+      "Objectivity_in_Forensic_Opinion"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "effects": {
+    "full": [
+     137,
+     316
+    ],
+    "board": [
+     126,
+     223
+    ]
+   },
+   "version": 23,
+   "sha256": "8eb10d387e90d779282165db6f2713d01c0b84ff8acb22ca11773bd8572e9c4c"
+  },
+  "72": {
+   "finding": "The Board concluded that Doe had to report the findings to the authority upon learning of the hearing.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_Doe": "Doe found that the discharge would lower water quality below the standard and informed XYZ orally.",
+    "Agent_Public": "The public had an interest in the water quality at issue in the discharge permit hearing.",
+    "Agent_State_Pollution_Control_Authority": "The authority set minimum standards for the discharge and called a public hearing.",
+    "Agent_XYZ_Corporation": "XYZ terminated Doe’s engagement before a written report and presented data supporting its position that the discharge complied.",
+    "Agent_Board_of_Ethical_Review": "The Board concluded that Doe had to report the findings to the authority upon learning of the hearing."
+   },
+   "review": "The Board concluded that Doe had to report the findings to the authority upon learning of the hearing.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+   "effects": {
+    "full": [
+     94,
+     243
+    ],
+    "board": [
+     84,
+     176
+    ]
+   },
+   "version": 22,
+   "sha256": "01f55de148c7fdc092b5fad2208d14cd1838ee2b5312404692be72039aec5197"
+  },
+  "73": {
+   "finding": "The NSPE Board held that A should report the generation mix, blackout risk, storage costs and reliability implications.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 8,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board": "The organization’s board would consider the solar project with the benefit of A’s report.",
+    "Agent_Engineer_A": "A evaluated the solar proposal and learned from the utility that rolling outages were possible.",
+    "Agent_Stakeholders": "Stakeholders proposed replacing the generator with solar panels to reduce the organization’s carbon footprint.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The NSPE Board held that A should report the generation mix, blackout risk, storage costs and reliability implications."
+   },
+   "review": "The NSPE Board held that A should report the generation mix, blackout risk, storage costs and reliability implications.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+   "effects": {
+    "full": [
+     108,
+     272
+    ],
+    "board": [
+     97,
+     200
+    ]
+   },
+   "version": 26,
+   "sha256": "f6e89e0f50d64428cdce648075485c810a025ff37c5de41e76726b3028476b10"
+  },
+  "74": {
+   "finding": "The Board found no ethical violation. The evidence did not establish that the new methods were applicable standards when A designed the system.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 1,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found no ethical violation. The evidence did not establish that the new methods were applicable standards when A designed the system."
+   },
+   "review": "A relied on local experience. The Board weighed it at the time of design. The general duty to keep current required reasonable effort and did not make a publication binding on A.",
+   "checks": [
+    [
+     "Engineer_A_Design_Engineer",
+     "adheresToPrinciple",
+     [
+      "Competence_in_Present_Design_Case",
+      "Competence_in_Severe_Weather_Structural_Design"
+     ]
+    ],
+    [
+     "Engineer_A_Design_Engineer",
+     "adheresToPrinciple",
+     [
+      "Staying_Current_Reasonableness",
+      "Staying_Current_With_Severe_Weather_Standards"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+   "effects": {
+    "full": [
+     79,
+     178
+    ],
+    "board": [
+     68,
+     123
+    ]
+   },
+   "version": 18,
+   "sha256": "178eb5b27570b72c64f2923ff6968d4894445d2472ef713a961987ac1b0e6ff4"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 83,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "22",
+   "56",
+   "57",
+   "58",
+   "59",
+   "60",
+   "71",
+   "72",
+   "73",
+   "74"
+  ]
+ }
+}
