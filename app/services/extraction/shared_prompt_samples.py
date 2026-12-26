@@ -112,22 +112,29 @@ def _board_conclusions_sample() -> Dict[str, object]:
 
 
 def _rpo_edges_sample() -> Dict[str, object]:
-    """One Role, Principle, Obligation plus a state-transformation grounding line. The per-individual
-    blocks come from the live rpo_edges formatters so the sample tracks the real prompt; property_axioms
-    is the verbatim ontology block the system prompt injects."""
+    """Illustrate a duty supported by two principles using the extraction formatters."""
     from app.services.extraction.rpo_edges import (
-        Indiv, _fmt, _fmt_transformations, property_axioms_block)
-    roles = [Indiv("http://proethica.org/case7#Engineer_A_Role", "Engineer A",
-                   {"roleClass": "EngineerRole", "caseInvolvement": "lead designer on the project"})]
-    principles = [Indiv("http://proethica.org/case7#Public_Welfare_Principle", "Public Welfare",
-                        {"principleClass": "PublicWelfare", "invokedBy": "Engineer A"})]
-    obligations = [Indiv("http://proethica.org/case7#Report_Findings_Obligation", "Report Findings",
-                         {"obligationStatement": "must report safety-relevant findings to the client"})]
-    transformations = [("Risk State", "the risk state turns the public-welfare principle into a "
-                        "concrete reporting obligation")]
+        Indiv, PrincipleHint, _fmt, _fmt_case_sections, _fmt_transformations, property_axioms_block)
+    ns = "https://example.org/illustration#"
+    roles = [Indiv(ns + "Engineer_A_Role", "Engineer A", {"roleClass": "EngineerRole"})]
+    principles = [
+        Indiv(ns + "Disclosure", "Complete disclosure to the client", {"principleClass": "HonestyPrinciple"}),
+        Indiv(ns + "Safety", "Protection of occupants", {"principleClass": "PublicWelfarePrinciple"}),
+    ]
+    obligations = [Indiv(
+        ns + "Report_Findings", "Report Findings",
+        {"obligationStatement": "Report all safety findings to the client.", "obligatedParty": "Engineer A"},
+        principle_hints=[PrincipleHint(p.label, p.iri, "unique") for p in principles],
+    )]
+    transformations = [("Unsafe condition", "The risk to occupants requires prompt reporting.")]
     return {
         'property_axioms': property_axioms_block(),
-        'case_id': 7,
+        'case_id': 'Illustrative example',
+        'case_text_block': _fmt_case_sections([
+            ("facts", "Engineer A inspected the building for the client."),
+            ("discussion", "Engineer A must tell the client all material findings. "
+             "The risk to occupants requires Engineer A to report these findings promptly.")
+        ]),
         'roles_block': _fmt(roles),
         'principles_block': _fmt(principles),
         'obligations_block': _fmt(obligations),

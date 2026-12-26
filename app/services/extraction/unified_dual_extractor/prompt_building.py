@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, Iterable, List
 
+from app.services.extraction.schemas import principle_references
 from app.services.prompt_variable_resolver import format_existing_entities
 
 from app.services.extraction.unified_dual_extractor.config import (
@@ -158,6 +159,11 @@ def format_prior_individuals_block(concept_type: str, rows: list) -> str:
                 if len(val) > 120:
                     val = val[:117] + '...'
                 line += f' | {key}: {val}'
+        if ct == "obligations":
+            hints = {label for key in ("derivedFromPrinciple", "derived_from_principle")
+                     for label in principle_references(props.get(key))}
+            if hints:
+                line += " | Candidate principles: " + " | ".join(sorted(hints))
         lines.append(line)
     return '\n'.join(lines)
 

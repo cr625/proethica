@@ -88,6 +88,17 @@ def test_prior_individuals_block_obligations_shows_provisional_status():
     assert 'confirm or revise EACH one' in block
 
 
+def test_discussion_includes_every_candidate_principle_from_facts():
+    labels = ["Public welfare", "Transparency", "A" * 125]
+    def render(values):
+        row = _row("Disclosure duty", "", {"derivedFromPrinciple": values})
+        return format_prior_individuals_block("obligations", [row])
+
+    assert render(labels) == render(labels[::-1])
+    assert all(label in render(labels) for label in labels)
+    assert "Transparency" in render("Transparency")
+
+
 def test_prior_individuals_block_roles_text_unchanged():
     rows = [_row("Engineer L Design Engineer", "Designed the drainage system.",
                  {'actor': ['Engineer L']})]

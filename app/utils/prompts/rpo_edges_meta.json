@@ -1,0 +1,71 @@
+{
+  "name": "Role, Principle and Obligation Links",
+  "description": "Identify which duties a role carries, which principles apply to the role and which principles each duty puts into practice. Cite the opinion for each relationship.",
+  "extraction_type": "case",
+  "concept_type": "rpo_edges",
+  "step_number": 0,
+  "pass_type": "all",
+  "domain": "engineering",
+  "extractor_file": "app/services/extraction/rpo_edges.py",
+  "prompt_method": "build_prompt + _system_prompt",
+  "output_schema": {
+    "edges": {
+      "fields": {
+        "confidence": {
+          "required": false,
+          "type": "float"
+        },
+        "object_iri": {
+          "required": true,
+          "type": "str"
+        },
+        "predicate": {
+          "enum": [
+            "hasObligation",
+            "adheresToPrinciple",
+            "derivedFromPrinciple"
+          ],
+          "type": "str"
+        },
+        "source_text": {
+          "required": true,
+          "type": "str"
+        },
+        "subject_iri": {
+          "required": true,
+          "type": "str"
+        }
+      }
+    }
+  },
+  "variable_builders": {
+    "case_id": {
+      "description": "The case document id",
+      "source": "apply_rpo_edges(case_id=...)"
+    },
+    "obligations_block": {
+      "description": "Obligations and their candidate principles, with identifiers for exact matches in this case",
+      "source": "rpo_edges._fmt(obligations)"
+    },
+    "principles_block": {
+      "description": "Formatted Principle individuals",
+      "source": "rpo_edges._fmt(principles)"
+    },
+    "property_axioms": {
+      "description": "The three R->P->O property axioms, verbatim from the ontology",
+      "source": "rpo_edges.property_axioms_block"
+    },
+    "roles_block": {
+      "description": "Formatted Role individuals (IRI/label/fields)",
+      "source": "rpo_edges._fmt(roles)"
+    },
+    "transformations_block": {
+      "description": "Optional S->P->O state-transformation grounding block (empty when none)",
+      "source": "rpo_edges._fmt_transformations(state_transformations)"
+    },
+    "case_text_block": {
+      "description": "Facts, Discussion and Conclusion of the original opinion",
+      "source": "rpo_edges._fmt_case_sections"
+    }
+  }
+}

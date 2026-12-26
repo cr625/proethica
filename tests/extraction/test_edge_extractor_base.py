@@ -26,7 +26,7 @@ def _stub_edge_templates(monkeypatch):
     The temporal-sequence loader is stubbed separately in TestTemporalSequenceExtractor."""
     class _Stub:
         def render(self, **kw):
-            return "USER"
+            return "USER\n" + kw.get("case_text_block", "")
 
         def render_system(self, **kw):
             return "SYSTEM"
@@ -34,6 +34,9 @@ def _stub_edge_templates(monkeypatch):
     import app.services.extraction.rpo_edges as rpo
     import app.services.extraction.enhanced_prompts_defeasibility as defp
     monkeypatch.setattr(rpo, "_load_rpo_template", lambda: _Stub())
+    monkeypatch.setattr(rpo, "_load_case_sections", lambda case_id: [
+        ("discussion", "Engineer A must report the risk. Public safety takes priority here.")
+    ])
     monkeypatch.setattr(defp, "_load_defeasibility_template", lambda: _Stub())
 
 
@@ -152,11 +155,11 @@ class TestRPOEdgeExtractor:
     def test_emits_three_valid_edges(self):
         payload = {"edges": [
             {"predicate": "hasObligation", "subject_iri": ROLE,
-             "object_iri": OBL, "source_text": "a", "confidence": 0.9},
+             "object_iri": OBL, "source_text": "Engineer A must report the risk.", "confidence": 0.9},
             {"predicate": "adheresToPrinciple", "subject_iri": ROLE,
-             "object_iri": PRIN, "source_text": "b", "confidence": 0.8},
+             "object_iri": PRIN, "source_text": "Public safety takes priority here.", "confidence": 0.8},
             {"predicate": "derivedFromPrinciple", "subject_iri": OBL,
-             "object_iri": PRIN, "source_text": "c", "confidence": 0.7},
+             "object_iri": PRIN, "source_text": "Engineer A must report the risk.", "confidence": 0.7},
         ]}
         roles, principles, obligations = self._inputs()
         edges = self._extractor(payload).extract(1, roles, principles, obligations)
@@ -170,9 +173,9 @@ class TestRPOEdgeExtractor:
         # hasObligation requires a Role subject; a Principle subject is dropped.
         payload = {"edges": [
             {"predicate": "hasObligation", "subject_iri": PRIN,
-             "object_iri": OBL, "source_text": "bad", "confidence": 0.9},
+             "object_iri": OBL, "source_text": "Engineer A must report the risk.", "confidence": 0.9},
             {"predicate": "adheresToPrinciple", "subject_iri": ROLE,
-             "object_iri": PRIN, "source_text": "ok", "confidence": 0.8},
+             "object_iri": PRIN, "source_text": "Public safety takes priority here.", "confidence": 0.8},
         ]}
         roles, principles, obligations = self._inputs()
         edges = self._extractor(payload).extract(1, roles, principles, obligations)
@@ -182,9 +185,9 @@ class TestRPOEdgeExtractor:
     def test_dedupes_repeated_triple(self):
         payload = {"edges": [
             {"predicate": "hasObligation", "subject_iri": ROLE,
-             "object_iri": OBL, "source_text": "first", "confidence": 0.9},
+             "object_iri": OBL, "source_text": "Engineer A must report the risk.", "confidence": 0.9},
             {"predicate": "hasObligation", "subject_iri": ROLE,
-             "object_iri": OBL, "source_text": "second", "confidence": 0.5},
+             "object_iri": OBL, "source_text": "Public safety takes priority here.", "confidence": 0.5},
         ]}
         roles, principles, obligations = self._inputs()
         edges = self._extractor(payload).extract(1, roles, principles, obligations)
@@ -193,7 +196,7 @@ class TestRPOEdgeExtractor:
     def test_strips_angle_brackets_on_iris(self):
         payload = {"edges": [
             {"predicate": "hasObligation", "subject_iri": f"<{ROLE}>",
-             "object_iri": f"  {OBL} ", "source_text": "a", "confidence": 0.9},
+             "object_iri": f"  {OBL} ", "source_text": "Engineer A must report the risk.", "confidence": 0.9},
         ]}
         roles, principles, obligations = self._inputs()
         edges = self._extractor(payload).extract(1, roles, principles, obligations)
@@ -213,7 +216,7 @@ class TestRPOEdgeExtractor:
         truncated = (
             '{"edges": [\n'
             f'  {{"predicate": "hasObligation", "subject_iri": "{ROLE}", '
-            f'"object_iri": "{OBL}", "source_text": "first", "confidence": 0.9}},\n'
+            f'"object_iri": "{OBL}", "source_text": "Engineer A must report the risk.", "confidence": 0.9}},\n'
             f'  {{"predicate": "adheresToPrinciple", "subject_iri": "{ROLE}", '
             f'"object_iri": "{PRIN}", "source_text": "cut off mid'
             # no closing quote/brace/array

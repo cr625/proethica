@@ -11,7 +11,7 @@ already-extracted typed individuals:
 These are declared in the ontology, but without this pass the per-case TTLs
 carry the link only in narrative datatype fields. This module makes the
 R->P->O chain SPARQL-traversable per case, with PROV-O provenance attaching
-each edge to the verbatim narrative text that justifies it.
+each edge to a passage from the original opinion.
 
 Design mirrors defeasibility_edges.py: streaming LLM call, IRI validation
 against the supplied entity lists, dedupe. CRITICAL ADDITION: endpoints are
@@ -25,12 +25,15 @@ from __future__ import annotations
 import json
 import logging
 import re
-from dataclasses import dataclass
+from collections import defaultdict
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from rdflib import Graph, Literal, RDF, RDFS, URIRef, Namespace
+from rdflib import RDF, RDFS, Graph, Namespace, URIRef
 
+from .defeasibility_edges import MIN_QUOTE_WORDS, normalize_quote_text
 from .edge_extractor_base import StreamingEdgeExtractor
+from .schemas import principle_references
 
 logger = logging.getLogger(__name__)
 
@@ -109,17 +112,25 @@ def _load_rpo_template():
     return tmpl
 
 
+@dataclass(frozen=True)
+class PrincipleHint:
+    label: str
+    iri: Optional[str]
+    resolution: str
+
+
 @dataclass
 class Indiv:
     iri: str
     label: str
     fields: Dict[str, str]
+    principle_hints: List[PrincipleHint] = field(default_factory=list)
 
 
 def _individuals_in_category(g: Graph, category: str) -> List[URIRef]:
     # Read the materialized direct rdf:type proeth-core:<Category>, one
     # hop, rather than a proeth:conceptCategory literal.
-    return list(g.subjects(RDF.type, PROETH_CORE[category]))
+    return sorted(g.subjects(RDF.type, PROETH_CORE[category]), key=str)
 
 
 def _fields(g: Graph, ind: URIRef, names: List[str]) -> Dict[str, str]:
@@ -127,7 +138,7 @@ def _fields(g: Graph, ind: URIRef, names: List[str]) -> Dict[str, str]:
     for n in names:
         vals = [str(o) for o in g.objects(ind, PROETH[n])]
         if vals:
-            d[n] = vals[0]
+            d[n] = "; ".join(sorted(set(vals)))
     return d
 
 
@@ -179,148 +190,73 @@ def _obligated_party_context(g: Graph, ind: URIRef) -> Optional[str]:
     return "; ".join(sorted(labels)) if labels else None
 
 
-def _derived_from_principle_hints(case_id: int) -> Dict[str, str]:
-    """Obligation label -> the obligations prompt's own derived_from_principle
-    answer, read from the temp_rdf rows. The commit deliberately skips the
-    field (RELATION classification), so without this read the already-paid LLM
-    signal is discarded; here it grounds the derivedFromPrinciple derivation
-    the same way state principleTransformation does. Empty when temp storage
-    has been cleared or the run is TTL-only with no app context (backfill-style
-    invocations outside the app; the committed graph is then the sole input)."""
+def _derived_from_principle_hints(case_id: int, obligations: List[Indiv]) -> Dict[str, List[str]]:
+    """Collect each duty's references by IRI, falling back to a unique label for older rows."""
     from flask import has_app_context
     if not has_app_context():
-        logger.debug("R->P->O: no app context; skipping derived_from_principle temp hints")
         return {}
     from app.models.temporary_rdf_storage import TemporaryRDFStorage
-    hints: Dict[str, str] = {}
+
+    by_label = defaultdict(list)
+    iris = {o.iri for o in obligations}
+    for o in obligations:
+        by_label[o.label.strip()].append(o.iri)
+    hints = defaultdict(set)
     rows = TemporaryRDFStorage.query.filter_by(
-        case_id=case_id, extraction_type="obligations", storage_type="individual").all()
-    for r in rows:
-        props = ((r.rdf_json_ld or {}).get("properties") or {})
-        v = props.get("derivedFromPrinciple") or props.get("derived_from_principle")
-        label = (r.entity_label or "").strip()
-        if v and label:
-            hints[label] = str(v[0]) if isinstance(v, list) else str(v)
-    return hints
-
-
-_BOARD_LITERAL = re.compile(r"board of ethical review|^(?:the )?(?:nspe )?board$")
-_PRINCIPLE_RANGE_PREDICATES = ("derivedFromPrinciple", "adheresToPrinciple")
+        case_id=case_id, extraction_type="obligations", storage_type="individual",
+        is_selected=True).all()
+    for row in rows:
+        data = row.rdf_json_ld or {}
+        iri = row.entity_uri or data.get("uri")
+        if not iri:
+            matches = by_label.get((row.entity_label or "").strip(), [])
+            if len(matches) != 1:
+                continue
+            iri, = matches
+        if iri not in iris:
+            continue
+        props = data.get("properties") or {}
+        for key in ("derivedFromPrinciple", "derived_from_principle"):
+            hints[iri].update(principle_references(props.get(key)))
+    return {iri: sorted(labels) for iri, labels in hints.items()}
 
 
 def _norm_key(text) -> str:
     return re.sub(r"[^a-z0-9]", "", str(text or "").lower())
 
 
-def _names_board(invoked_by) -> bool:
-    """True when a "; "-joined invokedBy context names the NSPE Board of
-    Ethical Review (the bare "Board" / "NSPE Board" forms only as a whole part,
-    so a licensing board does not match)."""
-    for part in str(invoked_by or "").split(";"):
-        s = re.sub(r"\s+", " ", part).strip().lower().rstrip(".")
-        if s and _BOARD_LITERAL.search(s):
-            return True
-    return False
-
-
-def _principle_keys(p: Indiv) -> Set[str]:
-    keys = {_norm_key(x) for x in str(p.fields.get("principleClass") or "").split(";")}
-    keys.add(_norm_key(p.label))
-    keys.discard("")
-    return keys
-
-
 def _without_principle_suffix(key: str) -> str:
     return key[:-len("principle")] if key.endswith("principle") else key
 
 
-def resolve_principle_hint(hint, principles: List[Indiv]) -> Tuple[Optional[Indiv], str]:
-    """Resolve a class-level principle hint ("Transparency Principle") to the
-    single same-case individual of that class.
-
-    Returns (individual, how) with how in unique / board_invoked / ambiguous /
-    unresolved / empty. Two same-case individuals of one principle class are a
-    merge signal: it is logged, and the hint resolves to the one the Board
-    invoked when exactly one is Board-invoked; otherwise the hint stays
-    unresolved rather than naming both.
-    """
-    key = _norm_key(hint)
-    if not key:
+def resolve_principle_hint(hint: str, principles: List[Indiv]) -> Tuple[Optional[Indiv], str]:
+    """Prefer an exact case IRI or label. A shared class alone cannot select an instance."""
+    value = hint.strip().strip("<>")
+    if not value:
         return None, "empty"
-    stem = _without_principle_suffix(key)
-    candidates = [p for p in principles
-                  if any(k == key or _without_principle_suffix(k) == stem for k in _principle_keys(p))]
-    if not candidates:
-        return None, "unresolved"
+    if "://" in value or value.startswith("urn:"):
+        candidates = [p for p in principles if p.iri == value]
+    else:
+        candidates = [p for p in principles if p.label.casefold() == value.casefold()]
+        if not candidates:
+            # A single instance of the requested class can still describe
+            # another actor or act. Never turn a class hint into its IRI.
+            stem = _without_principle_suffix(_norm_key(value))
+            candidates = [
+                p for p in principles if stem and any(
+                    _without_principle_suffix(_norm_key(cls)) == stem
+                    for cls in p.fields.get("principleClass", "").split(";")
+                )
+            ]
+            if len(candidates) == 1:
+                return None, "class only"
     if len(candidates) == 1:
         return candidates[0], "unique"
-    board = [p for p in candidates if _names_board(p.fields.get("invokedBy"))]
-    logger.warning(
-        "merge signal: %d same-case principle individuals match the class-level hint %r (%s); %s",
-        len(candidates), hint,
-        ", ".join(sorted(c.iri.rsplit("#", 1)[-1] for c in candidates)),
-        "resolving to the Board-invoked one" if len(board) == 1
-        else "indistinguishable, hint left unresolved",
-    )
-    if len(board) == 1:
-        return board[0], "board_invoked"
-    return None, "ambiguous"
-
-
-def _merge_keeper(members: List[Dict[str, Any]], by_iri: Dict[str, Indiv], hinted_iri):
-    board = [m for m in members if _names_board(by_iri[m["object_iri"]].fields.get("invokedBy"))]
-    if len(board) == 1:
-        return board[0]
-    if hinted_iri:
-        hit = [m for m in members if m["object_iri"] == hinted_iri]
-        if hit:
-            return hit[0]
-    return sorted(members, key=lambda m: (-float(m.get("confidence", 0.0)), m["object_iri"]))[0]
-
-
-def collapse_same_class_principle_edges(edges: List[Dict[str, Any]], principles: List[Indiv],
-                                        obligations: List[Indiv], case_id) -> List[Dict[str, Any]]:
-    """Collapse Principle-range edges (derivedFromPrinciple, adheresToPrinciple)
-    that one subject carries to several same-case individuals of ONE principle
-    class into a single edge. The duplicate pair is a merge
-    signal, logged; the kept target is the Board-invoked individual when
-    exactly one is, else the obligation's resolved hint, else the highest-
-    confidence edge (ties by IRI). Edge order is preserved."""
-    by_iri = {p.iri: p for p in principles}
-    hinted = {o.iri: o.fields.get("statedDerivedFromPrincipleIRI") for o in obligations}
-    groups: Dict[Tuple[str, str, str], List[Dict[str, Any]]] = {}
-    order: List[Tuple[str, Any]] = []
-    for e in edges:
-        p = by_iri.get(e.get("object_iri"))
-        cls = _norm_key(p.fields.get("principleClass")) if p is not None else ""
-        if e.get("predicate") not in _PRINCIPLE_RANGE_PREDICATES or not cls:
-            order.append(("edge", e))
-            continue
-        key = (e["predicate"], e["subject_iri"], cls)
-        if key not in groups:
-            groups[key] = []
-            order.append(("group", key))
-        groups[key].append(e)
-    out: List[Dict[str, Any]] = []
-    for kind, item in order:
-        if kind == "edge":
-            out.append(item)
-            continue
-        members = groups[item]
-        if len(members) == 1:
-            out.append(members[0])
-            continue
-        pred, subj, _cls = item
-        keeper = _merge_keeper(members, by_iri, hinted.get(subj))
-        logger.warning(
-            "Case %s: merge signal -- %s from %s targets %d same-case individuals of one "
-            "principle class (%s); emitting one edge, to %s",
-            case_id, pred, subj.rsplit("#", 1)[-1], len(members),
-            ", ".join(sorted(m["object_iri"].rsplit("#", 1)[-1] for m in members)),
-            keeper["object_iri"].rsplit("#", 1)[-1],
-        )
-        out.append(keeper)
-    return out
+    if candidates:
+        logger.warning("Ambiguous principle reference %r matches %s", hint,
+                       sorted(p.iri for p in candidates))
+        return None, "ambiguous"
+    return None, "unresolved"
 
 
 def gather(g: Graph, case_id: Optional[int] = None) -> Tuple[List[Indiv], List[Indiv], List[Indiv]]:
@@ -359,7 +295,7 @@ def gather(g: Graph, case_id: Optional[int] = None) -> Tuple[List[Indiv], List[I
     def obligation_context(ind):
         # obligationClass / obligatedParty come from the canonical triples
         # (rdf:type and the participant edges); the temp_rdf hint carries the
-        # obligation extractor's own principle linkage as derivation grounding.
+        # obligation extractor's own principle references for review.
         ctx = {}
         cls = _type_class_context(g, ind)
         if cls:
@@ -367,24 +303,19 @@ def gather(g: Graph, case_id: Optional[int] = None) -> Tuple[List[Indiv], List[I
         party = _obligated_party_context(g, ind)
         if party:
             ctx["obligatedParty"] = party
-        lbl = g.value(ind, RDFS.label)
-        hint = hints.get(str(lbl).strip()) if lbl else None
-        if hint:
-            ctx["statedDerivedFromPrinciple"] = hint
-            # Resolve the class-level hint to the single same-case individual of
-            # that class; a duplicate pair is a merge signal, see
-            # resolve_principle_hint.
-            resolved, _how = resolve_principle_hint(hint, principles)
-            if resolved is not None:
-                ctx["statedDerivedFromPrincipleIRI"] = resolved.iri
         return ctx
 
-    hints = _derived_from_principle_hints(case_id) if case_id is not None else {}
     roles = [mk(r, ["caseInvolvement"], role_context(r)) for r in _individuals_in_category(g, "Role")]
     principles = [mk(p, ["appliedTo", "concreteExpression"], principle_context(p))
                   for p in _individuals_in_category(g, "Principle")]
     obligations = [mk(o, ["obligationStatement"], obligation_context(o))
                    for o in _individuals_in_category(g, "Obligation")]
+    if case_id is not None:
+        hints = _derived_from_principle_hints(case_id, obligations)
+        for duty in obligations:
+            for label in hints.get(duty.iri, []):
+                target, how = resolve_principle_hint(label, principles)
+                duty.principle_hints.append(PrincipleHint(label, target.iri if target else None, how))
     return roles, principles, obligations
 
 
@@ -395,7 +326,10 @@ def _fmt(items: List[Indiv]) -> str:
     for it in items:
         block = [f"- IRI: <{it.iri}>", f"  label: {it.label}"]
         for k, v in it.fields.items():
-            block.append(f"  {k}: {v[:240]}")
+            block.append(f"  {k}: {v}")
+        for hint in it.principle_hints:
+            target = f"<{hint.iri}>" if hint.iri else hint.resolution
+            block.append(f"  Principle candidate: {json.dumps(hint.label, ensure_ascii=False)} ({target})")
         out.append("\n".join(block))
     return "\n\n".join(out)
 
@@ -414,17 +348,45 @@ def _fmt_transformations(transformations) -> str:
     )
 
 
-def build_prompt(roles, principles, obligations, case_id, state_transformations=None) -> str:
+_SOURCE_SECTIONS = ("facts", "discussion", "conclusion")
+
+
+def _load_case_sections(case_id: int) -> List[Tuple[str, str]]:
+    """Keep the opinion separate from questions, dissents and generated commentary."""
+    from flask import has_app_context
+    if not has_app_context():
+        return []
+    from app.models.document_section import DocumentSection
+    rows = DocumentSection.query.filter(
+        DocumentSection.document_id == case_id,
+        DocumentSection.section_type.in_(_SOURCE_SECTIONS),
+    ).order_by(DocumentSection.position, DocumentSection.id).all()
+    return [(kind, r.content) for kind in _SOURCE_SECTIONS
+            for r in rows if r.section_type == kind and r.content.strip()]
+
+
+def _fmt_case_sections(sections) -> str:
+    return "\n\n".join(f"{kind.upper()}\n{text}" for kind, text in sections)
+
+
+def build_prompt(roles, principles, obligations, case_id, state_transformations=None,
+                 case_sections=()) -> str:
     """Render the R->P->O user prompt from the editable DB template. The per-individual blocks are
     assembled here (via _fmt / _fmt_transformations) and passed as template variables; only the static
     framing lives in the editable template."""
-    return _load_rpo_template().render(
+    case_text = _fmt_case_sections(case_sections)
+    rendered = _load_rpo_template().render(
         case_id=case_id,
+        case_text_block=case_text,
         roles_block=_fmt(roles),
         principles_block=_fmt(principles),
         obligations_block=_fmt(obligations),
         transformations_block=_fmt_transformations(state_transformations),
     )
+    if case_text and case_text not in rendered:
+        raise RuntimeError("The active rpo_edges template omitted the opinion. "
+                           "Update the template with seed_rpo_edges_prompt.")
+    return rendered
 
 
 class RPOEdgeExtractor(StreamingEdgeExtractor):
@@ -461,17 +423,27 @@ class RPOEdgeExtractor(StreamingEdgeExtractor):
         return out
 
     def extract(self, case_id, roles, principles, obligations,
-                state_transformations=None) -> List[Dict[str, Any]]:
+                state_transformations=None, *, case_sections=None) -> List[Dict[str, Any]]:
         if not roles or (not obligations and not principles):
             return []
+        if case_sections is None:
+            case_sections = _load_case_sections(case_id)
+        sections = [(kind, text) for kind, text in case_sections
+                    if kind in _SOURCE_SECTIONS and text.strip()]
+        if not sections:
+            logger.warning("Case %s: skipping R->P->O extraction without the opinion", case_id)
+            return []
         raw = self._stream_llm(build_prompt(roles, principles, obligations, case_id,
-                                            state_transformations=state_transformations))
+                                            state_transformations=state_transformations,
+                                            case_sections=sections))
         if not raw:
             return []
         from app.utils.llm_utils import extract_json_from_response
         try:
             data = extract_json_from_response(raw)
-            edges = data.get("edges", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+            edges = data.get("edges") if isinstance(data, dict) else data
+            if not isinstance(edges, list):
+                return []
         except Exception as e:
             logger.warning(
                 "Case %s: R->P->O full-JSON parse failed (%s); attempting "
@@ -479,19 +451,24 @@ class RPOEdgeExtractor(StreamingEdgeExtractor):
             )
             edges = self._recover_partial_edges(raw)
 
+        sources = [normalize_quote_text(text) for _, text in sections]
         role_iris = {r.iri for r in roles}
-        principle_iris = {p.iri for p in principles}
+        principle_classes = {p.iri: p.fields.get("principleClass", "") for p in principles}
         obligation_iris = {o.iri for o in obligations}
-        cat_iris = {"Role": role_iris, "Principle": principle_iris, "Obligation": obligation_iris}
+        cat_iris = {"Role": role_iris, "Principle": set(principle_classes), "Obligation": obligation_iris}
 
         valid: List[Dict[str, Any]] = []
         seen: Set[Tuple[str, str, str]] = set()
+        citations = defaultdict(list)
+
         def _clean(iri):
             # LLMs frequently echo IRIs wrapped in angle brackets / whitespace.
-            return (iri or "").strip().lstrip("<").rstrip(">").strip()
+            return iri.strip().lstrip("<").rstrip(">").strip() if isinstance(iri, str) else ""
 
         for e in edges:
-            pred = e.get("predicate")
+            if not isinstance(e, dict) or not isinstance(e.get("predicate"), str):
+                continue
+            pred = e["predicate"]
             s = _clean(e.get("subject_iri"))
             o = _clean(e.get("object_iri"))
             if pred not in _PRED_CATEGORY or not s or not o:
@@ -504,11 +481,26 @@ class RPOEdgeExtractor(StreamingEdgeExtractor):
             key = (pred, s, o)
             if key in seen:
                 continue
+            # Check each proposal before deduplication. A bad first citation
+            # must not suppress a later supported occurrence of the same triple.
+            source = e.get("source_text")
+            quote = normalize_quote_text(source) if isinstance(source, str) else ""
+            if len(quote.split()) < MIN_QUOTE_WORDS or not any(quote in text for text in sources):
+                logger.warning("Case %s: no matching passage for %s %s %s", case_id, s, pred, o)
+                continue
+            try:
+                confidence = float(e.get("confidence", 0.7))
+            except (TypeError, ValueError):
+                confidence = 0.7
             seen.add(key)
             valid.append({"predicate": pred, "subject_iri": s, "object_iri": o,
-                          "source_text": (e.get("source_text") or "")[:500],
-                          "confidence": float(e.get("confidence", 0.7))})
-        valid = collapse_same_class_principle_edges(valid, principles, obligations, case_id)
+                          "source_text": source.strip(), "confidence": confidence})
+            if principle_classes.get(o):
+                citations[pred, s, principle_classes[o], quote].append(o)
+        for (pred, subject, cls, _), targets in citations.items():
+            if len(targets) > 1:
+                logger.warning("Case %s: review %s from %s to %s. The same passage supports "
+                               "multiple candidates of class %s.", case_id, pred, subject, targets, cls)
         logger.info("Case %s: R->P->O emitted %d edges", case_id, len(valid))
         return valid
 

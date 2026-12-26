@@ -32,7 +32,7 @@ from enum import Enum
 from typing import Annotated, Any, Dict, List, Literal, Optional
 
 from pydantic import (
-    AliasChoices, BaseModel, ConfigDict, Field, WithJsonSchema, model_validator,
+    AliasChoices, BaseModel, BeforeValidator, ConfigDict, Field, WithJsonSchema, model_validator,
 )
 
 logger = logging.getLogger(__name__)
@@ -545,15 +545,25 @@ class ComplianceStatus(str, Enum):
     unclear = "unclear"
 
 
+def principle_references(value: Any) -> List[str]:
+    """Read a legacy label or an array. A label may itself contain punctuation."""
+    values = value if isinstance(value, list) else [value]
+    return list(dict.fromkeys(v.strip() for v in values if isinstance(v, str) and v.strip()))
+
+
+PrincipleReferences = Annotated[List[str], BeforeValidator(principle_references)]
+
+
 class CandidateObligationClass(BaseCandidate):
     """A new obligation class discovered in case text.
 
-    obligation_type drives the subClassOf core:Obligation typing; derived_from_principle is stored
-    and fed to the dedicated R->P->O pass as grounding for the O->P edge.
+    obligation_type drives the subClassOf core:Obligation typing.
+    Individual duties carry the case-specific principle references.
     """
     obligation_type: Optional[ObligationType] = None
-    derived_from_principle: Optional[str] = Field(
-        None, description="Source principle (P->O linkage)"
+    derived_from_principle: PrincipleReferences = Field(
+        default_factory=list, description="Principles that ground this obligation class",
+        validation_alias=AliasChoices("derived_from_principle", "derivedFromPrinciple"),
     )
 
 
@@ -566,8 +576,9 @@ class ObligationIndividual(BaseIndividual):
     obligation_statement: Optional[str] = Field(
         None, description="The specific duty statement"
     )
-    derived_from_principle: Optional[str] = Field(
-        None, description="Principle the duty operationalizes (the P side of R->P->O; fed to the dedicated R->P->O pass, which derives the derivedFromPrinciple edge at commit)"
+    derived_from_principle: PrincipleReferences = Field(
+        default_factory=list, description="Labels of all case principles this duty operationalizes. Each link requires evidence in the opinion.",
+        validation_alias=AliasChoices("derived_from_principle", "derivedFromPrinciple"),
     )
     case_context: Optional[str] = None
     temporal_scope: Optional[str] = Field(

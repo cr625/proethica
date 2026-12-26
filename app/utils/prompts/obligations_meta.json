@@ -23,10 +23,10 @@
           "description": "Controlled NSPE obligation category that drives the subClassOf core:Obligation typing: disclosure, safety, competence, confidentiality, reporting, collegial, attribution, legal, ethical"
         },
         "derived_from_principle": {
-          "type": "string",
+          "type": "array",
           "range": "Principle",
           "required": false,
-          "description": "Principle the obligation operationalizes (derivedFromPrinciple; the P side of R->P->O)",
+          "description": "Principles that ground this obligation class",
           "range_ontology": "proethica-core"
         },
         "match_decision": {
@@ -100,10 +100,10 @@
           "description": "The concrete duty (the operative 'shall' or 'must' clause)"
         },
         "derived_from_principle": {
-          "type": "string",
+          "type": "array",
           "range": "Principle",
           "required": false,
-          "description": "Principle the duty operationalizes (fed to the R->P->O pass, which derives the derivedFromPrinciple edge at commit)",
+          "description": "Labels of all principles this duty puts into practice in the case",
           "range_ontology": "proethica-core"
         },
         "temporal_scope": {

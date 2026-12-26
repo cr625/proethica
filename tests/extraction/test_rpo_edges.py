@@ -46,13 +46,16 @@ def _stub_rpo_template(monkeypatch):
     mock-client tests need no DB / app context (the mock ignores the prompt text)."""
     class _Stub:
         def render(self, **kw):
-            return "USER"
+            return "USER\n" + kw.get("case_text_block", "")
 
         def render_system(self, **kw):
             return "SYSTEM"
 
     import app.services.extraction.rpo_edges as rpo
     monkeypatch.setattr(rpo, "_load_rpo_template", lambda: _Stub())
+    monkeypatch.setattr(rpo, "_load_case_sections", lambda case_id: [
+        ("discussion", "Engineer A must report the risk. Public safety takes priority here.")
+    ])
 
 
 # ---------------------------------------------------------------------------
@@ -80,13 +83,13 @@ def obligations() -> List[Indiv]:
 GOLD_OUTPUT = {
     "edges": [
         {"predicate": "hasObligation", "subject_iri": ROLE_IRI,
-         "object_iri": OBLIGATION_IRI, "source_text": "role bears obligation",
+         "object_iri": OBLIGATION_IRI, "source_text": "Engineer A must report the risk.",
          "confidence": 0.9},
         {"predicate": "adheresToPrinciple", "subject_iri": ROLE_IRI,
-         "object_iri": PRINCIPLE_IRI, "source_text": "role guided by principle",
+         "object_iri": PRINCIPLE_IRI, "source_text": "Public safety takes priority here.",
          "confidence": 0.9},
         {"predicate": "derivedFromPrinciple", "subject_iri": OBLIGATION_IRI,
-         "object_iri": PRINCIPLE_IRI, "source_text": "obligation operationalizes principle",
+         "object_iri": PRINCIPLE_IRI, "source_text": "Engineer A must report the risk.",
          "confidence": 0.85},
     ]
 }
@@ -140,11 +143,11 @@ class TestExtractorWithMockedLLM:
         bad = {"edges": [
             # object_iri is a Principle, but hasObligation ranges over Obligation
             {"predicate": "hasObligation", "subject_iri": ROLE_IRI,
-             "object_iri": PRINCIPLE_IRI, "source_text": "wrong range",
+             "object_iri": PRINCIPLE_IRI, "source_text": "Engineer A must report the risk.",
              "confidence": 0.9},
             # valid edge survives
             {"predicate": "adheresToPrinciple", "subject_iri": ROLE_IRI,
-             "object_iri": PRINCIPLE_IRI, "source_text": "ok", "confidence": 0.8},
+             "object_iri": PRINCIPLE_IRI, "source_text": "Public safety takes priority here.", "confidence": 0.8},
         ]}
         edges = _extractor(_make_mock_client(bad)).extract(
             86, roles, principles, obligations)
@@ -156,7 +159,7 @@ class TestExtractorWithMockedLLM:
         dropped."""
         bad = {"edges": [
             {"predicate": "derivedFromPrinciple", "subject_iri": ROLE_IRI,
-             "object_iri": PRINCIPLE_IRI, "source_text": "role is not an obligation",
+             "object_iri": PRINCIPLE_IRI, "source_text": "Engineer A must report the risk.",
              "confidence": 0.9},
         ]}
         edges = _extractor(_make_mock_client(bad)).extract(
@@ -166,7 +169,7 @@ class TestExtractorWithMockedLLM:
     def test_drops_invented_iris(self, roles, principles, obligations):
         bad = {"edges": [
             {"predicate": "hasObligation", "subject_iri": ROLE_IRI,
-             "object_iri": f"{CASE_NS}Made_Up_Obligation", "source_text": "x",
+             "object_iri": f"{CASE_NS}Made_Up_Obligation", "source_text": "Engineer A must report the risk.",
              "confidence": 0.9},
         ]}
         edges = _extractor(_make_mock_client(bad)).extract(
@@ -176,9 +179,9 @@ class TestExtractorWithMockedLLM:
     def test_dedup(self, roles, principles, obligations):
         dup = {"edges": [
             {"predicate": "hasObligation", "subject_iri": ROLE_IRI,
-             "object_iri": OBLIGATION_IRI, "source_text": "first", "confidence": 0.6},
+             "object_iri": OBLIGATION_IRI, "source_text": "Engineer A must report the risk.", "confidence": 0.6},
             {"predicate": "hasObligation", "subject_iri": ROLE_IRI,
-             "object_iri": OBLIGATION_IRI, "source_text": "second", "confidence": 0.9},
+             "object_iri": OBLIGATION_IRI, "source_text": "Public safety takes priority here.", "confidence": 0.9},
         ]}
         edges = _extractor(_make_mock_client(dup)).extract(
             86, roles, principles, obligations)
@@ -187,7 +190,7 @@ class TestExtractorWithMockedLLM:
     def test_strips_angle_brackets(self, roles, principles, obligations):
         wrapped = {"edges": [
             {"predicate": "hasObligation", "subject_iri": f"<{ROLE_IRI}>",
-             "object_iri": f"<{OBLIGATION_IRI}>", "source_text": "x", "confidence": 0.9},
+             "object_iri": f"<{OBLIGATION_IRI}>", "source_text": "Engineer A must report the risk.", "confidence": 0.9},
         ]}
         edges = _extractor(_make_mock_client(wrapped)).extract(
             86, roles, principles, obligations)
@@ -215,10 +218,10 @@ class TestPartialRecovery:
             '{"edges": [\n'
             '  {"predicate": "hasObligation", '
             f'"subject_iri": "{ROLE_IRI}", "object_iri": "{OBLIGATION_IRI}", '
-            '"source_text": "first", "confidence": 0.9},\n'
+            '"source_text": "Engineer A must report the risk.", "confidence": 0.9},\n'
             '  {"predicate": "adheresToPrinciple", '
             f'"subject_iri": "{ROLE_IRI}", "object_iri": "{PRINCIPLE_IRI}", '
-            '"source_text": "second", "confidence": 0.85},\n'
+            '"source_text": "Public safety takes priority here.", "confidence": 0.85},\n'
             '  {"predicate": "derivedFromPrinciple", '
             f'"subject_iri": "{OBLIGATION_IRI}", "object_iri": "{PRINCIPLE_IRI}", '
             '"source_text": "third was cut off by max_tokens'
