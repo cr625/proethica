@@ -1,0 +1,20 @@
+{
+  "case": 77,
+  "record": 107544,
+  "source": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "lines": [
+    5,
+    55,
+    59
+  ],
+  "field": "entity_definition",
+  "before": "3123524b5c7dfe50bc113f9a00f29ced3f7510b5a91ae07859724eeea8598db9",
+  "after": "4bade7ce3e8c1fd9ef25d148d18d8141a89ccf2a16240f392ffc2c0c7f5bc4c8",
+  "decision": "The Board described what readers would infer and allowed the title for those who met state licensing requirements without a degree. Preserve the verbatim conclusion.",
+  "verified": [
+    "ProEthica resolution narrative",
+    "Board and full graphs",
+    "Step 4, entities and review",
+    "OntServe Turtle, current version and index"
+  ]
+}
