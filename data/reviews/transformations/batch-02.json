@@ -1,0 +1,151 @@
+{
+ "7": {
+  "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+  "quoted_text": "thoroughly review and verify",
+  "ontology_sha256": "efc433c72b160429c88c273d2abdac000fae6056d5b31545840e7a24555a4b4b",
+  "entities": {
+   "Engineer_A_Report_Review_Duty": "Engineer A Report Review Duty",
+   "Engineer_A_Design_Review_Duty": "Engineer A Design Review Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board distinguishes a verified report from an inadequately checked design. Confidentiality, attribution and appropriate review can all be satisfied. The additional C11 and C23 references give no independent Board findings.",
+  "applied": false,
+  "prompt": 8610
+ },
+ "10": {
+  "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+  "quoted_text": "disclosure and consent",
+  "ontology_sha256": "e547a092a9810c578c2eada677b8e3f0abb571c0c20968a7ef64957867517774",
+  "entities": {
+   "Engineer_D_Conflict_Disclosure_Duty": "Engineer D Conflict Disclosure Duty",
+   "Engineer_D_Post-Employment_Confidentiality": "Engineer D Post-Employment Confidentiality"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "D can accept employment. The Board distinguishes assignments that permit disclosure and consent from circumstances requiring D to refrain. It never requires D to take a conflicting assignment.",
+  "applied": false,
+  "prompt": 8626
+ },
+ "13": {
+  "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+  "quoted_text": "a matter of personal conviction",
+  "ontology_sha256": "d67a4f17b3300bea37527456f0127afe9c1d10598a6efb59ace77009fb827f02",
+  "entities": {
+   "Wasser_Faithful_Agent_Duty": "Wasser Faithful Agent Duty",
+   "Cutting_Edge_Contract_Follow-Through_Duty": "Cutting Edge Contract Follow-Through Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Wasser could decline on grounds of conscience. The firm could offer alternatives. The duty to the client and encouragement of sustainability did not bind Wasser to opposite actions.",
+  "applied": false,
+  "prompt": 11295
+ },
+ "20": {
+  "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+  "quoted_text": "avoided commenting on specific issues",
+  "ontology_sha256": "f2b3773e7570f55747f08f8f0b0ad83283e1de0ac76cab3f76e87345de6d0d2d",
+  "entities": {
+   "Engineer_C_Objectivity_Duty": "Engineer C Objectivity Duty",
+   "Engineer_C_Peer_Review_Notification_Duty": "Engineer C Review of B’s Work With B’s Knowledge"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "C could avoid specific criticism of B’s work. No duty required C to give the Administrator that criticism while B lacked notice.",
+  "applied": false,
+  "prompt": 8642
+ },
+ "56": {
+  "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+  "quoted_text": "obligation to report",
+  "ontology_sha256": "d75975621e0deb62f007c833dca5332367bad0a640ffb0635e328704760b683e",
+  "entities": {
+   "Engineer_A_Violation_Reporting_Duty": "Engineer A Violation Reporting Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A should report B’s unlicensed practice. The agency’s use of the title and B’s responsibility do not prevent A from reporting.",
+  "applied": false,
+  "prompt": 8650
+ },
+ "71": {
+  "source_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+  "quoted_text": "failed operation of the testing equipment",
+  "ontology_sha256": "8eb10d387e90d779282165db6f2713d01c0b84ff8acb22ca11773bd8572e9c4c",
+  "entities": {
+   "Engineer_B_Complete_Reporting_Duty": "Engineer B Complete Reporting Duty",
+   "Engineer_B_Fact_Gathering_Diligence_Duty": "Engineer B Fact Gathering Diligence Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "B could serve the municipality by gathering the missing evidence and reporting the test failure. The Board imposes no duty to suppress adverse evidence.",
+  "applied": false,
+  "prompt": 9852
+ },
+ "74": {
+  "source_sha256": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+  "quoted_text": "most recent design parameters",
+  "ontology_sha256": "178eb5b27570b72c64f2923ff6968d4894445d2472ef713a961987ac1b0e6ff4",
+  "entities": {
+   "Engineer_A_Standards_Currency_Duty": "Engineer A Standards Currency Duty",
+   "Engineer_A_Stay_Current_Duty": "Engineer A Stay Current Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A had to keep reasonably current. The Board found no basis for requiring adoption of the particular published methods at the time of design.",
+  "applied": false,
+  "prompt": 10193
+ },
+ "75": {
+  "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+  "quoted_text": "isolated from the State",
+  "ontology_sha256": "1a989c2b6a9af5e4e224c6bbb7eddc285bab7dddf260b1c6887cd427ae5933f1",
+  "entities": {
+   "Engineer_A_Conflict_Isolation_Duty": "Engineer A Conflict Isolation Duty",
+   "Engineer_A_Former_Employer_Loyalty_Duty": "Engineer A Former Employer Loyalty Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A’s duties to the former client and employer continue. The State can assign other work and keep A out of its objection to the same application.",
+  "applied": false,
+  "prompt": 10637
+ },
+ "77": {
+  "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+  "quoted_text": "non-degreed/non-registered personnel",
+  "ontology_sha256": "c881266f5b280abf54503058d0a82e489f61af58ba83596e62ca201db9c9b37b",
+  "entities": {
+   "ENGCO_Brochure_Title_Accuracy_Duty": "ENGCO Brochure Title Accuracy Duty",
+   "ENGCO_Brochure_Accuracy_Duty": "ENGCO Brochure Accuracy Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The federal contracts explain how the titles arose. They impose no duty to use those titles in a brochure that could misrepresent staff qualifications.",
+  "applied": false,
+  "prompt": 9876
+ },
+ "79": {
+  "source_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+  "quoted_text": "inadequate inspection reports",
+  "ontology_sha256": "8685fe6ae52a0df9f4ddf3d2def5ffe25025540636f1529df1906e05bf67cdeb",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Report_Sign-Off_Duty": "Engineer A Report Sign-Off Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A should resist the proposed exception and avoid signing deficient reports. Staffing pressure remains, but the Board gives clear direction on both choices.",
+  "applied": false,
+  "prompt": 10049
+ }
+}
