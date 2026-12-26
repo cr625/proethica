@@ -1,0 +1,155 @@
+{
+ "144": {
+  "source_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+  "quoted_text": "while continuing to work",
+  "ontology_sha256": "75968ed1d6f6d557f37e594f20a3549560fe2fd8315ed532895e0524e4a00fba",
+  "entities": {
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A can decline the part-time assignment. The opportunity to seek airport work gives A no duty to pursue it while employed by the state.",
+  "applied": false,
+  "prompt": 10217
+ },
+ "145": {
+  "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+  "quoted_text": "paid for by a private coal bed methane company",
+  "ontology_sha256": "e0ea50e0b71bfcdae86560e114bf1a28900115b5b03a97d114525ce0832f879b",
+  "entities": {
+   "Engineer_A_Sponsorship_Disclosure_Duty": "Engineer A Sponsorship Disclosure Duty",
+   "Engineer_A_Truthful_Testimony_Duty": "Engineer A Truthful Testimony Duty",
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Uncertainty about whom A represented matters to the testimony. The Board finds both the engagement and the testimony unethical. A could decline to serve.",
+  "applied": false,
+  "prompt": 10440
+ },
+ "150": {
+  "source_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+  "quoted_text": "Only if such efforts",
+  "ontology_sha256": "7f2acf0520b72201bcfde7cc3411db6d0b1d59f763144d34f3443d205e57a876",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Conditional_Reporting_Duty": "Conditions for Considering an External Report",
+   "Engineer_A_Internal_Recourse_Duty": "Engineer A Internal Recourse Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board gives A a sequence of actions. Inquire about corrective work, pursue internal recourse if needed and consider outside action if those efforts fail.",
+  "applied": false,
+  "prompt": 10489
+ },
+ "151": {
+  "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+  "quoted_text": "careful and judicious",
+  "ontology_sha256": "9b2a4fee957b0876e474ba1e070b66b01ff46c7de398170225fea4107d6f3ea8",
+  "entities": {
+   "Engineer_A_Honor_Upholding_Duty": "Engineer A Honor Upholding Duty",
+   "NSPE_Society_Public_Confidence_Duty": "NSPE Society Public Confidence Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board finds a Code violation. The society can protect the profession’s reputation while exercising care in discipline.",
+  "applied": false,
+  "prompt": 9120
+ },
+ "157": {
+  "source_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+  "quoted_text": "a matter of personal conscience",
+  "ontology_sha256": "687d714e422d6816960f03fe0155a28edd9818d19eaf2e46bf3e6d0d70fdf031",
+  "entities": {
+   "Engineer_A_Conditional_Withdrawal_Duty": "Engineer A Conditional Withdrawal Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "A may pursue a policy change or report concerns. The Board distinguishes this choice from the duty to withdraw and report in circumstances of public danger.",
+  "applied": false,
+  "prompt": 9315
+ },
+ "158": {
+  "source_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+  "quoted_text": "some substantive degree of background",
+  "ontology_sha256": "288abade669dbc03435cfeae689cf0739767e620d1013ad5dc0fa153c23d8f3a",
+  "entities": {
+   "Engineer_A_Competence_Duty": "Engineer A Competence Duty",
+   "Engineer_A_Ethics_Beyond_Legality_Duty": "Engineer A Ethics Beyond Legality Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Eligibility for appointment does not require A to accept. A lacks the experience to exercise the county surveyor’s judgment.",
+  "applied": false,
+  "prompt": 9414
+ },
+ "160": {
+  "source_sha256": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+  "quoted_text": "an independent and impartial body",
+  "ontology_sha256": "5ce6cac99ea0488a97d3a3211735b82704f33706ba7886e679c54eb9193b936c",
+  "entities": {
+   "Company_B_Engineers_Safety_Duty": "Company B Engineers Safety Duty",
+   "Company_B_Engineers_Reporting_Duty": "Company B Engineers Reporting Duty",
+   "Company_B_Engineers_Withdrawal_Duty": "Company B Engineers Withdrawal Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "If the engineers disagree about machine safety, Company B’s engineers should propose independent review and refuse participation until satisfied. They can perform both duties.",
+  "applied": false,
+  "prompt": 8957
+ },
+ "164": {
+  "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+  "quoted_text": "do not include reviewing the work",
+  "ontology_sha256": "fc559407c832b24a0477d0805e5164abb4cbb60bad8b0464b2b7af94afb4e611",
+  "entities": {
+   "WXY_Conflict_Disclosure_Duty": "WXY Conflict Disclosure Duty",
+   "WXY_Self-Review_Objectivity_Duty": "WXY Self-Review Objectivity Duty",
+   "WXY_Future_Conflict_Disclosure_Duty": "WXY Future Conflict Disclosure Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The saved account assumes WXY reviews its own designs. The Board expressly excludes self-review from the consulting it permits and calls for disclosure of new conflicts.",
+  "applied": false,
+  "prompt": 10169
+ },
+ "165": {
+  "source_sha256": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+  "quoted_text": "minimize harm to affect the least number",
+  "ontology_sha256": "21fe40014653d96ae580865200605acd6ca9dc0370a0e6cbf0d1f69e02936535",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_A_Team_Participation_Duty": "Engineer A Team Participation Duty",
+   "Engineer_A_Safety_Concern_Expression_Duty": "Engineer A Safety Concern Expression Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board identifies the priority A should advocate. A can express concerns, investigate alternatives with the team and propose further study if necessary.",
+  "applied": false,
+  "prompt": 10784
+ },
+ "166": {
+  "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+  "quoted_text": "deliberate untruths",
+  "ontology_sha256": "bc5263f5e82932b98631ee1f92a3fdff744b10396cf39333bbe4e0f2db9e7f5d",
+  "entities": {
+   "John_Doe_Resume_Accuracy_Duty": "John Doe Resume Accuracy Duty",
+   "John_Doe_Qualification_Truthfulness_Duty": "John Doe Qualification Truthfulness Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Doe can emphasize managerial experience truthfully. The employer’s ability to check qualifications creates no competing duty for Doe.",
+  "applied": false,
+  "prompt": 9050
+ }
+}
