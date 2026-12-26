@@ -1,0 +1,336 @@
+{
+ "batch": 4,
+ "cases": {
+  "109": {
+   "opinion_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+   "finding": "A lacked the qualifications to certify the Army rooms and racks. The decision and the earlier opinions distinguish holding a license from competence for the task.",
+   "retired": {
+    "108806": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "108888": "Certification of the Rooms and Racks",
+    "108834": "BER Case 94-8",
+    "108835": "BER Case 85-3"
+   },
+   "ontology_sha256": "e2f806e74f75603e603b6f8bdb0eefc9ff21e2b1e2e956ab831141e33d025401",
+   "checks": {
+    "full": {
+     "nodes": 57,
+     "links": 73
+    },
+    "board": {
+     "nodes": 46,
+     "links": 73
+    }
+   }
+  },
+  "110": {
+   "opinion_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+   "finding": "The firm could obtain specialist support. B still needed qualifications for the footings. The decision and peer discussion retain the difference between those responsibilities.",
+   "retired": {
+    "107095": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "107195": "Competence to Design the Footings",
+    "107199": "Discussing Qualifications Directly with B",
+    "107124": "BER Case 85-3"
+   },
+   "ontology_sha256": "f5f297b50e64cbd38b68f8c7e4220f11e654007bfc08ca20425a41c1d1556f1e",
+   "checks": {
+    "full": {
+     "nodes": 76,
+     "links": 128
+    },
+    "board": {
+     "nodes": 65,
+     "links": 128
+    }
+   }
+  },
+  "116": {
+   "opinion_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+   "finding": "The licensure board needed a procedure for anonymous complaints. The Board preferred open reporting and accepted anonymity under that condition. Earlier safety cases addressed reporting.",
+   "retired": {
+    "109972": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "109973": {
+     "type": "Capabilities",
+     "label": "NSPE Board Ethical Reasoning"
+    },
+    "109956": {
+     "type": "States",
+     "label": "Board Reporting Precedent Guidance"
+    }
+   },
+   "retained": {
+    "110062": "Conditions for an Anonymous Complaint",
+    "110061": "Reporting a Suspected Violation"
+   },
+   "ontology_sha256": "768b7d2ad1c3d74f893765c99e9afdc6dc348c04ddca6fd500521b2e91198c22",
+   "checks": {
+    "full": {
+     "nodes": 57,
+     "links": 74
+    },
+    "board": {
+     "nodes": 47,
+     "links": 74
+    }
+   }
+  },
+  "117": {
+   "opinion_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+   "finding": "The limits on guidance from professional societies left public procurement laws in force. The Board assumed City X had selection procedures. C could not promise A the next contract.",
+   "retired": {
+    "111469": {
+     "type": "States",
+     "label": "NSPE Antitrust Guidance Prohibition"
+    },
+    "111495": {
+     "type": "Capabilities",
+     "label": "NSPE Board Normative Framework Assessment"
+    },
+    "111496": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "118000": {
+     "type": "Constraints",
+     "label": "NSPE Selection Guidance Prohibition"
+    }
+   },
+   "retained": {
+    "111589": "An Advance Promise of Future Work",
+    "111502": "Code Provision Modification",
+    "111505": "Procurement Laws Preserved"
+   },
+   "ontology_sha256": "67c54c4039401c91622c4f216649861269d5443f3916c40dd50031e26d89cf48",
+   "checks": {
+    "full": {
+     "nodes": 60,
+     "links": 84
+    },
+    "board": {
+     "nodes": 49,
+     "links": 84
+    }
+   }
+  },
+  "118": {
+   "opinion_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+   "finding": "The Board lacked technical evidence to assess fee adequacy from the price differences. It examined the offer and the protest separately. The retained constraint states the limit on inference.",
+   "retired": {
+    "103288": {
+     "type": "Capabilities",
+     "label": "Board Code Application"
+    },
+    "103241": {
+     "type": "States",
+     "label": "Board Without Technical Analysis"
+    },
+    "103245": {
+     "type": "States",
+     "label": "Bidding Opinions Not Pertinent"
+    }
+   },
+   "retained": {
+    "103410": "Firm A’s Price Proposal",
+    "103411": "Protest and Hearing Request",
+    "103244": "No Inference From Bid Differentials"
+   },
+   "ontology_sha256": "6543acf0d02b4d6b54f2437c6108cdc844b8666e7344d0a6ad639a1fe75db57e",
+   "checks": {
+    "full": {
+     "nodes": 99,
+     "links": 167
+    },
+    "board": {
+     "nodes": 88,
+     "links": 167
+    }
+   }
+  },
+  "120": {
+   "opinion_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "finding": "A prepared the drawings personally. B supervised others. The Board explained the review required for sealing in both situations and clarified 86-2. The novelty of CADD describes the history of the opinions.",
+   "retired": {
+    "105737": {
+     "type": "States",
+     "label": "First Computerized Design Review Condition"
+    },
+    "105778": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "105880": "A’s Own CADD Drawings",
+    "105881": "B’s Responsibility for Work by Others",
+    "105882": "Depth of Review",
+    "105806": "BER Case 86-2"
+   },
+   "ontology_sha256": "e97b9a90c23cb1ac5d585c0ff6b44b97a803400229f6a08dc9905b67284aad1e",
+   "checks": {
+    "full": {
+     "nodes": 87,
+     "links": 119
+    },
+    "board": {
+     "nodes": 76,
+     "links": 119
+    }
+   }
+  },
+  "121": {
+   "opinion_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+   "finding": "A offered services outside the field of chemical engineering. Software could assist a qualified designer. It supplied no basis for finding A qualified. The comparison with 94-8 remains.",
+   "retired": {
+    "94799": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "94800": {
+     "type": "Capabilities",
+     "label": "Board Normative Framework Assessment"
+    }
+   },
+   "retained": {
+    "99515": "The Role of Design Software",
+    "99511": "Offering Facilities Design Services",
+    "99445": "Case 94-8"
+   },
+   "ontology_sha256": "fd1931635996cf12c43dc1096dff020ef29d12f89e57a37cbd281c609bb115fd",
+   "checks": {
+    "full": {
+     "nodes": 64,
+     "links": 92
+    },
+    "board": {
+     "nodes": 53,
+     "links": 92
+    }
+   }
+  },
+  "126": {
+   "opinion_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+   "finding": "The discussion treated one week as reasonable. The Board rejected disclosure against the instruction and split on proceeding with the review. The decisions separate these issues.",
+   "retired": {
+    "106447": {
+     "type": "States",
+     "label": "Trustee Term Interpretation Ambiguity"
+    },
+    "106476": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "106477": {
+     "type": "Capabilities",
+     "label": "Board Code Provision Balancing"
+    },
+    "106478": {
+     "type": "Capabilities",
+     "label": "Board Reasonable Delay Judgment"
+    }
+   },
+   "retained": {
+    "106588": "The One-Week Delay",
+    "106589": "Disclosure Against the Client’s Instruction",
+    "106587": "Whether to Proceed with the Review",
+    "106514": "BER Case 79-7"
+   },
+   "ontology_sha256": "5f8bae7a1eb15da60ca793369b286a5726bd07cae9449dadcad8f7661e3c4dae",
+   "checks": {
+    "full": {
+     "nodes": 82,
+     "links": 155
+    },
+    "board": {
+     "nodes": 71,
+     "links": 155
+    }
+   }
+  },
+  "127": {
+   "opinion_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+   "finding": "A could offer C a position. The statements to clients about X were a separate matter. The cited cases retain the distinctions about restrictions and client initiative.",
+   "retired": {
+    "109360": {
+     "type": "Capabilities",
+     "label": "NSPE Board Interest Balancing"
+    },
+    "109359": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "109471": "The Offer to Engineer C",
+    "109472": "Statements to Firm X’s Clients",
+    "109391": "Nos. 77-11",
+    "109393": "BER Case No. 97-2"
+   },
+   "ontology_sha256": "b194a5fce07b36f154af37504d5f4c369d038395d1749beba6d2d3b934b49119",
+   "checks": {
+    "full": {
+     "nodes": 84,
+     "links": 134
+    },
+    "board": {
+     "nodes": 73,
+     "links": 134
+    }
+   }
+  },
+  "128": {
+   "opinion_sha256": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+   "finding": "The analysis distinguishes the address on the cards, licensure and reporting. All four situations remain. The opinions on advertising explain the historical context for judging whether the cards misled recipients.",
+   "retired": {
+    "110430": {
+     "type": "States",
+     "label": "Evolving Advertising Ethics Standard"
+    },
+    "110466": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "110467": {
+     "type": "Capabilities",
+     "label": "NSPE Board Normative Framework Assessment"
+    },
+    "110469": {
+     "type": "Capabilities",
+     "label": "NSPE Board Threshold Distinction"
+    }
+   },
+   "retained": {
+    "110586": "Situations 1 and 2. The Physical Address and the License List",
+    "110587": "Situation 3. An Office in State B and Licensure in State C",
+    "110589": "Situation 4. D’s Report to the State C Board",
+    "110509": "BER case numbers 79-6"
+   },
+   "ontology_sha256": "0321aa7d23667b1534b7a42d0ed0df2264aeaf000a406ab73679fb18da0ae655",
+   "checks": {
+    "full": {
+     "nodes": 96,
+     "links": 143
+    },
+    "board": {
+     "nodes": 85,
+     "links": 143
+    }
+   }
+  }
+ },
+ "removed": 26,
+ "tabs": 80,
+ "graphs": 20,
+ "other_links_changed": 0
+}
