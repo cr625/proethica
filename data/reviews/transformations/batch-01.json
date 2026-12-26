@@ -1,0 +1,152 @@
+{
+ "184": {
+  "source_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+  "quoted_text": "they will refuse to perform work on future munitions projects",
+  "ontology_sha256": "843bc69d90d99d8094f24fd13d6dc29687dc67b46f7587881be78ac882dd1781",
+  "entities": {
+   "Engineer_Z_Project_Completion_Commitment": "Engineer Z Project Completion Commitment",
+   "Engineer_Z_Conflicting_Interest_Disclosure_Duty": "Engineer Z Conflicting Interest Disclosure Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Z can commit to the present assignment and decline future work. The Board permits both choices. Firm A has yet to answer. Neither completion nor a refusal by the firm is a fact.",
+  "applied": true,
+  "prompt": 11560
+ },
+ "5": {
+  "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+  "quoted_text": "should first confer with Firm DBA",
+  "ontology_sha256": "6552d970d0fe6e0129f8ff2d68ea25c84960b7715cd5f06bb7cc99def5f2aa6b",
+  "entities": {
+   "Firm_DBA_Complete_Report_Duty": "Firm DBA Complete Report Duty",
+   "Firm_DBA_Community_Input_Duty": "Firm DBA Community Input Duty"
+  },
+  "previous": "transfer",
+  "feature": "oscillation",
+  "assessment": "no",
+  "reason": "The Board recommends discussion with DBA, conditional notice to the City and consideration of reporting obligations. DBA retains its responsibilities. No transfer to the licensing board occurs.",
+  "applied": false,
+  "prompt": 8594
+ },
+ "9": {
+  "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+  "quoted_text": "there was no error",
+  "ontology_sha256": "89ad43e9c555f17fd3e0dc0a841d4f185d6863aa6e373edd72b7f4b378597194",
+  "entities": {
+   "Engineer_T_Error_Acknowledgment_Duty": "Engineer T Error Acknowledgment Duty",
+   "Engineer_T_Truthful_Deposition_Duty": "Engineer T Truthful Deposition Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "stalemate",
+  "assessment": "partial",
+  "reason": "The accident reveals a safer alternative. The Board encourages sharing the lesson and requires candor. It finds no design error and imposes no new duty to admit one.",
+  "applied": false,
+  "prompt": 8698
+ },
+ "16": {
+  "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+  "quoted_text": "like Engineer A, was obligated",
+  "ontology_sha256": "6d697e53add1eba9257fe2e6ea104724a4b38054ec353ea9a3102218d516311a",
+  "entities": {
+   "Engineer_A_State_Board_Reporting_Duty": "Engineer A State Board Reporting Duty",
+   "Engineer_R_Conditional_Reporting_Duty": "Engineer R State Board Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "A and R each have to report B. A’s report may include R’s concurrence. The Board identifies two reporting duties and allows a joint report.",
+  "applied": false,
+  "prompt": 8634
+ },
+ "58": {
+  "source_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+  "quoted_text": "veiled directive",
+  "ontology_sha256": "d17b176a43bf630b6773be5b65906b2876ea9ca457aa887441bdf3bd27083d97",
+  "entities": {
+   "Engineer_Intern_D_Design_Truthfulness_Duty": "Engineer Intern D Design Truthfulness Duty",
+   "Engineer_W_Design_Truthfulness_Duty": "Engineer W Design Truthfulness Duty"
+  },
+  "previous": "transfer",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Both engineers must avoid creating a utility conflict. The Board suggests alternatives for funding. The opinion creates no new duty to secure a grant or seek an exception.",
+  "applied": false,
+  "prompt": 8666
+ },
+ "59": {
+  "source_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+  "quoted_text": "report the issue to the Owner/Client",
+  "ontology_sha256": "d2420fdf64456b603e89f1faa49dbdabdb29898a88d17152d54aa17df04f4c82",
+  "entities": {
+   "Engineer_A_Sprinkler_Risk_Disclosure_Duty": "Engineer A Sprinkler Risk Disclosure Duty",
+   "Engineer_A_Owner_Reporting_Duty": "Engineer A Owner Reporting Duty"
+  },
+  "previous": "transfer",
+  "feature": "oscillation",
+  "assessment": "no",
+  "reason": "A’s duty to warn depends on the risk. The reference to building officials comes from a different case in the discussion. A has no established duty here to transfer enforcement to the City.",
+  "applied": false,
+  "prompt": 8674
+ },
+ "14": {
+  "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+  "quoted_text": "all available delivery methods",
+  "ontology_sha256": "a62eb30a8d1444dfb4b0cd33d001e7a4daa60a2bec7089eb6fb81c0c6da0f0b1",
+  "entities": {
+   "Engineer_A_Complete_Options_Disclosure_Duty": "Engineer A Complete Options Disclosure Duty",
+   "Engineer_A_Objectivity_Duty": "Engineer A Objectivity Duty"
+  },
+  "previous": "unclear",
+  "feature": "unclear",
+  "assessment": "abstain",
+  "reason": "A had to compare the available methods and explain the recommendation objectively. The Board gives a clear answer. None of the four patterns adds an explanation.",
+  "applied": false,
+  "prompt": 11270
+ },
+ "60": {
+  "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+  "quoted_text": "without relying on engineering qualifications",
+  "ontology_sha256": "8913b56ba4faa7f8ecd05029cac44f0026273b8d2d35f781fc7eb9170c7d0ed6",
+  "entities": {
+   "Engineer_A_Credential_Disclosure_Duty": "Engineer A Credential Disclosure Duty",
+   "Engineer_A_Credential_Accuracy_Duty": "Engineer A Credential Accuracy Duty"
+  },
+  "previous": "oscillation",
+  "feature": "oscillation",
+  "assessment": "no",
+  "reason": "The Board distinguishes signing as a qualified consultant from invoking an engineering credential. Two possible descriptions of the same expert do not constitute a cycle of responsibility.",
+  "applied": false,
+  "prompt": 11123
+ },
+ "107": {
+  "source_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+  "quoted_text": "immediately advise Attorney X",
+  "ontology_sha256": "b22873f4b6e9b00619c4af5504a603cbfb9bbb709d6013df3d7025a6878713df",
+  "entities": {
+   "Engineer_A_Report_Objectivity_Duty": "Engineer A Report Objectivity Duty",
+   "Engineer_A_Immediate_Advisement_Duty": "Engineer A Immediate Advisement Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "yes",
+  "reason": "After delivering the report A learned that correct data would change its conclusions. That discovery required immediate notice to X during negotiations. The timing explains why the duty arose then.",
+  "applied": false,
+  "prompt": 10808
+ },
+ "18": {
+  "source_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+  "quoted_text": "satisfies Engineer B’s obligation",
+  "ontology_sha256": "6baa1ab407781996a478c7107ce7909812610441f66002116a94bb470a41ef13",
+  "entities": {
+   "Engineer_B_State_Reporting_Duty": "Engineer B State Reporting Duty",
+   "Engineer_B_Risk_Communication_Clarity_Duty": "Engineer B Risk Communication Clarity Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "partial",
+  "reason": "Clear notice discharges B’s professional duty. The regulator has its own authority. The Board does not say that B’s original engineering duty passed to the regulator.",
+  "applied": false,
+  "prompt": 11197
+ }
+}
