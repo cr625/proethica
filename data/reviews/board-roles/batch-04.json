@@ -1,0 +1,120 @@
+{
+ "cases": {
+  "106": {
+   "role": 113073,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "The Board explained how A could seek employment with Y while protecting X’s design information. The agency held the records.",
+   "opinion_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+   "version": 18,
+   "sha256": "bd6c537f4b78a8796cda064e49d552fbead963903a81d5e1c7524c885dacab62"
+  },
+  "107": {
+   "role": 113673,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "A discovered new data and had to advise Attorney X promptly. The Board assessed that duty.",
+   "opinion_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+   "version": 18,
+   "sha256": "5f3cd0ff6f36f7c8f532b26374cde3d6ec8f75e2bbf96ccaa755391177613ea1"
+  },
+  "108": {
+   "role": 106766,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 2,
+   "finding": "NSPE’s directors adopted policy. The Board of Ethical Review addressed A’s use of a broad indemnification clause.",
+   "opinion_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "version": 18,
+   "sha256": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb"
+  },
+  "109": {
+   "role": 108775,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 0,
+   "verified_targets": 0,
+   "finding": "An Army official asked A to certify the rooms and racks. The Board evaluated A’s competence to do so.",
+   "opinion_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+   "version": 16,
+   "sha256": "e2f806e74f75603e603b6f8bdb0eefc9ff21e2b1e2e956ab831141e33d025401"
+  },
+  "110": {
+   "role": 107072,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 0,
+   "verified_targets": 0,
+   "finding": "The Board assessed B’s competence to design the footings and A’s responsibility to question it.",
+   "opinion_sha256": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+   "version": 18,
+   "sha256": "f5f297b50e64cbd38b68f8c7e4220f11e654007bfc08ca20425a41c1d1556f1e"
+  },
+  "111": {
+   "role": 112762,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 5,
+   "finding": "The Board explained when A had to investigate the company’s handling of the report and seek correction.",
+   "opinion_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+   "version": 20,
+   "sha256": "e0a306dec7af41ce5143370b7623d2b98ca7585cdba5811da3aff08f8861896d"
+  },
+  "116": {
+   "role": 109951,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 9,
+   "verified_targets": 4,
+   "finding": "The state licensure board could receive A’s complaint. The ethics opinion addressed the conditions for anonymity.",
+   "opinion_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+   "version": 15,
+   "sha256": "768b7d2ad1c3d74f893765c99e9afdc6dc348c04ddca6fd500521b2e91198c22"
+  },
+  "117": {
+   "role": 111460,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 2,
+   "finding": "C made the promise of future City work. The Board examined the implications for public procurement.",
+   "opinion_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+   "version": 18,
+   "sha256": "67c54c4039401c91622c4f216649861269d5443f3916c40dd50031e26d89cf48"
+  },
+  "118": {
+   "role": 103230,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 8,
+   "verified_targets": 5,
+   "finding": "Agency staff evaluated proposals. The Board considered Firm A’s fee and the protest by B and C separately.",
+   "opinion_sha256": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+   "version": 23,
+   "sha256": "6543acf0d02b4d6b54f2437c6108cdc844b8666e7344d0a6ad639a1fe75db57e"
+  },
+  "121": {
+   "role": 94768,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "The Board evaluated whether A could offer design and construction services on the strength of the available technology.",
+   "opinion_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+   "version": 36,
+   "sha256": "fd1931635996cf12c43dc1096dff020ef29d12f89e57a37cbd281c609bb115fd"
+  }
+ },
+ "checks": {
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
