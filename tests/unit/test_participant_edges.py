@@ -113,6 +113,9 @@ def test_board_agent_typed_deliberative_body_on_mint_and_reuse():
     minted = es._ensure_board_agent(g, 999)
     assert (minted, RDF.type, CASES.DeliberativeBody) in g
     assert g.value(minted, SKOS.definition) is not None
+    assert g.value(minted, RDFS.comment) is None
+    assert "NSPE Code of Ethics" in str(g.value(minted, SKOS.definition))
+    assert g.value(minted, es.PROV.wasAttributedTo) is not None
     # idempotent
     assert es._ensure_board_agent(g, 999) == minted
 
@@ -168,7 +171,7 @@ def test_annotate_participant_agents_case_relative_definitions():
     d = str(g.value(consultant, SKOS.definition))
     assert d.startswith("Participant in this case: ")
     assert "performs Site Review" in d and "possesses Structural Analysis" in d
-    assert d.endswith(es._DERIVED_MARKER)
+    assert "Derived from the committed case graph" not in d
     assert str(g.value(board, SKOS.definition)) == "handcrafted board definition"
     assert str(g.value(handmade, SKOS.definition)) == "An extracted, curated definition."
     assert g.value(edgeless, SKOS.definition) is None
@@ -177,6 +180,10 @@ def test_annotate_participant_agents_case_relative_definitions():
     before = len(g)
     stats2 = es.annotate_participant_agents(g, 58)
     assert len(g) == before and stats2["refreshed"] == 0 and stats2["defined"] == 0
+    g.set((consultant, SKOS.definition, Literal(d + " Derived from the committed case graph.")))
+    g.remove((cap, CORE.possessedBy, consultant))
+    assert es.annotate_participant_agents(g, 58)["refreshed"] == 1
+    assert str(g.value(consultant, SKOS.definition)) == "Participant in this case: performs Site Review."
 
 
 def test_organization_board_keeps_its_participant_role():

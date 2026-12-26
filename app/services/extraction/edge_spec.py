@@ -78,9 +78,9 @@ SKOS_NS = Namespace("http://www.w3.org/2004/02/skos/core#")
 # entity pages read skos:definition, and without it the deliberative body is
 # indistinguishable from a case participant.
 _BOARD_AGENT_DEFINITION = (
-    "The deliberative body whose analysis this case record captures. Its agency "
-    "is authorship of the deliberation (citing precedents, invoking principles), "
-    "not participation in the case events.")
+    "The NSPE Board of Ethical Review evaluates the conduct described in the opinion "
+    "under the NSPE Code of Ethics.")
+
 
 # Shared resolution regime for the multi-select Agent/category appliers (the value
 # already used identically by all six families).
@@ -321,12 +321,6 @@ def _ensure_board_agent(g: Graph, case_id: int) -> URIRef:
     g.add((board, RDF.type, CORE.Agent))
     _mark_deliberative_body(g, board)
     g.add((board, RDFS.label, Literal(BOARD_AGENT_LABEL)))
-    g.add((board, RDFS.comment, Literal(
-        "Case-scoped Agent individual materialized at commit for Board-pattern "
-        "invokedBy/citedByAgent actor literals. Not extracted from the case text; "
-        "excluded from the actor-resolution candidate pools, so it is never offered "
-        "to extraction prompts and never matches as a reliance actor "
-        "(used_by/availableTo).")))
     g.add((board, PROV.wasAttributedTo, Literal(
         f"Case {case_id} Edge Materialization (Board-pattern actor resolution)")))
     return board
@@ -340,15 +334,9 @@ def _strip_role_parenthetical(s: str) -> str:
 
 
 # --- Participant-agent case-relative definitions ----------------------------
-# Agent scaffolds are minted at commit from resolved actor literals and carry
-# no definition of their own, so entity pages and popovers would have nothing
-# case-relative to show. (An older PROCESS description in skos:definition,
-# _LEGACY_SCAFFOLD_DEFINITION -- pipeline metadata in a reader-facing slot -- is
-# recognized and replaced here.) The definition is DERIVED from the agent's own
-# committed edges, so it is deterministic, case-relative, and refreshable: a
-# definition ending with the derivation marker is regenerated on every
-# materialization; extracted or hand-written definitions are never touched.
-
+# Keep process details in PROV. Recognize the generated list by its heading
+# and controlled first verb so a source-based description survives a refresh.
+_FACET_HEADING = "Participant in this case: "
 _AGENT_FACETS = (
     # (predicate namespace+local, clause verb) -- subject-side labels collected.
     (CORE, "isPerformedBy", "performs"),
@@ -359,7 +347,6 @@ _AGENT_FACETS = (
     (CORE, "availableTo", "has access to"),
     (PROETH, "responsibleAgent", "is the responsible agent in"),
 )
-_DERIVED_MARKER = "Derived from the committed case graph."
 _LEGACY_SCAFFOLD_DEFINITION = (
     "Case party materialized at commit from resolved actor literals "
     "(obligatedParty, isPerformedBy, possessedBy and kin); not an extracted "
@@ -481,9 +468,11 @@ def annotate_participant_agents(g: Graph, case_id: int) -> dict:
     skos:definition built from its committed edges, plus the scaffold
     attribution when missing. Skips DeliberativeBody nodes (they carry the
     handcrafted deliberation definition) and never overwrites a definition
-    that is not marker-generated. Returns counters."""
+    outside the generated list format. Returns counters."""
     from rdflib.namespace import SKOS as _SKOS
     stats = {"defined": 0, "refreshed": 0, "attributed": 0, "skipped_no_edges": 0}
+    generated = tuple(_FACET_HEADING + verb + " " for _, _, verb in _AGENT_FACETS)
+    generated += (_FACET_HEADING + _PRESCRIBED_VERB + " ",)
     for agent in sorted(set(g.subjects(RDF.type, CORE.Agent))):
         if (agent, RDF.type, CASES.DeliberativeBody) in g:
             continue
@@ -494,7 +483,7 @@ def annotate_participant_agents(g: Graph, case_id: int) -> dict:
             stats["attributed"] += 1
         existing = g.value(agent, _SKOS.definition)
         replaceable = (existing is None
-                       or str(existing).endswith(_DERIVED_MARKER)
+                       or str(existing).startswith(generated)
                        or str(existing) == _LEGACY_SCAFFOLD_DEFINITION)
         if not replaceable:
             continue
@@ -505,8 +494,7 @@ def annotate_participant_agents(g: Graph, case_id: int) -> dict:
                 g.remove((agent, _SKOS.definition, existing))
             stats["skipped_no_edges"] += 1
             continue
-        definition = ("Participant in this case: " + "; ".join(clauses) + ". "
-                      + _DERIVED_MARKER)
+        definition = _FACET_HEADING + "; ".join(clauses) + "."
         if existing is not None:
             if str(existing) == definition:
                 continue

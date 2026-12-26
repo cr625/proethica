@@ -72,7 +72,7 @@ def test_performs_names_only_performed_actions():
     assert "performs Risk Notification and Risk Study Conduct;" in d
     assert "is prescribed to perform Refusal to Acquiesce and Withdrawal from Project" in d
     assert "Hypothetical Redesign" not in d
-    assert d.endswith(es._DERIVED_MARKER)
+    assert "Derived from the committed case graph" not in d
 
 
 def test_obligations_ordered_by_salience_not_alphabet():
