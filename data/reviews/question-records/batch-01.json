@@ -1,0 +1,695 @@
+{
+ "cases": {
+  "4": {
+   "source_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "case_graph_sha256": "55f399dc40383bb43c19fbe289fa037a697db748b49cf767b109a7b98f846b11",
+   "finding": "K had to describe both viable designs. The City’s choice then raised a different question about following its decision while addressing the risk to the neighborhood. The Board suggested exploring mitigation and directed K to continue.",
+   "questions": {
+    "98299": {
+     "question": "case-4#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      92705,
+      92706,
+      92713,
+      92714,
+      92709
+     ],
+     "actions": [
+      92775,
+      92776,
+      92777
+     ],
+     "events": [
+      92781,
+      92782
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "98300": {
+     "question": "case-4#Question_2",
+     "previous_pairs": 3,
+     "roles": [
+      92705,
+      92713,
+      92706,
+      92714,
+      92709
+     ],
+     "actions": [
+      92774,
+      92775,
+      92777,
+      92778,
+      92779
+     ],
+     "events": [
+      92782,
+      92783
+     ],
+     "pairs": [
+      [
+       92765,
+       92763
+      ]
+     ],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "5": {
+   "source_sha256": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+   "case_graph_sha256": "4720b3316036379361d1a8ced1731c1f868d4d9346e38ac3fe36ecbf98a6edbb",
+   "finding": "M questioned the outreach, DBA defended its arrangements and the report omitted limits on participation. The recommendation to confer with DBA precedes possible escalation to the City. Both steps seek an accurate account.",
+   "questions": {
+    "98397": {
+     "question": "case-5#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      95940,
+      95942,
+      95941,
+      95944
+     ],
+     "actions": [
+      96000,
+      96001,
+      96002,
+      96003,
+      96004
+     ],
+     "events": [
+      96009,
+      96010,
+      96011
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "98398": {
+     "question": "case-5#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      95940,
+      95941,
+      95942,
+      95944
+     ],
+     "actions": [
+      96000,
+      96001,
+      96002,
+      96003,
+      96004
+     ],
+     "events": [
+      96009,
+      96010,
+      96011
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "6": {
+   "source_sha256": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+   "case_graph_sha256": "e05c93a6e109afa0aaf49d155fd092861c6e7cb08b7d3da398ac8be48b498ce4",
+   "finding": "B alleged exclusion. A verified that X and three awards to Z complied. The two later awards and the City Engineer’s refusal required follow-up. The Board treated verification and correction as service to the City. It suggested possible contacts.",
+   "questions": {
+    "98499": {
+     "question": "case-6#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      93084,
+      93083,
+      93086,
+      93088,
+      93090
+     ],
+     "actions": [
+      93147
+     ],
+     "events": [
+      93153
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98500": {
+     "question": "case-6#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      93083,
+      93084,
+      93086,
+      93088,
+      93090
+     ],
+     "actions": [
+      93144,
+      93145,
+      93146,
+      93147,
+      93148
+     ],
+     "events": [
+      93152,
+      93153,
+      93154,
+      93155
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98501": {
+     "question": "case-6#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      93083,
+      93085,
+      93086,
+      93090
+     ],
+     "actions": [
+      93146,
+      93148,
+      93149,
+      93150
+     ],
+     "events": [
+      93152,
+      93154,
+      93156
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "7": {
+   "source_sha256": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "case_graph_sha256": "edbaa5832455c7893c94ba20adf67fa14aca9372668fdaf6b91460502f7cd9ba",
+   "finding": "W provided private information. Checking the draft did not supply consent or credit. The plans received only cursory review. The Board distinguished responsible charge, technical citations and disclosure of tool use under a contract.",
+   "questions": {
+    "98603": {
+     "question": "case-7#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      93271,
+      93294,
+      93273,
+      93274
+     ],
+     "actions": [
+      93373,
+      93374,
+      93375,
+      93376
+     ],
+     "events": [
+      93380,
+      93381,
+      93384
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98604": {
+     "question": "case-7#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      93272,
+      93294,
+      93295,
+      93273
+     ],
+     "actions": [
+      93373,
+      93377,
+      93378,
+      93379
+     ],
+     "events": [
+      93383,
+      93385
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "98605": {
+     "question": "case-7#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      93271,
+      93272,
+      93294,
+      93273
+     ],
+     "actions": [
+      93373,
+      93376,
+      93378
+     ],
+     "events": [
+      93381,
+      93383,
+      93384,
+      93385
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "8": {
+   "source_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "case_graph_sha256": "dd3b8d5093aa4f7c6dc57d56b55f6e70d309250defaad75c820723fd6f1192e0",
+   "finding": "X requested a pause before L assessed the risk. The later study and X’s refusal raised the conflict between client instructions and protection of the community’s water. The Board gave priority to safety.",
+   "questions": {
+    "98712": {
+     "question": "case-8#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      95581,
+      95582,
+      95583,
+      117769
+     ],
+     "actions": [
+      95656,
+      95657
+     ],
+     "events": [
+      95663,
+      95664
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98713": {
+     "question": "case-8#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      95581,
+      95582,
+      95583,
+      117769
+     ],
+     "actions": [
+      95658,
+      95659,
+      95660,
+      95661
+     ],
+     "events": [
+      95665,
+      95666,
+      95667,
+      95668
+     ],
+     "pairs": [
+      [
+       95623,
+       95646
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "9": {
+   "source_sha256": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "case_graph_sha256": "63a45500cd26815d8c162bfd6d8e2ee23416815cd15ab193362b9d0b069ac563",
+   "finding": "T and B evaluated the alternative after the accident. The deposition and lawsuit came later. A safer design in hindsight did not establish an error that T should acknowledge.",
+   "questions": {
+    "99564": {
+     "question": "case-9#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      96136,
+      96137,
+      96138,
+      96140
+     ],
+     "actions": [
+      96207,
+      96208,
+      96209,
+      96210
+     ],
+     "events": [
+      96214,
+      96215
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "10": {
+   "source_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "case_graph_sha256": "b0a6ab5967c6f2d621ee4d250c5101b869e644d5bbd049ee38b83bcb6112e9d9",
+   "finding": "D’s move to AE&R was permissible. Immediate involvement depended on the particular City assignment. Consent could address some conflicts. Confidentiality and procurement safeguards both limited the work.",
+   "questions": {
+    "98804": {
+     "question": "case-10#Question_1",
+     "previous_pairs": 3,
+     "roles": [
+      93899,
+      93900,
+      93901,
+      93925
+     ],
+     "actions": [
+      93978,
+      93979,
+      93980
+     ],
+     "events": [
+      93984
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98805": {
+     "question": "case-10#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      93899,
+      93900,
+      93923,
+      93925,
+      93902,
+      93901
+     ],
+     "actions": [
+      93978,
+      93979,
+      93980,
+      93981
+     ],
+     "events": [
+      93984,
+      93985
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "13": {
+   "source_sha256": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "case_graph_sha256": "71ba932ee02a96e2e83b0cb9b6d99aab163d67e055346fa9289a1bb63cb396ea",
+   "finding": "The firm accepted work that included the irrigation specification. The engagement was a state. Wasser invoked a study in objecting. Sustainability encouraged alternatives without imposing a duty to refuse. No client choice followed in the facts.",
+   "questions": {
+    "117340": {
+     "question": "case-13#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      117189,
+      117186,
+      117204,
+      117188
+     ],
+     "actions": [
+      117254,
+      117255
+     ],
+     "events": [
+      117260
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "117341": {
+     "question": "case-13#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      117187,
+      117186,
+      117189,
+      117204
+     ],
+     "actions": [
+      117254,
+      117256,
+      117257,
+      117258
+     ],
+     "events": [
+      117260,
+      117261
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "117342": {
+     "question": "case-13#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      117186,
+      117187,
+      117189,
+      117204,
+      117188
+     ],
+     "actions": [
+      117254,
+      117255,
+      117256,
+      117257,
+      117258
+     ],
+     "events": [
+      117260
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "14": {
+   "source_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+   "case_graph_sha256": "e4047d77d3b6901df93e4f3fc8cd051a29e50b4199d5b715e24d79a7d2afcab5",
+   "finding": "A omitted available methods and supplied no objective support for the recommendation. The Board considered the accompanying qualifications separately. Completeness and objectivity support the same advice.",
+   "questions": {
+    "117139": {
+     "question": "case-14#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      117011,
+      117012,
+      117013
+     ],
+     "actions": [
+      117069,
+      117071
+     ],
+     "events": [
+      117074,
+      117075
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "117140": {
+     "question": "case-14#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      117011,
+      117012,
+      117013
+     ],
+     "actions": [
+      117069,
+      117071,
+      117072,
+      117073
+     ],
+     "events": [
+      117074,
+      117075
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "117141": {
+     "question": "case-14#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      117011,
+      117012,
+      117013
+     ],
+     "actions": [
+      117069,
+      117070,
+      117072,
+      117073
+     ],
+     "events": [
+      117074,
+      117076
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "15": {
+   "source_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "case_graph_sha256": "30495406b5d7387f3e44095b30c75be5e6a40008088d2f720b08c7502862aa24",
+   "finding": "B needed assurance of notice for the second tower. A’s objection followed notice. The first tower’s defects strengthened the need for cooperation. The owner’s instruction did not create a duty of secrecy.",
+   "questions": {
+    "116967": {
+     "question": "case-15#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      116839,
+      116840,
+      116841
+     ],
+     "actions": [
+      116894,
+      116895,
+      116896,
+      116897
+     ],
+     "events": [
+      116899,
+      116900
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "116968": {
+     "question": "case-15#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      116839,
+      116840,
+      116841
+     ],
+     "actions": [
+      116894,
+      116896,
+      116897,
+      116898
+     ],
+     "events": [
+      116899,
+      116900
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
