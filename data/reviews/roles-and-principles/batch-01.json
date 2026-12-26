@@ -1,0 +1,443 @@
+{
+ "cases": {
+  "118": {
+   "finding": "The Board found both A’s proposal and the request by B and C for a public hearing ethical.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 6,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found both A’s proposal and the request by B and C for a public hearing ethical.",
+    "Agent_Firm_B": "Firm B proposed $120,000. Its engineer principals joined those of C in protesting the proposed award to A and requesting a hearing.",
+    "Agent_Firm_C": "Firm C proposed $200,000. Its engineer principals joined those of B in protesting the proposed award to A and requesting a hearing."
+   },
+   "review": "The firms submitted the proposals. The opinion attributes the protest to their engineer principals acting for the firms. The record names no individual protester or number of principals. The joint role belongs to B and C.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "ca601f5cba6df723cba691c0f9eefd269a5e12e4fa1555ce8492ad26ea8ac50f",
+   "effects": {
+    "full": [
+     99,
+     233
+    ],
+    "board": [
+     88,
+     167
+    ]
+   },
+   "version": 24,
+   "sha256": "ae96512c108f02e71cf8f596467f015f8631a9e66c2290052658b7398a4aa3ae"
+  },
+  "172": {
+   "finding": "The Board commended A for reporting the adverse findings and held that A should have declined the defense assignment in the same case.",
+   "edges": [],
+   "removed_edges": [
+    [
+     "Adverse_Finding_Disclosure",
+     "guidedByPrinciple",
+     "Objectivity_in_Expert_Reports"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Adverse_Finding_Disclosure_guidedByPrinciple_Objectivity_in_Expert_Reports"
+   ],
+   "evidence": {},
+   "fields": {
+    "104414": [
+     "proeth:guidedByPrinciple",
+     [
+      "Objectivity in Expert Reports",
+      "Objectivity in Forensic Report"
+     ],
+     [
+      "Objectivity in Forensic Report"
+     ]
+    ],
+    "104484": [
+     "guided_by_principles",
+     [
+      "Objectivity in Expert Reports",
+      "Objectivity in Forensic Report"
+     ],
+     [
+      "http://proethica.org/ontology/case/172#Objectivity_in_Forensic_Report"
+     ]
+    ],
+    "104377": [
+     "definition",
+     "The Board commended A for following the results of the analysis even though they went against the plaintiff’s interests.",
+     "A’s analysis pointed to fault on the plaintiff’s part. A could not give Attorney Z the favorable report Z had requested."
+    ],
+    "104398": [
+     "definition",
+     "The Board commended A for following the results of the analysis even though they went against the plaintiff’s interests.",
+     "The Board explained that a paid expert owes the same duty of objectivity even when the findings undermine the client’s position."
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 2,
+    "derivedFromPrinciple": 5,
+    "guidedByPrinciple": 2,
+    "appliesTo": 0
+   },
+   "agents": 3,
+   "revised": {
+    "http://proethica.org/ontology/case/172#Objectivity_in_Forensic_Report": "A’s analysis pointed to fault on the plaintiff’s part. A could not give Attorney Z the favorable report Z had requested.",
+    "http://proethica.org/ontology/case/172#Objectivity_in_Expert_Reports": "The Board explained that a paid expert owes the same duty of objectivity even when the findings undermine the client’s position."
+   },
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board commended A for reporting the adverse findings and held that A should have declined the defense assignment in the same case."
+   },
+   "review": "Z retained A for the plaintiff. X later approached A for the defendant in the same suit. The first report illustrates fidelity to the findings. The Board addresses the independent duty of a paid expert. The two perspectives support the role and duty. Only A’s application explains the action.",
+   "checks": [
+    [
+     "Engineer_A_Objectivity_Duty",
+     "derivedFromPrinciple",
+     [
+      "Objectivity_in_Expert_Reports",
+      "Objectivity_in_Forensic_Report"
+     ]
+    ],
+    [
+     "Engineer_A_Forensic_Expert_Witness_Engineer",
+     "adheresToPrinciple",
+     [
+      "Objectivity_in_Expert_Reports",
+      "Objectivity_in_Forensic_Report"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+   "effects": {
+    "full": [
+     83,
+     183
+    ],
+    "board": [
+     72,
+     130
+    ]
+   },
+   "version": 22,
+   "sha256": "b282e8d0af40885806a1bbc30db7616676f2293f25b76350730ebfb3e1c6212f"
+  },
+  "179": {
+   "finding": "The Board found no conflict in A’s successive engagements because the three matters were unrelated.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found no conflict in A’s successive engagements because the three matters were unrelated."
+   },
+   "review": "X retained A in the intervening product liability suit. The opinion does not identify the attorney who later cross-examined A in the patent matter as X.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+   "effects": {
+    "full": [
+     71,
+     136
+    ],
+    "board": [
+     60,
+     95
+    ]
+   },
+   "version": 19,
+   "sha256": "bd1a900488838317ac6134f61206dda11ac8d8acc16e05c851e6f7a8174fed31"
+  },
+  "4": {
+   "finding": "The Board advised K to present both viable options and honor the City’s informed choice.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Community_and_Environmental_Organizations": "These groups favored green infrastructure for its long-term environmental and social benefits.",
+    "Agent_Stakeholder_Commentors": "Some participants in the stakeholder meetings favored the floodwall because it would cost less initially and take less time to build.",
+    "Agent_Underserved_Community": "A nearby community faced a disproportionate risk from floodwaters the wall could divert.",
+    "Agent_NSPE_Board": "The Board advised K to present both viable options and honor the City’s informed choice."
+   },
+   "review": "K preferred green infrastructure and the Code encourages sustainability. The Code leaves the informed choice with the City.",
+   "checks": [
+    [
+     "Engineer_K_Design_Engineer",
+     "adheresToPrinciple",
+     [
+      "Sustainability_in_Flood_Control_Design",
+      "Sustainable_Development_Adherence_Encouragement"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "effects": {
+    "full": [
+     118,
+     310
+    ],
+    "board": [
+     107,
+     227
+    ]
+   },
+   "version": 42,
+   "sha256": "a6e8ba1843abd69a67bb1202d5df1fbce0dc00dcbcec77892ccffbd4c83be992"
+  },
+  "5": {
+   "finding": "The Board considered M’s response to the outreach report and the responsibility of DBA’s licensed engineers.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 8,
+   "revised": {},
+   "descriptions": {
+    "Agent_Community_P": "The planned highway upgrade would pass through P. The City required public meetings to hear from the people the project would affect.",
+    "Agent_Community_Q": "DBA held the meetings in Q, which lay along an alternative route for the highway.",
+    "Agent_Engineer_Ms_Firm": "M’s firm engaged DBA to help gather public input on the highway project.",
+    "Agent_State_Engineering_Licensure_Board": "The Board advised M to consider whether M had a duty to report the matter to the licensing board.",
+    "Agent_Board_of_Ethical_Review": "The Board considered M’s response to the outreach report and the responsibility of DBA’s licensed engineers."
+   },
+   "review": "The Board considered M’s response to the outreach report and the responsibility of DBA’s licensed engineers.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+   "effects": {
+    "full": [
+     125,
+     298
+    ],
+    "board": [
+     114,
+     215
+    ]
+   },
+   "version": 36,
+   "sha256": "6552d970d0fe6e0129f8ff2d68ea25c84960b7715cd5f06bb7cc99def5f2aa6b"
+  },
+  "6": {
+   "finding": "The Board distinguished City D’s contract with X from the two recent awards to Z and called for further action by A.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 11,
+   "revised": {},
+   "descriptions": {
+    "Agent_City_Attorney": "The Board identified the City Attorney as a possible source of advice and a place for B to raise concerns.",
+    "Agent_City_D": "City D employed A and awarded traffic work to X and civil engineering work to Z.",
+    "Agent_City_Ds_Engineer": "The City Engineer told A that the arrangement with Z would continue after A raised concerns about two awards.",
+    "Agent_City_Manager": "The Board suggested consulting the City Manager about the awards.",
+    "Agent_Engineer_B": "B owned a local civil engineering firm. B told A that the City’s contracting practices excluded other qualified firms.",
+    "Agent_Firm_X": "The City selected X through a request for qualifications to maintain its traffic model and review traffic studies.",
+    "Agent_Firm_Z": "Z received five civil engineering contracts. A identified problems with the selection procedure for the last two.",
+    "Agent_Firm_Z_Engineers": "The Board held the engineers employed by Z responsible for complying with the procurement requirements.",
+    "Agent_Private_Developers": "The developers submitted traffic studies for X to review on behalf of the City.",
+    "Agent_State_Licensure_Board": "The Board advised A, B and the City Engineer to consider their reporting obligations to the state licensing authority.",
+    "Agent_NSPE_Board": "The Board distinguished City D’s contract with X from the two recent awards to Z and called for further action by A."
+   },
+   "review": "The Board distinguished City D’s contract with X from the two recent awards to Z and called for further action by A.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+   "effects": {
+    "full": [
+     139,
+     336
+    ],
+    "board": [
+     128,
+     243
+    ]
+   },
+   "version": 44,
+   "sha256": "a19e100d9a3574c565d8bf529b89e5b3d093ca9cf8373b3c3b6232ee7d0ffd19"
+  },
+  "7": {
+   "finding": "The Board distinguished A’s thorough review of the report from the cursory review of the design and identified separate privacy and citation problems.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Client_W": "W retained A for an environmental report and engineering design work at the same site.",
+    "Agent_Engineer_B": "B had supervised A and reviewed report drafts. B retired before this assignment.",
+    "Agent_NSPE_Board": "The Board distinguished A’s thorough review of the report from the cursory review of the design and identified separate privacy and citation problems."
+   },
+   "review": "The two reviews support different findings about responsible charge. The report raised separate questions of misrepresentation, originality and attribution. Identifying a draft and disclosing substantial AI use are distinct.",
+   "checks": [
+    [
+     "Engineer_A_Responsible_Charge_Engineer",
+     "adheresToPrinciple",
+     [
+      "Responsible_Charge_in_Sealing",
+      "Responsible_Charge_over_AI-Assisted_Design"
+     ]
+    ],
+    [
+     "Engineer_A_Environmental_Engineer",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_AI-Assisted_Report_Writing",
+      "Intellectual_Honesty_in_AI_Text"
+     ]
+    ],
+    [
+     "Engineer_A_Environmental_Engineer",
+     "adheresToPrinciple",
+     [
+      "Transparency_About_Draft_and_AI_Use",
+      "Transparency_of_AI_Contribution"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "effects": {
+    "full": [
+     135,
+     372
+    ],
+    "board": [
+     124,
+     271
+    ]
+   },
+   "version": 40,
+   "sha256": "efc433c72b160429c88c273d2abdac000fae6056d5b31545840e7a24555a4b4b"
+  },
+  "8": {
+   "finding": "The Board distinguished the initial uncertainty about runoff from L’s knowledge of the risk after further study.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_Client_X": "X retained L to design a stormwater system. X stopped the work and later declined to pay for the safeguards L recommended.",
+    "Agent_Board_of_Ethical_Review": "The Board distinguished the initial uncertainty about runoff from L’s knowledge of the risk after further study."
+   },
+   "review": "The Board distinguished the initial uncertainty about runoff from L’s knowledge of the risk after further study.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "effects": {
+    "full": [
+     122,
+     310
+    ],
+    "board": [
+     111,
+     228
+    ]
+   },
+   "version": 45,
+   "sha256": "39719e87eb82b6e43307f18a540192c3132366fbb54e337fda2328b6b15586d4"
+  },
+  "9": {
+   "finding": "The Board found no design error for T to acknowledge and advised T to answer deposition questions candidly.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_Construction_Worker": "A worker suffered a serious and permanent injury during construction in the space where access to the connections was limited.",
+    "Agent_Contractor": "The contractor raised no questions about the safety of the connection work or possible alternatives.",
+    "Agent_Engineer_B": "B, the chief structural engineer at XYZ, discussed the accident with T. Both concluded that the design did not warrant an admission of error.",
+    "Agent_Engineer_T": "T directed the structural design. After the injury, T recognized that a different design could have reduced the risk to workers.",
+    "Agent_XYZ_Attorneys": "The attorneys met with T to prepare for a deposition in the lawsuit arising from the construction claim.",
+    "Agent_XYZ_Consulting_Engineers": "XYZ employed T and its chief structural engineer, B.",
+    "Agent_XYZ_Insurance_Company": "Attorneys representing XYZ’s insurer took part in preparing T for the deposition.",
+    "Agent_Board_of_Ethical_Review": "The Board found no design error for T to acknowledge and advised T to answer deposition questions candidly."
+   },
+   "review": "The Board found no design error for T to acknowledge and advised T to answer deposition questions candidly.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "effects": {
+    "full": [
+     125,
+     327
+    ],
+    "board": [
+     114,
+     240
+    ]
+   },
+   "version": 39,
+   "sha256": "89ad43e9c555f17fd3e0dc0a841d4f185d6863aa6e373edd72b7f4b378597194"
+  },
+  "10": {
+   "finding": "The Board approved D’s change of employment and explained why participation in City projects depends on the assignment.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Firm_AER": "AE&R hired D as an associate after completing City projects during D’s tenure as City Engineer. The firm intended to pursue further City work.",
+    "Agent_Firm_AER_Principals": "The Board found no indication that the principals offered D employment to influence the award of City contracts.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board approved D’s change of employment and explained why participation in City projects depends on the assignment."
+   },
+   "review": "The Board approved D’s change of employment and explained why participation in City projects depends on the assignment.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "effects": {
+    "full": [
+     108,
+     218
+    ],
+    "board": [
+     97,
+     142
+    ]
+   },
+   "version": 42,
+   "sha256": "e547a092a9810c578c2eada677b8e3f0abb571c0c20968a7ef64957867517774"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 80,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "118",
+   "172",
+   "179",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10"
+  ]
+ }
+}
