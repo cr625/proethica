@@ -1,0 +1,727 @@
+{
+  "batch": 7,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 124,
+      "ber": "65-9",
+      "source": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+      "finding": "The opinion prints 63-9. The quoted discussion also appears in 63-6. Kept the number as printed without inferring a destination.",
+      "citations": [
+        {
+          "id": 100506,
+          "resource": 118329,
+          "number": "63-9",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            21
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "5dc95e33fb7c716f8f89a5883e419ca7ce0589a566d8b0ea61991e3a8ee68070",
+          "passages": "21a-d",
+          "citationContext": "The Board cites Case 63-9 on differences of professional judgment and applies that reasoning to disputed cost estimates. The quoted passage also appears in Case 63-6. The reference to 63-9 remains unverified."
+        }
+      ],
+      "related": [],
+      "ontology": "abf9b362084c6e0950efaea4ce3dc3667e8597954a312c49a5daedb322371d3d",
+      "verified": {
+        "case": 124,
+        "cards": 1,
+        "excerpts": 1,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            68,
+            139
+          ],
+          "full": [
+            78,
+            190
+          ]
+        }
+      }
+    },
+    {
+      "case": 126,
+      "ber": "93-3",
+      "source": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+      "finding": "The Board adopted the rationale for notice but gave the client’s instructions priority. It split on whether to proceed with the review.",
+      "citations": [
+        {
+          "id": 106514,
+          "resource": 106441,
+          "number": "79-7",
+          "link": 169,
+          "treatment": "supporting",
+          "lines": [
+            55,
+            63
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "92a98f9c641954a8fe92b28fd2e590b91459dca0b98259c7dad424d44e9cfa0f",
+          "passages": "55a 55c-d 63a-c",
+          "principleEstablished": "Notice lets the original engineer explain technical decisions. Here the Board found disclosure contrary to the client’s instructions unethical and split on whether B should proceed with the review."
+        }
+      ],
+      "related": [],
+      "ontology": "2b432b6e39a6d719b56ccb7b10fbbdb193b49b281c05e198dd1e5792b0894f1e",
+      "verified": {
+        "case": 126,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            71,
+            155
+          ],
+          "full": [
+            82,
+            206
+          ]
+        }
+      }
+    },
+    {
+      "case": 127,
+      "ber": "01-1",
+      "source": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+      "finding": "The Board distinguished specialized knowledge and client initiative. It allowed the job offer and condemned A’s representations to X’s clients.",
+      "citations": [
+        {
+          "id": 109390,
+          "resource": 118332,
+          "number": "86-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            47,
+            49
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b4013829dc4eb6c0c19c9310598a9c64e5fcbf59f2cf35c7f9ac18ee02eddd47",
+          "passages": "47a 47e-f 49a-b",
+          "principleEstablished": "The Board used 86-5 to balance client choice, employee interests and the former firm’s goodwill."
+        },
+        {
+          "id": 109391,
+          "resource": 118333,
+          "number": "77-11",
+          "link": 168,
+          "treatment": "distinguishing",
+          "lines": [
+            51,
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "fa6bf1ac4314011bb6c5b9d8ccbe51caeb97c01d138d40fbe0e3f471652da93e",
+          "passages": "51a-b 53d"
+        },
+        {
+          "id": 109392,
+          "resource": 118330,
+          "number": "79-10",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            49,
+            51
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "cb6ce80c87f89f4ca5cba8fdcb42c993920b34d865e1a703ddbcfe43fe5006c0",
+          "passages": "49b 51c-d",
+          "citationContext": "In discussing 86-5 the Board recounted Case 79-10. An engineer could offer to finish projects at his own risk and responsibility as his employer wound down, without the principal’s concurrence."
+        },
+        {
+          "id": 109393,
+          "resource": 118331,
+          "number": "97-2",
+          "link": 178,
+          "treatment": "distinguishing",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a27e2cae35d71d2d75a35cc6501768b1bd752eb2c8777b65d6fd2c0930d74ac8",
+          "passages": "57i-j"
+        }
+      ],
+      "related": [],
+      "ontology": "125b804da8fb8cecf4c61151f7d162966defe2d6f45b08532a236a191125078c",
+      "verified": {
+        "case": 127,
+        "cards": 4,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            73,
+            134
+          ],
+          "full": [
+            84,
+            186
+          ]
+        }
+      }
+    },
+    {
+      "case": 128,
+      "ber": "04-11",
+      "source": "ce0661ebf6a38c3580d0b67fbc831896c70c39a6a6962d93e8ec8b9e499ac85f",
+      "finding": "All three citations provide historical background. The Board evaluated the four situations using truthfulness and compliance with registration requirements.",
+      "citations": [
+        {
+          "id": 110509,
+          "resource": 118336,
+          "number": "79-6",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            55
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1445b430e908bba7c0f99c86801644021c30d2f9696c431b5655710d4091d2c9",
+          "passages": "55a-c",
+          "principleEstablished": "The Board separately assessed whether the conduct was truthful and complied with registration rules."
+        },
+        {
+          "id": 110510,
+          "resource": 118334,
+          "number": "82-1",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            55
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "d131b76029fa978403096e964e4259c8d6b4a7508662d9edee6e69c566d5e240",
+          "passages": "55a-c"
+        },
+        {
+          "id": 110511,
+          "resource": 118335,
+          "number": "84-2",
+          "link": null,
+          "treatment": null,
+          "lines": [
+            55
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "2719c7f5a8800be71d2003335ff5f6f1d228c82508d673bca8dba3745e78459f",
+          "passages": "55a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "052a5ec473789ba407c39cb7de481b3da94d85c4c48795a8cca64f60c92b060e",
+      "verified": {
+        "case": 128,
+        "cards": 3,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            85,
+            144
+          ],
+          "full": [
+            96,
+            207
+          ]
+        }
+      }
+    },
+    {
+      "case": 129,
+      "ber": "19-3",
+      "source": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+      "finding": "The Board distinguished each public and private conflict from voluntary committee service. The chair still owed disclosures and had to observe limits on contact.",
+      "citations": [
+        {
+          "id": 114877,
+          "resource": null,
+          "number": "67-1",
+          "link": 143,
+          "treatment": "distinguishing",
+          "lines": [
+            43,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8508369d5b0918dd1ffa341e76fc02aee4593e91a58b16f17a7d32b43e983145",
+          "passages": "43b-f 67a-b"
+        },
+        {
+          "id": 114878,
+          "resource": null,
+          "number": "02-8",
+          "link": 144,
+          "treatment": "distinguishing",
+          "lines": [
+            45,
+            47,
+            49,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "d61d149e351bb439683aa67f5fe8bbadc07c986e9b7cc59ded63bc9f7c248950",
+          "passages": "45a 47b-c 49a 67a-c"
+        },
+        {
+          "id": 114879,
+          "resource": null,
+          "number": "07-12",
+          "link": 145,
+          "treatment": "distinguishing",
+          "lines": [
+            51,
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e75fc583b592afcc8de32dc0abd7723a13993d7d2a288b28d4d7ec01a5c0b70f",
+          "passages": "51a-c 51g-h 65b 67a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "4b4622eef71ce3033430c471e31478bdb61c35e2211b8c3d64fa803c8f854c4d",
+      "verified": {
+        "case": 129,
+        "cards": 3,
+        "excerpts": 10,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            66,
+            131
+          ],
+          "full": [
+            77,
+            177
+          ]
+        }
+      }
+    },
+    {
+      "case": 131,
+      "ber": "92-2",
+      "source": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+      "finding": "Case 83-1 allowed conditional use before departure and barred use after termination. Case 90-4 supplied the correction duty applied here.",
+      "citations": [
+        {
+          "id": 105974,
+          "resource": 105900,
+          "number": "83-1",
+          "link": 171,
+          "treatment": "distinguishing",
+          "lines": [
+            59,
+            69
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "39f133cbb9967ca61ed1bd9e4965f61e66a8b420cbd8c1fddbb533e5c61a73d4",
+          "passages": "59d 59i-j 69b",
+          "citationContext": "The Board contrasts the apparent oversight here with the deliberate promotion of a former key employee in 83-1. In that decision, the principal could still use the brochure before termination if he disclosed the pending departure during negotiations.",
+          "principleEstablished": "After the employee left, the principal had to stop distributing the brochure listing him as a key employee."
+        },
+        {
+          "id": 105975,
+          "resource": 105901,
+          "number": "90-4",
+          "link": 174,
+          "treatment": "supporting",
+          "lines": [
+            61,
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "b7b51ebccbf1847e0b11369a9275e88cfe2801d2b7ed6fc6830f049d312272cc",
+          "passages": "61a-c 65a-b 67a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "ae986c6f85e020a1f84aca7d6c1f6194a5f85076767daed1941b74f00ae9bdcb",
+      "verified": {
+        "case": 131,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            64,
+            122
+          ],
+          "full": [
+            75,
+            169
+          ]
+        }
+      }
+    },
+    {
+      "case": 132,
+      "ber": "19-10",
+      "source": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+      "finding": "Three opinions occur inside the bridge discussion. The Board compared the barn and the bridge, then required written follow-up after an unanswered call here.",
+      "citations": [
+        {
+          "id": 115072,
+          "resource": 114977,
+          "number": "00-5",
+          "link": 137,
+          "treatment": "distinguishing",
+          "lines": [
+            51,
+            55,
+            61
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b6cca990f6bc7e06330e470615c24d8ef0e690100a54090d2f14c2586d514a97",
+          "passages": "51a 55a-b 61a-c"
+        },
+        {
+          "id": 115073,
+          "resource": 118343,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "b02ae80521853d1e8fc6c8ce9352bbc093f6f67066554a77d9d5630c199a8451",
+          "passages": "57a-b"
+        },
+        {
+          "id": 115074,
+          "resource": 118341,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "supporting",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "4ab286c6d3d61ea9d1ad2d84e634cba10f0da556490f7e841e5732f100f6bb74",
+          "passages": "57a-b"
+        },
+        {
+          "id": 115075,
+          "resource": 118342,
+          "number": "92-6",
+          "link": 149,
+          "treatment": "supporting",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "213446399f17d2b6e31cbb35d9b66f3d1c6b0b30e50ae01c7532fa6b79646602",
+          "passages": "57a-b"
+        },
+        {
+          "id": 115076,
+          "resource": 114978,
+          "number": "07-10",
+          "link": 133,
+          "treatment": "analogizing",
+          "lines": [
+            59,
+            63
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "9802d04be1a40b712effce909ce20b3ba8881fd4eaf024607617c0b7f14f6b14",
+          "passages": "59a 59e-g 63d-e",
+          "principleEstablished": "As in the barn case, the danger appeared less immediate than a possible bridge collapse. The unanswered call here required further written contact with appropriate officials."
+        }
+      ],
+      "related": [],
+      "ontology": "7e1183f6cdde1e6bc20a4e2ccb47a2b444f11ff84e297a1431f16d36c5105c10",
+      "verified": {
+        "case": 132,
+        "cards": 5,
+        "excerpts": 9,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            81,
+            137
+          ],
+          "full": [
+            92,
+            198
+          ]
+        }
+      }
+    },
+    {
+      "case": 133,
+      "ber": "07-10",
+      "source": "91aabd22c7ed25a87af9ab8841fe18745a110eb5471aabd70371749695f8e554",
+      "finding": "The bridge opinion cites the three other cases. The barn warranted proportionate follow-up, including written notice to the owner.",
+      "citations": [
+        {
+          "id": 111186,
+          "resource": 111101,
+          "number": "00-5",
+          "link": 137,
+          "treatment": "distinguishing",
+          "lines": [
+            21,
+            23
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "381ca8cf7d5d0c3cfbfffeb1a2d114b7905aff5fffb089a3ddfd2a4ae2041325",
+          "passages": "21t-y 23a-e"
+        },
+        {
+          "id": 111187,
+          "resource": 118344,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            21
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ba6ebcbdcef149670bf09558aca93907ca46c4d115e897ed9d13e3864c9b3c8c",
+          "passages": "21{"
+        },
+        {
+          "id": 111188,
+          "resource": 118345,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "supporting",
+          "lines": [
+            21
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "28d384575fb0a9e4bd40dd337fb671ec4bbe6117621880777a6ad6a81ad51525",
+          "passages": "21{"
+        },
+        {
+          "id": 111189,
+          "resource": 118346,
+          "number": "92-6",
+          "link": 149,
+          "treatment": "supporting",
+          "lines": [
+            21
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "5ba7a1bce0457a1204b47c9850c3f86e8626b27cea092496b76a54a7bd5ecb07",
+          "passages": "21{"
+        }
+      ],
+      "related": [],
+      "ontology": "987491619d526d6f888326c057c900f9ed238b815e9bd1c58390bacda3a6633c",
+      "verified": {
+        "case": 133,
+        "cards": 4,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            73,
+            130
+          ],
+          "full": [
+            84,
+            182
+          ]
+        }
+      }
+    },
+    {
+      "case": 134,
+      "ber": "05-5",
+      "source": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+      "finding": "The Board distinguished permissible emphasis from misleading implications. It condemned deception in a different setting, a negotiation.",
+      "citations": [
+        {
+          "id": 110828,
+          "resource": 110770,
+          "number": "72-11",
+          "link": 166,
+          "treatment": "distinguishing",
+          "lines": [
+            65,
+            69
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "3d2ce825d92bd3236334b38bae8067f56a2ad08fca8d7895287cc55cc46af57d",
+          "passages": "65b 65i-k 69a-c"
+        },
+        {
+          "id": 110829,
+          "resource": 110771,
+          "number": "86-6",
+          "link": 135,
+          "treatment": "supporting",
+          "lines": [
+            67,
+            69
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "f001c52f1bef3f312103056d19188df2b9b059adf0f57849f037ebe24cef425a",
+          "passages": "67a 67e-g 69a-c",
+          "principleEstablished": "The earlier Board rejected an implication of sole credit for a team’s work. Here the Board identified a misleading implication in a business negotiation."
+        }
+      ],
+      "related": [],
+      "ontology": "c5e741f81c8b9366e94899b17b7b2e7955001286e24227dab5b0a368f3b93cef",
+      "verified": {
+        "case": 134,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            56,
+            88
+          ],
+          "full": [
+            67,
+            129
+          ]
+        }
+      }
+    },
+    {
+      "case": 135,
+      "ber": "86-6",
+      "source": "addc7c09f0fcbdc802d00020842aedb839241e1d2aaebb6a0bdc707672644250",
+      "finding": "The Board considered changes to the Code and an intentional implication of sole credit. It expressly qualified its discussion of unintentional inaccuracies.",
+      "citations": [
+        {
+          "id": 104931,
+          "resource": 118347,
+          "number": "72-11",
+          "link": 166,
+          "treatment": "distinguishing",
+          "lines": [
+            31,
+            33,
+            39
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "c8b097ccce5b8a8970349760215109e28ec77b90d7d1321a7eb60cd807ee0d61",
+          "passages": "31a 33a-c 39d-e"
+        },
+        {
+          "id": 104932,
+          "resource": 118348,
+          "number": "79-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            35,
+            37,
+            39
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "45ee85c58a9ec99ab4c52681fab75950dba493a3695051770010d54332ca3b0d",
+          "passages": "35a-d 37a-b 39e-g"
+        }
+      ],
+      "related": [],
+      "ontology": "06bc7a22e252b586512d66fd67b609abce64966c0de6642128c1844893538df2",
+      "verified": {
+        "case": 135,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            50,
+            85
+          ],
+          "full": [
+            61,
+            120
+          ]
+        }
+      }
+    }
+  ]
+}
