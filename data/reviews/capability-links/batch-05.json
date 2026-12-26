@@ -1,0 +1,195 @@
+{
+ "cases": {
+  "174": {
+   "opinion_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+   "finding": "The Board distinguished Firm Y’s responsibility to keep its materials current from Z’s distribution of the brochure. Both could correct misleading personnel information. The Board found no violation by Z on these facts.",
+   "reviewed": 3,
+   "capabilities": {
+    "105448": {
+     "label": "Firm Y Promotional Material Correction",
+     "previous": [
+      "Promotional Material Correction Obligation"
+     ],
+     "prior_links": [
+      105443
+     ],
+     "duties": [
+      105443
+     ]
+    },
+    "105449": {
+     "label": "Engineer Z Material Correction",
+     "previous": [
+      "Promotional Material Correction Obligation",
+      "Personnel Listing Accuracy Obligation"
+     ],
+     "prior_links": [
+      105434,
+      105444
+     ],
+     "duties": [
+      105434,
+      105444
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "105448",
+      105443
+     ],
+     [
+      "105449",
+      105434
+     ],
+     [
+      "105449",
+      105444
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 17,
+   "sha256": "15c71547abbb02ab0b0121ee46b05e7f0df7c8b53807654190d860f623a503f7"
+  },
+  "176": {
+   "opinion_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+   "finding": "The contract made A the initial interpreter and judge of the concrete work. A needed to review the approved changes and judge compliance impartially. The Board expressly found that this impartiality fulfilled A’s duty of loyalty to the Owner.",
+   "reviewed": 4,
+   "capabilities": {
+    "106632": {
+     "label": "Engineer A Objectivity Maintenance",
+     "previous": [
+      "Objectivity Obligation"
+     ],
+     "prior_links": [
+      106639
+     ],
+     "duties": [
+      106622,
+      106639,
+      106640
+     ]
+    },
+    "106633": {
+     "label": "Engineer A Work Acceptability Judgment",
+     "previous": [
+      "Contract Interpretation Obligation"
+     ],
+     "prior_links": [
+      106624
+     ],
+     "duties": [
+      106622,
+      106624
+     ]
+    },
+    "106634": {
+     "label": "Engineer A Contract Interpretation",
+     "previous": [
+      "Contract Interpretation Obligation"
+     ],
+     "prior_links": [
+      106624
+     ],
+     "duties": [
+      106622,
+      106624
+     ]
+    },
+    "106635": {
+     "label": "Engineer A Dispute Review Diligence",
+     "previous": [
+      "Objectivity Obligation"
+     ],
+     "prior_links": [
+      106639
+     ],
+     "duties": [
+      106639
+     ]
+    }
+   },
+   "added": [
+    [
+     "106622",
+     "106632"
+    ],
+    [
+     "106640",
+     "106632"
+    ],
+    [
+     "106622",
+     "106633"
+    ],
+    [
+     "106622",
+     "106634"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 22,
+   "sha256": "d54daea851d868c2814a544cb39b280a6660f38a25aef137ec20da03eedc8f40"
+  },
+  "179": {
+   "opinion_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+   "finding": "The Board emphasized independent technical judgment and left refusal of unrelated work to the engineer. It found no conflict. Neither point establishes a special prerequisite for notifying a client of a conflict or a duty to decline work for the other side.",
+   "reviewed": 2,
+   "capabilities": {
+    "108462": {
+     "label": "Engineer A Independent Judgment",
+     "previous": [
+      "Independent Judgment Obligation"
+     ],
+     "prior_links": [],
+     "duties": []
+    },
+    "108463": {
+     "label": "Engineer A Professional Judgment",
+     "previous": [
+      "Independent Judgment Obligation"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 18,
+   "sha256": "b56da5a2d6ecf674fea49a8e1ef67cebcb2a8ba1d9db1d50aebf7b7f7de0bfa1"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 15,
+  "tabs": 24,
+  "graphs": 6,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "176"
+  ]
+ }
+}
