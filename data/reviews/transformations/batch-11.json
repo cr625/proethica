@@ -1,0 +1,155 @@
+{
+ "134": {
+  "source_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+  "quoted_text": "definitely not interested",
+  "ontology_sha256": "040686768ce57760694082916adb091a7517d50b5fc342e5c882bafe28bd1140",
+  "entities": {
+   "Engineer_A_Negotiation_Truthfulness_Duty": "Engineer A Negotiation Truthfulness Duty",
+   "Engineer_A_Engineer_C_Disclosure_Duty": "Engineer A Engineer C Disclosure Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "C had already decided against the purchase when A invoked her earlier interest. A had the relevant information when speaking to B.",
+  "applied": false,
+  "prompt": 10366
+ },
+ "136": {
+  "source_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+  "quoted_text": "directly to the tenants and public authorities",
+  "ontology_sha256": "af1bfa91eb51e947f1da35bd9191a8a2f90a68e9bbeae23444781ff78ac0c096",
+  "entities": {
+   "Engineer_A_Tenant_Safety_Duty": "Engineer A Tenant Safety Duty",
+   "Engineer_A_Imminent_Danger_Notification_Duty": "Engineer A Imminent Danger Notification Duty",
+   "Engineer_A_Safety_Disclosure_Override_Duty": "Engineer A Safety Disclosure Override Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A should have warned the tenants and authorities. Communicating information would fulfill A’s own duty to warn.",
+  "applied": false,
+  "prompt": 9605
+ },
+ "139": {
+  "source_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+  "quoted_text": "do not pose an imminent danger",
+  "ontology_sha256": "221bb16b9eb02df9bad56463fe73f9895d65c4178657b09805a25064adbb54b8",
+  "entities": {
+   "Engineer_A_Paramount_Public_Safety_Duty": "Engineer A Paramount Public Safety Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The Board limits how far A should report on the stated assumption. It names no successor to A’s safety duty and reports no completed notice.",
+  "applied": false,
+  "prompt": 10539
+ },
+ "142": {
+  "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+  "quoted_text": "good faith belief",
+  "ontology_sha256": "cd0f241903be095680291cf9a9254bf28ffd6c32f9c2a10164bdec7764213d05",
+  "entities": {
+   "Engineer_A_Agency_Reporting_Duty": "Engineer A Agency Reporting Duty",
+   "Engineer_A_Hearing_Competence_Duty": "Engineer A Hearing Competence Duty",
+   "Engineer_A_Hearing_Objectivity_Duty": "Engineer A Hearing Objectivity Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "The hearing provides a later opportunity to testify. The Board ties reporting to a good faith safety concern. The opinion does not establish that resignation suspended A’s duties.",
+  "applied": false,
+  "prompt": 10833
+ },
+ "143": {
+  "source_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+  "quoted_text": "voted to approve these plans",
+  "ontology_sha256": "ebb69baad6830b3ae1060b8dfea21652dc26bc41a52e37c33384a72395c6d911",
+  "entities": {
+   "John_Doe_Duty_to_Refrain_from_Recommending_Own_Plans": "Prohibition on Recommending Approval of Doe’s Plans",
+   "John_Doe_Duty_to_Refrain_from_Voting_on_Own_Plans": "Prohibition on Voting on Doe’s Plans"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "Doe designed, recommended and voted on the same plans. The Board condemns that participation. Nobody else is shown assuming the decision.",
+  "applied": false,
+  "prompt": 8980
+ },
+ "146": {
+  "source_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+  "quoted_text": "free to disclose",
+  "ontology_sha256": "de8734a651e4fde89bc8b7100c7e6d0059c1db9a19673b341e537b1a5fbee406",
+  "entities": {
+   "Engineer_A_Deception_Avoidance_Duty": "Engineer A Deception Avoidance Duty",
+   "Engineer_A_Full_Disclosure_Duty": "Engineer A Full Disclosure Duty",
+   "Engineer_A_Competent_Practice_Duty": "Engineer A Competent Practice Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "A can choose whether to disclose. The Board finds no mandatory disclosure obligation that could pass to another person.",
+  "applied": false,
+  "prompt": 10952
+ },
+ "147": {
+  "source_sha256": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+  "quoted_text": "pending complaint",
+  "ontology_sha256": "6a149f912ba89e772d8a7ff35dc4e79d6841432329c31bc09e764929cb8f1fb4",
+  "entities": {
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty",
+   "Engineer_A_Objectivity_Duty": "Engineer A Objectivity Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "B’s later reaction helps explain the advantage of early notice. It does not create a duty for A to disclose the pending complaint.",
+  "applied": false,
+  "prompt": 9950
+ },
+ "148": {
+  "source_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+  "quoted_text": "on the employment application",
+  "ontology_sha256": "77577fe9347c478dcc62f52b52638041f730b2d8cad245ac761a35207c30b8d3",
+  "entities": {
+   "Engineer_F_Disciplinary_Disclosure_Duty": "Engineer F Disciplinary Disclosure Duty",
+   "Contracting_Firm_Licensure_Duty": "Contracting Firm Licensure Duty"
+  },
+  "previous": "phase_lag",
+  "feature": "phase_lag",
+  "assessment": "no",
+  "reason": "The firm learns of the revocation later. F already knew of it when answering. The Board places the disclosure duty at the application.",
+  "applied": false,
+  "prompt": 10267
+ },
+ "149": {
+  "source_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+  "quoted_text": "merely inform the client",
+  "ontology_sha256": "16d55689ce0b10b7b5ba65dabbc7168b7586565c7b62a83b5aea834dc3736f45",
+  "entities": {
+   "Engineer_B_Hazardous_Waste_Notification_Duty": "Conditional Notification Requirement for Hazardous Waste",
+   "Engineer_B_Paramount_Public_Welfare_Duty": "Engineer B Paramount Public Welfare Duty",
+   "Engineer_B_Drum_Hazard_Disclosure_Duty": "Engineer B Drum Hazard Disclosure Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "B must explain the suspected hazard and recommend proper removal and disposal. The client’s ability to hire someone else leaves that advice with B.",
+  "applied": false,
+  "prompt": 9707
+ },
+ "161": {
+  "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+  "quoted_text": "if he would be willing",
+  "ontology_sha256": "4b526de38b0577e37ad60b6efa6f671c8b50d4db175f4a51ad0769cdd117f72b",
+  "entities": {
+   "Firm_A_Prime_Contract_Competence_Duty": "Duty of A and B to Provide Substantial Services as Prime",
+   "Firm_A_Referral_Duty_to_Agency": "Duty of A and B to Recommend Direct Contact"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The agency may approach X directly. Neither proposing X as a consultant nor inviting him to serve as prime establishes an accepted contract changing hands.",
+  "applied": false,
+  "prompt": 9027
+ }
+}
