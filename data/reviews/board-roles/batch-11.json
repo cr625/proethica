@@ -1,0 +1,158 @@
+{
+ "cases": {
+  "79": {
+   "finding": "A had to sign the final inspection reports as director. A needed both authority to sign and the ability to judge adequacy. The Board found signing inadequate reports unethical.",
+   "selected": [
+    108617
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "108628",
+     "Public Safety Obligation",
+     "108616"
+    ],
+    [
+     "108628",
+     "Delegated Work Review Obligation",
+     "108617"
+    ],
+    [
+     "108629",
+     "Public Safety Obligation",
+     "108616"
+    ],
+    [
+     "108630",
+     "Delegated Work Review Obligation",
+     "108617"
+    ],
+    [
+     "108631",
+     "Public Safety Obligation",
+     "108616"
+    ],
+    [
+     "108632",
+     "Inspection Thoroughness Obligation",
+     "108618"
+    ],
+    [
+     "108641",
+     "Public Safety Obligation",
+     "108616"
+    ],
+    [
+     "108643",
+     "Disclosure Obligation",
+     "108636"
+    ],
+    [
+     "108644",
+     "Corrective Action Advocacy Obligation",
+     "108637"
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineer_A_Report_Sign-Off_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Building_Department_Director",
+     "hasObligation",
+     "Engineer_A_Report_Sign-Off_Duty"
+    ],
+    [
+     "Engineer_A_Report_Sign-Off_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_in_Code_Enforcement"
+    ],
+    [
+     "Engineer_A_Report_Sign-Off_Duty",
+     "requiresCapability",
+     "Engineer_A_Inspection_Adequacy_Assessment"
+    ],
+    [
+     "Engineer_A_Report_Sign-Off_Duty",
+     "requiresCapability",
+     "Engineer_A_Report_Sign-Off_Control"
+    ]
+   ],
+   "opinion_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+   "version": 23,
+   "sha256": "a35134a1a8e30c7ec5d523af63334247d5a4ff031e5cff7e90e9e1b62d82875b"
+  },
+  "178": {
+   "finding": "A owed faithful service to ABC during employment. A declined the apparent opportunity for work on an active project. The Board weighed the later delay in soliciting clients without setting a general waiting period.",
+   "selected": [
+    107754
+   ],
+   "removed": [],
+   "capabilities": [
+    [
+     "107762",
+     "Faithful Agent Obligation",
+     null
+    ],
+    [
+     "107765",
+     "Loyalty Obligation",
+     "107755"
+    ],
+    [
+     "107781",
+     "Loyalty Obligation",
+     "107754"
+    ],
+    [
+     "107782",
+     "Confidentiality Obligation",
+     "107774"
+    ]
+   ],
+   "questions": [],
+   "edges": [
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Employee_Engineer",
+     "hasObligation",
+     "Engineer_A_Faithful_Agent_Duty"
+    ],
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "derivedFromPrinciple",
+     "Loyalty_to_Former_Employer_ABC"
+    ],
+    [
+     "Engineer_A_Former_Employer_Loyalty_Duty",
+     "requiresCapability",
+     "Engineer_A_Solicitation_Timing_Judgment"
+    ],
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "requiresCapability",
+     "Engineer_A_Work_Refusal_Judgment"
+    ]
+   ],
+   "opinion_sha256": "cd5c87dded35647ed27c34cd91c0b370579428be32b6af7479be8a9f551dcdd8",
+   "version": 18,
+   "sha256": "cbcac4251e8a0250909097d62eaa4ed274bb7432fb33ad4e3c487e55f04a4a3e"
+  }
+ },
+ "checks": {
+  "tabs": 16,
+  "graphs": 4,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "79",
+   "178"
+  ]
+ }
+}
