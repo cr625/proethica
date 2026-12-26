@@ -1,0 +1,120 @@
+{
+ "cases": {
+  "123": {
+   "role": 113222,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "The Board explained how A should advise the state on routes affecting the farmhouse.",
+   "opinion_sha256": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+   "version": 17,
+   "sha256": "c42dd38e2f53604ce894b6b1cfc2311079fe4e753ea9d11c409015e5739c2e34"
+  },
+  "124": {
+   "role": 100435,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 6,
+   "verified_targets": 6,
+   "finding": "The Board evaluated public criticism of the highway proposals and left the merits of route D to the proper authority.",
+   "opinion_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+   "version": 25,
+   "sha256": "d9cd9dc0dbb5564f1fad015586ddc27ebe93394e12107a6fbe3e6af33781d90e"
+  },
+  "125": {
+   "role": 101873,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 5,
+   "finding": "Members of the local chapter could take a position. The Board considered the propriety of the endorsement request.",
+   "opinion_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "version": 18,
+   "sha256": "076f89972f81ac447cc5c9c245e226161b7e6d278a9e0a33221e9ba3bc8823cb"
+  },
+  "126": {
+   "role": 106436,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 6,
+   "verified_targets": 2,
+   "finding": "B reviewed another engineer’s work. The Board reached a finding on notice and divided on the second question.",
+   "opinion_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+   "version": 21,
+   "sha256": "5f8bae7a1eb15da60ca793369b286a5726bd07cae9449dadcad8f7661e3c4dae"
+  },
+  "127": {
+   "role": 109314,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 10,
+   "verified_targets": 8,
+   "finding": "The Board evaluated A’s offer to C separately from A’s representations about Firm X to clients.",
+   "opinion_sha256": "500f05362d8bd456f66d704586ba6c1da87fed295eb6e403f502d37548580da2",
+   "version": 17,
+   "sha256": "b194a5fce07b36f154af37504d5f4c369d038395d1749beba6d2d3b934b49119"
+  },
+  "129": {
+   "role": 114816,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "A chaired the standards committee and B served on a subcommittee. The Board evaluated disclosure and independent judgment.",
+   "opinion_sha256": "1f40ebf03606df233918568f26012d956f4e5736f8e0bae139826d5c024a9f63",
+   "version": 19,
+   "sha256": "659427af1670cbde6db98e870bec5c47e28cbae6b2db22e59f775d2fab8c2b64"
+  },
+  "130": {
+   "role": 115158,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 11,
+   "verified_targets": 9,
+   "finding": "The licensing board administers licensure. The Board of Ethical Review distinguished imprudence from a Code violation.",
+   "opinion_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "version": 15,
+   "sha256": "02b02e881829e7496b5964d32679a28f3cffa643d652e61d7b7fbeb45a7a0332"
+  },
+  "131": {
+   "role": 105906,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 4,
+   "finding": "The Board advised A to notify a principal in writing and refer to the state board’s rules.",
+   "opinion_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+   "version": 17,
+   "sha256": "ac72ea9f845008cea6e714994d178b2ee4de4b959b5bfab80650220d2362dbff"
+  },
+  "132": {
+   "role": 114983,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 9,
+   "verified_targets": 9,
+   "finding": "The county official and supervisor had duties in the inspection process. The Board assessed A’s further reporting obligations.",
+   "opinion_sha256": "2aaa5fb825ee8328688ce854e2a959f9a55b0c42aa7bf0c3bd75d425fabe6b25",
+   "version": 14,
+   "sha256": "0a9943e3ca8e939fbf5e8eaa26835d862658ed344fdfdf8679f4e9b8acbc7218"
+  },
+  "134": {
+   "role": 110767,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "The Board evaluated what A told B in negotiations. A spoke for a party to the sale.",
+   "opinion_sha256": "358d85c8e6a1b60508b9cd37fbb6b81b52909659c31f6bb4c9005b0d0368bb7b",
+   "version": 16,
+   "sha256": "6aa758bccb66a215deb0110a082ca4333f8846120e1190c1f6a20980f8067cd2"
+  }
+ },
+ "checks": {
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
