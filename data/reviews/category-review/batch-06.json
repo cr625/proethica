@@ -1,0 +1,316 @@
+{
+ "batch": 6,
+ "cases": {
+  "143": {
+   "opinion_sha256": "36971d6e5acc63eeecb8ba1aaa69271f45472a024202b5bab21428f47e044c64",
+   "finding": "Doe recommended approval and voted on his own plans. Disclosure under the general rule could not excuse participation under Section 8(b). The two decisions retain the separate acts.",
+   "retired": {
+    "101312": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Precedent Reasoning"
+    },
+    "101313": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Code Application"
+    }
+   },
+   "retained": {
+    "101408": "Recommendation as County Engineer",
+    "101409": "Planning Board Vote",
+    "101308": "General Disclosure Duty Under Former Sections 8 and 8(a)",
+    "101337": "60-5"
+   },
+   "ontology_sha256": "8f8162bc2296fd77548e232ee7659162d0079a9b3966626682301ad0ff3ada0f",
+   "checks": {
+    "full": {
+     "nodes": 61,
+     "links": 87
+    },
+    "board": {
+     "nodes": 51,
+     "links": 87
+    }
+   }
+  },
+  "144": {
+   "opinion_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+   "finding": "Representing a consultant before the same municipalities could compromise A's loyalty to the DOT. The decision and the comparison with 97-1 preserve that fact.",
+   "retired": {
+    "109834": {
+     "type": "Capabilities",
+     "label": "NSPE Board Conflict Foresight"
+    },
+    "109835": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "109837": {
+     "type": "Capabilities",
+     "label": "NSPE Board Code Application"
+    }
+   },
+   "retained": {
+    "109930": "Proposed Part-Time Representation",
+    "109862": "Case 97-1"
+   },
+   "ontology_sha256": "19850bce61789c12c487f82bb4261a959070dc02ce335c3100b7ec8f6136fc41",
+   "checks": {
+    "full": {
+     "nodes": 65,
+     "links": 91
+    },
+    "board": {
+     "nodes": 54,
+     "links": 91
+    }
+   }
+  },
+  "145": {
+   "opinion_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+   "finding": "The Board rejected both accepting the expert engagement and giving testimony in the manner described. The decisions separate the conflict from the conduct during testimony.",
+   "retired": {
+    "111324": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "111445": "Acceptance of the Expert Witness Engagement",
+    "111443": "The Manner of Giving Expert Testimony",
+    "111365": "BER Case No. 67-1"
+   },
+   "ontology_sha256": "f51bfc866d20bffc44251d95a5d384d9361f609fe842d299a5e3e9c4e591850a",
+   "checks": {
+    "full": {
+     "nodes": 88,
+     "links": 132
+    },
+    "board": {
+     "nodes": 77,
+     "links": 132
+    }
+   }
+  },
+  "146": {
+   "opinion_sha256": "2bcbd6cb79e62bb1388548aacb00750e92d37d817cd233ab4891f5973b9c14c2",
+   "finding": "Provision III.1.f and the event recording its use preserve the duty of dignity and fairness. The Board left disclosure to A and declined to equate privacy with deception. The employer gained no entitlement to the information.",
+   "retired": {
+    "114696": {
+     "type": "Obligations",
+     "label": "Engineers’ Duty to Treat People With Dignity"
+    },
+    "118105": {
+     "type": "Constraints",
+     "label": "Deception Language Privacy Measurement Limit"
+    },
+    "114700": {
+     "type": "Capabilities",
+     "label": "Board Precedent Distinction"
+    }
+   },
+   "retained": {
+    "114730": "III.1.f.",
+    "114711": "The Board Cites Section III.1.f.",
+    "114791": "A’s Choice About Disclosure",
+    "114792": "Privacy and Deception"
+   },
+   "ontology_sha256": "985354860baef9e706e938175517a4c91478317437340b1989c587c65e5872f8",
+   "checks": {
+    "full": {
+     "nodes": 67,
+     "links": 87
+    },
+    "board": {
+     "nodes": 56,
+     "links": 87
+    }
+   }
+  },
+  "148": {
+   "opinion_sha256": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+   "finding": "F had to disclose the revocation on the application. The Board distinguished the actual revocation from the unresolved allegation in 97-11.",
+   "retired": {
+    "110127": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "110223": "Disclosure on the Application",
+    "110160": "BER Case 97-11",
+    "110161": "BER Case 75-5"
+   },
+   "ontology_sha256": "518943003773b6e88d87cef7e2d12639dbdbfc1f534a0a8ca24e5816628139cd",
+   "checks": {
+    "full": {
+     "nodes": 70,
+     "links": 110
+    },
+    "board": {
+     "nodes": 59,
+     "links": 110
+    }
+   }
+  },
+  "149": {
+   "opinion_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+   "finding": "B needed to explain the suspected hazard and advise analysis. The client's other business did not excuse silence. Disposal depended on what the analysis showed.",
+   "retired": {
+    "106293": {
+     "type": "Capabilities",
+     "label": "Board of Ethical Review Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "106414": "Notice About the Drums",
+    "106416": "Analysis and Disposal",
+    "106417": "The Client’s Other Business",
+    "106336": "BER Case 89-7"
+   },
+   "ontology_sha256": "bcdf5ef99d7453a1cc444037ccbfe4311b4dba17acfc99dea73bb85aab33eb66",
+   "checks": {
+    "full": {
+     "nodes": 91,
+     "links": 144
+    },
+    "board": {
+     "nodes": 80,
+     "links": 144
+    }
+   }
+  },
+  "150": {
+   "opinion_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+   "finding": "A should inquire about the response at MedTech before pursuing internal remedies. Further action outside the firm depended on the outcome. The comparison with 76-4 remains.",
+   "retired": {
+    "111656": {
+     "type": "Capabilities",
+     "label": "NSPE Board Ethical Reasoning"
+    },
+    "111655": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "111755": "Threat of a Federal Report",
+    "111758": "Conditions for Considering Outside Action",
+    "111697": "BER Case No. 76-4"
+   },
+   "ontology_sha256": "9cf810bb1cbf7bfcc3c540fe9f85b8725ead752b22b4f974d0b2c8fc420a3c8c",
+   "checks": {
+    "full": {
+     "nodes": 83,
+     "links": 139
+    },
+    "board": {
+     "nodes": 72,
+     "links": 139
+    }
+   }
+  },
+  "151": {
+   "opinion_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+   "finding": "The Board applied the historical Code to the two examples of personal misconduct. The two earlier cases left that question open.",
+   "retired": {
+    "102198": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "102199": {
+     "type": "Capabilities",
+     "label": "NSPE Board Normative Framework Assessment"
+    },
+    "102169": {
+     "type": "States",
+     "label": "Reserved Code Question Now Raised"
+    }
+   },
+   "retained": {
+    "102295": "Personal Conduct and the Code",
+    "102232": "Case No. 62-14",
+    "102233": "Case No. 68-7"
+   },
+   "ontology_sha256": "7bde3d7cf263b9ee1f3fe228f5c80048f2c8a4f20270b87cfd34535a1f77e7ea",
+   "checks": {
+    "full": {
+     "nodes": 85,
+     "links": 120
+    },
+    "board": {
+     "nodes": 75,
+     "links": 120
+    }
+   }
+  },
+  "157": {
+   "opinion_sha256": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+   "finding": "The commercial redesign raised a question about spending. The Board distinguished the safety issue in 65-12 and found no continuing duty to press or report the concern.",
+   "retired": {
+    "103619": {
+     "type": "Capabilities",
+     "label": "Board Precedent Distinction Reasoning"
+    }
+   },
+   "retained": {
+    "103722": "Management’s Rejection",
+    "103723": "Public Spending and External Reporting",
+    "103655": "Case 65-12"
+   },
+   "ontology_sha256": "23dbb31b966bcb5b47e19db13b73df67efb0250de36807760482fdbea40bfc92",
+   "checks": {
+    "full": {
+     "nodes": 68,
+     "links": 103
+    },
+    "board": {
+     "nodes": 57,
+     "links": 103
+    }
+   }
+  },
+  "158": {
+   "opinion_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+   "finding": "A needed the judgment to oversee surveying despite the availability of qualified staff. The Board addressed competence under the Code and left the state law question open.",
+   "retired": {
+    "104247": {
+     "type": "Capabilities",
+     "label": "Board Code Interpretation"
+    },
+    "104246": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "104220": {
+     "type": "States",
+     "label": "No On-Point Precedent for Instant Facts"
+    },
+    "104219": {
+     "type": "States",
+     "label": "Board Code-Only Review Limitation"
+    }
+   },
+   "retained": {
+    "104339": "Accepting the Surveyor Position",
+    "104340": "Reliance on Qualified Staff",
+    "104275": "BER Case 71-2",
+    "104276": "Case 78-5"
+   },
+   "ontology_sha256": "5ccd02cd945d440ab2f9457081e0601ac8aa16642ee1a30cbfbd71252b1d9fec",
+   "checks": {
+    "full": {
+     "nodes": 63,
+     "links": 93
+    },
+    "board": {
+     "nodes": 52,
+     "links": 93
+    }
+   }
+  }
+ },
+ "removed": 21,
+ "tabs": 80,
+ "graphs": 20,
+ "other_links_changed": 0
+}
