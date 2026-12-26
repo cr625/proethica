@@ -1,0 +1,122 @@
+{
+ "cases": {
+  "8": {
+   "role": 95598,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "L had to distinguish an initial concern from the later evidence of runoff risk. The Board evaluated L’s response to Client X.",
+   "opinion_sha256": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "version": 42,
+   "sha256": "dd3b8d5093aa4f7c6dc57d56b55f6e70d309250defaad75c820723fd6f1192e0"
+  },
+  "10": {
+   "role": 93926,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 14,
+   "verified_targets": 13,
+   "finding": "D left the City for AE&R. The Board assessed the new employment and subsequent assignments. It held no position with either employer.",
+   "opinion_sha256": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "version": 39,
+   "sha256": "b0a6ab5967c6f2d621ee4d250c5101b869e644d5bbd049ee38b83bcb6112e9d9"
+  },
+  "11": {
+   "role": 117588,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 3,
+   "finding": "J changed employers. IBM reviewed the plans. The Board evaluated the timing of J’s move.",
+   "opinion_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "version": 19,
+   "sha256": "b850746c90447fc79f98f2bac44b70ecf788abb440dcf93e991761ae03fb31ab"
+  },
+  "12": {
+   "role": 117409,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "The County Commission awarded the contract. The majority and dissent evaluated B’s competence to accept it.",
+   "opinion_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+   "version": 18,
+   "sha256": "b129d6680f572e31d4ddc9bfd20e756226919e8a83d379f7e925090668b8d822"
+  },
+  "14": {
+   "role": 117024,
+   "published": true,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 5,
+   "finding": "The City sought advice from A. The Board judged the omissions and free services. It had no assignment to review A’s work for the City.",
+   "opinion_sha256": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+   "version": 18,
+   "sha256": "7665fe7941ae96b4111f2ff81af2af3fce5862f1327974e51dcee8c0be4ed4d1"
+  },
+  "15": {
+   "role": 116856,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "B undertook the peer review. The Board explained who had to ensure A received notice.",
+   "opinion_sha256": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "version": 19,
+   "sha256": "30495406b5d7387f3e44095b30c75be5e6a40008088d2f720b08c7502862aa24"
+  },
+  "16": {
+   "role": 95377,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "The state board licenses engineers. R reviewed the design. The Board of Ethical Review considered reporting and impairment.",
+   "opinion_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+   "version": 37,
+   "sha256": "9d27540be48a85385e07b7836dc05b2fd0b6e944359a6eda0ef377b5d790dd4e"
+  },
+  "17": {
+   "role": 116633,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "The drainage board and its vice president took part in the proceedings. The ethics opinion addressed R’s testimony.",
+   "opinion_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+   "version": 21,
+   "sha256": "c581ffd758aa0d5e16420b9c0a1797db80e6eb9f5693d1a33d12bbf79bc43e9a"
+  },
+  "18": {
+   "role": 116426,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "The water commission and the state agency received the warnings. The Board evaluated B’s reporting duty.",
+   "opinion_sha256": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "version": 19,
+   "sha256": "9df7c05cebde9f0375c0795f8c41b4df192d03f142110afd22d114a63c62fd02"
+  },
+  "19": {
+   "role": 116220,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 4,
+   "finding": "The two state licensing boards have regulatory functions. The Board of Ethical Review addressed proposal practices under the Code.",
+   "opinion_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+   "version": 17,
+   "sha256": "a09c5613fdf130b2a4066fdf91cd4e44b96360cadeed62943253acfe9eecf219"
+  }
+ },
+ "checks": {
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "14"
+  ]
+ }
+}
