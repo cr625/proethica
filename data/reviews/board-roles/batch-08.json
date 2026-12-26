@@ -1,0 +1,109 @@
+{
+ "cases": {
+  "170": {
+   "role": 103744,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "A had studied the failure for the government. The Board evaluated the later engagement for the contractor.",
+   "opinion_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+   "version": 22,
+   "sha256": "6967f25be0f2779cd8ddf5ede413345a0241256e270cc520978f0fa58f8ef15d"
+  },
+  "172": {
+   "role": 104367,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 0,
+   "verified_targets": 0,
+   "finding": "A agreed to prepare the separate analysis. The Board evaluated the agreement and A’s response to the findings.",
+   "opinion_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+   "version": 21,
+   "sha256": "26045fb5e0caedc749b329d8f777690c66ada3d220a30bc4d2d256a2de362ac6"
+  },
+  "173": {
+   "role": 104694,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "B reviewed the plans. The majority distinguished taking the work from altering the sheets. The dissents remain separate.",
+   "opinion_sha256": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+   "version": 20,
+   "sha256": "dc03ab6261c199cc0252c9c02fda75ce9b8eaf00e4a610f31fc7aad55c1002fb"
+  },
+  "174": {
+   "role": 105422,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 1,
+   "finding": "Z listed X as an employee of Firm Y. The Board assessed the representation under the specific circumstances.",
+   "opinion_sha256": "0870d7c69d0e9a0681175303ee947f62ec2c8e901258ffb870862f9c5e8e97c3",
+   "version": 17,
+   "sha256": "15c71547abbb02ab0b0121ee46b05e7f0df7c8b53807654190d860f623a503f7"
+  },
+  "175": {
+   "role": 106074,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "The registration board and the Board of Ethical Review have different functions. The opinion distinguishes refusing the permit from withdrawing.",
+   "opinion_sha256": "fe2d113720beb9104161c26cbcdb339966cca3fbcac6cb21a6c33920e616727e",
+   "version": 20,
+   "sha256": "7b1b6817229cf917f6f8d4bd24c1270f5905c4b50150b35e9b916b1c4b0c332c"
+  },
+  "176": {
+   "role": 106606,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 2,
+   "finding": "A interpreted the documents for the Owner. The Board treated impartial interpretation as faithful service.",
+   "opinion_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+   "version": 21,
+   "sha256": "0ca094235a60c98709ff3cec2ce769ad08faad68a1fc5f5705a064adf49c0088"
+  },
+  "177": {
+   "role": 106896,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 3,
+   "finding": "A served the City and private developers. The Board evaluated the conflict created by the two engagements.",
+   "opinion_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+   "version": 19,
+   "sha256": "baa32443d82db7fa89bf029d50d8716d48ce0d687b14301cf61e554ce56cdb29"
+  },
+  "179": {
+   "role": 108430,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "The Board evaluated the appearance of a conflict and permitted the services under the stated facts.",
+   "opinion_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+   "version": 18,
+   "sha256": "b56da5a2d6ecf674fea49a8e1ef67cebcb2a8ba1d9db1d50aebf7b7f7de0bfa1"
+  },
+  "181": {
+   "role": 107574,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "A served as peer reviewer. The Board explained how a possible violation and danger to the public bear on confidentiality.",
+   "opinion_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+   "version": 22,
+   "sha256": "294dc58136baebdcf38e4ed377b70f3e663c60d5ecd341b611be429866998440"
+  }
+ },
+ "checks": {
+  "tabs": 72,
+  "graphs": 18,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
