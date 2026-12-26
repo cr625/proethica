@@ -1,0 +1,457 @@
+{
+ "cases": {
+  "11": {
+   "finding": "The Board found no apparent conflict on its assumption about when J left BWJ. It advised R to verify the analysis and acknowledge any error.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_City_C": "The City required limits on peak runoff and hired IBM to investigate complaints of flooding.",
+    "Agent_City_Engineer_J": "J approved the plans for the City after leaving a position as a principal of BWJ.",
+    "Agent_Developer_G": "G retained BWJ to prepare plans for the subdivision in City C.",
+    "Agent_Firm_BWJ": "BWJ prepared the subdivision plans under R’s direction. The Board advised R to involve the firm’s risk management team after checking the runoff analysis.",
+    "Agent_Firm_IBM": "IBM independently modeled the runoff and found a substantial increase in peak flows after construction.",
+    "Agent_Principal_Engineer_R": "R directed the design work at BWJ and had responsibility for checking whether the plans contained an error.",
+    "Agent_Property_Owners": "Nearby owners reported water damage and questioned J’s independence in approving BWJ’s plans.",
+    "Agent_Board_of_Ethical_Review": "The Board found no apparent conflict on its assumption about when J left BWJ. It advised R to verify the analysis and acknowledge any error."
+   },
+   "review": "J’s former position prompted the owners’ objection. The timing and lack of overlap explain the Board’s conditional answer. The risk team appears in the advice to R.",
+   "checks": [
+    [
+     "City_Engineer_J_Municipal_Engineer",
+     "adheresToPrinciple",
+     [
+      "Conflict_of_Interest_in_Plan_Approval",
+      "Conflict_of_Interest_in_Review_Timing"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "effects": {
+    "full": [
+     121,
+     286
+    ],
+    "board": [
+     110,
+     202
+    ]
+   },
+   "version": 22,
+   "sha256": "aabdbe1a812139763ca666df78a885ce3a5c7e8786db35a718f78cc57288344b"
+  },
+  "12": {
+   "finding": "The majority found that B lacked the competence to accept the assignment. The dissent questioned whether the facts established that conclusion.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_County_A": "The County advertised locally for help with rural roadway designs and awarded B one project.",
+    "Agent_County_A_Staff": "County staff provided construction services and had to resolve problems with the design and estimated quantities.",
+    "Agent_County_Commission": "B lobbied the Commission for a share of the County’s design work.",
+    "Agent_Local_Engineering_Firms": "All local firms responded. The County had enough projects for each firm to receive work.",
+    "Agent_Board_of_Ethical_Review": "The majority found that B lacked the competence to accept the assignment. The dissent questioned whether the facts established that conclusion."
+   },
+   "review": "The majority and dissent apply the same competence requirement. Only the majority infers inadequate competence at acceptance from the field revisions and B’s admission. Both bear on B as designer and on the duty.",
+   "checks": [
+    [
+     "Engineer_B_Competence_Duty",
+     "derivedFromPrinciple",
+     [
+      "Competence_in_Roadway_Design",
+      "Competence_in_Roadway_Design_Undertaking"
+     ]
+    ],
+    [
+     "Engineer_B_Design_Engineer",
+     "adheresToPrinciple",
+     [
+      "Competence_in_Roadway_Design",
+      "Competence_in_Roadway_Design_Undertaking"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+   "effects": {
+    "full": [
+     100,
+     218
+    ],
+    "board": [
+     89,
+     150
+    ]
+   },
+   "version": 20,
+   "sha256": "7a0e610720a26b89b3b87c0db6f1a66c9f332881a3a73a7ae0822bb75da84e45"
+  },
+  "13": {
+   "finding": "The Board found Jaylani’s acceptance ethical and allowed Wasser’s refusal on grounds of conscience. It recommended offering alternatives that conserve water.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Client": "The client could consider water-saving alternatives if Cutting Edge presented them alongside the proposed system.",
+    "Agent_Cutting_Edge_Engineering": "Cutting Edge employed Wasser and was responsible for design work at the resort.",
+    "Agent_Engineer_Intern_Wasser": "Wasser refused to detail the irrigation system, citing a study of the water table and concerns about sustainability.",
+    "Agent_Engineer_Jaylani": "Jaylani, a principal at Cutting Edge, assigned the irrigation details to Wasser.",
+    "Agent_Landscape_Architect": "The architect specified traditional lawn irrigation for the resort’s golf course.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found Jaylani’s acceptance ethical and allowed Wasser’s refusal on grounds of conscience. It recommended offering alternatives that conserve water."
+   },
+   "review": "The Board found Jaylani’s acceptance ethical and allowed Wasser’s refusal on grounds of conscience. It recommended offering alternatives that conserve water.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "effects": {
+    "full": [
+     116,
+     260
+    ],
+    "board": [
+     105,
+     180
+    ]
+   },
+   "version": 22,
+   "sha256": "d67a4f17b3300bea37527456f0127afe9c1d10598a6efb59ace77009fb827f02"
+  },
+  "14": {
+   "finding": "The Board faulted A for giving an unsupported recommendation. It allowed A to include the firm’s qualifications.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_City_Administrator": "The Administrator sought A’s advice on delivery methods for the City’s wastewater project.",
+    "Agent_City_B": "The City could choose among four delivery methods under the proposed funding arrangements.",
+    "Agent_Engineer_A": "A provided construction services locally and recommended progressive design-build without a contract with the City.",
+    "Agent_Board_of_Ethical_Review": "The Board faulted A for giving an unsupported recommendation. It allowed A to include the firm’s qualifications."
+   },
+   "review": "Two methods were missing from the memo. Comparing all four and giving objective reasons are separate requirements. The permissibility of a supported recommendation and A’s failure to support this one explain the duty and advisory role.",
+   "checks": [
+    [
+     "Engineer_A_Objectivity_Duty",
+     "derivedFromPrinciple",
+     [
+      "Objectivity_in_Delivery_Method_Advice",
+      "Objectivity_of_Delivery_Method_Recommendation"
+     ]
+    ],
+    [
+     "Engineer_A_Consultant_Engineer",
+     "adheresToPrinciple",
+     [
+      "Complete_Reporting_in_Delivery_Method_Advice",
+      "Complete_Reporting_in_Delivery_Options_Memo"
+     ]
+    ],
+    [
+     "Engineer_A_Consultant_Engineer",
+     "adheresToPrinciple",
+     [
+      "Objectivity_in_Delivery_Method_Advice",
+      "Objectivity_of_Delivery_Method_Recommendation"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+   "effects": {
+    "full": [
+     92,
+     210
+    ],
+    "board": [
+     81,
+     151
+    ]
+   },
+   "version": 19,
+   "sha256": "a62eb30a8d1444dfb4b0cd33d001e7a4daa60a2bec7089eb6fb81c0c6da0f0b1"
+  },
+  "15": {
+   "finding": "The Board required B to confirm that A had received notice or left the project. A’s consent was unnecessary.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_A": "Errors in A’s plans surfaced during construction of the first tower. A objected to review of the second tower.",
+    "Agent_Engineer_B": "B insisted that the owner inform A about the planned peer review.",
+    "Agent_Owner": "The owner hired B to review the second tower and reluctantly agreed to notify A.",
+    "Agent_Board_of_Ethical_Review": "The Board required B to confirm that A had received notice or left the project. A’s consent was unnecessary."
+   },
+   "review": "The Board required B to confirm that A had received notice or left the project. A’s consent was unnecessary.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "effects": {
+    "full": [
+     88,
+     213
+    ],
+    "board": [
+     77,
+     155
+    ]
+   },
+   "version": 22,
+   "sha256": "51eb06591151a790659d7895d3c3d6b0906102b96597c20e9cf516f26b2e089b"
+  },
+  "16": {
+   "finding": "The Board held that A and R both had to report B to the State Board. A’s report could include R’s concurrence.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 8,
+   "revised": {},
+   "descriptions": {
+    "Agent_Architect": "A retained the architect for the firm’s new office building.",
+    "Agent_Contractor": "The contractor began work on the office building. The basement structure failed early in construction.",
+    "Agent_Engineer_A": "A owned the consulting firm and hired B, a friend, for structural design. A sought an independent review after the failure.",
+    "Agent_Engineer_B": "After a stroke, B delegated most design work to C and sealed drawings with little or no review.",
+    "Agent_Engineer_Bs_Wife": "B’s wife took over management of the business after B suffered a stroke.",
+    "Agent_Engineer_Intern_C": "C knew of B’s impairment and prepared the structural designs and construction drawings.",
+    "Agent_Engineer_R": "R identified serious errors in the structural design. A then engaged R to redesign the structure.",
+    "Agent_State_Board": "The State Board was the licensing authority to which A and R had a duty to report B.",
+    "Agent_Board_of_Ethical_Review": "The Board held that A and R both had to report B to the State Board. A’s report could include R’s concurrence."
+   },
+   "review": "The Board held that A and R both had to report B to the State Board. A’s report could include R’s concurrence.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+   "effects": {
+    "full": [
+     151,
+     404
+    ],
+    "board": [
+     140,
+     299
+    ]
+   },
+   "version": 39,
+   "sha256": "6d697e53add1eba9257fe2e6ea104724a4b38054ec353ea9a3102218d516311a"
+  },
+  "17": {
+   "finding": "The Board distinguished R’s duty to report unlicensed practice from the discretion to pursue further environmental review.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 8,
+   "revised": {},
+   "descriptions": {
+    "Agent_County_Surveyor": "The surveyor confirmed the fill and explained that it predated the regulations.",
+    "Agent_Drainage_Board_Vice_President": "The vice president asked H to respond to R’s testimony before the Drainage Board voted.",
+    "Agent_Board_of_Ethical_Review": "The Board distinguished R’s duty to report unlicensed practice from the discretion to pursue further environmental review."
+   },
+   "review": "R raised a risk at the hearing. Later environmental escalation was discretionary. H’s licensure is a separate issue with both a jurisdictional requirement and an application to testimony.",
+   "checks": [
+    [
+     "Engineer_R_Testifying_Engineer",
+     "adheresToPrinciple",
+     [
+      "Discretionary_Escalation_by_Engineer_R",
+      "Public_Welfare_in_Truck_Stop_Siting"
+     ]
+    ],
+    [
+     "Engineer_H_Design_Presenter",
+     "adheresToPrinciple",
+     [
+      "Licensure_Compliance_of_Engineer_H",
+      "Licensure_for_Hearing_Testimony"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+   "effects": {
+    "full": [
+     146,
+     368
+    ],
+    "board": [
+     135,
+     266
+    ]
+   },
+   "version": 24,
+   "sha256": "6862a781035b08b11003d1a27b3df0f9b3a3f6dac3b2df396027fcd324429e14"
+  },
+  "18": {
+   "finding": "The Board found that B had discharged the duty to protect the public by notifying the appropriate authorities.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_ABC_Engineers": "ABC employed B and served the City on water supply and other public works projects.",
+    "Agent_Engineer_B": "B lived in City M, evaluated the proposed switch to river water and warned of lead exposure without corrosion control.",
+    "Agent_Metropolitan_Water_Commission": "The Commission decided to switch sources before improving treatment and replaced ABC with XYZ.",
+    "Agent_Public_of_City_M": "Residents who relied on the water supply faced possible exposure to lead from old service pipes.",
+    "Agent_State_Department_of_the_Environment": "The department’s water supply division received B’s report and letter about the risk.",
+    "Agent_State_Water_Supply_Division_Engineer": "According to the newspaper account B read, the engineer approved the change with a five-year plan for treatment improvements.",
+    "Agent_XYZ_Consultants": "XYZ assisted with implementation and reported insufficient information to predict the severity of the risk.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found that B had discharged the duty to protect the public by notifying the appropriate authorities."
+   },
+   "review": "B’s warnings addressed the lead risk. The Board’s sufficiency finding depends on notice to the authorities and the end of the engagement.",
+   "checks": [
+    [
+     "Engineer_B_Consulting_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_Paramount_in_Lead_Risk",
+      "Public_Welfare_in_Water_Source_Change"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "effects": {
+    "full": [
+     117,
+     312
+    ],
+    "board": [
+     106,
+     236
+    ]
+   },
+   "version": 23,
+   "sha256": "6baa1ab407781996a478c7107ce7909812610441f66002116a94bb470a41ef13"
+  },
+  "19": {
+   "finding": "The Board found the proposals acceptable under the NSPE Code and required A to report the practice in State Z only.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 8,
+   "revised": {},
+   "descriptions": {
+    "Agent_ABC_Consultants": "ABC employed A and competed with XYZ in bridge and culvert design.",
+    "Agent_Engineer_A": "A questioned how a competitor presented B’s prior work and compared the rules in the two states.",
+    "Agent_Engineer_B": "B joined XYZ as a project manager with experience in responsible charge at a previous firm.",
+    "Agent_Previous_Design_Firm": "B carried out the earlier projects while working for this firm. XYZ identified the firm in B’s qualifications.",
+    "Agent_Prospective_Clients": "Prospective clients received proposals describing both XYZ’s projects and B’s earlier experience.",
+    "Agent_State_Q_Licensing_Board": "The Board found that State Q’s rules gave A no duty to report the proposal practice to this licensing authority.",
+    "Agent_State_Z_Licensing_Board": "The Board concluded that A had to report the practice to this authority under State Z’s more specific disclosure rule.",
+    "Agent_XYZ_Engineers": "XYZ distinguished its work from B’s prior projects at the start of B’s qualifications. The notice did not accompany every project description.",
+    "Agent_Board_of_Ethical_Review": "The Board found the proposals acceptable under the NSPE Code and required A to report the practice in State Z only."
+   },
+   "review": "The notice and its placement explain the attribution issue. The advice to clarify each firm’s work and the jurisdiction-specific findings address different aspects of XYZ’s proposals.",
+   "checks": [
+    [
+     "XYZ_Engineers_Provider_Firm",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Qualifications_Marketing",
+      "Honesty_in_Qualifications_Presentation"
+     ]
+    ],
+    [
+     "XYZ_Engineers_Provider_Firm",
+     "adheresToPrinciple",
+     [
+      "Clarity_in_Firm_Responsibility_Differentiation",
+      "Transparency_in_Prior-Project_Disclosure"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+   "effects": {
+    "full": [
+     120,
+     304
+    ],
+    "board": [
+     109,
+     222
+    ]
+   },
+   "version": 19,
+   "sha256": "2d972c90b608c133df54b1fadcad3820688934b04d2a0b4e0bac5048b37d6b14"
+  },
+  "20": {
+   "finding": "The Board found C’s criticism unethical because B still held the contract and knew nothing of the review.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_City_Administrator": "The Administrator coordinated B’s work and asked a potential competitor to comment on it before the next selection.",
+    "Agent_Client_A_City": "The City retained a private consultant under a three-year agreement.",
+    "Agent_Engineer_B": "B was in the last year of the City contract and had no knowledge of C’s review.",
+    "Agent_Engineer_C": "C criticized B’s work while aware that the response could confer an advantage in the next competition.",
+    "Agent_NSPE_Board": "The Board found C’s criticism unethical because B still held the contract and knew nothing of the review."
+   },
+   "review": "The Board found C’s criticism unethical because B still held the contract and knew nothing of the review.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+   "effects": {
+    "full": [
+     72,
+     170
+    ],
+    "board": [
+     61,
+     125
+    ]
+   },
+   "version": 39,
+   "sha256": "f2b3773e7570f55747f08f8f0b0ad83283e1de0ac76cab3f76e87345de6d0d2d"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 95,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20"
+  ]
+ }
+}
