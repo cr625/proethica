@@ -149,10 +149,13 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     for duty in g.subjects(RDF.type, core.Obligation):
         if not any(str(party).startswith(case_prefix) for party in g.objects(duty, core.obligatedParty)):
             continue
-        if add_committed(duty, 'obligations', '#ef4444', 2):
-            for condition in g.objects(duty, core.defeasibleUnder):
-                if (condition, RDF.type, core.State) in g:
-                    add_committed(condition, 'states', '#8b5cf6', 1)
+        # A working duty can still depend on a condition held only in OntServe.
+        add_committed(duty, 'obligations', '#ef4444', 2)
+        if not str(duty).startswith(case_prefix) or str(duty) not in existing_uris:
+            continue
+        for condition in g.objects(duty, core.defeasibleUnder):
+            if (condition, RDF.type, core.State) in g:
+                add_committed(condition, 'states', '#8b5cf6', 1)
 
     # Distinct individuals may have the same title. A single individual
     # can also appear in two categories, e.g. a state and a capability.

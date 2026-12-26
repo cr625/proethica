@@ -285,7 +285,8 @@ def test_joint_decision_requires_both_sources_for_each_party(monkeypatch):
     }
 
 
-def test_committed_duty_and_condition_without_working_rows(monkeypatch):
+@pytest.mark.parametrize("has_working_duty", [False, True])
+def test_committed_condition_with_or_without_working_duty(monkeypatch, has_working_duty):
     from rdflib import RDF, SKOS
 
     graph = Graph()
@@ -300,6 +301,10 @@ def test_committed_duty_and_condition_without_working_rows(monkeypatch):
     graph.add((case.A, RDF.type, core.Agent))
     graph.add((case.A, RDFS.label, Literal('Engineer A')))
     graph.add((case.Loyalty, core.defeasibleUnder, case.NoRemedy))
+    graph.add((other.Loyalty, core.defeasibleUnder, case.Unrelated))
+    graph.add((case.Unrelated, RDF.type, core.State))
+    graph.add((case.Unrelated, RDFS.label, Literal('Other')))
+    graph.add((case.Unrelated, RDFS.comment, Literal('Outside this case')))
     graph.add((case.NoRemedy, RDF.type, core.State))
     graph.add((case.NoRemedy, RDFS.label, Literal('No corrective action')))
     graph.add((case.NoRemedy, RDFS.comment, Literal('If the client fails to act')))
@@ -308,6 +313,9 @@ def test_committed_duty_and_condition_without_working_rows(monkeypatch):
     nodes = [dict(id='report', db_id=1, type='obligations', label='Duty', entity_uri=str(case.Report))]
     monkeypatch.setattr(committed_case_graph, 'load_case_graph', lambda _: graph)
     edges = []
+    if has_working_duty:
+        nodes.append(dict(id='loyalty', db_id=2, type='obligations', label='Duty',
+                          entity_uri=str(case.Loyalty)))
     _add_committed_graph_edges(86, nodes, edges, {'duty': 'report'})
     ids = {node['entity_uri']: node['id'] for node in nodes}
     assert len(nodes) == len(ids) == 4
