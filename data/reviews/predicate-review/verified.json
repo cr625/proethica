@@ -1,0 +1,108 @@
+{
+ "cases": [
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "19",
+  "20",
+  "22",
+  "56",
+  "57",
+  "114",
+  "128"
+ ],
+ "queued": 20,
+ "extra": [
+  "114",
+  "128"
+ ],
+ "reviewed": {
+  "invokedBy": 131,
+  "adheresToPrinciple": 129,
+  "derivedFromPrinciple": 121,
+  "guidedByPrinciple": 69,
+  "appliesTo": 42
+ },
+ "added": {
+  "invokedBy": 21,
+  "derivedFromPrinciple": 4,
+  "adheresToPrinciple": 16,
+  "guidedByPrinciple": 2
+ },
+ "removed": {
+  "invokedBy": 26,
+  "derivedFromPrinciple": 10,
+  "guidedByPrinciple": 9,
+  "adheresToPrinciple": 3
+ },
+ "working": {
+  "invokedBy": 49,
+  "derivedFromPrinciple": 102,
+  "proeth:guidedByPrinciple": 8,
+  "guided_by_principles": 8
+ },
+ "priority_changes": 7,
+ "checks": {
+  "collection": {
+   "working": 167,
+   "duties": 488,
+   "capabilities": 620,
+   "principles": 539,
+   "duty_capabilities": 553,
+   "guidance": 261,
+   "resolved": 544,
+   "pairs": 71,
+   "paired_links": 63,
+   "paired_actions_with_links": 43,
+   "prompts": 3145
+  },
+  "ontserve_page_checks": 224,
+  "cases": 120,
+  "tabs": 960,
+  "graphs": 240,
+  "argument_reviews": 120,
+  "unchanged_role_warnings": {
+   "6": [
+    "Private_Developers_Participants"
+   ],
+   "10": [
+    "Firm_AER_Principals"
+   ],
+   "12": [
+    "County_Staff_Construction_Services"
+   ],
+   "17": [
+    "Person_B_ZZZ_Representative"
+   ],
+   "128": [
+    "Friend_X_Non-Engineer_Friend"
+   ]
+  },
+  "tests_passed": 350,
+  "types_compared": 3998
+ },
+ "extraction_simulation": {
+  "counts": {
+   "graph_multi": 55,
+   "discard_derivedFromPrinciple": 22,
+   "discard_adheresToPrinciple": 77,
+   "stored_multi": 12,
+   "skipped": 14,
+   "new_multi_discard": 4
+  },
+  "affected_by_collapse": 59,
+  "scope": "Replayed saved working hints and passed current published links with equal confidence through the existing filter. No model calls or graph writes. The counts show what the filter would discard. Individual pairs may still overlap."
+ }
+}
