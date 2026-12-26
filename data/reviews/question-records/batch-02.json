@@ -1,0 +1,592 @@
+{
+ "cases": {
+  "16": {
+   "source_sha256": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+   "case_graph_sha256": "9d27540be48a85385e07b7836dc05b2fd0b6e944359a6eda0ef377b5d790dd4e",
+   "finding": "C knowingly prepared designs B could not adequately review. A’s decision against reporting followed the private meeting. R’s own review established a separate basis for reporting, even if a single report conveyed both engineers’ positions.",
+   "questions": {
+    "98905": {
+     "question": "case-16#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      95344,
+      95345,
+      95347,
+      95348,
+      95349
+     ],
+     "actions": [
+      95440,
+      95441,
+      95443,
+      95445,
+      95446
+     ],
+     "events": [
+      95450,
+      95451,
+      95452
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98906": {
+     "question": "case-16#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      95347,
+      95348,
+      95351,
+      95352
+     ],
+     "actions": [
+      95439,
+      95440,
+      95441,
+      95442
+     ],
+     "events": [
+      95447,
+      95448,
+      95449,
+      95450,
+      95451
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "98907": {
+     "question": "case-16#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      95351,
+      95347,
+      95348
+     ],
+     "actions": [
+      95440,
+      95441,
+      95442
+     ],
+     "events": [
+      95447,
+      95448,
+      95450
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98908": {
+     "question": "case-16#Question_4",
+     "previous_pairs": 2,
+     "roles": [
+      95344,
+      95345,
+      95347,
+      95348,
+      95349
+     ],
+     "actions": [
+      95443,
+      95444,
+      95445,
+      95446
+     ],
+     "events": [
+      95450,
+      95451,
+      95452
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "98909": {
+     "question": "case-16#Question_5",
+     "previous_pairs": 1,
+     "roles": [
+      95349,
+      95344,
+      95347,
+      95348
+     ],
+     "actions": [
+      95443,
+      95444
+     ],
+     "events": [
+      95450,
+      95451
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "19": {
+   "source_sha256": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+   "case_graph_sha256": "a09c5613fdf130b2a4066fdf91cd4e44b96360cadeed62943253acfe9eecf219",
+   "finding": "XYZ identified B’s former work at the beginning of the section. State Z required details beside each listing. A’s reporting duty turned on the jurisdiction. The Board’s finding followed the review.",
+   "questions": {
+    "116345": {
+     "question": "case-19#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      116209,
+      116210,
+      116211,
+      116215,
+      116216
+     ],
+     "actions": [
+      116264,
+      116265,
+      116266,
+      116267
+     ],
+     "events": [],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "116346": {
+     "question": "case-19#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      116208,
+      116209,
+      116210,
+      116213,
+      116214
+     ],
+     "actions": [
+      116266,
+      116267,
+      116268,
+      116269,
+      116270
+     ],
+     "events": [
+      116272
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "22": {
+   "source_sha256": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+   "case_graph_sha256": "532acc3fbe86851c23a086b13dbbb49da9293fb84868125280d4219a3339f2bb",
+   "finding": "The agency advertised the work. D provided drawings after award. When contractors later asked before bidding, equal access became the issue. The facts describe requests and leave D’s response open.",
+   "questions": {
+    "116150": {
+     "question": "case-22#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      116033,
+      116036,
+      116034,
+      116035
+     ],
+     "actions": [
+      116084,
+      116085
+     ],
+     "events": [
+      116088,
+      116089
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "116151": {
+     "question": "case-22#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      116033,
+      116037,
+      116034,
+      116035
+     ],
+     "actions": [
+      116084,
+      116085
+     ],
+     "events": [
+      116089,
+      116090
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "56": {
+   "source_sha256": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+   "case_graph_sha256": "f597c523cdf867cd8993ff87c4284f632f3835253f319e3c41a165bfe5293a21",
+   "finding": "B personally reviewed A’s sealed work and directed changes without a license. Those acts connected A to B’s practice. The agency title alone did not decide the reporting question.",
+   "questions": {
+    "99076": {
+     "question": "case-56#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      94901,
+      94902,
+      118634
+     ],
+     "actions": [
+      94946,
+      94944,
+      94945
+     ],
+     "events": [
+      94947
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "99077": {
+     "question": "case-56#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      94901,
+      94902,
+      118634
+     ],
+     "actions": [
+      94946,
+      94944,
+      94945
+     ],
+     "events": [
+      94947
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "57": {
+   "source_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+   "case_graph_sha256": "aba670862d7f6cf5e85da71ef17ff0f935530112f7246bf3db5a86044d5e7a56",
+   "finding": "Intern A discovered the pattern in the earlier records, reported the defect to B and withheld its history. The missing participant was A. The inspector’s earlier omissions were a separate part of the facts.",
+   "questions": {
+    "99157": {
+     "question": "case-57#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      95189,
+      95190,
+      95191
+     ],
+     "actions": [
+      95231,
+      95232,
+      95233,
+      95234
+     ],
+     "events": [
+      95240,
+      95241
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "59": {
+   "source_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+   "case_graph_sha256": "c261d7262126cf3daf08ac8aa7bc563f3f27724b7cc3acf6fd9dd4c84bb564cb",
+   "finding": "A observed the exposed pipes during a retaining wall engagement. Warning the owner could serve both property protection and safety. The Board conditioned its advice on the risk A reasonably believed the pipes posed.",
+   "questions": {
+    "99326": {
+     "question": "case-59#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      95027,
+      95028,
+      95029,
+      95030
+     ],
+     "actions": [
+      95073,
+      95076,
+      95074,
+      95075
+     ],
+     "events": [
+      95078,
+      95079,
+      95080
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "60": {
+   "source_sha256": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+   "case_graph_sha256": "edda5823b885b60b95ba41e6f9dd27f8f1f3712d2f7c3857e5d415ae69dcac6e",
+   "finding": "X wanted a nonengineering expert. A invoked an engineering credential in the signature. The question concerns the basis for claiming expertise. The Board’s application of State M’s rule followed that claim.",
+   "questions": {
+    "115992": {
+     "question": "case-60#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      115872,
+      115873
+     ],
+     "actions": [
+      115929,
+      115930,
+      115931,
+      115932
+     ],
+     "events": [],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "72": {
+   "source_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+   "case_graph_sha256": "0f34b7303ce1c886168f19cfacd08c1e233b8110be3758953d47f805fe57302e",
+   "finding": "Doe fulfilled the duty to inform XYZ orally. The hearing and XYZ’s contrary evidence triggered notice to the authority. The Board said notice would reveal no protected process. The duties in these records applied at different stages.",
+   "questions": {
+    "101047": {
+     "question": "case-72#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      100904,
+      100905,
+      100906,
+      100929,
+      100930,
+      100931
+     ],
+     "actions": [
+      100978,
+      100979,
+      100980,
+      100981,
+      100982
+     ],
+     "events": [
+      100984,
+      100985,
+      100986,
+      100987
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "73": {
+   "source_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+   "case_graph_sha256": "7a6c562998cd50d3561839096e3be96b6f7619db0d6780408b0b7b82ea0745be",
+   "finding": "A heard the resource planners’ concern through the utility representative. Reporting the reliability risk and cost of storage served the organization and the public. Blackouts in other states illustrated the concern.",
+   "questions": {
+    "115831": {
+     "question": "case-73#Question_1",
+     "previous_pairs": 3,
+     "roles": [
+      115689,
+      115690,
+      115710,
+      115693,
+      118635,
+      115692,
+      115711
+     ],
+     "actions": [
+      115751,
+      115752,
+      115753,
+      115754
+     ],
+     "events": [
+      115755,
+      115756,
+      115757
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "115832": {
+     "question": "case-73#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      115689,
+      115690,
+      115710,
+      115693,
+      118635,
+      115692,
+      115711
+     ],
+     "actions": [
+      115751,
+      115752,
+      115753,
+      115754
+     ],
+     "events": [
+      115755,
+      115756,
+      115757
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "76": {
+   "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+   "case_graph_sha256": "928ee267b9d9d08f6dde4e0452dc46fd2914ff9197c050b60bb82c28ff6513f8",
+   "finding": "The commission voted to proceed despite A and B’s recommendation. Each engineer had to communicate the risk. The Board mentioned apparent earlier contact with the agency without identifying the caller. The facts establish no formal report by either engineer.",
+   "questions": {
+    "115439": {
+     "question": "case-76#Question_1",
+     "previous_pairs": 3,
+     "roles": [
+      115315,
+      115316,
+      115317,
+      115318,
+      115319
+     ],
+     "actions": [
+      115367,
+      115368,
+      115369,
+      115370
+     ],
+     "events": [
+      115373,
+      115372
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "115440": {
+     "question": "case-76#Question_2",
+     "previous_pairs": 3,
+     "roles": [
+      115315,
+      115316,
+      115317,
+      115318,
+      115319,
+      115331
+     ],
+     "actions": [
+      115367,
+      115368,
+      115369,
+      115370
+     ],
+     "events": [
+      115373,
+      115372
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
