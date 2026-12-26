@@ -1,0 +1,450 @@
+{
+ "cases": {
+  "88": {
+   "source_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+   "case_graph_sha256": "59968de79a15aeb7b3f825fc2ade40911edfeffacbd0d4d1e29a28f3bc9a6d18",
+   "finding": "A recognized the exposure of upstream homes and proposed a specialist study. B objected to the cost. The local rule set a design condition. It did not forbid considering changing weather or the consequences for residents.",
+   "questions": {
+    "115644": {
+     "question": "case-88#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      115490,
+      115491,
+      115492,
+      115493
+     ],
+     "actions": [
+      115561,
+      115562,
+      115563,
+      115564,
+      115565
+     ],
+     "events": [
+      115569,
+      115570,
+      115571
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "115645": {
+     "question": "case-88#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      115490,
+      115491,
+      115492,
+      115493
+     ],
+     "actions": [
+      115561,
+      115562,
+      115563,
+      115564,
+      115565
+     ],
+     "events": [
+      115569,
+      115570,
+      115571
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "92": {
+   "source_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+   "case_graph_sha256": "a1eec0573db1585407fc8e3fbe904b8222cdfbf8e0657eb546feba7dc9b9839b",
+   "finding": "A notified city officials, lost authority over the system and continued to advise B. The Board gave protection of the public priority over loyalty to the city. It called for notice outside the city once the danger and lack of local action were clear.",
+   "questions": {
+    "105177": {
+     "question": "case-92#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      104999,
+      105000,
+      105001,
+      105002,
+      105003,
+      105029
+     ],
+     "actions": [
+      105097,
+      105098,
+      105099,
+      105100,
+      105101,
+      105102,
+      105103
+     ],
+     "events": [
+      105105,
+      105106,
+      105107,
+      105108
+     ],
+     "pairs": [
+      [
+       105056,
+       105079
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "97": {
+   "source_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+   "case_graph_sha256": "c6e97f7504a23656adbad89f5ae85b077cc2d1176b266e6e4685b5786f6946e4",
+   "finding": "A sent the buyers’ report to the sellers’ representative. Protecting the buyers’ information served them faithfully. Their complaint about bargaining power did not establish an economic loss.",
+   "questions": {
+    "103527": {
+     "question": "case-97#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      103422,
+      103423,
+      103424,
+      103430
+     ],
+     "actions": [
+      103464,
+      103465,
+      103466,
+      103467,
+      103469
+     ],
+     "events": [
+      103470,
+      103471,
+      103472
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "100": {
+   "source_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+   "case_graph_sha256": "be8077897f21970264a67fd5b5318045566935285e40c95e5bc3592eff928bc5",
+   "finding": "The Board expressly weighed loyalty to VWX against public safety. A documented an observation, told VWX and left an untested explanation out of the pavement report. VWX informed the agency. The need to go further depended on prompt corrective action.",
+   "questions": {
+    "108236": {
+     "question": "case-100#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      108074,
+      108075,
+      108076,
+      118638
+     ],
+     "actions": [
+      108150,
+      108151,
+      108152,
+      108153,
+      108154,
+      108155
+     ],
+     "events": [
+      108157,
+      108158,
+      108159,
+      108160
+     ],
+     "pairs": [
+      [
+       108113,
+       108111
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "108237": {
+     "question": "case-100#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      108074,
+      108075,
+      118638
+     ],
+     "actions": [
+      108151,
+      108152,
+      108153,
+      108155,
+      108156
+     ],
+     "events": [
+      108160
+     ],
+     "pairs": [
+      [
+       108111,
+       108113
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "109": {
+   "source_sha256": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+   "case_graph_sha256": "e2f806e74f75603e603b6f8bdb0eefc9ff21e2b1e2e956ab831141e33d025401",
+   "finding": "The Army asked A to certify compliance outside A’s training. Unavailable funding did not supply competence. Changes to licensure rules mentioned in the discussion were separate.",
+   "questions": {
+    "108863": {
+     "question": "case-109#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      108765,
+      108766
+     ],
+     "actions": [
+      108810
+     ],
+     "events": [
+      108812
+     ],
+     "pairs": [],
+     "changed": [
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "111": {
+   "source_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+   "case_graph_sha256": "e0a306dec7af41ce5143370b7623d2b98ca7585cdba5811da3aff08f8861896d",
+   "finding": "A refused B’s proposed changes. B sent the reports to the insurer. The owners described a discrepancy. Inquiry had to precede correction, and the facts did not identify who changed the reports.",
+   "questions": {
+    "112878": {
+     "question": "case-111#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      112742,
+      112743,
+      112744,
+      112746,
+      112747
+     ],
+     "actions": [
+      112799,
+      112800,
+      112801,
+      112802,
+      112803,
+      112804
+     ],
+     "events": [
+      112805,
+      112806,
+      112807
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "113": {
+   "source_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+   "case_graph_sha256": "35c6a3ff02f7c0eaca2f4b09063ccc7df72f4687089b6f5ae4ff2315f3b4d9a3",
+   "finding": "A and B could participate on their assessment of danger. C could question the design using technical grounds. Respecting a considered decision and criticizing the analysis applied at different stages.",
+   "questions": {
+    "102979": {
+     "question": "case-113#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      102826,
+      102827,
+      102829
+     ],
+     "actions": [
+      102903,
+      102904,
+      102905,
+      102906,
+      102907
+     ],
+     "events": [
+      102909,
+      102910,
+      102911,
+      102912
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "102980": {
+     "question": "case-113#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      102828,
+      102826,
+      102827,
+      102851,
+      102829
+     ],
+     "actions": [
+      102906,
+      102907,
+      102908
+     ],
+     "events": [
+      102912,
+      102913
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "114": {
+   "source_sha256": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+   "case_graph_sha256": "a7a09827d63c6c7567711839dfdc9884ea2b6a9d079efcc00abb3c18c36e94dc",
+   "finding": "Both witnesses submitted data and criticized the opposing analysis. Their engineering judgments differed. Each could give testimony while observing professional restraint.",
+   "questions": {
+    "100373": {
+     "question": "case-114#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      100250,
+      100251,
+      100252,
+      100253,
+      118627
+     ],
+     "actions": [
+      100308,
+      100309,
+      100310,
+      100311,
+      100312,
+      100313
+     ],
+     "events": [
+      100314,
+      100315,
+      100316,
+      100317
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "116": {
+   "source_sha256": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+   "case_graph_sha256": "768b7d2ad1c3d74f893765c99e9afdc6dc348c04ddca6fd500521b2e91198c22",
+   "finding": "A reported a suspected violation anonymously. The Board allowed that method if the licensing board accepted anonymous complaints. Cooperation did not require a conflicting course.",
+   "questions": {
+    "110033": {
+     "question": "case-116#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      109937,
+      109938,
+      109952
+     ],
+     "actions": [
+      109975
+     ],
+     "events": [
+      109977,
+      109978
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "117": {
+   "source_sha256": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+   "case_graph_sha256": "67c54c4039401c91622c4f216649861269d5443f3916c40dd50031e26d89cf48",
+   "finding": "B retained A’s firm to help with funding and then received the design assignment. C promised future work to A’s firm. The facts establish a promise and no award of that future work.",
+   "questions": {
+    "111560": {
+     "question": "case-117#Question_1",
+     "previous_pairs": 0,
+     "roles": [
+      111450,
+      111448,
+      111449,
+      111451,
+      118639
+     ],
+     "actions": [
+      111498,
+      111499,
+      111500,
+      111501
+     ],
+     "events": [
+      111503
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
