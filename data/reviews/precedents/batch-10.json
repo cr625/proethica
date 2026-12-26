@@ -1,0 +1,615 @@
+{
+  "batch": 10,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 163,
+      "ber": "86-2",
+      "source": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+      "finding": "The Board distinguished an unqualified appointment from a question about sealing delegated work. Its later clarification in 90-6 remains separate.",
+      "citations": [
+        {
+          "id": 104605,
+          "resource": 118373,
+          "number": "85-3",
+          "link": 158,
+          "treatment": "distinguishing",
+          "lines": [
+            47,
+            49,
+            59
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "c8511789c98f73a5c7639f7afe7ad01632945822531450ea7e5f3e395ef3edfb",
+          "passages": "47a 49a-c 59a"
+        }
+      ],
+      "related": [],
+      "ontology": "297fd92ae4bd4cb9e3c4a5758958cc1d252eb338046c4aba4a67ea248eec989d",
+      "verified": {
+        "case": 163,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            62,
+            112
+          ],
+          "full": [
+            73,
+            157
+          ]
+        }
+      }
+    },
+    {
+      "case": 164,
+      "ber": "01-11",
+      "source": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+      "finding": "City H could use WXY in both roles within the limits in the discussion. The waiver in 63-5 did not authorize WXY to review its own work.",
+      "citations": [
+        {
+          "id": 109558,
+          "resource": 109490,
+          "number": "63-5",
+          "link": 103,
+          "treatment": "supporting",
+          "lines": [
+            33,
+            39
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "f8644cfcd366309a5418f96f85a6178cdff909295fb33c0d328ef298287307a8",
+          "passages": "33f 33h-k 39a-b",
+          "principleEstablished": "The city in 63-5 waived its separate review. In City H the Board expressly excluded WXY’s review of its own work and called for disclosure of potential conflicts."
+        },
+        {
+          "id": 109559,
+          "resource": 109491,
+          "number": "74-2",
+          "link": 104,
+          "treatment": "supporting",
+          "lines": [
+            35,
+            37
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "ba7e5b28e529c502a7f5e6078f5265de0a5d3e23da888d1df0c67d32959c6938",
+          "passages": "35g 37a-b 37e",
+          "citationContext": "Case 74-2 treated the municipal engineer as a consultant paid by retainer or fee. The Board allowed the firm to work for the same municipality and emphasized access to competent engineers in small communities."
+        }
+      ],
+      "related": [],
+      "ontology": "980144f5f7d4879fe14c9889da51d4619b0ec7e8e9aaca143cf04b9e8723bf72",
+      "verified": {
+        "case": 164,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            62,
+            100
+          ],
+          "full": [
+            73,
+            144
+          ]
+        }
+      }
+    },
+    {
+      "case": 165,
+      "ber": "16-5",
+      "source": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+      "finding": "The analogy concerns technical advice under uncertainty. The vehicle opinion makes further study conditional and adds its own conclusion about minimizing harm.",
+      "citations": [
+        {
+          "id": 113595,
+          "resource": 113535,
+          "number": "96-4",
+          "link": null,
+          "treatment": "analogizing",
+          "lines": [
+            53,
+            57,
+            59
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "f4604799088e34a2780c2f6a802bb13cc51e24642667f9d58b359156bd22e0c2",
+          "passages": "53c-d 57d-f 59a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "21fe40014653d96ae580865200605acd6ca9dc0370a0e6cbf0d1f69e02936535",
+      "verified": {
+        "case": 165,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            55,
+            90
+          ],
+          "full": [
+            66,
+            131
+          ]
+        }
+      }
+    },
+    {
+      "case": 167,
+      "ber": "76-6",
+      "source": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+      "finding": "The earlier opinion distinguished meals from cash and a car. The Board inferred substantial gifts here and rejected the appeal to local custom.",
+      "citations": [
+        {
+          "id": 102389,
+          "resource": 118374,
+          "number": "60-9",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            15,
+            21,
+            25,
+            27
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8146c9f70125efbaad5b7983aaf65673e9b1cf0df5a4bd4fe799162f4f79b09b",
+          "passages": "15a-b 21a-c 25a 27a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "287cc62c1a943a3f4eb9925ed5bb67326a73b604b2a04c19932cc2b9bde5ace1",
+      "verified": {
+        "case": 167,
+        "cards": 1,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            60,
+            84
+          ],
+          "full": [
+            70,
+            127
+          ]
+        }
+      }
+    },
+    {
+      "case": 168,
+      "ber": "77-11",
+      "source": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+      "finding": "The Board quoted 76-5 and listed four related opinions. It addressed particular project knowledge separately. Case 75-15 concerned interference through criticism.",
+      "citations": [
+        {
+          "id": 102557,
+          "resource": 118379,
+          "number": "76-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13,
+            15,
+            19
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "4c0b8cdad5dfd6338399b2e1074cbb479bc8b694189e742bda35adf25df62f19",
+          "passages": "13c 15a-b 19a",
+          "principleEstablished": "The absence of a contract or selection for negotiation allowed general solicitation. A separate restriction applied to projects the departing engineers knew in detail."
+        },
+        {
+          "id": 102558,
+          "resource": 118380,
+          "number": "62-10",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "4ac969c9bde12560c219497a53e178ff55bae680a0619135e9435910c72f9589",
+          "passages": "13c"
+        },
+        {
+          "id": 102559,
+          "resource": 118375,
+          "number": "62-18",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8de7a4e23438eded83d8f0a72c67cbf2aa8e35090320adde886c031d9f829361",
+          "passages": "13c"
+        },
+        {
+          "id": 102560,
+          "resource": 118376,
+          "number": "64-9",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "8a4cff41c7c35e569da56cbfcd4873b8576f4bd71863f2b4a85de87bb4c46d9e",
+          "passages": "13c"
+        },
+        {
+          "id": 102561,
+          "resource": 118377,
+          "number": "73-7",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            13
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0da8f5b18d3e9ef806569d9911ed57ac62f34268d8151d9a6ba437ca8d0ab83e",
+          "passages": "13c"
+        },
+        {
+          "id": 102562,
+          "resource": 118378,
+          "number": "75-15",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            21,
+            23
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "402fbc42f666fa360cdd4d8e676d02226a87b381c02518af44f16580b0c644c8",
+          "passages": "21b-d 23a"
+        }
+      ],
+      "related": [],
+      "ontology": "a2f60fa98d1370d57c766e0b781ae4c87e96ed2900201f6f3ccf972cd3d467b7",
+      "verified": {
+        "case": 168,
+        "cards": 6,
+        "excerpts": 9,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            82,
+            145
+          ],
+          "full": [
+            92,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "case": 169,
+      "ber": "79-7",
+      "source": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+      "finding": "Both opinions explain the purpose of review notice. A knew about the inspection and his connection to the work had ended years earlier.",
+      "citations": [
+        {
+          "id": 103130,
+          "resource": 118382,
+          "number": "68-6",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            15,
+            17
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ee7b89e4068fe7c75ed1a0b01a6e86fd700365ed053d6e562024aae644a912a7",
+          "passages": "15c-d 17a-b"
+        },
+        {
+          "id": 103131,
+          "resource": 118381,
+          "number": "68-11",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            17
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "d45859235fcbc288eda3bb3760eec433d2a9387e8db0692900e0be72103f7cd4",
+          "passages": "17a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "758a03cc94a2d4a07e4f88a4b13fe9b868eee23c28cd81e80be105ce1bdbd423",
+      "verified": {
+        "case": 169,
+        "cards": 2,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            70,
+            131
+          ],
+          "full": [
+            80,
+            181
+          ]
+        }
+      }
+    },
+    {
+      "case": 170,
+      "ber": "82-6",
+      "source": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+      "finding": "The apparent permission was provisional. The revised Code required consent for this adverse representation and the record showed none from the former client.",
+      "citations": [
+        {
+          "id": 103799,
+          "resource": 103740,
+          "number": "76-3",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            23,
+            25,
+            27
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "631817552ded3c7c3724fcecd31b7eeb1717bc87f53de7b934db2e82309daead",
+          "passages": "23j 25b-g 27a-b",
+          "citationContext": "In Case 76-3 an engineer could oppose the county’s position after resigning as its adviser. Here the Board considered that possibility, then ruled against serving as the contractor’s expert under the revised Code.",
+          "principleEstablished": "For this project the engineer had acquired specialized knowledge for the government. Section III.4.b required all interested parties’ consent, and the record showed none from the government."
+        }
+      ],
+      "related": [],
+      "ontology": "5c78717b44fea421133064bd6f32f0baf3f95c69a1d77c091b5035a989120c23",
+      "verified": {
+        "case": 170,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            50,
+            91
+          ],
+          "full": [
+            61,
+            127
+          ]
+        }
+      }
+    },
+    {
+      "case": 171,
+      "ber": "83-1",
+      "source": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+      "finding": "The earlier ruling stands. A approached current clients while still employed, so it did not authorize his conduct. The other two questions concerned the brochure.",
+      "citations": [
+        {
+          "id": 103962,
+          "resource": 103882,
+          "number": "77-11",
+          "link": 168,
+          "treatment": "distinguishing",
+          "lines": [
+            61,
+            63,
+            79
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1002f767c58e2f817325b83e6f3f4620ccb7840db06887a2ced28fc8ef6460ed",
+          "passages": "61b-d 63e-f 79a",
+          "principleEstablished": "A contacted current clients while still employed. Both facts distinguished his actions from general solicitation after departure in 77-11."
+        }
+      ],
+      "related": [],
+      "ontology": "1442c3414c72e81ad9b8d120a4407af3365060983222db0a8d979f5f06fae390",
+      "verified": {
+        "case": 171,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            79,
+            160
+          ],
+          "full": [
+            90,
+            218
+          ]
+        }
+      }
+    },
+    {
+      "case": 172,
+      "ber": "85-4",
+      "source": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+      "finding": "The Board preserved independent judgment and duties to a former client during the same proceeding. Ending the first engagement did not resolve this conflict.",
+      "citations": [
+        {
+          "id": 104447,
+          "resource": 104361,
+          "number": "76-3",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            51,
+            53,
+            61,
+            63
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "dc90e66dbc98733ae4a6ba8944f4a8fc36f30a70cab9616f63dddcf094de3a40",
+          "passages": "51a 53c 61b-d 63a",
+          "principleEstablished": "Resignation could address simultaneous advocacy in 76-3. Here ending the first engagement left duties to the former client during the proceeding."
+        },
+        {
+          "id": 104448,
+          "resource": 104362,
+          "number": "74-2",
+          "link": 104,
+          "treatment": "distinguishing",
+          "lines": [
+            55,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "cf96c1e0962b2a8df07aeeee739a39f9a0cfaca00393fa8d81c05d9432ffa744",
+          "passages": "55a-b 65a-d"
+        },
+        {
+          "id": 104449,
+          "resource": 104363,
+          "number": "82-2",
+          "link": 97,
+          "treatment": "supporting",
+          "lines": [
+            57,
+            61,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "7355b2d984ae3707caf560f1d618aca888f640103261dd680b6405a070f43436",
+          "passages": "57a 61a 65b"
+        },
+        {
+          "id": 104450,
+          "resource": 104364,
+          "number": "82-6",
+          "link": 170,
+          "treatment": "supporting",
+          "lines": [
+            59,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "93503cb2758081f7aa1ad915ea9f71d6901521d20b4d3f166f3bb41f7a067e42",
+          "passages": "59a-c 65b-d"
+        }
+      ],
+      "related": [],
+      "ontology": "b282e8d0af40885806a1bbc30db7616676f2293f25b76350730ebfb3e1c6212f",
+      "verified": {
+        "case": 172,
+        "cards": 4,
+        "excerpts": 11,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            72,
+            130
+          ],
+          "full": [
+            83,
+            183
+          ]
+        }
+      }
+    },
+    {
+      "case": 173,
+      "ber": "86-4",
+      "source": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+      "finding": "The Board recommended consultation before modifying the plans. Its two adverse findings concerned identification of changes and assumption of full responsibility.",
+      "citations": [
+        {
+          "id": 104771,
+          "resource": 118384,
+          "number": "79-7",
+          "link": 169,
+          "treatment": "distinguishing",
+          "lines": [
+            45,
+            47,
+            59
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "afb839cedb6fa47357eb39ed53927275fb2f0a327b5bb6ad01b91eb6ed39e314",
+          "passages": "45a 45c 47a-b 47e 59a-c",
+          "principleEstablished": "The Board recommended consulting A before modifying the plans. It allowed B to start the review without notice because the client had discharged A."
+        }
+      ],
+      "related": [],
+      "ontology": "3541d1675df0713396e78d311d2acaeabbbd389b79f0a0a2a159f31a7795f13f",
+      "verified": {
+        "case": 173,
+        "cards": 1,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            98,
+            208
+          ],
+          "full": [
+            109,
+            282
+          ]
+        }
+      }
+    }
+  ]
+}
