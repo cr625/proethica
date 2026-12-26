@@ -1,0 +1,758 @@
+{
+  "batch": 3,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 57,
+      "ber": "21-12",
+      "source": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+      "finding": "The examples illustrate communicating material safety information. The Board required the intern to give B the inspection history. The risk in other houses in 17-3 remained a possibility.",
+      "citations": [
+        {
+          "id": 99122,
+          "resource": 95208,
+          "number": "19-10",
+          "link": 132,
+          "treatment": "analogizing",
+          "lines": [
+            55,
+            57
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1af35bcdbe1c5124ce503e7b9c751e8bc017628e19aef0a4c71d77bf133687aa",
+          "passages": "55f-h 57a",
+          "principleEstablished": "The unanswered call left the danger unresolved. The earlier opinion required the engineer to continue working with the client and contact an appropriate authority in writing."
+        },
+        {
+          "id": 99123,
+          "resource": 95209,
+          "number": "07-10",
+          "link": 133,
+          "treatment": "analogizing",
+          "lines": [
+            59
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "36345ce87320a01d69721aea86ad2fd9282e16cf93ae7526569d57ee5041bbbc",
+          "passages": "59e-g"
+        },
+        {
+          "id": 99124,
+          "resource": 95210,
+          "number": "17-3",
+          "link": 78,
+          "treatment": "analogizing",
+          "lines": [
+            61,
+            63
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "704c456fed8b15e891a56fddc445e165624f0acae66744b6e230b31d95ce9c26",
+          "passages": "61f-h 63a-b"
+        },
+        {
+          "id": 99125,
+          "resource": 95211,
+          "number": "98-5",
+          "link": 79,
+          "treatment": "analogizing",
+          "lines": [
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "2078ee9249f56186ec91b886a00fd398cd8fdd63e50e1c5bbbef2bc92bdc193c",
+          "passages": "65c-d 67a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "de19550427fd0abe054819870897a18b1ebd5a37f29ebf5c1151ffcc199b7320",
+      "verified": {
+        "case": 57,
+        "cards": 4,
+        "excerpts": 7,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            81,
+            124
+          ],
+          "full": [
+            92,
+            188
+          ]
+        }
+      }
+    },
+    {
+      "case": 58,
+      "ber": "21-11",
+      "source": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+      "finding": "The Board contrasted safety in the inspection case with truthfulness in the funding case. The passage from 86-6 appears within the discussion of 05-5.",
+      "citations": [
+        {
+          "id": 99193,
+          "resource": 94465,
+          "number": "98-5",
+          "link": 79,
+          "treatment": "distinguishing",
+          "lines": [
+            49
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "71acc4d28c17d2772c61b45092b62cc707bb43a749d5721e53c0a0314ac64abc",
+          "passages": "49c-d"
+        },
+        {
+          "id": 99194,
+          "resource": 94467,
+          "number": "05-5",
+          "link": 134,
+          "treatment": "analogizing",
+          "lines": [
+            51,
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "efc1ea923ab64fd29e8590ce014755667434faca0134b0f6db9cebecaae64954",
+          "passages": "51c-d 53b"
+        },
+        {
+          "id": 99195,
+          "resource": 94466,
+          "number": "86-6",
+          "link": 135,
+          "treatment": "supporting",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "cd0f3b404092110867ad76981801005cf60795690cbedc94806efbfd2d2f565c",
+          "passages": "53a"
+        }
+      ],
+      "related": [],
+      "ontology": "a2a82780e86fb7c128256ae661b82ebb83891f5d58293499e1c5b6a23dd6586e",
+      "verified": {
+        "case": 58,
+        "cards": 3,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            93,
+            198
+          ],
+          "full": [
+            104,
+            268
+          ]
+        }
+      }
+    },
+    {
+      "case": 59,
+      "ber": "21-10",
+      "source": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+      "finding": "These are illustrations of clear dangers and notice. The present conclusion makes the reasons for notice depend on the engineer’s assessment. The timing of the hearing in the account of 76-4 differs from Doe’s original question.",
+      "citations": [
+        {
+          "id": 99288,
+          "resource": 118293,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "analogizing",
+          "lines": [
+            63
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1caeeaf7bb6281195b4cdacf534cf3de83a5ec98b4352fff8f5510145002582b",
+          "passages": "63c-d 63g-h",
+          "citationContext": "In Case 76-4 the engineer told the client the discharge would bring water quality below standards. The Board used that finding to illustrate a clear risk requiring notice despite the client’s instructions."
+        },
+        {
+          "id": 99289,
+          "resource": 118294,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "analogizing",
+          "lines": [
+            65,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "f840c9303b5369b9791dd97f90b2eafcb6bf7de8ace32497e2c298652f57ee66",
+          "passages": "65b-d 67a"
+        },
+        {
+          "id": 99290,
+          "resource": 118292,
+          "number": "17-3",
+          "link": 78,
+          "treatment": "analogizing",
+          "lines": [
+            69
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "3c52b65f0c19561833bca6159a165d59edb1f8608c1860606f43553dbbabc6e9",
+          "passages": "69c-f"
+        }
+      ],
+      "related": [],
+      "ontology": "aeabb1a66819016801e296b074392f1b723559704b4c210a9e98bd8b0fba9397",
+      "verified": {
+        "case": 59,
+        "cards": 3,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            73,
+            131
+          ],
+          "full": [
+            83,
+            185
+          ]
+        }
+      }
+    },
+    {
+      "case": 60,
+      "ber": "21-9",
+      "source": "cd19060ffa75fcae668cc4245ec9665c2e1f6ed80ed9181c1d3da0550a82b937",
+      "finding": "The engineer held the credential but lacked the local license. Case 04-11 addressed separate non-engineering expertise. The account of 20-1 must preserve its warning about trust.",
+      "citations": [
+        {
+          "id": 115951,
+          "resource": 115887,
+          "number": "95-10",
+          "link": 77,
+          "treatment": "supporting",
+          "lines": [
+            51,
+            65
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "9c960ef0e9b4509229ada8307fb2a02e3b98d7a934e4ab6021953109ebb5fa50",
+          "passages": "51e 65f",
+          "citationContext": "The Board compared A’s signature with the titles in ENGCO’s brochure in Case 95-10. The earlier Board allowed the title for people who met state licensing requirements without a degree."
+        },
+        {
+          "id": 115952,
+          "resource": 115888,
+          "number": "04-11",
+          "link": 128,
+          "treatment": "supporting",
+          "lines": [
+            53,
+            55,
+            69
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "f076f9a27836e01060e142b7d8988169db513fdfb46b5df61b38ec7fbd3eb415",
+          "passages": "53d 55c-d 69a-b"
+        },
+        {
+          "id": 115953,
+          "resource": 118295,
+          "number": "19-3",
+          "link": 129,
+          "treatment": "analogizing",
+          "lines": [
+            59
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "d617d5967e9a5aba426b9d2c33a36999f184b5d12c6a3ea7fe36965cb880dae4",
+          "passages": "59g-i"
+        },
+        {
+          "id": 115954,
+          "resource": 118296,
+          "number": "20-1",
+          "link": 130,
+          "treatment": "analogizing",
+          "lines": [
+            61
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "20ea7ccd62b4d48a1394a4e1731d111d4fed52fa2676c2c5da027d06c23e6462",
+          "passages": "61a-c",
+          "citationContext": "The Board described the omitted exam history as immaterial because the employer knew the intern had yet to pass. In Case 20-1 the Board also found the silence imprudent and damaging to trust."
+        }
+      ],
+      "related": [],
+      "ontology": "098bd7cbbf70c1acafc657a9dca26965bf9afd06df851157e671a92f92e37f0e",
+      "verified": {
+        "case": 60,
+        "cards": 4,
+        "excerpts": 7,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            67,
+            121
+          ],
+          "full": [
+            78,
+            172
+          ]
+        }
+      }
+    },
+    {
+      "case": 72,
+      "ber": "76-4",
+      "source": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+      "finding": "The opinion expressly describes the facts as unrelated. The quotation supports the public welfare principle. Retain the separate citation and resource identifiers.",
+      "citations": [
+        {
+          "id": 101010,
+          "resource": 100928,
+          "number": "67-10",
+          "link": 82,
+          "treatment": "supporting",
+          "lines": [
+            13
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "65acc7f4719a8b38965af38d37c0756d9cf6b569d79fd0df950b156485709493",
+          "passages": "13o-p"
+        }
+      ],
+      "related": [],
+      "ontology": "d2ea667efa7860000de445a22526b962564a7229acb4a4cb2f08bb196ac08f92",
+      "verified": {
+        "case": 72,
+        "cards": 1,
+        "excerpts": 1,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            84,
+            176
+          ],
+          "full": [
+            94,
+            243
+          ]
+        }
+      }
+    },
+    {
+      "case": 73,
+      "ber": "21-7",
+      "source": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+      "finding": "The Board drew parallels about raising safety concerns. The regulator and the vehicle study belonged to the earlier cases. The present report required information about blackouts and storage.",
+      "citations": [
+        {
+          "id": 115789,
+          "resource": null,
+          "number": "98-5",
+          "link": 79,
+          "treatment": "analogizing",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "d02a0c74617c762c9ea0a35a348b102dcc868e6c673d056ed007e7abd3d580f0",
+          "passages": "87k 89a-b"
+        },
+        {
+          "id": 115790,
+          "resource": null,
+          "number": "20-4",
+          "link": 76,
+          "treatment": "analogizing",
+          "lines": [
+            91
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a5e3fc888c8c0740656d696a7123b39e84e4c46cc5b3a07d6713bd7dac277dfa",
+          "passages": "91a-c"
+        },
+        {
+          "id": 115791,
+          "resource": null,
+          "number": "16-5",
+          "link": 165,
+          "treatment": "analogizing",
+          "lines": [
+            93
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "3244c2a1261a376e4ef63231e4abb2871a8ceaee8fed978492bf2ff24b84c313",
+          "passages": "93c-d"
+        }
+      ],
+      "related": [],
+      "ontology": "f6e89e0f50d64428cdce648075485c810a025ff37c5de41e76726b3028476b10",
+      "verified": {
+        "case": 73,
+        "cards": 3,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            97,
+            200
+          ],
+          "full": [
+            108,
+            272
+          ]
+        }
+      }
+    },
+    {
+      "case": 74,
+      "ber": "02-5",
+      "source": "f2e9e18524529880335823ca13d357940776d60488f09a61a9c804af682cc699",
+      "finding": "The earlier cases concern competence for the assignment. The Board separates that concern from whether a recent paper already set the applicable design standard.",
+      "citations": [
+        {
+          "id": 109716,
+          "resource": 109641,
+          "number": "98-8",
+          "link": 109,
+          "treatment": "distinguishing",
+          "lines": [
+            53,
+            65
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "80cabb4e283436c534767f34f436d130a40b18270e71482db90ba049407f521b",
+          "passages": "53e-g 65a"
+        },
+        {
+          "id": 109717,
+          "resource": 109642,
+          "number": "94-8",
+          "link": 110,
+          "treatment": "distinguishing",
+          "lines": [
+            55,
+            57
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "c09d6a2f99d4a8a16e1d5637cd2724d36003818aeddef1c895c2e0757fa22e81",
+          "passages": "55e 57b-c"
+        },
+        {
+          "id": 109718,
+          "resource": 109643,
+          "number": "85-3",
+          "link": 158,
+          "treatment": "distinguishing",
+          "lines": [
+            59,
+            61
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "f91e2d1a89b2b5e2606be660a26b45ad25e2f412cac7f6a973eb30682b61c0f6",
+          "passages": "59e-f 61e"
+        }
+      ],
+      "related": [],
+      "ontology": "182a84cd4c567ea0e2e95aa87b3c44387be4bdf2fc6893e1d7228ca929e05af6",
+      "verified": {
+        "case": 74,
+        "cards": 3,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            68,
+            123
+          ],
+          "full": [
+            79,
+            178
+          ]
+        }
+      }
+    },
+    {
+      "case": 75,
+      "ber": "14-8",
+      "source": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+      "finding": "Case 98-4 involved unrelated work. The Board distinguished the same pending water rights dispute, where obligations to both employer and client continued.",
+      "citations": [
+        {
+          "id": 112676,
+          "resource": 112605,
+          "number": "98-4",
+          "link": 179,
+          "treatment": "distinguishing",
+          "lines": [
+            53,
+            55
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "64ee2b0aae6f8ba5e52fa4dc74d03097aeeb709a0f63c131da613e93cb3d610e",
+          "passages": "53g-i 53l 55a-b",
+          "citationContext": "In 98-4 the engineer worked for and against the same company in unrelated matters. Here the state opposed the very analysis A had prepared for the former client.",
+          "principleEstablished": "An engineer can take a position adverse to a former client on an unrelated matter. In this proceeding A needed consent from both the former firm and its client."
+        }
+      ],
+      "related": [],
+      "ontology": "3a735826e0c4bbf5c6f32c944dc53ff3ef9c47a78b552ae8ddbec07b90570431",
+      "verified": {
+        "case": 75,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            80,
+            163
+          ],
+          "full": [
+            91,
+            224
+          ]
+        }
+      }
+    },
+    {
+      "case": 76,
+      "ber": "20-4",
+      "source": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+      "finding": "The examples support public protection despite contrary directions or confidentiality. Both engineers had independent duties even if they submitted a joint report.",
+      "citations": [
+        {
+          "id": 115393,
+          "resource": 118300,
+          "number": "00-5",
+          "link": 137,
+          "treatment": "supporting",
+          "lines": [
+            45
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "1e19dfcd1416ca5954227a23b1c3659f82a6af79584c01c861caf00a9c484fbb",
+          "passages": "45a-b",
+          "citationContext": "The Board invoked Case 00-5, in which a damaged bridge reopened with a five-ton limit. The earlier opinion called for enforcing the limit and pursuing further action if necessary."
+        },
+        {
+          "id": 115394,
+          "resource": 118301,
+          "number": "19-10",
+          "link": 132,
+          "treatment": "supporting",
+          "lines": [
+            45
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "455d117e6f67d6e1aa64b432981eae43116f5d2252de5ece209524e5a6406de2",
+          "passages": "45c-f"
+        },
+        {
+          "id": 115395,
+          "resource": 118302,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            47,
+            51
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "fb1ecd0f7f36c1d1a25d3cd14b16180b5d5ba5467b719bd3597a2d336e6d47f2",
+          "passages": "47c-f 51e"
+        }
+      ],
+      "related": [],
+      "ontology": "70c3e9c11814ccc27bdaee99e112b9e12fc0bb98d2daebb2bb61d1f6c877bfa2",
+      "verified": {
+        "case": 76,
+        "cards": 3,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            87,
+            197
+          ],
+          "full": [
+            98,
+            262
+          ]
+        }
+      }
+    },
+    {
+      "case": 78,
+      "ber": "17-3",
+      "source": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+      "finding": "The Board placed the subdivision danger between the bridge and barn cases. It mentioned the remaining three cases together in the bridge discussion. Preserve the distinction between a duty fulfilled and further prudent steps.",
+      "citations": [
+        {
+          "id": 114101,
+          "resource": 118303,
+          "number": "00-5",
+          "link": 137,
+          "treatment": "analogizing",
+          "lines": [
+            53,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "fc1cd89702a9e0a71493a409ff7f6ca0fa5ece4359ce9b054f269a8c4e47ff39",
+          "passages": "53x-y 61a"
+        },
+        {
+          "id": 114102,
+          "resource": 118304,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "1d47b1be908aba24ab351de6fa2b212b40c05ed45249f4bab8bb8ecd5ed64911",
+          "passages": "53{"
+        },
+        {
+          "id": 114103,
+          "resource": 118305,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "supporting",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0cd9348f84ae911998f0a6e1056ce893b20ccbd53b8f876b7ecb15aa29386922",
+          "passages": "53{"
+        },
+        {
+          "id": 114104,
+          "resource": 118306,
+          "number": "92-6",
+          "link": 149,
+          "treatment": "supporting",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "762cb44f8f8e14b519d72a7344e4a702d3238b75b96b8b58c4b7ff41518b8540",
+          "passages": "53{"
+        },
+        {
+          "id": 114105,
+          "resource": 114017,
+          "number": "07-10",
+          "link": 133,
+          "treatment": "distinguishing",
+          "lines": [
+            55,
+            57,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e9c1d9d8ebadd81f350e8c941dd644f31bd383e9ff85be78a5d1a6dbc1295581",
+          "passages": "55g 57h-i 61a"
+        }
+      ],
+      "related": [],
+      "ontology": "445a3026213b73927867591114721b247b08fe03ae6360f073ad2f71fab9dace",
+      "verified": {
+        "case": 78,
+        "cards": 5,
+        "excerpts": 8,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            98,
+            168
+          ],
+          "full": [
+            109,
+            241
+          ]
+        }
+      }
+    }
+  ]
+}
