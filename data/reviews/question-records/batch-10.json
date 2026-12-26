@@ -1,0 +1,234 @@
+{
+ "cases": {
+  "121": {
+   "source_sha256": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+   "case_graph_sha256": "fd1931635996cf12c43dc1096dff020ef29d12f89e57a37cbd281c609bb115fd",
+   "finding": "The vendor’s invitation preceded the order. A then offered facilities services without relevant experience. The evidence was present. We put the two actions in source order.",
+   "questions": {
+    "99481": {
+     "question": "case-121#Question_1",
+     "previous_pairs": 0,
+     "roles": [
+      94765,
+      94767
+     ],
+     "actions": [
+      94806,
+      94807
+     ],
+     "events": [
+      94812
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions"
+     ]
+    }
+   }
+  },
+  "136": {
+   "source_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+   "case_graph_sha256": "6a571aba4202b8b191368f6b3d0f30ac9f5914aa65420ccd49a083616939954d",
+   "finding": "A told the attorney and followed the instruction to keep the danger confidential. The specific conflict was between confidentiality and immediate warning to tenants and authorities. The general safety rule supplies the reason for warning.",
+   "questions": {
+    "105678": {
+     "question": "case-136#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      105547,
+      105548,
+      105570,
+      105550,
+      105549
+     ],
+     "actions": [
+      105609,
+      105610,
+      105611,
+      105612,
+      105613
+     ],
+     "events": [
+      105614,
+      105615
+     ],
+     "pairs": [
+      [
+       105585,
+       105602
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "142": {
+   "source_sha256": "49e651b0099e50e14a3657ff42842104a52f52c4f76656ff085481b72da008bb",
+   "case_graph_sha256": "4bf4599df4a634dae675bee0ea2c37a2b9984bfe3bbf8d91fffbe87f9021abb6",
+   "finding": "A proposed testing, X declined and A later considered testimony. Consumer safety and confidentiality could affect what A could disclose if an agreement applied. The Board addressed good faith reporting to authorities separately.",
+   "questions": {
+    "113951": {
+     "question": "case-142#Question_1",
+     "previous_pairs": 3,
+     "roles": [
+      113805,
+      113806,
+      113807,
+      113808,
+      113809,
+      113810,
+      113811
+     ],
+     "actions": [
+      113883,
+      113884,
+      113885,
+      113886
+     ],
+     "events": [
+      113888,
+      113889,
+      113890
+     ],
+     "pairs": [
+      [
+       113841,
+       113873
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "150": {
+   "source_sha256": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+   "case_graph_sha256": "9cf810bb1cbf7bfcc3c540fe9f85b8725ead752b22b4f974d0b2c8fc420a3c8c",
+   "finding": "B reported that the problem remained. The manager described an investigation. A threatened an external report. The Board explicitly weighed public safety against service to MedTech and recommended first checking internal progress.",
+   "questions": {
+    "111730": {
+     "question": "case-150#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      111594,
+      111595,
+      111596,
+      111597,
+      111599
+     ],
+     "actions": [
+      111659,
+      111660,
+      111661,
+      111662,
+      111663,
+      111664,
+      111665
+     ],
+     "events": [
+      111666,
+      111667,
+      111668
+     ],
+     "pairs": [
+      [
+       111627,
+       111649
+      ]
+     ],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "176": {
+   "source_sha256": "25665f94aa4fc21196211fa561b663b9d0688c531bd155babe9adc79cc03f461",
+   "case_graph_sha256": "0ca094235a60c98709ff3cec2ce769ad08faad68a1fc5f5705a064adf49c0088",
+   "finding": "The Owner criticized A’s finding for the Contractor. The Board said A fulfilled the duty of loyalty by giving an impartial interpretation. The Owner’s preference was no duty to favor the Owner.",
+   "questions": {
+    "106717": {
+     "question": "case-176#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      106594,
+      106596,
+      106597,
+      106595
+     ],
+     "actions": [
+      106648,
+      106649,
+      106650,
+      106651,
+      106652,
+      106653
+     ],
+     "events": [
+      106654,
+      106655
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "179": {
+   "source_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+   "case_graph_sha256": "b56da5a2d6ecf674fea49a8e1ef67cebcb2a8ba1d9db1d50aebf7b7f7de0bfa1",
+   "finding": "ABC retained A for the first patent case. X then retained her for a plaintiff in an unrelated matter. ABC later retained her in another patent case. Cross-examination raised a concern about loyalty without establishing a conflict.",
+   "questions": {
+    "108535": {
+     "question": "case-179#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      108417,
+      108418,
+      108419,
+      108420,
+      108421
+     ],
+     "actions": [
+      108468,
+      108469,
+      108470,
+      108471
+     ],
+     "events": [
+      108474,
+      108475,
+      108476
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 6,
+  "panes": 48,
+  "graph_views": 12,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
