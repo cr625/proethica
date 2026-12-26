@@ -1,0 +1,40 @@
+{
+ "database": {
+  "opinions": 120,
+  "prompt_records": 3145,
+  "authors": 120,
+  "ontserve_duties": 461,
+  "direct_capabilities": 424,
+  "all_questions": 179,
+  "verified_r": 731,
+  "verified_a": 692,
+  "verified_e": 413,
+  "all_pairs": 16,
+  "verified_d": 32,
+  "unpublished_duties": 5,
+  "absent_working_rows": 0,
+  "other_names": 118,
+  "missing_capability_edges": 16
+ },
+ "board_candidates": 79,
+ "additional_case": 13,
+ "removed_roles": 80,
+ "named_references": 408,
+ "confirmed_predicates": 330,
+ "new_ontserve_duties": 11,
+ "removed_working_duties": 6,
+ "restored": 3,
+ "verified_types": 3995,
+ "validated_graph_changes": 14,
+ "additional_warnings": 0,
+ "previous_warning": "Developers_Regulated_Parties in case 79",
+ "tests": 284,
+ "argument_reviews": 120,
+ "graph_views": 240,
+ "tabs": 960,
+ "followups": {
+  "other_capability_references": 134,
+  "opinions": 43,
+  "category_entries": 147
+ }
+}
