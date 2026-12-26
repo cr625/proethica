@@ -1,0 +1,739 @@
+{
+  "batch": 4,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 79,
+      "ber": "98-5",
+      "source": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+      "finding": "Separate justified refusal from withdrawal. The expenditure dispute involved no comparable safety danger. The city engineer’s warnings did not reach the authorities who could act.",
+      "citations": [
+        {
+          "id": 108686,
+          "resource": 108595,
+          "number": "92-4",
+          "link": 175,
+          "treatment": "supporting",
+          "lines": [
+            49
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "20c4c9ef0fa2cc5942ad9c32f1bebd968a19e2c44a33325611f50954d15abbe1",
+          "passages": "49j-k",
+          "citationContext": "The Board cited 92-4 to explain why an engineer should stand by a safety judgment despite pressure to approve a permit.",
+          "principleEstablished": "In 92-4 the engineer had to refuse the permit and remain involved to protect the public."
+        },
+        {
+          "id": 108687,
+          "resource": 108596,
+          "number": "65-12",
+          "link": 160,
+          "treatment": "supporting",
+          "lines": [
+            51
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "76c776607844899158edb1d27ae517251f5f902a98f5826aba7560402bca2af1",
+          "passages": "51a-c",
+          "citationContext": "The Board drew on 65-12 to show that refusing work on machinery believed unsafe could put the engineers’ jobs at risk.",
+          "principleEstablished": "The engineers had to raise the danger with their employer and decline participation while the safety concern remained unresolved."
+        },
+        {
+          "id": 108688,
+          "resource": 108597,
+          "number": "82-5",
+          "link": 157,
+          "treatment": "distinguishing",
+          "lines": [
+            53
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "4f4caf720f1d97d66fef6402b72fea21124a1a26231356332be5d5ac58c53aff",
+          "passages": "53a-b",
+          "citationContext": "In 82-5 the engineer reported costs and delays to the employer. The Board distinguished that dispute from one involving public safety.",
+          "principleEstablished": "After the employer rejected the reports, the engineer could pursue the expenditure concern as a matter of conscience."
+        },
+        {
+          "id": 108689,
+          "resource": 108598,
+          "number": "88-6",
+          "link": 92,
+          "treatment": "supporting",
+          "lines": [
+            55,
+            59
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "4d7c5ef443604a8d86cd7f9eb781ff1167d23c93e7e7f3f6953d59953168d22c",
+          "passages": "55c-d 59b",
+          "citationContext": "Case 88-6 illustrates why an engineer may need to go beyond city officials who persistently disregard safety obligations.",
+          "principleEstablished": "The city engineer’s warnings to local officials were insufficient. The Board identified state officials as the likely proper authorities."
+        }
+      ],
+      "related": [],
+      "ontology": "b6ae9e8be9f888101fa6d0ad744e40d3bac299833929cd811dd5944843edb629",
+      "verified": {
+        "case": 79,
+        "cards": 4,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            85,
+            160
+          ],
+          "full": [
+            96,
+            224
+          ]
+        }
+      }
+    },
+    {
+      "case": 82,
+      "ber": "67-10",
+      "source": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+      "finding": "The previous assignment concerned a particular product. A’s advocacy concerned product quality generally. The earlier safety obligation remained distinct from management’s commercial choice.",
+      "citations": [
+        {
+          "id": 101484,
+          "resource": 118307,
+          "number": "61-10",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            19,
+            21
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0fad329c2c9458295d18f2e400d1cf381d2b4c2dbdf50bc2341e2e9771989251",
+          "passages": "19a 21a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "cdb963ca965f00cb1e392622563c88fec3ebd9f2955f08a5a492845211e10f09",
+      "verified": {
+        "case": 82,
+        "cards": 1,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            61,
+            118
+          ],
+          "full": [
+            71,
+            162
+          ]
+        }
+      }
+    },
+    {
+      "case": 83,
+      "ber": "07-6",
+      "source": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+      "finding": "The Board distinguished the earlier reasons for caution from a qualified biologist’s assessment. The earlier duty to report safety violations in 89-7 still applied there. Case 04-8 involved an actual violation.",
+      "citations": [
+        {
+          "id": 111007,
+          "resource": 110919,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "distinguishing",
+          "lines": [
+            79,
+            81
+          ],
+          "changed": [
+            "citationContext",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "93dca5ecce1935011d65b9aa170b5b635e3f216fb4d9f9219655ef9a85b74d72",
+          "passages": "79b-d 81b-c",
+          "citationContext": "The Board contrasted the client’s confidence and the engineer’s limited expertise in 89-7 with the biologist’s assessment here. In 89-7 the Board ultimately required notice to public authorities.",
+          "principleEstablished": "Caution in evaluating a concern did not excuse the failure to report known safety violations in 89-7."
+        },
+        {
+          "id": 111008,
+          "resource": 110920,
+          "number": "97-13",
+          "link": 100,
+          "treatment": "distinguishing",
+          "lines": [
+            69,
+            81
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "50e1676be63ab136570f12f7107c5a3fa95df7f689463498b34c200f5b95446c",
+          "passages": "69a 81d-e"
+        },
+        {
+          "id": 111009,
+          "resource": 110921,
+          "number": "04-8",
+          "link": 86,
+          "treatment": "distinguishing",
+          "lines": [
+            77
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "57ed28b86b4a83cc797474576639ee4cd98bcf635ccd47c14513de7626b14758",
+          "passages": "77d-f"
+        }
+      ],
+      "related": [],
+      "ontology": "8599624c30d909f0ccb06169be8a5b0682912a07302973477d063f1f7a873fd1",
+      "verified": {
+        "case": 83,
+        "cards": 3,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            83,
+            151
+          ],
+          "full": [
+            94,
+            213
+          ]
+        }
+      }
+    },
+    {
+      "case": 84,
+      "ber": "89-7",
+      "source": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+      "finding": "The Board discussed three cases together without finding that any defined the disclosure exception. Identify 85-4 and 87-2 individually. The Board applied 84-5 to the failure to act on a danger.",
+      "citations": [
+        {
+          "id": 105329,
+          "resource": 118308,
+          "number": "61-8",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            71
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "dc02e6e1c3dfee26656cfd1842c9e46bc32163f50269414c250729a71a38137c",
+          "passages": "71a-b"
+        },
+        {
+          "id": 105330,
+          "resource": 118309,
+          "number": "82-2",
+          "link": 97,
+          "treatment": "distinguishing",
+          "lines": [
+            73,
+            75
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "720d48037e875555efec08be466f3cbc271b27b6a6ea9178479f4303649921d2",
+          "passages": "73a-b 73e 75a"
+        },
+        {
+          "id": 105331,
+          "resource": 105246,
+          "number": "85-4",
+          "link": 172,
+          "treatment": "distinguishing",
+          "lines": [
+            79
+          ],
+          "changed": [
+            "caseCitation",
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "08a26d71888439f40acd0f1bd9bd6bf73ce016ad206a3df6e3a97409acc35de2",
+          "passages": "79a-c",
+          "citationContext": "The Board included 85-4 with 82-2 and 87-2 as earlier interpretations of Section II.1.c. In 85-4 an engineer proposed a separate analysis after working for the other side.",
+          "caseCitation": "Case 85-4"
+        },
+        {
+          "id": 105332,
+          "resource": 105247,
+          "number": "87-2",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            79
+          ],
+          "changed": [
+            "caseCitation",
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "b3981f3205e908a1d337c3064f5e95f51f7e5a0aa3033678defa434500a7a79c",
+          "passages": "79a-c",
+          "citationContext": "The Board cited 87-2 alongside 82-2 and 85-4. The three decisions left open which Code provisions would release an engineer from the duty of confidentiality.",
+          "caseCitation": "Case 87-2"
+        },
+        {
+          "id": 105333,
+          "resource": 118310,
+          "number": "84-5",
+          "link": 89,
+          "treatment": "supporting",
+          "lines": [
+            81,
+            83,
+            85
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "824dc278600aa0e9b20e22a309cf44a228dd5f6baa82b214b5d66cab5784e51f",
+          "passages": "81e 83a-c 85b"
+        }
+      ],
+      "related": [],
+      "ontology": "12f711c6ed8f0ed85905ba1239eb2a470d7536350c4a41d6136344007561626f",
+      "verified": {
+        "case": 84,
+        "cards": 5,
+        "excerpts": 9,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            89,
+            198
+          ],
+          "full": [
+            100,
+            267
+          ]
+        }
+      }
+    },
+    {
+      "case": 85,
+      "ber": "99-8",
+      "source": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+      "finding": "The cases shared concerns about public funds. The dam case involved the obligation to complete the plans. The earlier case concerned the option to pursue an employer’s rejected reports.",
+      "citations": [
+        {
+          "id": 109021,
+          "resource": 108923,
+          "number": "82-5",
+          "link": 157,
+          "treatment": "distinguishing",
+          "lines": [
+            59,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "38d001cf1cb9f72f1f1f8c4fb3b3a8cbe2eefdd20dc1367547d2eb17a2cb0443",
+          "passages": "59b 61a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "5d020bddbd383fd3a290cafa36b6910c51aca346ca5d4c81e66969f9cbb53d89",
+      "verified": {
+        "case": 85,
+        "cards": 1,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            104,
+            203
+          ],
+          "full": [
+            115,
+            279
+          ]
+        }
+      }
+    },
+    {
+      "case": 86,
+      "ber": "04-8",
+      "source": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+      "finding": "A directly observed the fill. The earlier engineer received a confidence in 89-7 and inferred a possible cause from an inspection in 97-13. Preserve the reporting and follow-up qualifications in each.",
+      "citations": [
+        {
+          "id": 110318,
+          "resource": 110241,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "distinguishing",
+          "lines": [
+            73,
+            87,
+            89
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "9c32e1193d2127321c2a21ff4d1cbc0f3aa76958d9eca906fee1d79211371bb0",
+          "passages": "73a 87c-d 89a"
+        },
+        {
+          "id": 110319,
+          "resource": 110242,
+          "number": "97-13",
+          "link": 100,
+          "treatment": "distinguishing",
+          "lines": [
+            79,
+            87,
+            89
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "99b91bceb009d57da45a12079c2f273ff480f84cce74b66037ab460a58402f92",
+          "passages": "79a 87f 89a"
+        }
+      ],
+      "related": [],
+      "ontology": "54f43f881738ea6dcb596700bb76ae8e68c61588489aac17d033b0cb0316a43c",
+      "verified": {
+        "case": 86,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            74,
+            131
+          ],
+          "full": [
+            85,
+            188
+          ]
+        }
+      }
+    },
+    {
+      "case": 87,
+      "ber": "18-9",
+      "source": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+      "finding": "The wetlands cases concerned a violation and a material omission. The Board here recommended discussions and withdrawal on refusal. It suggested code advocacy separately.",
+      "citations": [
+        {
+          "id": 114442,
+          "resource": 118312,
+          "number": "04-8",
+          "link": 86,
+          "treatment": "analogizing",
+          "lines": [
+            55,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "33f9de7942321ee620d81976e91c56632285635b116746e111a3bbcd0183e45b",
+          "passages": "55c-d 55f 61d"
+        },
+        {
+          "id": 114443,
+          "resource": 114363,
+          "number": "07-6",
+          "link": 83,
+          "treatment": "analogizing",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "7ade4376304f5e141bc54ecd064947b716986fa695e61b415dea985468f4f1b1",
+          "passages": "57b-e"
+        }
+      ],
+      "related": [],
+      "ontology": "dea072d4d772fed6944cead1f1637b1b98d42c9db1e47014733bc8bf905b86b7",
+      "verified": {
+        "case": 87,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            69,
+            138
+          ],
+          "full": [
+            80,
+            190
+          ]
+        }
+      }
+    },
+    {
+      "case": 88,
+      "ber": "21-2",
+      "source": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+      "finding": "The printed 07.6 describes the bird species opinion 07-6. Preserve that spelling and the link. The surge case concerned a design standard. The crossing opinion discussed evaluation and reporting first.",
+      "citations": [
+        {
+          "id": 115601,
+          "resource": null,
+          "number": "07-6",
+          "link": 83,
+          "treatment": "analogizing",
+          "lines": [
+            91
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "95ce2399c2570ad9ad7aef096d7e654082605ac194f25f19b6c60302119c0821",
+          "passages": "91a 91d-e"
+        },
+        {
+          "id": 115602,
+          "resource": null,
+          "number": "18-9",
+          "link": 87,
+          "treatment": "supporting",
+          "lines": [
+            93,
+            101
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a10ebace0436798b5c1bbe2de1b4535f356b6d0da67b4e7564741cc3914f75ce",
+          "passages": "93b-d 101b-c"
+        }
+      ],
+      "related": [],
+      "ontology": "f8ab89c6d3fd9be9f38e39c15e6244bbe0b99261da3e17ce29d25fe7dd4fbdce",
+      "verified": {
+        "case": 88,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            93,
+            197
+          ],
+          "full": [
+            104,
+            267
+          ]
+        }
+      }
+    },
+    {
+      "case": 91,
+      "ber": "98-2",
+      "source": "9985ea9d818736dbb45e1bfd5fdf6ca90f85b093bf4ad68cb58b61351c0f4c1d",
+      "finding": "The Board expressly endorsed 76-6 despite a difference in how the benefit was arranged. The four additional citations jointly support consistent conduct. The opinion supplies no individual holdings for them.",
+      "citations": [
+        {
+          "id": 108348,
+          "resource": 108289,
+          "number": "96-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            43,
+            45
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "566eb88aa62340a5ff9a1178ee1e71dbeb6109b772fd8e7162bef72f0906deb0",
+          "passages": "43g-h 45a-b"
+        },
+        {
+          "id": 108349,
+          "resource": 108290,
+          "number": "76-6",
+          "link": 167,
+          "treatment": "supporting",
+          "lines": [
+            47
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "54d971451d31446bf4e4b50deabb587783570fa16e5dc92b58f0629a641d0fc2",
+          "passages": "47a-c"
+        },
+        {
+          "id": 108350,
+          "resource": 108291,
+          "number": "87-5",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            47
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "03d25e5db5485c5030b7d3df3a439c55339542996213a7a9cfa026292bd8f340",
+          "passages": "47d 47g"
+        },
+        {
+          "id": 108351,
+          "resource": 108292,
+          "number": "79-8",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            47
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "4dbaa919a77ff2238d03e4997221b8df7b984939649d77a9ef5a434f2a46d75a",
+          "passages": "47d 47g"
+        },
+        {
+          "id": 108352,
+          "resource": 108293,
+          "number": "87-4",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            47
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "5d6058094323852b6f3c58d349bdc5b9faa05c9bfaa7a6a34a4b86c96de9425e",
+          "passages": "47d 47g"
+        },
+        {
+          "id": 108353,
+          "resource": 108294,
+          "number": "81-4",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            47
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "3da19113f837ebbb80d0c1d5f421c1204b4c3f9aa1ace22903cfaee410ca672e",
+          "passages": "47d 47g"
+        }
+      ],
+      "related": [],
+      "ontology": "c87127da08dcd5aba5a6b67499d593122a20a9e7078c7b672951f88fd57b1384",
+      "verified": {
+        "case": 91,
+        "cards": 6,
+        "excerpts": 11,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            66,
+            88
+          ],
+          "full": [
+            77,
+            134
+          ]
+        }
+      }
+    },
+    {
+      "case": 92,
+      "ber": "88-6",
+      "source": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+      "finding": "Job loss was a risk in both examples. The Board distinguished the earlier internal dispute from a public hazard requiring notice to proper authorities and withdrawal.",
+      "citations": [
+        {
+          "id": 105136,
+          "resource": 118315,
+          "number": "65-12",
+          "link": 160,
+          "treatment": "analogizing",
+          "lines": [
+            55,
+            75
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "f53cfe49cd0cae8517433d327923433125dcda72336f2c581f6bb7c47859bbb5",
+          "passages": "55b-c 75b-c"
+        },
+        {
+          "id": 105137,
+          "resource": 118316,
+          "number": "82-5",
+          "link": 157,
+          "treatment": "distinguishing",
+          "lines": [
+            59,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "fd4c4b59f32e6c873ab9c9e5c8cfdfd289a9fbae4fc0e65e2c0cc3c7cebb1d14",
+          "passages": "59a-b 65a"
+        }
+      ],
+      "related": [],
+      "ontology": "17a3777d06dde2848e2f92512eb3723beb4cdbfe9d68d9e8a0813c34938c063d",
+      "verified": {
+        "case": 92,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            112,
+            263
+          ],
+          "full": [
+            123,
+            352
+          ]
+        }
+      }
+    }
+  ]
+}
