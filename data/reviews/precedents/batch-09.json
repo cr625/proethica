@@ -1,0 +1,560 @@
+{
+  "batch": 9,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 147,
+      "ber": "97-11",
+      "source": "6713d676659fa02f4fbe11773e69a0046db82e7f216a51fb3c829d0d76c3801a",
+      "finding": "The Board used both brochure cases to ask whether silence would mislead the client. A pending allegation alone required no automatic disclosure.",
+      "citations": [
+        {
+          "id": 107990,
+          "resource": 118362,
+          "number": "83-1",
+          "link": 171,
+          "treatment": "distinguishing",
+          "lines": [
+            55,
+            57,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "66cb0b60779ffb5fe8181aa3290e2f1888ef73e0b89b90a8fcbc367069dd9180",
+          "passages": "55a-b 57a-b 61a-d"
+        },
+        {
+          "id": 107991,
+          "resource": 118363,
+          "number": "90-4",
+          "link": 174,
+          "treatment": "distinguishing",
+          "lines": [
+            59,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "61871cbf83b4ade4571581fe13e955cdcef88b7d56216df0cfd91e0d9ecf53e2",
+          "passages": "59a-e 61a-d"
+        }
+      ],
+      "related": [],
+      "ontology": "6a149f912ba89e772d8a7ff35dc4e79d6841432329c31bc09e764929cb8f1fb4",
+      "verified": {
+        "case": 147,
+        "cards": 2,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            57,
+            99
+          ],
+          "full": [
+            68,
+            140
+          ]
+        }
+      }
+    },
+    {
+      "case": 148,
+      "ber": "03-6",
+      "source": "688ec517cbc68ad51fb4e610d912ab08b6e966bdee5c9bcf859a03f02ba7ab8c",
+      "finding": "The Board distinguished a proven violation from a complaint. It used 75-5 to explain why conduct outside engineering could matter to the employer.",
+      "citations": [
+        {
+          "id": 110160,
+          "resource": 110087,
+          "number": "97-11",
+          "link": 147,
+          "treatment": "distinguishing",
+          "lines": [
+            85,
+            91
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "872d1f400543b33d0d2578062587638c3bbf83108fe282ecadaab6dda507e76c",
+          "passages": "85a-b 91a-c"
+        },
+        {
+          "id": 110161,
+          "resource": 110088,
+          "number": "75-5",
+          "link": 151,
+          "treatment": "supporting",
+          "lines": [
+            89,
+            91
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ead4cdd4972973ce128b7aa036d7acef55bf6b29ed59f53100052f19a57a024d",
+          "passages": "89a 89e 91d-f"
+        }
+      ],
+      "related": [],
+      "ontology": "77577fe9347c478dcc62f52b52638041f730b2d8cad245ac761a35207c30b8d3",
+      "verified": {
+        "case": 148,
+        "cards": 2,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            59,
+            110
+          ],
+          "full": [
+            70,
+            157
+          ]
+        }
+      }
+    },
+    {
+      "case": 149,
+      "ber": "92-6",
+      "source": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+      "finding": "Both apartment opinions informed the safety principle. Here the Board required clear advice and a recommendation for analysis. It did not assume the samples were hazardous.",
+      "citations": [
+        {
+          "id": 106336,
+          "resource": 106252,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            85,
+            89
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "ee68c0203cbc0667a49b07c0893e4314a0ddb6ac8a0397c429934a601d785d10",
+          "passages": "85a-b 85h-j 89a-b",
+          "principleEstablished": "In 89-7 the engineer had to alert authorities. In the drums case B had to tell the client what he suspected and recommend analysis and lawful disposal if the hazard was confirmed."
+        },
+        {
+          "id": 106337,
+          "resource": 106253,
+          "number": "90-5",
+          "link": 136,
+          "treatment": "supporting",
+          "lines": [
+            87,
+            89
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ea6d51002d5173f53d49543b78ff5379889803b1790ac423c9a6b7672a688999",
+          "passages": "87a 87h-i 89a-d"
+        }
+      ],
+      "related": [],
+      "ontology": "16d55689ce0b10b7b5ba65dabbc7168b7586565c7b62a83b5aea834dc3736f45",
+      "verified": {
+        "case": 149,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            80,
+            144
+          ],
+          "full": [
+            91,
+            202
+          ]
+        }
+      }
+    },
+    {
+      "case": 150,
+      "ber": "08-10",
+      "source": "979b88235e3889e00fd036890439c2961aecae66bfea5e5da5d6b67556044481",
+      "finding": "The earlier report rested on personal knowledge at a hearing. The Board called for internal inquiry into the suspected defect and left outside action conditional.",
+      "citations": [
+        {
+          "id": 111697,
+          "resource": 111613,
+          "number": "76-4",
+          "link": 72,
+          "treatment": "distinguishing",
+          "lines": [
+            47,
+            49,
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a467536eedf79ba09f6a40a0c24eab1a9d4b8723c345a8f7e65195e56bdb9b42",
+          "passages": "47j-k 49a-d 57b-d"
+        }
+      ],
+      "related": [],
+      "ontology": "7f2acf0520b72201bcfde7cc3411db6d0b1d59f763144d34f3443d205e57a876",
+      "verified": {
+        "case": 150,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            72,
+            139
+          ],
+          "full": [
+            83,
+            192
+          ]
+        }
+      }
+    },
+    {
+      "case": 151,
+      "ber": "75-5",
+      "source": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+      "finding": "Both earlier decisions expressly reserved the question of conduct outside professional services. This opinion resolved it for the types of misconduct described.",
+      "citations": [
+        {
+          "id": 102232,
+          "resource": 118364,
+          "number": "62-14",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            17
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "a281de744627e7b4de440289cb808d4b8132cd56decd188cfc398e283899eb91",
+          "passages": "17a-b"
+        },
+        {
+          "id": 102233,
+          "resource": 118365,
+          "number": "68-7",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            19
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "c67d301e1dd67d5496deb5ea717799700d6aa990b794fca0cf6b6fedb027593a",
+          "passages": "19a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "9b2a4fee957b0876e474ba1e070b66b01ff46c7de398170225fea4107d6f3ea8",
+      "verified": {
+        "case": 151,
+        "cards": 2,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            75,
+            120
+          ],
+          "full": [
+            85,
+            176
+          ]
+        }
+      }
+    },
+    {
+      "case": 157,
+      "ber": "82-5",
+      "source": "6a5659c224c0010ceb6a9c6483bb17b94901fae17aa40022ea466f9132ce31b2",
+      "finding": "The Board separated safety duties from commercial discretion and recognized a right of conscience over public expenditures. Both references already had document resources.",
+      "citations": [
+        {
+          "id": 103655,
+          "resource": 103590,
+          "number": "65-12",
+          "link": 160,
+          "treatment": "distinguishing",
+          "lines": [
+            33,
+            39,
+            43
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "ac4c16f83f634116564e99007f6fe1ef14b5b0ba1d76870d3035e0bbd8c7e0af",
+          "passages": "33a-b 39a 43a-b",
+          "principleEstablished": "The engineers in 65-12 were to refuse participation until satisfied the machinery was safe. The complaint here concerned delays and costs."
+        },
+        {
+          "id": 103656,
+          "resource": 103591,
+          "number": "61-10",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            35,
+            39,
+            47
+          ],
+          "changed": [
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "0776bdd12ab0425e8401ed9521ae645333ed7cc92b608a062285023a3d8cfe42",
+          "passages": "35a-b 39a-b 47a",
+          "principleEstablished": "The earlier redesign was a business decision. Here the Board recognized an ethical right to challenge spending of public funds and left further action to the engineer’s conscience."
+        }
+      ],
+      "related": [],
+      "ontology": "d01a6b733ce80574e3657d919d22f85f45c2e6e97ac67df7dba486e9a7cb08da",
+      "verified": {
+        "case": 157,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            57,
+            103
+          ],
+          "full": [
+            68,
+            142
+          ]
+        }
+      }
+    },
+    {
+      "case": 158,
+      "ber": "85-3",
+      "source": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+      "finding": "The Board distinguished a consulting firm’s ability to engage specialists from a county surveyor’s personal need for expertise to oversee the work.",
+      "citations": [
+        {
+          "id": 104275,
+          "resource": 104214,
+          "number": "71-2",
+          "link": 161,
+          "treatment": "distinguishing",
+          "lines": [
+            49,
+            53,
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e36cb89231e5279ff08a7790e2af2c1502110b00761f295fac22ad6004f0c96f",
+          "passages": "49a-b 53a-c 57f-g"
+        },
+        {
+          "id": 104276,
+          "resource": 118368,
+          "number": "78-5",
+          "link": 162,
+          "treatment": "distinguishing",
+          "lines": [
+            51,
+            57
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "431c8efb1b3e60727543a9a2d6371ddeba1c058f2a65106d104f091792c2ce3a",
+          "passages": "51a-c 57e-g",
+          "principleEstablished": "A consulting firm could engage qualified specialists. The county surveyor needed personal expertise to provide oversight."
+        }
+      ],
+      "related": [],
+      "ontology": "288abade669dbc03435cfeae689cf0739767e620d1013ad5dc0fa153c23d8f3a",
+      "verified": {
+        "case": 158,
+        "cards": 2,
+        "excerpts": 5,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            52,
+            93
+          ],
+          "full": [
+            63,
+            131
+          ]
+        }
+      }
+    },
+    {
+      "case": 160,
+      "ber": "65-12",
+      "source": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+      "finding": "Lower product quality in 61-10 raised no safety issue. The engineers here had to refuse participation until satisfied that the machinery was safe.",
+      "citations": [
+        {
+          "id": 101185,
+          "resource": 118369,
+          "number": "61-10",
+          "link": null,
+          "treatment": "distinguishing",
+          "lines": [
+            17,
+            39
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "4fd3bb41f98515bff41d4509bebf6ea7e0f8f1eadb5f3bebaf8d389e0ab7d280",
+          "passages": "17a-b 39a"
+        }
+      ],
+      "related": [],
+      "ontology": "5ce6cac99ea0488a97d3a3211735b82704f33706ba7886e679c54eb9193b936c",
+      "verified": {
+        "case": 160,
+        "cards": 1,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            76,
+            162
+          ],
+          "full": [
+            86,
+            215
+          ]
+        }
+      }
+    },
+    {
+      "case": 161,
+      "ber": "71-2",
+      "source": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+      "finding": "Both cases address definite steps toward retention. Neither bidder had a commitment. The Board separately cautioned X to consider any arrangements with them.",
+      "citations": [
+        {
+          "id": 101648,
+          "resource": 118370,
+          "number": "62-10",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            27,
+            29
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "c884ae53cb66fb4af94bccdd900c0867792e56c06ec67e6a36dfd505120ad138",
+          "passages": "27b-d 29a"
+        },
+        {
+          "id": 101649,
+          "resource": 118371,
+          "number": "62-18",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            27,
+            29
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "d96b37ca6f714d1132dc0cd28046bf263eef4e1159c02f810bbf8f1a35bb00f4",
+          "passages": "27b-d 29a"
+        }
+      ],
+      "related": [],
+      "ontology": "4b526de38b0577e37ad60b6efa6f671c8b50d4db175f4a51ad0769cdd117f72b",
+      "verified": {
+        "case": 161,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            67,
+            137
+          ],
+          "full": [
+            77,
+            182
+          ]
+        }
+      }
+    },
+    {
+      "case": 162,
+      "ber": "78-5",
+      "source": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+      "finding": "The Board extended the specialist principle to a joint venture and permitted a change in the proposal. In 71-2 the firms had proposed acting as intermediaries.",
+      "citations": [
+        {
+          "id": 102750,
+          "resource": 118372,
+          "number": "71-2",
+          "link": 161,
+          "treatment": "supporting",
+          "lines": [
+            15,
+            17,
+            27
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "21ebe338b19152240cd1a5edd77ddaca6ad8b89495409faac5d769f3e6419e52",
+          "passages": "15a-b 17a-b 27a",
+          "principleEstablished": "The firms in 71-2 could not act as mere intermediaries. The Board applied its guidance about engaging specialists to a joint venture whose members shared responsibility."
+        }
+      ],
+      "related": [],
+      "ontology": "9017c179da669d061bb9e5e7ce8f1f8cc26be3634ad7eb9a3de6c97ac8dcef05",
+      "verified": {
+        "case": 162,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            71,
+            146
+          ],
+          "full": [
+            81,
+            194
+          ]
+        }
+      }
+    }
+  ]
+}
