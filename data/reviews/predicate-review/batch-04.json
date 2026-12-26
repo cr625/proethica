@@ -1,0 +1,180 @@
+{
+ "cases": {
+  "4": {
+   "finding": "The risk to the neighborhood makes public welfare central to disclosure. K’s duty to develop ways to mitigate that risk draws on engineering knowledge.",
+   "fields": {
+    "92730": [
+     "derivedFromPrinciple",
+     [
+      "Complete Disclosure of Design Alternatives",
+      "Public Welfare of Underserved Community"
+     ],
+     [
+      "Public Welfare of Underserved Community",
+      "Complete Disclosure of Design Alternatives"
+     ]
+    ],
+    "92764": [
+     "derivedFromPrinciple",
+     [
+      "Dignity and Fairness to Underserved Community",
+      "Knowledge and Ability Applied to Problem"
+     ],
+     [
+      "Knowledge and Ability Applied to Problem",
+      "Dignity and Fairness to Underserved Community"
+     ]
+    ]
+   },
+   "edges": [],
+   "removed_edges": [],
+   "evidence": {},
+   "retired": [],
+   "source": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "effects": {
+    "full": [
+     118,
+     310
+    ],
+    "board": [
+     107,
+     227
+    ]
+   },
+   "version": 41,
+   "sha256": "28ee32babadbad97aeeeff552abfaac666a72f3c7ac6af6e3c359624cb76bcfd"
+  },
+  "7": {
+   "finding": "Checking the report concerns review adequacy. Overseeing the design and its verification requires responsible charge. The Board distinguished the two work products.",
+   "fields": {
+    "93325": [
+     "derivedFromPrinciple",
+     [
+      "Intellectual Honesty in AI Text",
+      "Responsible Charge in Sealing",
+      "Review Adequacy of AI Output"
+     ],
+     [
+      "Review Adequacy of AI Output",
+      "Intellectual Honesty in AI Text",
+      "Responsible Charge in Sealing"
+     ]
+    ],
+    "93326": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare in Design Documents",
+      "Responsible Charge over AI-Assisted Design"
+     ],
+     [
+      "Responsible Charge over AI-Assisted Design",
+      "Public Welfare in Design Documents"
+     ]
+    ],
+    "93364": [
+     "derivedFromPrinciple",
+     [
+      "Professional Judgment Primacy in AI Use",
+      "Responsible Charge over AI-Assisted Design"
+     ],
+     [
+      "Responsible Charge over AI-Assisted Design",
+      "Professional Judgment Primacy in AI Use"
+     ]
+    ]
+   },
+   "edges": [],
+   "removed_edges": [],
+   "evidence": {},
+   "retired": [],
+   "source": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "effects": {
+    "full": [
+     135,
+     372
+    ],
+    "board": [
+     124,
+     271
+    ]
+   },
+   "version": 39,
+   "sha256": "169aafc3758a8e1e11922b626998d331ff122e0ea28a17b182463eae9eca9659"
+  },
+  "56": {
+   "finding": "The Board explained the need to report unlicensed practice in terms of protecting the public. It also discussed the integrity of the profession.",
+   "fields": {
+    "94936": [
+     "derivedFromPrinciple",
+     [
+      "Integrity of the Profession",
+      "Public Welfare in Unlicensed Practice"
+     ],
+     [
+      "Public Welfare in Unlicensed Practice",
+      "Integrity of the Profession"
+     ]
+    ]
+   },
+   "edges": [],
+   "removed_edges": [],
+   "evidence": {},
+   "retired": [],
+   "source": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+   "effects": {
+    "full": [
+     74,
+     150
+    ],
+    "board": [
+     63,
+     103
+    ]
+   },
+   "version": 37,
+   "sha256": "42a954be61bcc7ece1e3d68d55a137871b6d22439c6482b81262176c304a319c"
+  },
+  "57": {
+   "finding": "The adequacy of the report turned on whether it included the history of missed inspections. The Board left the assessment of urgency to B.",
+   "fields": {
+    "95215": [
+     "derivedFromPrinciple",
+     [
+      "Complete Reporting of Bridge Defect",
+      "Complete Reporting of Defect History",
+      "Public Welfare in Bridge Inspection"
+     ],
+     [
+      "Complete Reporting of Defect History",
+      "Complete Reporting of Bridge Defect",
+      "Public Welfare in Bridge Inspection"
+     ]
+    ]
+   },
+   "edges": [],
+   "removed_edges": [],
+   "evidence": {},
+   "retired": [],
+   "source": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+   "effects": {
+    "full": [
+     92,
+     188
+    ],
+    "board": [
+     81,
+     124
+    ]
+   },
+   "version": 35,
+   "sha256": "07363a8318bb029c26f320ed0de98367104e15e36ed498311a8900062b59bc87"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 7,
+  "tabs": 32,
+  "graphs": 8,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
