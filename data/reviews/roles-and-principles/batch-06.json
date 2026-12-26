@@ -1,0 +1,401 @@
+{
+ "cases": {
+  "98": {
+   "finding": "The Board rejected private consultation with a potential bidder and suggested an open meeting or an independent consultant.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Contractor_B": "B had worked with A before and might bid on construction of the treatment facility.",
+    "Agent_Engineer_A": "A considered asking B for technical advice but recognized a possible bidding advantage.",
+    "Agent_Engineering_Firm_X": "X employed A and held the design contract for the treatment facility.",
+    "Agent_Municipality": "The municipality retained X to design its water treatment facility.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board rejected private consultation with a potential bidder and suggested an open meeting or an independent consultant."
+   },
+   "review": "A saw a potential benefit to the design. The duty also encompassed fairness to bidders. A private conversation could not be justified by the first consideration alone.",
+   "checks": [
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "derivedFromPrinciple",
+     [
+      "Client_Benefit_Loyalty_in_Constructability_Discussions",
+      "Faithful_Agent_Duty_in_Constructability_Consultation"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+   "effects": {
+    "full": [
+     59,
+     126
+    ],
+    "board": [
+     48,
+     92
+    ]
+   },
+   "version": 26,
+   "sha256": "aabf1e16b5c67e233fda958faf8f1edd0356a2bf37b5e17fd9098b97f5ea77b4"
+  },
+  "99": {
+   "finding": "The Board advised A to return the unopened submission to B and explain that it arrived late.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_City_X": "The City required delivery to the clerk’s office by 10 a.m. on January 30.",
+    "Agent_City_managers_administrative_assistant": "The assistant brought A an envelope stamped as received at the manager’s office at 2:05 p.m.",
+    "Agent_Engineer_A": "A served as the contact for the City’s qualifications review team.",
+    "Agent_Firm_B": "B attended the mandatory meeting and submitted its qualifications after the published deadline.",
+    "Agent_The_Public": "The public had an interest in consistent treatment of firms competing for the City’s work.",
+    "Agent_Board_of_Ethical_Review": "The Board advised A to return the unopened submission to B and explain that it arrived late."
+   },
+   "review": "The Board advised A to return the unopened submission to B and explain that it arrived late.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+   "effects": {
+    "full": [
+     79,
+     185
+    ],
+    "board": [
+     68,
+     133
+    ]
+   },
+   "version": 22,
+   "sha256": "1296097b74c91790b499fd99f59793722daeddbd632f266e133297afa7bbb8d0"
+  },
+  "100": {
+   "finding": "The Board allowed A to retain the observation in the notes alone. Further reporting depended on prompt corrective action by the agency.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_A": "While inspecting pavement, A noticed a possible wall defect near the crash site, recorded it and told VWX.",
+    "Agent_Police_Officer_B": "B died when the bridge wall failed to restrain the patrol car. A suspected a possible contributing defect.",
+    "Agent_VWX_Architects_and_Engineers": "VWX engaged A to inspect pavement, told the agency about the wall and asked A to omit the observation from the final report.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board allowed A to retain the observation in the notes alone. Further reporting depended on prompt corrective action by the agency."
+   },
+   "review": "The wall was outside the pavement assignment. VWX requested omission and held the wider responsibility. A reported the risk and retained the notes. The Board also required follow-up on corrective action.",
+   "checks": [
+    [
+     "Engineer_A_Faithful_Agent_Duty",
+     "derivedFromPrinciple",
+     [
+      "Loyalty_in_Bridge_Defect_Case",
+      "Loyalty_in_Report_Omission_Request"
+     ]
+    ],
+    [
+     "Engineer_A_Public_Safety_Duty",
+     "derivedFromPrinciple",
+     [
+      "Public_Welfare_in_Bridge_Defect_Case",
+      "Public_Welfare_in_Bridge_Inspection"
+     ]
+    ],
+    [
+     "Engineer_A_Inspector_Engineer",
+     "adheresToPrinciple",
+     [
+      "Loyalty_in_Bridge_Defect_Case",
+      "Loyalty_in_Report_Omission_Request"
+     ]
+    ],
+    [
+     "Engineer_A_Inspector_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_in_Bridge_Defect_Case",
+      "Public_Welfare_in_Bridge_Inspection"
+     ]
+    ]
+   ],
+   "previously_discarded": 4,
+   "source": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+   "effects": {
+    "full": [
+     107,
+     271
+    ],
+    "board": [
+     96,
+     198
+    ]
+   },
+   "version": 25,
+   "sha256": "b3583f66407d5570ee36c2926f7efc443cc754ab8523990be0e56a38750b1634"
+  },
+  "102": {
+   "finding": "The Board found a violation of the spirit of the Canons and Rules. The evidence did not establish a breach of a specific provision.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_Foreign_Government_Agency": "The agency invited proposals to complete design and supervise construction of a hydroelectric project.",
+    "Agent_NSPE": "The NSPE Board of Directors referred the question of a more specific rule to the Ethical Practices Committee.",
+    "Agent_Other_Competing_Firms": "The Board considered whether access to inside information could give the engineers an advantage over competing firms.",
+    "Agent_U.S._Agency": "The agency prepared basic plans and employed the engineers when they negotiated to participate in the later work.",
+    "Agent_World_Bank": "A World Bank loan financed part of the hydroelectric project.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found a violation of the spirit of the Canons and Rules. The evidence did not establish a breach of a specific provision."
+   },
+   "review": "The Board found a violation of the spirit of the Canons and Rules. The evidence did not establish a breach of a specific provision.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+   "effects": {
+    "full": [
+     75,
+     151
+    ],
+    "board": [
+     65,
+     105
+    ]
+   },
+   "version": 27,
+   "sha256": "04754dbcbfd532b123b0ca24a9b032f2a508f6c716533006a92a4d7e06efed02"
+  },
+  "103": {
+   "finding": "The Board allowed the city engineer to undertake design work for the same client while cautioning against advice influenced by a possible fee.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board allowed the city engineer to undertake design work for the same client while cautioning against advice influenced by a possible fee."
+   },
+   "review": "The engineer had one client in both capacities. The prospect of a design fee could still impair the independence of the advice.",
+   "checks": [
+    [
+     "City_Engineer_Municipal_Engineer",
+     "adheresToPrinciple",
+     [
+      "Loyalty_in_City_Engineer_Service",
+      "Undivided_Loyalty_in_Dual_Capacity"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+   "effects": {
+    "full": [
+     69,
+     141
+    ],
+    "board": [
+     58,
+     101
+    ]
+   },
+   "version": 36,
+   "sha256": "5cc8a9c8bd558a3cea0043f2bb2878d36ada4f9c0b05891b1b88246052c20507"
+  },
+  "104": {
+   "finding": "The Board allowed the dual role because the municipality retained the engineer as a consultant under the stated conditions.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board": "The Board allowed the dual role because the municipality retained the engineer as a consultant under the stated conditions."
+   },
+   "review": "The Board allowed the dual role because the municipality retained the engineer as a consultant under the stated conditions.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "9e495b16770a99ece2569b1dd990ddad911c8b728843e29594353f4f90b7d0e1",
+   "effects": {
+    "full": [
+     56,
+     121
+    ],
+    "board": [
+     46,
+     89
+    ]
+   },
+   "version": 23,
+   "sha256": "7d40968f73a01b569b0fa8e5e725bf156b2aeb222f699cdb2ee5ba7967117e0a"
+  },
+  "105": {
+   "finding": "The Board approved reporting the deficiencies to Smithtown and found it unethical for A to offer to take over B’s assignment.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Engineer_B": "Smithtown hired B for the road design and terminated the contract after A reviewed B’s preliminary work.",
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board approved reporting the deficiencies to Smithtown and found it unethical for A to offer to take over B’s assignment."
+   },
+   "review": "The Board approved reporting the deficiencies to Smithtown and found it unethical for A to offer to take over B’s assignment.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+   "effects": {
+    "full": [
+     88,
+     196
+    ],
+    "board": [
+     77,
+     138
+    ]
+   },
+   "version": 19,
+   "sha256": "0c89046e69374651249d0642126af924fc2616e357c98a54f8358e7e6c1b8632"
+  },
+  "106": {
+   "finding": "The Board allowed A to join Y provided she protected X’s information and explained that obligation to Y before accepting.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Company_X": "X submitted proprietary facility designs to the agency for approval.",
+    "Agent_Company_Y": "Y competed with X and offered A an engineering position after her government service.",
+    "Agent_Government_Agency": "The agency received proprietary designs from applicants and gave A access to them as an employee.",
+    "Agent_Board_of_Ethical_Review": "The Board allowed A to join Y provided she protected X’s information and explained that obligation to Y before accepting."
+   },
+   "review": "The Board allowed A to join Y provided she protected X’s information and explained that obligation to Y before accepting.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+   "effects": {
+    "full": [
+     71,
+     157
+    ],
+    "board": [
+     60,
+     114
+    ]
+   },
+   "version": 19,
+   "sha256": "c5544e74083bf23956284c4ee2581059a37e99cb297043742c9f945e06752eda"
+  },
+  "107": {
+   "finding": "The Board required A to inform X of the error immediately because settlement negotiations were still in progress.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board required A to inform X of the error immediately because settlement negotiations were still in progress."
+   },
+   "review": "A discovered inaccurate data after delivery. Recognizing the error and correcting it promptly both matter. Honesty as a forensic expert explains the significance of conclusions affected by the error.",
+   "checks": [
+    [
+     "Engineer_A_Forensic_Engineer",
+     "adheresToPrinciple",
+     [
+      "Accountability_for_Discovered_Error",
+      "Accountability_for_Inaccurate_Report_Data"
+     ]
+    ],
+    [
+     "Engineer_A_Forensic_Engineer",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Forensic_Expert_Reports",
+      "Honesty_in_Forensic_Report"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+   "effects": {
+    "full": [
+     68,
+     153
+    ],
+    "board": [
+     57,
+     109
+    ]
+   },
+   "version": 19,
+   "sha256": "b22873f4b6e9b00619c4af5504a603cbfb9bbb709d6013df3d7025a6878713df"
+  },
+  "108": {
+   "finding": "The Board rejected a blanket indemnity for A’s negligence and advised tailoring liability to the project and available insurance.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board rejected a blanket indemnity for A’s negligence and advised tailoring liability to the project and available insurance."
+   },
+   "review": "The Board rejected a blanket indemnity for A’s negligence and advised tailoring liability to the project and available insurance.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "effects": {
+    "full": [
+     61,
+     121
+    ],
+    "board": [
+     50,
+     85
+    ]
+   },
+   "version": 19,
+   "sha256": "699b6ec2605f2c7e36a9990247175766955937448742a8e03aba076a61e74756"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 66,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "98",
+   "99",
+   "100",
+   "102",
+   "103",
+   "104",
+   "105",
+   "106",
+   "107",
+   "108"
+  ]
+ }
+}
