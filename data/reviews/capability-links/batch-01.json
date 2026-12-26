@@ -1,0 +1,421 @@
+{
+ "cases": {
+  "58": {
+   "opinion_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+   "finding": "W had to describe the design truthfully. The Board suggested a meeting or help with a grant as possible ways to assist Shadyvale.",
+   "reviewed": 1,
+   "capabilities": {
+    "94519": {
+     "label": "Engineer W Stakeholder Engagement",
+     "previous": [
+      "Engineer W Truthfulness Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 35,
+   "sha256": "7441902af6bc0e163977373df01321f6bdb5362e6f81f07352a0640bd132fc69"
+  },
+  "96": {
+   "opinion_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+   "finding": "A assessed plans as lead reviewer. The assessment supports A’s duty to review them independently. ABC owed faithful service as the firm retained by the agency.",
+   "reviewed": 1,
+   "capabilities": {
+    "114546": {
+     "label": "Engineer A Design Peer Review Assessment",
+     "previous": [
+      "ABC Engineering Faithful Agent Duty"
+     ],
+     "prior_links": [],
+     "duties": [
+      114543
+     ]
+    }
+   },
+   "added": [
+    [
+     "114543",
+     "114546"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 18,
+   "sha256": "4b5e237471711f5993cc7d46eb5eeb9abaa4543356f043989e3c505f9fe0a55a"
+  },
+  "111": {
+   "opinion_sha256": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+   "finding": "A’s inspections supplied the findings in the reports. The insurer retained XYZ. A’s signature and seal establish why the apparent reversal mattered. Neither is a prerequisite for a truthful finding.",
+   "reviewed": 2,
+   "capabilities": {
+    "112780": {
+     "label": "Engineer A Structural Inspection",
+     "previous": [
+      "Engineer A Truthful Reporting Duty",
+      "XYZ Engineering Faithful Agent Duty"
+     ],
+     "prior_links": [
+      112774
+     ],
+     "duties": [
+      112774
+     ]
+    },
+    "112782": {
+     "label": "Engineer A Report Sealing",
+     "previous": [
+      "Engineer A Truthful Reporting Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 20,
+   "sha256": "e0a306dec7af41ce5143370b7623d2b98ca7585cdba5811da3aff08f8861896d"
+  },
+  "126": {
+   "opinion_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+   "finding": "B’s duty to the franchiser concerned the instruction to keep the review confidential. Design skill would not resolve the notice question on which the Board divided.",
+   "reviewed": 1,
+   "capabilities": {
+    "106464": {
+     "label": "Engineer B Design Review",
+     "previous": [
+      "Engineer B Faithful Agent Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 21,
+   "sha256": "5f8bae7a1eb15da60ca793369b286a5726bd07cae9449dadcad8f7661e3c4dae"
+  },
+  "136": {
+   "opinion_sha256": "b48525ea4c9dd027f81b049b7099ffe4187cb0343a4b1de760b0d587abdbb377",
+   "finding": "A had to assess the exception to confidentiality and recognize the immediate danger. Both the exception and the notification duty called for direct disclosure to tenants and authorities.",
+   "reviewed": 2,
+   "capabilities": {
+    "105607": {
+     "label": "Engineer A Safety Override Judgment",
+     "previous": [
+      "Engineer A Safety Disclosure Override Duty",
+      "Engineer A Confidentiality Duty"
+     ],
+     "prior_links": [
+      105585,
+      105602
+     ],
+     "duties": [
+      105585,
+      105602,
+      105603
+     ]
+    },
+    "105608": {
+     "label": "Engineer A Danger Disclosure",
+     "previous": [
+      "Engineer A Imminent Danger Notification Duty",
+      "Engineer A Safety Disclosure Override Duty"
+     ],
+     "prior_links": [
+      105602
+     ],
+     "duties": [
+      105602,
+      105603
+     ]
+    }
+   },
+   "added": [
+    [
+     "105603",
+     "105607"
+    ],
+    [
+     "105603",
+     "105608"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 22,
+   "sha256": "fafa23baaf094d170966d40e4875221e5501799571f2e35855af083887c148fd"
+  },
+  "144": {
+   "opinion_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+   "finding": "The caution about government procedures concerns outside employment. Reviewing traffic signal plans required separate technical competence.",
+   "reviewed": 1,
+   "capabilities": {
+    "109836": {
+     "label": "Engineer A Procedures Compliance Competence",
+     "previous": [
+      "Engineer A Government Procedures Compliance"
+     ],
+     "prior_links": [
+      109815
+     ],
+     "duties": [
+      109827
+     ]
+    }
+   },
+   "added": [
+    [
+     "109827",
+     "109836"
+    ]
+   ],
+   "removed": [
+    [
+     "109815",
+     "109836"
+    ]
+   ],
+   "retired_derivations": 1,
+   "version": 20,
+   "sha256": "19850bce61789c12c487f82bb4261a959070dc02ce335c3100b7ec8f6136fc41"
+  },
+  "158": {
+   "opinion_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+   "finding": "A’s expertise in chemical engineering explains the gap in qualifications. The county position required surveying expertise.",
+   "reviewed": 1,
+   "capabilities": {
+    "104234": {
+     "label": "Engineer A Chemical Engineering Competence",
+     "previous": [
+      "Engineer A Competence Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 18,
+   "sha256": "5ccd02cd945d440ab2f9457081e0601ac8aa16642ee1a30cbfbd71252b1d9fec"
+  },
+  "181": {
+   "opinion_sha256": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+   "finding": "A had to judge whether discussion resolved the concern before warning B about notice to authorities. The initial warning and general confidentiality duty have separate grounds. The opinion leaves B’s response open.",
+   "reviewed": 1,
+   "capabilities": {
+    "107614": {
+     "label": "Engineer A Response Threshold Judgment",
+     "previous": [
+      "Engineer A Peer Notification Duty",
+      "Engineer A Escalation Warning Duty"
+     ],
+     "prior_links": [
+      107587,
+      107607
+     ],
+     "duties": [
+      107608
+     ]
+    }
+   },
+   "added": [
+    [
+     "107608",
+     "107614"
+    ]
+   ],
+   "removed": [
+    [
+     "107587",
+     "107614"
+    ],
+    [
+     "107607",
+     "107614"
+    ]
+   ],
+   "retired_derivations": 2,
+   "version": 23,
+   "sha256": "89f2111928431538a44be988bb065af20d7241d82f989bf678b1d9d0b40e96ae"
+  },
+  "184": {
+   "opinion_sha256": "6ea04bc6e28bb46b53c078bd55a4bc55838c0946bd5266245ce8fe0c4939ed4e",
+   "finding": "Z assessed both purposes of the equipment and could decline future work. Design supports the safety assignment. The promise to finish the project and disclosure of interests are separate. The Board did not require refusal.",
+   "reviewed": 6,
+   "capabilities": {
+    "118449": {
+     "label": "Engineer Z Design",
+     "previous": [
+      "Engineer Z Safety Requirement Verification Duty",
+      "Engineer Z Project Completion Commitment"
+     ],
+     "prior_links": [
+      118441
+     ],
+     "duties": [
+      118441
+     ]
+    },
+    "118451": {
+     "label": "Engineer Z Normative Framework Assessment",
+     "previous": [
+      "Engineer Z Safety Requirement Verification Duty"
+     ],
+     "prior_links": [
+      118473
+     ],
+     "duties": [
+      118473
+     ]
+    },
+    "118453": {
+     "label": "Engineer Z Ethical Reasoning",
+     "previous": [
+      "Engineer Z Project Completion Commitment",
+      "Engineer Z Ethical Conduct Duty"
+     ],
+     "prior_links": [],
+     "duties": [
+      118473
+     ]
+    },
+    "118454": {
+     "label": "Engineer Z Disclosure",
+     "previous": [
+      "Engineer Z Project Completion Commitment",
+      "Engineer Z Conflicting Interest Disclosure Duty"
+     ],
+     "prior_links": [
+      118472
+     ],
+     "duties": [
+      118472
+     ]
+    },
+    "118476": {
+     "label": "Engineer Z Work Refusal Judgment",
+     "previous": [
+      "Engineer Z Ethical Conduct Duty"
+     ],
+     "prior_links": [],
+     "duties": []
+    }
+   },
+   "added": [
+    [
+     "118473",
+     "118453"
+    ]
+   ],
+   "removed": [],
+   "retired_derivations": 0,
+   "version": 12,
+   "sha256": "2b885dcc75bbae35d0a1f489637aa30ecbe875a607c420588a1ec5b16825f151"
+  },
+  "4": {
+   "opinion_sha256": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "finding": "K had to gather the facts for the City, compare the two approaches and disclose the neighborhood risk. Preference for the sustainable approach did not bind the City. Balancing the two designs serves the comparison, while the risk itself called for disclosure.",
+   "reviewed": 7,
+   "capabilities": {
+    "92740": {
+     "label": "Engineer K Risk Assessment",
+     "previous": [
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      92730
+     ],
+     "duties": [
+      92730
+     ]
+    },
+    "92741": {
+     "label": "Engineer K Alternatives Disclosure",
+     "previous": [
+      "Disclosure Obligation",
+      "Proactive Risk Disclosure Obligation"
+     ],
+     "prior_links": [
+      92729,
+      92730
+     ],
+     "duties": [
+      92729,
+      92730
+     ]
+    },
+    "92742": {
+     "label": "Engineer K Policy Alignment Assessment",
+     "previous": [
+      "Sustainability Promotion Obligation"
+     ],
+     "prior_links": [],
+     "duties": []
+    },
+    "92743": {
+     "label": "Engineer K Competing Priorities Recognition",
+     "previous": [
+      "Disclosure Obligation"
+     ],
+     "prior_links": [
+      92729,
+      92730
+     ],
+     "duties": [
+      92729
+     ]
+    },
+    "92744": {
+     "label": "Engineer K Fact Gathering",
+     "previous": [
+      "Faithful Agent Obligation",
+      "Disclosure Obligation"
+     ],
+     "prior_links": [
+      92731
+     ],
+     "duties": [
+      92731,
+      92729
+     ]
+    }
+   },
+   "added": [
+    [
+     "92729",
+     "92744"
+    ]
+   ],
+   "removed": [
+    [
+     "92730",
+     "92743"
+    ]
+   ],
+   "retired_derivations": 1,
+   "version": 39,
+   "sha256": "01d1ed5fc1e2344b0046163fab4c0c9ba87f16f9194c90222a6663febe250061"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 36,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "96",
+   "136",
+   "144",
+   "181",
+   "184",
+   "4"
+  ]
+ }
+}
