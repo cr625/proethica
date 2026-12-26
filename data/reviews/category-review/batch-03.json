@@ -1,0 +1,295 @@
+{
+ "batch": 3,
+ "cases": {
+  "96": {
+   "opinion_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+   "finding": "ABC could join the venture if the agency approved and the work complied with state law. The cited cases preserve the distinction between this review and earlier conflicts.",
+   "retired": {
+    "114557": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "114645": "Participation in the Joint Venture",
+    "114587": "BER Case 96-8",
+    "114588": "BER Case 94-5"
+   },
+   "ontology_sha256": "4b5e237471711f5993cc7d46eb5eeb9abaa4543356f043989e3c505f9fe0a55a",
+   "checks": {
+    "full": {
+     "nodes": 71,
+     "links": 117
+    },
+    "board": {
+     "nodes": 60,
+     "links": 117
+    }
+   }
+  },
+  "97": {
+   "opinion_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+   "finding": "A sent the inspection report to the sellers' representative. Both draft constraints repeat the consent rule in the published confidentiality duty. The analysis retains the competing interest in openness and the buyers' control of their findings.",
+   "retired": {
+    "103435": {
+     "type": "States",
+     "label": "First Impression Ethical Question"
+    },
+    "103448": {
+     "type": "Constraints",
+     "label": "Engineer A Report Distribution Boundary"
+    },
+    "103461": {
+     "type": "Capabilities",
+     "label": "Board Normative Framework Assessment"
+    },
+    "103462": {
+     "type": "Constraints",
+     "label": "Engineer A Adverse Party Report Provision"
+    }
+   },
+   "retained": {
+    "103445": "Engineer A Report Confidentiality Duty",
+    "103459": "Engineer A Client Confidentiality Duty",
+    "103558": "The Copy Sent to the Sellers’ Representative",
+    "103559": "Consent to Release the Findings",
+    "118644": "Engineer A Openness Duty"
+   },
+   "ontology_sha256": "c6e97f7504a23656adbad89f5ae85b077cc2d1176b266e6e4685b5786f6946e4",
+   "checks": {
+    "full": {
+     "nodes": 69,
+     "links": 114
+    },
+    "board": {
+     "nodes": 59,
+     "links": 114
+    }
+   }
+  },
+  "98": {
+   "opinion_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+   "finding": "Private advice from a potential bidder compromised fair competition. The alternatives and the comparison with 93-4 remain in the case.",
+   "retired": {
+    "112960": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "113047": "Private Advice from a Potential Bidder",
+    "113051": "Design Advice and Fair Competition",
+    "112976": "BER Case 93-4"
+   },
+   "ontology_sha256": "11bca7fa73d41388c12ad950a88996f00a148326b6f4743447b2a40d9bef6bdd",
+   "checks": {
+    "full": {
+     "nodes": 59,
+     "links": 92
+    },
+    "board": {
+     "nodes": 48,
+     "links": 92
+    }
+   }
+  },
+  "99": {
+   "opinion_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+   "finding": "The Board weighed selection of a qualified firm against fairness to the other firms. B missed the published deadline. The comparison with 10-8 remains available.",
+   "retired": {
+    "113417": {
+     "type": "Capabilities",
+     "label": "Board Ethical Balancing"
+    },
+    "113418": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "113522": "Late Statement of Qualifications",
+    "113449": "BER Case 10-8"
+   },
+   "ontology_sha256": "ba024275f070e6d062b2dbbb54f7e0e85801317f165dfb377a545786f6c19fab",
+   "checks": {
+    "full": {
+     "nodes": 79,
+     "links": 133
+    },
+    "board": {
+     "nodes": 68,
+     "links": 133
+    }
+   }
+  },
+  "102": {
+   "opinion_sha256": "7e7c86500980ffc6b55158641108730853497635564e1570350420d347a4ff7e",
+   "finding": "The Board could neither meet nor question witnesses. The Timeline preserves that limit. The majority found a breach of the spirit of the rules and proposed a restriction. It could not prove a specific violation. The dissent disagreed with the finding.",
+   "retired": {
+    "100003": {
+     "type": "States",
+     "label": "Board Evidentiary Limitation"
+    },
+    "100013": {
+     "type": "Constraints",
+     "label": "Agency Engineers Private Negotiation Boundary"
+    },
+    "100036": {
+     "type": "Capabilities",
+     "label": "Board Normative Framework Application"
+    }
+   },
+   "retained": {
+    "100049": "Board Review Limitation",
+    "100085": "Conclusion_1",
+    "100134": "Negotiations During Government Service",
+    "100137": "Majority Finding and Proposed Rule"
+   },
+   "ontology_sha256": "14689ad16a0128c98b99dc35118aa96ebddffe7bf900ba144c10081601f1ac34",
+   "checks": {
+    "full": {
+     "nodes": 75,
+     "links": 105
+    },
+    "board": {
+     "nodes": 65,
+     "links": 105
+    }
+   }
+  },
+  "103": {
+   "opinion_sha256": "1677a43c2c4f5807b447a1d493357c548a7f0f75db40cbd26caaaf3965d0a8a3",
+   "finding": "The City was the sole client. The Board allowed the design work while preserving the right of review. The two cited cases explain the distinction from divided loyalty.",
+   "retired": {
+    "94654": {
+     "type": "Capabilities",
+     "label": "Board Precedent Distinction"
+    }
+   },
+   "retained": {
+    "99435": "Design Work for the Same City",
+    "99436": "The City’s Right to Review",
+    "99366": "Case No. 60-5",
+    "99367": "Case No. 62-7"
+   },
+   "ontology_sha256": "5a63a5c4e665314b488bb309a8aa0c06dc3ae3a37d1ee186a658bd3df16337ea",
+   "checks": {
+    "full": {
+     "nodes": 69,
+     "links": 101
+    },
+    "board": {
+     "nodes": 58,
+     "links": 101
+    }
+   }
+  },
+  "105": {
+   "opinion_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+   "finding": "A could report deficiencies to Smithtown. Taking over the design raised the prospect of reviewing the firm's own work. The two decisions and the City H comparison remain separate.",
+   "retired": {
+    "112253": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "112374": "Reporting the Assessment to Smithtown",
+    "112375": "Taking Over the Road Design",
+    "112297": "BER Case No. 01-11"
+   },
+   "ontology_sha256": "ef5db1bf9c5df2a91716c9b246298a953c5e654b122e2d34386556bdd00536ae",
+   "checks": {
+    "full": {
+     "nodes": 88,
+     "links": 138
+    },
+    "board": {
+     "nodes": 77,
+     "links": 138
+    }
+   }
+  },
+  "106": {
+   "opinion_sha256": "8ba4a2bb90b828347e22d764247a9b078bb172fcdd5b1418e9525ad9767aae56",
+   "finding": "A could pursue work with Y while protecting the proprietary information of X. The decisions distinguish changing employers from disclosing the designs.",
+   "retired": {
+    "113103": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "113200": "Conditions for Joining Company Y",
+    "113201": "Confidential Design Information",
+    "113129": "BER Case No. 82-6"
+   },
+   "ontology_sha256": "bd6c537f4b78a8796cda064e49d552fbead963903a81d5e1c7524c885dacab62",
+   "checks": {
+    "full": {
+     "nodes": 71,
+     "links": 114
+    },
+    "board": {
+     "nodes": 60,
+     "links": 114
+    }
+   }
+  },
+  "107": {
+   "opinion_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+   "finding": "The material error required immediate notice to Attorney X during negotiations. The decision and cited precedent preserve the reason for urgency.",
+   "retired": {
+    "113707": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "113799": "Discovery of a Material Error",
+    "113736": "NSPE Board of Ethical Review Case 95-5"
+   },
+   "ontology_sha256": "5f3cd0ff6f36f7c8f532b26374cde3d6ec8f75e2bbf96ccaa755391177613ea1",
+   "checks": {
+    "full": {
+     "nodes": 68,
+     "links": 109
+    },
+    "board": {
+     "nodes": 57,
+     "links": 109
+    }
+   }
+  },
+  "108": {
+   "opinion_sha256": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+   "finding": "The Board distinguished accepting responsibility for design from tailoring an indemnity clause in light of available protection. The earlier case and both decisions remain.",
+   "retired": {
+    "106792": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "106875": "Indemnification for Pollution Services",
+    "106877": "Availability and Cost of Protection",
+    "106818": "BER Case 86-4"
+   },
+   "ontology_sha256": "f045920ed9e7a29140e508c74446801e5e7f5cb0e349ef25ad14178123121dfb",
+   "checks": {
+    "full": {
+     "nodes": 61,
+     "links": 85
+    },
+    "board": {
+     "nodes": 50,
+     "links": 85
+    }
+   }
+  }
+ },
+ "removed": 16,
+ "tabs": 80,
+ "graphs": 20,
+ "other_links_changed": 0
+}
