@@ -1,0 +1,131 @@
+{
+ "cases": {
+  "57": {
+   "role": 95202,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 8,
+   "verified_targets": 7,
+   "finding": "A had to tell B how long the bridge defect had gone undetected. The Board evaluated that omission.",
+   "opinion_sha256": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+   "version": 34,
+   "sha256": "aba670862d7f6cf5e85da71ef17ff0f935530112f7246bf3db5a86044d5e7a56"
+  },
+  "58": {
+   "role": 94461,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 7,
+   "verified_targets": 5,
+   "finding": "The Board addressed W’s proposal and D’s responsibility for changing the design. It did not direct the DOT project.",
+   "opinion_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+   "version": 35,
+   "sha256": "7441902af6bc0e163977373df01321f6bdb5362e6f81f07352a0640bd132fc69"
+  },
+  "72": {
+   "role": 100932,
+   "published": true,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 5,
+   "finding": "Doe had to report his findings to the pollution control authority. The Board interpreted the reporting duty.",
+   "opinion_sha256": "6464f856cf6dae81e964a3be467570dd754a2fe4a4c70c51c726009d9baf369a",
+   "version": 21,
+   "sha256": "a89b093992e8d3b7086189b342d3a0ddab75f5d4903d4daa4f25b70453f83a2b"
+  },
+  "75": {
+   "role": 112601,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 6,
+   "verified_targets": 6,
+   "finding": "The State could assign other duties to A. The Board explained what A still owed the former employer and client.",
+   "opinion_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+   "version": 20,
+   "sha256": "ffa913300c4940ebdd8a9889a21843f014a9c44e45f92af77628c16589bccfe7"
+  },
+  "78": {
+   "role": 114018,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 12,
+   "verified_targets": 9,
+   "finding": "The state board advised A. The Board of Ethical Review expressly disagreed with the adequacy of that advice.",
+   "opinion_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+   "version": 18,
+   "sha256": "53119c2ff7241bfd5720d9e750db269ab482ac9f51d8799bd9f68bf76205aadc"
+  },
+  "79": {
+   "role": 108601,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 0,
+   "verified_targets": 0,
+   "finding": "A signed inspection reports and agreed to the chairman’s proposal. The Board judged both acts.",
+   "opinion_sha256": "732e878d35b491728f190940bee7166f611aeddd0f29eace33df235d5bbc64df",
+   "version": 22,
+   "sha256": "74d13eea90e6dd64b337b74e6959deb1503d7b19e8ece6143c9c3e2541971728"
+  },
+  "83": {
+   "role": 110914,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 14,
+   "verified_targets": 9,
+   "finding": "A wrote the report for a public authority. The Board explained why the threat to the species belonged in it.",
+   "opinion_sha256": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+   "version": 18,
+   "sha256": "42728e8cd2364fad6077a8e4abeed1d5234d5a63ff264caec64cda5011f63548"
+  },
+  "84": {
+   "role": 105238,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 6,
+   "verified_targets": 3,
+   "finding": "The appropriate authorities should have received A’s report. The Board judged the failure to report.",
+   "opinion_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+   "version": 23,
+   "sha256": "0532a536d3463fc9576539fb5226dd156866b01779ada11154b029399c760590"
+  },
+  "85": {
+   "role": 108926,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "B reviewed the incomplete plans. The Board evaluated A’s submission, B’s approval and C’s bid.",
+   "opinion_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+   "version": 16,
+   "sha256": "bfada4c41458c4dba3f6b72f4ae2b176699131b7de817a545894c88fabd88669"
+  },
+  "86": {
+   "role": 110244,
+   "published": true,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 9,
+   "verified_targets": 9,
+   "finding": "The Board explained when A should contact the client, monitor action and notify authorities. It had no remediation assignment.",
+   "opinion_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+   "version": 18,
+   "sha256": "a8ac43bd8f40fc7fe5de42dc841b026a2c32feb7d1a62ccb122bf77ffa4b3b21"
+  },
+  "73": {
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "finding": "A owed the organization’s board a report on the generation mix and possible blackouts. The NSPE Board issued the opinion.",
+   "opinion_sha256": "2ea4132890cb7326b999e5d454fdffc278ca82acec9bdeb0782aca6558177fd4",
+   "version": 24,
+   "sha256": "28dc006a169f469e723e3c747e4e9a4529b010269b047371157986ed746ca4d2"
+  }
+ },
+ "checks": {
+  "tabs": 88,
+  "graphs": 22,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "72",
+   "86",
+   "73"
+  ]
+ }
+}
