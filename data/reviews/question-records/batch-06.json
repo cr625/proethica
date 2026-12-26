@@ -1,0 +1,449 @@
+{
+ "cases": {
+  "141": {
+   "source_sha256": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "case_graph_sha256": "8df80abbe181940dbdf5060f716f0304ba066a04beb4a0737cbde46b5ab25399",
+   "finding": "The agency released A’s qualifications before B submitted a competing response. The Board allowed the request and recommended a different sequence to avoid an appearance of impropriety.",
+   "questions": {
+    "112159": {
+     "question": "case-141#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      112050,
+      112051,
+      112049,
+      112052
+     ],
+     "actions": [
+      112097,
+      112098,
+      112099,
+      112100
+     ],
+     "events": [
+      112102,
+      112103
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "144": {
+   "source_sha256": "3be2828c0e3c3103647198048ccc0c0d889a5022ea49d9dbeea9cb1a6e4e2d30",
+   "case_graph_sha256": "0ab7df6b83c0180c5c3cae02d70fbca5ebc4ae64520b39ba90627d9660b5d54c",
+   "finding": "The former firm offered work seeking municipal contracts. The DOT’s grant role connected A’s existing job to the proposed work. The question concerned accepting the offer. The facts stop before acceptance.",
+   "questions": {
+    "109899": {
+     "question": "case-144#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      109790,
+      109791,
+      109792,
+      109793,
+      109794,
+      109795
+     ],
+     "actions": [
+      109838,
+      109839,
+      109840,
+      109841
+     ],
+     "events": [
+      109843
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "145": {
+   "source_sha256": "33cccc4332c441e4e50d3059b73b63f12b438afef67065cac55c9ad2c29b7ea8",
+   "case_graph_sha256": "2f8ab911a1444af11b49aa7d451d4a155a9fd0ca96fc68d3210716d3145b96d5",
+   "finding": "The company funded attendance through A’s consulting business. DOE employment and the private engagement raised the issue of serving as an expert. The State X council took no part in the State Y hearing.",
+   "questions": {
+    "111409": {
+     "question": "case-145#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      111275,
+      111276,
+      111277,
+      111279,
+      111280
+     ],
+     "actions": [
+      111329,
+      111330,
+      111331,
+      111332,
+      111333,
+      111334
+     ],
+     "events": [
+      111335,
+      111338,
+      111336,
+      111337
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "149": {
+   "source_sha256": "6df74581e63567b9aadb730083642fa2113a60229fffa565f4d08815ee810eda",
+   "case_graph_sha256": "56a6b9fd7c1b9541d6f4ffacc76570a16c50a9c51a28c34d5ff1e807fa595589",
+   "finding": "A sampled the drums and asked for guidance. B advised removal without stating the suspected hazard. The Board distinguished that advice from recommending lawful disposal. It inferred what the client may have understood.",
+   "questions": {
+    "106379": {
+     "question": "case-149#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      106232,
+      106233,
+      106234
+     ],
+     "actions": [
+      106298,
+      106299,
+      106300,
+      106301,
+      106302
+     ],
+     "events": [
+      106304
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "106380": {
+     "question": "case-149#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      106232,
+      106233,
+      106234,
+      106236,
+      106248
+     ],
+     "actions": [
+      106298,
+      106299,
+      106300,
+      106301,
+      106302,
+      106303
+     ],
+     "events": [
+      106304,
+      106306
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "158": {
+   "source_sha256": "3e80cf1a722a7991e3d4addc815c10089221d4168783bbfc71eb2c66c07d16ba",
+   "case_graph_sha256": "5ccd02cd945d440ab2f9457081e0601ac8aa16642ee1a30cbfbd71252b1d9fec",
+   "finding": "The first appointee lacked the required license. A had the license but only chemical engineering experience. The oversight role required relevant competence as well.",
+   "questions": {
+    "104310": {
+     "question": "case-158#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      104207,
+      104208,
+      104209
+     ],
+     "actions": [
+      104252,
+      104253,
+      104254,
+      104255
+     ],
+     "events": [
+      104256,
+      104257
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "160": {
+   "source_sha256": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+   "case_graph_sha256": "8fe59d3cacf09ffead1fcdd04b760ae5dd49070b181df7903d2d9adeff282c93",
+   "finding": "The employer instructed B’s engineers to proceed after they raised the danger. The engineers on each side differed about safety. Reporting, seeking changes and refusing unsafe work supported public protection.",
+   "questions": {
+    "101229": {
+     "question": "case-160#Question_1",
+     "previous_pairs": 3,
+     "roles": [
+      101094,
+      101095,
+      101099,
+      101096,
+      101100,
+      101101,
+      101102
+     ],
+     "actions": [
+      101150,
+      101151,
+      101152,
+      101153,
+      101154,
+      101155
+     ],
+     "events": [
+      101158,
+      101159,
+      101160
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "161": {
+   "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+   "case_graph_sha256": "3d78397a726b6f26aca704f0c27ba6d6b440f61121702acde94397329a296f23",
+   "finding": "A and B each proposed to serve as prime while X would do the technical work. The agency then contacted X. X submitted qualifications without committing to take the contract. The Board considered each step separately.",
+   "questions": {
+    "101690": {
+     "question": "case-161#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      101564,
+      118630,
+      101563,
+      101565
+     ],
+     "actions": [
+      101620,
+      101621,
+      101622
+     ],
+     "events": [
+      101625,
+      101626,
+      101627
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "101691": {
+     "question": "case-161#Question_2",
+     "previous_pairs": 1,
+     "roles": [
+      101563,
+      101565,
+      101564,
+      118630
+     ],
+     "actions": [
+      101620,
+      101621,
+      101623
+     ],
+     "events": [
+      101625,
+      101626
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    },
+    "101692": {
+     "question": "case-161#Question_3",
+     "previous_pairs": 2,
+     "roles": [
+      101565,
+      118630,
+      101564,
+      101563
+     ],
+     "actions": [
+      101621,
+      101623,
+      101624
+     ],
+     "events": [
+      101625,
+      101626,
+      101629
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "162": {
+   "source_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+   "case_graph_sha256": "5dce8633c4906b5fa76dc41bae1d38c5f760fe2b5de9177dc3fe4e6601860ab4",
+   "finding": "A sought to improve the team after the authority identified gaps. The authority sought advice and allowed a change. Opponents challenged it. Equal opportunity was a condition of the Board’s assessment.",
+   "questions": {
+    "102791": {
+     "question": "case-162#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      102651,
+      102652,
+      102653,
+      102654,
+      102655,
+      102656
+     ],
+     "actions": [
+      102714,
+      102715,
+      102716,
+      102717,
+      102718,
+      102719,
+      102720,
+      102721,
+      102722,
+      102723
+     ],
+     "events": [
+      102724,
+      102725,
+      102726
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "164": {
+   "source_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+   "case_graph_sha256": "e24796f32bf618e8a0e72271ba275a75c3acd348b5d90ea113934697f90b8246",
+   "finding": "B resigned, City H considered a replacement and an official questioned WXY’s existing work. WXY did no private work for developers in the city. That distinction bears on the potential for self-review.",
+   "questions": {
+    "109593": {
+     "question": "case-164#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      109474,
+      109475,
+      109476,
+      109477,
+      109478,
+      109494
+     ],
+     "actions": [
+      109531,
+      109532,
+      109533,
+      109534,
+      109535
+     ],
+     "events": [
+      109537,
+      109538
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "166": {
+   "source_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+   "case_graph_sha256": "7c503793228fac316c6a0851a159b949e30907631374f8da7447dd914ecdc866",
+   "finding": "The counselor advised a change of direction. After unsuccessful applications Doe emphasized actual managerial experience. The Board distinguished that change in emphasis from an inaccurate claim.",
+   "questions": {
+    "101831": {
+     "question": "case-166#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      101732,
+      101734,
+      101735,
+      101733,
+      101751
+     ],
+     "actions": [
+      101770,
+      101771,
+      101772,
+      101773,
+      101774
+     ],
+     "events": [
+      101776,
+      101777,
+      101778,
+      101779,
+      101780
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
