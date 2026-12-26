@@ -1,0 +1,120 @@
+{
+ "cases": {
+  "88": {
+   "role": 115508,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "The Board addressed A’s responsibility to consider changing weather conditions and discuss risks with B.",
+   "opinion_sha256": "11a6bee53930a02384b311d39daa2e4fac89d3ebbbb5bcdddd15eae40f185841",
+   "version": 21,
+   "sha256": "59968de79a15aeb7b3f825fc2ade40911edfeffacbd0d4d1e29a28f3bc9a6d18"
+  },
+  "89": {
+   "role": 104067,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 3,
+   "verified_targets": 3,
+   "finding": "The state registration board had a regulatory role. The opinion addressed A’s decision to proceed without the site representative.",
+   "opinion_sha256": "0fdebe98c55ee26d120a957aa7883febe71a2801c07ae4f79688c48533208af9",
+   "version": 19,
+   "sha256": "94a9baeafaca7ed379882ba118d5ce1c0e96ed28ef4027e08e2aedf47047069e"
+  },
+  "92": {
+   "role": 105030,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "The Board considered whether A’s warnings to the administrator and council members sufficed. The pollution control authority was a separate body.",
+   "opinion_sha256": "ffe5b374e480d5eff4a96f65f7374f3c692837338f1b3a95e51655cbe84fbb1f",
+   "version": 22,
+   "sha256": "a1eec0573db1585407fc8e3fbe904b8222cdfbf8e0657eb546feba7dc9b9839b"
+  },
+  "94": {
+   "role": 110609,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 9,
+   "verified_targets": 6,
+   "finding": "The planning board held the hearing. The Board of Ethical Review interpreted the duty to disclose relevant information.",
+   "opinion_sha256": "d1315f63e8d3078c018b6f6fc0190098ce5e92a1f52ee623e12c36884ca922ac",
+   "version": 19,
+   "sha256": "1ece7c500e2e970f9a6a0a9ce6a13838afa8c52eb7464cbde53ea036b078859e"
+  },
+  "96": {
+   "role": 114533,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "A led the peer review. The Board evaluated the conditions under which ABC could participate in the venture.",
+   "opinion_sha256": "9ace3ca203a3d5d3415ffc0cf3509912288b38345df9555e3774d3bc5b1ae5b8",
+   "version": 17,
+   "sha256": "0b11300d286b30d37297562605083e06e53c14bb5309265e17cda7efbb65a646"
+  },
+  "97": {
+   "role": 103429,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 2,
+   "verified_targets": 2,
+   "finding": "The Board evaluated A’s disclosure of the home inspection report to the real estate firm.",
+   "opinion_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+   "version": 25,
+   "sha256": "c6e97f7504a23656adbad89f5ae85b077cc2d1176b266e6e4685b5786f6946e4"
+  },
+  "98": {
+   "role": 112938,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 0,
+   "verified_targets": 0,
+   "finding": "The Board assessed private discussions with a potential bidder. It suggested an open meeting.",
+   "opinion_sha256": "5a78a36afb97816cea0d338e1084a879a65a9815502cef1a155d73106e98e16b",
+   "version": 25,
+   "sha256": "11bca7fa73d41388c12ad950a88996f00a148326b6f4743447b2a40d9bef6bdd"
+  },
+  "99": {
+   "role": 113381,
+   "published": false,
+   "agent": "Agent_Board_of_Ethical_Review",
+   "references": 4,
+   "verified_targets": 4,
+   "finding": "A handled the late submission. The Board advised returning it unopened to Firm B.",
+   "opinion_sha256": "c84c162672aa3841546da5ae450487cf09af3cc08b51cbd818c5f636be9cadb9",
+   "version": 21,
+   "sha256": "ba024275f070e6d062b2dbbb54f7e0e85801317f165dfb377a545786f6c19fab"
+  },
+  "100": {
+   "role": 108095,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 10,
+   "verified_targets": 10,
+   "finding": "The Board distinguished keeping field notes from including the information in the final report.",
+   "opinion_sha256": "22afb55142aea19529b6e3f0717f56a48452499f760623a5497a78c4be45946b",
+   "version": 23,
+   "sha256": "be8077897f21970264a67fd5b5318045566935285e40c95e5bc3592eff928bc5"
+  },
+  "105": {
+   "role": 112217,
+   "published": false,
+   "agent": "Agent_NSPE_Board_of_Ethical_Review",
+   "references": 5,
+   "verified_targets": 4,
+   "finding": "A evaluated B’s work for Smithtown. The Board addressed reporting that assessment and taking later work.",
+   "opinion_sha256": "817876c760bf8f997d67588d1951ffba932ee171989e8f303648ee187fec6dd2",
+   "version": 18,
+   "sha256": "ef5db1bf9c5df2a91716c9b246298a953c5e654b122e2d34386556bdd00536ae"
+  }
+ },
+ "checks": {
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
