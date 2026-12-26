@@ -1,0 +1,159 @@
+{
+ "167": {
+  "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+  "quoted_text": "make the gifts as described",
+  "ontology_sha256": "287cc62c1a943a3f4eb9925ed5bb67326a73b604b2a04c19932cc2b9bde5ace1",
+  "entities": {
+   "Roe_Code_Spirit_Adherence_Duty": "Roe Code Spirit Adherence Duty",
+   "Roe_Foreign_Work_Code_Compliance_Duty": "Roe Foreign Work Code Compliance Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "Local custom and the cost of losing business put pressure on Roe. Neither supplies an ethical obligation to make gifts to officials.",
+  "applied": false,
+  "prompt": 9144
+ },
+ "168": {
+  "source_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+  "quoted_text": "projects for which they had particular knowledge",
+  "ontology_sha256": "a2f60fa98d1370d57c766e0b781ae4c87e96ed2900201f6f3ccf972cd3d467b7",
+  "entities": {
+   "Four_Engineers_Fair_Solicitation_Duty": "Four Engineers Fair Solicitation Duty",
+   "Engineer_A_Fair_Solicitation_Duty": "Engineer A Fair Solicitation Duty",
+   "Engineer_A_Objective_Criticism_Duty": "Engineer A Objective Criticism Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The Board permits general solicitation, draws a line at use of particular project knowledge and condemns mutual disparagement. Both firms can observe those limits.",
+  "applied": false,
+  "prompt": 9167
+ },
+ "173": {
+  "source_sha256": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+  "quoted_text": "full responsibility for the entire set",
+  "ontology_sha256": "3541d1675df0713396e78d311d2acaeabbbd389b79f0a0a2a159f31a7795f13f",
+  "entities": {
+   "Engineer_B_Revision_Notation_Duty": "Engineer B Revision Notation Duty",
+   "Engineer_B_Revision_Responsibility_Duty": "Engineer B Revision Responsibility Duty",
+   "Engineer_B_Change_Notation_Duty": "Engineer B Change Notation Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The majority tells B to identify revisions and acknowledge responsibility for the whole set. Disagreement with the majority does not give B incompatible duties.",
+  "applied": false,
+  "prompt": 9485
+ },
+ "177": {
+  "source_sha256": "976c06f412b9c8177b960f7eec43dc9f30e79a32d586348f41ad4d38f52822dc",
+  "quoted_text": "separate inspection services",
+  "ontology_sha256": "d29950cce7e258b029bfa64a5d1053f85c4b5b593d68d97ceb231775942933c1",
+  "entities": {
+   "Firm_A_Faithful_Agent_Duty_to_City": "Firm A Faithful Agent Duty to City",
+   "Firm_A_Proper_Solicitation_Duty": "Firm A Proper Solicitation Duty"
+  },
+  "previous": "stalemate",
+  "feature": "stalemate",
+  "assessment": "no",
+  "reason": "The developer must arrange separate inspection. The ordinance does not compel the city’s consultant to take the private engagement or market the dual role.",
+  "applied": false,
+  "prompt": 9804
+ },
+ "140": {
+  "source_sha256": "ff02f7bc19888e1529a61b4f23c4adb9a2f56f586576245d4e3e6f21f6a90f7e",
+  "quoted_text": "immediately notify verbally",
+  "ontology_sha256": "58b34f8262e7f7789bf69c9ccca9e7e8e414702fbc2fa8d235a1c0e6d0219c6e",
+  "entities": {
+   "Engineer_A_Scaffolding_Safety_Duty": "Engineer A Scaffolding Safety Duty",
+   "Engineer_A_Supervisor_Notification_Duty": "Engineer A Supervisor Notification Duty",
+   "OPQ_Construction_Authority_Advisement_Duty": "OPQ Construction Authority Advisement Duty"
+  },
+  "previous": "oscillation",
+  "feature": "oscillation",
+  "assessment": "no",
+  "reason": "A must notify the supervisor about the traffic hazard. Notification and corrective work are distinct duties. The facts record no return of responsibility to A.",
+  "applied": false,
+  "prompt": 10612
+ },
+ "172": {
+  "source_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+  "quoted_text": "following the termination",
+  "ontology_sha256": "b282e8d0af40885806a1bbc30db7616676f2293f25b76350730ebfb3e1c6212f",
+  "entities": {
+   "Engineer_A_Objectivity_Duty": "Engineer A Objectivity Duty",
+   "Engineer_A_Former_Client_Confidentiality_Duty": "Engineer A Former Client Confidentiality Duty",
+   "Engineer_A_Former_Client_Loyalty_Duty": "Engineer A Former Client Loyalty Duty"
+  },
+  "previous": "oscillation",
+  "feature": "oscillation",
+  "assessment": "no",
+  "reason": "A’s subsequent engagement by opposing counsel is the conduct the Board condemns. This change of clients does not establish a duty moving back and forth.",
+  "applied": false,
+  "prompt": 9438
+ },
+ "179": {
+  "source_sha256": "c1fe84e2b75cb2ab60fce238b352a78f2f3d97c15143cc50f646448e4a630657",
+  "quoted_text": "a different patent litigation matter",
+  "ontology_sha256": "bd1a900488838317ac6134f61206dda11ac8d8acc16e05c851e6f7a8174fed31",
+  "entities": {
+   "Engineer_A_Conflict_Disclosure_Duty": "Engineer A Conflict Disclosure Duty",
+   "Engineer_A_Faithful_Agent_Duty": "Engineer A Faithful Agent Duty"
+  },
+  "previous": "oscillation",
+  "feature": "oscillation",
+  "assessment": "no",
+  "reason": "ABC retains A twice with an intervening engagement on the opposing side in unrelated litigation. A owes professional duties in each matter. No duty cycles between parties.",
+  "applied": false,
+  "prompt": 10025
+ },
+ "76": {
+  "source_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+  "quoted_text": "each has an independent obligation",
+  "ontology_sha256": "7f09bf74112cb058e98e330ed2fcbdb228d9b7595564332331cae599513e4f65",
+  "entities": {
+   "Engineer_A_Public_Safety_Duty": "Engineer A Public Safety Duty",
+   "Engineer_B_Public_Safety_Duty": "Engineer B Public Safety Duty",
+   "Engineer_A_Regulatory_Notification_Duty": "Engineer A Regulatory Notification Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The agency receives a report. Both engineers retain independent duties to report even if they act jointly. The vote does not assign either duty to the agency.",
+  "applied": false,
+  "prompt": 11050
+ },
+ "126": {
+  "source_sha256": "e428ebfd62fc5222c5f646b0acccf8f9a2efea9917e4c279103569641a7f9ce7",
+  "quoted_text": "the franchiser retains Engineer B as its design engineer",
+  "ontology_sha256": "2b432b6e39a6d719b56ccb7b10fbbdb193b49b281c05e198dd1e5792b0894f1e",
+  "entities": {
+   "Engineer_B_Peer_Notification_Duty": "Engineer B Peer Notification Duty",
+   "Engineer_B_Peer_Review_Notice_Duty": "Engineer B Peer Review Notice Duty",
+   "Engineer_B_Instruction_Clarification_Duty": "Engineer B Instruction Clarification Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "partial",
+  "reason": "B succeeds A as design engineer. That change of appointment does not resolve B’s separate confidentiality and review duties. The Board splits on the timing of review.",
+  "applied": false,
+  "prompt": 9731
+ },
+ "131": {
+  "source_sha256": "88bb9cb62d91c9927538785b994c568840f946642eae4d4ee806d5524d05cedb",
+  "quoted_text": "with a principal in the firm",
+  "ontology_sha256": "3e9cffaf67deb79e95f7672c017e84cbbe088ec1a1a954c9f20372cd24ec1ce4",
+  "entities": {
+   "Engineer_A_Credential_Error_Disclosure_Duty": "Engineer A Credential Error Disclosure Duty",
+   "Marketing_Director_Expeditious_Correction_Duty": "Marketing Director Expeditious Correction Duty",
+   "Engineer_A_Principal_Escalation_Duty": "Engineer A Principal Escalation Duty"
+  },
+  "previous": "transfer",
+  "feature": "transfer",
+  "assessment": "no",
+  "reason": "The marketing director can correct the literature. A still must raise the uncorrected error with a principal and document the requirements. Those duties remain distinct.",
+  "applied": false,
+  "prompt": 9655
+ }
+}
