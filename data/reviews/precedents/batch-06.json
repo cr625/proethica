@@ -1,0 +1,619 @@
+{
+  "batch": 6,
+  "checks": [
+    "Source passages in the citing opinion",
+    "Available linked opinions",
+    "ProEthica citation and resource",
+    "OntServe index and current version",
+    "Pellet and SHACL",
+    "Reader, both graphs and citation lineage"
+  ],
+  "cases": [
+    {
+      "case": 108,
+      "ber": "93-8",
+      "source": "782db79ed7d35a504dd9c18092bc62f27bc44716547e61f247963101c35a85d8",
+      "finding": "The earlier ruling on design responsibility preceded the indemnification amendment. The later opinion required tailoring the clause to the project.",
+      "citations": [
+        {
+          "id": 106818,
+          "resource": 106765,
+          "number": "86-4",
+          "link": 173,
+          "treatment": "distinguishing",
+          "lines": [
+            27,
+            29
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "ec9e0d520bc7c27e8e2c80bccb25ff4d2f3138387ee668b2080e61cd29c4291e",
+          "passages": "27b-c 27f-h 29a-b"
+        }
+      ],
+      "related": [],
+      "ontology": "699b6ec2605f2c7e36a9990247175766955937448742a8e03aba076a61e74756",
+      "verified": {
+        "case": 108,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            50,
+            85
+          ],
+          "full": [
+            61,
+            121
+          ]
+        }
+      }
+    },
+    {
+      "case": 109,
+      "ber": "98-8",
+      "source": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+      "finding": "Both opinions support matching competence to the particular assignment. Oversight also required expertise. The duty to raise another engineer’s potential deficiency was specific to 94-8.",
+      "citations": [
+        {
+          "id": 108834,
+          "resource": 108780,
+          "number": "94-8",
+          "link": 110,
+          "treatment": "supporting",
+          "lines": [
+            41,
+            43
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e4e4f6e4b7549e5db43b0fe0d62ab36423437bf7c31b5c56c0dfe04a379b7e2b",
+          "passages": "41f 43b-c"
+        },
+        {
+          "id": 108835,
+          "resource": 108781,
+          "number": "85-3",
+          "link": 158,
+          "treatment": "supporting",
+          "lines": [
+            45,
+            49
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "69f849f6279568bdc45683fc0e88ac01f32f4d701473ad58722d4e460724851f",
+          "passages": "45c-f 49b"
+        }
+      ],
+      "related": [],
+      "ontology": "07720cba8439ebdd2fbff38e0e102453b4471649b3ef822becb07b9848cd5889",
+      "verified": {
+        "case": 109,
+        "cards": 2,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            46,
+            73
+          ],
+          "full": [
+            57,
+            108
+          ]
+        }
+      }
+    },
+    {
+      "case": 110,
+      "ber": "94-8",
+      "source": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+      "finding": "The Board allowed a prime professional doing substantial work to retain specialists. It questioned outsourcing the sole task assigned here. Even oversight required competence in 85-3.",
+      "citations": [
+        {
+          "id": 107122,
+          "resource": 107065,
+          "number": "71-2",
+          "link": 161,
+          "treatment": "supporting",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "530e68fb19212431ef2a2d2c3b56ed77d0437c2289952e7817ce448f15f1df23",
+          "passages": "57b-c",
+          "principleEstablished": "A prime professional doing substantial work could use specialists. The Board in 71-2 rejected the firms’ proposals to act as intermediaries."
+        },
+        {
+          "id": 107123,
+          "resource": 107066,
+          "number": "78-5",
+          "link": 162,
+          "treatment": "supporting",
+          "lines": [
+            57
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "baec88ae5e7fe3379f6c464b5b05d9990194bcefae5ff9338bde37f657d552a5",
+          "passages": "57d-e",
+          "citationContext": "In Case 78-5 the Board allowed the firm to revise its proposal. The discussion here draws on the requirement to have qualified people perform the work."
+        },
+        {
+          "id": 107124,
+          "resource": 107067,
+          "number": "85-3",
+          "link": 158,
+          "treatment": "analogizing",
+          "lines": [
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "5a36cb50df1dd4ce63706393f0d69e76b9e11b7055e24c6babc065d90964969c",
+          "passages": "67c-f"
+        }
+      ],
+      "related": [],
+      "ontology": "4c198d5c19962b29c42267d65075c87318fda2a1dd2aad40952a6fa60ecf33d0",
+      "verified": {
+        "case": 110,
+        "cards": 3,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            65,
+            128
+          ],
+          "full": [
+            76,
+            174
+          ]
+        }
+      }
+    },
+    {
+      "case": 111,
+      "ber": "15-2",
+      "source": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+      "finding": "Both examples explain responsible charge. The apparent reversal calls for inquiry first. Misrepresentation triggers the duty to seek correction.",
+      "citations": [
+        {
+          "id": 112839,
+          "resource": 112765,
+          "number": "86-2",
+          "link": 163,
+          "treatment": "supporting",
+          "lines": [
+            89,
+            93
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "e5798cb1cbbce6814a39e28ff3c48484405e98062e3e1e25d808be0821806689",
+          "passages": "89a 89g 93a-b"
+        },
+        {
+          "id": 112840,
+          "resource": 112766,
+          "number": "09-6",
+          "link": null,
+          "treatment": "supporting",
+          "lines": [
+            91,
+            93
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "7ec0017a2a9ed67f159161ab3013f266c7b01d4a1572c9287b55e9eeb8a22c79",
+          "passages": "91j-k 91p-r 93c"
+        }
+      ],
+      "related": [],
+      "ontology": "94f8183c9e0cfaeab7e00d401a2d4139d356d7b7b43db89b815cd6f38706e307",
+      "verified": {
+        "case": 111,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            78,
+            140
+          ],
+          "full": [
+            89,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "case": 112,
+      "ber": "17-7",
+      "source": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+      "finding": "All four examples support the priority of public safety. Reporting duties differ. The ramp opinion expressly protected workers and others exposed to illegal truck traffic.",
+      "citations": [
+        {
+          "id": 114272,
+          "resource": 118320,
+          "number": "00-5",
+          "link": 137,
+          "treatment": "supporting",
+          "lines": [
+            65
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "9ff2f10e40f6131f38f6acb1e6837bb847e0e6f7f8d4654b86c08d1d2fe135cb",
+          "passages": "65b-c",
+          "citationContext": "In BER 00-5, officials reopened a damaged bridge with a five-ton limit after public pressure for reopening. Heavy trucks continued to cross."
+        },
+        {
+          "id": 114273,
+          "resource": 118321,
+          "number": "07-10",
+          "link": 133,
+          "treatment": "supporting",
+          "lines": [
+            65
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "a780f98b5515252e7d85a2148d9fd6026b72eba0728bbad1cb9111ff8b65c887",
+          "passages": "65b-c"
+        },
+        {
+          "id": 114274,
+          "resource": 118322,
+          "number": "10-5",
+          "link": 139,
+          "treatment": "supporting",
+          "lines": [
+            65
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "a88f9b8673f3e116295ae4fe93c82a1b910003eecf6d62ab4fe08d30a3ac413c",
+          "passages": "65b-c"
+        },
+        {
+          "id": 114275,
+          "resource": 118323,
+          "number": "12-11",
+          "link": 140,
+          "treatment": "supporting",
+          "lines": [
+            65
+          ],
+          "changed": [
+            "citationContext",
+            "citationType",
+            "principleEstablished",
+            "relevantExcerpts"
+          ],
+          "reviewed": "28bf725d08e731c6699f491c1cb2a2743eda624bb4d36c14da93da41ce3feaf6",
+          "passages": "65b-c",
+          "citationContext": "The Board describes a risk to drivers violating parkway restrictions. In BER 12-11 itself, the engineer feared for workers and others near scaffolding if commercial vehicles entered the parkway.",
+          "principleEstablished": "The earlier Board called for immediate notice to the supervisor. The ordinance case calls for further reporting to appropriate authorities."
+        }
+      ],
+      "related": [],
+      "ontology": "7fb22ea8bfac0f6ca2e5e59b7dfd5c8eb9f8e77562ecf1525361149986b4f9ec",
+      "verified": {
+        "case": 112,
+        "cards": 4,
+        "excerpts": 4,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            75,
+            117
+          ],
+          "full": [
+            86,
+            171
+          ]
+        }
+      }
+    },
+    {
+      "case": 113,
+      "ber": "79-2",
+      "source": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+      "finding": "The Board quoted the conditions for public criticism from 63-6. It cited 65-9 only as a parallel.",
+      "citations": [
+        {
+          "id": 102934,
+          "resource": 118324,
+          "number": "63-6",
+          "link": 114,
+          "treatment": "supporting",
+          "lines": [
+            23
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "42a6a125c134d7f13e69d4a7806487c9c55b2d886d70ac0cbd09d7431f796367",
+          "passages": "23h-j"
+        },
+        {
+          "id": 102935,
+          "resource": 118325,
+          "number": "65-9",
+          "link": 124,
+          "treatment": "supporting",
+          "lines": [
+            23
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e2db8638e26db7e0db4196f646e0657c153119be9852cdd9a5ef6cbc2a01fcc2",
+          "passages": "23j-k"
+        }
+      ],
+      "related": [],
+      "ontology": "47a766488ef5a364a84802be8fafdd9bd6581811a0bfd3682fcd9ac63f62064f",
+      "verified": {
+        "case": 113,
+        "cards": 2,
+        "excerpts": 2,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            100,
+            252
+          ],
+          "full": [
+            110,
+            331
+          ]
+        }
+      }
+    },
+    {
+      "case": 116,
+      "ber": "02-11",
+      "source": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+      "finding": "The public safety duty comes from 89-7. Permission to report anonymously depends on the licensing board’s procedure in this case.",
+      "citations": [
+        {
+          "id": 110001,
+          "resource": 109950,
+          "number": "89-7",
+          "link": 84,
+          "treatment": "supporting",
+          "lines": [
+            59,
+            67
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "f4fdee0fce17829bebfd72e35678c4b7e65e183638e828178f1b135e6e5e70e8",
+          "passages": "59a-b 59i-l 67a"
+        }
+      ],
+      "related": [],
+      "ontology": "091b2efa28668b6a11c2dbcde78a6dc4499bb69ccd50eefdecdcc5cda6075c01",
+      "verified": {
+        "case": 116,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            47,
+            74
+          ],
+          "full": [
+            57,
+            109
+          ]
+        }
+      }
+    },
+    {
+      "case": 120,
+      "ber": "90-6",
+      "source": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+      "finding": "The Board expressly calls its revised reading of 86-2 a clarification. Removed the overruling label and kept the conditions for signing work prepared by others.",
+      "citations": [
+        {
+          "id": 105806,
+          "resource": 105731,
+          "number": "86-2",
+          "link": 163,
+          "treatment": null,
+          "lines": [
+            51,
+            55,
+            57
+          ],
+          "changed": [
+            "citationType",
+            "relevantExcerpts"
+          ],
+          "reviewed": "a654300bc6ec3dd3eb7e22aef6c52947cb98dd8eb0a707d2674fa5c7984746aa",
+          "passages": "51b 55c-e 57a-c"
+        }
+      ],
+      "related": [],
+      "ontology": "df02e32f65e5a696c0b46c68f17d78c68e8f25ca86ccf05432185d0889fe7ea0",
+      "verified": {
+        "case": 120,
+        "cards": 1,
+        "excerpts": 3,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            76,
+            119
+          ],
+          "full": [
+            87,
+            178
+          ]
+        }
+      }
+    },
+    {
+      "case": 121,
+      "ber": "98-3",
+      "source": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+      "finding": "The CD-ROM did not supply the missing qualifications. The opinion borrowed the competence standard from 78-5, where the Board allowed the proposal change.",
+      "citations": [
+        {
+          "id": 99445,
+          "resource": 118327,
+          "number": "94-8",
+          "link": 110,
+          "treatment": "analogizing",
+          "lines": [
+            59,
+            65
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "0e0ad7fbdc001df078aa1184e846cfe1480a3d8c87fffd7a3eec9b5774408188",
+          "passages": "59b 59e-f 65b"
+        },
+        {
+          "id": 99446,
+          "resource": 94773,
+          "number": "71-2",
+          "link": 161,
+          "treatment": "supporting",
+          "lines": [
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "aa22195a77d41f43b9f402349f91d186c521bf83fa6cb3de0b571e34852be100",
+          "passages": "61a 61c"
+        },
+        {
+          "id": 99447,
+          "resource": 118326,
+          "number": "78-5",
+          "link": 162,
+          "treatment": "supporting",
+          "lines": [
+            61,
+            67
+          ],
+          "changed": [
+            "citationContext",
+            "relevantExcerpts"
+          ],
+          "reviewed": "bd706db8a9dd92d205d04a32fc3e60c9e496b1a3a89319665732d38f311c0c49",
+          "passages": "61b-c 67a-b",
+          "citationContext": "Case 78-5 allowed a firm to amend its proposal after an interview with a utility. The Board draws on its discussion of the qualifications needed to perform the work."
+        }
+      ],
+      "related": [],
+      "ontology": "62fee5ccea352017dab4618e28e9e2d1ff05f086f82a7200bb45c60ad781d3cd",
+      "verified": {
+        "case": 121,
+        "cards": 3,
+        "excerpts": 7,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            53,
+            92
+          ],
+          "full": [
+            64,
+            132
+          ]
+        }
+      }
+    },
+    {
+      "case": 123,
+      "ber": "15-12",
+      "source": "1e65a4b612570d56d44fa855721c203ba83653b091b984db266c86dee492a857",
+      "finding": "Both cases concern professional judgment. Here the Board required advice on all feasible, reasonable solutions, including relocation. The waterfront citation resolves to 05-4.",
+      "citations": [
+        {
+          "id": 113286,
+          "resource": 113220,
+          "number": "79-2",
+          "link": 113,
+          "treatment": "supporting",
+          "lines": [
+            53,
+            57
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "e83001fd2c02a537d3bdf06e35263e085ed5ebcb45f91dc017eba861a2562ab5",
+          "passages": "53a-b 53k-m 57a"
+        },
+        {
+          "id": 113287,
+          "resource": 118328,
+          "number": "05-4",
+          "link": 94,
+          "treatment": "supporting",
+          "lines": [
+            55,
+            61
+          ],
+          "changed": [
+            "relevantExcerpts"
+          ],
+          "reviewed": "00e03f8ed87b8ee993134c1d8f1c5f2a40f05f42451683109a090babe8cea24e",
+          "passages": "55a 55i-j 61a"
+        }
+      ],
+      "related": [],
+      "ontology": "9a8835e3a8445d0da56d4b8664def54163d365bfcf59d5f6e109bd3971520a21",
+      "verified": {
+        "case": 123,
+        "cards": 2,
+        "excerpts": 6,
+        "tabs": 8,
+        "graphs": {
+          "board": [
+            64,
+            110
+          ],
+          "full": [
+            75,
+            158
+          ]
+        }
+      }
+    }
+  ]
+}
