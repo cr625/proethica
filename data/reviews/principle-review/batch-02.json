@@ -1,0 +1,680 @@
+{
+ "cases": {
+  "76": {
+   "finding": "B proposed corrosion control and A and B recommended delay to protect the water supply. Those acts preceded the vote. The Board mentioned apparent contact with the agency without identifying the caller. Each engineer still owed a formal written report.",
+   "actions": {
+    "Consulting_Report_Submission": {
+     "action": "115368",
+     "reasoning": "115436",
+     "from": [
+      "Public_Welfare_Paramount_in_Water_Source_Change"
+     ],
+     "to": [
+      "Public_Welfare_in_Water_Source_Change"
+     ]
+    },
+    "Joint_Delay_Recommendation": {
+     "action": "115369",
+     "reasoning": "115437",
+     "from": [
+      "Public_Welfare_Paramount_in_Water_Source_Change"
+     ],
+     "to": [
+      "Public_Welfare_in_Water_Source_Change"
+     ]
+    },
+    "Regulatory_Agency_Notification": {
+     "action": "115371",
+     "reasoning": "115438",
+     "from": [],
+     "to": []
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_115368",
+     "guidedByPrinciple",
+     "principles_115339"
+    ],
+    [
+     "temporal_dynamics_enhanced_115369",
+     "guidedByPrinciple",
+     "principles_115339"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_115368",
+     "guidedByPrinciple",
+     "principles_115351"
+    ],
+    [
+     "temporal_dynamics_enhanced_115369",
+     "guidedByPrinciple",
+     "principles_115351"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Consulting_Report_Submission_guidedByPrinciple_Public_Welfare_Paramount_in_Water_Source_Change",
+    "normative_edge_provenance_Joint_Delay_Recommendation_guidedByPrinciple_Public_Welfare_Paramount_in_Water_Source_Change"
+   ],
+   "source": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+   "effects": {
+    "full": [
+     98,
+     262
+    ],
+    "board": [
+     87,
+     197
+    ]
+   },
+   "version": 21,
+   "sha256": "180aff524c4fb8c480a4125b58eb9743b320eff1352298ed1555a0693a2cc375"
+  },
+  "77": {
+   "finding": "ENGCO questioned whether the brochure overstated the number of engineers. The licensing exception explains who can use the title. The facts end with ENGCO’s concern.",
+   "actions": {
+    "Ethical_Self-Review": {
+     "action": "107477",
+     "reasoning": "107529",
+     "from": [],
+     "to": [
+      "Honesty_in_Brochure_Titling"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_107477",
+     "guidedByPrinciple",
+     "principles_107454"
+    ]
+   ],
+   "removed_edges": [],
+   "retired": [],
+   "source": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+   "effects": {
+    "full": [
+     69,
+     154
+    ],
+    "board": [
+     58,
+     111
+    ]
+   },
+   "version": 23,
+   "sha256": "8d2e0a0962e43f513af953674c873c98e91487254b552d17addd86a1c67b4588"
+  },
+  "82": {
+   "finding": "A advocated general standards without naming a company. The opinion gives no reason for omitting names. The Board discussed loyalty in connection with B’s threat of dismissal and public service in connection with the campaign.",
+   "actions": {
+    "Generic_Advocacy_Restraint": {
+     "action": "101464",
+     "reasoning": "101521",
+     "from": [],
+     "to": []
+    }
+   },
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "source": "c7c4f075747dcba390436cbe5146176ad5d7a34d13f0a786511d5ca554664149",
+   "effects": {
+    "full": [
+     71,
+     162
+    ],
+    "board": [
+     61,
+     118
+    ]
+   },
+   "version": 27,
+   "sha256": "1eda058b08db8e5d4751ceb98f05ea0c70f521e38db0cae0cd1374266e45eba0"
+  },
+  "83": {
+   "finding": "The two changes to III.2.d describe the history of sustainable development in the Code. The Board cited II.3.a in explaining why A had to include the possible threat to the birds in the written report.",
+   "actions": {
+    "Code_Section_Addition": {
+     "action": "110975",
+     "reasoning": "111045",
+     "from": [],
+     "to": [],
+     "analysis": "CausalLink_Code_Section_Addition"
+    },
+    "Code_Language_Modification": {
+     "action": "110976",
+     "reasoning": "111046",
+     "from": [],
+     "to": [],
+     "analysis": "CausalLink_Code_Language_Modification"
+    }
+   },
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "nodes": {
+    "causal_normative_link_111045": {
+     "definition": "In January 2006 the NSPE Board of Directors approved Section III.2.d. The provision called on engineers to strive for sustainable development. A footnote defined the term."
+    },
+    "causal_normative_link_111046": {
+     "definition": "In July 2007 the House of Delegates changed Section III.2.d to encourage sustainable development. The Board also cited II.3.a, which required A to include relevant information about the threat to the birds in the report."
+    }
+   },
+   "source": "4d5a0ba4b3a1267b3f4549fa9056eef505ecd4f26037f9d8517e6096d09ac18d",
+   "effects": {
+    "full": [
+     94,
+     213
+    ],
+    "board": [
+     83,
+     151
+    ]
+   },
+   "version": 19,
+   "sha256": "eb05db17a6c6712812ad21a52410acb5ad36eaf7a1fc44bacd71e4dca371f0c8"
+  },
+  "113": {
+   "finding": "The capacity estimate depended on the rate of use. The Board assumed A and B believed that the redesign would protect public health and stressed their professional judgment. C raised specific concerns about methane and groundwater. The Board evaluated the manner of the criticism separately.",
+   "actions": {
+    "Landfill_Capacity_Determination": {
+     "action": "102903",
+     "reasoning": "102975",
+     "from": [
+      "Public_Welfare_Paramount_in_Landfill_Case"
+     ],
+     "to": []
+    },
+    "Redesign_Acceptance_Decision": {
+     "action": "102906",
+     "reasoning": "102976",
+     "from": [
+      "Professional_Judgment_as_Final_Arbiter",
+      "Public_Welfare_Paramount_in_Landfill_Case"
+     ],
+     "to": [
+      "Professional_Judgment_as_Final_Arbiter",
+      "Public_Welfare_Paramount_in_Landfill_Case"
+     ]
+    },
+    "Final_Design_Preparation": {
+     "action": "102907",
+     "reasoning": "102977",
+     "from": [
+      "Professional_Judgment_as_Final_Arbiter",
+      "Public_Welfare_Paramount_in_Landfill_Case"
+     ],
+     "to": [
+      "Professional_Judgment_as_Final_Arbiter",
+      "Public_Welfare_Paramount_in_Landfill_Case"
+     ]
+    },
+    "Public_Criticism": {
+     "action": "102908",
+     "reasoning": "102978",
+     "from": [
+      "Public_Welfare_Paramount_in_Landfill_Case",
+      "Restrained_Criticism_by_Engineer_C"
+     ],
+     "to": [
+      "Environmental_Soundness_of_Landfill_Redesign"
+     ]
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_102908",
+     "guidedByPrinciple",
+     "principles_102861"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_102903",
+     "guidedByPrinciple",
+     "principles_102880"
+    ],
+    [
+     "temporal_dynamics_enhanced_102908",
+     "guidedByPrinciple",
+     "principles_102880"
+    ],
+    [
+     "temporal_dynamics_enhanced_102908",
+     "guidedByPrinciple",
+     "principles_102882"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Landfill_Capacity_Determination_guidedByPrinciple_Public_Welfare_Paramount_in_Landfill_Case",
+    "normative_edge_provenance_Public_Criticism_guidedByPrinciple_Public_Welfare_Paramount_in_Landfill_Case",
+    "normative_edge_provenance_Public_Criticism_guidedByPrinciple_Restrained_Criticism_by_Engineer_C"
+   ],
+   "source": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+   "effects": {
+    "full": [
+     110,
+     331
+    ],
+    "board": [
+     100,
+     252
+    ]
+   },
+   "version": 21,
+   "sha256": "3513fccd79e689ee3f327d67e053a81e63908e320e40e9f08157e65cd7f3a442"
+  },
+  "120": {
+   "finding": "A sealed work A had prepared. B sealed work others prepared under B’s direction and control. The Board required both to take responsibility and review the work in detail. It gave no account of the review either performed.",
+   "actions": {
+    "Sign_and_Seal_Own_Work": {
+     "action": "105779",
+     "reasoning": "105844",
+     "from": [
+      "Professional_Accountability_in_CADD_Sealing"
+     ],
+     "to": [
+      "Professional_Accountability_in_CADD_Sealing"
+     ]
+    },
+    "Sign_and_Seal_Supervised_Work": {
+     "action": "105780",
+     "reasoning": "105845",
+     "from": [
+      "Responsible_Charge_in_CADD_Work"
+     ],
+     "to": [
+      "Responsible_Charge_in_CADD_Work"
+     ]
+    }
+   },
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "source": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "effects": {
+    "full": [
+     87,
+     178
+    ],
+    "board": [
+     76,
+     119
+    ]
+   },
+   "version": 22,
+   "sha256": "cadb3fa20d741e2cd2d0b2f9250fdd9ac1fce5330a310114d688be21d3b2bb41"
+  },
+  "125": {
+   "finding": "The Board treated the paid engagement as civic service. It assumed reliance on facts and disclosure when A and B spoke. B explained the project and requested endorsement. The chapter members would exercise independent judgment. The opinion gives no chapter vote or technical basis for A’s preference.",
+   "actions": {
+    "Paid_Engagement_Acceptance": {
+     "action": "101914",
+     "reasoning": "101973",
+     "from": [
+      "Civic_Service_in_Highway_Routing"
+     ],
+     "to": [
+      "Civic_Service_in_Highway_Routing"
+     ]
+    },
+    "Route_Study_Conduct": {
+     "action": "101915",
+     "reasoning": "101974",
+     "from": [
+      "Civic_Service_in_Highway_Routing"
+     ],
+     "to": []
+    },
+    "Professional_Conclusion_Formation": {
+     "action": "101916",
+     "reasoning": "101975",
+     "from": [
+      "Civic_Service_in_Highway_Routing"
+     ],
+     "to": []
+    },
+    "Chapter_Appearance": {
+     "action": "101917",
+     "reasoning": "101976",
+     "from": [
+      "Civic_Service_in_Highway_Routing"
+     ],
+     "to": []
+    },
+    "Disclosure_and_Explanation": {
+     "action": "101918",
+     "reasoning": "101977",
+     "from": [
+      "Disclosure_of_Retaining_Party"
+     ],
+     "to": [
+      "Transparency_in_Chapter_Endorsement_Request",
+      "Disclosure_of_Retaining_Party",
+      "Fact-Based_Public_Comment"
+     ]
+    },
+    "Endorsement_Request": {
+     "action": "101919",
+     "reasoning": "101972",
+     "from": [
+      "Civic_Service_in_Highway_Routing"
+     ],
+     "to": []
+    }
+   },
+   "edges": [
+    [
+     "temporal_dynamics_enhanced_101918",
+     "guidedByPrinciple",
+     "principles_101899"
+    ],
+    [
+     "temporal_dynamics_enhanced_101918",
+     "guidedByPrinciple",
+     "principles_101883"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_101915",
+     "guidedByPrinciple",
+     "principles_101896"
+    ],
+    [
+     "temporal_dynamics_enhanced_101916",
+     "guidedByPrinciple",
+     "principles_101896"
+    ],
+    [
+     "temporal_dynamics_enhanced_101917",
+     "guidedByPrinciple",
+     "principles_101896"
+    ],
+    [
+     "temporal_dynamics_enhanced_101919",
+     "guidedByPrinciple",
+     "principles_101896"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Route_Study_Conduct_guidedByPrinciple_Civic_Service_in_Highway_Routing",
+    "normative_edge_provenance_Professional_Conclusion_Formation_guidedByPrinciple_Civic_Service_in_Highway_Routing",
+    "normative_edge_provenance_Chapter_Appearance_guidedByPrinciple_Civic_Service_in_Highway_Routing",
+    "normative_edge_provenance_Endorsement_Request_guidedByPrinciple_Civic_Service_in_Highway_Routing"
+   ],
+   "source": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "effects": {
+    "full": [
+     84,
+     204
+    ],
+    "board": [
+     74,
+     149
+    ]
+   },
+   "version": 20,
+   "sha256": "4aa4b692756b0e368585e2136e8a675c9799876de188a82fbc0edcd5db5191de"
+  },
+  "141": {
+   "finding": "The sequence of the submissions, request and release is clear. The Board considered competition and public scrutiny in evaluating the timing. The opinion gives no reason to say that either firm or the agency acted to advance those principles.",
+   "actions": {
+    "Qualifications_Submission": {
+     "action": "112097",
+     "reasoning": "112155",
+     "from": [
+      "Free_and_Open_Competition_in_Procurement"
+     ],
+     "to": []
+    },
+    "FOIA_Request_Submission": {
+     "action": "112098",
+     "reasoning": "112156",
+     "from": [
+      "Free_and_Open_Competition_in_Procurement",
+      "Public_Interest_in_Procurement_Openness"
+     ],
+     "to": []
+    },
+    "Information_Release_Decision": {
+     "action": "112099",
+     "reasoning": "112157",
+     "from": [
+      "Public_Interest_in_Procurement_Openness"
+     ],
+     "to": []
+    },
+    "Competing_Qualifications_Submission": {
+     "action": "112100",
+     "reasoning": "112158",
+     "from": [
+      "Free_and_Open_Competition_in_Procurement"
+     ],
+     "to": []
+    }
+   },
+   "edges": [],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_112097",
+     "guidedByPrinciple",
+     "principles_117794"
+    ],
+    [
+     "temporal_dynamics_enhanced_112098",
+     "guidedByPrinciple",
+     "principles_117794"
+    ],
+    [
+     "temporal_dynamics_enhanced_112098",
+     "guidedByPrinciple",
+     "principles_117796"
+    ],
+    [
+     "temporal_dynamics_enhanced_112099",
+     "guidedByPrinciple",
+     "principles_117796"
+    ],
+    [
+     "temporal_dynamics_enhanced_112100",
+     "guidedByPrinciple",
+     "principles_117794"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Qualifications_Submission_guidedByPrinciple_Free_and_Open_Competition_in_Procurement",
+    "normative_edge_provenance_FOIA_Request_Submission_guidedByPrinciple_Free_and_Open_Competition_in_Procurement",
+    "normative_edge_provenance_FOIA_Request_Submission_guidedByPrinciple_Public_Interest_in_Procurement_Openness",
+    "normative_edge_provenance_Information_Release_Decision_guidedByPrinciple_Public_Interest_in_Procurement_Openness",
+    "normative_edge_provenance_Competing_Qualifications_Submission_guidedByPrinciple_Free_and_Open_Competition_in_Procurement"
+   ],
+   "source": "b2881d4634d422ac0258900dfaed37401fca130042c3b1d120aff3bdac1daafe",
+   "effects": {
+    "full": [
+     76,
+     158
+    ],
+    "board": [
+     65,
+     107
+    ]
+   },
+   "version": 22,
+   "sha256": "e47fdd2b8a27b95233fc7f8c9aa7ff586c131b089aaae60701f0ffc36bb797ce"
+  },
+  "173": {
+   "finding": "A prepared and sealed the original plans. B made changes without consulting A. The Board considered consultation preferable. The separate dispute over responsibility for the whole design arose after B changed the drawings.",
+   "actions": {
+    "Plan_Preparation_and_Sealing": {
+     "action": "104734",
+     "reasoning": "104814",
+     "from": [
+      "Responsible_Charge_over_Sealed_Plans"
+     ],
+     "to": [
+      "Responsible_Charge_over_Sealed_Plans"
+     ]
+    },
+    "Consultation_Omission": {
+     "action": "104739",
+     "reasoning": "104813",
+     "from": [
+      "Peer_Review_Without_Notification"
+     ],
+     "to": []
+    }
+   },
+   "edges": [],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_104739",
+     "guidedByPrinciple",
+     "principles_104706"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Consultation_Omission_guidedByPrinciple_Peer_Review_Without_Notification"
+   ],
+   "source": "c8d00bbf19f74311c83bf9f1420eadc3ac61e9994373f4a78ebcbe6d4051d925",
+   "effects": {
+    "full": [
+     109,
+     282
+    ],
+    "board": [
+     98,
+     208
+    ]
+   },
+   "version": 21,
+   "sha256": "37255894e65f54c817da175ddb44e7163f698348468716f65729e5c30988c8c8"
+  },
+  "181": {
+   "finding": "A agreed to confidentiality. A possible danger to the public prompted the Board’s advice to assess the risk, discuss it with B and warn B if it remained unresolved. The example of imminent harm has a separate condition. The opinion reports no notification to authorities.",
+   "actions": {
+    "Confidentiality_Agreement_Signing": {
+     "action": "107616",
+     "reasoning": "107674",
+     "from": [
+      "Confidentiality_in_Peer_Review"
+     ],
+     "to": [
+      "Confidentiality_in_Peer_Review"
+     ]
+    },
+    "Peer_Review_Conduct": {
+     "action": "107617",
+     "reasoning": "107675",
+     "from": [
+      "Confidentiality_in_Peer_Review"
+     ],
+     "to": []
+    },
+    "Risk_Assessment": {
+     "action": "107619",
+     "reasoning": "107677",
+     "from": [
+      "Public_Safety_Paramount_in_Peer_Review",
+      "Public_Welfare_in_Peer_Review"
+     ],
+     "to": [
+      "Public_Welfare_in_Peer_Review"
+     ]
+    },
+    "Collegial_Issue_Discussion": {
+     "action": "107620",
+     "reasoning": "107678",
+     "from": [
+      "Confidentiality_in_Peer_Review",
+      "Public_Safety_Paramount_in_Peer_Review",
+      "Public_Welfare_in_Peer_Review"
+     ],
+     "to": [
+      "Public_Welfare_in_Peer_Review"
+     ]
+    },
+    "Authority_Cooperation": {
+     "action": "107621",
+     "reasoning": "107679",
+     "from": [
+      "Public_Safety_Paramount_in_Peer_Review",
+      "Public_Welfare_in_Peer_Review"
+     ],
+     "to": [
+      "Public_Welfare_in_Peer_Review"
+     ]
+    }
+   },
+   "edges": [],
+   "removed_edges": [
+    [
+     "temporal_dynamics_enhanced_107617",
+     "guidedByPrinciple",
+     "principles_107583"
+    ],
+    [
+     "temporal_dynamics_enhanced_107619",
+     "guidedByPrinciple",
+     "principles_107602"
+    ],
+    [
+     "temporal_dynamics_enhanced_107620",
+     "guidedByPrinciple",
+     "principles_107583"
+    ],
+    [
+     "temporal_dynamics_enhanced_107620",
+     "guidedByPrinciple",
+     "principles_107602"
+    ],
+    [
+     "temporal_dynamics_enhanced_107621",
+     "guidedByPrinciple",
+     "principles_107602"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Peer_Review_Conduct_guidedByPrinciple_Confidentiality_in_Peer_Review",
+    "normative_edge_provenance_Risk_Assessment_guidedByPrinciple_Public_Safety_Paramount_in_Peer_Review",
+    "normative_edge_provenance_Collegial_Issue_Discussion_guidedByPrinciple_Confidentiality_in_Peer_Review",
+    "normative_edge_provenance_Collegial_Issue_Discussion_guidedByPrinciple_Public_Safety_Paramount_in_Peer_Review",
+    "normative_edge_provenance_Authority_Cooperation_guidedByPrinciple_Public_Safety_Paramount_in_Peer_Review"
+   ],
+   "source": "85fc7c9d5120776c160c5dd88aac17880033ee4ca37c96edd64d3ba954cfe2c4",
+   "effects": {
+    "full": [
+     78,
+     185
+    ],
+    "board": [
+     67,
+     135
+    ]
+   },
+   "version": 24,
+   "sha256": "5c13508df75b2b059cf4e2e1e7422fb855c440da2e6580d00896c2555d079f4d"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 52,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "76",
+   "77",
+   "82",
+   "83",
+   "113",
+   "120",
+   "125",
+   "141",
+   "173",
+   "181"
+  ]
+ }
+}
