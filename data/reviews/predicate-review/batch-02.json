@@ -1,0 +1,1266 @@
+{
+ "cases": {
+  "14": {
+   "finding": "The Board assessed A’s two-option memo against the four approved methods. It distinguished an unsupported recommendation and free evaluation from permissible marketing. All three duties concern A as consultant.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "117042": [
+     "derivedFromPrinciple",
+     [
+      "Complete Reporting Principle"
+     ],
+     [
+      "Complete Reporting in Delivery Options Memo"
+     ]
+    ],
+    "117043": [
+     "derivedFromPrinciple",
+     [
+      "Objectivity Principle"
+     ],
+     [
+      "Objectivity in Delivery Method Advice",
+      "Objectivity of Delivery Method Recommendation"
+     ]
+    ],
+    "117062": [
+     "derivedFromPrinciple",
+     [
+      "Complete Reporting Principle"
+     ],
+     [
+      "Complete Reporting in Delivery Method Advice"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 5,
+    "derivedFromPrinciple": 4,
+    "guidedByPrinciple": 0,
+    "appliesTo": 1
+   },
+   "source": "a7d0b9e4bf902c33cbfb902615847881726d325560b34036b66e7a867f4fb393",
+   "effects": {
+    "full": [
+     92,
+     210
+    ],
+    "board": [
+     81,
+     151
+    ]
+   },
+   "version": 18,
+   "sha256": "7665fe7941ae96b4111f2ff81af2af3fce5862f1327974e51dcee8c0be4ed4d1"
+  },
+  "15": {
+   "finding": "B objected to a secret review. The Board specified how B could verify notice and held that A should cooperate. The facts give no account of B asking A to cooperate or claiming a right to obtain consent.",
+   "edges": [
+    [
+     "Peer_Review_Notification_by_Engineer_B",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Peer_Review_Cooperation_in_Undisclosed_Review",
+     "invokedBy",
+     "Agent_Engineer_B"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Peer_Review_Cooperation_in_Undisclosed_Review_invokedBy_Agent_Engineer_B"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Peer_Review_Notification_by_Engineer_B_invokedBy_Agent_Board_of_Ethical_Review": "Engineer B must know either that Engineer A has been advised or that Engineer A has been terminated from the project."
+   },
+   "fields": {
+    "116861": [
+     "invokedBy",
+     [
+      "Engineer B Peer Reviewer"
+     ],
+     [
+      "Board of Ethical Review",
+      "Engineer B"
+     ]
+    ],
+    "116877": [
+     "invokedBy",
+     [
+      "Board of Ethical Review",
+      "Engineer B Peer Reviewer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "116863": [
+     "derivedFromPrinciple",
+     [
+      "Peer Review Cooperation Principle"
+     ],
+     [
+      "Peer Review Notification by Engineer B"
+     ]
+    ],
+    "116884": [
+     "derivedFromPrinciple",
+     [
+      "Peer Review Cooperation Principle"
+     ],
+     [
+      "Peer Review Cooperation in Undisclosed Review"
+     ]
+    ],
+    "116885": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Professional Accountability of Engineer A"
+     ]
+    ],
+    "116886": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Client Loyalty in Peer Review"
+     ]
+    ],
+    "116887": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Tower Design Review"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 5,
+    "derivedFromPrinciple": 5,
+    "guidedByPrinciple": 1,
+    "appliesTo": 1
+   },
+   "source": "4198e9960144a7883a71ca534a188c0afc662c4261bfe271138381347334c5d7",
+   "effects": {
+    "full": [
+     88,
+     213
+    ],
+    "board": [
+     77,
+     155
+    ]
+   },
+   "version": 21,
+   "sha256": "ed50c4554c8c078b74b8a86894b159b7ac19d798082c2f4c9d63dae7a8cfc9ce"
+  },
+  "16": {
+   "finding": "R identified defects. The Board assessed B’s competence and supervision after the stroke. A met B privately out of courtesy. A and R had reporting duties to protect the public. The Board addressed C’s complicity separately under II.1.e, II.1.f and III.8.a.",
+   "edges": [
+    [
+     "Responsible_Charge_in_Sealing_Drawings",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ],
+    [
+     "Competence_in_Delegated_Structural_Design",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ],
+    [
+     "Engineer_A_State_Board_Reporting_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_in_Reporting_Violations"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Responsible_Charge_in_Sealing_Drawings",
+     "invokedBy",
+     "Agent_Engineer_B"
+    ],
+    [
+     "Competence_in_Delegated_Structural_Design",
+     "invokedBy",
+     "Agent_Engineer_R"
+    ],
+    [
+     "Professional_Accountability_for_Faulty_Design",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_State_Board_Reporting_Duty",
+     "derivedFromPrinciple",
+     "Professional_Accountability_for_Faulty_Design"
+    ],
+    [
+     "Engineer_Intern_C_Reporting_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_in_Reporting_Violations"
+    ],
+    [
+     "Engineer_Intern_C_Licensure_Conformance_Duty",
+     "derivedFromPrinciple",
+     "Professional_Accountability_for_Faulty_Design"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Responsible_Charge_in_Sealing_Drawings_invokedBy_Agent_Engineer_B",
+    "participant_edge_provenance_Competence_in_Delegated_Structural_Design_invokedBy_Agent_Engineer_R",
+    "participant_edge_provenance_Professional_Accountability_for_Faulty_Design_invokedBy_Agent_Engineer_A"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Responsible_Charge_in_Sealing_Drawings_invokedBy_Agent_Board_of_Ethical_Review": "Engineer B chose to sign and seal design drawings without proper review while impaired by this stroke",
+    "case_evidence_provenance_Competence_in_Delegated_Structural_Design_invokedBy_Agent_Board_of_Ethical_Review": "It was unethical for Engineer B to continue work in an impaired state in which he could not competently perform engineering design",
+    "case_evidence_provenance_Engineer_A_State_Board_Reporting_Duty_derivedFromPrinciple_Public_Welfare_in_Reporting_Violations": "Engineer A was obligated to report Engineer B to the proper authority, in this case the State Board."
+   },
+   "fields": {
+    "95394": [
+     "invokedBy",
+     [
+      "Engineer B Sealing Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95395": [
+     "invokedBy",
+     [
+      "Engineer R Reviewing Structural Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95396": [
+     "invokedBy",
+     [
+      "Engineer A Consulting Engineer"
+     ],
+     []
+    ],
+    "95400": [
+     "derivedFromPrinciple",
+     [
+      "Responsible Charge Principle"
+     ],
+     [
+      "Responsible Charge in Sealing Drawings"
+     ]
+    ],
+    "95401": [
+     "derivedFromPrinciple",
+     [
+      "Competence Principle"
+     ],
+     [
+      "Competence in Delegated Structural Design"
+     ]
+    ],
+    "95402": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Public Welfare in Reporting Violations"
+     ]
+    ],
+    "95422": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Reporting Violations"
+     ]
+    ],
+    "95423": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Reporting Violations"
+     ]
+    ],
+    "95424": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     []
+    ],
+    "95425": [
+     "derivedFromPrinciple",
+     [
+      "Responsible Charge Principle"
+     ],
+     [
+      "Responsible Charge in Sealing Drawings"
+     ]
+    ],
+    "95426": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     []
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 8,
+    "guidedByPrinciple": 0,
+    "appliesTo": 1
+   },
+   "source": "888ec2af4d0398dbe645c174c3bfee000986702d1da1f92ff0ee0b9df4cb13eb",
+   "effects": {
+    "full": [
+     151,
+     404
+    ],
+    "board": [
+     140,
+     299
+    ]
+   },
+   "version": 38,
+   "sha256": "4a340aac6070792ac3cd13982fd0c29e58606bc979017c3f9bb74445f4728f3e"
+  },
+  "17": {
+   "finding": "R relied on the site history and the spill data. R learned about H’s lack of a State I license later. The Board determined what counted as practice and required R to report it. R’s environmental testimony supplied facts without a separate appeal to honesty.",
+   "edges": [
+    [
+     "Licensure_Compliance_of_Engineer_H",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Licensure_Compliance_of_Engineer_H",
+     "invokedBy",
+     "Agent_Engineer_R"
+    ],
+    [
+     "Honesty_in_Rs_Public_Testimony",
+     "invokedBy",
+     "Agent_Engineer_R"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Licensure_Compliance_of_Engineer_H_invokedBy_Agent_Engineer_R",
+    "participant_edge_provenance_Honesty_in_Rs_Public_Testimony_invokedBy_Agent_Engineer_R"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Licensure_Compliance_of_Engineer_H_invokedBy_Agent_Board_of_Ethical_Review": "Engineer H’s testimony constituted the unlicensed practice of engineering and was consequently unethical."
+   },
+   "fields": {
+    "116644": [
+     "invokedBy",
+     [
+      "Engineer R Testifying Engineer"
+     ],
+     [
+      "Engineer R"
+     ]
+    ],
+    "116645": [
+     "invokedBy",
+     [
+      "Engineer R Testifying Engineer"
+     ],
+     [
+      "Engineer R"
+     ]
+    ],
+    "116646": [
+     "invokedBy",
+     [
+      "Engineer R Testifying Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "116647": [
+     "invokedBy",
+     [
+      "Engineer R Testifying Engineer"
+     ],
+     []
+    ],
+    "116651": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Truck Stop Siting"
+     ]
+    ],
+    "116652": [
+     "derivedFromPrinciple",
+     [
+      "Honesty Principle"
+     ],
+     [
+      "Honesty in R's Public Testimony"
+     ]
+    ],
+    "116653": [
+     "derivedFromPrinciple",
+     [
+      "Jurisdictional Licensure Compliance Principle"
+     ],
+     [
+      "Licensure Compliance of Engineer H"
+     ]
+    ],
+    "116684": [
+     "derivedFromPrinciple",
+     [
+      "Jurisdictional Licensure Compliance Principle"
+     ],
+     [
+      "Licensure for Hearing Testimony"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 8,
+    "adheresToPrinciple": 8,
+    "derivedFromPrinciple": 7,
+    "guidedByPrinciple": 3,
+    "appliesTo": 7
+   },
+   "source": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+   "effects": {
+    "full": [
+     146,
+     368
+    ],
+    "board": [
+     135,
+     266
+    ]
+   },
+   "version": 23,
+   "sha256": "89bee15e13b86d5448da4659d1a4c5f8a2466701c011a17b3e9ce98b2c5ad2d7"
+  },
+  "18": {
+   "finding": "B explicitly raised public health at the meeting and remained concerned after the assignment ended. The Board reserved additional steps to B as a citizen. It raised loyalty to ABC conditionally. The facts give no account of B weighing ABC’s interests.",
+   "edges": [],
+   "removed_edges": [
+    [
+     "Further_Action_Deliberation",
+     "guidedByPrinciple",
+     "Faithful_Agent_Duty_to_ABC_Engineers"
+    ]
+   ],
+   "retired": [
+    "normative_edge_provenance_Further_Action_Deliberation_guidedByPrinciple_Faithful_Agent_Duty_to_ABC_Engineers"
+   ],
+   "evidence": {},
+   "fields": {
+    "116479": [
+     "proeth:guidedByPrinciple",
+     [
+      "Faithful Agent Duty to ABC Engineers",
+      "Personal Conscience Beyond Required Reporting",
+      "Public Welfare Paramount in Lead Risk"
+     ],
+     [
+      "Personal Conscience Beyond Required Reporting",
+      "Public Welfare Paramount in Lead Risk"
+     ]
+    ],
+    "116555": [
+     "guided_by_principles",
+     [
+      "Faithful Agent Duty to ABC Engineers",
+      "Personal Conscience Beyond Required Reporting",
+      "Public Welfare Paramount in Lead Risk"
+     ],
+     [
+      "http://proethica.org/ontology/case/18#Personal_Conscience_Beyond_Required_Reporting",
+      "http://proethica.org/ontology/case/18#Public_Welfare_Paramount_in_Lead_Risk"
+     ]
+    ],
+    "116436": [
+     "invokedBy",
+     [
+      "Engineer B Consulting Engineer"
+     ],
+     [
+      "Engineer B"
+     ]
+    ],
+    "116458": [
+     "invokedBy",
+     [
+      "NSPE Board of Ethical Review",
+      "Engineer B Consulting Engineer"
+     ],
+     [
+      "Engineer B",
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "116442": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare Paramount in Lead Risk"
+     ]
+    ],
+    "116443": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare Paramount in Lead Risk"
+     ]
+    ],
+    "116463": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare Paramount in Lead Risk"
+     ]
+    ],
+    "116464": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Faithful Agent Duty to ABC Engineers"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 5,
+    "derivedFromPrinciple": 5,
+    "guidedByPrinciple": 7,
+    "appliesTo": 2
+   },
+   "source": "10eeca87a4049db3ec528c6814104b2f82d8a8030c99b90e793c04b9e3a8de6f",
+   "effects": {
+    "full": [
+     117,
+     312
+    ],
+    "board": [
+     106,
+     236
+    ]
+   },
+   "version": 22,
+   "sha256": "c6e57fc0f867c87b09f16a205a49aa03558655f255af669c0202afd12b3a4d52"
+  },
+  "19": {
+   "finding": "A questioned whether the presentation could mislead clients. The Board evaluated the notice and distinguished State Q from State Z. B and XYZ had to make their contributions clear. A had to check the reporting rule in each jurisdiction.",
+   "edges": [
+    [
+     "Transparency_in_Prior-Project_Disclosure",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ],
+    [
+     "XYZ_Engineers_Provider_Firm",
+     "adheresToPrinciple",
+     "Honesty_in_Qualifications_Marketing"
+    ],
+    [
+     "XYZ_Engineers_Provider_Firm",
+     "adheresToPrinciple",
+     "Clarity_in_Firm_Responsibility_Differentiation"
+    ],
+    [
+     "Engineer_B_Project_Manager",
+     "adheresToPrinciple",
+     "Honesty_in_Qualifications_Presentation"
+    ],
+    [
+     "XYZ_Engineers_Provider_Firm",
+     "adheresToPrinciple",
+     "Honesty_in_Qualifications_Presentation"
+    ],
+    [
+     "Engineer_A_Violation_Reporting_Duty",
+     "derivedFromPrinciple",
+     "Jurisdictional_Rules_Deference_in_Reporting"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Transparency_in_Prior-Project_Disclosure",
+     "invokedBy",
+     "Agent_XYZ_Engineers"
+    ],
+    [
+     "Clarity_in_Firm_Responsibility_Differentiation",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Honesty_in_Qualifications_Presentation",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Design_Engineer",
+     "adheresToPrinciple",
+     "Honesty_in_Qualifications_Marketing"
+    ],
+    [
+     "Engineer_A_Violation_Reporting_Duty",
+     "derivedFromPrinciple",
+     "Honesty_in_Qualifications_Marketing"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Transparency_in_Prior_Project_Disclosure_invokedBy_Agent_XYZ_Engineers",
+    "participant_edge_provenance_Clarity_in_Firm_Responsibility_Differentiation_invokedBy_Agent_Engineer_A",
+    "participant_edge_provenance_Honesty_in_Qualifications_Presentation_invokedBy_Agent_Engineer_A",
+    "rpo_edge_provenance_Engineer_A_Design_Engineer_adheresToPrinciple_Honesty_in_Qualifications_Marketing",
+    "rpo_edge_provenance_Engineer_A_Violation_Reporting_Duty_derivedFromPrinciple_Honesty_in_Qualifications_Marketing"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Transparency_in_Prior_Project_Disclosure_invokedBy_Agent_Board_of_Ethical_Review": "XYZ Engineers’ proposal clearly indicated that Engineer B was in responsible charge of certain listed projects while in the previous employment of another firm.",
+    "case_evidence_provenance_XYZ_Engineers_Provider_Firm_adheresToPrinciple_Honesty_in_Qualifications_Marketing": "XYZ Engineers’ qualifications statements accompanying their project proposals clearly indicate their projects in the body of the proposal.",
+    "case_evidence_provenance_XYZ_Engineers_Provider_Firm_adheresToPrinciple_Clarity_in_Firm_Responsibility_Differentiation": "The presentation by Engineer B and XYZ Engineers did not meet the specifics of this Rule",
+    "case_evidence_provenance_Engineer_B_Project_Manager_adheresToPrinciple_Honesty_in_Qualifications_Presentation": "State Z’s rules in this regard are very clear",
+    "case_evidence_provenance_XYZ_Engineers_Provider_Firm_adheresToPrinciple_Honesty_in_Qualifications_Presentation": "The presentation by Engineer B and XYZ Engineers did not meet the specifics of this Rule",
+    "case_evidence_provenance_Engineer_A_Violation_Reporting_Duty_derivedFromPrinciple_Jurisdictional_Rules_Deference_in_Reporting": "The Rules in both states require a licensee who has knowledge or reason to believe that a person or firm has violated those Rules to report such knowledge or belief to the Board of Licensure in writing."
+   },
+   "fields": {
+    "116227": [
+     "invokedBy",
+     [
+      "Engineer A Design Engineer"
+     ],
+     [
+      "Engineer A"
+     ]
+    ],
+    "116228": [
+     "invokedBy",
+     [
+      "XYZ Engineers Provider Firm"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "117832": [
+     "invokedBy",
+     [
+      "Board of Ethical Review",
+      "Engineer A Design Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "117833": [
+     "invokedBy",
+     [
+      "Board of Ethical Review",
+      "Engineer A Design Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "116231": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Clarity in Firm Responsibility Differentiation"
+     ]
+    ],
+    "116232": [
+     "derivedFromPrinciple",
+     [
+      "Honesty Principle"
+     ],
+     [
+      "Jurisdictional Rules Deference in Reporting"
+     ]
+    ],
+    "116254": [
+     "derivedFromPrinciple",
+     [
+      "Jurisdictional Rules Deference Principle"
+     ],
+     [
+      "Jurisdictional Rules Deference in Reporting"
+     ]
+    ],
+    "116255": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Clarity in Firm Responsibility Differentiation"
+     ]
+    ],
+    "116256": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Clarity in Firm Responsibility Differentiation"
+     ]
+    ],
+    "116257": [
+     "derivedFromPrinciple",
+     [
+      "Jurisdictional Rules Deference Principle"
+     ],
+     [
+      "Jurisdictional Rules Deference in Reporting"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 8,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 6,
+    "guidedByPrinciple": 5,
+    "appliesTo": 3
+   },
+   "source": "6fe9eb1deca7900806455e0a34e60ef4e4ccd09a07d5908ab9fafc7fb2f4588f",
+   "effects": {
+    "full": [
+     120,
+     304
+    ],
+    "board": [
+     109,
+     222
+    ]
+   },
+   "version": 18,
+   "sha256": "d9e82200c562376c8269088259a7def32a012edcfb5bf348766cf958e720b2d5"
+  },
+  "20": {
+   "finding": "C recognized the competitive advantage and criticized B’s decisions. The Board used objectivity and honesty to assess the response. A general answer was an option. C gave specific answers while B remained under contract and unaware of the exchange.",
+   "edges": [
+    [
+     "Objectivity_in_Commenting_on_Engineer_B",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Objectivity_in_Commenting_on_Engineer_B",
+     "invokedBy",
+     "Agent_Engineer_C"
+    ],
+    [
+     "Critical_Peer_Commentary",
+     "guidedByPrinciple",
+     "Objectivity_in_Commenting_on_Engineer_B"
+    ],
+    [
+     "Critical_Peer_Commentary",
+     "guidedByPrinciple",
+     "Honesty_in_Criticizing_Engineer_B"
+    ],
+    [
+     "Failure_to_Refrain",
+     "guidedByPrinciple",
+     "Honesty_in_Criticizing_Engineer_B"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Objectivity_in_Commenting_on_Engineer_B_invokedBy_Agent_Engineer_C"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Objectivity_in_Commenting_on_Engineer_B_invokedBy_Agent_NSPE_Board": "Not being fully aware of the circumstances of Engineer B’s decisions could result in Engineer C giving an opinion that is not accurate"
+   },
+   "fields": {
+    "94359": [
+     "proeth:guidedByPrinciple",
+     [
+      "Honesty in Criticizing Engineer B",
+      "Objectivity in Commenting on Engineer B"
+     ],
+     []
+    ],
+    "98995": [
+     "guided_by_principles",
+     [
+      "Honesty in Criticizing Engineer B",
+      "Objectivity in Commenting on Engineer B"
+     ],
+     []
+    ],
+    "94360": [
+     "proeth:guidedByPrinciple",
+     [
+      "Honesty in Criticizing Engineer B"
+     ],
+     []
+    ],
+    "98992": [
+     "guided_by_principles",
+     [
+      "Honesty in Criticizing Engineer B"
+     ],
+     []
+    ],
+    "94335": [
+     "invokedBy",
+     [
+      "Engineer C Competing Consultant Engineer"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "94337": [
+     "derivedFromPrinciple",
+     [
+      "Objectivity Principle"
+     ],
+     [
+      "Objectivity in Commenting on Engineer B"
+     ]
+    ],
+    "94351": [
+     "derivedFromPrinciple",
+     [
+      "Objectivity Principle"
+     ],
+     [
+      "Honesty in Criticizing Engineer B"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 2,
+    "adheresToPrinciple": 3,
+    "derivedFromPrinciple": 2,
+    "guidedByPrinciple": 3,
+    "appliesTo": 0
+   },
+   "source": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+   "effects": {
+    "full": [
+     72,
+     170
+    ],
+    "board": [
+     61,
+     125
+    ]
+   },
+   "version": 38,
+   "sha256": "379e1806698d9b9b8714577f17bd92ba9db1e3282d88302947ce8723174405d1"
+  },
+  "22": {
+   "finding": "The Board considered D’s desire to improve designs and asked whether D had authority to release the drawings after award. The Board proposed a regular process to give bidders equal access and avoid the appearance of favoritism. The agency expressed no position on that proposal.",
+   "edges": [
+    [
+     "Faithful_Agent_Loyalty_in_Drawing_Sharing",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Fair_Procurement_in_Pre-Bid_Requests",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Formal_Process_Initiation",
+     "guidedByPrinciple",
+     "Bid_Process_Fairness_in_Selective_Sharing"
+    ],
+    [
+     "Formal_Process_Initiation",
+     "guidedByPrinciple",
+     "Public_Confidence_in_Formal_Mechanisms"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Faithful_Agent_Loyalty_in_Drawing_Sharing",
+     "invokedBy",
+     "Agent_Engineer_D"
+    ],
+    [
+     "Fair_Procurement_in_Pre-Bid_Requests",
+     "invokedBy",
+     "Agent_State_Agency"
+    ],
+    [
+     "Formal_Process_Initiation",
+     "guidedByPrinciple",
+     "Faithful_Agent_Loyalty_in_Drawing_Sharing"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Faithful_Agent_Loyalty_in_Drawing_Sharing_invokedBy_Agent_Engineer_D",
+    "participant_edge_provenance_Fair_Procurement_in_Pre_Bid_Requests_invokedBy_Agent_State_Agency",
+    "normative_edge_provenance_Formal_Process_Initiation_guidedByPrinciple_Faithful_Agent_Loyalty_in_Drawing_Sharing"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Faithful_Agent_Loyalty_in_Drawing_Sharing_invokedBy_Agent_NSPE_Board": "When D provides as-built drawings after bid openings, is employer information being shared without consent?",
+    "case_evidence_provenance_Fair_Procurement_in_Pre_Bid_Requests_invokedBy_Agent_NSPE_Board": "It is unethical for Engineer D to share as-built documents selectively pre-bid.",
+    "case_evidence_provenance_Formal_Process_Initiation_guidedByPrinciple_Bid_Process_Fairness_in_Selective_Sharing": "D should work to make as-built documents available for all bidders as part of contract documents.",
+    "case_evidence_provenance_Formal_Process_Initiation_guidedByPrinciple_Public_Confidence_in_Formal_Mechanisms": "Working through informal mechanisms on public projects can give the appearance of impropriety or favoritism."
+   },
+   "fields": {
+    "116087": [
+     "proeth:guidedByPrinciple",
+     [
+      "Faithful Agent Loyalty in Drawing Sharing"
+     ],
+     [
+      "Bid Process Fairness in Selective Sharing",
+      "Public Confidence in Formal Mechanisms"
+     ]
+    ],
+    "116149": [
+     "guided_by_principles",
+     [
+      "Faithful Agent Loyalty in Drawing Sharing"
+     ],
+     [
+      "http://proethica.org/ontology/case/22#Bid_Process_Fairness_in_Selective_Sharing",
+      "http://proethica.org/ontology/case/22#Public_Confidence_in_Formal_Mechanisms"
+     ]
+    ],
+    "116055": [
+     "invokedBy",
+     [
+      "Engineer D"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "116056": [
+     "invokedBy",
+     [
+      "State Agency Procurement Authority"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "116058": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Faithful Agent Loyalty in Drawing Sharing"
+     ]
+    ],
+    "116075": [
+     "derivedFromPrinciple",
+     [
+      "Public Confidence Principle"
+     ],
+     [
+      "Public Confidence in Formal Mechanisms"
+     ]
+    ],
+    "116076": [
+     "derivedFromPrinciple",
+     [
+      "Fairness In Procurement Principle"
+     ],
+     [
+      "Bid Process Fairness in Selective Sharing"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 3,
+    "guidedByPrinciple": 2,
+    "appliesTo": 3
+   },
+   "source": "431069bde2df5ca49219b1348c5d8f712aae1a4db371d814fd8d197daacb94c1",
+   "effects": {
+    "full": [
+     91,
+     206
+    ],
+    "board": [
+     80,
+     148
+    ]
+   },
+   "version": 21,
+   "sha256": "cc34ad7120c7731c38294b016e9876c6f7c365954054619e85cc4e9c2db21c8c"
+  },
+  "56": {
+   "finding": "A questioned the qualifications of agency managers. The Board applied the state’s definition of engineering practice to B’s review and directions. Licensure governs the work B undertook. The public protection rationale supports A’s duty to report. A job title alone conveys no license.",
+   "edges": [
+    [
+     "Licensure_Compliance_in_Agency_Review",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "State_Agency_Manager_B",
+     "adheresToPrinciple",
+     "Licensure_Compliance_in_Agency_Review"
+    ],
+    [
+     "State_Agency_Manager_B",
+     "adheresToPrinciple",
+     "Competence_in_Design_Approval"
+    ],
+    [
+     "Engineer_A_Consulting_Engineer",
+     "adheresToPrinciple",
+     "Public_Welfare_in_Unlicensed_Practice"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Licensure_Compliance_in_Agency_Review",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Consulting_Engineer",
+     "adheresToPrinciple",
+     "Licensure_Compliance_in_Agency_Review"
+    ],
+    [
+     "Engineer_A_Consulting_Engineer",
+     "adheresToPrinciple",
+     "Competence_in_Design_Approval"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Licensure_Compliance_in_Agency_Review_invokedBy_Agent_Engineer_A",
+    "rpo_edge_provenance_Engineer_A_Consulting_Engineer_adheresToPrinciple_Licensure_Compliance_in_Agency_Review",
+    "rpo_edge_provenance_Engineer_A_Consulting_Engineer_adheresToPrinciple_Competence_in_Design_Approval"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Licensure_Compliance_in_Agency_Review_invokedBy_Agent_NSPE_Board": "It is unlawful and therefore not ethical for “Transportation Engineer” B to engage in the practice of engineering without having fulfilled the requirements for licensure",
+    "case_evidence_provenance_State_Agency_Manager_B_adheresToPrinciple_Licensure_Compliance_in_Agency_Review": "personally reviews those documents for final approval, makes comments, and directs changes",
+    "case_evidence_provenance_State_Agency_Manager_B_adheresToPrinciple_Competence_in_Design_Approval": "the State Agency has given staff in management positions the title of “Engineer” when they are not qualified to review and approve consulting engineers’ design documents.",
+    "case_evidence_provenance_Engineer_A_Consulting_Engineer_adheresToPrinciple_Public_Welfare_in_Unlicensed_Practice": "Professional engineers owe ethical duties to the public that unlicensed individuals merely holding the title of “Engineer” do not owe."
+   },
+   "fields": {
+    "94914": [
+     "invokedBy",
+     [
+      "Engineer A Consulting Engineer"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "94915": [
+     "invokedBy",
+     [
+      "Engineer A Consulting Engineer"
+     ],
+     [
+      "Engineer A"
+     ]
+    ],
+    "94936": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Integrity of the Profession",
+      "Public Welfare in Unlicensed Practice"
+     ]
+    ],
+    "94937": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Professional Accountability of Licensed Engineers"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 4,
+    "derivedFromPrinciple": 3,
+    "guidedByPrinciple": 0,
+    "appliesTo": 3
+   },
+   "source": "d4f991ba5d3aac79aa2211243c4b4d1f9dc4975598e7c259990bc78b37ac876b",
+   "effects": {
+    "full": [
+     74,
+     150
+    ],
+    "board": [
+     63,
+     103
+    ]
+   },
+   "version": 37,
+   "sha256": "42a954be61bcc7ece1e3d68d55a137871b6d22439c6482b81262176c304a319c"
+  },
+  "57": {
+   "finding": "A reported the visible defect but withheld the five years of missed inspections. The Board applied completeness to that omission. B needed the history to assess urgency. The inspector’s failure to record the defect was a separate matter.",
+   "edges": [
+    [
+     "Complete_Reporting_of_Bridge_Defect",
+     "invokedBy",
+     "Agent_NSPE_Board_of_Ethical_Review"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Complete_Reporting_of_Bridge_Defect",
+     "invokedBy",
+     "Agent_Engineer_Intern_A"
+    ],
+    [
+     "Defect_Reporting",
+     "guidedByPrinciple",
+     "Complete_Reporting_of_Bridge_Defect"
+    ],
+    [
+     "Material_Information_Withholding",
+     "guidedByPrinciple",
+     "Complete_Reporting_of_Defect_History"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Complete_Reporting_of_Bridge_Defect_invokedBy_Agent_Engineer_Intern_A"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Complete_Reporting_of_Bridge_Defect_invokedBy_Agent_NSPE_Board_of_Ethical_Review": "It was not ethical for Engineer Intern A to fail to report to Engineer B that the defect had been missed for at least five years."
+   },
+   "fields": {
+    "95233": [
+     "proeth:guidedByPrinciple",
+     [
+      "Complete Reporting of Bridge Defect"
+     ],
+     []
+    ],
+    "99155": [
+     "guided_by_principles",
+     [
+      "Complete Reporting of Bridge Defect"
+     ],
+     []
+    ],
+    "95234": [
+     "proeth:guidedByPrinciple",
+     [
+      "Complete Reporting of Defect History"
+     ],
+     []
+    ],
+    "99156": [
+     "guided_by_principles",
+     [
+      "Complete Reporting of Defect History"
+     ],
+     []
+    ],
+    "95213": [
+     "invokedBy",
+     [
+      "Engineer Intern A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "95215": [
+     "derivedFromPrinciple",
+     [
+      "Complete Reporting Principle"
+     ],
+     [
+      "Complete Reporting of Bridge Defect",
+      "Complete Reporting of Defect History",
+      "Public Welfare in Bridge Inspection"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 3,
+    "adheresToPrinciple": 3,
+    "derivedFromPrinciple": 3,
+    "guidedByPrinciple": 3,
+    "appliesTo": 1
+   },
+   "source": "c24f7289c10e4da7859206aebf69059c7c7d0e5a0bad354d015e2b9f0ebde74d",
+   "effects": {
+    "full": [
+     92,
+     188
+    ],
+    "board": [
+     81,
+     124
+    ]
+   },
+   "version": 35,
+   "sha256": "07363a8318bb029c26f320ed0de98367104e15e36ed498311a8900062b59bc87"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 98,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "22",
+   "56",
+   "57"
+  ]
+ }
+}
