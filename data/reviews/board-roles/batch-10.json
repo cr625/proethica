@@ -1,0 +1,99 @@
+{
+ "cases": {
+  "86": {
+   "finding": "A observed the fill directly after finishing the work. Loyalty and confidentiality mattered. The Board required notice to authorities if the client failed to take appropriate steps.",
+   "restored": 118642,
+   "subject": "Engineer_A_Faithful_Agent_Duty_to_Client",
+   "edges": 8,
+   "opinion_sha256": "b626580e05816bda732ca694992c8c2b3b03e5698f5ee8af91e822efbe9cab5f",
+   "version": 18,
+   "sha256": "a8ac43bd8f40fc7fe5de42dc841b026a2c32feb7d1a62ccb122bf77ffa4b3b21"
+  },
+  "87": {
+   "finding": "The developer’s concern about cost was legitimate. A had to discuss the danger and withdraw if the client continued to reject the design standard.",
+   "restored": 118643,
+   "subject": "Engineer_A_Faithful_Agent_Duty",
+   "edges": 8,
+   "opinion_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+   "version": 20,
+   "sha256": "48cccf54d723187847d8c8d007c1bb9ba39a17b54c1ba7d865163c4d9a4d2990"
+  },
+  "97": {
+   "finding": "Openness describes A’s presumed reason for sending the inspection report. The client’s right to confidentiality prevailed. The Board found the disclosure unethical.",
+   "restored": 118644,
+   "subject": "Engineer_A_Openness_Duty",
+   "edges": 6,
+   "opinion_sha256": "eda12eb22417dc280b27a052a79808873d40831a55e233fa3ae9545c30bbf7b0",
+   "version": 25,
+   "sha256": "c6e97f7504a23656adbad89f5ae85b077cc2d1176b266e6e4685b5786f6946e4"
+  },
+  "107": {
+   "finding": "A discovered that more accurate data would change the report. Recognition supports objective assessment. Explaining the effect on the conclusions belongs to the immediate duty to advise Attorney X during negotiations.",
+   "capabilities": [
+    [
+     "113696",
+     "113684",
+     "113685"
+    ],
+    [
+     "113698",
+     "113684",
+     "113685"
+    ],
+    [
+     "113697",
+     "Engineer A Inaccurate Data Disclosure Duty",
+     "113704"
+    ]
+   ],
+   "removed": [
+    113684
+   ],
+   "selected": [],
+   "edges": [],
+   "opinion_sha256": "fc51150eed0390ded738c56675a52ba5bb5d92ca9486b829dc84204c27f4e898",
+   "version": 18,
+   "sha256": "5f3cd0ff6f36f7c8f532b26374cde3d6ec8f75e2bbf96ccaa755391177613ea1"
+  },
+  "130": {
+   "finding": "A had to describe qualifications and progress truthfully. XYZ did not ask about the two earlier attempts. The Board found the omission imprudent but ethical. Reporting the third result was an event.",
+   "capabilities": [
+    [
+     "115187",
+     "115181",
+     "115198"
+    ],
+    [
+     "115187",
+     "115182",
+     "115198"
+    ],
+    [
+     "115188",
+     "115181",
+     "115198"
+    ],
+    [
+     "115189",
+     "115182",
+     null
+    ]
+   ],
+   "removed": [
+    115181,
+    115182
+   ],
+   "selected": [],
+   "edges": [],
+   "opinion_sha256": "41e56930afe6a4fca54653e3c54dc64be7d9542a56562cfc803d02a89b4dc078",
+   "version": 15,
+   "sha256": "02b02e881829e7496b5964d32679a28f3cffa643d652e61d7b7fbeb45a7a0332"
+  }
+ },
+ "checks": {
+  "tabs": 40,
+  "graphs": 10,
+  "withdrawals": 1465,
+  "ontology_checks": []
+ }
+}
