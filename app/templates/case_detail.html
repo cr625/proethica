@@ -178,7 +178,15 @@
                  for cases the parser has not covered. -->
             {% if case.doc_metadata.provision_references %}
             <div class="mb-4" id="references-section">
+                {% if case.historical_references %}
+                {% if case.doc_metadata.sections_dual.references and case.doc_metadata.sections_dual.references.html %}
+                <h4>References</h4>
+                {{ case.doc_metadata.sections_dual.references.html|safe }}
+                {% endif %}
+                <h4>Historical Provisions Quoted in the Opinion</h4>
+                {% else %}
                 <h4>NSPE Code of Ethics References</h4>
+                {% endif %}
                 {% for ref in case.doc_metadata.provision_references %}
                 <div class="mb-3">
                     <div>

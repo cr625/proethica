@@ -1,0 +1,97 @@
+{
+  "124": {
+    "source_sha256": "3e1ab67d4f3a6acb4faa0144af27a79da4e8014cd929ab4f4764aaf78904e843",
+    "sections": [
+      {
+        "line": 25,
+        "section": "2(b)",
+        "quote_sha256": "3e0652f02c78bdda940e749d372376db18d2ee6cfb6609061aab56eb8022764d"
+      },
+      {
+        "line": 27,
+        "section": "4(a)",
+        "quote_sha256": "7ee97fe23d5879d90a3e3f4bf424fea061db1022a0d80aecf507678c8c76211a"
+      },
+      {
+        "line": 29,
+        "section": "5",
+        "quote_sha256": "241c86cf5d134dfebab896bfb1525dc548e3b5975cbd6b2b21b66f02b6ae32b3"
+      },
+      {
+        "line": 31,
+        "section": "5(a)",
+        "quote_sha256": "58fcacf82a54c6744e38688ba4f9a7f06745a066a1ccf221b328baeced8a8b12"
+      },
+      {
+        "line": 33,
+        "section": "12",
+        "quote_sha256": "6d080a3fb6df5571ee13898ecf3a94bd10eb6a75186666dced57b0d78d3b9b4e"
+      }
+    ]
+  },
+  "125": {
+    "source_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+    "sections": [
+      {
+        "line": 13,
+        "section": "1(g)",
+        "quote_sha256": "76cbf3579120843190bd2f6dc92fcbc02a238174ff4af27114eb066477d708b7"
+      },
+      {
+        "line": 13,
+        "section": "2(b)",
+        "quote_sha256": "3e0652f02c78bdda940e749d372376db18d2ee6cfb6609061aab56eb8022764d"
+      },
+      {
+        "line": 13,
+        "section": "4(a)",
+        "quote_sha256": "17daa79f084d4de6499988796c17168006c28e4352abd9e9d55f2bb462fec858"
+      },
+      {
+        "line": 13,
+        "section": "5(a)",
+        "quote_sha256": "58fcacf82a54c6744e38688ba4f9a7f06745a066a1ccf221b328baeced8a8b12"
+      }
+    ]
+  },
+  "151": {
+    "source_sha256": "12be4d4d692ff526c93505f0ec4dc9001cb0b792d793b57be8ec0c6e2e884a13",
+    "sections": [
+      {
+        "line": 33,
+        "section": "1",
+        "quote_sha256": "b64a22b0231180fdf584629556681d51bc9938f538fde17126f29609300bef6b"
+      },
+      {
+        "line": 35,
+        "section": "3",
+        "quote_sha256": "4eafd22f5b5978bca08e3eb33ff1a30ddbf32890ae1648988b59947d6286d45f"
+      }
+    ]
+  },
+  "161": {
+    "source_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+    "sections": [
+      {
+        "line": 33,
+        "section": "6",
+        "quote_sha256": "4a3531b1c36a3557c107e86197fc8c45db931d8e6b8cab76135874a98f9043e6"
+      },
+      {
+        "line": 35,
+        "section": "11(a)",
+        "quote_sha256": "6c7151ec096f9cf7dcc9eda2c4ac721758069cc959e285ec24e18d05a9f0703a"
+      }
+    ]
+  },
+  "167": {
+    "source_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+    "sections": [
+      {
+        "line": 43,
+        "section": "11b",
+        "quote_sha256": "ad76676f1589e062a20663f06bd8944aa77b4bcbfa35c5074145cf525a58527c"
+      }
+    ]
+  }
+}

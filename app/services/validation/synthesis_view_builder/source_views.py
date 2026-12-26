@@ -13,6 +13,7 @@ from typing import Any, Dict, List
 from app.models import Document, TemporaryRDFStorage
 from app.models.document_section import DocumentSection
 from app.services.entity.temporal_labels import temporal_labels
+from app.utils.provision_references import historical_references
 
 
 def _provision_mapper(rows):
@@ -176,6 +177,7 @@ class SourceViewsMixin:
 
         return {
             'view_type': 'provisions',
+            'historical': not provisions and historical_references(board_refs),
             'count': len(formatted),
             'provisions': formatted,
             'type_definitions': type_definitions,

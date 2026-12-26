@@ -18,6 +18,7 @@ from .definitions import (
     WORKFLOW_DEFINITION, STEP_GROUPS, DISPLAY_GROUPS,
     SUBSTEP_TO_DISPLAY_ROW, _MERGED_SUBSTEPS, CheckType, TaskStatus,
 )
+from .completion import completion_evidence
 from .manager import PipelineStateManager
 
 logger = logging.getLogger(__name__)
@@ -108,10 +109,18 @@ class PipelineState:
                         atype: artifact_counts.get(atype, 0)
                         for atype in task.artifact_types
                     }
+                complete = self.is_complete(step_name, task.name)
+                label = task.display_name
+                if complete and not any(task_artifact_counts.values()):
+                    label = {
+                        'provisions': 'Historical Provisions',
+                        'precedents': 'No Cited Cases Found',
+                        'constraints': 'No Constraints Returned',
+                    }.get(task.name, label)
                 step_state['tasks'][task.name] = {
                     'name': task.name,
-                    'display_name': task.display_name,
-                    'complete': self.is_complete(step_name, task.name),
+                    'display_name': label,
+                    'complete': complete,
                     'can_start': task_can_start,
                     'blockers': task_blockers,
                     'artifact_types': task.artifact_types,
@@ -240,7 +249,7 @@ def _build_merged_row(group: dict, component_states: list) -> dict:
     }
 
 
-def _check_substep_bulk(step_def, artifacts, prompts, reconciled, published):
+def _check_substep_bulk(step_def, artifacts, prompts, reconciled, published, evidence=None):
     """
     Check if a single substep is complete using pre-fetched bulk data.
 
@@ -277,6 +286,8 @@ def _check_substep_bulk(step_def, artifacts, prompts, reconciled, published):
     for task in step_def.tasks:
         total = sum(artifacts.get(t, 0) for t in task.artifact_types)
         if total < max(task.min_artifacts, 1):
+            if artifacts and evidence and evidence.get(step_def.name) == task.name:
+                continue
             return False
 
         # Section-aware: verify extraction_prompts exist for the right section_type
@@ -295,7 +306,7 @@ def get_bulk_progress(case_ids):
     """
     Get pipeline progress for multiple cases using bulk SQL queries.
 
-    Uses 5 SQL queries regardless of case count (no N+1). Returns a dict
+    Uses at most 6 SQL queries regardless of case count (no N+1). Returns a dict
     mapping case_id to progress summary with substep completion counts,
     coarse status, and active run info.
 
@@ -388,6 +399,12 @@ def get_bulk_progress(case_ids):
         logger.error(f"Error in get_bulk_progress: {e}")
         return {cid: dict(default) for cid in case_ids}
 
+    # Only cases lacking one of these row types need the optional sixth query.
+    optional = {'constraints', 'code_provision_reference', 'precedent_case_reference'}
+    evidence = completion_evidence(db.session, [
+        cid for cid, counts in artifacts.items() if not optional.issubset(counts)
+    ])
+
     # Compute per-case progress
     result = {}
     for case_id in case_ids:
@@ -399,7 +416,7 @@ def get_bulk_progress(case_ids):
         complete = 0
         for step_def in WORKFLOW_DEFINITION.values():
             if _check_substep_bulk(step_def, case_artifacts, case_prompts,
-                                   case_reconciled, case_published):
+                                   case_reconciled, case_published, evidence.get(case_id)):
                 complete += 1
 
         # Coarse status (extends get_bulk_simple_status semantics)

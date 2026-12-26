@@ -8,6 +8,7 @@ from app.models.world import World
 from app.services.entity.entity_triple_service import EntityTripleService
 from app.services.pipeline_status_service import PipelineStatusService
 from app.utils.nspe_source import nspe_source_url
+from app.utils.provision_references import historical_references
 from app import db
 
 logger = logging.getLogger(__name__)
@@ -46,6 +47,7 @@ def register_view_routes(bp):
             'case_number': metadata.get('case_number', ''),
             'year': metadata.get('year', ''),
             'world_id': document.world_id,
+            'historical_references': historical_references(metadata.get('provision_references')),
             'doc_metadata': metadata
         }
 

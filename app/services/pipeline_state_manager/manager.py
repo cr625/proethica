@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, Any
 if TYPE_CHECKING:
     from .read_model import PipelineState
 
+from .completion import completion_evidence
 from .definitions import WORKFLOW_DEFINITION, CheckType, TaskStatus
 
 logger = logging.getLogger(__name__)
@@ -35,6 +36,7 @@ class PipelineStateManager:
     def __init__(self, db_session=None):
         self._db_session = db_session
         self._artifact_cache: Dict[int, Dict[str, int]] = {}
+        self._completion_cache: Dict[int, Dict[str, str]] = {}
         self._section_cache: Dict[int, Dict[str, set]] = {}
 
     @property
@@ -246,9 +248,11 @@ class PipelineStateManager:
         if case_id is None:
             self._artifact_cache.clear()
             self._section_cache.clear()
+            self._completion_cache.clear()
         else:
             self._artifact_cache.pop(case_id, None)
             self._section_cache.pop(case_id, None)
+            self._completion_cache.pop(case_id, None)
 
     def check_task_complete(self, case_id: int, step: str, task: str) -> bool:
         """
@@ -285,7 +289,11 @@ class PipelineStateManager:
         total_artifacts = sum(counts.get(atype, 0) for atype in task_def.artifact_types)
 
         if total_artifacts < task_def.min_artifacts:
-            return False
+            if task not in ('constraints', 'provisions', 'precedents') or not counts:
+                return False
+            if case_id not in self._completion_cache:
+                self._completion_cache[case_id] = completion_evidence(self.db, [case_id]).get(case_id, {})
+            return self._completion_cache[case_id].get(step) == task
 
         # Section-aware: if step has a section_type, verify extraction_prompts
         # exist for that section. This distinguishes pass1_facts from pass1_discussion

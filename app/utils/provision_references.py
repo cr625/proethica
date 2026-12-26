@@ -79,6 +79,16 @@ def parse_references_text(text: str) -> List[dict]:
     return out
 
 
+def historical_references(references) -> bool:
+    """Recognize a set of quoted former provisions, independent of the opinion's year."""
+    return bool(references) and isinstance(references, list) and all(
+        isinstance(ref, dict)
+        and re.fullmatch(r'Former (?:section|Canon|rule) [0-9]+(?:\([a-z]\)|[a-z])?', str(ref.get('code')))
+        and isinstance(ref.get('text'), str) and ref['text'].strip()
+        for ref in references
+    )
+
+
 def parse_provision_references(doc_metadata: dict) -> List[dict]:
     """Parse a case's references section (HTML preferred, text fallback)."""
     sections = (doc_metadata or {}).get('sections_dual', {}) or {}
