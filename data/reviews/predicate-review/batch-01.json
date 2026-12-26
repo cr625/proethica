@@ -1,0 +1,1235 @@
+{
+ "cases": {
+  "4": {
+   "finding": "K gave sustainability as a reason to prefer the green option. The Board required full disclosure and discussed protection of the nearby community. K reported the risks and benefits. The Board treated failure of the project as hypothetical.",
+   "edges": [
+    [
+     "Complete_Disclosure_of_Design_Alternatives",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Public_Welfare_of_Underserved_Community",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Complete_Disclosure_of_Design_Alternatives",
+     "invokedBy",
+     "Agent_Engineer_K"
+    ],
+    [
+     "Public_Welfare_of_Underserved_Community",
+     "invokedBy",
+     "Agent_Engineer_K"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Complete_Disclosure_of_Design_Alternatives_invokedBy_Agent_Engineer_K",
+    "participant_edge_provenance_Public_Welfare_of_Underserved_Community_invokedBy_Agent_Engineer_K"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Complete_Disclosure_of_Design_Alternatives_invokedBy_Agent_NSPE_Board": "Each should be presented completely, and the advantages and disadvantages of each should be included.",
+    "case_evidence_provenance_Public_Welfare_of_Underserved_Community_invokedBy_Agent_NSPE_Board": "This type of creative thinking is incumbent on Engineer K and their team when considering the impact of floodwaters on the underserved community."
+   },
+   "fields": {
+    "92722": [
+     "invokedBy",
+     [
+      "Engineer K Design Engineer"
+     ],
+     [
+      "Engineer K"
+     ]
+    ],
+    "92723": [
+     "invokedBy",
+     [
+      "Engineer K Design Engineer"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "92724": [
+     "invokedBy",
+     [
+      "Engineer K Design Engineer"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "92729": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Complete Disclosure of Design Alternatives"
+     ]
+    ],
+    "92730": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Complete Disclosure of Design Alternatives",
+      "Public Welfare of Underserved Community"
+     ]
+    ],
+    "92731": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Faithful Agent Loyalty to City"
+     ]
+    ],
+    "92761": [
+     "derivedFromPrinciple",
+     [
+      "Objectivity Principle"
+     ],
+     [
+      "Objective Truthful Reporting on Design"
+     ]
+    ],
+    "92762": [
+     "derivedFromPrinciple",
+     [
+      "Complete Reporting Principle"
+     ],
+     [
+      "Complete Reporting of Design Alternatives"
+     ]
+    ],
+    "92763": [
+     "derivedFromPrinciple",
+     [
+      "Professional Dignity Principle"
+     ],
+     [
+      "Dignity and Fairness to Underserved Community"
+     ]
+    ],
+    "92764": [
+     "derivedFromPrinciple",
+     [
+      "Competence Principle"
+     ],
+     [
+      "Dignity and Fairness to Underserved Community",
+      "Knowledge and Ability Applied to Problem"
+     ]
+    ],
+    "92765": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Faithful Agent Loyalty to City"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 9,
+    "adheresToPrinciple": 9,
+    "derivedFromPrinciple": 10,
+    "guidedByPrinciple": 6,
+    "appliesTo": 1
+   },
+   "source": "02581ae7081e7806a909cb0242d1930db3d900e3c0a6a0a26c505ce1ac2e826e",
+   "effects": {
+    "full": [
+     118,
+     310
+    ],
+    "board": [
+     107,
+     227
+    ]
+   },
+   "version": 41,
+   "sha256": "28ee32babadbad97aeeeff552abfaac666a72f3c7ac6af6e3c359624cb76bcfd"
+  },
+  "5": {
+   "finding": "M raised the locations of the meetings. The Board questioned the omissions and the claim of community support after DBA filed the report. The duty to warn of project failure and the possibility of a licensing report have separate conditions. The proposed conference concerns accuracy.",
+   "edges": [
+    [
+     "Complete_Reporting_in_Engagement_Report",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ],
+    [
+     "Honesty_in_Support_Claim",
+     "invokedBy",
+     "Agent_Board_of_Ethical_Review"
+    ],
+    [
+     "Engineer_M_Escalation_to_City_Duty",
+     "derivedFromPrinciple",
+     "Objectivity_in_DBA_Report"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Complete_Reporting_in_Engagement_Report",
+     "invokedBy",
+     "Agent_Engineer_M"
+    ],
+    [
+     "Honesty_in_Support_Claim",
+     "invokedBy",
+     "Agent_Engineer_M"
+    ],
+    [
+     "Engineer_M_Project_Failure_Advisory_Duty",
+     "derivedFromPrinciple",
+     "Honesty_in_Support_Claim"
+    ],
+    [
+     "Engineer_M_Conditional_Licensure_Reporting_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_Applying_Code_to_DBA"
+    ],
+    [
+     "Engineer_M_Escalation_to_City_Duty",
+     "derivedFromPrinciple",
+     "Public_Welfare_Applying_Code_to_DBA"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Complete_Reporting_in_Engagement_Report_invokedBy_Agent_Engineer_M",
+    "participant_edge_provenance_Honesty_in_Support_Claim_invokedBy_Agent_Engineer_M"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Complete_Reporting_in_Engagement_Report_invokedBy_Agent_Board_of_Ethical_Review": "A report that does not contain relevant information will not help stakeholders make an informed decision and does not protect public safety, health, and welfare.",
+    "case_evidence_provenance_Honesty_in_Support_Claim_invokedBy_Agent_Board_of_Ethical_Review": "Additionally, Firm DBA’s report claimed Community P supported the project, without any evidence to support that claim.",
+    "case_evidence_provenance_Engineer_M_Escalation_to_City_Duty_derivedFromPrinciple_Objectivity_in_DBA_Report": "Engineer M should first confer with Firm DBA to correct all discrepancies in the report."
+   },
+   "fields": {
+    "95961": [
+     "invokedBy",
+     [
+      "Engineer M Lead Engineer"
+     ],
+     [
+      "Engineer M"
+     ]
+    ],
+    "95962": [
+     "invokedBy",
+     [
+      "Engineer M Lead Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95963": [
+     "invokedBy",
+     [
+      "Engineer M Lead Engineer"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95979": [
+     "invokedBy",
+     [
+      "Board of Ethical Review Adjudicator"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95980": [
+     "invokedBy",
+     [
+      "Board of Ethical Review Adjudicator"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95981": [
+     "invokedBy",
+     [
+      "Board of Ethical Review Adjudicator"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95966": [
+     "derivedFromPrinciple",
+     [
+      "Complete Reporting Principle"
+     ],
+     [
+      "Complete Reporting in Engagement Report"
+     ]
+    ],
+    "95967": [
+     "derivedFromPrinciple",
+     [
+      "Honesty Principle"
+     ],
+     [
+      "Honesty in Support Claim"
+     ]
+    ],
+    "95968": [
+     "derivedFromPrinciple",
+     [
+      "Professional Dignity Principle"
+     ],
+     [
+      "Fair Participation in Community P Outreach"
+     ]
+    ],
+    "95987": [
+     "derivedFromPrinciple",
+     [
+      "Honesty Principle"
+     ],
+     []
+    ],
+    "95988": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Firm Principals Accountability for Ethical Practice"
+     ]
+    ],
+    "95989": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare Applying Code to DBA"
+     ]
+    ],
+    "95990": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     []
+    ],
+    "95991": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Objectivity in DBA Report"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 8,
+    "guidedByPrinciple": 4,
+    "appliesTo": 2
+   },
+   "source": "32fa77bcd874d08b32f32df2c3abec7932a8453582b3eb92c8818adfb62d177f",
+   "effects": {
+    "full": [
+     125,
+     298
+    ],
+    "board": [
+     114,
+     215
+    ]
+   },
+   "version": 35,
+   "sha256": "424549bd67ce219a381cf4ef0926cd52b55f17e12af92d0db1d0828989fcd1cd"
+  },
+  "6": {
+   "finding": "B challenged the lack of competition. A endorsed the process and investigated. The City Engineer authorized the last two awards to Firm Z. Procurement integrity governs those approvals and A’s response. The Board treated B’s reporting duty separately under II.1.f.",
+   "edges": [
+    [
+     "City_D_Engineer_City_Engineer",
+     "adheresToPrinciple",
+     "QBS_Compliance_in_City_D_Contracting"
+    ],
+    [
+     "City_D_Engineer_City_Engineer",
+     "adheresToPrinciple",
+     "Integrity_in_Procurement_Conduct"
+    ],
+    [
+     "Engineer_A_Assistant_City_Engineer",
+     "adheresToPrinciple",
+     "Integrity_in_Procurement_Conduct"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Engineer_A_Licensure_Board_Reporting_Consideration",
+     "derivedFromPrinciple",
+     "Integrity_in_Procurement_Conduct"
+    ]
+   ],
+   "retired": [],
+   "evidence": {
+    "case_evidence_provenance_City_D_Engineer_City_Engineer_adheresToPrinciple_QBS_Compliance_in_City_D_Contracting": "the two most recent contracts were awarded solely on the approval of the City Engineer without an RFQ process",
+    "case_evidence_provenance_City_D_Engineer_City_Engineer_adheresToPrinciple_Integrity_in_Procurement_Conduct": "they must do so in an honorable, responsible, and ethical manner.",
+    "case_evidence_provenance_Engineer_A_Assistant_City_Engineer_adheresToPrinciple_Integrity_in_Procurement_Conduct": "Such action should proceed advisedly, carefully, and sensitively, with a view to complying with the law and Code sections I.4, I.6, III.6, III.7"
+   },
+   "fields": {
+    "93114": [
+     "invokedBy",
+     [
+      "Engineer B Civil Engineering Firm Owner",
+      "Engineer A Assistant City Engineer"
+     ],
+     [
+      "Engineer A",
+      "Engineer B"
+     ]
+    ],
+    "93116": [
+     "derivedFromPrinciple",
+     [
+      "Qualifications-Based Selection Principle"
+     ],
+     [
+      "QBS Compliance in City D Contracting"
+     ]
+    ],
+    "93134": [
+     "derivedFromPrinciple",
+     [
+      "Registration Law Compliance Principle"
+     ],
+     [
+      "Registration Law Compliance in City D Procurement"
+     ]
+    ],
+    "93135": [
+     "derivedFromPrinciple",
+     [
+      "Registration Law Compliance Principle"
+     ],
+     [
+      "Registration Law Compliance in City D Procurement"
+     ]
+    ],
+    "93137": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Loyalty as Faithful Agent to City D"
+     ]
+    ],
+    "93138": [
+     "derivedFromPrinciple",
+     [
+      "Integrity Principle"
+     ],
+     [
+      "Integrity in Procurement Conduct",
+      "Registration Law Compliance in City D Procurement"
+     ]
+    ],
+    "93139": [
+     "derivedFromPrinciple",
+     [
+      "Registration Law Compliance Principle"
+     ],
+     []
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 7,
+    "guidedByPrinciple": 7,
+    "appliesTo": 2
+   },
+   "source": "c6eac4265de7b393dbf800fa5fd8f0de61baf556573af0c7779207df4288d3db",
+   "effects": {
+    "full": [
+     139,
+     336
+    ],
+    "board": [
+     128,
+     243
+    ]
+   },
+   "version": 43,
+   "sha256": "0a913515c6e95caeef5d4691492195a1e6e7cd496e5d3355a10051a9cd828236"
+  },
+  "7": {
+   "finding": "The Board assessed verification, authorship, disclosure and direction of the report. A performed the checks. W invoked the omissions in the plans when requesting revision. Contract terms govern mandatory disclosure. Credit for technical sources remains a separate issue.",
+   "edges": [
+    [
+     "Review_Adequacy_of_AI_Output",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Intellectual_Honesty_in_AI_Text",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Transparency_About_Draft_and_AI_Use",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Responsible_Charge_in_Sealing",
+     "invokedBy",
+     "Agent_NSPE_Board"
+    ],
+    [
+     "Engineer_A_AI_Citation_Duty",
+     "derivedFromPrinciple",
+     "Transparency_of_AI_Contribution"
+    ],
+    [
+     "Engineer_A_Design_Engineer",
+     "adheresToPrinciple",
+     "Review_Adequacy_of_AI_Output"
+    ]
+   ],
+   "removed_edges": [
+    [
+     "Review_Adequacy_of_AI_Output",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Intellectual_Honesty_in_AI_Text",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Transparency_About_Draft_and_AI_Use",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Responsible_Charge_in_Sealing",
+     "invokedBy",
+     "Agent_Engineer_A"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Review_Adequacy_of_AI_Output_invokedBy_Agent_Engineer_A",
+    "participant_edge_provenance_Intellectual_Honesty_in_AI_Text_invokedBy_Agent_Engineer_A",
+    "participant_edge_provenance_Transparency_About_Draft_and_AI_Use_invokedBy_Agent_Engineer_A",
+    "participant_edge_provenance_Responsible_Charge_in_Sealing_invokedBy_Agent_Engineer_A"
+   ],
+   "evidence": {
+    "case_evidence_provenance_Review_Adequacy_of_AI_Output_invokedBy_Agent_NSPE_Board": "Finally, Engineer A performed a thorough review and cross-checked the work on the report",
+    "case_evidence_provenance_Intellectual_Honesty_in_AI_Text_invokedBy_Agent_NSPE_Board": "Engineer A’s ethical use of the AI software would need to include appropriate citations.",
+    "case_evidence_provenance_Transparency_About_Draft_and_AI_Use_invokedBy_Agent_NSPE_Board": "While Engineer A reviewed the content, the lack of disclosure raises concerns about transparency.",
+    "case_evidence_provenance_Responsible_Charge_in_Sealing_invokedBy_Agent_NSPE_Board": "the final document remained under Engineer A’s direction and control, as required by Code section II.2.b",
+    "case_evidence_provenance_Engineer_A_AI_Citation_Duty_derivedFromPrinciple_Transparency_of_AI_Contribution": "unless such disclosure is required under Engineer A’s contract with Client W",
+    "case_evidence_provenance_Engineer_A_Design_Engineer_adheresToPrinciple_Review_Adequacy_of_AI_Output": "the identified errors suggest insufficient review, which could compromise public welfare"
+   },
+   "fields": {
+    "93315": [
+     "invokedBy",
+     [
+      "Engineer A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "93316": [
+     "invokedBy",
+     [
+      "Engineer A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "93317": [
+     "invokedBy",
+     [
+      "Engineer A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "93319": [
+     "invokedBy",
+     [
+      "Engineer A"
+     ],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "93324": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Transparency of AI Contribution"
+     ]
+    ],
+    "93325": [
+     "derivedFromPrinciple",
+     [
+      "Review Adequacy Principle"
+     ],
+     [
+      "Intellectual Honesty in AI Text",
+      "Responsible Charge in Sealing",
+      "Review Adequacy of AI Output"
+     ]
+    ],
+    "93326": [
+     "derivedFromPrinciple",
+     [
+      "Review Adequacy Principle"
+     ],
+     [
+      "Public Welfare in Design Documents",
+      "Responsible Charge over AI-Assisted Design"
+     ]
+    ],
+    "93360": [
+     "derivedFromPrinciple",
+     [
+      "Confidentiality Principle"
+     ],
+     [
+      "Confidentiality of Client W Information"
+     ]
+    ],
+    "93361": [
+     "derivedFromPrinciple",
+     [
+      "Intellectual Honesty Principle"
+     ],
+     [
+      "Credit Attribution in AI Report"
+     ]
+    ],
+    "93362": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in AI Design Errors"
+     ]
+    ],
+    "93363": [
+     "derivedFromPrinciple",
+     [
+      "Competence Principle"
+     ],
+     [
+      "Competence in AI-Assisted Environmental Work"
+     ]
+    ],
+    "93364": [
+     "derivedFromPrinciple",
+     [
+      "Responsible Charge Principle"
+     ],
+     [
+      "Professional Judgment Primacy in AI Use",
+      "Responsible Charge over AI-Assisted Design"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 13,
+    "adheresToPrinciple": 13,
+    "derivedFromPrinciple": 11,
+    "guidedByPrinciple": 4,
+    "appliesTo": 4
+   },
+   "source": "b3a370ac432ebd071e2f54be43b0ab24bd7c918dddc51e0a510a09702bb6045a",
+   "effects": {
+    "full": [
+     135,
+     372
+    ],
+    "board": [
+     124,
+     271
+    ]
+   },
+   "version": 39,
+   "sha256": "169aafc3758a8e1e11922b626998d331ff122e0ea28a17b182463eae9eca9659"
+  },
+  "8": {
+   "finding": "L cited the risk to drinking water and the environmental standards when recommending protection. The Board evaluated when notification became necessary. L gave the warning. The Board supplied the judgment about its timing. X’s responsibilities under local standards remain separate.",
+   "edges": [],
+   "removed_edges": [
+    [
+     "Transparency_of_Risk_to_Client",
+     "invokedBy",
+     "Agent_Engineer_L"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Transparency_of_Risk_to_Client_invokedBy_Agent_Engineer_L"
+   ],
+   "evidence": {},
+   "fields": {
+    "95642": [
+     "invokedBy",
+     [
+      "Board of Ethical Review",
+      "Engineer L"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "95623": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Stormwater Design"
+     ]
+    ],
+    "95624": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Transparency of Risk to Client"
+     ]
+    ],
+    "95646": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Loyalty to Client X"
+     ]
+    ],
+    "95647": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Transparency of Risk to Client"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 5,
+    "derivedFromPrinciple": 4,
+    "guidedByPrinciple": 6,
+    "appliesTo": 0
+   },
+   "source": "7c6c88fb13c2bd902987a2e3d943b9f08e6c1d1cc974e8239aacb222fa0d8f30",
+   "effects": {
+    "full": [
+     122,
+     310
+    ],
+    "board": [
+     111,
+     228
+    ]
+   },
+   "version": 44,
+   "sha256": "5f0d06b7fda12bc9f62b5e612df9a5813928111ca23eff230ca735cf52344507"
+  },
+  "9": {
+   "finding": "T raised a possible error under the Code. Counsel explicitly called for truthful and transparent answers. The Board evaluated competence and construction safety. Taking responsibility for the work applies even when the Board finds no error to acknowledge.",
+   "edges": [],
+   "removed_edges": [
+    [
+     "Engineer_T_Personal_Responsibility_Duty",
+     "derivedFromPrinciple",
+     "Error_Acknowledgment_by_Engineer_T"
+    ]
+   ],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "96165": [
+     "invokedBy",
+     [
+      "XYZ Attorneys Legal Counsel"
+     ],
+     [
+      "XYZ Attorneys"
+     ]
+    ],
+    "96166": [
+     "invokedBy",
+     [
+      "XYZ Attorneys Legal Counsel"
+     ],
+     [
+      "XYZ Attorneys"
+     ]
+    ],
+    "96191": [
+     "invokedBy",
+     [
+      "BER Ethics Review Board"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "96192": [
+     "invokedBy",
+     [
+      "BER Ethics Review Board"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "96193": [
+     "invokedBy",
+     [
+      "BER Ethics Review Board"
+     ],
+     [
+      "Board of Ethical Review"
+     ]
+    ],
+    "96169": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Error Acknowledgment by Engineer T"
+     ]
+    ],
+    "96170": [
+     "derivedFromPrinciple",
+     [
+      "Transparency Principle"
+     ],
+     [
+      "Complete Transparency in Deposition",
+      "Factual Truthfulness in Deposition"
+     ]
+    ],
+    "96197": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Design Safety"
+     ]
+    ],
+    "96198": [
+     "derivedFromPrinciple",
+     [
+      "Competence Principle"
+     ],
+     [
+      "Competence in Structural Design"
+     ]
+    ],
+    "96199": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     []
+    ],
+    "96200": [
+     "derivedFromPrinciple",
+     [
+      "Objectivity Principle"
+     ],
+     [
+      "Objectivity in Statements and Testimony"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 7,
+    "guidedByPrinciple": 11,
+    "appliesTo": 2
+   },
+   "source": "71a6bb3d0ea6963e51b8ad9ae25fb4622ed5be87cd9bf7224b223ffa9de579b2",
+   "effects": {
+    "full": [
+     125,
+     327
+    ],
+    "board": [
+     114,
+     240
+    ]
+   },
+   "version": 38,
+   "sha256": "ca78e12b1a52b90db8eb5b29d1019193d839e393550732ad4d5fb24ac67511c3"
+  },
+  "10": {
+   "finding": "The Board considered conflicts in future City assignments separately from D’s right to accept the new job. The City and D could consider disclosure and consent for particular assignments. Disclosure would leave confidentiality intact.",
+   "edges": [
+    [
+     "Post-Employment_Conflict_Concern_Engineer_D",
+     "invokedBy",
+     "Agent_NSPE_Board_of_Ethical_Review"
+    ]
+   ],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {
+    "case_evidence_provenance_Post_Employment_Conflict_Concern_Engineer_D_invokedBy_Agent_NSPE_Board_of_Ethical_Review": "As to whether it would be ethical for Engineer D to be immediately, directly involved with AE&R's projects with the City"
+   },
+   "fields": {
+    "93927": [
+     "invokedBy",
+     [],
+     [
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "93930": [
+     "derivedFromPrinciple",
+     [
+      "Conflict of Interest Disclosure Principle"
+     ],
+     [
+      "Conflict Disclosure Cure Engineer D"
+     ]
+    ],
+    "93931": [
+     "derivedFromPrinciple",
+     [
+      "Conflict of Interest Disclosure Principle"
+     ],
+     []
+    ],
+    "93959": [
+     "derivedFromPrinciple",
+     [
+      "Confidentiality Principle"
+     ],
+     [
+      "Post-Employment Confidentiality Engineer D"
+     ]
+    ],
+    "93960": [
+     "derivedFromPrinciple",
+     [
+      "Professional Dignity Principle"
+     ],
+     [
+      "Professional Honor Transitional Conduct"
+     ]
+    ],
+    "93961": [
+     "derivedFromPrinciple",
+     [
+      "Public Trust Nonexploitation Principle"
+     ],
+     [
+      "Public Trust Nonexploitation Engineer D"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 6,
+    "adheresToPrinciple": 8,
+    "derivedFromPrinciple": 4,
+    "guidedByPrinciple": 0,
+    "appliesTo": 1
+   },
+   "source": "26f6e1bb33e168bef16faf09e5565e69c951cec418e2d939fa6a05df722c1081",
+   "effects": {
+    "full": [
+     108,
+     218
+    ],
+    "board": [
+     97,
+     142
+    ]
+   },
+   "version": 41,
+   "sha256": "aa0b5e13dd2e487cd2b62038d0eab5db8021ef042265bfd8543c2f955d502ba1"
+  },
+  "11": {
+   "finding": "The owners questioned J’s impartiality. The Board relied on its timing assumption. R should check the analysis before acknowledging an error. The municipal runoff limit and the encouragement of sustainable design have different sources.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "117604": [
+     "invokedBy",
+     [
+      "Property Owners Affected Public"
+     ],
+     [
+      "Property Owners"
+     ]
+    ],
+    "117625": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Professional Accountability in Runoff Error"
+     ]
+    ],
+    "117626": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Professional Accountability in Runoff Error"
+     ]
+    ],
+    "117627": [
+     "derivedFromPrinciple",
+     [
+      "Public Welfare Principle"
+     ],
+     [
+      "Public Welfare in Corrective Design"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 4,
+    "adheresToPrinciple": 4,
+    "derivedFromPrinciple": 4,
+    "guidedByPrinciple": 0,
+    "appliesTo": 4
+   },
+   "source": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "effects": {
+    "full": [
+     121,
+     286
+    ],
+    "board": [
+     110,
+     202
+    ]
+   },
+   "version": 21,
+   "sha256": "c39e8984231894fe78e4753cc526a34d2f4b8d48425a936b9ca4d860f75984a3"
+  },
+  "12": {
+   "finding": "B acknowledged the limits of the firm’s knowledge. The majority and dissent considered what that admission established about competence. The admission gives no evidence that B appealed to an ethical principle of accountability to justify the work.",
+   "edges": [],
+   "removed_edges": [
+    [
+     "Accountability_for_Design_Problems",
+     "invokedBy",
+     "Agent_Engineer_B"
+    ]
+   ],
+   "retired": [
+    "participant_edge_provenance_Accountability_for_Design_Problems_invokedBy_Agent_Engineer_B"
+   ],
+   "evidence": {},
+   "fields": {
+    "117415": [
+     "invokedBy",
+     [
+      "Engineer B Design Engineer"
+     ],
+     []
+    ],
+    "117419": [
+     "derivedFromPrinciple",
+     [
+      "Competence Principle"
+     ],
+     [
+      "Competence in Roadway Design",
+      "Competence in Roadway Design Undertaking"
+     ]
+    ],
+    "117421": [
+     "derivedFromPrinciple",
+     [
+      "Professional Accountability Principle"
+     ],
+     [
+      "Accountability for Design Problems"
+     ]
+    ],
+    "117436": [
+     "derivedFromPrinciple",
+     [
+      "Public Confidence Principle"
+     ],
+     [
+      "Professional Honor in Contract Acceptance"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 5,
+    "adheresToPrinciple": 5,
+    "derivedFromPrinciple": 4,
+    "guidedByPrinciple": 0,
+    "appliesTo": 2
+   },
+   "source": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+   "effects": {
+    "full": [
+     100,
+     218
+    ],
+    "board": [
+     89,
+     150
+    ]
+   },
+   "version": 19,
+   "sha256": "722c0c036b691e32172f7bae89b7b08071be2a1ef8e3b33cea547b45666dad89"
+  },
+  "13": {
+   "finding": "Wasser cited the effect on the water table and sustainable development goals. The Board explained how Wasser and Cutting Edge could offer alternatives while honoring their commitments. The client retained the choice among permissible designs.",
+   "edges": [
+    [
+     "Wasser_Engineer_Intern",
+     "adheresToPrinciple",
+     "Integrating_Code_Provisions_in_Resolution"
+    ],
+    [
+     "Cutting_Edge_Faithful_Agent",
+     "adheresToPrinciple",
+     "Integrating_Code_Provisions_in_Resolution"
+    ]
+   ],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {
+    "case_evidence_provenance_Wasser_Engineer_Intern_adheresToPrinciple_Integrating_Code_Provisions_in_Resolution": "Wasser and Cutting Edge can harmonize code provisions I.4 and III.2.d.",
+    "case_evidence_provenance_Cutting_Edge_Faithful_Agent_adheresToPrinciple_Integrating_Code_Provisions_in_Resolution": "Wasser and Cutting Edge can harmonize code provisions I.4 and III.2.d."
+   },
+   "fields": {
+    "117222": [
+     "invokedBy",
+     [
+      "Wasser Engineer Intern",
+      "NSPE Board of Ethical Review"
+     ],
+     [
+      "Engineer Intern Wasser",
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "117855": [
+     "invokedBy",
+     [
+      "Wasser Engineer Intern",
+      "NSPE Board of Ethical Review"
+     ],
+     [
+      "Engineer Intern Wasser",
+      "NSPE Board of Ethical Review"
+     ]
+    ],
+    "117224": [
+     "derivedFromPrinciple",
+     [
+      "Faithful Agency"
+     ],
+     [
+      "Faithful Agent Duty to Employer"
+     ]
+    ],
+    "117225": [
+     "derivedFromPrinciple",
+     [
+      "Faithful Agency"
+     ],
+     [
+      "Faithful Agent Duty to Employer"
+     ]
+    ],
+    "117243": [
+     "derivedFromPrinciple",
+     [
+      "Loyalty Principle"
+     ],
+     [
+      "Faithful Agent Duty to Employer"
+     ]
+    ]
+   },
+   "reviewed": {
+    "invokedBy": 7,
+    "adheresToPrinciple": 6,
+    "derivedFromPrinciple": 3,
+    "guidedByPrinciple": 3,
+    "appliesTo": 2
+   },
+   "source": "fc8b3078a97ef15356a29a1c0f017037666995fbaf09881b2900beb90c1d5188",
+   "effects": {
+    "full": [
+     116,
+     260
+    ],
+    "board": [
+     105,
+     180
+    ]
+   },
+   "version": 21,
+   "sha256": "7a8ade7a163e502905a22ab41710f6a96a481953cbd8e157a7f542d35c3453e0"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 97,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "12",
+   "13"
+  ]
+ }
+}
