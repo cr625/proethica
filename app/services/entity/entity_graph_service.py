@@ -92,10 +92,11 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
         if str(s) in existing_uris:
             continue
         existing_uris.add(str(s))
-        if (s, RDF.type, deliberative) in g:
+        # Resolve by URI. The opinion author and a board in the facts may
+        # share a label. Index comments can contain process information.
+        definition = str(g.value(s, SKOS.definition) or '').strip()
+        if not definition and (s, RDF.type, deliberative) in g:
             definition = "The Board evaluates the conduct described in the case and issues the ethics opinion."
-        else:
-            definition = g.value(s, SKOS.definition) if (s, RDF.type, public) in g else None
         lbl = g.value(s, RDFS.label)
         label = str(lbl) if lbl else str(s).rsplit('#', 1)[-1].replace('_', ' ')
         key = label.lower()
@@ -106,7 +107,7 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
             'type': 'agents',
             'entity_type': 'Agent',
             'label': label,
-            'definition': str(definition) if definition else 'Case participant',
+            'definition': definition or 'Case participant',
             'pass': 1,
             'section': 'committed',
             'color': '#f59e0b',

@@ -376,3 +376,29 @@ def test_opinion_author_distinct_from_organization_board(monkeypatch):
     descriptions = {n["entity_uri"]: n["definition"] for n in nodes}
     assert "issues the ethics opinion" in descriptions[str(case.Author)]
     assert descriptions[str(case.Board)] == "Case participant"
+
+
+def test_graph_uses_each_boards_own_committed_description(monkeypatch):
+    from rdflib import RDF, SKOS
+
+    case = Namespace("http://proethica.org/ontology/case/73#")
+    core = Namespace("http://proethica.org/ontology/core#")
+    cases = Namespace("http://proethica.org/ontology/cases#")
+    graph = Graph()
+    graph.add((case.Author, RDF.type, cases.DeliberativeBody))
+    expected = {
+        case.Author: "The Board advised A to disclose the risk of outages.",
+        case.Board: "The organization’s board will consider A’s report.",
+    }
+    for agent, text in expected.items():
+        graph.add((agent, RDF.type, core.Agent))
+        graph.add((agent, RDFS.label, Literal("Board")))
+        graph.add((agent, RDFS.comment, Literal("Internal processing note")))
+        graph.add((agent, SKOS.definition, Literal(text)))
+    monkeypatch.setattr(committed_case_graph, "load_case_graph", lambda _: graph)
+    nodes = []
+    _add_committed_graph_edges(73, nodes, [], {})
+    assert len(nodes) == 2
+    assert {n["entity_uri"]: n["definition"] for n in nodes} == {
+        str(agent): text for agent, text in expected.items()
+    }

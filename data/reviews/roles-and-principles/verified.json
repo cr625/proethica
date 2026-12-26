@@ -1,0 +1,49 @@
+{
+ "cases": 120,
+ "agents": 659,
+ "changed": {
+  "author": 120,
+  "custom": 2,
+  "empty": 31,
+  "derived": 186
+ },
+ "reviewed": 59,
+ "groups": 98,
+ "links": {
+  "adheresToPrinciple": 542,
+  "derivedFromPrinciple": 512
+ },
+ "flagged": {
+  "derivedFromPrinciple": 22,
+  "adheresToPrinciple": 77
+ },
+ "principles": {
+  "172": 2,
+  "82": 2,
+  "128": 1,
+  "131": 1,
+  "150": 2,
+  "163": 1,
+  "171": 2,
+  "175": 2,
+  "177": 2
+ },
+ "removed": {
+  "172": [
+   [
+    "Adverse_Finding_Disclosure",
+    "guidedByPrinciple",
+    "Objectivity_in_Expert_Reports"
+   ]
+  ]
+ },
+ "checks": {
+  "graphs": 240,
+  "tabs": 960,
+  "ontserve_pages": 902
+ },
+ "withdrawn": 1465,
+ "warnings": 13,
+ "unreviewed": 0,
+ "pellet": 120
+}
