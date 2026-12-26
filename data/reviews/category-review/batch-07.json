@@ -1,0 +1,300 @@
+{
+ "batch": 7,
+ "cases": {
+  "161": {
+   "opinion_sha256": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+   "finding": "The firms could not offer to serve as prime professionals on these facts. The agency had taken no definite step to retain either one and could approach X.",
+   "retired": {
+    "101615": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "101725": "Offering to Serve as Prime Professional",
+    "101728": "The Agency’s Approach to X",
+    "101729": "X’s Option to Accept",
+    "101648": "Case 62-10"
+   },
+   "ontology_sha256": "3d78397a726b6f26aca704f0c27ba6d6b440f61121702acde94397329a296f23",
+   "checks": {
+    "full": {
+     "nodes": 77,
+     "links": 137
+    },
+    "board": {
+     "nodes": 67,
+     "links": 137
+    }
+   }
+  },
+  "162": {
+   "opinion_sha256": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+   "finding": "The Board allowed the request to revise the team and discussed equal opportunity. It declined to decide compliance with procurement law. The published capability and the decisions preserve the distinction.",
+   "retired": {
+    "102677": {
+     "type": "States",
+     "label": "Board Charter Limit on Legal Question"
+    },
+    "102708": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    },
+    "102709": {
+     "type": "Capabilities",
+     "label": "Board Scope Boundary Recognition"
+    }
+   },
+   "retained": {
+    "102821": "Revising the Joint Venture Proposal",
+    "102823": "Equal Opportunity to Revise",
+    "102695": "Applying Procurement Rules to Proposals",
+    "102750": "Case 71-2"
+   },
+   "ontology_sha256": "1903c3444211e9e376bd397880b8a6650bdb0e69ac16b57ab2653590745022cd",
+   "checks": {
+    "full": {
+     "nodes": 81,
+     "links": 146
+    },
+    "board": {
+     "nodes": 71,
+     "links": 146
+    }
+   }
+  },
+  "164": {
+   "opinion_sha256": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+   "finding": "WXY could serve City H in both capacities on the stated facts. The decisions and both precedents preserve the comparison and the possibility of reassessment if circumstances change.",
+   "retired": {
+    "109526": {
+     "type": "Capabilities",
+     "label": "NSPE Board Precedent Reasoning"
+    },
+    "109499": {
+     "type": "States",
+     "label": "Precedent Guidance In Present Case"
+    }
+   },
+   "retained": {
+    "109620": "WXY’s Proposed Appointment",
+    "109622": "Disclosure as Circumstances Change",
+    "109558": "BER Case No. 63-5",
+    "109559": "BER Case No. 74-2"
+   },
+   "ontology_sha256": "e24796f32bf618e8a0e72271ba275a75c3acd348b5d90ea113934697f90b8246",
+   "checks": {
+    "full": {
+     "nodes": 73,
+     "links": 100
+    },
+    "board": {
+     "nodes": 62,
+     "links": 100
+    }
+   }
+  },
+  "166": {
+   "opinion_sha256": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+   "finding": "Doe could emphasize actual managerial experience. The Board interpreted exaggeration under former Section 3(e). The lack of an earlier interpretation describes the history of the provision.",
+   "retired": {
+    "101748": {
+     "type": "States",
+     "label": "No Prior Section 3(e) Decisions"
+    },
+    "101769": {
+     "type": "Capabilities",
+     "label": "Board Code Interpretation Competence"
+    }
+   },
+   "retained": {
+    "101854": "Revising the Resume",
+    "101857": "The Board’s Interpretation of Exaggeration"
+   },
+   "ontology_sha256": "7c503793228fac316c6a0851a159b949e30907631374f8da7447dd914ecdc866",
+   "checks": {
+    "full": {
+     "nodes": 59,
+     "links": 83
+    },
+    "board": {
+     "nodes": 49,
+     "links": 83
+    }
+   }
+  },
+  "167": {
+   "opinion_sha256": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+   "finding": "The Board inferred the purpose of the proposed gifts and distinguished ordinary courtesies. The facts supplied no amount. The comparison with 60-9 remains.",
+   "retired": {
+    "102352": {
+     "type": "Capabilities",
+     "label": "BER Gift Threshold Distinction"
+    },
+    "102351": {
+     "type": "Capabilities",
+     "label": "BER Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "102460": "Gifts to Secure a Contract",
+    "102389": "Case 60-9"
+   },
+   "ontology_sha256": "3a313a7dcb03c733c40f97c225fcc9b8e3ee9f3dc9797be8a1bf5655b6a52eb4",
+   "checks": {
+    "full": {
+     "nodes": 70,
+     "links": 84
+    },
+    "board": {
+     "nodes": 60,
+     "links": 84
+    }
+   }
+  },
+  "168": {
+   "opinion_sha256": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+   "finding": "A alleged supplanting. B could seek work generally but could not pursue projects the engineers knew about through their prior work. The Board also criticized each firm's statements about the other.",
+   "retired": {
+    "118182": {
+     "type": "Constraints",
+     "label": "Firm B Engineers Supplanting Prohibition"
+    }
+   },
+   "retained": {
+    "102646": "Seeking Work From Former Clients",
+    "102496": "Four Engineers Fair Solicitation Duty",
+    "102647": "Firm B’s Criticism of A",
+    "102648": "A’s Criticism of Firm B"
+   },
+   "ontology_sha256": "115f3490fa78d4494d1c7147b072b4adc29fa533a893326d149fffeb641df6a6",
+   "checks": {
+    "full": {
+     "nodes": 92,
+     "links": 145
+    },
+    "board": {
+     "nodes": 82,
+     "links": 145
+    }
+   }
+  },
+  "169": {
+   "opinion_sha256": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+   "finding": "B could accept the review and report to the owner. The Board distinguished review of the design from an attack on reputation and discussed the opportunity to comment.",
+   "retired": {
+    "103093": {
+     "type": "Capabilities",
+     "label": "Board Code Interpretation"
+    },
+    "103092": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "103203": "Reviewing the Original Design",
+    "103204": "Reporting a Design Concern",
+    "103131": "Case No. 68-11"
+   },
+   "ontology_sha256": "22622b5cbd75160c92cabc04c7085365678605e44e84d23ad44a285eb478098c",
+   "checks": {
+    "full": {
+     "nodes": 80,
+     "links": 131
+    },
+    "board": {
+     "nodes": 70,
+     "links": 131
+    }
+   }
+  },
+  "170": {
+   "opinion_sha256": "a3c227365d772cbb4044ad755cccd7fc65b2c958da2dc7ec231138a3b9f9a401",
+   "finding": "The dam investigation mattered to the later engagement for the contractor. The Board distinguished the simultaneous roles in 76-3 from these successive assignments.",
+   "retired": {
+    "103775": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "103862": "Whose Consent Was Necessary",
+    "103863": "Knowledge From the Dam Investigation",
+    "103799": "Case 76-3"
+   },
+   "ontology_sha256": "7ec790d71e6634d87b908c6775f2577377d6285e3bf417ceb24e657072a8ed3a",
+   "checks": {
+    "full": {
+     "nodes": 61,
+     "links": 91
+    },
+    "board": {
+     "nodes": 50,
+     "links": 91
+    }
+   }
+  },
+  "171": {
+   "opinion_sha256": "59a49970bf6dd7a1e0795e1b7cd07de6bff39ad432b8e11b049b435d4312b545",
+   "finding": "A approached current clients while still employed. The earlier case involved former clients after departure. The two brochure decisions preserve the importance of timing.",
+   "retired": {
+    "103926": {
+     "type": "Capabilities",
+     "label": "Board Precedent Distinguishing"
+    },
+    "103893": {
+     "type": "States",
+     "label": "Novel Ethical Question Before Board"
+    }
+   },
+   "retained": {
+    "104045": "Contact With B’s Current Clients",
+    "104047": "The Brochure During the Notice Period",
+    "104048": "The Brochure After Termination",
+    "103962": "BER Case 77-11"
+   },
+   "ontology_sha256": "51634c935909698b6d2860f32e79fee54ea9eb378ea654e300f5b20153e807a0",
+   "checks": {
+    "full": {
+     "nodes": 90,
+     "links": 160
+    },
+    "board": {
+     "nodes": 79,
+     "links": 160
+    }
+   }
+  },
+  "172": {
+   "opinion_sha256": "834a46d4ac90612efc3f9358b12eb1f74bcbd9658545a03d3be91a25ec8953f2",
+   "finding": "The Board located the ethical problem in A's later involvement with Attorney X in the same case. It made no finding of bias in the first analysis.",
+   "retired": {
+    "104408": {
+     "type": "Capabilities",
+     "label": "Board Precedent Reasoning"
+    }
+   },
+   "retained": {
+    "104517": "Switching Sides in the Same Case",
+    "104520": "Objectivity in the First Analysis",
+    "104518": "Consultation With the Former Client"
+   },
+   "ontology_sha256": "26045fb5e0caedc749b329d8f777690c66ada3d220a30bc4d2d256a2de362ac6",
+   "checks": {
+    "full": {
+     "nodes": 83,
+     "links": 131
+    },
+    "board": {
+     "nodes": 72,
+     "links": 131
+    }
+   }
+  }
+ },
+ "removed": 17,
+ "tabs": 80,
+ "graphs": 20,
+ "other_links_changed": 0
+}
