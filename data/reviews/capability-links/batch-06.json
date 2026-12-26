@@ -1,0 +1,300 @@
+{
+ "cases": {
+  "59": {
+   "opinion_sha256": "280f01dd58140f598b8cfef37348efe2e76fa3ab330cd47da41bb5025918cc19",
+   "finding": "The Board gave separate thresholds for likely property damage and loss of sprinkler protection. A had to judge whether freezing could disable the system before concluding there was an imminent public danger and notifying the owner.",
+   "reviewed": 1,
+   "capabilities": {
+    "95072": {
+     "label": "Engineer A Frozen Pipe Risk Assessment",
+     "previous": [
+      "Engineer A Sprinkler Risk Disclosure Duty",
+      "Engineer A Written Risk Advisory"
+     ],
+     "prior_links": [
+      95059,
+      95069,
+      95070
+     ],
+     "duties": [
+      95059,
+      95069,
+      95070
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 39,
+   "sha256": "3b661a8db5b69a3bd130510ce0163f4581c38e482dba14c55fb1266591e81a71"
+  },
+  "71": {
+   "opinion_sha256": "8d860c7b8afd3e0d6d0c156f1d2690a53fd42b9997b6f73638938f6f256e2b5d",
+   "finding": "B had to interpret the driving records to explain the evidence of refusal and the failure of testing equipment. The Board criticized selective reporting and incomplete inquiries and left the technical outcome open.",
+   "reviewed": 1,
+   "capabilities": {
+    "107277": {
+     "label": "Engineer B Pile Data Interpretation",
+     "previous": [
+      "Engineer B Fact Gathering Diligence Duty"
+     ],
+     "prior_links": [
+      107251,
+      107274
+     ],
+     "duties": [
+      107274,
+      107251
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 21,
+   "sha256": "aca23cb465e3426db07e90a17545f8cfa172c0c50cc1ffdc41957adf48cc1ac4"
+  },
+  "76": {
+   "opinion_sha256": "abcfc80f347c4815c32a962f91283216f61d52f45f424085203cbc1c23abdecb",
+   "finding": "B needed to warn the commission formally about the danger and likely failure and report in writing to the state regulator. A joint submission could satisfy the independent reporting duties. The facts give no completed report.",
+   "reviewed": 2,
+   "capabilities": {
+    "115364": {
+     "label": "Engineer B Formal Disclosure",
+     "previous": [
+      "Engineer B Public Safety Duty"
+     ],
+     "prior_links": [
+      115342,
+      118618,
+      118619
+     ],
+     "duties": [
+      115342,
+      118618,
+      118619
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "115364",
+      115342
+     ],
+     [
+      "115364",
+      118618
+     ],
+     [
+      "115364",
+      118619
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "928ee267b9d9d08f6dde4e0452dc46fd2914ff9197c050b60bb82c28ff6513f8"
+  },
+  "85": {
+   "opinion_sha256": "4017f7ba82e5be64c15337083884f1060df03bbbb038ce3e1667cbb36f464f60",
+   "finding": "B needed the ability to review the design for bidding or to disclose a lack of competence to a supervisor. The Board did not determine whether B actually had that ability.",
+   "reviewed": 1,
+   "capabilities": {
+    "108961": {
+     "label": "Engineer B Design Review",
+     "previous": [],
+     "prior_links": [
+      108970
+     ],
+     "duties": [
+      108970
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "108961",
+      108970
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 16,
+   "sha256": "bfada4c41458c4dba3f6b72f4ae2b176699131b7de817a545894c88fabd88669"
+  },
+  "113": {
+   "opinion_sha256": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+   "finding": "B had to assess the landfill’s effects on the environment and public welfare. The Board assumed B sincerely believed the project posed no threat to health. The opinion gives no finding that it was safe.",
+   "reviewed": 2,
+   "capabilities": {
+    "102892": {
+     "label": "Engineer B Professional Judgment",
+     "previous": [],
+     "prior_links": [
+      118622,
+      118624
+     ],
+     "duties": [
+      118622,
+      118624
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 20,
+   "sha256": "35c6a3ff02f7c0eaca2f4b09063ccc7df72f4687089b6f5ae4ff2315f3b4d9a3"
+  },
+  "120": {
+   "opinion_sha256": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "finding": "The Board requires direction and control, detailed review and full responsibility when B seals work prepared by others. Direction and review each have their own supporting capabilities. Neither depends on first assuming responsibility for the finished work.",
+   "reviewed": 2,
+   "capabilities": {
+    "105777": {
+     "label": "Engineer B Full Responsibility",
+     "previous": [
+      "Engineer B Full Responsibility Duty"
+     ],
+     "prior_links": [
+      105745,
+      105763,
+      105764
+     ],
+     "duties": [
+      105764
+     ]
+    }
+   },
+   "added": [],
+   "removed": [
+    [
+     "105745",
+     "105777"
+    ],
+    [
+     "105763",
+     "105777"
+    ]
+   ],
+   "retired_derivations": 2,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 21,
+   "sha256": "e97b9a90c23cb1ac5d585c0ff6b44b97a803400229f6a08dc9905b67284aad1e"
+  },
+  "125": {
+   "opinion_sha256": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "finding": "B needed professional judgment to distinguish facts from opinion when explaining the route preference. The Board assumed A and B relied on facts. The chapter members had to exercise their own independent judgment.",
+   "reviewed": 1,
+   "capabilities": {
+    "101908": {
+     "label": "Engineer B Professional Judgment",
+     "previous": [],
+     "prior_links": [
+      118625
+     ],
+     "duties": [
+      118625
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 18,
+   "sha256": "076f89972f81ac447cc5c9c245e226161b7e6d278a9e0a33221e9ba3bc8823cb"
+  },
+  "139": {
+   "opinion_sha256": "2753ca31eafbc23b8c8a1b8412eb0e62ea2a81d754c917df560167f157fbe0c8",
+   "finding": "A had to judge the seriousness of the adjacent site risk. Assuming no imminent danger, the Board called for reporting within ES Consulting and left further action to A’s judgment.",
+   "reviewed": 1,
+   "capabilities": {
+    "111943": {
+     "label": "Engineer A Response Threshold Judgment",
+     "previous": [],
+     "prior_links": [
+      111941
+     ],
+     "duties": [
+      111941
+     ]
+    }
+   },
+   "added": [],
+   "removed": [],
+   "retired_derivations": 0,
+   "effects": {
+    "final_requirement_removed": [],
+    "other_party": [],
+    "no_holder_asserted": [
+     [
+      "111943",
+      111941
+     ]
+    ],
+    "no_longer_required": [],
+    "overrides_unchanged": true
+   },
+   "version": 19,
+   "sha256": "b0396b1409e45b0f0cf70a15b84e7616af3e2d7ccda5c893938fa29ac9aa981b"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 24,
+  "tabs": 64,
+  "graphs": 16,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "120"
+  ]
+ }
+}
