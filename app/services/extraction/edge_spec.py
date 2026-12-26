@@ -276,7 +276,7 @@ def _is_board_literal(text: str) -> bool:
     "the Board" / "Board" / "NSPE Board" / "the NSPE Board" only as the WHOLE
     literal, so "State Licensing Board" does not match."""
     s = re.sub(r"\s+", " ", (text or "")).strip().lower().rstrip(".")
-    if "board of ethical review" in s:
+    if "board of ethical review" in s or s in {"ber ethics review board", "nspe ber ethics review board"}:
         return True
     return re.fullmatch(r"(?:the )?(?:nspe )?board", s) is not None
 
@@ -309,6 +309,10 @@ def _ensure_board_agent(g: Graph, case_id: int) -> URIRef:
     for existing in sorted(g.subjects(RDF.type, CORE.Agent)):
         lbl = g.value(existing, RDFS.label)
         if lbl is not None and _is_board_literal(str(lbl)):
+            # An organization’s board can be a party alongside the opinion author.
+            if (re.fullmatch(r"(?:the )?board\.?", str(lbl).strip(), re.I)
+                    and (existing, CORE.hasRole, None) in g):
+                continue
             _mark_deliberative_body(g, existing)
             return existing
     g.add((board, RDF.type, OWL.NamedIndividual))

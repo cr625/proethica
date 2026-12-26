@@ -177,3 +177,19 @@ def test_annotate_participant_agents_case_relative_definitions():
     before = len(g)
     stats2 = es.annotate_participant_agents(g, 58)
     assert len(g) == before and stats2["refreshed"] == 0 and stats2["defined"] == 0
+
+
+def test_organization_board_keeps_its_participant_role():
+    from rdflib import Graph, Literal, Namespace, RDF, RDFS
+    from app.services.extraction import edge_spec as es
+
+    g = Graph()
+    case = Namespace("http://proethica.org/ontology/case/73#")
+    g.add((case.Board, RDF.type, es.CORE.Agent))
+    g.add((case.Board, RDFS.label, Literal("Board")))
+    g.add((case.Board, es.CORE.hasRole, case.Organization_Board))
+    assert es._ensure_board_agent(g, 73) != case.Board
+    assert (case.Board, RDF.type, es.CASES.DeliberativeBody) not in g
+    assert es._is_board_literal("BER Ethics Review Board")
+    assert es._is_board_literal("NSPE BER Ethics Review Board")
+    assert not es._is_board_literal("State Ethics Review Board")

@@ -85,12 +85,17 @@ def _add_committed_graph_edges(case_id: int, nodes: list, edges: list, label_to_
     # PublicInterest is a subclass of Agent. The case graph may assert
     # only that narrower type for the party owed a duty of protection.
     public = URIRef("http://proethica.org/ontology/intermediate#PublicInterest")
+    deliberative = URIRef("http://proethica.org/ontology/cases#DeliberativeBody")
     existing_uris = {n.get('entity_uri') for n in nodes}
-    for s in chain(g.subjects(RDF.type, core_agent), g.subjects(RDF.type, public)):
+    for s in chain(g.subjects(RDF.type, core_agent), g.subjects(RDF.type, public),
+                   g.subjects(RDF.type, deliberative)):
         if str(s) in existing_uris:
             continue
         existing_uris.add(str(s))
-        definition = g.value(s, SKOS.definition) if (s, RDF.type, public) in g else None
+        if (s, RDF.type, deliberative) in g:
+            definition = "The Board evaluates the conduct described in the case and issues the ethics opinion."
+        else:
+            definition = g.value(s, SKOS.definition) if (s, RDF.type, public) in g else None
         lbl = g.value(s, RDFS.label)
         label = str(lbl) if lbl else str(s).rsplit('#', 1)[-1].replace('_', ' ')
         key = label.lower()

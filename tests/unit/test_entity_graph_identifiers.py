@@ -348,3 +348,23 @@ def test_revocation_event_and_license_state_keep_distinct_edges(monkeypatch, rev
         ('event', 'initiates', 'state'),
         ('state', 'activatedByEvent', 'event'),
     }
+
+
+def test_opinion_author_distinct_from_organization_board(monkeypatch):
+    from rdflib import RDF
+
+    g = Graph()
+    case = Namespace("http://proethica.org/ontology/case/73#")
+    core = Namespace("http://proethica.org/ontology/core#")
+    cases = Namespace("http://proethica.org/ontology/cases#")
+    for agent in (case.Author, case.Board):
+        g.add((agent, RDF.type, core.Agent))
+        g.add((agent, RDFS.label, Literal("Board")))
+    g.add((case.Author, RDF.type, cases.DeliberativeBody))
+    monkeypatch.setattr(committed_case_graph, "load_case_graph", lambda _: g)
+    nodes = []
+    _add_committed_graph_edges(73, nodes, [], {})
+    assert len(nodes) == 2
+    descriptions = {n["entity_uri"]: n["definition"] for n in nodes}
+    assert "issues the ethics opinion" in descriptions[str(case.Author)]
+    assert descriptions[str(case.Board)] == "Case participant"
