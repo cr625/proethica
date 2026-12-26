@@ -1,0 +1,366 @@
+{
+ "cases": {
+  "109": {
+   "finding": "The Board found that A could not ethically certify compliance with the detailed Army regulations on the qualifications described.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_State_Engineering_Licensure_Boards": "The Board welcomed changes to state licensure rules addressing certifications of this kind.",
+    "Agent_Board_of_Ethical_Review": "The Board found that A could not ethically certify compliance with the detailed Army regulations on the qualifications described."
+   },
+   "review": "The Board found that A could not ethically certify compliance with the detailed Army regulations on the qualifications described.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "3dee57638301cc00f0e8084041e9c7fdb56d0b49a8a6f63eee7aafb594362d5a",
+   "effects": {
+    "full": [
+     57,
+     108
+    ],
+    "board": [
+     46,
+     73
+    ]
+   },
+   "version": 17,
+   "sha256": "07720cba8439ebdd2fbff38e0e102453b4471649b3ef822becb07b9848cd5889"
+  },
+  "110": {
+   "finding": "The Board concluded that B should decline the footing design and A should question B’s competence and report concerns to the contractor.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Construction_Contractor": "The contractor worked with A on the facility and separately retained B to design the footings.",
+    "Agent_Board_of_Ethical_Review": "The Board concluded that B should decline the footing design and A should question B’s competence and report concerns to the contractor."
+   },
+   "review": "The Board concluded that B should decline the footing design and A should question B’s competence and report concerns to the contractor.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "a979b30bf0b6daf855db5b288f49cd64c27b20cc8d80a805c50679c3cbbf6dac",
+   "effects": {
+    "full": [
+     76,
+     174
+    ],
+    "board": [
+     65,
+     128
+    ]
+   },
+   "version": 19,
+   "sha256": "882f9c727f524dde20d5932ea974c9d9794cf7b483efd122c7b6c91875938434"
+  },
+  "111": {
+   "finding": "The Board required A to investigate the discrepancy and seek immediate correction through appropriate authorities if the findings had been misrepresented.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board required A to investigate the discrepancy and seek immediate correction through appropriate authorities if the findings had been misrepresented."
+   },
+   "review": "Refusing an unsupported change protects the original findings. The later reports from owners create a duty to investigate. The Board made correction conditional on what A found.",
+   "checks": [
+    [
+     "Engineer_A_Inspector_Engineer",
+     "adheresToPrinciple",
+     [
+      "Fact-Based_Reporting_in_Hurricane_Inspections",
+      "Honesty_in_Correcting_Misrepresented_Findings"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "669b5029afdf46d9acb73865e899760211073ac9151340b3cc4a93f4569e6c1a",
+   "effects": {
+    "full": [
+     89,
+     200
+    ],
+    "board": [
+     78,
+     140
+    ]
+   },
+   "version": 21,
+   "sha256": "822dc2b1f07ea118107b98a8a2623e031896ff807b8556205330815e4c8737e1"
+  },
+  "112": {
+   "finding": "The Board directed A to report the traffic safety concerns to appropriate authorities even though officials already knew of them.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board": "The Board directed A to report the traffic safety concerns to appropriate authorities even though officials already knew of them."
+   },
+   "review": "The vote and the missing study raise a particular safety question. The Board invokes the priority of public welfare to support further reporting.",
+   "checks": [
+    [
+     "Engineer_A_Engineer",
+     "adheresToPrinciple",
+     [
+      "Public_Safety_in_Ordinance_Change",
+      "Public_Welfare_in_Traffic_Infrastructure"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "0b32db3417e1c695f3effe98a5e944a72d78dce3efdc163b7cf1a5e61ffe8b04",
+   "effects": {
+    "full": [
+     86,
+     171
+    ],
+    "board": [
+     75,
+     117
+    ]
+   },
+   "version": 27,
+   "sha256": "7837c41143df9d2ff4601487b0cd0998e8fa21e471620956c25729df46c2aab5"
+  },
+  "113": {
+   "finding": "The Board found that A and B acted ethically in designing the higher landfill contours and that C could ethically challenge the design in public.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board": "The Board found that A and B acted ethically in designing the higher landfill contours and that C could ethically challenge the design in public."
+   },
+   "review": "Both designers had to consider the environmental issue C raised and weigh technical guidance against local conditions. The saved source check in case-113/source-heading.md identifies the two conclusions in the PDF.",
+   "checks": [
+    [
+     "Engineer_A_Town_Engineer",
+     "adheresToPrinciple",
+     [
+      "Environmental_Soundness_of_Landfill_Redesign",
+      "Environmental_Stewardship_in_Landfill_Expansion"
+     ]
+    ],
+    [
+     "Engineer_B_Consulting_Engineer",
+     "adheresToPrinciple",
+     [
+      "Environmental_Soundness_of_Landfill_Redesign",
+      "Environmental_Stewardship_in_Landfill_Expansion"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "fd32a41192c587474cdc00ebf9aaca4f9635f0ede462dbfabf1ea2c9ec8b2e96",
+   "effects": {
+    "full": [
+     110,
+     331
+    ],
+    "board": [
+     100,
+     252
+    ]
+   },
+   "version": 22,
+   "sha256": "47a766488ef5a364a84802be8fafdd9bd6581811a0bfd3682fcd9ac63f62064f"
+  },
+  "114": {
+   "finding": "The Board allowed conflicting testimony and criticism in the public interest provided the engineers maintained professional standards of conduct.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board": "The Board allowed conflicting testimony and criticism in the public interest provided the engineers maintained professional standards of conduct."
+   },
+   "review": "The Board allowed conflicting testimony and criticism in the public interest provided the engineers maintained professional standards of conduct.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "9806254c17ba241563db1158875ff3efe134d4fc8aa29263faa10224410cf624",
+   "effects": {
+    "full": [
+     83,
+     214
+    ],
+    "board": [
+     73,
+     159
+    ]
+   },
+   "version": 26,
+   "sha256": "f8678e331bf16b3d0b6b8b56428a512bdb6b4b9b2801ca34a3b28be0e9066cc6"
+  },
+  "116": {
+   "finding": "The Board found anonymous reporting ethical if the state licensure board had a procedure for accepting such complaints.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found anonymous reporting ethical if the state licensure board had a procedure for accepting such complaints."
+   },
+   "review": "The Board found anonymous reporting ethical if the state licensure board had a procedure for accepting such complaints.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "051cc22d297189e9e056ab7d61e34141271b4767242790024cd244d2058c6e5d",
+   "effects": {
+    "full": [
+     57,
+     109
+    ],
+    "board": [
+     47,
+     74
+    ]
+   },
+   "version": 16,
+   "sha256": "091b2efa28668b6a11c2dbcde78a6dc4499bb69ccd50eefdecdcc5cda6075c01"
+  },
+  "117": {
+   "finding": "The Board found that C could not ethically promise A’s firm a future project for helping secure the grant.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found that C could not ethically promise A’s firm a future project for helping secure the grant."
+   },
+   "review": "The Board found that C could not ethically promise A’s firm a future project for helping secure the grant.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+   "effects": {
+    "full": [
+     60,
+     119
+    ],
+    "board": [
+     49,
+     84
+    ]
+   },
+   "version": 21,
+   "sha256": "628b2492779596b4ac1cbe151f9c08627223c2ee5fbfe9efc6ec128396a205a2"
+  },
+  "120": {
+   "finding": "The Board approved A’s seal on work A prepared with CADD and B’s seal on work others prepared under B’s direction and control.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 3,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board approved A’s seal on work A prepared with CADD and B’s seal on work others prepared under B’s direction and control."
+   },
+   "review": "The Board approved A’s seal on work A prepared with CADD and B’s seal on work others prepared under B’s direction and control.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "8a0523a65bface0ad914cea781897745cf612cd77a7ccf64f3997ee0dbf96d78",
+   "effects": {
+    "full": [
+     87,
+     178
+    ],
+    "board": [
+     76,
+     119
+    ]
+   },
+   "version": 23,
+   "sha256": "620e7c7ffccaec6561585303784a17381f91a0f54778141dfb40c75952ec30e5"
+  },
+  "121": {
+   "finding": "The Board found A’s offer unethical because the design library could not supply the competence and judgment the work required.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found A’s offer unethical because the design library could not supply the competence and judgment the work required."
+   },
+   "review": "A’s offer lacked the relevant background. Education and experience are the measure of competence. The vendor’s claim about the library and the Board’s explanation of engineering judgment address the tool’s limits.",
+   "checks": [
+    [
+     "Engineer_A_Chemical_Engineer",
+     "adheresToPrinciple",
+     [
+      "Competence_in_Facilities_Design",
+      "Competence_in_Facilities_Design_Offering"
+     ]
+    ],
+    [
+     "Engineer_A_Chemical_Engineer",
+     "adheresToPrinciple",
+     [
+      "Judgment_Primacy_Over_CD-ROM_Tool",
+      "Judgment_Primacy_over_CD-ROM_Library"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "0264161c9ae5b420525be7428b5c184e2a4026773c4fb18e78f04a470cdf9a37",
+   "effects": {
+    "full": [
+     64,
+     132
+    ],
+    "board": [
+     53,
+     92
+    ]
+   },
+   "version": 37,
+   "sha256": "fce555b19978a73df90eac22b0e827d870d3a3e1d927c791d2e171f38ff2cacd"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 65,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "109",
+   "110",
+   "111",
+   "112",
+   "113",
+   "114",
+   "116",
+   "117",
+   "120",
+   "121"
+  ]
+ }
+}
