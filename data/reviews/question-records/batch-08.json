@@ -1,0 +1,470 @@
+{
+ "cases": {
+  "11": {
+   "source_sha256": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "case_graph_sha256": "b850746c90447fc79f98f2bac44b70ecf788abb440dcf93e991761ae03fb31ab",
+   "finding": "IBM reported greater runoff. The culvert capacity and changes by an owner also mattered. R had to check the analysis before deciding whether BWJ had an error to acknowledge.",
+   "questions": {
+    "117728": {
+     "question": "case-11#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      117566,
+      117568,
+      117570,
+      117571
+     ],
+     "actions": [
+      117639,
+      117640,
+      117642,
+      117643
+     ],
+     "events": [
+      117647,
+      117648,
+      117650,
+      117651,
+      117652
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "12": {
+   "source_sha256": "6a91e837ee6f0ab6b27465f7540b868c210ccb1eb002561038988720155071cc",
+   "case_graph_sha256": "b129d6680f572e31d4ddc9bfd20e756226919e8a83d379f7e925090668b8d822",
+   "finding": "B’s assurances preceded acceptance. Construction problems and B’s later admission informed the assessment. The majority and dissent differed about the evidence of competence. Both considered the same acceptance.",
+   "questions": {
+    "117529": {
+     "question": "case-12#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      117387,
+      117388,
+      117389,
+      117391
+     ],
+     "actions": [
+      117443,
+      117444,
+      117445,
+      117446,
+      117447,
+      117448,
+      117450,
+      117451
+     ],
+     "events": [
+      117452,
+      117453,
+      117454,
+      117455,
+      117457
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "17": {
+   "source_sha256": "9d4242574e68f53091d880dc394d4505c14de3677693305f84f21a58aa80caf1",
+   "case_graph_sha256": "c581ffd758aa0d5e16420b9c0a1797db80e6eb9f5693d1a33d12bbf79bc43e9a",
+   "finding": "R testified about leaks and the fill. H answered about grading and surface spills. B offered to consult the environmental team. H’s licensing status came to light later and raised a separate reporting question.",
+   "questions": {
+    "116794": {
+     "question": "case-17#Question_1",
+     "previous_pairs": 0,
+     "roles": [
+      116605,
+      116606,
+      116610,
+      116611,
+      116612
+     ],
+     "actions": [
+      116698,
+      116699,
+      116700,
+      116701,
+      116704,
+      116705
+     ],
+     "events": [
+      116706,
+      116707,
+      116708,
+      116709
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events"
+     ]
+    },
+    "116795": {
+     "question": "case-17#Question_2",
+     "previous_pairs": 0,
+     "roles": [
+      116606,
+      116607,
+      116610,
+      116611,
+      116605
+     ],
+     "actions": [
+      116700,
+      116701,
+      116702
+     ],
+     "events": [
+      116710
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions"
+     ]
+    },
+    "116796": {
+     "question": "case-17#Question_3",
+     "previous_pairs": 0,
+     "roles": [
+      116605,
+      116606,
+      116607,
+      116610
+     ],
+     "actions": [
+      116701,
+      116702
+     ],
+     "events": [
+      116708,
+      116710
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events"
+     ]
+    },
+    "116797": {
+     "question": "case-17#Question_4",
+     "previous_pairs": 0,
+     "roles": [
+      116605,
+      116606,
+      116611,
+      116610,
+      116609
+     ],
+     "actions": [
+      116699,
+      116700,
+      116701,
+      116703
+     ],
+     "events": [],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions"
+     ]
+    }
+   }
+  },
+  "20": {
+   "source_sha256": "1ac3f8fbbb4450efea0e1215572e6def45ecc72991eb95323d07a0083b33f0fc",
+   "case_graph_sha256": "6be61c0766a2bf886b57e6c052fe45b9960b96527d28ce2ea10d6fdf2303fae5",
+   "finding": "The Administrator asked C about specific decisions while B remained under contract. Objective comment and the rule on reviewing a peer’s work both limited C’s response. The potential advantage was C’s concern.",
+   "questions": {
+    "98996": {
+     "question": "case-20#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      94325,
+      94329,
+      94323,
+      94324,
+      94326
+     ],
+     "actions": [
+      94357,
+      94358,
+      94359
+     ],
+     "events": [
+      94362,
+      94363,
+      94364
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "58": {
+   "source_sha256": "dd147c1d9e309d91103b2c0712926f0d20ed45750629bc984c7f34563cb6b699",
+   "case_graph_sha256": "7441902af6bc0e163977373df01321f6bdb5362e6f81f07352a0640bd132fc69",
+   "finding": "D’s layout avoided the main. W suggested creating a conflict and promised to sign off. A directive from W did not create a duty to burden the DOT. Neither question establishes a completed redesign.",
+   "questions": {
+    "99239": {
+     "question": "case-58#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      94444,
+      94443,
+      94446,
+      94447
+     ],
+     "actions": [
+      94521,
+      94522,
+      94523,
+      94524,
+      94525
+     ],
+     "events": [
+      94526,
+      94527,
+      94528
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    },
+    "99240": {
+     "question": "case-58#Question_2",
+     "previous_pairs": 2,
+     "roles": [
+      94443,
+      94460,
+      94444,
+      94446,
+      94447
+     ],
+     "actions": [
+      94522,
+      94523,
+      94524,
+      94525
+     ],
+     "events": [
+      94526,
+      94528
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "75": {
+   "source_sha256": "4c7b3fb1e12690fc14912e2b2158d99b81cc15595aa8e1de5d52cf6468a0cdef",
+   "case_graph_sha256": "ffa913300c4940ebdd8a9889a21843f014a9c44e45f92af77628c16589bccfe7",
+   "finding": "A stamped the private client’s report and later joined the State. Remaining isolated protected the former relationship. A condition on participation did not require A to take the State’s side.",
+   "questions": {
+    "112708": {
+     "question": "case-75#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      112580,
+      112581,
+      112582,
+      112583,
+      112584,
+      112586,
+      112585,
+      112587
+     ],
+     "actions": [
+      112645,
+      112646,
+      112647,
+      112648
+     ],
+     "events": [
+      112649,
+      112650,
+      112651
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "77": {
+   "source_sha256": "1e2de4ebcb78d72ec2eb1d93019b0c503ec1bf4e36665038bc94795d56e0ea95",
+   "case_graph_sha256": "fd124a560f8a70574b71642fed636fdd4e8029ed155e7e78b734e06f767b6930",
+   "finding": "The federal contract terms explained the titles. The issue concerned how the public would read the brochure. The Board identified a risk of misrepresentation without identifying a reader who relied on it.",
+   "questions": {
+    "107530": {
+     "question": "case-77#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      107434,
+      107436,
+      107435,
+      107437,
+      107448
+     ],
+     "actions": [
+      107476,
+      107474,
+      107475
+     ],
+     "events": [
+      107478,
+      107480
+     ],
+     "pairs": [],
+     "changed": [
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "78": {
+   "source_sha256": "8a721668910e282ce6d7b0443864348710f58247073b559f8ad484db41ce1f91",
+   "case_graph_sha256": "53119c2ff7241bfd5720d9e750db269ab482ac9f51d8799bd9f68bf76205aadc",
+   "finding": "The state board advised A that notice to the insurer sufficed. The NSPE Board required further action. The disagreement concerned the reach of a duty. Informing the insurer did not prevent warning others.",
+   "questions": {
+    "114146": {
+     "question": "case-78#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      113992,
+      113993,
+      113995,
+      114019,
+      114020
+     ],
+     "actions": [
+      114065,
+      114066,
+      114067,
+      114068,
+      114069,
+      114070,
+      114071
+     ],
+     "events": [
+      114073,
+      114074,
+      114075,
+      114076
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "data_events",
+      "competing_warrants"
+     ]
+    }
+   }
+  },
+  "84": {
+   "source_sha256": "dd4b2142eeaf4e368c0d012901d597431c112c3449c0a483d631d9e2451e1e36",
+   "case_graph_sha256": "0532a536d3463fc9576539fb5226dd156866b01779ada11154b029399c760590",
+   "finding": "The agreement protected the report and the seller disclosed deficiencies in confidence. A warned the seller and withheld notice to authorities. The risk of injury to occupants triggered the public reporting duty.",
+   "questions": {
+    "105370": {
+     "question": "case-84#Question_1",
+     "previous_pairs": 1,
+     "roles": [
+      105219,
+      105220,
+      105221,
+      105239
+     ],
+     "actions": [
+      105296,
+      105297,
+      105298,
+      105299,
+      105300
+     ],
+     "events": [
+      105302,
+      105303,
+      105304
+     ],
+     "pairs": [
+      [
+       105263,
+       105265
+      ]
+     ],
+     "changed": [
+      "data_actions"
+     ]
+    }
+   }
+  },
+  "87": {
+   "source_sha256": "fbba5072ed3b56419f8410fc63530839c9fdb5600809903b36abe16f573505f3",
+   "case_graph_sha256": "48cccf54d723187847d8c8d007c1bb9ba39a17b54c1ba7d865163c4d9a4d2990",
+   "finding": "A recommended a design elevation on safety grounds. The developer rejected its cost. The Board advised further discussions and withdrawal if necessary. Contact with local officials was a suggestion.",
+   "questions": {
+    "114479": {
+     "question": "case-87#Question_1",
+     "previous_pairs": 2,
+     "roles": [
+      114350,
+      114367,
+      114369,
+      118637
+     ],
+     "actions": [
+      114411,
+      114412,
+      114413
+     ],
+     "events": [
+      114417
+     ],
+     "pairs": [],
+     "changed": [
+      "involves_roles",
+      "data_actions",
+      "competing_warrants"
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "readers": 10,
+  "panes": 80,
+  "graph_views": 20,
+  "types": 3984,
+  "withdrawals": 1465
+ }
+}
