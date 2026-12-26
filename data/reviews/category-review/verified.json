@@ -1,0 +1,59 @@
+{
+ "scope": "Development only",
+ "batches": 8,
+ "cases": 75,
+ "retired": 147,
+ "retired_by_type": {
+  "Capabilities": 100,
+  "Constraints": 14,
+  "Principles": 2,
+  "Roles": 1,
+  "States": 28,
+  "Obligations": 2
+ },
+ "checks": {
+  "cases": 120,
+  "graphs": 240,
+  "tabs": 960,
+  "case_files": 120,
+  "arguments_verified_by_case": 120,
+  "types": 3995,
+  "capability_links": 553,
+  "prior_withdrawals": 1465,
+  "tests": 350,
+  "non_category_edge_changes": 0,
+  "removed_empty_categories": [
+   "97",
+   "136"
+  ]
+ },
+ "prior_review_retained": {
+  "11": {
+   "id": "117610",
+   "reason": "The Board assumed enough time had passed that no conflict was apparent. The duty explains the condition for disclosure under II.4.a.",
+   "source": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6"
+  },
+  "125": {
+   "id": "101903",
+   "reason": "The Board assumed that both engineers identified whom they represented. A had studied the routes for the citizens group. B made the request to the chapter.",
+   "source": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af"
+  },
+  "163": {
+   "id": "104570",
+   "reason": "The opinion requires knowledge of the work before sealing. A set requirements and answered questions but could not review the plans in detail.",
+   "source": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc"
+  }
+ },
+ "linked_correction": {
+  "before": "67c54c4039401c91622c4f216649861269d5443f3916c40dd50031e26d89cf48",
+  "after": "5cbcc90faf118b024b72640134ddcb32117ef744eea68cff89de488a3beffee8",
+  "source": "f31a6ed38799a712b0b285e959a0875030707cb54c345c47324fe342de0cabf1",
+  "record": "111559",
+  "uri": "http://proethica.org/ontology/case/117#CausalLink_Code_Provision_Modification",
+  "definition": "Antitrust actions and court rulings limited the guidance NSPE could give on selecting engineering firms. Public procurement laws remained in force. The Board assumed City X had selection procedures and found that C's advance promise bypassed consideration of qualifications and experience.",
+  "case": 117,
+  "ontology_version": 19,
+  "pellet_consistent": true,
+  "shacl_findings": 0
+ }
+}
