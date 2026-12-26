@@ -1,0 +1,126 @@
+{
+ "cases": {
+  "11": {
+   "finding": "Section II.4.a requires J to disclose a known or potential conflict that could influence or appear to influence the review. The Board assumed that J left BWJ at least a year before the contract and found no apparent conflict.",
+   "id": "117610",
+   "role": "117567",
+   "party": "Agent_City_Engineer_J",
+   "principle": "117604",
+   "edges": [
+    [
+     "City_Engineer_J_Conflict_Disclosure_Duty",
+     "obligatedParty",
+     "Agent_City_Engineer_J"
+    ],
+    [
+     "City_Engineer_J_Municipal_Engineer",
+     "hasObligation",
+     "City_Engineer_J_Conflict_Disclosure_Duty"
+    ],
+    [
+     "City_Engineer_J_Conflict_Disclosure_Duty",
+     "derivedFromPrinciple",
+     "Conflict_of_Interest_in_Plan_Approval"
+    ]
+   ],
+   "source": "32f45dc0bd43f5ccf7d1bfa0753f10f4e57f6445e16fb612a7ef14c2ec3064c6",
+   "effects": {
+    "full": [
+     121,
+     286
+    ],
+    "board": [
+     110,
+     202
+    ]
+   },
+   "version": 21,
+   "sha256": "c39e8984231894fe78e4753cc526a34d2f4b8d48425a936b9ca4d860f75984a3"
+  },
+  "125": {
+   "finding": "Under former Section 4(a), A had to identify the citizens group when speaking on its behalf about the routes. The Board assumed that both A and B disclosed whom they represented.",
+   "id": "101903",
+   "role": "101858",
+   "party": "Agent_Engineer_A",
+   "principle": "101898",
+   "edges": [
+    [
+     "Engineer_A_Retaining_Party_Disclosure_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Consulting_Engineer",
+     "hasObligation",
+     "Engineer_A_Retaining_Party_Disclosure_Duty"
+    ],
+    [
+     "Engineer_A_Retaining_Party_Disclosure_Duty",
+     "derivedFromPrinciple",
+     "Disclosure_of_Retaining_Party"
+    ]
+   ],
+   "source": "4811693636aac3bb66e4a5706bfbfeeecc1e047b8dba217fa25179715628b0af",
+   "effects": {
+    "full": [
+     84,
+     206
+    ],
+    "board": [
+     74,
+     151
+    ]
+   },
+   "version": 19,
+   "sha256": "4c7f983c385a2988a7c0beef26f3a0381aecd640e1c4f35d0ed8328161b54ec8"
+  },
+  "163": {
+   "finding": "A had to understand the work before signing and sealing it. General supervision and answers to technical questions did not establish the detailed review the Board required.",
+   "id": "104570",
+   "role": "104524",
+   "party": "Agent_Engineer_A",
+   "principle": "104567",
+   "edges": [
+    [
+     "Engineer_A_Seal_Cognizance_Duty",
+     "obligatedParty",
+     "Agent_Engineer_A"
+    ],
+    [
+     "Engineer_A_Chief_Engineer",
+     "hasObligation",
+     "Engineer_A_Seal_Cognizance_Duty"
+    ],
+    [
+     "Engineer_A_Seal_Cognizance_Duty",
+     "derivedFromPrinciple",
+     "Understanding_and_Cognizance_Before_Sealing"
+    ]
+   ],
+   "source": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+   "effects": {
+    "full": [
+     73,
+     157
+    ],
+    "board": [
+     62,
+     112
+    ]
+   },
+   "version": 24,
+   "sha256": "db495d16f090d6809d948c9b0f0f65a551842e1a66f247d91f642dffeb400345"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 12,
+  "tabs": 24,
+  "graphs": 6,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "11",
+   "125",
+   "163"
+  ]
+ }
+}
