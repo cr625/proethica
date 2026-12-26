@@ -1,0 +1,409 @@
+{
+ "cases": {
+  "160": {
+   "finding": "The Board advised B’s engineers to seek a safe design, propose independent review if disagreement persisted and refuse participation until satisfied of safety.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 7,
+   "revised": {},
+   "descriptions": {
+    "Agent_Persons_in_proximity_to_the_equipment": "B’s engineers believed the machinery might endanger people nearby if built to A’s specifications.",
+    "Agent_Ultimate_users_of_the_final_product": "B’s engineers questioned whether the equipment would be suitable for its intended users.",
+    "Agent_NSPE_Board": "The Board advised B’s engineers to seek a safe design, propose independent review if disagreement persisted and refuse participation until satisfied of safety."
+   },
+   "review": "The perceived danger warranted warning the employer. The continuing disagreement raised a separate question of refusing to participate until safety was established.",
+   "checks": [
+    [
+     "Company_B_Engineers_Reviewing_Engineers",
+     "adheresToPrinciple",
+     [
+      "Public_Welfare_Paramount_in_Production_Refusal",
+      "Public_Welfare_in_Machinery_Design_Review"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "50dfa53736aa840b86afb67b8c6a7a62237b3246a5f2342ccb955a7ad3cc92e5",
+   "effects": {
+    "full": [
+     86,
+     215
+    ],
+    "board": [
+     76,
+     162
+    ]
+   },
+   "version": 24,
+   "sha256": "5ce6cac99ea0488a97d3a3211735b82704f33706ba7886e679c54eb9193b936c"
+  },
+  "161": {
+   "finding": "The Board disapproved the offers by A and B to serve as prime but allowed the agency to approach X directly and X to accept.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board disapproved the offers by A and B to serve as prime but allowed the agency to approach X directly and X to accept."
+   },
+   "review": "The Board disapproved the offers by A and B to serve as prime but allowed the agency to approach X directly and X to accept.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "2c4e5e7dfa8d5b1491b14cbc53fb056e0cc4eb2315b3954d2947c0fbb7d9f3d4",
+   "effects": {
+    "full": [
+     77,
+     182
+    ],
+    "board": [
+     67,
+     137
+    ]
+   },
+   "version": 25,
+   "sha256": "4b526de38b0577e37ad60b6efa6f671c8b50d4db175f4a51ad0769cdd117f72b"
+  },
+  "162": {
+   "finding": "The Board found that Firm A could ethically revise its proposal to strengthen the joint venture before selection.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 6,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found that Firm A could ethically revise its proposal to strengthen the joint venture before selection."
+   },
+   "review": "The Board found that Firm A could ethically revise its proposal to strengthen the joint venture before selection.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "513f366ab241974b7f054dc30cf21b3a4dadadc3899529c7651eef39ce707978",
+   "effects": {
+    "full": [
+     81,
+     194
+    ],
+    "board": [
+     71,
+     146
+    ]
+   },
+   "version": 23,
+   "sha256": "9017c179da669d061bb9e5e7ce8f1f8cc26be3634ad7eb9a3de6c97ac8dcef05"
+  },
+  "163": {
+   "finding": "The Board found A’s general supervision insufficient to justify sealing plans prepared by others without detailed review.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {
+    "104551": [
+     "definition",
+     "The Board read Section II.2.b in light of the Model Law definition of responsible charge. It required direct control and personal supervision of the work. The Board recognized the value of A’s guidance as chief engineer. General supervision alone did not establish the direction and control required for sealing.",
+     "A set design requirements and advised staff as work progressed. The Board found this general supervision insufficient to establish the control needed to seal their plans."
+    ]
+   },
+   "agents": 4,
+   "revised": {
+    "http://proethica.org/ontology/case/163#Responsible_Charge_in_Sealing_Plans": "A set design requirements and advised staff as work progressed. The Board found this general supervision insufficient to establish the control needed to seal their plans."
+   },
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found A’s general supervision insufficient to justify sealing plans prepared by others without detailed review."
+   },
+   "review": "Responsible charge requires direct control and personal supervision. A’s general guidance fell short. The lack of detailed review and the need to understand the work bear separately on sealing.",
+   "checks": [
+    [
+     "Engineer_A_Chief_Engineer",
+     "adheresToPrinciple",
+     [
+      "Responsible_Charge_in_Sealing_Delegated_Plans",
+      "Responsible_Charge_in_Sealing_Plans"
+     ]
+    ],
+    [
+     "Engineer_A_Chief_Engineer",
+     "adheresToPrinciple",
+     [
+      "Review_Adequacy_in_Chief_Engineer_Sealing",
+      "Understanding_and_Cognizance_Before_Sealing"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "7f111644e5be2c6cbba9527719f820046cb444b2db68b09db403cdd6167aeecc",
+   "effects": {
+    "full": [
+     73,
+     157
+    ],
+    "board": [
+     62,
+     112
+    ]
+   },
+   "version": 25,
+   "sha256": "297fd92ae4bd4cb9e3c4a5758958cc1d252eb338046c4aba4a67ea248eec989d"
+  },
+  "164": {
+   "finding": "The Board allowed WXY to serve City H as adviser and designer under the stated conditions, which excluded reviewing its own work.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board allowed WXY to serve City H as adviser and designer under the stated conditions, which excluded reviewing its own work."
+   },
+   "review": "Impartial municipal advice requires separation from decisions about the adviser’s work. In City H that means excluding WXY’s own projects from its review.",
+   "checks": [
+    [
+     "WXY_Self-Review_Objectivity_Duty",
+     "derivedFromPrinciple",
+     [
+      "Independent_Review_in_City_Engineer_Role",
+      "No_Self-Review_by_WXY"
+     ]
+    ],
+    [
+     "WXY_Prospective_City_Engineer_Firm",
+     "adheresToPrinciple",
+     [
+      "Independent_Review_in_City_Engineer_Role",
+      "No_Self-Review_by_WXY"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "e1763f095b4109e5f83d5e88dea2db00f22324dd400c3b4c446031cf246d101f",
+   "effects": {
+    "full": [
+     73,
+     144
+    ],
+    "board": [
+     62,
+     100
+    ]
+   },
+   "version": 21,
+   "sha256": "fc559407c832b24a0477d0805e5164abb4cbb60bad8b0464b2b7af94afb4e611"
+  },
+  "165": {
+   "finding": "The Board advised further study if necessary and called for minimizing harm to the fewest people in an unavoidable crash.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 2,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board advised further study if necessary and called for minimizing harm to the fewest people in an unavoidable crash."
+   },
+   "review": "The three records distinguish a general aim of avoiding harm, whose safety counts, and how to minimize harm in an unavoidable crash. No crash occurred in the facts.",
+   "checks": [
+    [
+     "Engineer_A_Consultant_Engineer",
+     "adheresToPrinciple",
+     [
+      "Do_No_Harm_in_Autonomous_Vehicle_Case",
+      "Public_Safety_in_Autonomous_Vehicle_Risk_Assessment",
+      "Safety_in_Crash_Algorithm_Recommendation"
+     ]
+    ]
+   ],
+   "previously_discarded": 2,
+   "source": "2b7d889e3b501dc4a32fe3b0288c8ef1d7d088fc240dc00f76e66ba752605aba",
+   "effects": {
+    "full": [
+     66,
+     131
+    ],
+    "board": [
+     55,
+     90
+    ]
+   },
+   "version": 19,
+   "sha256": "21fe40014653d96ae580865200605acd6ca9dc0370a0e6cbf0d1f69e02936535"
+  },
+  "166": {
+   "finding": "The Board found that Doe could emphasize actual managerial experience and give less prominence to technical design work.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board found that Doe could emphasize actual managerial experience and give less prominence to technical design work."
+   },
+   "review": "Doe emphasized real but limited experience. The Board assessed that choice against the rule on deliberate falsehoods in employment applications.",
+   "checks": [
+    [
+     "John_Doe_Engineer_Applicant",
+     "adheresToPrinciple",
+     [
+      "Honesty_in_Employment_Qualifications",
+      "Honesty_in_Resume_Presentation"
+     ]
+    ]
+   ],
+   "previously_discarded": 1,
+   "source": "c1d71944946652587c0088633b9319aabb5bb28b8f7f13389c555ecfa32091ca",
+   "effects": {
+    "full": [
+     59,
+     116
+    ],
+    "board": [
+     49,
+     83
+    ]
+   },
+   "version": 22,
+   "sha256": "bc5263f5e82932b98631ee1f92a3fdff744b10396cf39333bbe4e0f2db9e7f5d"
+  },
+  "167": {
+   "finding": "The Board found that Roe could not ethically accept the contract and make the gifts described by the official.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 4,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found that Roe could not ethically accept the contract and make the gifts described by the official."
+   },
+   "review": "The other firms appear in the official’s account of local practice. The directors’ decisions concerned tenders, a separate illustration. The account establishes no actual payment by Roe.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "d153d3e4fbb7726d231c0f8d403b92d056e8705b91376012e8efa35e539c34ec",
+   "effects": {
+    "full": [
+     70,
+     127
+    ],
+    "board": [
+     60,
+     84
+    ]
+   },
+   "version": 20,
+   "sha256": "287cc62c1a943a3f4eb9925ed5bb67326a73b604b2a04c19932cc2b9bde5ace1"
+  },
+  "168": {
+   "finding": "The Board allowed general competition but condemned using particular project knowledge from the former firm and both sides’ attempts to discredit each other.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 5,
+   "revised": {},
+   "descriptions": {
+    "Agent_Board_of_Ethical_Review": "The Board allowed general competition but condemned using particular project knowledge from the former firm and both sides’ attempts to discredit each other."
+   },
+   "review": "The Board allowed general competition but condemned using particular project knowledge from the former firm and both sides’ attempts to discredit each other.",
+   "checks": [],
+   "previously_discarded": 0,
+   "source": "31d5b918779a120b6d893465fd664806f0e546f6906cc6e0ae1022d7e5138ed4",
+   "effects": {
+    "full": [
+     92,
+     200
+    ],
+    "board": [
+     82,
+     145
+    ]
+   },
+   "version": 24,
+   "sha256": "a2f60fa98d1370d57c766e0b781ae4c87e96ed2900201f6f3ccf972cd3d467b7"
+  },
+  "169": {
+   "finding": "The Board found it ethical for B to accept the new owner’s assignment and submit the inspection report.",
+   "edges": [],
+   "removed_edges": [],
+   "retired": [],
+   "evidence": {},
+   "fields": {},
+   "agents": 6,
+   "revised": {},
+   "descriptions": {
+    "Agent_NSPE_Board_of_Ethical_Review": "The Board found it ethical for B to accept the new owner’s assignment and submit the inspection report."
+   },
+   "review": "A’s complaint raised notice. Consulting the designer could aid B’s review. The separate reputation issue turns on the absence of evidence of malice and the legitimacy of recommending improvements.",
+   "checks": [
+    [
+     "Engineer_B_Peer_Review_Cooperation_Duty",
+     "derivedFromPrinciple",
+     [
+      "Peer_Review_Cooperation_in_Facility_Inspection",
+      "Peer_Review_Without_Knowledge"
+     ]
+    ],
+    [
+     "Engineer_B_Consultant_Engineer",
+     "adheresToPrinciple",
+     [
+      "Peer_Review_Cooperation_in_Facility_Inspection",
+      "Peer_Review_Without_Knowledge"
+     ]
+    ],
+    [
+     "Engineer_B_Consultant_Engineer",
+     "adheresToPrinciple",
+     [
+      "Professional_Dignity_in_Design_Review",
+      "Professional_Dignity_of_Engineer_A"
+     ]
+    ]
+   ],
+   "previously_discarded": 3,
+   "source": "d42d6acf416255eb542895696b905713f6f25a6dfa46c19ff1ee0d132c4beabf",
+   "effects": {
+    "full": [
+     80,
+     181
+    ],
+    "board": [
+     70,
+     131
+    ]
+   },
+   "version": 26,
+   "sha256": "758a03cc94a2d4a07e4f88a4b13fe9b868eee23c28cd81e80be105ce1bdbd423"
+  }
+ },
+ "checks": {
+  "ontserve_pages": 83,
+  "tabs": 80,
+  "graphs": 20,
+  "withdrawals": 1465,
+  "ontology_checks": [
+   "160",
+   "161",
+   "162",
+   "163",
+   "164",
+   "165",
+   "166",
+   "167",
+   "168",
+   "169"
+  ]
+ }
+}
