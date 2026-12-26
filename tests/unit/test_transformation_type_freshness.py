@@ -8,12 +8,37 @@ phase_lag). No database: models and sessions are patched.
 
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from app.models.case_precedent_features import CasePrecedentFeatures
 from app.services.precedent import phase4_connector
 from app.services.precedent.phase4_connector import update_precedent_features_from_phase4
-from app.routes.precedents.helpers import _resolve_transformation_type
+from app.routes.precedents.helpers import _find_precedents_for_case, _resolve_transformation_type
 from app.services.step4_synthesis import config as step4_config
 from app.services.step4_synthesis import step4_synthesis_service
+
+
+@pytest.mark.parametrize("source, target, expected", [
+    ("unclear", "unclear", False),
+    ("unknown", "unknown", False),
+    (None, None, False),
+    ("transfer", "stalemate", False),
+    ("stalemate", "stalemate", True),
+    ("transfer", "transfer", True),
+    ("phase_lag", "phase_lag", True),
+    ("oscillation", "oscillation", True),
+])
+def test_shared_transformation_requires_an_identified_pattern(source, target, expected):
+    match = MagicMock(target_case_id=89, overall_score=0.65, component_scores={})
+    with patch("app.services.precedent.PrecedentDiscoveryService") as discovery, \
+         patch("app.routes.precedents.helpers._get_case_features", return_value={}), \
+         patch("app.routes.precedents.helpers._resolve_transformation_type", side_effect=[source, target]):
+        discovery.return_value.find_precedents.return_value = [match]
+        result = _find_precedents_for_case(8)
+    row, = result["precedents"]
+    assert row["transformation_match"] is expected
+    assert row["source_transformation"] == source
+    assert row["target_transformation"] == target
 
 
 def _stale_features():

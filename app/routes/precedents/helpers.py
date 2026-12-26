@@ -4,6 +4,7 @@ from flask import Blueprint, render_template, request, jsonify
 from app.utils.environment_auth import auth_optional
 from app.models import Document
 from app import db
+from app.academic_references.frameworks.transformation_classification import TRANSFORMATION_TYPES
 from sqlalchemy import text
 from app.services.precedent.similarity_service import PrecedentSimilarityService
 from app.utils.provision_codes import normalize_provision_codes
@@ -120,8 +121,9 @@ def _find_precedents_for_case(case_id, limit=10, min_score=0.1):
             target_transformation = _resolve_transformation_type(
                 match.target_case_id, match.target_transformation
             )
-            transformation_match = bool(
-                source_transformation and target_transformation and
+            # Two inconclusive classifications provide no shared pattern.
+            transformation_match = (
+                source_transformation in TRANSFORMATION_TYPES and
                 source_transformation == target_transformation
             )
 
